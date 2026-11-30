@@ -102,6 +102,13 @@ Worker は静的アセットの miss のときだけ動き、`/` や `/en/` に�
 ## 戻し方
 - 段階4の後に問題が出たら、Workers のカスタムドメインを外し、A レコードを GitHub（185.199.108〜111.153）・`www` の CNAME を `technojapan-lp.github.io` に戻す。GitHub Pages は段階5まで並行で更新され続けているので、中身は最新のまま。
 
-## 判断待ち
-- 段階0の作業（アカウント・トークン・Secrets・DNS 一覧）をユーザーが行う。
-- ドメインの登録事業者の確認（NS1 を使っている事業者）。
+## 進み具合（2026-11-30）
+- 段階0〜2: 完了。`_headers` 導入済み。再訪時の HTML は「毎回確認」のまま（ユーザー判断 2026-11-30）。
+- 段階3: 実施中。
+  - 登録事業者は **お名前.com**、移行前の DNS は **Netlify DNS**（NS1 の `dns1〜4.p06.nsone.net`）。DNSSEC は無効（DS なし）。
+  - Netlify の全13レコード（外から見えない Buttondown/Postmark 用 `pm-bounces` CNAME・`track` CNAME・`20261021120936pm._domainkey` TXT を含む）を、BIND ファイルで Cloudflare へ取り込み。全件「DNS only」。
+  - Cloudflare の割当ネームサーバー（`isaac.ns.cloudflare.com` / `laylah.ns.cloudflare.com`）に直接問い合わせ、9種類すべて Netlify と一致を確認。
+  - Bot Preference Sync（robots.txt の自動書き換え）はオフ。AI クローラーの方針は既定の「許可」。
+  - 2026-11-30 お名前.com でネームサーバーを Cloudflare の2つへ変更（ユーザー承認のうえ）。
+  - 戻し方: お名前.com のネームサーバーを `dns1〜4.p06.nsone.net` に戻す。Netlify の DNS ゾーンは**消さずに残す**（段階5まで）。
+- 浸透後に確認すること: メール送受信（Google Workspace）・Buttondown の配信と計測・Search Console・GitHub Pages の証明書。

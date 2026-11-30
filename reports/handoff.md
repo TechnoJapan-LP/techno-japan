@@ -16835,3 +16835,27 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 - 再訪時の HTML: 「Publish 直後にすぐ最新を出す（今の設定）」か「GitHub と同じ10分キャッシュで再訪を速く」かはユーザー判断。今は前者。
 - 次は段階3（DNS を Cloudflare へ）。メール関係のレコードは必ず「DNS only」。
 
+## 2026-11-30 Cloudflare 段階3: DNS を Cloudflare へ（ネームサーバー変更済み・浸透待ち）
+
+### 実施
+- 移行前の DNS は Netlify DNS（登録事業者はお名前.com、DNSSEC 無効）。Netlify 画面で全13レコードを確認（外から見えない Buttondown/Postmark 用3件を含む）。
+- Cloudflare に techno-japan.media を Free プランで追加。BIND ファイルで13件を取り込み、全件 DNS only。Bot Preference Sync はオフ。
+- Cloudflare の割当 NS（isaac / laylah）に直接問い合わせ、A・www・MX・TXT×4・CNAME×2 の9種類が Netlify と一致。
+- ユーザー承認のうえ、お名前.com でネームサーバーを `isaac.ns.cloudflare.com` / `laylah.ns.cloudflare.com` に変更（手続き完了画面を確認）。
+
+### コミット
+- このエントリのコミット（docs/design/CLOUDFLARE_MIGRATION.md も更新）。
+
+### 検証
+- 変更直後は .media のレジストリはまだ NS1 を返していた（反映待ち）。
+- 行き先はすべて同じ（A は GitHub のまま）なので、浸透中も見た目・メールは変わらない想定。
+
+### 変更したパターン
+- DNS の管理先（Netlify → Cloudflare）。レコードの中身は変更なし。
+
+### 未確認の類似パターン
+- 浸透後のメール送受信、Buttondown 配信・計測、Search Console 所有権、GitHub Pages の証明書更新（**未確認**）。
+
+### 次の担当への注意・判断待ち
+- Netlify の DNS ゾーンは消さない（戻し用）。段階4（Workers にカスタムドメインを付けて本番切替）は、浸透とメール確認の後にユーザー判断で。
+
