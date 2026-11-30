@@ -334,4 +334,5 @@ jobs:
             echo "CLOUDFLARE_API_TOKEN が未登録のため、Cloudflare への並行配信をスキップします"
             exit 0
           fi
+          node scripts/build-cloudflare-headers.mjs LP/_headers
           npx --yes wrangler@4.20.0 deploy

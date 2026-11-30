@@ -49,9 +49,10 @@ Worker は静的アセットの miss のときだけ動き、`/` や `/en/` に�
 ## 移して良くなること
 
 1. **キャッシュをファイルごとに決められる**（`_headers`）。
-   - `?v=` 付きの JS/CSS、`/images/` の webp: 長期キャッシュ（例: 30 日）
-   - HTML・`data.js`・`data-hub.js`・`sw.js`: 短く（今と同じ 10 分以下か、毎回確認）
-   - `cms.html` / `cms.js`: 毎回確認（今は 10 分キャッシュのため、CMS 更新後に Cmd+Shift+R が必要）
+   - `/vendor/*` と `/fonts/*`、および参照がすべて `?v=` 付きの LP 直下 JS/CSS: 1 年間の immutable
+   - `/images/*`: 1 日のキャッシュと 7 日の stale-while-revalidate（同名差し替えに対応）
+   - HTML・`data.js`・`data-hub.js`・`sw.js`・`cms.html`・JSON/XML: Workers の既定（`public, max-age=0, must-revalidate`）
+   - `?v=` なしの参照が1件でもある LP 直下 JS/CSS は安全側に倒し、Workers の既定のままにする
 2. **セキュリティヘッダーを本来の形で出せる**: CSP・`X-Content-Type-Options`・`Referrer-Policy`・
    `frame-ancestors`（CMS の枠埋め込み禁止を meta ではなくヘッダーで）。
 3. **公開の一時失敗が減る見込み**: GitHub の「No artifacts named github-pages」系の失敗がなくなる。

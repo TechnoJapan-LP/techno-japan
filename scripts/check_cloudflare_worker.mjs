@@ -13,8 +13,13 @@ const assets = new Map([
 const env = {
   ASSETS: {
     async fetch(request) {
-      const body = assets.get(new URL(request.url).pathname);
-      return body === undefined ? new Response('asset missing', { status: 404 }) : new Response(body);
+      const pathname = new URL(request.url).pathname;
+      const body = assets.get(pathname);
+      if (body === undefined) return new Response('asset missing', { status: 404 });
+      if (request.headers.get('If-None-Match') === '"etag-x"') {
+        return new Response(null, { status: 304, headers: { ETag: '"etag-x"' } });
+      }
+      return new Response(body, { headers: { ETag: '"etag-x"' } });
     },
   },
 };
@@ -24,6 +29,28 @@ async function check(path, expectedStatus, expectedBody) {
   const body = await response.text();
   if (response.status !== expectedStatus || body !== expectedBody) {
     throw new Error(`${path}: got ${response.status} ${JSON.stringify(body)}`);
+  }
+}
+
+async function checkConditional(path, expectedStatus, expectedBody) {
+  const response = await worker.fetch(
+    new Request(`${origin}${path}`, { headers: { 'If-None-Match': '"etag-x"' } }),
+    env,
+  );
+  const body = await response.text();
+  if (response.status !== expectedStatus || body !== expectedBody) {
+    throw new Error(`${path} (conditional): got ${response.status} ${JSON.stringify(body)}`);
+  }
+}
+
+async function checkWorkerHeaders(path) {
+  const response = await worker.fetch(new Request(`${origin}${path}`), env);
+  for (const [name, expected] of [
+    ['X-Content-Type-Options', 'nosniff'],
+    ['Referrer-Policy', 'strict-origin-when-cross-origin'],
+    ['Cache-Control', 'public, max-age=0, must-revalidate'],
+  ]) {
+    if (response.headers.get(name) !== expected) throw new Error(`${path}: ${name} header is incorrect`);
   }
 }
 
@@ -42,5 +69,11 @@ await checkRedirect('/en', '/en/');
 await checkRedirect('/en?x=1', '/en/?x=1');
 await check('/nope', 404, 'NOT FOUND');
 await check('/nope.html', 404, 'NOT FOUND');
+await checkConditional('/', 304, '');
+await checkConditional('/festivals/rural', 304, '');
+await checkConditional('/nope', 404, 'NOT FOUND');
+await checkConditional('/en', 301, '');
+await checkWorkerHeaders('/');
+await checkWorkerHeaders('/nope');
 
 console.log('✅ Cloudflare worker routing');
