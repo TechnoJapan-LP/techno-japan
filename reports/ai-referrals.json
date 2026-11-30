@@ -1,32 +1,32 @@
 {
-  "generatedAt": "2026-11-28T23:48:06.358Z",
+  "generatedAt": "2026-11-30T00:30:49.722Z",
   "propertyId": "535755449",
   "periods": {
     "current": {
-      "startDate": "2026-11-02",
-      "endDate": "2026-11-29",
+      "startDate": "2026-11-03",
+      "endDate": "2026-11-30",
       "label": "直近28日"
     },
     "previous": {
-      "startDate": "2026-10-05",
-      "endDate": "2026-11-01",
+      "startDate": "2026-10-06",
+      "endDate": "2026-11-02",
       "label": "前の28日"
     }
   },
   "current": {
-    "sessions": 107,
-    "totalUsers": 104,
-    "share": 0.03625889528973229,
+    "sessions": 109,
+    "totalUsers": 106,
+    "share": 0.03645484949832776,
     "bySource": [
       {
         "source": "chatgpt.com",
-        "sessions": 101,
-        "totalUsers": 98
+        "sessions": 102,
+        "totalUsers": 99
       },
       {
         "source": "gemini.google.com",
-        "sessions": 6,
-        "totalUsers": 6
+        "sessions": 7,
+        "totalUsers": 7
       }
     ],
     "topLandingPages": [
@@ -46,6 +46,11 @@
         "totalUsers": 6
       },
       {
+        "landingPage": "/en/index.html",
+        "sessions": 6,
+        "totalUsers": 5
+      },
+      {
         "landingPage": "/festivals/raptvana.html",
         "sessions": 6,
         "totalUsers": 6
@@ -56,19 +61,14 @@
         "totalUsers": 5
       },
       {
-        "landingPage": "/en/index.html",
-        "sessions": 5,
+        "landingPage": "/en/articles/japan-festival-2026-november.html",
+        "sessions": 4,
         "totalUsers": 4
       },
       {
         "landingPage": "/en/articles/asia-festival-2026-second.html",
-        "sessions": 4,
-        "totalUsers": 4
-      },
-      {
-        "landingPage": "/en/articles/japan-festival-2026-november.html",
-        "sessions": 4,
-        "totalUsers": 4
+        "sessions": 3,
+        "totalUsers": 3
       },
       {
         "landingPage": "/en/articles/intergalactic-2026-info.html",
@@ -131,8 +131,8 @@
         "totalUsers": 1
       }
     ],
-    "allSessions": 2951,
-    "allTotalUsers": 2361
+    "allSessions": 2990,
+    "allTotalUsers": 2375
   },
   "previous": {
     "sessions": 0,

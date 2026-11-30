@@ -1,18 +1,18 @@
 # AI経由の流入
 
-取得日時: 2026-11-28T23:48:06.358Z
+取得日時: 2026-11-30T00:30:49.722Z
 
 | 期間 | AIセッション | 全体セッション | AI割合 |
 |---|---:|---:|---:|
-| 直近28日（2026-11-02〜2026-11-29） | 107 | 2951 | 3.63% |
-| 前の28日（2026-10-05〜2026-11-01） | 0 | 0 | 0.00% |
+| 直近28日（2026-11-03〜2026-11-30） | 109 | 2990 | 3.65% |
+| 前の28日（2026-10-06〜2026-11-02） | 0 | 0 | 0.00% |
 
 ## 直近28日：参照元別
 
 | 参照元 | セッション | ユーザー |
 |---|---:|---:|
-| chatgpt.com | 101 | 98 |
-| gemini.google.com | 6 | 6 |
+| chatgpt.com | 102 | 99 |
+| gemini.google.com | 7 | 7 |
 
 ### 直近28日：ランディングページ上位20
 
@@ -21,11 +21,11 @@
 | / | 13 | 13 |
 | /en/articles/topia-2026-info.html | 13 | 13 |
 | /en/festivals/labyrinth.html | 8 | 6 |
+| /en/index.html | 6 | 5 |
 | /festivals/raptvana.html | 6 | 6 |
 | /en/articles/denki-bodhisattva-2026-info.html | 5 | 5 |
-| /en/index.html | 5 | 4 |
-| /en/articles/asia-festival-2026-second.html | 4 | 4 |
 | /en/articles/japan-festival-2026-november.html | 4 | 4 |
+| /en/articles/asia-festival-2026-second.html | 3 | 3 |
 | /en/articles/intergalactic-2026-info.html | 3 | 3 |
 | /en/festivals/rural.html | 3 | 3 |
 | /en/venues.html?area=OSAKA | 3 | 3 |
