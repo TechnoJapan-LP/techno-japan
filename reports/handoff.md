@@ -16788,3 +16788,9 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 
 ### 次の担当への注意・判断待ち
 - 段階0（Cloudflare アカウント・API トークン・GitHub Secrets・今の DNS レコード一覧の控え）はユーザー作業。登録後の最初のデプロイで workers.dev に出るかを確認し、計画書の段階2へ。
+
+### 追記（2026-11-30 段階1 実配信・URL 互換の Worker）
+- ユーザーが GitHub Secrets（CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID）を登録。deploy-pages を手動実行（run 46374859090）→ Cloudflare への並行配信 success（4,392 ファイル）。
+- 仮アドレスで 16 URL を本番と比較: `.html` のページ・data.js・sitemap・robots・sw.js・manifest はサイズまで一致。違いは `/`（404）と拡張子なし `/festivals/rural`（404）の2種 → `cloudflare/worker.js` を追加し、アセットに無いときだけ `index.html` / `.html` を補い、`/en` は `/en/` へ 301、無い URL は 404.html を 404 で返す（GitHub Pages と同じ）。単体テスト `scripts/check_cloudflare_worker.mjs` を preflight に追加。deploy-pages の paths に `cloudflare/**` と `wrangler.jsonc` を追加。
+- 注意: workers.dev のサブドメインがユーザーのメールアドレスの前半になっている。公開アドレスに出るため、Cloudflare の画面で別名に変えるようユーザーに提案（リポジトリはサブドメインに依存しない）。
+- 未確認: Worker 追加後の仮アドレスでの再確認、ブラウザでの表示・CMS・速さの比較（段階2）。

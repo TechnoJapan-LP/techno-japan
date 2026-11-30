@@ -7,6 +7,8 @@ on:
       # main への直接 push も、公開前に regression-check.yml を必ず通す。
       - 'LP/**'
       - 'scripts/**'
+      - 'cloudflare/**'
+      - 'wrangler.jsonc'
       - '.github/regression-thresholds.yml'
       - '.github/workflows/regression-check.yml'
       - '.github/workflows/deploy-pages.yml'

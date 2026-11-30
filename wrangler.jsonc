@@ -1,10 +1,12 @@
 {
   "name": "techno-japan",
   "compatibility_date": "2025-06-01",
+  "main": "cloudflare/worker.js",
   "assets": {
     "directory": "./LP",
-    // .html URLを維持するため。Pagesは.htmlを外したURLへ変換する。
+    "binding": "ASSETS",
+    // .html URLを維持し、missはWorkerでGitHub Pages互換に補完する。
     "html_handling": "none",
-    "not_found_handling": "404-page"
+    "not_found_handling": "none"
   }
 }

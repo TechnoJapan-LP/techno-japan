@@ -30,13 +30,18 @@ Cloudflare も新規は Workers を推奨している。無料プランの上限
 {
   "name": "techno-japan",
   "compatibility_date": "2025-06-01",
+  "main": "cloudflare/worker.js",
   "assets": {
     "directory": "./LP",
+    "binding": "ASSETS",
     "html_handling": "none",
-    "not_found_handling": "404-page"
+    "not_found_handling": "none"
   }
 }
 ```
+
+Worker は静的アセットの miss のときだけ動き、`/` や `/en/` には `index.html`、拡張子なしの詳細 URL には `.html` を補完して GitHub Pages と互換にする。
+既存の `.html` URL はそのまま配信し、見つからない URL には `LP/404.html` の本文を HTTP 404 で返す。
 
 - `LP/app` は今と同じく配信前に消す（`.assetsignore` でも可）。
 - `CNAME` ファイルは Cloudflare では不要（残しても害はない）。
