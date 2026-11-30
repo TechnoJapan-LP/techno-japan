@@ -16801,3 +16801,37 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 - Chrome（PC幅）: TOP（FESTIVALS 93件・News 2件・失敗リソース0・壊れ画像0・SW 有効）、EN フェス詳細 rural（lang=en・失敗0）。CARTO タイルは本番ドメイン限定キーのため判定不可（想定どおり）。
 - 速さ（手元・東京、7回の中央値、どちらも東京の拠点 NRT）: 最初の1バイトまで GitHub 約0.07秒 / Cloudflare 約0.10〜0.12秒。初回の読み込みは Cloudflare の方がわずかに遅い。Cloudflare の既定は `cache-control: max-age=0`（GitHub は 600）なので、`_headers` を入れないと再訪時は不利。
 - 未確認: CMS（新しい配信元ではログインが別になりパスワード入力が要るため未操作）、スマホ幅、`_headers` 導入後の比較。
+
+## 2026-11-30 Cloudflare 段階2: キャッシュとセキュリティのヘッダー
+
+### 実施
+- デプロイ時に `scripts/build-cloudflare-headers.mjs` で `LP/_headers` を生成（GitHub Pages には載らない。`.gitignore` 済み）。
+  - `?v` 付きでしか参照されない直下 JS/CSS（31件）・`/vendor/*`・`/fonts/*`: 1年 immutable
+  - `/images/*`: 1日＋stale-while-revalidate 7日（同名差し替えがあるため）
+  - HTML・data.js・data-hub.js・sw.js・cms.html・json/xml: 既定の毎回確認（`max-age=0, must-revalidate`）
+  - 全体に `X-Content-Type-Options: nosniff`・`Referrer-Policy`、`cms.html` に `X-Frame-Options: DENY` と `frame-ancestors 'none'`
+- `cloudflare/worker.js`: Worker が返す応答（/・拡張子なし・404）にも同じヘッダー。条件付きリクエスト（If-None-Match）が 304 で返ったとき 404.html になってしまう不具合を修正（候補の 304 を成功扱い、404.html は条件ヘッダーなしで取得）。
+- preflight に「Cloudflare のヘッダー」（`scripts/check_cloudflare_headers.mjs`）を追加。
+
+### コミット
+- f546ec03b（本体）。このエントリのコミット。
+
+### 検証
+- `bash scripts/preflight.sh` 全93件成功（pre-push）。Deploy LP to GitHub Pages run 46397224947 成功、Cloudflare へ配信済み。
+- `curl` で仮アドレス 17 URL のヘッダーを確認: 上の規則どおり。`/_headers` は 404（中身は公開されない）。`/en` は 301 のまま。
+- 速さ（headless Chrome・同じ方法で GitHub 本番と並べて3回の中央値。TOP / festivals / rural / 記事1本）:
+  - 初回: スマホ相当（390px・dpr3・遅い4G）はほぼ同じ（例 TOP 7.06秒 / 7.14秒）。PC は TOP・festivals で Cloudflare が約0.2秒遅く、詳細・記事は同じ。
+  - 再訪（直後）: GitHub 0.10〜0.15秒 / Cloudflare 0.18〜0.40秒。GitHub は HTML を10分そのまま使い、Cloudflare は毎回取りに行くため。JS/CSS・画像はどちらも通信0（Service Worker が持っているので、`_headers` の長期キャッシュの差は SW の無い初回以外では出にくい）。
+- 発見: 仮アドレスでは HTML に ETag が付かない（JS/CSS・画像には付く）。そのため HTML は毎回全部取り直し（TOP で約27KB）。workers.dev 側の HTML 加工（メール難読化等）が原因の可能性。本番ドメインでは設定で外せる見込み（段階4で確認）。
+
+### 変更したパターン
+- Cloudflare 配信のヘッダー規則（Cache-Control の規則は互いに重ならないことを検査）、Worker の 200/304/404 応答。
+
+### 未確認の類似パターン
+- 本番ドメイン接続後の HTML の ETag と 304（段階4で確認）。
+- CMS を仮アドレスで操作（ログインにパスワード入力が要るため未操作）。
+
+### 次の担当への注意・判断待ち
+- 再訪時の HTML: 「Publish 直後にすぐ最新を出す（今の設定）」か「GitHub と同じ10分キャッシュで再訪を速く」かはユーザー判断。今は前者。
+- 次は段階3（DNS を Cloudflare へ）。メール関係のレコードは必ず「DNS only」。
+
