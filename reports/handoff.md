@@ -16916,3 +16916,33 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 ### 追記（2026-12-01 ユーザーによる実機確認）
 - ユーザーが本番 CMS（Cloudflare 配信後）で「⚡ 速報を作る」を、以前 4000 で切れた同じ出典で再実行し、下書きが最後まで生成されたと報告（「試してみた、できた」）。
 - これにより、Cloudflare 切替後の CMS ログインと GAS 呼び出しも確認済み（段階4の「CMS 未確認」はこれで解消）。保存・Publish は今回の確認範囲外。
+
+## 2026-12-01 CMS 記事「関連アーティスト」のまとめて追加／本文から拾う
+
+### 実施
+- ユーザー依頼「関連アーティストをカンマ区切りで一括入力し、登録済みだけ抽出したい」＋「本文から拾うも一緒に」。
+- `LP/cms.html`: 関連アーティスト欄の下に入力欄・「まとめて追加」「本文から拾う」・結果欄。`cms.js?v=227` / `cms.css?v=67`。
+- `LP/cms.js`: `artistBulkSplit`（, ， 、 ; ； 改行で分割。・ / では分けない）、`artistBulkMatch`（ID/名前を NFKC・大小無視で照合→無ければ空白・-・_・. を除いて照合。複数該当は追加しない）、`artistBodyScan`（`[[artist:]]` `[[artist-card:]]` `/artists/ID.html` リンク＋本文テキストに `autolinkArtists` を当てて名前出現を検出。見出し内も拾う）。まとめて追加は成功分を即追加し、未登録・複数該当だけ入力欄に残して表示。本文から拾うはチェック付き候補→「選んだものを追加」（自動追加しない）。フォームを開き直すと入力・結果を消去。
+- `scripts/check_cms_artist_bulk.mjs`（新規、VM方式8件）を preflight の CMS 節に追加。
+
+### コミット
+- このエントリのコミット。
+
+### 検証
+- 単体: `check_cms_artist_bulk.mjs` 8/8、`check_cms_authors`・`check_cms_article_state`・`check_asset_versions` 成功。
+- 実ブラウザ相当: headless Chrome でローカル配信の cms.html（認証素通し・GAS は ARTISTS 145件の模擬応答、本番データ不使用）、1280px と 390px（dpr2・モバイル模擬）。
+  - まとめて追加「Jeff Mills, dj nobu、ＫＥＮ ＩＳＨＩＩ(既選択), Not Registered Person, DaitoManabe」→ 3件追加・既選択1・未登録1（入力欄に残る）。札の表示 OK。
+  - 本文（見出しに DJ Nobu / Jeff Mills、段落に KEN ISHII、`[[artist-card:daito-manabe]]`、"Kenta"）→ 候補 dj-nobu / ken-ishii / daito-manabe、既選択 1（jeff-mills）、Kenta は拾わない。1件外して追加→ jeff-mills,dj-nobu,ken-ishii。
+  - 開き直しで入力・結果が消える。横はみ出しなし、コンソールエラー0。
+  - 候補名が見出し用の大文字等幅になっていたのを CSS で修正し再確認。
+- **本番 CMS（ログイン後）での操作と保存は未確認**（ユーザーに Cmd+Shift+R 後の確認を依頼）。保存形式（カンマ区切りID）は不変のため Publish 側の変更なし。
+
+### 変更したパターン
+- 関連アーティスト欄の入力手段（追加のみ。既存の検索ピッカーは不変）。
+
+### 未確認の類似パターン
+- 関連会場（venueIds）には同機能なし（依頼範囲外）。必要なら同じ関数を entity 引数化して流用可能。
+- 本文に名前が出るだけで関連ではない人も候補に出る（チェックを外す運用）。3文字未満の名前は拾わない（サイトの自動リンクと同じ規則）。
+
+### 次の担当への注意・判断待ち
+- CMS 変更のためユーザーは Cmd+Shift+R が必要。

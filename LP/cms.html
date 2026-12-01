@@ -48,7 +48,7 @@ if (window.self === window.top) {
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@200;300;400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/vendor/leaflet-1.9.4/leaflet.css?v=2">
 <script src="/vendor/leaflet-1.9.4/leaflet.js?v=2"></script>
-<link rel="stylesheet" href="cms.css?v=65">
+<link rel="stylesheet" href="cms.css?v=67">
 <link rel="stylesheet" href="/vendor/quill-1.3.7/quill.snow.css?v=1">
 <script src="/vendor/quill-1.3.7/quill.min.js?v=2"></script>
 </head>
@@ -497,6 +497,14 @@ if (window.self === window.top) {
           <div class="fest-picker-selected" id="ar-artistIds-selected" hidden></div>
           <div class="fest-picker-list" id="ar-artistIds-list" hidden></div>
         </div>
+        <div class="entity-bulk" id="ar-artistIds-bulk">
+          <textarea id="ar-artistIds-bulk-input" rows="2" placeholder="まとめて追加：Jeff Mills, DJ Nobu（カンマ・読点・改行で区切る）"></textarea>
+          <div class="entity-bulk-actions">
+            <button type="button" class="btn btn-sm" data-artist-bulk="add">まとめて追加</button>
+            <button type="button" class="btn btn-sm" data-artist-bulk="scan">本文から拾う</button>
+          </div>
+          <div class="entity-bulk-result" id="ar-artistIds-bulk-result" hidden></div>
+        </div>
       </div>
       <div class="form-group full"><label>関連会場（複数可） <span class="label-hint">選ぶとその会場の詳細ページに記事が表示される</span></label>
         <div class="fest-picker entity-picker" id="ar-venueIds-picker" data-picker-entity="venue">
@@ -653,6 +661,6 @@ if (window.self === window.top) {
 </div>
 
 <script type="module" src="article-shortcodes.js?v=12"></script>
-<script src="cms.js?v=226" defer></script>
+<script src="cms.js?v=227" defer></script>
 </body>
 </html>

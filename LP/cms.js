@@ -2556,6 +2556,97 @@ function festPickerSetValue(id){
   }
 }
 function entityPickerRows(entity) { return readSheetCache(entity) || []; }
+
+// 関連アーティストの一括入力は、表示用の表記と保存用のIDを分離する。
+function artistBulkKey(s){
+  return String(s ?? '').normalize('NFKC').toLocaleLowerCase().replace(/\s+/g,' ').trim();
+}
+function artistBulkCompactKey(s){ return artistBulkKey(s).replace(/[\s._-]/g,''); }
+function artistBulkSplit(text){
+  const seen = new Set();
+  return String(text ?? '').split(/[,，、;；\r\n]+/).map(s=>s.trim()).filter(Boolean).filter(token=>{
+    const key=artistBulkKey(token); if(seen.has(key)) return false; seen.add(key); return true;
+  });
+}
+function artistBulkRowName(row){ return String(row?.name || row?.NAME || row?.name_en || row?.NAME_EN || row?.id || ''); }
+function artistBulkMatch(tokens, rows, selectedIds){
+  const selected=new Set(Array.from(selectedIds || [], id=>String(id)));
+  const matched=[], already=[], ambiguous=[], unmatched=[];
+  const hitFor=(token, compact)=>{
+    const key=compact ? artistBulkCompactKey(token) : artistBulkKey(token);
+    return rows.filter(row=>[row?.id,row?.name,row?.name_en,row?.NAME,row?.NAME_EN].some(v=>v!=null && (compact ? artistBulkCompactKey(v) : artistBulkKey(v))===key));
+  };
+  const matchedIds=new Set();
+  for(const token of tokens || []){
+    let hits=hitFor(token,false);
+    if(!hits.length) hits=hitFor(token,true);
+    const byId=new Map(hits.map(row=>[String(row.id),row]));
+    if(!byId.size){ unmatched.push(token); continue; }
+    if(byId.size>1){ ambiguous.push({token,ids:[...byId.keys()]}); continue; }
+    const [id,row]=byId.entries().next().value;
+    const item={token,id,name:artistBulkRowName(row)};
+    if(selected.has(id)) already.push(item);
+    else if(!matchedIds.has(id)){ matched.push(item); matchedIds.add(id); }
+  }
+  return {matched,already,ambiguous,unmatched};
+}
+function artistBulkDecodeHtml(value){
+  return String(value ?? '').replace(/&(amp|lt|gt|quot|#39|nbsp);/gi,(m,n)=>({amp:'&',lt:'<',gt:'>',quot:'"','#39':"'",nbsp:' '}[n.toLowerCase()] ?? m));
+}
+function artistBulkPlainText(bodyHtml){
+  return artistBulkDecodeHtml(String(bodyHtml ?? '').replace(/<(?:br|\/p|\/div|\/li|\/h[1-6]|\/blockquote|\/article|\/aside)\b[^>]*>/gi,' ').replace(/<[^>]*>/g,''));
+}
+function artistBodyScan(bodyHtml, rows, selectedIds){
+  const source=String(bodyHtml ?? ''), byId=new Map((rows||[]).filter(r=>r?.id).map(r=>[String(r.id),r]));
+  const occurrences=[];
+  const add=(id,index)=>{ id=String(id); if(byId.has(id) && !occurrences.some(o=>o.id===id)) occurrences.push({id,index}); };
+  const explicit=/\[\[artist(?:-card)?:([^\]|\s]+)(?:\|[^\]]*)?\]\]|(?:https?:\/\/techno-japan\.media)?\/artists\/([^"'<>\s/]+)\.html/gi;
+  let m; while((m=explicit.exec(source))) add(m[1]||m[2],m.index);
+  const api=globalThis.TJArticleShortcodes;
+  if(api?.autolinkArtists){
+    const plain=artistBulkPlainText(source);
+    const linked=api.autolinkArtists(plain.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),rows||[]);
+    const re=/href=["']\/artists\/([^"']+)\.html["']/gi;
+    while((m=re.exec(linked))){
+      const id=decodeURIComponent(m[1]);
+      const row=byId.get(id), name=artistBulkRowName(row);
+      const at=name ? plain.toLocaleLowerCase().indexOf(name.toLocaleLowerCase()) : plain.length;
+      add(id,at<0 ? plain.length : at);
+    }
+  }
+  occurrences.sort((a,b)=>a.index-b.index);
+  const selected=new Set(Array.from(selectedIds||[],id=>String(id))), found=[], already=[];
+  occurrences.forEach(({id})=>{ const row=byId.get(id), item={id,name:artistBulkRowName(row)}; (selected.has(id)?already:found).push(item); });
+  return {found,already};
+}
+function artistBulkClear(){
+  const input=document.getElementById('ar-artistIds-bulk-input'), result=document.getElementById('ar-artistIds-bulk-result');
+  if(input) input.value=''; if(result){result.innerHTML='';result.hidden=true;}
+}
+function artistBulkResult(html){ const el=document.getElementById('ar-artistIds-bulk-result'); if(el){el.innerHTML=html;el.hidden=false;} }
+function artistBulkAdd(){
+  const input=document.getElementById('ar-artistIds-bulk-input');
+  const tokens=artistBulkSplit(input?.value||''), rows=entityPickerRows('artist');
+  const result=artistBulkMatch(tokens,rows,g('ar-artistIds').split(',').filter(Boolean));
+  result.matched.forEach(x=>entityPickerSelect('artist',x.id,x.name));
+  const failed=new Set([...result.unmatched,...result.ambiguous.map(x=>x.token)]);
+  if(input) input.value=tokens.filter(x=>failed.has(x)).join(', ');
+  const lines=[]; if(result.matched.length) lines.push('追加 '+result.matched.length+'件'); if(result.already.length) lines.push('既に選択済み '+result.already.length+'件');
+  if(result.unmatched.length) lines.push('<span class="bulk-warn">未登録：'+result.unmatched.map(esc).join('、')+'</span>');
+  if(result.ambiguous.length) lines.push('<span class="bulk-warn">候補が複数：'+result.ambiguous.map(x=>esc(x.token)+'（'+x.ids.map(esc).join(' / ')+'）').join('、')+'</span>');
+  artistBulkResult(lines.join('<br>')||'追加する候補がありません');
+}
+function artistBulkScan(){
+  const rows=entityPickerRows('artist'), body=getArticleBodyForSave(), result=artistBodyScan(body,rows,g('ar-artistIds').split(',').filter(Boolean));
+  if(!result.found.length){ artistBulkResult((result.already.length?'既に選択済み '+result.already.length+'件<br>':'')+'本文に登録済みアーティストは見つかりませんでした'); return; }
+  artistBulkResult((result.already.length?'既に選択済み '+result.already.length+'件<br>':'')+result.found.map(x=>'<label><input type="checkbox" data-artist-bulk-id="'+esc(x.id)+'" checked> '+esc(x.name)+' <span class="fp-id">'+esc(x.id)+'</span></label>').join('')+'<button type="button" class="btn btn-sm bulk-scan-add" data-artist-bulk="add-selected">選んだものを追加</button>');
+}
+function artistBulkAddSelected(){
+  document.querySelectorAll('#ar-artistIds-bulk-result input[data-artist-bulk-id]:checked').forEach(box=>{
+    const row=entityPickerRows('artist').find(r=>String(r.id)===box.dataset.artistBulkId); if(row) entityPickerSelect('artist',String(row.id),artistBulkRowName(row));
+  });
+  artistBulkResult('選択したアーティストを追加しました');
+}
 function entityPickerFilter(entity) {
   const input = document.getElementById('ar-' + entity + 'Ids-search');
   const list = document.getElementById('ar-' + entity + 'Ids-list');
@@ -2611,10 +2702,13 @@ function entityPickerSetValue(entity, value) {
   const input = document.getElementById('ar-' + entity + 'Ids');
   if (!input) return;
   input.value = [...new Set(ids)].join(',');
+  if(entity==='artist') artistBulkClear();
   entityPickerRender(entity);
   if (!entityPickerRows(entity).length) ensureSheetCache(entity).then(() => entityPickerRender(entity));
 }
 document.addEventListener('click', (event) => {
+  const bulk=event.target.closest('[data-artist-bulk]');
+  if(bulk){ const action=bulk.dataset.artistBulk; if(action==='add') ensureSheetCache('artist').then(()=>artistBulkAdd()); else if(action==='scan') ensureSheetCache('artist').then(()=>artistBulkScan()); else if(action==='add-selected') artistBulkAddSelected(); return; }
   const button = event.target.closest('[data-picker-entity][data-id]');
   if (button) entityPickerSelect(button.dataset.pickerEntity, button.dataset.id, button.dataset.name);
   const remove = event.target.closest('[data-picker-remove]');
@@ -9327,7 +9421,7 @@ function resetForm(section){
   if(section==='festival'){document.getElementById('f-type').value='festival';document.querySelectorAll('#f-genre .chip').forEach(c=>c.classList.remove('selected'));document.querySelectorAll('#f-gradientPresets .gradient-swatch').forEach(s=>s.classList.remove('selected'));lineups.f=[];renderLineupTags('f');editions.length=0;editionsProvisionalSnapshot=new Map();renderEditions();document.getElementById('lineup-fetch-status').style.display='none';document.getElementById('gradient-preview').style.display='none';document.getElementById('bulk-lineup-wrap').style.display='none'}
   if(section==='festival') { setFestivalDateEditingMode(false); setSoundGalleryAvailability('festival',false); }
   if(section==='event'){lineups.e=[];renderLineupTags('e')}
-  if(section==='article'){document.getElementById('ar-category').value='REPORT';document.getElementById('ar-featured').value='false';document.getElementById('ar-status').value='draft';document.getElementById('ar-author').value='TECHNO JAPAN 編集部';entityPickerRender('artist');entityPickerRender('venue');setArticleBody('')}
+  if(section==='article'){document.getElementById('ar-category').value='REPORT';document.getElementById('ar-featured').value='false';document.getElementById('ar-status').value='draft';document.getElementById('ar-author').value='TECHNO JAPAN 編集部';entityPickerRender('artist');entityPickerRender('venue');artistBulkClear();setArticleBody('')}
   // Publishing fields をクリア（author以外）
   if(section !== 'author') clearPubFields(section);
   // author には出力ボックスが無い（無い場合に落ちると保存フローが途中で死ぬ）

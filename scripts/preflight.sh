@@ -190,6 +190,7 @@ run "CMS SOUND / GALLERY"                node scripts/check_cms_sound_gallery.mj
 run "CMSの削除の連鎖"                    node scripts/check_cms_delete.mjs
 run "CMS ジャンルの往復"                 node scripts/check_cms_genre_roundtrip.mjs
 run "著者の候補表示"                    node scripts/check_cms_authors.mjs
+run "CMS 関連アーティストの一括入力"     node scripts/check_cms_artist_bulk.mjs
 run "認証切れの自動復帰"                node scripts/check_cms_auth_retry.mjs
 run "LINEUP の入力"                     node scripts/check_cms_lineup.mjs
 run "座標の取得"                        node scripts/check_cms_geocode.mjs
