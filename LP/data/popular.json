@@ -1,23 +1,23 @@
 {
-  "generatedAt": "2026-11-30T00:30:47.385Z",
+  "generatedAt": "2026-12-01T08:37:26.026Z",
   "days": 30,
   "source": "ga4",
   "items": [
     {
       "id": "japan-festival-2026-october",
-      "views": 244
+      "views": 242
     },
     {
       "id": "japan-festival-2026-november",
-      "views": 165
+      "views": 158
     },
     {
       "id": "mutek-jp-2026-info",
-      "views": 127
+      "views": 128
     },
     {
       "id": "dei-fest-2026-info",
-      "views": 65
+      "views": 79
     },
     {
       "id": "resonance-2026-info",
@@ -25,15 +25,15 @@
     },
     {
       "id": "labyrinth-2026-info",
-      "views": 57
+      "views": 55
     },
     {
       "id": "denki-bodhisattva-2026-info",
-      "views": 51
+      "views": 46
     },
     {
       "id": "topia-2026-info",
-      "views": 46
+      "views": 41
     },
     {
       "id": "asia-music-event-2026-news",
@@ -44,19 +44,19 @@
       "views": 24
     },
     {
-      "id": "intergalactic-2026-info",
-      "views": 21
-    },
-    {
-      "id": "sawagi-festival-2026-info",
+      "id": "feature-yuta",
       "views": 20
     },
     {
-      "id": "feature-yuta",
+      "id": "forest-sound-camp-info",
+      "views": 20
+    },
+    {
+      "id": "intergalactic-2026-info",
       "views": 19
     },
     {
-      "id": "forest-sound-camp-info",
+      "id": "sawagi-festival-2026-info",
       "views": 19
     },
     {
@@ -72,11 +72,11 @@
       "views": 11
     },
     {
-      "id": "treak-2026-info",
-      "views": 10
+      "id": "japan-festival-2026-september",
+      "views": 8
     },
     {
-      "id": "japan-festival-2026-september",
+      "id": "treak-2026-info",
       "views": 8
     },
     {
@@ -96,15 +96,15 @@
       "views": 3
     },
     {
+      "id": "synapse-2026-info",
+      "views": 3
+    },
+    {
       "id": "transcendence-2025-report",
       "views": 3
     },
     {
       "id": "bondisco-2026-info",
-      "views": 2
-    },
-    {
-      "id": "synapse-2026-info",
       "views": 2
     }
   ]

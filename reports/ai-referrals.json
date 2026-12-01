@@ -1,27 +1,27 @@
 {
-  "generatedAt": "2026-11-30T00:30:49.722Z",
+  "generatedAt": "2026-12-01T08:37:28.135Z",
   "propertyId": "535755449",
   "periods": {
     "current": {
-      "startDate": "2026-11-03",
-      "endDate": "2026-11-30",
+      "startDate": "2026-11-04",
+      "endDate": "2026-12-01",
       "label": "直近28日"
     },
     "previous": {
-      "startDate": "2026-10-06",
-      "endDate": "2026-11-02",
+      "startDate": "2026-10-07",
+      "endDate": "2026-11-03",
       "label": "前の28日"
     }
   },
   "current": {
-    "sessions": 109,
-    "totalUsers": 106,
-    "share": 0.03645484949832776,
+    "sessions": 108,
+    "totalUsers": 105,
+    "share": 0.03574975173783516,
     "bySource": [
       {
         "source": "chatgpt.com",
-        "sessions": 102,
-        "totalUsers": 99
+        "sessions": 101,
+        "totalUsers": 98
       },
       {
         "source": "gemini.google.com",
@@ -121,18 +121,18 @@
         "totalUsers": 2
       },
       {
-        "landingPage": "/en/festivals/lost-find.html",
+        "landingPage": "/en/articles/transcendence-2025-report.html",
         "sessions": 2,
         "totalUsers": 2
       },
       {
-        "landingPage": "(not set)",
-        "sessions": 1,
-        "totalUsers": 1
+        "landingPage": "/en/festivals/lost-find.html",
+        "sessions": 2,
+        "totalUsers": 2
       }
     ],
-    "allSessions": 2990,
-    "allTotalUsers": 2375
+    "allSessions": 3021,
+    "allTotalUsers": 2410
   },
   "previous": {
     "sessions": 0,
