@@ -37,29 +37,39 @@ let browser;
 let ws;
 let profileDir;
 let cdpId = 0;
-function cdp(method, params = {}) {
+function cdp(method, params = {}, timeoutMs = 20000) {
   const id = ++cdpId;
-  ws.send(JSON.stringify({ id, method, params }));
   return new Promise((resolve, reject) => {
-    const timer = setTimeout(() => reject(new Error(`CDP timeout: ${method}`)), 20000);
+    const timer = setTimeout(() => {
+      ws.removeEventListener('message', onMessage);
+      reject(new Error(`CDP timeout: ${method}`));
+    }, timeoutMs);
     const onMessage = (event) => {
-      const message = JSON.parse(event.data);
+      let message;
+      try { message = JSON.parse(event.data); } catch (error) {
+        clearTimeout(timer); ws.removeEventListener('message', onMessage); reject(error); return;
+      }
       if (message.id !== id) return;
       clearTimeout(timer); ws.removeEventListener('message', onMessage);
       if (message.error) reject(new Error(JSON.stringify(message.error))); else resolve(message.result);
     };
     ws.addEventListener('message', onMessage);
+    ws.send(JSON.stringify({ id, method, params }));
   });
 }
-async function evaluate(expression) {
-  const result = await cdp('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true });
+async function evaluate(expression, timeoutMs = 20000) {
+  const result = await cdp('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true }, timeoutMs);
   if (result.exceptionDetails) throw new Error(result.exceptionDetails.exception?.description || result.exceptionDetails.text || 'ブラウザ評価に失敗');
   return result.result?.value;
 }
 async function waitFor(expression) {
   const deadline = Date.now() + 20000;
   while (Date.now() < deadline) {
-    if (await evaluate(expression)) return true;
+    try {
+      if (await evaluate(expression, 5000)) return true;
+    } catch {
+      // ページ遷移中の Execution context destroyed 等は次の試行で回復し得る。
+    }
     await delay(100);
   }
   return false;
@@ -101,8 +111,15 @@ try {
   for (const width of [360, 390, 430]) {
     await cdp('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 3, mobile: true });
     for (const file of articleFiles) {
-      await cdp('Page.navigate', { url: `http://127.0.0.1:${port}/articles/${file}` });
-      if (!await waitFor('document.readyState === "complete" && document.fonts.status === "loaded" && !!document.querySelector(".article-body")')) {
+      process.stderr.write(`heading_breaks: ${width}px ${file}\n`);
+      const url = `http://127.0.0.1:${port}/articles/${file}`;
+      await cdp('Page.navigate', { url });
+      let loaded = await waitFor('document.readyState === "complete" && document.fonts.status === "loaded" && !!document.querySelector(".article-body")');
+      if (!loaded) {
+        await cdp('Page.navigate', { url });
+        loaded = await waitFor('document.readyState === "complete" && document.fonts.status === "loaded" && !!document.querySelector(".article-body")');
+      }
+      if (!loaded) {
         failures.push(`${file} ${width}px: 読み込み待ちがタイムアウト`); continue;
       }
       const headings = await evaluate(`(() => {

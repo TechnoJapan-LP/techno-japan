@@ -3,6 +3,9 @@
  * doPost の既存 dispatch に次の1行を追加する:
  *   if (data.action === 'ai_news_draft') return buildResponse(aiNewsDraft(data));
  */
+// 速報下書きは body と body_en（どちらもHTML）・facts を1回で返すため 4000 では途中で切れた（2026-12-01 実例「長すぎて途中で切れました（上限 4000トークン）」）。16000 は翻訳（MAX_TOKENS_TRANSLATE）で実績のある値。上限は枠であり、課金は実際の出力分だけ。
+var MAX_TOKENS_NEWS_DRAFT = 16000;
+
 function aiNewsDraft(data) {
   try {
     data = data || {};
@@ -40,7 +43,7 @@ function aiNewsDraft(data) {
     }) + '\n発表種別: ' + kind + '\n\n出典:\n' + sources.map(function (source, index) {
       return '［' + (index + 1) + '］URL: ' + source.url + '\n本文:\n' + source.text;
     }).join('\n\n');
-    var result = callClaude_(system, user, 4000);
+    var result = callClaude_(system, user, MAX_TOKENS_NEWS_DRAFT);
     if (!result || result.status !== 'ok') return result || { status: 'error', message: 'Claude APIの応答がありません' };
     var raw = String(result.text || '').trim().replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
     var draft;

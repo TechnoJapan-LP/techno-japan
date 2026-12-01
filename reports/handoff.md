@@ -16887,3 +16887,28 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 - 戻し方: Cloudflare DNS で A 4件と www を DNS only に戻す。Configuration Rule「Disable RUM」は消さない。
 - 段階5（1〜2週間後）: GitHub Pages 配信の停止、LP/CNAME と AGENTS.md・監視の「GitHub Pages 前提」記述の見直し。
 
+
+## 2026-12-01 速報下書きの出力上限 4000→16000／見出し折り返し検査の安定化
+
+### 実施
+- ユーザー報告: CMS「速報を作る」で「長すぎて途中で切れました（上限 4000トークン）」。`scripts/gas-update/ai-news-draft.gs` に `MAX_TOKENS_NEWS_DRAFT = 16000`（翻訳と同じ実績値）を置いて使用。
+- 本番 GAS「Techno Japan」コード.gs の同じ2箇所を書き換え（定数の追加・`callClaude_(system, user, MAX_TOKENS_NEWS_DRAFT)`）、保存→既存デプロイ（CMS の GAS_URL と同じ ID）を **v66** に更新。
+- `scripts/check_article_heading_breaks.mjs`: preflight で2回 CDP タイムアウトで落ちたため、待ちの各回に5秒の上限をかけ、遷移中のエラーは再試行扱い、締め切り時は1回だけ再読み込み。判定ロジックは不変。
+
+### コミット
+- このエントリのコミット。
+
+### 検証
+- GAS 実物: `var MAX_TOKENS_NEWS_DRAFT = 16000;` 1件、新しい呼び出し1件、旧 `user, 4000)` 0件、`aiNewsDraft` 重複なしを Monaco 上で確認。v66 デプロイ完了画面を確認。
+- `node scripts/check_gas_sync.mjs` 一致（新定数は指紋対象外）。見出し検査を単体で3回連続成功。
+- 長い出典での実際の生成は**未確認**（ユーザーに CMS で再実行を依頼）。
+
+### 変更したパターン
+- GAS の Claude 呼び出し上限（速報下書きのみ）。
+
+### 未確認の類似パターン
+- 要約系は `MAX_TOKENS_SUMMARY = 4000`、翻訳は 16000。要約で同じ打ち切りは報告なし（確認済み・0件）。
+- 16000 トークン出力時の所要時間（GAS の UrlFetch 待ち）。翻訳で長文実績はあるが、速報で長い出典を入れたときの時間は**未確認**。
+
+### 次の担当への注意・判断待ち
+- CMS 変更なし（Cmd+Shift+R 不要）。GAS を再度触る場合は v66 が基準。
