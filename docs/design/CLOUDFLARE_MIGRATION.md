@@ -113,3 +113,11 @@ Worker は静的アセットの miss のときだけ動き、`/` や `/en/` に�
   - 2026-11-30 お名前.com でネームサーバーを Cloudflare の2つへ変更（ユーザー承認のうえ）。
   - 戻し方: お名前.com のネームサーバーを `dns1〜4.p06.nsone.net` に戻す。Netlify の DNS ゾーンは**消さずに残す**（段階5まで）。
 - 浸透後に確認すること: メール送受信（Google Workspace）・Buttondown の配信と計測・Search Console・GitHub Pages の証明書。
+
+## 段階4 実施記録（2026-12-01）
+- 本番切替済み: apex の A 4件と www の CNAME を Proxied に変更。配信は Cloudflare Worker（`server: cloudflare`）。
+- ゾーン設定: Always Use HTTPS オン / Email Address Obfuscation オフ / Redirect Rule「www → apex 301（クエリ保持）」/ Configuration Rule「Disable RUM」（全リクエスト）。
+  - **RUM（Web Analytics のビーコン）は Proxied にすると自動で HTML に差し込まれ、CSP 違反のエラーになる**ため Configuration Rule で無効化した。消さないこと。
+- SSL/TLS は Automatic（Full）。Universal 証明書は Active（2027-02-28）。オリジン（GitHub）には Worker が届かせないので実質無関係。
+- 未解決: HTML に ETag が付かない（JS/CSS・画像には付く）。workers.dev でも同じなので Workers 静的配信側の挙動とみられる。HTML は毎回取り直し（TOP で約27KB）。
+- 戻し方: DNS の A 4件と www を DNS only に戻す（数秒）。GitHub Pages は段階5まで並行で更新継続。

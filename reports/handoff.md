@@ -16859,3 +16859,31 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 ### 次の担当への注意・判断待ち
 - Netlify の DNS ゾーンは消さない（戻し用）。段階4（Workers にカスタムドメインを付けて本番切替）は、浸透とメール確認の後にユーザー判断で。
 
+## 2026-12-01 Cloudflare 段階4: 本番を Cloudflare 配信へ切替
+
+### 実施
+- `wrangler.jsonc` に `routes: techno-japan.media/*`（709a8b420）。デプロイで `techno-japan.media/* (zone name: techno-japan.media)` を確認。
+- ゾーン設定（ダッシュボード）: Always Use HTTPS オン、Email Address Obfuscation オフ、Redirect Rule www→apex 301（クエリ保持）、Configuration Rule で RUM 無効化。
+- DNS: apex の A 4件と www CNAME を Proxied に変更（ユーザー承認「進めて」2026-12-01）。メール系レコードは DNS only のまま。
+
+### コミット
+- 709a8b420（ルート）、このエントリのコミット。
+
+### 検証
+- 切替前に Cloudflare の IP へ直接つなぎ、/・rural.html・data.js・sitemap.xml・robots.txt・cms.html の本文が GitHub 本番と同一（ハッシュ一致）。
+- 切替後: 公開 DNS（1.1.1.1・8.8.8.8）が Cloudflare の IP を返す。sitemap 572 URL すべて 200（server: cloudflare）。/en→/en/ 301、http→https 301、www→apex 301（クエリ保持）、/nope 404。
+- headless Chrome（Cloudflare IP に固定）: PC で TOP・map・festivals・EN rural・JA rural・記事、スマホ 390px で TOP・rural・EN TOP。失敗リソース0・壊れ画像0・横はみ出し0・SW 有効・コンソールエラー0。地図は CARTO（本番キー）で描画。
+- 発見と対処: Proxied にすると Cloudflare の RUM ビーコンが HTML に自動挿入され CSP 違反のエラーが全ページで出た → Configuration Rule で無効化し、再確認でエラー0。
+
+### 変更したパターン
+- 本番の配信元（GitHub Pages → Cloudflare Workers）。URL・内容は不変。
+
+### 未確認の類似パターン
+- CMS のログインと Publish（ログインにパスワードが要るため**未確認**。手元 Chrome の DNS キャッシュが切れた後にユーザーと確認）。
+- Search Console・GA4 の数日間の推移（**未確認**、数日見る）。
+- HTML の ETag が付かない件（原因未特定）。
+
+### 次の担当への注意・判断待ち
+- 戻し方: Cloudflare DNS で A 4件と www を DNS only に戻す。Configuration Rule「Disable RUM」は消さない。
+- 段階5（1〜2週間後）: GitHub Pages 配信の停止、LP/CNAME と AGENTS.md・監視の「GitHub Pages 前提」記述の見直し。
+
