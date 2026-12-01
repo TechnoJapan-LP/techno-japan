@@ -2,6 +2,9 @@
   "name": "techno-japan",
   "compatibility_date": "2025-06-01",
   "main": "cloudflare/worker.js",
+  "workers_dev": true,
+  // DNS レコードを Proxied にしたときだけルートが有効になるため、DNS の切り替えだけで本番切替・切り戻しができる。
+  "routes": [{ "pattern": "techno-japan.media/*", "zone_name": "techno-japan.media" }],
   "assets": {
     "directory": "./LP",
     "binding": "ASSETS",

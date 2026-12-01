@@ -91,16 +91,17 @@ Worker は静的アセットの miss のときだけ動き、`/` や `/en/` に�
 - 浸透後、メールの送受信（Google Workspace・Buttondown）、Search Console の所有権確認を確かめる。
 
 ### 段階4: 切り替え
-- Workers にカスタムドメイン `techno-japan.media` と `www` を付ける（A / CNAME が Cloudflare に置き換わる）。
-- 直後に段階2の確認を本番ドメインで再実施。地図（CARTO）が本番キーで出ること。
-- Search Console・GA で異常がないかを数日見る。
+1. `wrangler.jsonc` の `routes` をデプロイする。この時点では DNS が DNS only なので、配信には影響しない。
+2. ゾーン設定を変更する。SSL/TLS を **Full (strict)**、**Always Use HTTPS** をオン、**Email Address Obfuscation** をオフ（HTML の ETag が消えるため）にする。Redirect Rule で `www` から apex へ 301 リダイレクトする（パス・クエリを保持）。
+3. apex の A レコード4件と `www` の CNAME を **Proxied** に切り替える。
+4. 段階2の確認を本番ドメインで再実施する。地図（CARTO）が本番キーで出ること、Search Console・GA に異常がないことも確認する。
 
 ### 段階5: 片付け（1〜2 週間後）
 - GitHub Pages への配信手順を外す。`LP/CNAME` を外すか残すか判断。
 - AGENTS.md・監視（production-sync-watchdog 等）の「GitHub Pages」前提の記述を直す。
 
 ## 戻し方
-- 段階4の後に問題が出たら、Workers のカスタムドメインを外し、A レコードを GitHub（185.199.108〜111.153）・`www` の CNAME を `technojapan-lp.github.io` に戻す。GitHub Pages は段階5まで並行で更新され続けているので、中身は最新のまま。
+- 段階4の後に問題が出たら、apex の A レコード4件と `www` の CNAME を **DNS only** に戻す。数秒で切り戻せ、コミットは不要。GitHub Pages は段階5まで並行で更新され続けているので、中身は最新のまま。
 
 ## 進み具合（2026-11-30）
 - 段階0〜2: 完了。`_headers` 導入済み。再訪時の HTML は「毎回確認」のまま（ユーザー判断 2026-11-30）。
