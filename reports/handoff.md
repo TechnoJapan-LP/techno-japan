@@ -16998,3 +16998,35 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 
 ### 次の担当への注意・判断待ち
 - 予約時刻の直前に Publish Now した場合、次の自動起動（1時間おき）まで最大約1時間遅れる。時刻ちょうどに出したいときは時刻後に Publish pipeline を手動起動する。
+
+## 2026-12-03 予約記事の公開後 status 自動切替
+
+### 実施
+- `scripts/gas-update/scheduled-publish-trigger.gs` に `markLiveScheduledArticlesPublished()` を追加。ARTICLES の scheduled かつ期限到来の記事について、本番記事ページが HTTP 200 の場合だけ status セルを `published` に変更する。LockService、日時パース、ページfetch上限20件、キャッシュ消去、dispatch継続処理を実装。
+- `scripts/check_gas_scheduled_status.mjs` を追加し、`scripts/preflight.sh` のGAS節へ登録。
+- `LP/cms.html` の Scheduled 説明に、公開後およそ1時間以内に Published へ変わる旨を追記。`cms.js` は変更なし。
+
+### コミット
+- このエントリのコミット。
+
+### 検証
+- 本番 GAS「Techno Japan」の scheduled-publish-trigger.gs を貼り替え（変更前の実物 2970 字＝リポジトリ旧版と一致を確認）→ 保存。時間主導トリガーは保存済みコードで動くため再デプロイ不要（doPost 経路は不変）。
+- エディタから `markLiveScheduledArticlesPublished` を1回実行（2026-12-03 0:41 JST）: resonance-2026-info と rdc-2027-lineup（どちらも公開済み・scheduled のまま）を published に切替。権限ダイアログなし。
+- get_sheet（キャッシュ経由）で読み直し: 2件とも status=published、publishAt・image・title・body(4528/5337字)・body_en・artistIds は保持、scheduled 残り0件。キャッシュ消去も効いている。
+- `node scripts/check_gas_scheduled_status.mjs` 成功。
+- `node scripts/check_gas_sync.mjs` 成功。
+- `python3 scripts/check_asset_versions.py` 成功。cms.html の変更は `?v` 対象アセットに該当せず、追加更新不要。
+- data.js 側は次の Publish Now まで status scheduled のまま（公開条件上は同じく公開扱いで実害なし）。
+
+### 変更したパターン
+- `scheduled`、期限到来、記事ページHTTP 200の予約記事を、statusセルだけ `published` にする自動切替。
+- GASの予約公開トリガー先頭での自動切替呼び出し。
+- CMSのScheduled説明文。
+
+### 未確認の類似パターン
+- 確認済み・0件: `draft` / `published`、未来日時、HTTP 404、不正ID、不正日時、Date型、大文字ヘッダ、ロック取得失敗、workflow起動継続、20件fetch上限。
+- 実GAS環境のシート列・権限・本番ページfetch: 上の手動実行で確認済み。
+- CMS でその記事を Scheduled のまま開いて保存し直すと scheduled に戻る（次の見回りでまた published になる）。
+
+### 次の担当への注意・判断待ち
+- 貼り替え済み。このファイルは check_gas_sync の指紋対象外。CMS は説明文のみ変更（Cmd+Shift+R で反映）。

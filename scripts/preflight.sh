@@ -197,6 +197,7 @@ run "座標の取得"                        node scripts/check_cms_geocode.mjs
 run "AI が本文を読む前に確定させる"     node scripts/check_cms_ai_body.mjs
 run "Publish 前の関門"                  node scripts/check_cms_publish_guard.mjs
 run "GAS VENUES列パッチ"                 node scripts/check_gas_venue_columns.mjs
+run "予約記事の自動 published 切替"        node scripts/check_gas_scheduled_status.mjs
 run "データの取得経路"                  node scripts/check_cms_fetch_path.mjs
 run "プレビューが実ページと同じ枠"    node scripts/check_cms_preview_frame.mjs
 run "CMSアーティスト本番表示プレビュー" node scripts/check_cms_artist_preview.mjs
