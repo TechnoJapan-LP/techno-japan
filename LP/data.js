@@ -4919,7 +4919,7 @@ const ARTICLES = [
     artistIds: ["lisa-mizuno","yuta","zundoko-disco"],
     readTime: 2,
     tags: ["saitama","kawaguchi","techno","wellness","festival"],
-    status: "scheduled",
+    status: "published",
   },
   {
     id: "dei-fest-2026-info",
@@ -4954,6 +4954,6 @@ const ARTICLES = [
     festivalId: "rainbow-disco-club",
     artistIds: ["antal","ben-ufo","chaos-in-the-cbd","craig-richards","dj-masda","dj-nobu","foodman","jeff-mills","jyoty","kikiorix","palms-trax","sofia-kourtesis"],
     readTime: 3,
-    status: "scheduled",
+    status: "published",
   },
 ];
