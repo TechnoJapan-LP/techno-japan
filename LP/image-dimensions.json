@@ -955,6 +955,34 @@
     1920,
     1280
   ],
+  "images/articles/nippachi-2026-info-1796225633375.webp": [
+    1920,
+    808
+  ],
+  "images/articles/nippachi-2026-info-1796225737232.webp": [
+    1000,
+    450
+  ],
+  "images/articles/nippachi-2026-info-1796225772490.webp": [
+    1920,
+    1280
+  ],
+  "images/articles/nippachi-2026-info-1796225850303.webp": [
+    1000,
+    450
+  ],
+  "images/articles/nippachi-2026-info-1796225901300.webp": [
+    1920,
+    1280
+  ],
+  "images/articles/nippachi-2026-info-1796225950131.webp": [
+    1920,
+    1280
+  ],
+  "images/articles/nippachi-2026-info.webp": [
+    1920,
+    808
+  ],
   "images/articles/odyssey-2026-info-1790266341935.webp": [
     1920,
     1090
@@ -1255,9 +1283,49 @@
     1920,
     1279
   ],
+  "images/articles/rdc-2027-lineup-body01-cb668c55.webp": [
+    1920,
+    1280
+  ],
+  "images/articles/rdc-2027-lineup-body02-2bb8d5df.webp": [
+    1280,
+    1920
+  ],
+  "images/articles/rdc-2027-lineup-body03-51da7d1c.webp": [
+    1080,
+    1561
+  ],
+  "images/articles/rdc-2027-lineup-body04-33adddd8.webp": [
+    1280,
+    1920
+  ],
+  "images/articles/rdc-2027-lineup-body05-5de901f6.webp": [
+    1920,
+    1517
+  ],
+  "images/articles/rdc-2027-lineup-body06-674537cf.webp": [
+    1280,
+    1920
+  ],
+  "images/articles/rdc-2027-lineup-body07-3973ef8e.webp": [
+    1170,
+    1534
+  ],
+  "images/articles/rdc-2027-lineup-body08-5331ad42.webp": [
+    1920,
+    1280
+  ],
+  "images/articles/rdc-2027-lineup-body09-bed4f52e.webp": [
+    1536,
+    1920
+  ],
+  "images/articles/rdc-2027-lineup-body10-6d25aaa2.webp": [
+    1920,
+    1279
+  ],
   "images/articles/rdc-2027-lineup.webp": [
-    1600,
-    900
+    1920,
+    1080
   ],
   "images/articles/rebirth-2026-info-1788970380558.webp": [
     1920,
@@ -5611,6 +5679,118 @@
     1440,
     960
   ],
+  "images/derivatives/card/articles/nippachi-2026-info--2fdf7699-lg.webp": [
+    960,
+    404
+  ],
+  "images/derivatives/card/articles/nippachi-2026-info--2fdf7699-md.webp": [
+    720,
+    303
+  ],
+  "images/derivatives/card/articles/nippachi-2026-info--2fdf7699-sm.webp": [
+    480,
+    202
+  ],
+  "images/derivatives/card/articles/nippachi-2026-info--2fdf7699-xs.webp": [
+    240,
+    101
+  ],
+  "images/derivatives/card/articles/nippachi-2026-info-1796225633375--2fdf7699-lg.webp": [
+    960,
+    404
+  ],
+  "images/derivatives/card/articles/nippachi-2026-info-1796225633375--2fdf7699-md.webp": [
+    720,
+    303
+  ],
+  "images/derivatives/card/articles/nippachi-2026-info-1796225633375--2fdf7699-sm.webp": [
+    480,
+    202
+  ],
+  "images/derivatives/card/articles/nippachi-2026-info-1796225633375--2fdf7699-xs.webp": [
+    240,
+    101
+  ],
+  "images/derivatives/card/articles/nippachi-2026-info-1796225737232--ca151b96-lg.webp": [
+    960,
+    432
+  ],
+  "images/derivatives/card/articles/nippachi-2026-info-1796225737232--ca151b96-md.webp": [
+    720,
+    324
+  ],
+  "images/derivatives/card/articles/nippachi-2026-info-1796225737232--ca151b96-sm.webp": [
+    480,
+    216
+  ],
+  "images/derivatives/card/articles/nippachi-2026-info-1796225737232--ca151b96-xs.webp": [
+    240,
+    108
+  ],
+  "images/derivatives/card/articles/nippachi-2026-info-1796225772490--18d1c4ce-lg.webp": [
+    960,
+    640
+  ],
+  "images/derivatives/card/articles/nippachi-2026-info-1796225772490--18d1c4ce-md.webp": [
+    720,
+    480
+  ],
+  "images/derivatives/card/articles/nippachi-2026-info-1796225772490--18d1c4ce-sm.webp": [
+    480,
+    320
+  ],
+  "images/derivatives/card/articles/nippachi-2026-info-1796225772490--18d1c4ce-xs.webp": [
+    240,
+    160
+  ],
+  "images/derivatives/card/articles/nippachi-2026-info-1796225850303--ca151b96-lg.webp": [
+    960,
+    432
+  ],
+  "images/derivatives/card/articles/nippachi-2026-info-1796225850303--ca151b96-md.webp": [
+    720,
+    324
+  ],
+  "images/derivatives/card/articles/nippachi-2026-info-1796225850303--ca151b96-sm.webp": [
+    480,
+    216
+  ],
+  "images/derivatives/card/articles/nippachi-2026-info-1796225850303--ca151b96-xs.webp": [
+    240,
+    108
+  ],
+  "images/derivatives/card/articles/nippachi-2026-info-1796225901300--b4a04a2d-lg.webp": [
+    960,
+    640
+  ],
+  "images/derivatives/card/articles/nippachi-2026-info-1796225901300--b4a04a2d-md.webp": [
+    720,
+    480
+  ],
+  "images/derivatives/card/articles/nippachi-2026-info-1796225901300--b4a04a2d-sm.webp": [
+    480,
+    320
+  ],
+  "images/derivatives/card/articles/nippachi-2026-info-1796225901300--b4a04a2d-xs.webp": [
+    240,
+    160
+  ],
+  "images/derivatives/card/articles/nippachi-2026-info-1796225950131--b9043445-lg.webp": [
+    960,
+    640
+  ],
+  "images/derivatives/card/articles/nippachi-2026-info-1796225950131--b9043445-md.webp": [
+    720,
+    480
+  ],
+  "images/derivatives/card/articles/nippachi-2026-info-1796225950131--b9043445-sm.webp": [
+    480,
+    320
+  ],
+  "images/derivatives/card/articles/nippachi-2026-info-1796225950131--b9043445-xs.webp": [
+    240,
+    160
+  ],
   "images/derivatives/card/articles/odyssey-2026-info--43b18a8d-fourThree-center.webp": [
     1200,
     900
@@ -6567,41 +6747,41 @@
     1440,
     1864
   ],
-  "images/derivatives/card/articles/rdc-2027-lineup--38462c1a-fourThree-center.webp": [
+  "images/derivatives/card/articles/rdc-2027-lineup--724a43f4-fourThree-center.webp": [
     1200,
     900
   ],
-  "images/derivatives/card/articles/rdc-2027-lineup--38462c1a-lg.webp": [
+  "images/derivatives/card/articles/rdc-2027-lineup--724a43f4-lg.webp": [
     960,
     540
   ],
-  "images/derivatives/card/articles/rdc-2027-lineup--38462c1a-md.webp": [
+  "images/derivatives/card/articles/rdc-2027-lineup--724a43f4-md.webp": [
     720,
     405
   ],
-  "images/derivatives/card/articles/rdc-2027-lineup--38462c1a-sm.webp": [
+  "images/derivatives/card/articles/rdc-2027-lineup--724a43f4-sm.webp": [
     480,
     270
   ],
-  "images/derivatives/card/articles/rdc-2027-lineup--38462c1a-square-center.webp": [
+  "images/derivatives/card/articles/rdc-2027-lineup--724a43f4-square-center.webp": [
     1200,
     1200
   ],
-  "images/derivatives/card/articles/rdc-2027-lineup--38462c1a-wide-center.webp": [
+  "images/derivatives/card/articles/rdc-2027-lineup--724a43f4-wide-center.webp": [
     1200,
     675
   ],
-  "images/derivatives/card/articles/rdc-2027-lineup--38462c1a-xl.webp": [
+  "images/derivatives/card/articles/rdc-2027-lineup--724a43f4-xl.webp": [
     1440,
     810
   ],
-  "images/derivatives/card/articles/rdc-2027-lineup--38462c1a-xs.webp": [
+  "images/derivatives/card/articles/rdc-2027-lineup--724a43f4-xs.webp": [
     240,
     135
   ],
-  "images/derivatives/card/articles/rdc-2027-lineup--38462c1a-xxl.webp": [
-    1600,
-    900
+  "images/derivatives/card/articles/rdc-2027-lineup--724a43f4-xxl.webp": [
+    1920,
+    1080
   ],
   "images/derivatives/card/articles/rdc-2027-lineup-1796132667573--4be76d29-lg.webp": [
     960,
@@ -6778,6 +6958,98 @@
   "images/derivatives/card/articles/rdc-2027-lineup-1796210951751--164bba06-xs.webp": [
     240,
     160
+  ],
+  "images/derivatives/card/articles/rdc-2027-lineup-body01-cb668c55--22f5ebf0-body-lg.webp": [
+    1200,
+    800
+  ],
+  "images/derivatives/card/articles/rdc-2027-lineup-body01-cb668c55--22f5ebf0-body-md.webp": [
+    800,
+    533
+  ],
+  "images/derivatives/card/articles/rdc-2027-lineup-body01-cb668c55--22f5ebf0-body-xl.webp": [
+    1440,
+    960
+  ],
+  "images/derivatives/card/articles/rdc-2027-lineup-body02-2bb8d5df--a126b9a2-body-lg.webp": [
+    1200,
+    1800
+  ],
+  "images/derivatives/card/articles/rdc-2027-lineup-body02-2bb8d5df--a126b9a2-body-md.webp": [
+    800,
+    1200
+  ],
+  "images/derivatives/card/articles/rdc-2027-lineup-body03-51da7d1c--d65aeb1b-body-md.webp": [
+    800,
+    1156
+  ],
+  "images/derivatives/card/articles/rdc-2027-lineup-body04-33adddd8--e2b493be-body-lg.webp": [
+    1200,
+    1800
+  ],
+  "images/derivatives/card/articles/rdc-2027-lineup-body04-33adddd8--e2b493be-body-md.webp": [
+    800,
+    1200
+  ],
+  "images/derivatives/card/articles/rdc-2027-lineup-body05-5de901f6--a3c53e2f-body-lg.webp": [
+    1200,
+    948
+  ],
+  "images/derivatives/card/articles/rdc-2027-lineup-body05-5de901f6--a3c53e2f-body-md.webp": [
+    800,
+    632
+  ],
+  "images/derivatives/card/articles/rdc-2027-lineup-body05-5de901f6--a3c53e2f-body-xl.webp": [
+    1440,
+    1138
+  ],
+  "images/derivatives/card/articles/rdc-2027-lineup-body06-674537cf--e04b4661-body-lg.webp": [
+    1200,
+    1800
+  ],
+  "images/derivatives/card/articles/rdc-2027-lineup-body06-674537cf--e04b4661-body-md.webp": [
+    800,
+    1200
+  ],
+  "images/derivatives/card/articles/rdc-2027-lineup-body07-3973ef8e--1e5b6816-body-md.webp": [
+    800,
+    1049
+  ],
+  "images/derivatives/card/articles/rdc-2027-lineup-body08-5331ad42--9155d078-body-lg.webp": [
+    1200,
+    800
+  ],
+  "images/derivatives/card/articles/rdc-2027-lineup-body08-5331ad42--9155d078-body-md.webp": [
+    800,
+    533
+  ],
+  "images/derivatives/card/articles/rdc-2027-lineup-body08-5331ad42--9155d078-body-xl.webp": [
+    1440,
+    960
+  ],
+  "images/derivatives/card/articles/rdc-2027-lineup-body09-bed4f52e--30de6227-body-lg.webp": [
+    1200,
+    1500
+  ],
+  "images/derivatives/card/articles/rdc-2027-lineup-body09-bed4f52e--30de6227-body-md.webp": [
+    800,
+    1000
+  ],
+  "images/derivatives/card/articles/rdc-2027-lineup-body09-bed4f52e--30de6227-body-xl.webp": [
+    1440,
+    1800
+  ],
+  "images/derivatives/card/articles/rdc-2027-lineup-body10-6d25aaa2--a9ae925d-body-lg.webp": [
+    1200,
+    799
+  ],
+  "images/derivatives/card/articles/rdc-2027-lineup-body10-6d25aaa2--a9ae925d-body-md.webp": [
+    800,
+    533
+  ],
+  "images/derivatives/card/articles/rdc-2027-lineup-body10-6d25aaa2--a9ae925d-body-xl.webp": [
+    1440,
+    959
   ],
   "images/derivatives/card/articles/rebirth-2026-info--0b888378-fourThree-center.webp": [
     1200,
