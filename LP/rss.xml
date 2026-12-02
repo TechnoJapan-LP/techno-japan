@@ -5,8 +5,8 @@
     <link>https://techno-japan.media</link>
     <description>Japan&apos;s underground techno and house music media platform.</description>
     <language>ja-JP</language>
-    <lastBuildDate>Sat, 28 Nov 2026 20:20:44 +0900</lastBuildDate>
-    <!-- items-hash: 18d2fd130a7380d8a77d16deda21f5d2826e36a7098c0d0befa3416366ba39c7 -->
+    <lastBuildDate>Wed, 02 Dec 2026 22:08:52 +0900</lastBuildDate>
+    <!-- items-hash: 8e6dbf0c46d9e674c43116ecb3eef3d463bfc26825ea1a1ae14d1b65b62d056f -->
     <atom:link href="https://techno-japan.media/rss.xml" rel="self" type="application/rss+xml"/>
     <item>
       <title>TAKARAJIMA</title>
@@ -390,6 +390,14 @@
       <guid isPermaLink="true">https://techno-japan.media/articles/dei-fest-2026-info.html</guid>
       <pubDate>Sat, 21 Nov 2026 00:00:00 +0900</pubDate>
       <category>FESTIVAL&amp;RAVE</category>
+      <description></description>
+    </item>
+    <item>
+      <title>Rainbow Disco Club 2027 | Carl Craig、Mad Professorら11組を追加し全22組のフルラインナップ発表</title>
+      <link>https://techno-japan.media/articles/rdc-2027-lineup.html</link>
+      <guid isPermaLink="true">https://techno-japan.media/articles/rdc-2027-lineup.html</guid>
+      <pubDate>Wed, 02 Dec 2026 22:00:00 +0900</pubDate>
+      <category>NEWS</category>
       <description></description>
     </item>
   </channel>
