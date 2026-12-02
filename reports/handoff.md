@@ -16975,3 +16975,26 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 
 ### 次の担当への注意・判断待ち
 - CMS変更のため、実ブラウザ確認時は `cms.html?cb=<乱数>` または Cmd+Shift+R を使用する。確認後に、Save Changes →「画像を今すぐ同期」まで実行する。
+
+## 2026-12-02 予約記事 rdc-2027-lineup（22:00）の公開確認
+
+### 実施
+- ユーザー依頼「22時の予約投稿を無事投稿できるように」。21:30 時点でシートは status=scheduled・publishAt=2026-12-02T22:00:00+09:00 だったが、Publish Now 未実行で data.js に入っていなかった（最終 publish は 11/27）。ユーザーに Publish Now を依頼（21:53）。
+- 22時直前の publish では非公開のまま登録されるため、Claude が 21:59:39 に Publish pipeline を手動起動（生成時点で 22:00 を過ぎていた）。
+
+### コミット
+- データ: becb3377e（cms: publish data.js、ユーザー操作）。このエントリのコミット。
+
+### 検証
+- data.js: status scheduled / publishAt 22:00 / image images/articles/rdc-2027-lineup.webp / artistIds 12件。
+- 22:09 本番: `/articles/rdc-2027-lineup.html` 200、`/en/articles/…` 200、TOP 画像 200、news.html・index.html・rss.xml・sitemap.xml に掲載。Chrome で記事ページを開き、ヒーロー画像表示（1440px 派生）、壊れ画像 0/30、アーティストリンクあり。
+- push 由来の「Deploy LP to GitHub Pages」の failure 2件は、中身のジョブが skipped（Publish と重なった並行制御）で実害なし。
+
+### 変更したパターン
+- なし（運用のみ）。
+
+### 未確認の類似パターン
+- 予約は「Scheduled で保存→Publish Now」が必須という点が利用者に伝わりにくい。CMS で Scheduled 保存時に「Publish Now も押してください」を出すかは判断待ち（確認済み・未対応）。
+
+### 次の担当への注意・判断待ち
+- 予約時刻の直前に Publish Now した場合、次の自動起動（1時間おき）まで最大約1時間遅れる。時刻ちょうどに出したいときは時刻後に Publish pipeline を手動起動する。
