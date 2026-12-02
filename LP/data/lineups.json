@@ -1,6 +1,6 @@
 {
-  "_generatedAt": "2026-11-27T05:38:24.221Z",
-  "count": 1623,
+  "_generatedAt": "2026-12-02T08:52:13.673Z",
+  "count": 1634,
   "items": [
     {
       "EDITION_ID": "waifu-2026",
@@ -191,7 +191,7 @@
     {
       "EDITION_ID": "rainbow-disco-club-2026",
       "ARTIST_ID": "gonno",
-      "ACT_LABEL": "GONNO",
+      "ACT_LABEL": "Gonno",
       "SET_TYPE": "dj",
       "SORT": "9"
     },
@@ -8469,57 +8469,63 @@
     },
     {
       "EDITION_ID": "rainbow-disco-club-2027",
-      "ARTIST_ID": "chaos-in-the-cbd",
+      "ARTIST_ID": "carl-craig",
+      "ACT_LABEL": "Carl Craig",
       "SET_TYPE": "dj",
       "SORT": "3"
     },
     {
       "EDITION_ID": "rainbow-disco-club-2027",
-      "ARTIST_ID": "craig-richards",
+      "ARTIST_ID": "chaos-in-the-cbd",
+      "ACT_LABEL": "Chaos In The CBD",
       "SET_TYPE": "dj",
       "SORT": "4"
     },
     {
       "EDITION_ID": "rainbow-disco-club-2027",
-      "ACT_LABEL": "Danilo Plessow (MCDE)",
+      "ARTIST_ID": "craig-richards",
+      "ACT_LABEL": "Craig Richards",
       "SET_TYPE": "dj",
       "SORT": "5"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2027",
+      "ACT_LABEL": "Danilo Plessow (MCDE)",
+      "SET_TYPE": "dj",
+      "SORT": "6"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2027",
+      "ARTIST_ID": "dea",
+      "ACT_LABEL": "Dea",
+      "SET_TYPE": "dj",
+      "SORT": "7"
     },
     {
       "EDITION_ID": "rainbow-disco-club-2027",
       "ARTIST_ID": "dj-masda",
       "ACT_LABEL": "DJ Masda",
       "SET_TYPE": "dj",
-      "SORT": "6"
+      "SORT": "8"
     },
     {
       "EDITION_ID": "rainbow-disco-club-2027",
       "ARTIST_ID": "dj-nobu",
       "ACT_LABEL": "DJ Nobu",
       "SET_TYPE": "dj",
-      "SORT": "7"
-    },
-    {
-      "EDITION_ID": "rainbow-disco-club-2027",
-      "ARTIST_ID": "jeff-mills",
-      "SET_TYPE": "dj",
-      "SORT": "8"
-    },
-    {
-      "EDITION_ID": "rainbow-disco-club-2027",
-      "ARTIST_ID": "jyoty",
-      "SET_TYPE": "dj",
       "SORT": "9"
     },
     {
       "EDITION_ID": "rainbow-disco-club-2027",
-      "ARTIST_ID": "palms-trax",
+      "ARTIST_ID": "foodman",
+      "ACT_LABEL": "Foodman",
       "SET_TYPE": "dj",
       "SORT": "10"
     },
     {
       "EDITION_ID": "rainbow-disco-club-2027",
-      "ARTIST_ID": "sofia-kourtesis",
+      "ARTIST_ID": "jeff-mills",
+      "ACT_LABEL": "Jeff Mills",
       "SET_TYPE": "dj",
       "SORT": "11"
     },
@@ -9820,6 +9826,82 @@
       "ACT_LABEL": "?Masashi Kikuchi",
       "SET_TYPE": "dj",
       "SORT": "18"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2027",
+      "ARTIST_ID": "jyoty",
+      "ACT_LABEL": "Jyoty",
+      "SET_TYPE": "dj",
+      "SORT": "12"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2027",
+      "ARTIST_ID": "kenji-takimi",
+      "ACT_LABEL": "Kenji Takimi",
+      "SET_TYPE": "dj",
+      "SORT": "13"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2027",
+      "ARTIST_ID": "kikiorix",
+      "ACT_LABEL": "Kikiorix",
+      "SET_TYPE": "dj",
+      "SORT": "14"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2027",
+      "ARTIST_ID": "kugel",
+      "ACT_LABEL": "Kugel",
+      "SET_TYPE": "dj",
+      "SORT": "15"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2027",
+      "ARTIST_ID": "mad-professor",
+      "ACT_LABEL": "Mad Professor",
+      "SET_TYPE": "dj",
+      "SORT": "16"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2027",
+      "ARTIST_ID": "ntski",
+      "ACT_LABEL": "NTsKi",
+      "SET_TYPE": "dj",
+      "SORT": "17"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2027",
+      "ACT_LABEL": "Ogazón",
+      "SET_TYPE": "dj",
+      "SORT": "18"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2027",
+      "ARTIST_ID": "palms-trax",
+      "ACT_LABEL": "Palms Trax",
+      "SET_TYPE": "dj",
+      "SORT": "19"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2027",
+      "ARTIST_ID": "sofia-kourtesis",
+      "ACT_LABEL": "Sofia Kourtesis",
+      "SET_TYPE": "dj",
+      "SORT": "20"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2027",
+      "ARTIST_ID": "timothy-really-lab",
+      "ACT_LABEL": "Timothy Really Lab.",
+      "SET_TYPE": "dj",
+      "SORT": "21"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2027",
+      "ARTIST_ID": "xiaolin",
+      "ACT_LABEL": "Xiaolin",
+      "SET_TYPE": "dj",
+      "SORT": "22"
     }
   ]
 }
