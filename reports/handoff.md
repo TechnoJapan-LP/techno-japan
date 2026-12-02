@@ -16946,3 +16946,32 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 
 ### 次の担当への注意・判断待ち
 - CMS 変更のためユーザーは Cmd+Shift+R が必要。
+
+## 2026-12-02 速報TOP画像の設定経路修正
+
+### 実施
+- `LP/cms.js`: `useNewsFlashImage()` が生成したWebPを、本文画像用の `uploadArticleImageFile` ではなくTOP画像用の `uploadImage({files:[file],value:''}, 'article', 'ar')` に渡すよう修正。記事ID未入力時の案内、TOP画像設定中の状態表示、プレビューへのスクロールを追加。
+- `LP/cms.html`: ボタン文言を「TOP画像に設定」に変更し、`cms.js?v=228` に更新。
+- `scripts/check_news_flash_helpers.mjs`: VMでWebP File、upload経路、本文挿入経路、ID未入力時を検査。
+
+### コミット
+- このエントリのコミット。
+
+### 検証
+- `node scripts/check_news_flash_helpers.mjs` 成功。
+- `python3 scripts/check_asset_versions.py` 成功（`cms.js → ?v=228` を確認）。
+- 実ブラウザ相当: headless Chrome でローカル配信の cms.html（認証素通し・GAS 模擬、本番データ不使用）、1280px と 390px。canvas に描画→「TOP画像に設定」:
+  - ID 空 → 案内文表示・送信0件。
+  - ID `test-flash-2026` → `upload_image` type `article`・image/webp の送信がちょうど1回、`#ar-image` = `images/articles/test-flash-2026.webp`、`#preview-ar-image` に画像、本文は不変。コンソールエラー0。
+- 本番 CMS での実アップロード→Save→画像同期は**未確認**（ユーザーに依頼）。
+
+### 変更したパターン
+- 速報生成画像の「画像を使う」処理を、記事本文画像アップロードから記事TOP画像アップロードへ変更。
+- CMSボタン文言と `cms.js` のキャッシュバージョン。
+
+### 未確認の類似パターン
+- 通常の「または手動アップロード」および「Image from URL」は変更なし（確認済み・0件）。
+- 本文画像の `uploadArticleImageFile` とカーソル挿入経路は変更なし（今回のVM検査で呼ばれないことを確認）。
+
+### 次の担当への注意・判断待ち
+- CMS変更のため、実ブラウザ確認時は `cms.html?cb=<乱数>` または Cmd+Shift+R を使用する。確認後に、Save Changes →「画像を今すぐ同期」まで実行する。

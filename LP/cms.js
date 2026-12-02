@@ -4488,10 +4488,17 @@ async function generateNewsFlashImage(){
 async function useNewsFlashImage(){
   const canvas=document.getElementById('news-flash-canvas'), error=document.getElementById('news-flash-image-error');
   if (!canvas) return;
+  const id=(document.getElementById('ar-id')?.value || '').trim();
+  if (!id) {
+    if(error) error.textContent='先に記事のID（URL slug）を入れてください。下書きを作ると自動で入ります';
+    return;
+  }
   try {
     const blob=await new Promise((resolve,reject)=>canvas.toBlob(x=>x?resolve(x):reject(new Error('WebP変換に失敗しました')),'image/webp',.9));
     const file=new File([blob],'news-flash-'+Date.now()+'.webp',{type:'image/webp'});
-    uploadArticleImageFile(file);
+    if(error) error.textContent='TOP画像（Image Path）に設定しています。完了したら Save Changes →「画像を今すぐ同期」を押してください';
+    uploadImage({files:[file],value:''},'article','ar');
+    document.getElementById('preview-ar-image')?.scrollIntoView({block:'center'});
   } catch(e) { if(error) error.textContent='画像を使えませんでした: '+e.message; }
 }
 if (typeof window !== 'undefined') {

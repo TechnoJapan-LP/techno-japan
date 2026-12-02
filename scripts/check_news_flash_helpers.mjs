@@ -7,7 +7,27 @@ const source = fs.readFileSync('LP/cms.js', 'utf8');
 const start = source.indexOf('function newsFlashNormalize_');
 const end = source.indexOf('function lineupArtistKey', start);
 assert(start >= 0 && end > start, 'NEWS_FLASH helper block が見つかりません');
-const context = {window: {}, console};
+const calls = {uploadImage: [], uploadArticleImageFile: [], insertImageAtCursor: []};
+const elements = {
+  'news-flash-canvas': {toBlob(callback, type, quality) { callback({type, quality, size: 1}); }},
+  'news-flash-image-error': {textContent: ''},
+  'ar-id': {value: 'news-flash-test'},
+  'preview-ar-image': {scrollIntoView(options) { this.scrollOptions = options; }}
+};
+const context = {
+  window: {},
+  console,
+  File: class FileStub extends Blob {
+    constructor(parts, name, options) { super(parts, options); this.name = name; }
+  },
+  document: {
+    getElementById(id) { return elements[id] || null; },
+    addEventListener() {}
+  },
+  uploadImage(...args) { calls.uploadImage.push(args); },
+  uploadArticleImageFile(...args) { calls.uploadArticleImageFile.push(args); },
+  insertImageAtCursor(...args) { calls.insertImageAtCursor.push(args); }
+};
 vm.createContext(context);
 vm.runInContext(source.slice(start, end), context, {filename: 'LP/cms.js:NEWS_FLASH'});
 const api = context.window.TJNewsFlash;
@@ -28,4 +48,21 @@ assert.equal(api.formatDate('2027-07-16'), '2027.07.16');
 assert.equal(api.formatDate('2026-12-31/2027-01-02'), '2026.12.31 – 2027.01.02');
 assert.equal(api.formatDate(' not-a-date '), 'not-a-date');
 assert.equal(api.formatDate(''), '');
+await context.useNewsFlashImage();
+assert.equal(calls.uploadImage.length, 1);
+assert.equal(calls.uploadImage[0][1], 'article');
+assert.equal(calls.uploadImage[0][2], 'ar');
+assert.equal(calls.uploadImage[0][0].value, '');
+assert.equal(calls.uploadImage[0][0].files.length, 1);
+assert.equal(calls.uploadImage[0][0].files[0].type, 'image/webp');
+assert.equal(calls.uploadArticleImageFile.length, 0);
+assert.equal(calls.insertImageAtCursor.length, 0);
+assert.equal(elements['preview-ar-image'].scrollOptions.block, 'center');
+
+calls.uploadImage.length = 0;
+elements['ar-id'].value = '  ';
+elements['news-flash-image-error'].textContent = '';
+await context.useNewsFlashImage();
+assert.equal(calls.uploadImage.length, 0);
+assert.equal(elements['news-flash-image-error'].textContent, '先に記事のID（URL slug）を入れてください。下書きを作ると自動で入ります');
 console.log('✅ NEWS_FLASH verification helpers');
