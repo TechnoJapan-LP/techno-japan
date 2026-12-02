@@ -1,18 +1,18 @@
 # AI経由の流入
 
-取得日時: 2026-12-01T08:37:28.135Z
+取得日時: 2026-12-02T15:12:18.392Z
 
 | 期間 | AIセッション | 全体セッション | AI割合 |
 |---|---:|---:|---:|
-| 直近28日（2026-11-04〜2026-12-01） | 108 | 3021 | 3.57% |
-| 前の28日（2026-10-07〜2026-11-03） | 0 | 0 | 0.00% |
+| 直近28日（2026-11-06〜2026-12-03） | 108 | 3050 | 3.54% |
+| 前の28日（2026-10-09〜2026-11-05） | 0 | 0 | 0.00% |
 
 ## 直近28日：参照元別
 
 | 参照元 | セッション | ユーザー |
 |---|---:|---:|
-| chatgpt.com | 101 | 98 |
-| gemini.google.com | 7 | 7 |
+| chatgpt.com | 100 | 97 |
+| gemini.google.com | 8 | 8 |
 
 ### 直近28日：ランディングページ上位20
 
@@ -20,8 +20,8 @@
 |---|---:|---:|
 | / | 13 | 13 |
 | /en/articles/topia-2026-info.html | 13 | 13 |
-| /en/festivals/labyrinth.html | 8 | 6 |
-| /en/index.html | 6 | 5 |
+| /en/festivals/labyrinth.html | 7 | 5 |
+| /en/index.html | 7 | 6 |
 | /festivals/raptvana.html | 6 | 6 |
 | /en/articles/denki-bodhisattva-2026-info.html | 5 | 5 |
 | /en/articles/japan-festival-2026-november.html | 4 | 4 |
@@ -34,10 +34,10 @@
 | /articles/feature-yuta.html | 2 | 2 |
 | /articles/japan-festival-2026-november.html | 2 | 2 |
 | /en/ | 2 | 2 |
-| /en/articles/japan-festival-2026-october.html | 2 | 2 |
 | /en/articles/sawagi-festival-2026-info.html | 2 | 2 |
 | /en/articles/transcendence-2025-report.html | 2 | 2 |
 | /en/festivals/lost-find.html | 2 | 2 |
+| (not set) | 1 | 1 |
 
 ## 前の28日：参照元別
 

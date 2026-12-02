@@ -1,32 +1,32 @@
 {
-  "generatedAt": "2026-12-01T08:37:28.135Z",
+  "generatedAt": "2026-12-02T15:12:18.392Z",
   "propertyId": "535755449",
   "periods": {
     "current": {
-      "startDate": "2026-11-04",
-      "endDate": "2026-12-01",
+      "startDate": "2026-11-06",
+      "endDate": "2026-12-03",
       "label": "直近28日"
     },
     "previous": {
-      "startDate": "2026-10-07",
-      "endDate": "2026-11-03",
+      "startDate": "2026-10-09",
+      "endDate": "2026-11-05",
       "label": "前の28日"
     }
   },
   "current": {
     "sessions": 108,
     "totalUsers": 105,
-    "share": 0.03574975173783516,
+    "share": 0.03540983606557377,
     "bySource": [
       {
         "source": "chatgpt.com",
-        "sessions": 101,
-        "totalUsers": 98
+        "sessions": 100,
+        "totalUsers": 97
       },
       {
         "source": "gemini.google.com",
-        "sessions": 7,
-        "totalUsers": 7
+        "sessions": 8,
+        "totalUsers": 8
       }
     ],
     "topLandingPages": [
@@ -42,13 +42,13 @@
       },
       {
         "landingPage": "/en/festivals/labyrinth.html",
-        "sessions": 8,
-        "totalUsers": 6
+        "sessions": 7,
+        "totalUsers": 5
       },
       {
         "landingPage": "/en/index.html",
-        "sessions": 6,
-        "totalUsers": 5
+        "sessions": 7,
+        "totalUsers": 6
       },
       {
         "landingPage": "/festivals/raptvana.html",
@@ -111,11 +111,6 @@
         "totalUsers": 2
       },
       {
-        "landingPage": "/en/articles/japan-festival-2026-october.html",
-        "sessions": 2,
-        "totalUsers": 2
-      },
-      {
         "landingPage": "/en/articles/sawagi-festival-2026-info.html",
         "sessions": 2,
         "totalUsers": 2
@@ -129,10 +124,15 @@
         "landingPage": "/en/festivals/lost-find.html",
         "sessions": 2,
         "totalUsers": 2
+      },
+      {
+        "landingPage": "(not set)",
+        "sessions": 1,
+        "totalUsers": 1
       }
     ],
-    "allSessions": 3021,
-    "allTotalUsers": 2410
+    "allSessions": 3050,
+    "allTotalUsers": 2380
   },
   "previous": {
     "sessions": 0,
