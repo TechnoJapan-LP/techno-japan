@@ -2145,6 +2145,42 @@ const ARTISTS = [
     id: "meitei",
     name: "MEITEI",
   },
+  {
+    id: "carl-craig",
+    name: "Carl Craig",
+  },
+  {
+    id: "dea",
+    name: "Dea",
+  },
+  {
+    id: "kenji-takimi",
+    name: "Kenji Takimi",
+  },
+  {
+    id: "kugel",
+    name: "Kugel",
+  },
+  {
+    id: "mad-professor",
+    name: "Mad Professor",
+  },
+  {
+    id: "ntski",
+    name: "NTsKi",
+  },
+  {
+    id: "timothy-really-lab",
+    name: "Timothy Really Lab.",
+  },
+  {
+    id: "xiaolin",
+    name: "Xiaolin",
+  },
+  {
+    id: "ogazon",
+    name: "Ogazon",
+  },
 ];
 
 const EVENTS = [
@@ -3277,13 +3313,14 @@ const FESTIVALS = [
     genre: ["TECHNO", "HOUSE"],
     desc: "Rainbow Disco Clubは静岡県の東伊豆クロスカントリーコースで開催され、自然の地形をそのまま屋外のダンスフロアへと変えるフェスティバルだ。ハウスとテクノを軸としたプログラムに、日本ならではの美しい田園風景が組み合わさっているのが特徴。こぢんまりとした規模感と、海外勢と国内勢のバランスを丁寧に考え抜いたラインナップで知られている。",
     desc_en: "Rainbow Disco Club takes place at the Higashi-Izu Cross Country Course in Shizuoka, transforming the natural terrain into an outdoor dance floor. The festival combines house and techno programming with Japan's scenic countryside setting. Known for its intimate scale and carefully curated lineup that balances international and domestic acts.",
+    name_en: "Rainbow Disco Club",
     url: "https://www.rainbowdiscoclub.com/",
     ticketUrl: "https://rainbowdiscoclub.zaiko.io/ja/e/rdc2027",
     instagram: "https://www.instagram.com/rainbowdiscoclub/",
-    lineup: ["antal", "ben-ufo", "chaos-in-the-cbd", "craig-richards", "danilo-plessow", "dj-masda", "dj-nobu", "jeff-mills", "jyoty", "palms-trax", "sofia-kourtesis"],
+    lineup: ["antal", "ben-ufo", "chaos-in-the-cbd", "craig-richards", "danilo-plessow", "dj-masda", "dj-nobu", "jeff-mills", "jyoty", "palms-trax", "sofia-kourtesis", "carl-craig", "danilo-plessow", "dea", "foodman", "kenji-takimi", "kikiorix", "kugel", "mad-professor", "ntski", "timothy-really-lab", "xiaolin", "ogazon"],
     editions: [
-      { year: 2026, editionKey: "2026", date: "2026-04-17/2026-04-19", lineup: ["Antal & Hunee", "Ben UFO", "Daphni", "DJ MARIA.", "Dungeoneering (Albino Sound & Daigos)", "Feline", "Floating Points", "Gerd Janson", "Gonno", "HAAi", "Helena Hauff", "Jonathan Kusuma", "Jonny Rock", "Kikiorix", "Mala", "NC4K", "Sisi b2b Ouissam b2b Yamarchy", "Suze Ijó", "Four Tet"] },
-      { year: 2027, editionKey: "2027", date: "2027-04-16/2027-04-18", lineup: ["Antal", "Ben UFO", "Chaos In The CBD", "Craig Richards", "Danilo Plessow (MCDE)", "DJ Masda", "DJ Nobu", "Jeff Mills", "Jyoty", "Palms Trax", "Sofia Kourtesis"] },
+      { year: 2026, editionKey: "2026", date: "2026-04-17/2026-04-19", lineup: ["Antal & Hunee", "Ben UFO", "Daphni", "DJ MARIA.", "Dungeoneering (Albino Sound & Daigos)", "Feline", "Floating Points", "Gerd Janson", "GONNO", "HAAi", "Helena Hauff", "Jonathan Kusuma", "Jonny Rock", "Kikiorix", "Mala", "NC4K", "Sisi b2b Ouissam b2b Yamarchy", "Suze Ijó", "Four Tet"] },
+      { year: 2027, editionKey: "2027", date: "2027-04-16/2027-04-18", lineup: ["Antal", "Ben UFO", "Carl Craig", "Chaos In The CBD", "Craig Richards", "Danilo Plessow (MCDE)", "Dea", "DJ Masda", "DJ Nobu", "Foodman", "Jeff Mills", "Jyoty", "Kenji Takimi", "Kikiorix", "Kugel", "Mad Professor", "NTsKi", "Ogazón", "Palms Trax", "Sofia Kourtesis", "Timothy Really Lab.", "Xiaolin"] },
       { year: 2025, editionKey: "2025", date: "2025-04-18/2025-04-20", lineup: ["Antal", "Chaos In The CBD", "Dita & Gero", "Eris Drew & Octo Octa", "François K.", "Gilles Peterson", "Kikiorix", "Kuniyuki & Xiaolin", "Ouissam", "Palms Trax", "Sisi", "Soichi Terada", "Sound Metaphors DJs", "DJ Nobu b2b Batu", "Fullhouse", "Kode9", "Logic1000", "Verraco", "Woody92"] },
     ],
   },
@@ -4900,5 +4937,23 @@ const ARTICLES = [
     readTime: 3,
     tags: ["tokyo","techno","rave","university","free"],
     status: "published",
+  },
+  {
+    id: "rdc-2027-lineup",
+    title: "Rainbow Disco Club 2027 | Carl Craig、Mad Professorら11組を追加し全22組のフルラインナップ発表",
+    title_en: "Rainbow Disco Club 2027 | Full lineup of 22 acts revealed with Carl Craig and Mad Professor",
+    excerpt: "東伊豆で18年目を迎えるRainbow Disco Clubが2027年のフルラインナップと日割りを発表。Carl Craig、Mad Professorを含む11組が追加され、出演者は全22組となった。",
+    excerpt_en: "Rainbow Disco Club has revealed the full lineup and day splits for its 18th edition in Higashi-Izu. Eleven additions including Carl Craig and Mad Professor bring the total to 22 acts.",
+    body: `<p>野外フェスティバル<strong>Rainbow Disco Club</strong>（RDC）が、18年目を迎える2027年開催のフルラインナップと日割りを発表した。第1弾で公開されたJeff Mills、Chaos In The CBD、Ben UFO、Sofia Kourtesisら11組に、国内外の11組が加わり、出演者は全22組となる。今回発表された海外アーティストは、いずれもRDC初出演、もしくは初のソロ出演となる。</p><p><img src="https://lh3.googleusercontent.com/d/1nMxGdq2xAgIueO-dcBzRayamz7JdoRBm=w2000" data-layout="contained" data-zoom="1" data-x="50" data-y="50" alt="Rainbow Disco Club 2025"></p><h2>ラインナップ</h2><ul><li>Antal</li><li>Ben UFO</li><li>Carl Craig</li><li>Chaos In The CBD</li><li>Craig Richards</li><li>Danilo Plessow (MCDE)</li><li>Dea (live)</li><li>DJ Masda</li><li>DJ Nobu</li><li>Foodman (live)</li><li>Jeff Mills</li><li>Jyoty</li><li>Kenji Takimi</li><li>Kikiorix</li><li>Kugel</li><li>Mad Professor (live)</li><li>NTsKi</li><li>Ogazón</li><li>Palms Trax</li><li>Sofia Kourtesis</li><li>Timothy Really Lab. (A Tribute to Sisi)</li><li>Xiaolin (live)</li></ul><h2>追加アーティストについて</h2><p>デトロイトのパイオニアである<strong>Carl Craig</strong>がRDCに初登場し、すでに発表済みのJeff Millsとともに、デトロイトの歴史を築いた2人が東伊豆に揃う。UKレゲエ／ダブ・シーンの第一人者<strong>Mad Professor</strong>は国内ツアーの一環としてRDCに初登場し、ライブセットを披露する。ハウスとテクノを横断するヴァイナル・スペシャリスト<strong>Ogazón</strong>も初出演。Palms Traxとの共作『Come Back Around』が話題を呼んだDJだ。</p><p class=""><img src="https://lh3.googleusercontent.com/d/1qaRv8SEivcgif2duV_zBrBye7q971-uB=w2000" data-layout="contained" data-crop="1:1" data-pair-id="pair-1796210426429" data-pair-size="3" data-zoom="1" data-x="50" data-y="59" alt="Carl Craig"></p><p class=""><img src="https://lh3.googleusercontent.com/d/17PFvUCe-2fYx1yDW1tvtWVF9rr013X6I=w2000" data-layout="contained" data-crop="1:1" data-pair-id="pair-1796210426429" data-pair-size="3" data-zoom="1" data-x="50" data-y="53" alt="Mad Professor"></p><p class=""><img src="https://lh3.googleusercontent.com/d/1N-zb6GJjCV_CduXJD2WME_fv8DsA26tl=w2000" data-layout="contained" data-crop="1:1" data-pair-id="pair-1796210426429" data-pair-size="3" data-zoom="1" data-x="50" data-y="24" alt="Ogazón"></p><p>アジア勢では、香港出身のプロデューサー<strong>Xiaolin</strong>がライブセットで出演し、RDCでのソロ出演は今回が初となる。インドネシア出身で、Precious Bloomのメンバーでもある<strong>Dea</strong>は、〈Rush Hour〉からリリースしたEP『Fairlight』を携えてライブセットを行う。DJ Nobu主宰〈Future Terror〉のレジデントで、ソウル在住の<strong>Kugel</strong>もRDC初登場となる。</p><p class=""><img src="https://lh3.googleusercontent.com/d/1momK_nK03bvHyc8kF7ZkBGcsrsE7mUXc=w2000" data-layout="contained" data-crop="1:1" data-pair-id="pair-1796210689897" data-pair-size="3" data-zoom="1" data-x="50" data-y="30" alt="Xiaolin"></p><p class=""><img src="https://lh3.googleusercontent.com/d/1_Hr1A_uHaUNUc6f6pA4fJmU3xn6VxrO-=w2000" data-layout="contained" data-crop="1:1" data-pair-id="pair-1796210689897" data-pair-size="3" data-zoom="1" data-x="50" data-y="100" alt="Dea"></p><p class=""><img src="https://lh3.googleusercontent.com/d/1y9z-c-A1KsrHNqCXUmiCL9oQkB7Zr5Ro=w2000" data-layout="contained" data-crop="1:1" data-pair-id="pair-1796210689897" data-pair-size="3" data-zoom="1" data-x="50" data-y="50" alt="Kugel"></p><p>国内からは、2026年に〈Hyperdub〉から2作目のアルバム『HIKARIGASASHIKOMU』をリリースした<strong>Foodman</strong>が東伊豆で初めてライブセットを披露。京都出身で〈AMINO ACID〉を主宰する<strong>NTsKi</strong>がRDC初登場、<strong>Kenji Takimi</strong>は3年ぶりの出演となる。RDCのレジデントDJでアートワークも手がける<strong>Kikiorix</strong>も名を連ねる。</p><p class=""><img src="https://lh3.googleusercontent.com/d/1P6bjpmVl00BQpXXRgaST_yJYdfrWCJR9=w2000" data-layout="contained" data-crop="1:1" data-pair-id="pair-1796210962647" data-pair-size="3" data-zoom="1" data-x="50" data-y="50" alt="Foodman"></p><p class=""><img src="https://lh3.googleusercontent.com/d/1Zl3X1HVJ45uwLKSHJoSvl8RWdPeoIqAM=w2000" data-layout="contained" data-crop="1:1" data-pair-id="pair-1796210962647" data-pair-size="3" data-zoom="1" data-x="50" data-y="50" alt="NTsKi"></p><p class=""><img src="https://lh3.googleusercontent.com/d/1LTwr1MMu_dJKBJHP90wl15L8sRQ5MLgW=w2000" data-layout="contained" data-crop="1:1" data-pair-id="pair-1796210962647" data-pair-size="3" data-zoom="1" data-x="50" data-y="50" alt="Kenji Takimi"></p><p>また、2026年に急逝したRDCのレジデントDJ、Sisiが生前所属していたパーティーコレクティブ<strong>Timothy Really Lab.</strong>が、結成20年の節目を経て「A Tribute to Sisi」と題して出演する。</p><h2>アクセスと関連情報</h2><p>渋谷発着の会場直行バスツアーと、現地でキャンプ用品を受け取れるレンタルサービスが今回も用意される。近隣の宿泊情報とあわせて、詳細はオフィシャルサイトで案内されている。Spotifyの公式プレイリストでは、Rainbow Disco Club 2027の出演アーティストの楽曲が特集されている。</p><h2>開催概要</h2><ul><li>会場：東伊豆クロスカントリーコース。RDC StageとRed Bull Stageの2ステージ制</li><li>会期：2027年4月16日（金）〜4月18日（日）</li><li>出演：テクノ、ハウス、ダブなど多彩な音楽性を持つ全22組</li><li>チケット：前売通し券は最終カテゴリーとなるカテゴリー7（29,000円）を販売中。ほかにDAY 2 &amp; 3券（4月17日＆18日）、グループ通し券、23歳以下対象の割引チケットを数量限定で用意。中学生以下は入場チケット不要</li></ul><p><br></p>`,
+    body_en: `<p>Outdoor festival <strong>Rainbow Disco Club</strong> (RDC) has revealed the full lineup and daily schedule for its 2027 edition, marking the event's 18th year. Joining the 11 acts announced in the first wave—Jeff Mills, Chaos In The CBD, Ben UFO and Sofia Kourtesis among them—are 11 more artists from Japan and abroad, bringing the total to 22. Every international artist in this latest announcement is either making their RDC debut or appearing solo at the festival for the first time.</p><p><img src="https://lh3.googleusercontent.com/d/1nMxGdq2xAgIueO-dcBzRayamz7JdoRBm=w2000" data-layout="contained" data-zoom="1" data-x="50" data-y="50" alt="Rainbow Disco Club 2025"></p><h2>Lineup</h2><ul><li>Antal</li><li>Ben UFO</li><li>Carl Craig</li><li>Chaos In The CBD</li><li>Craig Richards</li><li>Danilo Plessow (MCDE)</li><li>Dea (live)</li><li>DJ Masda</li><li>DJ Nobu</li><li>Foodman (live)</li><li>Jeff Mills</li><li>Jyoty</li><li>Kenji Takimi</li><li>Kikiorix</li><li>Kugel</li><li>Mad Professor (live)</li><li>NTsKi</li><li>Ogazón</li><li>Palms Trax</li><li>Sofia Kourtesis</li><li>Timothy Really Lab. (A Tribute to Sisi)</li><li>Xiaolin (live)</li></ul><h2>About the newly added artists</h2><p>Detroit pioneer <strong>Carl Craig</strong> makes his RDC debut, meaning two architects of Detroit's history—alongside the previously announced Jeff Mills—will converge on Higashi-Izu. <strong>Mad Professor</strong>, a leading figure in the UK reggae/dub scene, appears at RDC for the first time as part of a Japanese tour, delivering a live set. Vinyl specialist <strong>Ogazón</strong>, who moves freely between house and techno, also makes his first appearance—a DJ whose collaborative release with Palms Trax, <em>Come Back Around</em>, drew widespread attention.</p><p class=""><img src="https://lh3.googleusercontent.com/d/1qaRv8SEivcgif2duV_zBrBye7q971-uB=w2000" data-layout="contained" data-crop="1:1" data-pair-id="pair-1796210426429" data-pair-size="3" data-zoom="1" data-x="50" data-y="59" alt="Carl Craig"></p><p class=""><img src="https://lh3.googleusercontent.com/d/17PFvUCe-2fYx1yDW1tvtWVF9rr013X6I=w2000" data-layout="contained" data-crop="1:1" data-pair-id="pair-1796210426429" data-pair-size="3" data-zoom="1" data-x="50" data-y="53" alt="Mad Professor"></p><p class=""><img src="https://lh3.googleusercontent.com/d/1N-zb6GJjCV_CduXJD2WME_fv8DsA26tl=w2000" data-layout="contained" data-crop="1:1" data-pair-id="pair-1796210426429" data-pair-size="3" data-zoom="1" data-x="50" data-y="24" alt="Ogazón"></p><p>From Asia, Hong Kong–born producer <strong>Xiaolin</strong> performs a live set, marking his first solo appearance at RDC. Indonesian artist <strong>Dea</strong>, also a member of Precious Bloom, brings a live set built around <em>Fairlight</em>, her EP for 〈Rush Hour〉. Seoul-based <strong>Kugel</strong>, a resident of DJ Nobu's 〈Future Terror〉, likewise makes her RDC debut.</p><p class=""><img src="https://lh3.googleusercontent.com/d/1momK_nK03bvHyc8kF7ZkBGcsrsE7mUXc=w2000" data-layout="contained" data-crop="1:1" data-pair-id="pair-1796210689897" data-pair-size="3" data-zoom="1" data-x="50" data-y="30" alt="Xiaolin"></p><p class=""><img src="https://lh3.googleusercontent.com/d/1_Hr1A_uHaUNUc6f6pA4fJmU3xn6VxrO-=w2000" data-layout="contained" data-crop="1:1" data-pair-id="pair-1796210689897" data-pair-size="3" data-zoom="1" data-x="50" data-y="100" alt="Dea"></p><p class=""><img src="https://lh3.googleusercontent.com/d/1y9z-c-A1KsrHNqCXUmiCL9oQkB7Zr5Ro=w2000" data-layout="contained" data-crop="1:1" data-pair-id="pair-1796210689897" data-pair-size="3" data-zoom="1" data-x="50" data-y="50" alt="Kugel"></p><p>On the domestic front, <strong>Foodman</strong>—who released his second album for 〈Hyperdub〉, <em>HIKARIGASASHIKOMU</em>, in 2026—presents a live set in Higashi-Izu for the first time. Kyoto-born <strong>NTsKi</strong>, who heads up 〈AMINO ACID〉, makes her RDC debut, while <strong>Kenji Takimi</strong> returns for the first time in three years. RDC resident DJ and artwork designer <strong>Kikiorix</strong> is also on the bill.</p><p class=""><img src="https://lh3.googleusercontent.com/d/1P6bjpmVl00BQpXXRgaST_yJYdfrWCJR9=w2000" data-layout="contained" data-crop="1:1" data-pair-id="pair-1796210962647" data-pair-size="3" data-zoom="1" data-x="50" data-y="50" alt="Foodman"></p><p class=""><img src="https://lh3.googleusercontent.com/d/1Zl3X1HVJ45uwLKSHJoSvl8RWdPeoIqAM=w2000" data-layout="contained" data-crop="1:1" data-pair-id="pair-1796210962647" data-pair-size="3" data-zoom="1" data-x="50" data-y="50" alt="NTsKi"></p><p class=""><img src="https://lh3.googleusercontent.com/d/1LTwr1MMu_dJKBJHP90wl15L8sRQ5MLgW=w2000" data-layout="contained" data-crop="1:1" data-pair-id="pair-1796210962647" data-pair-size="3" data-zoom="1" data-x="50" data-y="50" alt="Kenji Takimi"></p><p>In addition, <strong>Timothy Really Lab.</strong>—the party collective that RDC resident DJ Sisi, who passed away suddenly in 2026, belonged to during his lifetime—will perform under the banner "A Tribute to Sisi," having just passed the 20-year mark since its formation.</p><h2>Access and related information</h2><p>Direct bus tours to the site departing from and returning to Shibuya will once again be available, along with a rental service allowing attendees to pick up camping gear on arrival. Details, together with information on nearby accommodation, are available on the official website. The official Spotify playlist features tracks from the artists performing at Rainbow Disco Club 2027.</p><h2>Event details</h2><ul><li>Venue: Higashi-Izu Cross Country Course. Two stages: RDC Stage and Red Bull Stage</li><li>Dates: Friday, April 16 to Sunday, April 18, 2027</li><li>Lineup: 22 acts spanning techno, house, dub and more</li><li>Tickets: Advance full-festival passes are on sale in Category 7 (¥29,000), the final category. Also available in limited quantities are DAY 2 &amp; 3 tickets (April 17 &amp; 18), group passes, and discounted tickets for those aged 23 and under. Junior high school students and younger do not require an entry ticket</li></ul><p><br></p>`,
+    category: "NEWS",
+    date: "2026-12-01",
+    publishAt: "2026-12-02T22:00:00+09:00",
+    author: "TECHNO JAPAN 編集部",
+    image: "images/articles/rdc-2027-lineup.webp",
+    festivalId: "rainbow-disco-club",
+    artistIds: ["antal","ben-ufo","chaos-in-the-cbd","craig-richards","dj-masda","dj-nobu","foodman","jeff-mills","jyoty","kikiorix","palms-trax","sofia-kourtesis"],
+    readTime: 3,
+    status: "scheduled",
   },
 ];
