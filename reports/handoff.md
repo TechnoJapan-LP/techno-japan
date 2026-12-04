@@ -17159,3 +17159,12 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 - 冥丁の作品名の英語表記（Lost Japanese Mood / Kwaidan / Komachi / Kofū / Menō）はユーザー確認待ち。
 - 追記（同日）: GAS 本番のコード.gs で aiNewsDraft を差し替え、末尾に NEWS_DRAFT_STYLE_GUIDE を追加（差し替え前の関数がリポジトリの旧版と一致することをハッシュで確認、差し替え後もハッシュ一致）。保存→デプロイを管理で「バージョン 67（ai_news_draft 文体ガイド反映 2026-12-05）」に更新。本番 URL へ festival 空で ai_news_draft を送り「festival.id と festival.name は必須です」が返る（＝ガイド未投入エラーではない）ことと get_sheet が動くことを確認。Claude を呼ぶ実生成はユーザーの CMS 操作で確認する。
 - bio_en 10件はシートへ書き込み済み・読み直しで照合済み。本番反映はユーザーの Publish Now 待ち。
+
+## 2026-12-05 CMS アーティストプレビューを v2 デザインに追従
+
+- **実施**: CMS のアーティスト本番表示プレビューが `.detail-inner`（旧構造）を前提にしていたため、v2 ページでは毎回テンプレート取得失敗→旧デザインの簡易表示に落ちていた。`.artist-head` の写真・本文欄を差し替える方式に変更。cms.js v=232。
+- **コミット**: `fix(cms): アーティストプレビューを現行（v2）の詳細ページ構造に合わせる`
+- **検証**: headless Chrome（ローカル配信・GAS モック）。1400px PC と「スマホ」切替（390px）で、ken-ishii（同一アーティスト: 出演・関連・FAQ 残る）、名前変更で即時再描画（長い名前で artist-title-longest）、`javascript:` URL のリンクは出ない、新規 ID（別ページを借用: 下の節を除去し注記1つ、再描画で増えない）を確認。例外0。preflight は EN 可視日本語（bio_en 10人、Publish 待ち）以外通過→Publish 後に全件で push。
+- **変更したパターン**: `renderArtistTemplatePreview_` / `fetchTemplate` の判定 / `artistPreviewBilingualBody_`（JA/EN chip ボタン）/ リンクを `btn2`「Instagram ↗」形式に / `scripts/check_cms_artist_preview.mjs` に build 側クラスとの一致検査を追加。
+- **未確認の類似パターン**: フェス・会場の CMS プレビュー（`renderFestivalPreview` / `renderVenuePreview`）は今も独自の簡易レイアウトで、本番 v2 デザインとは別物（今回は未着手）。本番 CMS での実機確認はユーザーの Cmd+Shift+R 後。
+- **次の担当への注意・判断待ち**: CMS の Based in は生の city/country（本番は日本語化）。借用テンプレートの「最終更新」日付は借りたページのもの。
