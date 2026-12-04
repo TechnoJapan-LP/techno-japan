@@ -979,6 +979,26 @@
     1920,
     1280
   ],
+  "images/articles/nippachi-2026-info-body01-1a3dc10a.webp": [
+    1920,
+    1280
+  ],
+  "images/articles/nippachi-2026-info-body02-0079334c.webp": [
+    1920,
+    808
+  ],
+  "images/articles/nippachi-2026-info-body03-e802799d.webp": [
+    1920,
+    1280
+  ],
+  "images/articles/nippachi-2026-info-body04-d5188bcb.webp": [
+    1000,
+    450
+  ],
+  "images/articles/nippachi-2026-info-body05-76bb9272.webp": [
+    1920,
+    1280
+  ],
   "images/articles/nippachi-2026-info.webp": [
     1920,
     808
@@ -5810,6 +5830,58 @@
   "images/derivatives/card/articles/nippachi-2026-info-1796225950131--b9043445-xs.webp": [
     240,
     160
+  ],
+  "images/derivatives/card/articles/nippachi-2026-info-body01-1a3dc10a--2f5aa6e6-body-lg.webp": [
+    1200,
+    800
+  ],
+  "images/derivatives/card/articles/nippachi-2026-info-body01-1a3dc10a--2f5aa6e6-body-md.webp": [
+    800,
+    533
+  ],
+  "images/derivatives/card/articles/nippachi-2026-info-body01-1a3dc10a--2f5aa6e6-body-xl.webp": [
+    1440,
+    960
+  ],
+  "images/derivatives/card/articles/nippachi-2026-info-body02-0079334c--dbe7b720-body-lg.webp": [
+    1200,
+    505
+  ],
+  "images/derivatives/card/articles/nippachi-2026-info-body02-0079334c--dbe7b720-body-md.webp": [
+    800,
+    337
+  ],
+  "images/derivatives/card/articles/nippachi-2026-info-body02-0079334c--dbe7b720-body-xl.webp": [
+    1440,
+    606
+  ],
+  "images/derivatives/card/articles/nippachi-2026-info-body03-e802799d--7d7f3752-body-lg.webp": [
+    1200,
+    800
+  ],
+  "images/derivatives/card/articles/nippachi-2026-info-body03-e802799d--7d7f3752-body-md.webp": [
+    800,
+    533
+  ],
+  "images/derivatives/card/articles/nippachi-2026-info-body03-e802799d--7d7f3752-body-xl.webp": [
+    1440,
+    960
+  ],
+  "images/derivatives/card/articles/nippachi-2026-info-body04-d5188bcb--146bf2b9-body-md.webp": [
+    800,
+    360
+  ],
+  "images/derivatives/card/articles/nippachi-2026-info-body05-76bb9272--d4402866-body-lg.webp": [
+    1200,
+    800
+  ],
+  "images/derivatives/card/articles/nippachi-2026-info-body05-76bb9272--d4402866-body-md.webp": [
+    800,
+    533
+  ],
+  "images/derivatives/card/articles/nippachi-2026-info-body05-76bb9272--d4402866-body-xl.webp": [
+    1440,
+    960
   ],
   "images/derivatives/card/articles/odyssey-2026-info--43b18a8d-fourThree-center.webp": [
     1200,
