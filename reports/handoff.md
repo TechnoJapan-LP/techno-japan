@@ -17101,3 +17101,5 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 ### 次の担当への注意・判断待ち
 - 括弧付きのユニット表記（例: Aus Isoda (aus × Kenichiro Isoda)）は意図的に分割しない。
 - 追記（同日）: preflight の「ARTICLE本番表示プレビュー」が detail.css の版ずれ（CMS プレビュー側が v100 のまま）で失敗したため、LP/cms.js の記事プレビューを detail.css?v=101 に、cms.html を cms.js?v=230 に更新。CSS の版を上げるときは cms.js のプレビュー側も同時に上げること。
+- 追記（同日・本番確認）: d601c08e0 を push（preflight 全件成功）→ Deploy 成功 → Publish pipeline（workflow_dispatch 47351012802）成功。本番で ultra-japan の KEN ISHII / RISA TANIGUCHI、rainbow-disco-club の Antal / Hunee・Kuniyuki / Xiaolin・Ouissam / Yamarchy・DJ Nobu がそれぞれリンク、EN ページも /en/artists/ へリンク、ken-ishii / risa-taniguchi / hunee / xiaolin の詳細に該当フェスが出演フェスとして載ることを curl で確認。
+- 記事日付の復旧: ユーザーが修正版 CMS（v230）で Publish Now → 0754ec879。ARTICLES の date 28本が正しい値（good-dates）と 28/28 一致、本番 data.js でも 28/28 一致。nippachi-2026-info は 2026-12-01（シートの値どおり）。
