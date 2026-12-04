@@ -1,6 +1,6 @@
 {
-  "_generatedAt": "2026-12-02T08:52:13.673Z",
-  "count": 154,
+  "_generatedAt": "2026-12-04T14:10:16.749Z",
+  "count": 159,
   "items": [
     {
       "ID": "dj-nobu",
@@ -512,7 +512,7 @@
       "ID": "ouissam",
       "NAME": "Ouissam",
       "CITY": "HANOI",
-      "COUNTRY": "INDONESIA",
+      "COUNTRY": "VIETNAM",
       "GENRE": "HOUSE · DISCO",
       "IMAGE": "images/artists/ouissam.jpg",
       "BIO": "アジアを拠点に10年以上活動する DJ。香港でレーベル Cliché Records を設立し、ディスコ、ハウス、テクノを混ぜて掛けるスタイルを同地でいち早く広めた。その後 Homesick と Fragrant Harbour の2レーベルを立ち上げ、ベトナム・ハノイではクラブ Savage を作って月例のクィア・パーティー Snug を主宰する。フェスティバル Equation のキュレーションも手がける。",
@@ -616,7 +616,7 @@
       "SOUNDCLOUD": "https://soundcloud.com/prinsthomas",
       "BANDCAMP": "https://prinsthomas.bandcamp.com/music",
       "STATUS": "published",
-      "metaDescription": "ミラノの Davide Perrone（Primal Code）によるソロ・プロジェクト。2020年始動、アンビエントとテクノ、実験音楽を行き来する。アナログシンセとモジュラーの長い即興を核に、Hypnus Records や Samurai Music から作品を発表。",
+      "metaDescription": "ノルウェーのスペースディスコを担ってきたDJ／プロデューサー、Prins Thomas。ブレイクダンスからヒップホップやエレクトロを掛け始め、ベーシストとしてのバンド活動を経て、2003年からLindstrømと制作を重ねる。ノルウェーの才能に絞ったレーベルFull Puppも主宰。その歩みを紹介。",
       "name_en": "Prins Thomas",
       "bio_en": "Thomas Moen Hermansen is a DJ, producer and remixer at the heart of Norwegian space disco. He started mixing hip hop and electro as an extension of breakdancing, then went on to play bass in a long run of bands. He has worked with Lindstrøm since 2003, and runs Full Pupp, a label devoted to Norwegian talent, alongside sublabels including Internasjonal.",
       "imagePosition": "center"
@@ -1106,7 +1106,7 @@
       "INSTAGRAM": "https://www.instagram.com/yellowuhuru/",
       "SOUNDCLOUD": "https://soundcloud.com/yellowuhuru",
       "STATUS": "published",
-      "metaDescription": "東京を拠点に活動するDJ、Suiminのプロフィール。Bonoboのパーティー渦に空中水泳らと出演を重ね、DébrisのFREEDOM無国籍HOURやMAMACULTにも参加。野外フェスruralには2023年と2026年に登場。その軌跡をたどる。",
+      "metaDescription": "パーティー兼レーベルFLATTOPを主宰するDJ／プロデューサー、YELLOWUHURU。ハウスを根底に電子音と生音を有機的に混ぜ合わせる。2025年1月に渋谷WWWでFLATTOP10周年を迎え、SHIBUYA CLUB QUATTROではバンドthe hatchとオールナイトNAKED ORANGEを開催。その活動を紹介。",
       "bio_en": "DJ and producer, and the founder of FLATTOP, a party and label that marked its tenth anniversary at WWW in Shibuya in January 2025. House sits at the core, blended organically with electronics and live, acoustic sound. In June 2024 YELLOWUHURU teamed up with the band the hatch for NAKED ORANGE, an all-nighter at Shibuya CLUB QUATTRO."
     },
     {
@@ -1473,7 +1473,7 @@
       "IMAGE": "images/artists/chida.jpg",
       "BIO": "90年代初頭から東京のハウス・シーンで活動するDJ。12時間を超えるロングセットで知られる。2009年にレーベル「ene」を立ち上げ、Prins ThomasやEddie C、Cos Mes、Sly Mongooseらの作品を出してきた。自身のデビュー12インチ『Danca』はESP Instituteから出ている。",
       "INSTAGRAM": "https://www.instagram.com/chida1973",
-      "SOUNDCLOUD": "https://ellarecords.jp/cdn/shop/articles/IMG_0805.webp?v=1721703250",
+      "SOUNDCLOUD": "https://soundcloud.com/chida73",
       "STATUS": "published",
       "metaDescription": "90年代初頭から東京のハウス・シーンを支えるDJ、CHIDA。12時間超のロングセットで聴衆を魅了し、2009年には自身のレーベルeneを始動。Prins ThomasやEddie C、Cos Mes、Sly Mongooseらの作品を送り出してきた彼の歩みとデビュー作Dancaを紹介。",
       "name_en": "CHIDA",
@@ -1486,10 +1486,11 @@
       "COUNTRY": "JAPAN",
       "GENRE": "TECHNO",
       "IMAGE": "images/artists/kazuma-onishi.jpg",
-      "BIO": "メルボルン（ナーム）を拠点とする日本人DJ/プロデューサー。テクノを軸に、ミニマル、ハウス、エレクトロ、サイケデリックな要素を混ぜ合わせる。3曲を同時に重ねるミックスを多用し、ループやリズムが少しずつ形を変えていくセットを組み立てる。",
+      "BIO": "大阪を拠点とする日本人DJ/プロデューサー。テクノを軸に、ミニマル、ハウス、エレクトロ、サイケデリックな要素を混ぜ合わせる。3曲を同時に重ねるミックスを多用し、ループやリズムが少しずつ形を変えていくセットを組み立てる。",
+      "SOUNDCLOUD": "https://soundcloud.com/kazuma-onishi",
       "STATUS": "published",
       "name_en": "KAZUMA ONISHI",
-      "bio_en": "Kazuma Onishi is a Japanese DJ and producer based in Naarm/Melbourne. His sets are rooted in techno and draw in minimal, house, electro and psychedelic elements, often with three tracks running at once so that loops and rhythms keep shifting."
+      "bio_en": "Kazuma Onishi is a Japanese DJ and producer based in Osaka. His sets are rooted in techno and draw in minimal, house, electro and psychedelic elements, often with three tracks running at once so that loops and rhythms keep shifting."
     },
     {
       "ID": "kyomi",
@@ -1850,7 +1851,7 @@
       "ID": "architectural",
       "NAME": "Architectural",
       "CITY": "CATALONIA",
-      "COUNTRY": "SPAON",
+      "COUNTRY": "SPAIN",
       "GENRE": "TECHNO · EXPERIMENTAL · LIVE",
       "IMAGE": "images/artists/architectural.jpg",
       "BIO": "スペイン・アストゥリアス出身、カタルーニャ拠点のプロデューサー／DJ。Reeko名義で知られるJuan Ricoの別名義で、当初は匿名だった。自身のレーベルArchitectural Recordsから2010〜2014年に5作を出し、オランダのWolfskuilからは『Amour』（2015）を発表。PoleGroupからはReeko & Architectural名義の『The Blue Album』（2013）を出した。",
@@ -2087,80 +2088,249 @@
       "imagePosition": "center top"
     },
     {
-      "ID": "zundokodisco",
-      "NAME": "ZUNDOKODISCO"
-    },
-    {
       "ID": "chaos-in-the-cbd",
-      "NAME": "Chaos In The CBD"
+      "NAME": "Chaos In The CBD",
+      "CITY": "LONDON",
+      "COUNTRY": "UK",
+      "GENRE": "HOUSE",
+      "BIO": "ニュージーランド・オークランド出身のBenとLouisのHelliker-Hales兄弟によるデュオ。2011年に活動を始め、2012年にロンドンへ拠点を移した。2017年に仲間のJon Sableとレーベル In Dust We Trust を設立。2025年5月に同レーベルからデビュー・アルバム『A Deeper Life』を発表し、全英ダンス・アルバム・チャートで2位を記録した。",
+      "SOUNDCLOUD": "https://soundcloud.com/chaos-in-the-cbd",
+      "BANDCAMP": "https://chaosinthecbd.bandcamp.com/",
+      "WEBSITE": "https://chaosinthecbd.com",
+      "STATUS": "published"
     },
     {
       "ID": "craig-richards",
-      "NAME": "Craig Richards"
+      "NAME": "Craig Richards",
+      "CITY": "LONDON",
+      "COUNTRY": "UK",
+      "GENRE": "TECHNO · HOUSE",
+      "BIO": "1966年イングランド・ボーンマス生まれのDJ。ロンドンのクラブ fabric で長くレジデント兼音楽ディレクターを務め、2001年には同クラブのミックスCDシリーズ第1弾『fabric 01』を手がけた。2008年に始めたイベント兼レーベル The Nothing Special を主宰し、Houghton Festival の創設者でもある。",
+      "STATUS": "published"
     },
     {
       "ID": "danilo-plessow",
-      "NAME": "Danilo Plessow"
+      "NAME": "Danilo Plessow",
+      "COUNTRY": "GERMANY",
+      "GENRE": "HOUSE",
+      "BIO": "Motor City Drum Ensemble（MCDE）の名義で知られるドイツのDJ／プロデューサー。名義はデトロイトの音楽と、自動車の街シュトゥットガルトにちなむ。2008年から自身のレーベル MCDE Recordings で Raw Cuts シリーズを発表し、2011年には !K7 の DJ-Kicks を担当した。",
+      "INSTAGRAM": "https://www.instagram.com/daniloplessow_mcde/",
+      "BANDCAMP": "https://daniloplessow.bandcamp.com/",
+      "STATUS": "published"
     },
     {
       "ID": "jeff-mills",
-      "NAME": "Jeff Mills"
+      "NAME": "Jeff Mills",
+      "COUNTRY": "USA",
+      "GENRE": "TECHNO",
+      "BIO": "1963年デトロイト生まれのDJ／プロデューサー／作曲家。80年代にラジオ局WJLBで「The Wizard」の名で知られ、Mad Mike Banks らと Underground Resistance を立ち上げた。1992年に Robert Hood とレーベル Axis Records を設立。宇宙やSFを主題に据えた作品を重ね、日本ではWIRE01からWIRE04まで4年連続で出演した。",
+      "INSTAGRAM": "https://www.instagram.com/jeff_mills_official/",
+      "STATUS": "published"
     },
     {
       "ID": "jyoty",
-      "NAME": "Jyoty"
+      "NAME": "Jyoty",
+      "CITY": "LONDON",
+      "COUNTRY": "UK",
+      "BIO": "アムステルダム生まれ、ロンドンを拠点とするDJ／ラジオ・ホスト。2012年にロンドンへ移り、クラブ The Nest のドアや Boiler Room のホストを務めながらシーンに入った。Rinse FM で長く番組を持ち、2023年1月には Mixmag の表紙を飾った。2025年にはロンドンの Alexandra Palace で自身のヘッドライン公演「Jyoty's Palace」を開いた。",
+      "INSTAGRAM": "https://www.instagram.com/jyoty/",
+      "SOUNDCLOUD": "https://soundcloud.com/jyotysingh",
+      "WEBSITE": "http://jyoty.co.uk",
+      "STATUS": "published"
     },
     {
       "ID": "palms-trax",
-      "NAME": "Palms Trax"
+      "NAME": "Palms Trax",
+      "CITY": "BERLIN",
+      "COUNTRY": "GERMANY",
+      "GENRE": "HOUSE",
+      "BIO": "本名 Jay Donaldson、ベルリンを拠点とする英国出身のDJ／プロデューサー。ロンドンのレコード店 Phonica でシカゴやデトロイトのハウスに出会い、2013年に Lobster Theremin から「Equation」でデビュー。のちに Dekmantel から作品を重ね、2015年からラジオ番組「Cooking with Palms Trax」を続けている。",
+      "INSTAGRAM": "https://www.instagram.com/palmstrax/",
+      "SOUNDCLOUD": "https://soundcloud.com/palmstrax",
+      "STATUS": "published"
     },
     {
       "ID": "sofia-kourtesis",
-      "NAME": "Sofia Kourtesis"
+      "NAME": "Sofia Kourtesis",
+      "CITY": "BERLIN",
+      "COUNTRY": "GERMANY",
+      "GENRE": "HOUSE",
+      "BIO": "1985年ペルー・リマ生まれ、ベルリンを拠点とするDJ／プロデューサー。17歳でドイツへ渡った。Studio Barnhus からの作品を経て、2023年に Ninja Tune からデビュー・アルバム『Madres』を発表。2025年には EP『Volver』を出し、2026年3月には !K7 のミックスシリーズ DJ-Kicks を手がけた。",
+      "INSTAGRAM": "https://www.instagram.com/sofiakourtesis/",
+      "WEBSITE": "https://sofiakourtesis.com/",
+      "STATUS": "published"
     },
     {
       "ID": "daito-manabe",
-      "NAME": "Daito Manabe"
+      "NAME": "Daito Manabe",
+      "CITY": "TOKYO",
+      "COUNTRY": "JAPAN",
+      "GENRE": "ELECTRONIC",
+      "BIO": "1976年東京生まれのアーティスト／プログラマー／DJ。東京理科大学で数学を学び、IAMAS を経て2006年にライゾマティクスを共同設立した。Perfume のライブ演出のテクニカルサポートや Björk との協働、リオデジャネイロ五輪・パラリンピックのフラッグハンドオーバーセレモニーの映像演出を手がけた。第34回福岡アジア文化賞大賞を受賞している。",
+      "SOUNDCLOUD": "https://soundcloud.com/daitomanabe",
+      "BANDCAMP": "https://daito.bandcamp.com/",
+      "WEBSITE": "http://www.daito.ws/",
+      "STATUS": "published"
     },
     {
       "ID": "meitei",
-      "NAME": "MEITEI"
+      "NAME": "MEITEI",
+      "CITY": "KYOTO",
+      "COUNTRY": "JAPAN",
+      "GENRE": "AMBIENT · EXPERIMENTAL · ELECTRONIC",
+      "BIO": "冥丁。広島・尾道出身、京都を拠点とするアーティスト。言葉にしがたい日本の情緒を「失日本」と名付け、それを主題に作品をつくる。『怪談』『小町』『古風』（Part I〜III）からなる三部作を国内外のレーベルから発表してきた。寺院や歴史的建造物での公演も行い、近作『瑪瑙』の発表に合わせて京都・清水寺で奉納演奏を行った。",
+      "INSTAGRAM": "https://www.instagram.com/meitei.japan/",
+      "BANDCAMP": "https://meitei.bandcamp.com/",
+      "STATUS": "published"
     },
     {
       "ID": "carl-craig",
-      "NAME": "Carl Craig"
+      "NAME": "Carl Craig",
+      "CITY": "DETROIT",
+      "COUNTRY": "USA",
+      "GENRE": "TECHNO · HOUSE",
+      "BIO": "1969年デトロイト生まれのプロデューサー／DJ。1991年にレーベル Planet E を設立し、69、Paperclip People、Innerzone Orchestra など複数の名義で制作を重ねてきた。2000年に Detroit Electronic Music Festival を立ち上げ、2008年には Junior Boys のリミックスでグラミー賞にノミネートされた。",
+      "INSTAGRAM": "https://www.instagram.com/carlcraignet/",
+      "SOUNDCLOUD": "https://soundcloud.com/planetedetroit",
+      "WEBSITE": "http://www.carlcraig.net",
+      "STATUS": "published"
     },
     {
       "ID": "dea",
-      "NAME": "Dea"
+      "NAME": "Dea Barandana",
+      "CITY": "BALI",
+      "COUNTRY": "INDONESIA",
+      "BIO": "ジャカルタ出身、バリ島を拠点とするDJ。高校時代にブレイクダンス・クルーのためにレコードを回したのが始まりで、ジャカルタではウェアハウス・パーティーも開いてきた。バリでは Potato Head Beach Club でプレイし、オーディオファイル空間 Studio Eksotika を手がける。Precious Bloom や Zatua といったプロジェクトでも作品を発表している。",
+      "SOUNDCLOUD": "https://soundcloud.com/dea-barandana",
+      "STATUS": "published"
     },
     {
       "ID": "kenji-takimi",
-      "NAME": "Kenji Takimi"
+      "NAME": "Kenji Takimi",
+      "COUNTRY": "JAPAN",
+      "GENRE": "HOUSE · DISCO",
+      "BIO": "1991年にレーベル Crue-L Records を設立したDJ／プロデューサー。同レーベルは Cornelius や Buffalo Daughter などの作品を送り出してきた。自身も Being Borings、Crue-L Grand Orchestra、Luger-Ego といったプロジェクトで制作を行う。Rainbow Disco Club にも継続的に出演している。",
+      "STATUS": "published"
     },
     {
       "ID": "kugel",
-      "NAME": "Kugel"
+      "NAME": "Kugel",
+      "CITY": "SEOUL",
+      "COUNTRY": "SOUTH KOREA",
+      "BIO": "韓国を拠点に活動するDJ。ソウルの Nué Seoul や Nyapi などでプレイを重ね、マニラ、シンガポール、台北にも出演している。2026年11月には台北 Pawnshop の7周年パーティー、東京 MIDNIGHT EAST で開かれた FUTURE TERROR の25周年パーティーにも名を連ねた。",
+      "INSTAGRAM": "https://www.instagram.com/kugel____/",
+      "SOUNDCLOUD": "https://soundcloud.com/llkugelll",
+      "STATUS": "published"
     },
     {
       "ID": "mad-professor",
-      "NAME": "Mad Professor"
+      "NAME": "Mad Professor",
+      "CITY": "LONDON",
+      "COUNTRY": "UK",
+      "GENRE": "DUB",
+      "BIO": "本名 Neil Fraser。1955年ガイアナ・ジョージタウン生まれ、13歳で英国へ移ったダブ・プロデューサー／エンジニア。子どもの頃から電子工作に没頭したことがその呼び名の由来。1979年に南ロンドンの自宅でスタジオ兼レーベル Ariwa Sounds を始動し、Lee \"Scratch\" Perry らと作品を重ねてきた。",
+      "WEBSITE": "https://www.ariwa.com",
+      "STATUS": "published"
     },
     {
       "ID": "ntski",
-      "NAME": "NTsKi"
+      "NAME": "NTsKi",
+      "CITY": "KYOTO",
+      "COUNTRY": "JAPAN",
+      "GENRE": "ELECTRONIC · EXPERIMENTAL",
+      "BIO": "京都を拠点とするアーティスト／プロデューサー／DJ。英国滞在中に制作を始め、2017年の帰国後に本格的に活動を開始。米 Orange Milk などから『Orca』（2021）、『Euphoria』（2025）を発表した。DJとしては京都 West Harlem を拠点に、主宰レーベル Amino Acid のパーティーも開く。",
+      "INSTAGRAM": "https://www.instagram.com/ntski/",
+      "SOUNDCLOUD": "https://soundcloud.com/ntski",
+      "BANDCAMP": "https://ntski.bandcamp.com/",
+      "STATUS": "published"
     },
     {
       "ID": "timothy-really-lab",
-      "NAME": "Timothy Really Lab."
+      "NAME": "Timothy Really Lab.",
+      "CITY": "TOKYO",
+      "COUNTRY": "JAPAN",
+      "BIO": "2005年にレーベルとして発足した、レコードコレクターによるDJ集団。フロアとリスニングの双方に向けた音楽を軸に、音楽とカルチャーを交えた活動を続けてきた。東京の WOMB、VENT、Contact、Mitsuki などでプレイし、2025年6月には WOMB で20周年記念パーティーの第1弾を開いた。同年9月にはソウルの Nyapi で Eric Duncan と共演している。",
+      "INSTAGRAM": "https://www.instagram.com/timothy_really/",
+      "STATUS": "published"
     },
     {
       "ID": "xiaolin",
-      "NAME": "Xiaolin"
+      "NAME": "Xiaolin",
+      "CITY": "HONG KONG",
+      "COUNTRY": "HONG KONG",
+      "GENRE": "HOUSE · TECHNO",
+      "BIO": "香港生まれのDJ／プロデューサー／レコードコレクター。もとはクラシックとジャズのヴァイオリン奏者。香港のクラブ Mihn でレジデントを務め、パーティー HEX を主宰してきた。ハウスからテクノまでを行き来するセットを組む。2025年4月には Rainbow Disco Club で Kuniyuki Takahashi とのライブセットを初披露した。",
+      "STATUS": "published"
     },
     {
       "ID": "ogazon",
-      "NAME": "Ogazon"
+      "NAME": "Ogazón",
+      "CITY": "BERLIN",
+      "COUNTRY": "GERMANY",
+      "GENRE": "HOUSE · TECHNO · MINIMAL",
+      "BIO": "ベルリンを拠点とする、レコードのみでプレイするDJ。ハウス、ミニマル、グルーヴィなテクノをオールドスクールなミックスでつないでいく。Berghain と Panorama Bar に繰り返し出演し、Rinse FM ではレジデント番組を持つ。2026年には RA のポッドキャスト RA.1060 を手がけた。",
+      "INSTAGRAM": "https://www.instagram.com/ogazon.dj/",
+      "SOUNDCLOUD": "https://soundcloud.com/ogazon",
+      "STATUS": "published"
+    },
+    {
+      "ID": "djrum",
+      "NAME": "Djrum",
+      "CITY": "LONDON",
+      "COUNTRY": "UK",
+      "GENRE": "DRUM & BASS · TECHNO · AMBIENT",
+      "BIO": "本名 Felix Manuel、ロンドンのプロデューサー／DJ。ジャズピアノを学び、ハープやフルートも演奏する。2018年に R&S から『Portrait with Firewood』を発表。2025年に Houndstooth から出た『Under Tangled Silence』は全英ダンス・アルバム・チャート1位を記録した。",
+      "SOUNDCLOUD": "https://soundcloud.com/djrum",
+      "STATUS": "published"
+    },
+    {
+      "ID": "jane-fitz",
+      "NAME": "Jane Fitz",
+      "CITY": "LONDON",
+      "COUNTRY": "UK",
+      "GENRE": "HOUSE · TECHNO",
+      "BIO": "ロンドンのDJ／プロモーター。90年代末から倉庫やスタジオを渡り歩く口コミのパーティー Peg を2009年まで続け、2012年には Jade Seatle と Night Moves を始めた。英国のフェスティバル Freerotation のレジデントを務め、Rinse FM にも番組を持ってきた。初期UKアシッド、ハウス、サイケデリックなテクノ、トランスまでを行き来する。",
+      "SOUNDCLOUD": "https://soundcloud.com/janefitz",
+      "STATUS": "published"
+    },
+    {
+      "ID": "melina-serser",
+      "NAME": "Melina Serser",
+      "CITY": "MONTEVIDEO",
+      "COUNTRY": "URUGUAY",
+      "BIO": "ウルグアイ・モンテビデオを拠点とするDJ。DJ Koolt のDJスクールで学び、彼を師と仰ぐ。レコードを軸にした幅広い選曲で知られ、2020年に RA のポッドキャスト RA.752 を手がけたほか、Dekmantel Podcast にもミックスを提供。Dekmantel Selectors にも出演している。",
+      "SOUNDCLOUD": "https://soundcloud.com/melinaserser",
+      "STATUS": "published"
+    },
+    {
+      "ID": "philipp-otterbach",
+      "NAME": "Philipp Otterbach",
+      "COUNTRY": "GERMANY",
+      "GENRE": "HOUSE · TECHNO · ELECTRO",
+      "BIO": "ドイツのDJ／プロデューサー／レコードコレクター。2004年にデュッセルドルフの Salon des Amateurs が開店した際、最初期のレジデントの一人となった。R.I.O.、Tour Messier、Knekelhuis などから作品を発表している。",
+      "SOUNDCLOUD": "https://soundcloud.com/philipp-otterbach",
+      "STATUS": "published"
+    },
+    {
+      "ID": "stanislav-tolkachev",
+      "NAME": "Stanislav Tolkachev",
+      "CITY": "BERLIN",
+      "COUNTRY": "GERMANY",
+      "GENRE": "TECHNO",
+      "BIO": "ウクライナのテクノ・アーティスト。2000年代初頭にドニプロでテクノを始め、ウクライナのテクノシーンを代表する存在として知られる。モジュラーシンセを用いた生々しい制作を軸に、M_Rec、Modularz、Geophone などからリリースしてきた。トビリシの KHIDI ではレジデントを務めた。現在はベルリンを拠点とする。",
+      "INSTAGRAM": "https://www.instagram.com/tolkachevstanislav/",
+      "SOUNDCLOUD": "https://soundcloud.com/stanislavtolkachev",
+      "BANDCAMP": "https://tolkachev.bandcamp.com/",
+      "STATUS": "published"
+    },
+    {
+      "ID": "akuma-no-numa",
+      "NAME": "Akuma No Numa",
+      "CITY": "TOKYO",
+      "COUNTRY": "JAPAN",
+      "GENRE": "TECHNO · HOUSE · EXPERIMENTAL",
+      "BIO": "COMPUMA、Dr.Nishimura、AWANO の3人によるDJユニット。2008年に結成され、東京・下北沢 MORE を拠点に、ほぼ年1回の不定期パーティーを開いてきた。2013年からは3人のバック・トゥ・バックを軸に、ハウス、テクノ、ニューエイジ、インダストリアル、ワールドミュージックまでを混ぜ合わせる。rural や FRUE にも出演している。",
+      "STATUS": "published"
     }
   ]
 }

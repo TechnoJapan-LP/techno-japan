@@ -1,6 +1,6 @@
 {
-  "_generatedAt": "2026-12-02T08:52:13.673Z",
-  "count": 1634,
+  "_generatedAt": "2026-12-04T14:10:16.749Z",
+  "count": 1645,
   "items": [
     {
       "EDITION_ID": "waifu-2026",
@@ -52,7 +52,7 @@
     },
     {
       "EDITION_ID": "arch-2026",
-      "ACT_LABEL": "CAPTAIN-K",
+      "ARTIST_ID": "captain-k",
       "SET_TYPE": "dj",
       "SORT": "2"
     },
@@ -137,6 +137,19 @@
     {
       "EDITION_ID": "rainbow-disco-club-2026",
       "ACT_LABEL": "Antal & Hunee",
+      "ACT_PARTS": [
+        {
+          "name": "Antal",
+          "id": "antal"
+        },
+        {
+          "name": "Hunee",
+          "id": "hunee"
+        }
+      ],
+      "ACT_JOINS": [
+        "&"
+      ],
       "SET_TYPE": "dj",
       "SORT": "1"
     },
@@ -247,6 +260,24 @@
     {
       "EDITION_ID": "rainbow-disco-club-2026",
       "ACT_LABEL": "Sisi b2b Ouissam b2b Yamarchy",
+      "ACT_PARTS": [
+        {
+          "name": "Sisi",
+          "id": ""
+        },
+        {
+          "name": "Ouissam",
+          "id": "ouissam"
+        },
+        {
+          "name": "Yamarchy",
+          "id": "yamarchy"
+        }
+      ],
+      "ACT_JOINS": [
+        "b2b",
+        "b2b"
+      ],
       "SET_TYPE": "b2b",
       "SORT": "17"
     },
@@ -2700,11 +2731,13 @@
     {
       "EDITION_ID": "rural-2026",
       "ARTIST_ID": "herbalistek",
+      "ACT_LABEL": "Herbalistek",
       "SET_TYPE": "dj",
       "SORT": "9"
     },
     {
       "EDITION_ID": "rural-2026",
+      "ARTIST_ID": "jane-fitz",
       "ACT_LABEL": "Jane Fitz",
       "SET_TYPE": "dj",
       "SORT": "10"
@@ -2736,6 +2769,7 @@
     {
       "EDITION_ID": "rural-2026",
       "ARTIST_ID": "levolant",
+      "ACT_LABEL": "LEVOLANT",
       "SET_TYPE": "dj",
       "SORT": "15"
     },
@@ -2784,6 +2818,7 @@
     {
       "EDITION_ID": "rural-2026",
       "ARTIST_ID": "suimin",
+      "ACT_LABEL": "Suimin",
       "SET_TYPE": "dj",
       "SORT": "23"
     },
@@ -2802,18 +2837,21 @@
     {
       "EDITION_ID": "rural-2026",
       "ARTIST_ID": "yama",
+      "ACT_LABEL": "YAMA",
       "SET_TYPE": "dj",
       "SORT": "26"
     },
     {
       "EDITION_ID": "rural-2026",
       "ARTIST_ID": "yamarchy",
+      "ACT_LABEL": "Yamarchy",
       "SET_TYPE": "dj",
       "SORT": "27"
     },
     {
       "EDITION_ID": "rural-2026",
       "ARTIST_ID": "yellowuhuru",
+      "ACT_LABEL": "YELLOWUHURU",
       "SET_TYPE": "dj",
       "SORT": "28"
     },
@@ -3343,6 +3381,19 @@
     {
       "EDITION_ID": "otsukimi-2026",
       "ACT_LABEL": "Hypnotic Black Magic × Qmico",
+      "ACT_PARTS": [
+        {
+          "name": "Hypnotic Black Magic",
+          "id": ""
+        },
+        {
+          "name": "Qmico",
+          "id": "qmico"
+        }
+      ],
+      "ACT_JOINS": [
+        "×"
+      ],
       "SET_TYPE": "dj",
       "SORT": "9"
     },
@@ -5181,6 +5232,19 @@
     {
       "EDITION_ID": "ultra-japan-2026",
       "ACT_LABEL": "KEN ISHII B2B RISA TANIGUCHI",
+      "ACT_PARTS": [
+        {
+          "name": "KEN ISHII",
+          "id": "ken-ishii"
+        },
+        {
+          "name": "RISA TANIGUCHI",
+          "id": "risa-taniguchi"
+        }
+      ],
+      "ACT_JOINS": [
+        "B2B"
+      ],
       "SET_TYPE": "dj",
       "SORT": "7"
     },
@@ -5661,6 +5725,19 @@
     {
       "EDITION_ID": "each-story-2026",
       "ACT_LABEL": "COMPUMA × Naoyuki Uchida",
+      "ACT_PARTS": [
+        {
+          "name": "COMPUMA",
+          "id": "compuma"
+        },
+        {
+          "name": "Naoyuki Uchida",
+          "id": ""
+        }
+      ],
+      "ACT_JOINS": [
+        "×"
+      ],
       "SET_TYPE": "dj",
       "SORT": "18"
     },
@@ -6566,7 +6643,7 @@
     },
     {
       "EDITION_ID": "sawagi-festival-2025",
-      "ACT_LABEL": "Akuma no Numa",
+      "ARTIST_ID": "akuma-no-numa",
       "SET_TYPE": "dj",
       "SORT": "1"
     },
@@ -6621,6 +6698,19 @@
     {
       "EDITION_ID": "sawagi-festival-2025",
       "ACT_LABEL": "DJ Hikaru x DJ YOGURT",
+      "ACT_PARTS": [
+        {
+          "name": "DJ Hikaru",
+          "id": ""
+        },
+        {
+          "name": "DJ YOGURT",
+          "id": "dj-yogurt"
+        }
+      ],
+      "ACT_JOINS": [
+        "x"
+      ],
       "SET_TYPE": "dj",
       "SORT": "10"
     },
@@ -6657,6 +6747,19 @@
     {
       "EDITION_ID": "sawagi-festival-2025",
       "ACT_LABEL": "IORI x SO",
+      "ACT_PARTS": [
+        {
+          "name": "IORI",
+          "id": ""
+        },
+        {
+          "name": "SO",
+          "id": "so"
+        }
+      ],
+      "ACT_JOINS": [
+        "x"
+      ],
       "SET_TYPE": "dj",
       "SORT": "16"
     },
@@ -6693,6 +6796,19 @@
     {
       "EDITION_ID": "sawagi-festival-2025",
       "ACT_LABEL": "Mamazu x SUNGA",
+      "ACT_PARTS": [
+        {
+          "name": "Mamazu",
+          "id": ""
+        },
+        {
+          "name": "SUNGA",
+          "id": "sunga"
+        }
+      ],
+      "ACT_JOINS": [
+        "x"
+      ],
       "SET_TYPE": "dj",
       "SORT": "22"
     },
@@ -7065,6 +7181,19 @@
     {
       "EDITION_ID": "mutek-2026",
       "ACT_LABEL": "Daito Manabe x ELEVENPLAY",
+      "ACT_PARTS": [
+        {
+          "name": "Daito Manabe",
+          "id": "daito-manabe"
+        },
+        {
+          "name": "ELEVENPLAY",
+          "id": ""
+        }
+      ],
+      "ACT_JOINS": [
+        "x"
+      ],
       "SET_TYPE": "dj",
       "SORT": "2"
     },
@@ -8443,13 +8572,14 @@
     {
       "EDITION_ID": "resonance-2026",
       "ARTIST_ID": "yuta",
+      "ACT_LABEL": "YUTA",
       "SET_TYPE": "dj",
       "SORT": "7"
     },
     {
       "EDITION_ID": "resonance-2026",
-      "ARTIST_ID": "zundokodisco",
-      "ACT_LABEL": "ZUNDOKODISCO",
+      "ARTIST_ID": "zundoko-disco",
+      "ACT_LABEL": "ZUNDOKO DISCO",
       "SET_TYPE": "dj",
       "SORT": "8"
     },
@@ -8490,6 +8620,7 @@
     },
     {
       "EDITION_ID": "rainbow-disco-club-2027",
+      "ARTIST_ID": "danilo-plessow",
       "ACT_LABEL": "Danilo Plessow (MCDE)",
       "SET_TYPE": "dj",
       "SORT": "6"
@@ -8497,7 +8628,7 @@
     {
       "EDITION_ID": "rainbow-disco-club-2027",
       "ARTIST_ID": "dea",
-      "ACT_LABEL": "Dea",
+      "ACT_LABEL": "Dea Barandana",
       "SET_TYPE": "dj",
       "SORT": "7"
     },
@@ -9646,6 +9777,19 @@
     {
       "EDITION_ID": "rainbow-disco-club-2025",
       "ACT_LABEL": "Kuniyuki & Xiaolin",
+      "ACT_PARTS": [
+        {
+          "name": "Kuniyuki",
+          "id": "kuniyuki"
+        },
+        {
+          "name": "Xiaolin",
+          "id": "xiaolin"
+        }
+      ],
+      "ACT_JOINS": [
+        "&"
+      ],
       "SET_TYPE": "live",
       "SORT": "8"
     },
@@ -9684,6 +9828,19 @@
     {
       "EDITION_ID": "rainbow-disco-club-2025",
       "ACT_LABEL": "DJ Nobu b2b Batu",
+      "ACT_PARTS": [
+        {
+          "name": "DJ Nobu",
+          "id": "dj-nobu"
+        },
+        {
+          "name": "Batu",
+          "id": ""
+        }
+      ],
+      "ACT_JOINS": [
+        "b2b"
+      ],
       "SET_TYPE": "b2b",
       "SORT": "14"
     },
@@ -9871,6 +10028,7 @@
     },
     {
       "EDITION_ID": "rainbow-disco-club-2027",
+      "ARTIST_ID": "ogazon",
       "ACT_LABEL": "Ogazón",
       "SET_TYPE": "dj",
       "SORT": "18"
@@ -9902,6 +10060,93 @@
       "ACT_LABEL": "Xiaolin",
       "SET_TYPE": "dj",
       "SORT": "22"
+    },
+    {
+      "EDITION_ID": "rural-2027",
+      "ARTIST_ID": "djrum",
+      "ACT_LABEL": "Djrum",
+      "SET_TYPE": "dj",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "rural-2027",
+      "ACT_LABEL": "Hue Ray",
+      "SET_TYPE": "dj",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "rural-2027",
+      "ARTIST_ID": "jane-fitz",
+      "ACT_LABEL": "Jane Fitz",
+      "SET_TYPE": "dj",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "rural-2027",
+      "ARTIST_ID": "kugel",
+      "ACT_LABEL": "Kugel",
+      "SET_TYPE": "dj",
+      "SORT": "4"
+    },
+    {
+      "EDITION_ID": "rural-2027",
+      "ARTIST_ID": "melina-serser",
+      "ACT_LABEL": "Melina Serser",
+      "SET_TYPE": "dj",
+      "SORT": "5"
+    },
+    {
+      "EDITION_ID": "rural-2027",
+      "ACT_LABEL": "OCCA B2B Sunju Hargun",
+      "ACT_PARTS": [
+        {
+          "name": "OCCA",
+          "id": "occa"
+        },
+        {
+          "name": "Sunju Hargun",
+          "id": ""
+        }
+      ],
+      "ACT_JOINS": [
+        "B2B"
+      ],
+      "SET_TYPE": "dj",
+      "SORT": "6"
+    },
+    {
+      "EDITION_ID": "rural-2027",
+      "ARTIST_ID": "philipp-otterbach",
+      "ACT_LABEL": "Philipp Otterbach",
+      "SET_TYPE": "dj",
+      "SORT": "7"
+    },
+    {
+      "EDITION_ID": "rural-2027",
+      "ARTIST_ID": "stanislav-tolkachev",
+      "ACT_LABEL": "Stanislav Tolkachev",
+      "SET_TYPE": "dj",
+      "SORT": "8"
+    },
+    {
+      "EDITION_ID": "rural-2027",
+      "ACT_LABEL": "teppei",
+      "SET_TYPE": "dj",
+      "SORT": "9"
+    },
+    {
+      "EDITION_ID": "rural-2027",
+      "ARTIST_ID": "yellowuhuru",
+      "ACT_LABEL": "YELLOWUHURU",
+      "SET_TYPE": "dj",
+      "SORT": "10"
+    },
+    {
+      "EDITION_ID": "rural-2027",
+      "ARTIST_ID": "akuma-no-numa",
+      "ACT_LABEL": "Akuma No Numa",
+      "SET_TYPE": "dj",
+      "SORT": "11"
     }
   ]
 }

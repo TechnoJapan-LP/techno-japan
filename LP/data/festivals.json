@@ -1,5 +1,5 @@
 {
-  "_generatedAt": "2026-12-02T08:52:13.673Z",
+  "_generatedAt": "2026-12-04T14:10:16.749Z",
   "count": 93,
   "items": [
     {
@@ -654,12 +654,13 @@
       "LAT": "37.602",
       "LNG": "140.1982",
       "IMAGE": "images/festivals/rural.webp",
-      "FLYER": "images/festivals/rural-flyer.webp",
       "GENRE": "TECHNO, HOUSE, MINIMAL, AMBIENT",
       "DESC": "「A Peak Experience」を掲げ、音を鳴らす場ではなく、時間をかけて編み上げられていく体験としてフェスティバルを設計してきた。会場の nowhere CAMP は安達太良山の麓、沼尻高原にあり、山と温泉に囲まれている。この場所での開催は3年目になる。 2026年は31組が出演する。Lena Willikens、Jane Fitz、Vladimir Ivkovic といった欧州の選曲家に、Sunju Hargun、dj sniff、そして悪魔の沼や鏡民といった日本語名義が並ぶ。欧州の実験性、アジアの感性、日本各地の土着的なローカルシーンをひとつの流れとして繋ぐという編成方針が、そのままラインナップに出ている。東北在住者向けの割引券種も設けられている。",
-      "TICKETURL": "https://ruraljp.zaiko.io/e/rural2026",
+      "URL": "https://ruraljp.com/",
+      "TICKETURL": "https://ruraljp.zaiko.io/e/rural2027",
       "INSTAGRAM": "https://www.instagram.com/rural.jp/",
-      "EDITIONS": "[{\"year\":\"2026\",\"edition\":\"17\",\"date\":\"2026-07-17/2026-07-20\",\"location\":\"nowhere CAMP\",\"location_ja\":\"\",\"address\":\"福島県耶麻郡猪苗代町大字蚕養字沼尻山甲2864\",\"lat\":\"37.602\",\"lng\":\"140.1982\",\"ticketUrl\":\"https://ruraljp.zaiko.io/e/rural2026\",\"flyer\":\"\",\"status\":\"announced\",\"lineup\":[\"Al Wootton\",\"APEPA\",\"Atsushi Maeda\",\"Carpas Wiño Klint\",\"Chhabb\",\"DJ mew\",\"dj sniff\",\"Enantiomorphs\",\"Herbalistek\",\"Jane Fitz\",\"KAPI\",\"Kiss Nuka\",\"LAP\",\"Lena Willikens\",\"LEVOLANT\",\"MANISDRON\",\"MITAYO\",\"Nao\",\"NDRX\",\"RS Tangent\",\"SAMO\",\"SOUKI\",\"suimin\",\"Toner\",\"Volodymyr Gnatenko\",\"YAMA\",\"YAMARCHY\",\"YELLOWUHURU\",\"YuY\",\"Akuma No Numa\",\"Kyomi\"]}]",
+      "LINEUP": "djrum, hue-ray, jane-fitz, kugel, melina-serser, philipp-otterbach, stanislav-tolkachev, teppei, yellowuhuru, akuma-no-numa",
+      "EDITIONS": "[{\"_row\":72,\"_editionId\":\"rural-2026\",\"year\":\"2026\",\"edition\":\"\",\"date\":\"2026-07-17/2026-07-20\",\"location\":\"nowhere CAMP\",\"location_ja\":\"\",\"pref\":\"\",\"venueId\":\"\",\"address\":\"福島県耶麻郡猪苗代町大字蚕養字沼尻山甲2864\",\"lat\":\"37.602\",\"lng\":\"140.1982\",\"ticketUrl\":\"https://ruraljp.zaiko.io/e/rural2026\",\"flyer\":\"images/festivals/rural-flyer.webp\",\"status\":\"announced\",\"lineup\":[\"Al Wootton\",\"APEPA\",\"Atsushi Maeda\",\"Carpas Wiño Klint\",\"Chhabb\",\"DJ mew\",\"dj sniff\",\"Enantiomorphs\",\"Herbalistek\",\"Jane Fitz\",\"KAPI\",\"Kiss Nuka\",\"LAP\",\"Lena Willikens\",\"LEVOLANT\",\"MANISDRON\",\"MITAYO\",\"Nao\",\"NDRX\",\"RS Tangent\",\"SAMO\",\"SOUKI\",\"suimin\",\"Toner\",\"Volodymyr Gnatenko\",\"YAMA\",\"YAMARCHY\",\"YELLOWUHURU\",\"YuY\",\"悪魔の沼\",\"鏡民\"]},{\"_row\":127,\"_editionId\":\"rural-2027\",\"year\":\"2027\",\"edition\":\"\",\"date\":\"2027-07-16/2027-07-19\",\"location\":\"nowhere CAMP\",\"location_ja\":\"\",\"pref\":\"\",\"venueId\":\"\",\"address\":\"福島県耶麻郡猪苗代町大字蚕養字沼尻山甲2864\",\"lat\":\"37.602\",\"lng\":\"140.1982\",\"ticketUrl\":\"\",\"flyer\":\"\",\"status\":\"announced\",\"lineup\":[\"Djrum\",\"Hue Ray\",\"Jane Fitz\",\"Kugel\",\"Melina Serser\",\"OCCA B2B Sunju Hargun\",\"Philipp Otterbach\",\"Stanislav Tolkachev\",\"teppei\",\"YELLOWUHURU\",\"Akuma No Numa\"]}]",
       "STATUS": "published",
       "metaDescription": "安達太良山の麓、沼尻高原のnowhere CAMPで3年目の開催。Lena Willikens、Jane Fitz、Vladimir Ivkovic、dj sniff、悪魔の沼ら31組が出演。欧州の実験性とアジアの感性、日本各地のローカルシーンが交差する体験型フェスRural 2026。",
       "DESC_EN": "Rural is built around a single idea: not a place where music is played, but an experience assembled slowly over time. Its stated aim is a peak experience. The site, nowhere CAMP, sits on the Numajiri plateau at the foot of Mount Adatara in Fukushima, surrounded by mountains and hot springs. 2026 marks the third edition held here. Thirty-one acts are booked. European selectors including Lena Willikens, Jane Fitz and Vladimir Ivkovic appear alongside Sunju Hargun, dj sniff, and Japanese-language projects such as Akuma no Numa and Kyomin. The programming brief is to connect European experimentalism, Asian sensibility and Japan's own regional scenes into one continuous flow, and the lineup reads exactly that way. A discounted ticket tier exists for residents of the Tohoku region.",
