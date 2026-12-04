@@ -17100,3 +17100,4 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 
 ### 次の担当への注意・判断待ち
 - 括弧付きのユニット表記（例: Aus Isoda (aus × Kenichiro Isoda)）は意図的に分割しない。
+- 追記（同日）: preflight の「ARTICLE本番表示プレビュー」が detail.css の版ずれ（CMS プレビュー側が v100 のまま）で失敗したため、LP/cms.js の記事プレビューを detail.css?v=101 に、cms.html を cms.js?v=230 に更新。CSS の版を上げるときは cms.js のプレビュー側も同時に上げること。
