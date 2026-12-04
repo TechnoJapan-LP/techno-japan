@@ -17157,3 +17157,5 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 ### 次の担当への注意・判断待ち
 - 文体ガイドを直したら node scripts/build-news-draft-style.mjs で再生成し、GAS の news-draft-style.gs も貼り直す（検査が再生成忘れを止める）。
 - 冥丁の作品名の英語表記（Lost Japanese Mood / Kwaidan / Komachi / Kofū / Menō）はユーザー確認待ち。
+- 追記（同日）: GAS 本番のコード.gs で aiNewsDraft を差し替え、末尾に NEWS_DRAFT_STYLE_GUIDE を追加（差し替え前の関数がリポジトリの旧版と一致することをハッシュで確認、差し替え後もハッシュ一致）。保存→デプロイを管理で「バージョン 67（ai_news_draft 文体ガイド反映 2026-12-05）」に更新。本番 URL へ festival 空で ai_news_draft を送り「festival.id と festival.name は必須です」が返る（＝ガイド未投入エラーではない）ことと get_sheet が動くことを確認。Claude を呼ぶ実生成はユーザーの CMS 操作で確認する。
+- bio_en 10件はシートへ書き込み済み・読み直しで照合済み。本番反映はユーザーの Publish Now 待ち。
