@@ -186,8 +186,11 @@ let ARTIST_DB = [
   {id:'powder',name:'POWDER'},{id:'sapphire-slows',name:'SAPPHIRE SLOWS'},
   {id:'mars89',name:'MARS89'},
 ];
+/* 通信前のフォールバックDBは、公開サイトに元から埋め込んだ公開名簿。 */
+ARTIST_DB.forEach(a=>{a.status='published'});
 const ARTIST_LIST = ARTIST_DB.map(a => a.id);
 let artistDbLoaded = false;
+let artistDbLoadPromise = null;
 const GRADIENT_PRESETS = [
   {label:'Forest',  val:'linear-gradient(135deg, #0a1a0a 0%, #1a3a2a 40%, #0d2818 70%, #050f08 100%)'},
   {label:'Night',   val:'linear-gradient(135deg, #0a0a14 0%, #12102a 40%, #1a0e28 70%, #080810 100%)'},
@@ -4086,6 +4089,116 @@ function updateEditionField(i, key, value){
 function parseEditionLineupText(value){
   return String(value||'').split(/[\n,]+/).map(s=>s.trim()).filter(Boolean);
 }
+/* サイトの scripts/lineup-label-resolution.mjs と同じ規則で、入力中の
+   ACT_LABEL がどこへリンクされるかを表示する。ここでは保存前の文字列を
+   見せるだけで、ed.lineup や保存処理は変更しない。 */
+function lineupPreviewNorm_(value){
+  return String(value||'').toLowerCase().replace(/\s+/g,' ').trim();
+}
+function lineupPreviewIsPublished_(status){
+  const s=String(status==null?'':status).trim().toLowerCase();
+  return s!=='draft'&&s!=='archived';
+}
+function lineupPreviewMaps_(artistDB){
+  const all=new Map(), published=new Map(), publishedIds=new Set();
+  (Array.isArray(artistDB)?artistDB:[]).forEach(a=>{
+    const id=String(a&&a.id||'').trim(), name=String(a&&a.name||'').trim();
+    if(!id) return;
+    const item={id,name,status:String(a&&a.status||'').trim().toLowerCase()};
+    [name,id].forEach(value=>{
+      const key=lineupPreviewNorm_(value);
+      if(key&&!all.has(key)) all.set(key,item);
+      if(lineupPreviewIsPublished_(item.status)&&key&&!published.has(key)) published.set(key,id);
+    });
+    if(lineupPreviewIsPublished_(item.status)) publishedIds.add(id);
+  });
+  return {all,published,publishedIds};
+}
+function lineupPreviewSplit_(actLabel,nameToArtist,publishedArtistIds){
+  const label=String(actLabel||'').trim();
+  if(!label||/[()（）]/.test(label)||nameToArtist.has(lineupPreviewNorm_(label))) return null;
+  const separator=/(\s+b2b\s+|×|\s+x\s+|\s+&\s+)/ig;
+  const parts=[],joins=[]; let last=0,match;
+  while((match=separator.exec(label))!==null){
+    parts.push(label.slice(last,match.index).trim()); joins.push(match[0].trim()); last=match.index+match[0].length;
+  }
+  if(!joins.length) return null;
+  parts.push(label.slice(last).trim());
+  if(parts.some(part=>!part)) return null;
+  const resolved=parts.map(name=>{
+    const byName=nameToArtist.get(lineupPreviewNorm_(name))||'';
+    const byId=/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(name)&&publishedArtistIds.has(name)?name:'';
+    const id=byName||byId;
+    return {name,id:id&&publishedArtistIds.has(id)?id:''};
+  });
+  return resolved.some(part=>part.id)?{parts:resolved,joins}:null;
+}
+function lineupPreviewResolve_(name,maps){
+  const key=lineupPreviewNorm_(name);
+  if(!key) return {kind:'unmatched',name:String(name||'').trim(),artist:null};
+  const publishedId=maps.published.get(key)||'';
+  if(publishedId){
+    const artist=maps.all.get(lineupPreviewNorm_(publishedId))||maps.all.get(key);
+    return {kind:'linked',name:artist&&artist.name||String(name).trim(),id:publishedId,artist};
+  }
+  const artist=maps.all.get(key);
+  if(artist) return {kind:'unpublished',name:artist.name||String(name).trim(),id:artist.id,artist};
+  return {kind:'unmatched',name:String(name||'').trim(),artist:null};
+}
+function lineupPreviewStatusHtml_(result){
+  if(result.kind==='linked') return '<span class="lineup-preview-status lineup-preview-linked">✓ リンク '+esc(result.name)+' <small>('+esc(result.id)+')</small></span>';
+  if(result.kind==='unpublished') return '<span class="lineup-preview-status lineup-preview-unpublished">非公開のためリンクなし <small>'+esc(result.name)+'</small></span>';
+  return '<span class="lineup-preview-status lineup-preview-unmatched">未登録（'+esc(result.name)+'）</span>';
+}
+function lineupPreviewPanelContentHtml_(value,artistDB,loading=false){
+  const rows=parseEditionLineupText(value), maps=lineupPreviewMaps_(artistDB);
+  let linkedGroups=0, compositeGroups=0, linkedPeople=0, unmatchedGroups=0;
+  const html=rows.map(label=>{
+    const whole=lineupPreviewResolve_(label,maps);
+    const composite=lineupPreviewSplit_(label,maps.published,maps.publishedIds);
+    if(composite){
+      compositeGroups++;
+      const results=composite.parts.map(part=>lineupPreviewResolve_(part.name,maps));
+      linkedPeople+=results.filter(x=>x.kind==='linked').length;
+      return '<div class="lineup-preview-row lineup-preview-composite">'+results.map((result,n)=>
+        (n?'<span class="lineup-preview-join"> '+esc(composite.joins[n-1])+' </span>':'')+lineupPreviewStatusHtml_(result)
+      ).join('')+'</div>';
+    }
+    if(whole.kind==='linked') linkedGroups++;
+    if(whole.kind==='unmatched') unmatchedGroups++;
+    const hasSeparator=/(\s+b2b\s+|×|\s+x\s+|\s+&\s+)/i.test(label);
+    let reason='';
+    if(hasSeparator&&whole.kind==='unmatched'){
+      reason=/[()（）]/.test(label)
+        ? '括弧付きのため分けません（名前だけ表示）'
+        : '登録済みの人がいないため分けません（名前だけ表示）';
+    }
+    return '<div class="lineup-preview-row">'+lineupPreviewStatusHtml_(whole)
+      +(reason?'<span class="lineup-preview-reason">'+reason+'</span>':'')+'</div>';
+  }).join('');
+  const summary='リンク付き '+linkedGroups+'組 / 共演 '+compositeGroups+'組（リンク '+linkedPeople+'人）/ 未登録 '+unmatchedGroups+'組';
+  return (loading?'<div class="lineup-preview-loading">アーティスト名簿を読み込み中…</div>':'')
+    +'<div class="lineup-link-preview-summary">'+summary+'</div>'
+    +(html||'<div class="lineup-preview-empty">入力するとリンク判定を表示します</div>');
+}
+function lineupPreviewPanelHtml_(value,artistDB,loading=false){
+  return '<div class="lineup-link-preview">'+lineupPreviewPanelContentHtml_(value,artistDB,loading)+'</div>';
+}
+function lineupPreviewPanelWithIdHtml_(index,value,artistDB,loading=false){
+  return '<div id="edition-lineup-preview-'+index+'" class="lineup-link-preview">'
+    +lineupPreviewPanelContentHtml_(value,artistDB,loading)+'</div>';
+}
+function updateEditionLineupPreview_(textarea,index){
+  const panel=document.getElementById('edition-lineup-preview-'+index);
+  if(panel) panel.innerHTML=lineupPreviewPanelContentHtml_(textarea.value,ARTIST_DB);
+}
+function refreshEditionLineupPreviews_(){
+  editions.forEach((_,index)=>{
+    const panel=document.getElementById('edition-lineup-preview-'+index);
+    const textarea=document.getElementById('edition-lineup-input-'+index);
+    if(panel&&textarea) panel.innerHTML=lineupPreviewPanelContentHtml_(textarea.value,ARTIST_DB);
+  });
+}
 function editionUploadId(ed){
   return String(ed._editionId || ((document.getElementById('f-id')?.value||'').trim()+'-'+String(ed.year||'').trim())).replace(/[^a-z0-9-]+/gi,'-').replace(/^-+|-+$/g,'').toLowerCase();
 }
@@ -4162,10 +4275,14 @@ function renderEditions(){
       <div class="edition-flyer-tools"><input type="url" id="edition-flyer-url-${i}" placeholder="Flyer image URL"><button type="button" class="btn btn-sm btn-accent" onclick="uploadEditionFlyerFromUrl(${i},this)">UPLOAD URL</button><label class="btn btn-sm">Upload Flyer<input type="file" accept="image/*" style="display:none" onchange="uploadEditionFlyer(this,${i})"></label></div>
       ${editionFlyerPreview(i,ed)}
       <label class="edition-lineup-label">Lineup (1組1行 / comma-separated)
-        <textarea rows="5" placeholder="1組1行、またはカンマ区切りで貼り付け" onchange="updateEditionField(${i},'lineup',parseEditionLineupText(this.value))">${esc((ed.lineup||[]).join('\n'))}</textarea>
+        <textarea id="edition-lineup-input-${i}" rows="5" placeholder="1組1行、またはカンマ区切りで貼り付け" oninput="updateEditionLineupPreview_(this,${i})" onchange="updateEditionField(${i},'lineup',parseEditionLineupText(this.value))">${esc((ed.lineup||[]).join('\n'))}</textarea>
+        ${lineupPreviewPanelWithIdHtml_(i,(ed.lineup||[]).join('\n'),ARTIST_DB,!artistDbLoaded)}
         <button type="button" class="btn btn-sm" onclick="clearEditionLineup(${i})" style="margin-top:6px">🗑 この回のLINEUPを全部クリア</button>
       </label>
     </div>`;
+  if(!artistDbLoaded&&typeof loadArtistDB==='function'){
+    loadArtistDB().then(refreshEditionLineupPreviews_);
+  }
 }
 
 // EDITIONS / LINEUPS シートを優先して開催回を読み込む。GASが未接続の場合は
@@ -4266,14 +4383,17 @@ async function loadEditionsFromSheet(festivalId){
    ============================================================== */
 function loadArtistDB(){
   if(artistDbLoaded) return Promise.resolve();
-  return fetch(GAS_URL+'?action=get_sheet&sheet=ARTISTS')
+  if(artistDbLoadPromise) return artistDbLoadPromise;
+  artistDbLoadPromise=fetch(GAS_URL+'?action=get_sheet&sheet=ARTISTS')
     .then(r=>r.json()).then(d=>{
       if(d.status==='ok'&&d.rows&&d.rows.length){
-        ARTIST_DB=d.rows.map(r=>({id:r.id||'',name:r.name||'',image:r.image||'',bio:r.bio_ja||r.bio||'',bio_en:r.bio_en||'',genre:r.genre||'',city:r.city||r.pref||'',country:r.country||'',instagram:r.instagram||'',soundcloud:r.soundcloud||'',bandcamp:r.bandcamp||'',website:r.website||''})).filter(a=>a.id);
+        ARTIST_DB=d.rows.map(r=>({id:r.id||'',name:r.name||'',status:r.status||'',image:r.image||'',bio:r.bio_ja||r.bio||'',bio_en:r.bio_en||'',genre:r.genre||'',city:r.city||r.pref||'',country:r.country||'',instagram:r.instagram||'',soundcloud:r.soundcloud||'',bandcamp:r.bandcamp||'',website:r.website||''})).filter(a=>a.id);
         ARTIST_LIST.length=0; ARTIST_DB.forEach(a=>ARTIST_LIST.push(a.id));
         artistDbLoaded=true;
       }
-    }).catch(()=>{/* fallback to hardcoded */});
+    }).catch(()=>{/* fallback to hardcoded */})
+    .finally(()=>{artistDbLoadPromise=null;});
+  return artistDbLoadPromise;
 }
 
 /* ==============================================================

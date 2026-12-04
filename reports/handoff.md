@@ -17103,3 +17103,29 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 - 追記（同日）: preflight の「ARTICLE本番表示プレビュー」が detail.css の版ずれ（CMS プレビュー側が v100 のまま）で失敗したため、LP/cms.js の記事プレビューを detail.css?v=101 に、cms.html を cms.js?v=230 に更新。CSS の版を上げるときは cms.js のプレビュー側も同時に上げること。
 - 追記（同日・本番確認）: d601c08e0 を push（preflight 全件成功）→ Deploy 成功 → Publish pipeline（workflow_dispatch 47351012802）成功。本番で ultra-japan の KEN ISHII / RISA TANIGUCHI、rainbow-disco-club の Antal / Hunee・Kuniyuki / Xiaolin・Ouissam / Yamarchy・DJ Nobu がそれぞれリンク、EN ページも /en/artists/ へリンク、ken-ishii / risa-taniguchi / hunee / xiaolin の詳細に該当フェスが出演フェスとして載ることを curl で確認。
 - 記事日付の復旧: ユーザーが修正版 CMS（v230）で Publish Now → 0754ec879。ARTICLES の date 28本が正しい値（good-dates）と 28/28 一致、本番 data.js でも 28/28 一致。nippachi-2026-info は 2026-12-01（シートの値どおり）。
+
+## 2026-12-04 CMS 開催回 Lineup 欄に「リンク確認」パネル
+
+### 実施
+- CMS の開催回 Lineup textarea の直下に、入力中に即時更新されるリンク確認パネルを追加（LP/cms.js / cms.css、cms.js?v=231・cms.css?v=68）。
+- 行ごとに「✓ リンク」「非公開のためリンクなし」「未登録（名前だけ表示）」、共演行はパートごとに判定、分割しない理由（括弧付き／登録済みの人がいない）と集計を表示。
+- 判定はサイト生成と同じ規則（名前/ID の正規化完全一致、splitCompositeActLabel と同じ分割、STATUS 空欄は公開扱い＝fetch-data の isPublished と同じ）。cms.js に同じ実装を持ち、scripts/check_cms_lineup_link_preview.mjs で mjs 側と結果一致を検査（preflight に追加）。
+- ARTIST_DB に status を追加。名簿の読込前に開いた場合は「読み込み中…」を出し、読込後に描き直す。
+- 保存処理（syncLineupRowsForEdition 等）は変更なし。
+
+### コミット
+- 本エントリと同じコミット
+
+### 検証
+- check_cms_lineup_link_preview.mjs（14件＋HTML＋再描画）、check_cms_lineup.mjs 30件 成功。
+- headless Chrome（ローカル配信・GAS をモック、ARTISTS 読込を1.5秒遅延）で 1280px と 390px(dpr2, mobile): 読込中表示→読込後に描き直し（fetch 1回）、入力で即時更新、パネルは1つだけ（入れ子なし）、横はみ出し無し、textarea の change 後に editions[0].lineup が入力どおり8件。例外0件。
+- 本番 CMS での実操作は未確認（ユーザーの Cmd+Shift+R 後に確認予定）。
+
+### 変更したパターン
+- CMS 側に分割規則の3つ目の実装（lineup-label-resolution.mjs / build 側の利用 / cms.js）。一致は検査で担保。
+
+### 未確認の類似パターン
+- 旧 FESTIVALS の f-lineupTags（タグ式 LINEUP）にはパネルを付けていない。開催回 Lineup が正式入力元のため。
+
+### 次の担当への注意・判断待ち
+- 分割規則を変えるときは lineup-label-resolution.mjs と cms.js の lineupPreviewSplit_ を両方直す（検査が落ちて気付ける）。
