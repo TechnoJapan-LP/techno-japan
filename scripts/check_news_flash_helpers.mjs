@@ -4,6 +4,12 @@ import fs from 'node:fs';
 import vm from 'node:vm';
 
 const source = fs.readFileSync('LP/cms.js', 'utf8');
+const fmtDateStart = source.indexOf('function fmtDate(d){');
+const fmtDateEnd = source.indexOf('\nfunction buildArtistsJs', fmtDateStart);
+assert(fmtDateStart >= 0, 'fmtDate の定義開始が LP/cms.js から切り出せません');
+assert(fmtDateEnd > fmtDateStart, 'fmtDate の定義終了が LP/cms.js から切り出せません');
+const fmtDateSource = source.slice(fmtDateStart, fmtDateEnd).trim();
+assert(fmtDateSource.endsWith('}'), 'fmtDate の関数全体を LP/cms.js から切り出せません');
 const start = source.indexOf('function newsFlashNormalize_');
 const end = source.indexOf('function lineupArtistKey', start);
 assert(start >= 0 && end > start, 'NEWS_FLASH helper block が見つかりません');
@@ -29,6 +35,7 @@ const context = {
   insertImageAtCursor(...args) { calls.insertImageAtCursor.push(args); }
 };
 vm.createContext(context);
+vm.runInContext(fmtDateSource, context, {filename: 'LP/cms.js:fmtDate'});
 vm.runInContext(source.slice(start, end), context, {filename: 'LP/cms.js:NEWS_FLASH'});
 const api = context.window.TJNewsFlash;
 assert(api, 'window.TJNewsFlash が公開されていません');
