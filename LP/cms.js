@@ -487,7 +487,7 @@ function switchTab(section, tab, opts) {
     setTimeout(tryRecoverArticleDraft, 100);
     // DATE 未入力のまま公開すると記事詳細が開けないため、今日の日付をプリフィル
     const dEl = document.getElementById('ar-date');
-    if (dEl && !dEl.value) dEl.value = new Date().toISOString().slice(0, 10);
+    if (dEl && !dEl.value) dEl.value = fmtDate(new Date());
 
   }
   parent.querySelectorAll('.tab-bar button').forEach((b, i) => {
@@ -1011,10 +1011,7 @@ function slugify(s){
 }
 // 日本語のみタイトルなど slug が空になる場合の安全なフォールバック
 function fallbackSlug(){
-  const d = new Date();
-  const ymd = d.getFullYear().toString()
-    + String(d.getMonth()+1).padStart(2,'0')
-    + String(d.getDate()).padStart(2,'0');
+  const ymd = fmtDate(new Date()).replace(/-/g,'');
   return 'post-' + ymd;
 }
 function onArticleTitleInput(){
@@ -4022,7 +4019,7 @@ function editionDraft(year, fields={}){
 function nextEditionYear(){
   const years = editions.map(e => editionKeyParts(e.year).year)
     .filter(y => Number.isInteger(y) && y >= 2000 && y <= 2100);
-  return String(years.length ? Math.max(...years) + 1 : new Date().getFullYear());
+  return String(years.length ? Math.max(...years) + 1 : Number(fmtDate(new Date()).slice(0,4)));
 }
 function addEdition(){
   const year = nextEditionYear();
@@ -4041,7 +4038,7 @@ function createNextEdition(){
   const base=editions[selectedEditionIndex];
   if(!base) return toast('先に既存の開催回を選択してください','error');
   const match=String(base.year||'').match(/20\d{2}/);
-  const nextYear=match ? String(Number(match[0])+1) : String(new Date().getFullYear()+1);
+  const nextYear=match ? String(Number(match[0])+1) : String(Number(fmtDate(new Date()).slice(0,4))+1);
   if(editions.some(e=>String(e.year||'').trim()===nextYear)) return toast(nextYear+'年の開催回は既にあります','error');
   if(!confirm(''+nextYear+'年の次回開催を作成します。\n日程・チケット・フライヤー・LINEUPは空欄で作成されます。')) return;
   const editionNumber=String(base.edition||'').match(/^\d+$/) ? String(Number(base.edition)+1) : '';
@@ -4243,7 +4240,7 @@ async function loadEditionsFromSheet(festivalId){
         .sort((a,b)=>(Number(a.SORT)||0)-(Number(b.SORT)||0))
         .map(x=>lineupDisplayLabel(x)).filter(Boolean);
       const lrRaw=lineupSheetRows.filter(x=>String(x.EDITION_ID||'').trim()===eid).sort((a,b)=>(Number(a.SORT)||0)-(Number(b.SORT)||0));
-      const loaded={_row:row._row,_editionId:eid,_sheetRow:{...row},_lineupRows:lrRaw,year:row.EDITION||'',edition:'',date:[row.DATE_START,row.DATE_END].filter(Boolean).join('/'),location:row.LOCATION||'',location_ja:row.LOCATION_JA||'',pref:row.PREF||'',venueId:row.VENUE_ID||'',address:row.ADDRESS||'',lat:row.LAT||'',lng:row.LNG||'',ticketUrl:row.TICKETURL||'',flyer:row.FLYER||'',status:row.STATUS||'announced',lineup:lrRows};
+      const loaded={_row:row._row,_editionId:eid,_sheetRow:{...row},_lineupRows:lrRaw,year:row.EDITION||'',edition:'',date:[row.DATE_START,row.DATE_END].filter(Boolean).map(fmtDate).filter(Boolean).join('/'),location:row.LOCATION||'',location_ja:row.LOCATION_JA||'',pref:row.PREF||'',venueId:row.VENUE_ID||'',address:row.ADDRESS||'',lat:row.LAT||'',lng:row.LNG||'',ticketUrl:row.TICKETURL||'',flyer:row.FLYER||'',status:row.STATUS||'announced',lineup:lrRows};
       const pending=pendingByYear.get(String(loaded.year));
       if(pending){
         const snapshot=editionsProvisionalSnapshot.get(String(loaded.year));
@@ -4314,8 +4311,9 @@ function newsFlashNormalize_(value){
 function newsFlashFormatDate_(value){
   const original = String(value == null ? '' : value).trim();
   if (!original) return '';
-  const dates = original.split(/\s*\/\s*/);
-  if (dates.length > 2 || dates.some(date => !/^\d{4}-\d{2}-\d{2}$/.test(date))) return original;
+  const rawDates = original.split(/\s*\/\s*/);
+  const dates = rawDates.map(date => fmtDate(date));
+  if (dates.length > 2 || dates.some((date, index) => !rawDates[index] || !/^\d{4}-\d{2}-\d{2}$/.test(date))) return original;
   const [start, end = dates[0]] = dates;
   const format = date => date.replace(/^(\d{4})-(\d{2})-(\d{2})$/, '$1.$2.$3');
   if (start === end) return format(start);
@@ -5770,8 +5768,8 @@ function ymOf(dateVal){
   const head=s.split('/')[0].trim();
   const iso=head.match(/(\d{4})-(\d{2})/);
   if(iso) return iso[1]+'-'+iso[2];
-  const d=new Date(head);
-  if(!isNaN(d)) return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
+  const normalized=fmtDate(head);
+  if(/^\d{4}-\d{2}-\d{2}$/.test(normalized)) return normalized.slice(0,7);
   return '';
 }
 
@@ -6096,7 +6094,7 @@ function editRow(section, rowNum){
       try{
         const eds=typeof row.editions==='string'?JSON.parse(row.editions):row.editions;
         if(Array.isArray(eds)) eds.forEach(ed=>editions.push({
-          year:ed.editionKey||ed.year||ed.EDITION||'', edition:ed.edition||'', date:ed.date||'',
+          year:ed.editionKey||ed.year||ed.EDITION||'', edition:ed.edition||'', date:fmtDate(ed.date||''),
           location:ed.location||ed.LOCATION||'', location_ja:ed.location_ja||ed.LOCATION_JA||'',
           address:ed.address||ed.ADDRESS||'', lat:ed.lat||ed.LAT||'', lng:ed.lng||ed.LNG||'',
           ticketUrl:ed.ticketUrl||ed.TICKETURL||'', flyer:ed.flyer||ed.FLYER||'',
@@ -6105,8 +6103,8 @@ function editRow(section, rowNum){
       }catch(e){console.warn('editions parse failed',e);}
     }
     if(!editions.length){
-      const currentYear=(String(row.date||'').match(/(20\d{2})/)||[])[1]||String(new Date().getFullYear());
-      editions.push({year:currentYear,edition:'',date:row.date||'',location:row.location||'',location_ja:row.location_ja||'',address:row.address||'',lat:row.lat||'',lng:row.lng||'',ticketUrl:row.ticketUrl||'',flyer:row.flyer||'',status:row.status||'announced',lineup:(row.lineup||'').split(',').map(s=>s.trim()).filter(Boolean)});
+      const currentYear=(String(row.date||'').match(/(20\d{2})/)||[])[1]||fmtDate(new Date()).slice(0,4);
+      editions.push({year:currentYear,edition:'',date:fmtDate(row.date||''),location:row.location||'',location_ja:row.location_ja||'',address:row.address||'',lat:row.lat||'',lng:row.lng||'',ticketUrl:row.ticketUrl||'',flyer:row.flyer||'',status:row.status||'announced',lineup:(row.lineup||'').split(',').map(s=>s.trim()).filter(Boolean)});
     }
     editionsProvisionalSnapshot = new Map(editions.map(ed => [
       String(ed.year || ''), JSON.parse(JSON.stringify(ed))
@@ -6134,7 +6132,7 @@ function editRow(section, rowNum){
     if(row.image) showCurrentImage('preview-a-image',row.image,"clearImageField('a',{section:'artist'})");
   }
   else if(section==='event'){
-    setVal('e-name',row.name); setVal('e-date',row.date);
+    setVal('e-name',row.name); setVal('e-date',fmtDate(row.date));
     setVal('e-venue',row.venue); setVal('e-city',row.city);
     setVal('e-time',row.time); setVal('e-desc',row.desc);
     setVal('e-link',row.link);
@@ -6516,7 +6514,7 @@ function saveEdit(section){
       title_en:g('ar-title_en'),excerpt_en:g('ar-excerpt_en'),body_en:g('ar-body_en'),
       views:g('ar-views'),featured:g('ar-featured'),excerpt:g('ar-excerpt'),
       body:getArticleBodyForSave(),tags:g('ar-tags'),status:g('ar-status')});
-    if(!payload.date) payload.date = new Date().toISOString().slice(0,10); // DATE空のまま保存すると記事詳細が壊れるため
+    if(!payload.date) payload.date = fmtDate(new Date()); // DATE空のまま保存すると記事詳細が壊れるため
   }
   else if(section==='author'){
     Object.assign(payload,{id:g('au-id'),name:g('au-name'),bio:g('au-bio'),
@@ -7766,7 +7764,7 @@ function submitToSheet(section){
     if(!payload.id) missing.push('ID');
     if(!payload.title) missing.push('Title');
     if(missing.length) return toast(missing.join(' / ')+' が未入力です。入力欄を確認してください', 'error');
-    if(!payload.date) payload.date = new Date().toISOString().slice(0,10); // DATE空のまま公開すると記事詳細が壊れるため
+    if(!payload.date) payload.date = fmtDate(new Date()); // DATE空のまま公開すると記事詳細が壊れるため
   }
   else if(section==='author'){
     payload={action:'add_author',id:g('au-id'),name:g('au-name'),bio:g('au-bio'),
@@ -9022,8 +9020,9 @@ function fmtDate(d){
   if(!d) return '';
   if(d instanceof Date){
     if(isNaN(d.getTime())) return '';
-    const y=d.getFullYear(), m=String(d.getMonth()+1).padStart(2,'0'), dd=String(d.getDate()).padStart(2,'0');
-    return y+'-'+m+'-'+dd;
+    const p=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(d);
+    const v=Object.fromEntries(p.filter(x=>x.type!=='literal').map(x=>[x.type,x.value]));
+    return v.year+'-'+v.month+'-'+v.day;
   }
   const s=String(d).trim();
   if(!s) return '';
@@ -9034,11 +9033,17 @@ function fmtDate(d){
   // Already YYYY-MM-DD (or longer ISO datetime starting with date)
   const m=s.match(/^(\d{4})-(\d{2})-(\d{2})/);
   if(m) return m[1]+'-'+m[2]+'-'+m[3];
+  const dateString=s.match(/^[A-Z][a-z]{2} ([A-Z][a-z]{2}) (\d{1,2}) (\d{4}) \d{2}:\d{2}:\d{2} GMT[+-]\d{4}/);
+  if(dateString){
+    const month={Jan:'01',Feb:'02',Mar:'03',Apr:'04',May:'05',Jun:'06',Jul:'07',Aug:'08',Sep:'09',Oct:'10',Nov:'11',Dec:'12'}[dateString[1]];
+    if(month) return dateString[3]+'-'+month+'-'+String(dateString[2]).padStart(2,'0');
+  }
   // Try parsing as Date (handles toString format and ISO)
   const parsed=new Date(s);
   if(!isNaN(parsed.getTime())){
-    const y=parsed.getFullYear(), mm=String(parsed.getMonth()+1).padStart(2,'0'), dd=String(parsed.getDate()).padStart(2,'0');
-    return y+'-'+mm+'-'+dd;
+    const p=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(parsed);
+    const v=Object.fromEntries(p.filter(x=>x.type!=='literal').map(x=>[x.type,x.value]));
+    return v.year+'-'+v.month+'-'+v.day;
   }
   return s;
 }

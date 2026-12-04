@@ -17030,3 +17030,42 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 
 ### 次の担当への注意・判断待ち
 - 貼り替え済み。このファイルは check_gas_sync の指紋対象外。CMS は説明文のみ変更（Cmd+Shift+R で反映）。
+
+## 2026-12-04 CMS 日付の日本時間固定
+
+### 経緯（事故）
+- 2026-12-03 に Mac の時間帯が Asia/Taipei の状態で CMS から Publish Now（07:39 / 16:56）。`fmtDate()` がシートの `Sat Oct 10 2026 00:00:00 GMT+0900` をローカル時刻で読み、**公開中の記事29本の date が1日前にずれた data.js** が本番に出た（例 transcendence-2025-report 06-20→06-19）。FESTIVALS / EVENTS は変化なし。
+- スプレッドシート ARTICLES の date は29本とも正しいまま（12/2 時点の data.js と照合・差分0）。直った CMS で Publish Now すれば戻る。
+- 12/3 新規の nippachi-2026-info はシート上 date=2026-12-01（意図かどうかユーザー確認待ち）。
+- 発見の経緯: preflight「CMS SOUND / GALLERY」が TZ=Asia/Taipei で落ちた。
+
+### 実施
+- `LP/cms.js` の `fmtDate()` を、日本時間基準で Date / Date.toString() / ISO / 範囲を正規化するよう修正。
+- 記事フォーム、記事保存時の空日付、EVENTS・EDITIONS・FESTIVALS の読み込み、年月フィルタ、NEWS速報日付、data.js生成経路を日本時間の暦日に統一。
+- `LP/cms.html` の `cms.js` を `?v=229` に更新。`scripts/preflight.sh` に timezone 検査を追加。
+- `scripts/check_cms_date_timezone.mjs` を追加。4つの TZ で子プロセスを起動し、VM上のCMS関数を検査。
+
+### コミット
+- このエントリのコミット。
+
+### 検証
+- headless Chrome で cms.html をローカル配信し、Emulation.setTimezoneOverride で Asia/Taipei / America/Los_Angeles / Asia/Tokyo の3通り: fmtDate（toString 形式・Date・YYYY-MM-DD）、ymOf、newsFlashFormatDate_ がすべて日本時間の暦日、コンソールエラー0。
+- `node scripts/check_cms_date_timezone.mjs` 成功（Asia/Taipei / Asia/Tokyo / UTC / America/Los_Angeles）。
+- `TZ=Asia/Taipei node scripts/check_cms_sound_gallery.mjs` 成功。
+- `TZ=Asia/Tokyo node scripts/check_cms_sound_gallery.mjs` 成功。
+- `python3 scripts/check_asset_versions.py` 成功。
+- `node scripts/check_cms_publish_guard.mjs` 成功（44件）。
+- 本番 CMS での Publish Now（ずれた29本を戻す）は**未実施**（ユーザーに依頼）。
+
+### 変更したパターン
+- `fmtDate()` のローカル時刻依存と Date.toString() の暗黙パース。
+- 記事の新規日付・空日付フォールバック、記事フォームの日付読み込み。
+- EVENTS / EDITIONS / FESTIVALS の日付読み込み、NEWS速報表示、年月フィルタ、ARTICLESを含むdata.js生成。
+
+### 未確認の類似パターン
+- 確認済み・0件: data.js生成関数内の date は既存の `fmtDate()` 経路を使用。
+- `formatHistoryTimestamp()` の `getFullYear/getMonth/getDate/getHours` は編集履歴の時刻表示であり、閲覧者ローカル時刻の既存仕様を壊さないため変更なし。
+- `normalizePublishAt()` は既に Asia/Tokyo の日時として処理しているため変更なし。
+
+### 次の担当への注意・判断待ち
+- ユーザーは Cmd+Shift+R 後に Publish Now が必要。押した後、data.js の ARTICLES date が 12/2 版と一致することを確認する。
