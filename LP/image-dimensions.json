@@ -1303,6 +1303,14 @@
     1920,
     1279
   ],
+  "images/articles/rdc-2027-lineup-1796388714615.webp": [
+    1920,
+    1080
+  ],
+  "images/articles/rdc-2027-lineup-body01-71db874a.webp": [
+    1920,
+    1080
+  ],
   "images/articles/rdc-2027-lineup-body01-cb668c55.webp": [
     1920,
     1280
@@ -1466,6 +1474,22 @@
   "images/articles/resonance-2026-info.webp": [
     1920,
     1282
+  ],
+  "images/articles/rural-2027-lineup-1796397065802.webp": [
+    600,
+    750
+  ],
+  "images/articles/rural-2027-lineup-1796402184524.webp": [
+    1920,
+    2558
+  ],
+  "images/articles/rural-2027-lineup-1796404074942.webp": [
+    1920,
+    1440
+  ],
+  "images/articles/rural-2027-lineup.webp": [
+    1920,
+    2558
   ],
   "images/articles/sawagi-festival-2026-info-1792397850629.webp": [
     1920,
@@ -1982,6 +2006,10 @@
   "images/artists/dj-yogurt.webp": [
     1024,
     780
+  ],
+  "images/artists/djrum.webp": [
+    1920,
+    1440
   ],
   "images/artists/doltz.webp": [
     1920,
@@ -7051,6 +7079,34 @@
     240,
     160
   ],
+  "images/derivatives/card/articles/rdc-2027-lineup-1796388714615--724a43f4-lg.webp": [
+    960,
+    540
+  ],
+  "images/derivatives/card/articles/rdc-2027-lineup-1796388714615--724a43f4-md.webp": [
+    720,
+    405
+  ],
+  "images/derivatives/card/articles/rdc-2027-lineup-1796388714615--724a43f4-sm.webp": [
+    480,
+    270
+  ],
+  "images/derivatives/card/articles/rdc-2027-lineup-1796388714615--724a43f4-xs.webp": [
+    240,
+    135
+  ],
+  "images/derivatives/card/articles/rdc-2027-lineup-body01-71db874a--67d3df18-body-lg.webp": [
+    1200,
+    675
+  ],
+  "images/derivatives/card/articles/rdc-2027-lineup-body01-71db874a--67d3df18-body-md.webp": [
+    800,
+    450
+  ],
+  "images/derivatives/card/articles/rdc-2027-lineup-body01-71db874a--67d3df18-body-xl.webp": [
+    1440,
+    810
+  ],
   "images/derivatives/card/articles/rdc-2027-lineup-body01-cb668c55--22f5ebf0-body-lg.webp": [
     1200,
     800
@@ -7598,6 +7654,70 @@
   "images/derivatives/card/articles/resonance-2026-info-body07-bc5b5836--586c1cbe-body-md.webp": [
     800,
     1200
+  ],
+  "images/derivatives/card/articles/rural-2027-lineup--7630e844-lg.webp": [
+    721,
+    960
+  ],
+  "images/derivatives/card/articles/rural-2027-lineup--7630e844-md.webp": [
+    540,
+    720
+  ],
+  "images/derivatives/card/articles/rural-2027-lineup--7630e844-sm.webp": [
+    360,
+    480
+  ],
+  "images/derivatives/card/articles/rural-2027-lineup--7630e844-xs.webp": [
+    180,
+    240
+  ],
+  "images/derivatives/card/articles/rural-2027-lineup-1796397065802--bd19709d-lg.webp": [
+    600,
+    750
+  ],
+  "images/derivatives/card/articles/rural-2027-lineup-1796397065802--bd19709d-md.webp": [
+    576,
+    720
+  ],
+  "images/derivatives/card/articles/rural-2027-lineup-1796397065802--bd19709d-sm.webp": [
+    384,
+    480
+  ],
+  "images/derivatives/card/articles/rural-2027-lineup-1796397065802--bd19709d-xs.webp": [
+    192,
+    240
+  ],
+  "images/derivatives/card/articles/rural-2027-lineup-1796402184524--7630e844-lg.webp": [
+    721,
+    960
+  ],
+  "images/derivatives/card/articles/rural-2027-lineup-1796402184524--7630e844-md.webp": [
+    540,
+    720
+  ],
+  "images/derivatives/card/articles/rural-2027-lineup-1796402184524--7630e844-sm.webp": [
+    360,
+    480
+  ],
+  "images/derivatives/card/articles/rural-2027-lineup-1796402184524--7630e844-xs.webp": [
+    180,
+    240
+  ],
+  "images/derivatives/card/articles/rural-2027-lineup-1796404074942--b94d5742-lg.webp": [
+    960,
+    720
+  ],
+  "images/derivatives/card/articles/rural-2027-lineup-1796404074942--b94d5742-md.webp": [
+    720,
+    540
+  ],
+  "images/derivatives/card/articles/rural-2027-lineup-1796404074942--b94d5742-sm.webp": [
+    480,
+    360
+  ],
+  "images/derivatives/card/articles/rural-2027-lineup-1796404074942--b94d5742-xs.webp": [
+    240,
+    180
   ],
   "images/derivatives/card/articles/sawagi-festival-2026-info--96f703c5-fourThree-center.webp": [
     1200,
@@ -9546,6 +9666,22 @@
   "images/derivatives/card/artists/dj-yogurt--ec09ee55-xs.webp": [
     240,
     183
+  ],
+  "images/derivatives/card/artists/djrum--91a092c5-lg.webp": [
+    960,
+    720
+  ],
+  "images/derivatives/card/artists/djrum--91a092c5-md.webp": [
+    720,
+    540
+  ],
+  "images/derivatives/card/artists/djrum--91a092c5-sm.webp": [
+    480,
+    360
+  ],
+  "images/derivatives/card/artists/djrum--91a092c5-xs.webp": [
+    240,
+    180
   ],
   "images/derivatives/card/artists/doltz--fcabbbac-lg.webp": [
     640,
@@ -13375,25 +13511,21 @@
     180,
     240
   ],
-  "images/derivatives/card/festivals/rural--c5a1fb2c-lg.webp": [
-    960,
-    640
-  ],
-  "images/derivatives/card/festivals/rural--c5a1fb2c-md.webp": [
-    720,
-    480
-  ],
-  "images/derivatives/card/festivals/rural--c5a1fb2c-sm.webp": [
-    480,
-    320
-  ],
-  "images/derivatives/card/festivals/rural--c5a1fb2c-xl.webp": [
-    1440,
+  "images/derivatives/card/festivals/rural--6a8c92f0-lg.webp": [
+    768,
     960
   ],
-  "images/derivatives/card/festivals/rural--c5a1fb2c-xs.webp": [
-    240,
-    160
+  "images/derivatives/card/festivals/rural--6a8c92f0-md.webp": [
+    576,
+    720
+  ],
+  "images/derivatives/card/festivals/rural--6a8c92f0-sm.webp": [
+    384,
+    480
+  ],
+  "images/derivatives/card/festivals/rural--6a8c92f0-xs.webp": [
+    192,
+    240
   ],
   "images/derivatives/card/festivals/rural-flyer--a2308b47-lg.webp": [
     768,
@@ -14984,8 +15116,8 @@
     1350
   ],
   "images/festivals/rural.webp": [
-    1920,
-    1280
+    1080,
+    1350
   ],
   "images/festivals/sangenjaya-art-music-festival-flyer.webp": [
     1920,
