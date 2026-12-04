@@ -1,5 +1,5 @@
 {
-  "_generatedAt": "2026-12-04T14:10:16.749Z",
+  "_generatedAt": "2026-12-04T18:57:56.454Z",
   "count": 1645,
   "items": [
     {
@@ -10,13 +10,13 @@
     },
     {
       "EDITION_ID": "waifu-2026",
-      "ACT_LABEL": "Cosmic Caz",
+      "ACT_LABEL": "cosmic-caz",
       "SET_TYPE": "dj",
       "SORT": "2"
     },
     {
       "EDITION_ID": "waifu-2026",
-      "ACT_LABEL": "Janus Rose",
+      "ACT_LABEL": "janus-rose",
       "SET_TYPE": "dj",
       "SORT": "3"
     },
@@ -58,7 +58,7 @@
     },
     {
       "EDITION_ID": "arch-2026",
-      "ACT_LABEL": "Akihiro Suzuki",
+      "ACT_LABEL": "akihiro-suzuki",
       "SET_TYPE": "dj",
       "SORT": "3"
     },
@@ -70,61 +70,61 @@
     },
     {
       "EDITION_ID": "arch-2026",
-      "ACT_LABEL": "Kevin Miyagi",
+      "ACT_LABEL": "kevin-miyagi",
       "SET_TYPE": "dj",
       "SORT": "5"
     },
     {
       "EDITION_ID": "arch-2026",
-      "ACT_LABEL": "Psychogem",
+      "ACT_LABEL": "psychogem",
       "SET_TYPE": "dj",
       "SORT": "6"
     },
     {
       "EDITION_ID": "arch-2026",
-      "ACT_LABEL": "Sho",
+      "ACT_LABEL": "sho",
       "SET_TYPE": "dj",
       "SORT": "7"
     },
     {
       "EDITION_ID": "arch-2026",
-      "ACT_LABEL": "Takehiro Imaizumi",
+      "ACT_LABEL": "takehiro-imaizumi",
       "SET_TYPE": "dj",
       "SORT": "8"
     },
     {
       "EDITION_ID": "arch-2026",
-      "ACT_LABEL": "Tazzy",
+      "ACT_LABEL": "tazzy",
       "SET_TYPE": "dj",
       "SORT": "9"
     },
     {
       "EDITION_ID": "arch-2026",
-      "ACT_LABEL": "Tko",
+      "ACT_LABEL": "tko",
       "SET_TYPE": "dj",
       "SORT": "10"
     },
     {
       "EDITION_ID": "arch-2026",
-      "ACT_LABEL": "Tmak",
+      "ACT_LABEL": "tmak",
       "SET_TYPE": "dj",
       "SORT": "11"
     },
     {
       "EDITION_ID": "arch-2026",
-      "ACT_LABEL": "Yeark",
+      "ACT_LABEL": "yeark",
       "SET_TYPE": "dj",
       "SORT": "12"
     },
     {
       "EDITION_ID": "arch-2026",
-      "ACT_LABEL": "DJ YURIPON",
+      "ACT_LABEL": "yuripon",
       "SET_TYPE": "dj",
       "SORT": "13"
     },
     {
       "EDITION_ID": "arch-2026",
-      "ACT_LABEL": "青",
+      "ACT_LABEL": "ao",
       "SET_TYPE": "dj",
       "SORT": "14"
     },
@@ -351,19 +351,19 @@
     },
     {
       "EDITION_ID": "ala-2026",
-      "ACT_LABEL": "NUTMEG",
+      "ACT_LABEL": "nutmeg",
       "SET_TYPE": "dj",
       "SORT": "10"
     },
     {
       "EDITION_ID": "ala-2026",
-      "ACT_LABEL": "Snipe1",
+      "ACT_LABEL": "snipe1",
       "SET_TYPE": "dj",
       "SORT": "11"
     },
     {
       "EDITION_ID": "ala-2026",
-      "ACT_LABEL": "Liarako",
+      "ACT_LABEL": "liarako",
       "SET_TYPE": "dj",
       "SORT": "12"
     },
@@ -6253,7 +6253,7 @@
     },
     {
       "EDITION_ID": "labyrinth-2025",
-      "ACT_LABEL": "Sunju Hargun",
+      "ARTIST_ID": "sunju-hargun",
       "SET_TYPE": "dj",
       "SORT": "13"
     },
@@ -9713,7 +9713,7 @@
     },
     {
       "EDITION_ID": "ensou-2026",
-      "ACT_LABEL": "Sunju Hargun",
+      "ARTIST_ID": "sunju-hargun",
       "SET_TYPE": "dj",
       "SORT": "4"
     },
@@ -10098,19 +10098,6 @@
     {
       "EDITION_ID": "rural-2027",
       "ACT_LABEL": "OCCA B2B Sunju Hargun",
-      "ACT_PARTS": [
-        {
-          "name": "OCCA",
-          "id": "occa"
-        },
-        {
-          "name": "Sunju Hargun",
-          "id": ""
-        }
-      ],
-      "ACT_JOINS": [
-        "B2B"
-      ],
       "SET_TYPE": "dj",
       "SORT": "6"
     },
