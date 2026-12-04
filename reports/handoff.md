@@ -17129,3 +17129,31 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 
 ### 次の担当への注意・判断待ち
 - 分割規則を変えるときは lineup-label-resolution.mjs と cms.js の lineupPreviewSplit_ を両方直す（検査が落ちて気付ける）。
+
+## 2026-12-05 速報下書きを Techno Japan Web スタイルガイドに従わせる／LINEUP 検査の誤検知修正／英語紹介文10件
+
+### 実施
+- scripts/build-news-draft-style.mjs が docs/writing/Techno_Japan_Web_Style_Guide.md と Japanese_Writing_Guidelines.md から scripts/gas-update/news-draft-style.gs（NEWS_DRAFT_STYLE_GUIDE）を生成。
+- ai-news-draft.gs の system に、ガイド全文を <style_guide> で追加（事実主義と出力形式がガイドより優先と明記、英語版もガイドのトーン）。JSON 指示とテンプレートは末尾のまま。ガイドが GAS に無ければエラーを返す。
+- scripts/check_news_draft_style.mjs（preflight 追加）: 生成物とガイドの一致、system の中身と順番、ガイド未投入時のエラー。
+- scripts/check_festival_lineup_render.mjs: アーティスト詳細の data-edition-id がカンマ区切りでまとめられる場合を誤検知していたのを修正（antal / ouissam / sunga / daito-manabe）。
+- ARTISTS の bio_en を10件書き込み（ユーザー承認済み・ユーザーが「Claude が翻訳して入れる」を選択）: meitei, melina-serser, ntski, ogazon, palms-trax, philipp-otterbach, sofia-kourtesis, stanislav-tolkachev, timothy-really-lab, xiaolin。手順は get_sheet→全列＋bio_en で update_row→読み直しで変化が bio_en と lastEditedAt だけと確認。
+
+### コミット
+- 本エントリと同じコミット
+
+### 検証
+- check_news_draft_style.mjs / check_festival_lineup_render.mjs 成功。
+- GAS 本番への貼り付けと、CMS で実際に速報下書きを作る確認は未実施（このあと実施／ユーザー操作）。
+- EN 可視日本語の検査は、bio_en 入力後にユーザーの Publish Now で data.js が更新されるまで落ちる見込み。
+
+### 変更したパターン
+- GAS へ docs の内容を持ち込む経路を「生成ファイル＋一致検査」にした（手貼りでのずれを防ぐ）。
+
+### 未確認の類似パターン
+- ai-claude-opus5.gs の他の AI 機能（翻訳・要約）はガイドを参照していない。今回は速報のみ。
+- bio_en が空の公開アーティストは他に14件（EN 検査の基準に既に含まれている分）。
+
+### 次の担当への注意・判断待ち
+- 文体ガイドを直したら node scripts/build-news-draft-style.mjs で再生成し、GAS の news-draft-style.gs も貼り直す（検査が再生成忘れを止める）。
+- 冥丁の作品名の英語表記（Lost Japanese Mood / Kwaidan / Komachi / Kofū / Menō）はユーザー確認待ち。

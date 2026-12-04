@@ -97,7 +97,9 @@ for (const row of compositeRows) {
     if (!festivalHtml.includes(`data-lineup-artist="${id}"`)) compositeErrors.push(`${row.EDITION_ID}: festival link ${id}`);
     const artistPath = path.join(root, 'LP/artists', `${id}.html`);
     const artistHtml = fs.existsSync(artistPath) ? fs.readFileSync(artistPath, 'utf8') : '';
-    if (!artistHtml.includes(`data-edition-id="${row.EDITION_ID}"`)) compositeErrors.push(`${row.EDITION_ID}: appearance ${id}`);
+    const appearanceEditionIds = [...artistHtml.matchAll(/\bdata-edition-id\s*=\s*["']([^"']*)["']/gi)]
+      .flatMap((match) => match[1].split(',').map((value) => value.trim()).filter(Boolean));
+    if (!appearanceEditionIds.includes(String(row.EDITION_ID))) compositeErrors.push(`${row.EDITION_ID}: appearance ${id}`);
     if (!festivalHtml.includes(`artists/${id}.html`) || !festivalHtml.includes('"performer"')) compositeErrors.push(`${row.EDITION_ID}: JSON-LD performer ${id}`);
   }
 }

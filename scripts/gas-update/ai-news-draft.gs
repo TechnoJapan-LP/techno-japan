@@ -4,10 +4,14 @@
  *   if (data.action === 'ai_news_draft') return buildResponse(aiNewsDraft(data));
  */
 // 速報下書きは body と body_en（どちらもHTML）・facts を1回で返すため 4000 では途中で切れた（2026-12-01 実例「長すぎて途中で切れました（上限 4000トークン）」）。16000 は翻訳（MAX_TOKENS_TRANSLATE）で実績のある値。上限は枠であり、課金は実際の出力分だけ。
+// 文体ガイド約2万字分が入力トークンに加わるが、出力上限 MAX_TOKENS_NEWS_DRAFT は変えない。
 var MAX_TOKENS_NEWS_DRAFT = 16000;
 
 function aiNewsDraft(data) {
   try {
+    if (typeof NEWS_DRAFT_STYLE_GUIDE === 'undefined') {
+      return { status: 'error', message: '文体ガイド（news-draft-style.gs）が GAS に入っていません' };
+    }
     data = data || {};
     var festival = data.festival || {};
     var kind = String(data.kind || 'other');
@@ -24,7 +28,6 @@ function aiNewsDraft(data) {
 
     var system = [
       'あなたはTECHNO JAPANの速報記事を編集する日本語編集者です。',
-      'Techno Japanの文体は、クールだが冷たすぎず、簡潔だが素っ気なくない。大げさな煽り、クリックベイト、観光ガイド調、根拠のない一般論を避ける。',
       '最重要ルール: 出典本文に明記された事実だけを書く。日付、会場、都市、料金、URL、出演者名を推測・補完しない。確認できない項目は書かない。',
       '出典の文章を一文まるごとコピーしてはいけない。意味を保ち、自然な日本語または英語に書き直す。',
       'アーティスト名は、出典本文にある表記を一字一句そのまま artists に入れる。大文字小文字、記号、空白を勝手に直さない。英語本文（body_en・excerpt_en・title_en）でも、出演者名は出典の表記のまま書く（日本語名をローマ字化・翻訳しない）。',
@@ -33,6 +36,9 @@ function aiNewsDraft(data) {
       '本文はARTICLE_BODY_SPEC_FOR_AI.mdに従うHTML。NEWSの5部構成は、1.何が発表されたかのリード、2.出典にある要点のリスト（日時・会場・出演者・チケット）、3.発表順の出演者一覧、4.出典に基づく補足、5.出典リンク。存在しない項目は省略する。',
       '使用可能なHTMLはp、h2、h3、h4、strong、em、a、ul、ol、li、brとサイトのショートコード。table、div、span、style、script、img、Markdownは使わない。外部リンクはtarget="_blank" rel="noopener"を付ける。',
       'factsのquoteは、検証用に出典本文から短く抜き出した文字列にする。artistsとfactsは本文で実際に使ったものだけにする。warningsには情報不足や出典間の不一致を書く。',
+      '本文・タイトル・抜粋は次のTechno Japan Webスタイルガイドと日本語表記ガイドに従う。ただし、出典にない事実を書かない規則と、出力形式（JSON・使用可能なHTML）の指示が、ガイドより優先する。ガイドのうちInstagram用・字数制限・調査手順など速報に関係しない部分は無視してよい。',
+      '英語版（title_en/excerpt_en/body_en）は、ガイドのトーン（クールだが冷たすぎない、煽らない）を自然な英語で再現する。',
+      '<style_guide>' + NEWS_DRAFT_STYLE_GUIDE + '</style_guide>',
       '前置き、説明、Markdownコードフェンスを付けず、次のJSONだけを返す。',
       '{"title":"","title_en":"","excerpt":"","excerpt_en":"","body":"","body_en":"","facts":[{"field":"","value":"","quote":""}],"artists":[""],"warnings":[""]}'
     ].join('\n');

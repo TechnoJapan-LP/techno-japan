@@ -8,6 +8,8 @@
 if (data.action === 'ai_news_draft') return buildResponse(aiNewsDraft(data));
 ```
 
+速報下書きには [`news-draft-style.gs`](news-draft-style.gs) も同じGASプロジェクトへ追加する必要がある。文体ガイドを変更したら、`node scripts/build-news-draft-style.mjs` で再生成し、生成された `news-draft-style.gs` をGASへ貼り直してから再デプロイする。
+
 保存後は Deploy → Manage deployments → 対象デプロイの edit → New version → Deploy。再デプロイ後に Apps Script の開発者コンソールで [`snapshot.js`](snapshot.js) を実行し、出力JSONを [`live-snapshot.json`](live-snapshot.json) に保存して `node scripts/check_gas_sync.mjs` を実行する。`doPost` 本体がリポジトリにないため、dispatchの追加先はGAS実物の既存ルーターである。
 
 **2026-07-10 時点で、この更新は完了しています。追加作業は不要です。**

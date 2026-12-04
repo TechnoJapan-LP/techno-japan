@@ -207,6 +207,7 @@ run "記事フォームの状態保持"            python3 scripts/check_cms_art
 echo
 echo "▸ GAS"
 run "AI ハンドラ"                       node scripts/check_gas_ai.mjs
+run "速報下書きの文体ガイド"             node scripts/check_news_draft_style.mjs
 run "リポジトリと GAS 実物の一致"       node scripts/check_gas_sync.mjs
 
 echo
