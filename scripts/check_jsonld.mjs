@@ -396,20 +396,25 @@ if (ledger) {
   }
   const snapshots = new Map();
   const isComposite = (row) => {
+    if (Array.isArray(row.ACT_PARTS) && row.ACT_PARTS.length > 1) return true;
     const ids = String(row.ARTIST_IDS || row.ARTIST_ID || '').split(',').map((x) => x.trim()).filter(Boolean);
     return ids.length > 1 || row.JOIN_TYPE || String(row.SET_TYPE || '').toLowerCase() === 'b2b' || (!ids.length && /\s&\s/.test(String(row.ACT_LABEL || '')));
   };
   const artistsById = new Map(publishedArtists.map((x) => [String(x.id), x]));
   const artistRows = new Map();
   for (const row of lineups) {
-    if (isComposite(row)) continue;
-    const id = String(row.ARTIST_IDS || row.ARTIST_ID || '').split(',')[0].trim();
     const ed = editions.find((x) => String(x.EDITION_ID) === String(row.EDITION_ID));
-    if (!id || !ed || !artistsById.has(id)) continue;
-    const list = artistRows.get(id) || [];
-    if (list.some((x) => x.edition.EDITION_ID === ed.EDITION_ID)) continue;
-    list.push({ festivalId: ed.FESTIVAL_ID, edition: { EDITION_ID: ed.EDITION_ID, DATE_START: ed.DATE_START, DATE_END: ed.DATE_END, LOCATION: ed.LOCATION, LOCATION_JA: ed.LOCATION_JA, ADDRESS: ed.ADDRESS } });
-    artistRows.set(id, list);
+    if (!ed) continue;
+    const parts = Array.isArray(row.ACT_PARTS) && row.ACT_PARTS.length > 1
+      ? row.ACT_PARTS.map((part) => String(part?.id || '').trim()).filter(Boolean)
+      : (isComposite(row) ? [] : [String(row.ARTIST_IDS || row.ARTIST_ID || '').split(',')[0].trim()].filter(Boolean));
+    for (const id of parts) {
+      if (!artistsById.has(id)) continue;
+      const list = artistRows.get(id) || [];
+      if (list.some((x) => x.edition.EDITION_ID === ed.EDITION_ID)) continue;
+      list.push({ festivalId: ed.FESTIVAL_ID, edition: { EDITION_ID: ed.EDITION_ID, DATE_START: ed.DATE_START, DATE_END: ed.DATE_END, LOCATION: ed.LOCATION, LOCATION_JA: ed.LOCATION_JA, ADDRESS: ed.ADDRESS } });
+      artistRows.set(id, list);
+    }
   }
   for (const artist of publishedArtists) snapshots.set(`artist:${artist.id}`, { artist: contentRow(artist), appearances: (artistRows.get(String(artist.id)) || []).sort((a, b) => String(a.edition.EDITION_ID).localeCompare(String(b.edition.EDITION_ID))) });
   const venueDistance = (a, b) => {

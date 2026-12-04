@@ -23,7 +23,7 @@ import { writeFile, mkdir, readFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { ID_RE, resolveActLabel } from './lineup-label-resolution.mjs';
+import { ID_RE, resolveActLabel, splitCompositeActLabel } from './lineup-label-resolution.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -368,6 +368,8 @@ async function main() {
   for (const a of artists) {
     const nm = normName(a.NAME);
     if (nm && !nameToArtist.has(nm)) nameToArtist.set(nm, (a.ID || '').trim());
+    const id = String(a.ID || '').trim();
+    if (id && !nameToArtist.has(normName(id))) nameToArtist.set(normName(id), id);
   }
   const publishedArtistIds = new Set(artists.map(a => String(a.ID || '').trim()).filter(Boolean));
 
@@ -469,6 +471,10 @@ async function main() {
         actLabel = resolved.actLabel;
       }
 
+      const composite = !artistId && r.ACT_LABEL
+        ? splitCompositeActLabel(r.ACT_LABEL, nameToArtist, publishedArtistIds)
+        : null;
+
       if (artistId && !publishedArtistIds.has(artistId)) {
         const known = artistNameById.get(artistId);
         actLabel = actLabel || known || artistId;
@@ -479,6 +485,7 @@ async function main() {
       }
       lineups.push(stripMeta({
         EDITION_ID:editionId, ARTIST_ID:artistId, ACT_LABEL:actLabel,
+        ...(composite ? { ACT_PARTS: composite.parts, ACT_JOINS: composite.joins } : {}),
         SET_TYPE:r.SET_TYPE || 'dj', STAGE:r.STAGE || '', DAY:r.DAY || '',
         START:r.START || '', END:r.END || '', SORT:r.SORT || '',
       }));
@@ -497,7 +504,8 @@ async function main() {
       (r.LINEUP || '').split(',').map(s => s.trim()).filter(Boolean).forEach((act, i) => {
         const setType = /-live-/i.test(act) ? 'live' : (/\bb2b\b/i.test(act) ? 'b2b' : 'dj');
         const resolved = resolveActLabel({ actLabel: act, setType, nameToArtist, publishedArtistIds });
-        lineups.push(stripMeta({EDITION_ID:editionId,ARTIST_ID:resolved.artistId,ACT_LABEL:resolved.actLabel,SET_TYPE:setType,SORT:String(i+1)}));
+        const composite = !resolved.artistId ? splitCompositeActLabel(act, nameToArtist, publishedArtistIds) : null;
+        lineups.push(stripMeta({EDITION_ID:editionId,ARTIST_ID:resolved.artistId,ACT_LABEL:resolved.actLabel, ...(composite ? { ACT_PARTS: composite.parts, ACT_JOINS: composite.joins } : {}),SET_TYPE:setType,SORT:String(i+1)}));
       });
     }
 
@@ -557,10 +565,12 @@ async function main() {
       acts.forEach((act, i) => {
         const setType = /-live-/i.test(act) ? 'live' : (/\bb2b\b/i.test(act) ? 'b2b' : 'dj');
         const resolved = resolveActLabel({ actLabel: act, setType, nameToArtist, publishedArtistIds });
+        const composite = !resolved.artistId ? splitCompositeActLabel(act, nameToArtist, publishedArtistIds) : null;
         lineups.push(stripMeta({
           EDITION_ID: target.EDITION_ID,
           ARTIST_ID: resolved.artistId,
           ACT_LABEL: resolved.actLabel,
+          ...(composite ? { ACT_PARTS: composite.parts, ACT_JOINS: composite.joins } : {}),
           SET_TYPE: setType, STAGE: '', DAY: '', START: '', END: '',
           SORT: String(i + 1),
         }));

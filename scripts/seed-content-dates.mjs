@@ -33,6 +33,7 @@ function loadItems(source) {
 }
 function isPublishedFestival(f) { return f && f.id && String(f.status || '').toLowerCase() !== 'draft'; }
 function isComposite(row) {
+  if (Array.isArray(row.ACT_PARTS) && row.ACT_PARTS.length > 1) return true;
   const value = row.ARTIST_IDS || row.ARTIST_ID || [];
   const ids = (Array.isArray(value) ? value : String(value).split(',')).map((x) => String(x).trim()).filter(Boolean);
   return ids.length > 1 || !!String(row.JOIN_TYPE || '').trim() || String(row.SET_TYPE || '').toLowerCase() === 'b2b' || (!ids.length && /\s&\s/.test(String(row.ACT_LABEL || '')));
@@ -57,15 +58,18 @@ function snapshots(data, editions, lineups, asOfDate) {
   const artistsById = new Map(artists.map((x) => [String(x.id), x]));
   const artistRows = new Map();
   for (const row of lineups) {
-    if (isComposite(row)) continue;
-    const value = row.ARTIST_IDS || row.ARTIST_ID || [];
-    const id = (Array.isArray(value) ? value : String(value).split(','))[0]?.trim();
     const ed = editions.find((x) => String(x.EDITION_ID) === String(row.EDITION_ID));
-    if (!id || !ed || !artistsById.has(id)) continue;
-    const list = artistRows.get(id) || [];
-    if (list.some((x) => x.edition.EDITION_ID === ed.EDITION_ID)) continue;
-    list.push({ festivalId: ed.FESTIVAL_ID, edition: { EDITION_ID: ed.EDITION_ID, DATE_START: ed.DATE_START, DATE_END: ed.DATE_END, LOCATION: ed.LOCATION, LOCATION_JA: ed.LOCATION_JA, ADDRESS: ed.ADDRESS } });
-    artistRows.set(id, list);
+    if (!ed) continue;
+    const parts = Array.isArray(row.ACT_PARTS) && row.ACT_PARTS.length > 1
+      ? row.ACT_PARTS.map((part) => String(part?.id || '').trim()).filter(Boolean)
+      : (isComposite(row) ? [] : [String(row.ARTIST_IDS || row.ARTIST_ID || '').split(',')[0].trim()].filter(Boolean));
+    for (const id of parts) {
+      if (!artistsById.has(id)) continue;
+      const list = artistRows.get(id) || [];
+      if (list.some((x) => x.edition.EDITION_ID === ed.EDITION_ID)) continue;
+      list.push({ festivalId: ed.FESTIVAL_ID, edition: { EDITION_ID: ed.EDITION_ID, DATE_START: ed.DATE_START, DATE_END: ed.DATE_END, LOCATION: ed.LOCATION, LOCATION_JA: ed.LOCATION_JA, ADDRESS: ed.ADDRESS } });
+      artistRows.set(id, list);
+    }
   }
   for (const artist of artists) out.set(`artist:${artist.id}`, { artist: contentRow(artist), appearances: (artistRows.get(String(artist.id)) || []).sort((a, b) => String(a.edition.EDITION_ID).localeCompare(String(b.edition.EDITION_ID))) });
   for (const venue of venues) {

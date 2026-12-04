@@ -9,6 +9,44 @@ const normName = (value) => String(value || '').toLowerCase().replace(/\s+/g, ' 
 const LIVE_COMPOSITE_RE = /&|b2b| x |×|\/|\+|,/i;
 
 /**
+ * ACT_LABEL を安全側の規則で共演パートへ分解する。
+ * 分割は取得時に一度だけ行い、公開アーティストに少なくとも1人
+ * 照合できた場合だけ結果を返す。括弧内はユニットの構成情報を含み得るため触らない。
+ *
+ * @param {string} actLabel
+ * @param {Map<string,string>} nameToArtist - 公開アーティスト名/IDの正規化キー→ID
+ * @param {Set<string>} publishedArtistIds
+ * @returns {{parts: Array<{name:string,id:string}>, joins:string[]}|null}
+ */
+export function splitCompositeActLabel(actLabel, nameToArtist, publishedArtistIds) {
+  const label = String(actLabel || '').trim();
+  if (!label || /[()（）]/.test(label) || nameToArtist.has(normName(label))) return null;
+
+  const separator = /(\s+b2b\s+|×|\s+x\s+|\s+&\s+)/ig;
+  const parts = [];
+  const joins = [];
+  let last = 0;
+  let match;
+  while ((match = separator.exec(label)) !== null) {
+    parts.push(label.slice(last, match.index).trim());
+    joins.push(match[0].trim());
+    last = match.index + match[0].length;
+  }
+  if (!joins.length) return null;
+  parts.push(label.slice(last).trim());
+  if (parts.some((part) => !part)) return null;
+
+  const resolved = parts.map((name) => {
+    const key = normName(name);
+    const byName = nameToArtist.get(key) || '';
+    const byId = ID_RE.test(name) && publishedArtistIds.has(name) ? name : '';
+    const id = byName || byId;
+    return { name, id: id && publishedArtistIds.has(id) ? id : '' };
+  });
+  return resolved.some((part) => part.id) ? { parts: resolved, joins } : null;
+}
+
+/**
  * @param {object} options
  * @param {string} options.actLabel
  * @param {string} options.setType

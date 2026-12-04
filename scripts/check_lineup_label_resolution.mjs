@@ -1,12 +1,21 @@
 import assert from 'node:assert/strict';
-import { resolveActLabel } from './lineup-label-resolution.mjs';
+import { resolveActLabel, splitCompositeActLabel } from './lineup-label-resolution.mjs';
 
 const nameToArtist = new Map([
   ['dj kensei', 'dj-kensei'],
   ['tonbo', 'tonbo'],
   ['antal', 'antal'],
+  ['ken ishii', 'ken-ishii'],
+  ['risa taniguchi', 'risa-taniguchi'],
+  ['dj nobu', 'dj-nobu'],
+  ['sisi', 'sisi'],
+  ['ouissam', ''],
+  ['yamarchy', 'yamarchy'],
+  ['hunee', 'hunee'],
+  ['hypnotic black magic', 'hypnotic-black-magic'],
+  ['qmico', ''],
 ]);
-const publishedArtistIds = new Set(['dj-kensei', 'tonbo', 'antal']);
+const publishedArtistIds = new Set([...nameToArtist.values()].filter(Boolean));
 const resolve = (actLabel, setType = 'dj', ids = publishedArtistIds) =>
   resolveActLabel({ actLabel, setType, nameToArtist, publishedArtistIds: ids });
 
@@ -17,4 +26,22 @@ assert.deepEqual(resolve('Antal & Hunee', 'live'), { artistId: '', actLabel: 'An
 assert.deepEqual(resolve('Antal', 'b2b'), { artistId: '', actLabel: 'Antal' }, 'b2bは不一致');
 assert.deepEqual(resolve('dj-kensei', 'dj', new Set(['tonbo'])), { artistId: '', actLabel: 'dj-kensei' }, 'draftは不一致');
 
-console.log('ACT_LABEL解決の単体テスト: 6件成功');
+const split = (label) => splitCompositeActLabel(label, nameToArtist, publishedArtistIds);
+assert.deepEqual(split('KEN ISHII B2B RISA TANIGUCHI'), {
+  parts: [{ name: 'KEN ISHII', id: 'ken-ishii' }, { name: 'RISA TANIGUCHI', id: 'risa-taniguchi' }], joins: ['B2B'],
+});
+assert.deepEqual(split('DJ Nobu b2b Batu'), {
+  parts: [{ name: 'DJ Nobu', id: 'dj-nobu' }, { name: 'Batu', id: '' }], joins: ['b2b'],
+});
+assert.deepEqual(split('Sisi b2b Ouissam b2b Yamarchy').joins, ['b2b', 'b2b']);
+assert.deepEqual(split('Antal & Hunee').parts.map((part) => part.id), ['antal', 'hunee']);
+assert.deepEqual(split('Hypnotic Black Magic × Qmico').parts.map((part) => part.id), ['hypnotic-black-magic', '']);
+assert.equal(split('Aus Isoda (aus × Kenichiro Isoda)'), null);
+assert.equal(split('Antal（Hunee）'), null);
+assert.equal(split('Unknown b2b Nobody'), null);
+assert.equal(split('a/b'), null);
+const exactNameMap = new Map(nameToArtist);
+exactNameMap.set('foo & bar', 'foo-bar');
+assert.equal(splitCompositeActLabel('Foo & Bar', exactNameMap, new Set([...publishedArtistIds, 'foo-bar'])), null);
+
+console.log('ACT_LABEL解決の単体テスト: 16件成功');

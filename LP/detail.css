@@ -228,6 +228,9 @@
    後段のフェス専用ルールで padding 9px 16px の約32px枠に戻す。 */
 .festival-design-v2 .detail-lineup-list .lineup-item { align-items: center; display: inline-flex; }
 a.lineup-item:hover { border-color: var(--accent); color: var(--accent); opacity: 1; }
+.lineup-item[data-lineup-composite] a { color: inherit; text-decoration: none; }
+.lineup-item[data-lineup-composite] a:hover { color: var(--accent); }
+.lineup-join { opacity: .55; margin: 0 .28em; }
 
 .detail-links { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 40px; }
 .detail-link {

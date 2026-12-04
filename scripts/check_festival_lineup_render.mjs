@@ -14,6 +14,8 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const lineupDataPath = path.join(root, 'LP/data/lineups.json');
 const lineupData = JSON.parse(fs.readFileSync(lineupDataPath, 'utf8'));
 const sourceItems = Array.isArray(lineupData.items) ? lineupData.items : [];
+const editionData = JSON.parse(fs.readFileSync(path.join(root, 'LP/data/editions.json'), 'utf8'));
+const editionToFestival = new Map((editionData.items || []).map((ed) => [String(ed.EDITION_ID), String(ed.FESTIVAL_ID)]));
 
 const sourceCounts = new Map();
 for (const row of sourceItems) {
@@ -82,3 +84,26 @@ if (mismatches.length > 0) {
 }
 
 console.log(`LINEUP表示数の一致 ${verifiedIds}件（JA/EN）`);
+
+const compositeRows = sourceItems.filter((row) => Array.isArray(row.ACT_PARTS) && row.ACT_PARTS.length > 1);
+const compositeErrors = [];
+for (const row of compositeRows) {
+  const festivalId = editionToFestival.get(String(row.EDITION_ID || ''));
+  const parts = row.ACT_PARTS.filter((part) => part && part.id).map((part) => String(part.id));
+  const festivalPath = path.join(root, 'LP/festivals', `${festivalId}.html`);
+  if (!festivalId || !fs.existsSync(festivalPath)) continue;
+  const festivalHtml = fs.readFileSync(festivalPath, 'utf8');
+  for (const id of parts) {
+    if (!festivalHtml.includes(`data-lineup-artist="${id}"`)) compositeErrors.push(`${row.EDITION_ID}: festival link ${id}`);
+    const artistPath = path.join(root, 'LP/artists', `${id}.html`);
+    const artistHtml = fs.existsSync(artistPath) ? fs.readFileSync(artistPath, 'utf8') : '';
+    if (!artistHtml.includes(`data-edition-id="${row.EDITION_ID}"`)) compositeErrors.push(`${row.EDITION_ID}: appearance ${id}`);
+    if (!festivalHtml.includes(`artists/${id}.html`) || !festivalHtml.includes('"performer"')) compositeErrors.push(`${row.EDITION_ID}: JSON-LD performer ${id}`);
+  }
+}
+if (compositeErrors.length) {
+  console.error(`ACT_PARTS描画の不一致 ${compositeErrors.length}件`);
+  for (const error of compositeErrors) console.error(`- ${error}`);
+  process.exit(1);
+}
+console.log(`ACT_PARTS描画の検証 ${compositeRows.length}行`);

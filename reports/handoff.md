@@ -17069,3 +17069,34 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 
 ### 次の担当への注意・判断待ち
 - ユーザーは Cmd+Shift+R 後に Publish Now が必要。押した後、data.js の ARTICLES date が 12/2 版と一致することを確認する。
+
+## 2026-12-04 フェス LINEUP の B2B 枠を各アーティストへリンク
+
+### 実施
+- 1行の共演枠（例: `KEN ISHII B2B RISA TANIGUCHI`）を、取得時（fetch-data.mjs）に `splitCompositeActLabel` で分割し、lineups.json に `ACT_PARTS` / `ACT_JOINS` を付ける。入力方法（ACT_LABEL に1行）は変更なし。
+- 区切り: 前後空白付きの `b2b`（大小問わず）、`×`、前後空白付き `x` / `&`。`/` `+` `,` は分割しない。
+- 安全規則: ラベル全体が登録名と一致→分割しない／半角・全角括弧を含む→分割しない／公開アーティストに1人以上一致したときだけ分割。
+- build-detail-pages.mjs: フェス LINEUP（v2 含む）・記事概要・JSON-LD performer・アーティストの出演フェス・記事自動関連アーティストを ACT_PARTS 対応。未登録パートは文字のまま。
+- check_jsonld.mjs / seed-content-dates.mjs も同じ規則に揃えた。detail.css に `.lineup-join` 等、DETAIL_CSS_VERSION 101。
+- docs/DATA_SCHEMA.md §2.4 の「ACT_LABEL を分割しない」を上記規則付きの分割に改訂。
+
+### コミット
+- 本エントリと同じコミット（feat: B2B 枠を各アーティストへリンク）
+
+### 検証
+- 単体: check_lineup_label_resolution.mjs（16件）、check_festival_lineup_render.mjs、check_jsonld.mjs 成功。
+- 本番データ相当の再現: 手元の lineups.json に分割を当ててビルド（検証後に生成物は破棄）。11枠が分割:
+  Antal & Hunee / Sisi b2b Ouissam b2b Yamarchy（Sisi は未登録）/ Hypnotic Black Magic × Qmico / KEN ISHII B2B RISA TANIGUCHI / COMPUMA × Naoyuki Uchida / DJ Hikaru x DJ YOGURT / IORI x SO / Mamazu x SUNGA / Daito Manabe x ELEVENPLAY / Kuniyuki & Xiaolin / DJ Nobu b2b Batu。
+- headless Chrome（ローカル配信）: /festivals/ultra-japan.html・/festivals/rainbow-disco-club.html・/en/festivals/rainbow-disco-club.html を 1280px と 390px(dpr2, mobile)で表示。各パートがリンク、横はみ出し無し（scrollWidth=画面幅）、RISA TANIGUCHI を押すと /artists/risa-taniguchi.html に遷移し ULTRA JAPAN が出演フェスに載ることを確認。例外0件。
+- 本番反映は push 後の Publish pipeline で lineups.json が再生成されてから。本番ページでの確認は下記。
+
+### 変更したパターン
+- 複合枠の扱い（isCompositeLineup で丸ごと除外していた箇所）: lineupSlotHtml / articleOverviewHtml / lineupPerformerLd / 記事自動関連 / artistAppearances / check_jsonld / seed-content-dates。
+
+### 未確認の類似パターン
+- CMS の LINEUP 編集画面は分割結果を表示しない（入力は従来通り）。確認済み・変更不要。
+- buildEventFestivalData・会場ページの lineupLine・FAQ の出演者文は ACT_LABEL の文字のまま（リンクを持たない箇所なので影響なし）。
+- 「IORI x SO」の SO が登録済み So（The Labyrinth）と同一人物かは未確認。別人なら ACT_LABEL を変えるか規則で除外する。
+
+### 次の担当への注意・判断待ち
+- 括弧付きのユニット表記（例: Aus Isoda (aus × Kenichiro Isoda)）は意図的に分割しない。

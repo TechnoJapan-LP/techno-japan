@@ -63,7 +63,7 @@ const DATA_PATH = path.join(LP_DIR, 'data.js');
    次に共通ルールを触ったときは 226ページに新CSSが届かない。
    呼び出し側で上書きできる引数にしておくと同じことが起きるので定数にする。
    CSS を変更したら、ここを上げて全詳細ページを再生成する。AUDIT §9-44。 */
-const DETAIL_CSS_VERSION = 100;
+const DETAIL_CSS_VERSION = 101;
 
 /* 記事ページの演出アセット。**べた書きしないこと。**
 
@@ -1624,6 +1624,19 @@ function articleOverviewHtml(festival, edition, lineupsByEdition, artists, allAr
   const allArtistsById = new Map((allArtists || []).map((artist) => [String(artist.ID || artist.id || '').trim(), artist]).filter(([id]) => id));
   const lineupRows = lineupsByEdition.get(String(edition.EDITION_ID || '')) || [];
   const lineup = lineupRows.map((row) => {
+    const parts = lineupCompositeParts(row);
+    if (parts.length > 1) {
+      const prefix = lang === 'en' ? '/en' : '';
+      const joins = Array.isArray(row.ACT_JOINS) ? row.ACT_JOINS : [];
+      return parts.map((part, index) => {
+        const artist = lineupPartArtist(part, publicArtistsById, allArtistsById);
+        const name = lineupPartName(part, artist, lang);
+        const value = artist && publicArtistsById.has(part.id)
+          ? `<a class="ent" href="${prefix}/artists/${encodeURIComponent(part.id)}.html">${esc(name)}</a>`
+          : `<span>${esc(name)}</span>`;
+        return `${index ? `<span class="article-overview-sep">${esc(joins[index - 1] || '')}</span>` : ''}${value}`;
+      }).join('');
+    }
     if (isCompositeLineup(row)) return `<span>${esc(row.ACT_LABEL || '')}</span>`;
     const id = lineupArtistIds(row)[0];
     const resolved = resolveLineupArtist(row, publicArtistsById, allArtistsById);
@@ -1705,9 +1718,14 @@ function articlePage(a, resolveEntities, lang = 'ja', festivals = [], editionsBy
     .filter(Boolean).map((value) => stripTags(value)).join('\n');
   const automaticArtists = relatedFestival && selectedEdition
     ? (lineupsByEdition.get(String(selectedEdition.EDITION_ID || '')) || [])
-      .filter((row) => !isCompositeLineup(row) && String(row.STATUS || '').toLowerCase() !== 'draft')
-      .map((row, index) => {
-        const resolved = resolveLineupArtist(row, publicArtistsById, allArtistsById);
+      .filter((row) => String(row.STATUS || '').toLowerCase() !== 'draft')
+      .flatMap((row, index) => {
+        const compositeParts = lineupCompositeParts(row);
+        const candidates = compositeParts.length > 1
+          ? compositeParts.map((part) => ({ row: { ...row, ARTIST_ID: part.id, ACT_LABEL: part.name }, index }))
+          : [{ row, index }];
+        return candidates.map(({ row: candidate, index: candidateIndex }) => {
+        const resolved = resolveLineupArtist(candidate, publicArtistsById, allArtistsById);
         if (resolved.status !== 'published' || !resolved.artist) return null;
         const artist = resolved.artist;
         const names = [artist.name, artist.name_en].filter(Boolean);
@@ -1716,8 +1734,9 @@ function articlePage(a, resolveEntities, lang = 'ja', festivals = [], editionsBy
           const position = articleText.toLocaleLowerCase().indexOf(String(name).toLocaleLowerCase());
           return position < 0 ? Number.MAX_SAFE_INTEGER : position;
         });
-        return { artist, index, position: Math.min(...positions) };
-      }).filter(Boolean)
+        return { artist, index: candidateIndex, position: Math.min(...positions) };
+        });
+      }).flat().filter(Boolean)
       .sort((left, right) => left.position - right.position || left.index - right.index)
       .map(({ artist }) => artist)
     : [];
@@ -2017,6 +2036,19 @@ function editionLocationLd(ed, lang) {
    構造化データから消える。名前だけでも schema.org として有効で、
    AI検索が「誰が出るか」を読める。AUDIT §9-79。 */
 function lineupPerformerLd(row, artistsById, allArtistsById, lang) {
+  const parts = lineupCompositeParts(row);
+  if (parts.length > 1) {
+    return parts.map((part) => {
+      const artist = lineupPartArtist(part, artistsById, allArtistsById);
+      if (!artist || !artistsById.has(part.id)) return { '@type': 'MusicGroup', name: part.name };
+      return {
+        '@type': artistSchemaType(artist),
+        '@id': artistEntityId(part.id),
+        name: lineupPartName(part, artist, lang),
+        url: `${BASE}/artists/${encodeURIComponent(part.id)}.html`,
+      };
+    });
+  }
   const linked = lineupEntity(row, artistsById, allArtistsById, lang);  // 参照切れは従来どおり例外で止める
   if (linked) return linked;
   const label = String(row.ACT_LABEL || '').trim();
@@ -2134,11 +2166,28 @@ function lineupArtistIds(row) {
     .filter(Boolean);
 }
 
+function lineupCompositeParts(row) {
+  return Array.isArray(row.ACT_PARTS) ? row.ACT_PARTS
+    .map((part) => ({ name: String(part?.name || '').trim(), id: String(part?.id || '').trim() }))
+    .filter((part) => part.name) : [];
+}
+
+function lineupPartArtist(part, artistsById, allArtistsById) {
+  if (!part.id) return null;
+  return artistsById.get(part.id) || allArtistsById.get(part.id) || null;
+}
+
+function lineupPartName(part, artist, lang) {
+  return artist
+    ? (lang === 'en' ? (artist.name_en || artist.name || artist.NAME || part.name) : (artist.name || artist.NAME || part.name))
+    : part.name;
+}
+
 // 新列へ移行するまでの安全側フォールバック。ACT_LABELは分割せず、
 // 複合の可能性がある枠をリンク/performer対象から丸ごと除外する。
 function isCompositeLineup(row) {
   const ids = lineupArtistIds(row);
-  return ids.length > 1 || !!String(row.JOIN_TYPE || '').trim() ||
+  return lineupCompositeParts(row).length > 1 || ids.length > 1 || !!String(row.JOIN_TYPE || '').trim() ||
     String(row.SET_TYPE || '').trim().toLowerCase() === 'b2b' ||
     (!ids.length && /\s&\s/.test(String(row.ACT_LABEL || '')));
 }
@@ -2163,6 +2212,20 @@ function lineupEntity(row, artistsById, allArtistsById, lang) {
 }
 
 function lineupSlotHtml(row, artistsById, allArtistsById, lang) {
+  const parts = lineupCompositeParts(row);
+  if (parts.length > 1) {
+    const prefix = lang === 'en' ? '/en' : '';
+    const joins = Array.isArray(row.ACT_JOINS) ? row.ACT_JOINS : [];
+    const content = parts.map((part, index) => {
+      const artist = lineupPartArtist(part, artistsById, allArtistsById);
+      const name = lineupPartName(part, artist, lang);
+      const value = artist && artistsById.has(part.id)
+        ? `<a data-lineup-artist="${esc(part.id)}" href="${prefix}/artists/${encodeURIComponent(part.id)}.html">${esc(name)}</a>`
+        : `<span>${esc(name)}</span>`;
+      return `${index ? `<span class="lineup-join">${esc(joins[index - 1] || '')}</span>` : ''}${value}`;
+    }).join('');
+    return `<span class="lineup-item disp" data-lineup-slot data-lineup-composite>${content}</span>`;
+  }
   if (isCompositeLineup(row)) return `<span class="lineup-item disp" data-lineup-slot data-lineup-composite>${esc(row.ACT_LABEL || '')}</span>`;
   const id = lineupArtistIds(row)[0];
   if (!id) return `<span class="lineup-item disp" data-lineup-slot>${esc(row.ACT_LABEL || '')}</span>`;
@@ -2851,7 +2914,7 @@ function festivalPage(f, festivalEditions, lineupsByEdition, artistsById, allArt
   const faqItems = festivalFaqItems(editions, lineupsByEdition, artistsById, allArtistsById, seoName, lang, lineupEdition);
   const performers = dedupePerformers(
     editions.flatMap((ed) => lineupsByEdition.get(ed.EDITION_ID) || [])
-    .map((row) => lineupPerformerLd(row, artistsById, allArtistsById, lang)).filter(Boolean));
+    .flatMap((row) => lineupPerformerLd(row, artistsById, allArtistsById, lang)).filter(Boolean));
   const sameAs = [f.url, f.instagram]
     .map((value) => String(value || '').trim())
     .filter((value, index, values) => value && values.indexOf(value) === index);
@@ -2926,7 +2989,7 @@ function festivalPage(f, festivalEditions, lineupsByEdition, artistsById, allArt
         includeUrl: false,
       }),
       ...((lineupsByEdition.get(ed.EDITION_ID) || []).map((row) => lineupPerformerLd(row, artistsById, allArtistsById, lang)).filter(Boolean).length
-        ? { performer: (lineupsByEdition.get(ed.EDITION_ID) || []).map((row) => lineupPerformerLd(row, artistsById, allArtistsById, lang)).filter(Boolean) }
+        ? { performer: (lineupsByEdition.get(ed.EDITION_ID) || []).flatMap((row) => lineupPerformerLd(row, artistsById, allArtistsById, lang)).filter(Boolean) }
         : {}),
       /* image / description は SC で「任意項目なし」警告が各11件出ていた（2026-08-27）。
          開催回に固有の画像・説明は無いので、フェス本体のものを渡す。 */
@@ -4388,9 +4451,9 @@ function main() {
     // 早いループ（buildEventFestivalData の前）に集約した際、この行を残して
     // **全フェスの LINEUP が2重表示**になった。登録は1箇所だけに保つこと。
 
-    if (isCompositeLineup(row)) continue;
-    const artistId = lineupArtistIds(row)[0];
-    if (!artistId) continue;
+    const compositeIds = lineupCompositeParts(row).map((part) => part.id).filter((id) => artistsById.has(id));
+    const artistIds = compositeIds.length ? compositeIds : (isCompositeLineup(row) ? [] : [lineupArtistIds(row)[0]].filter(Boolean));
+    for (const artistId of artistIds) {
     if (!artistsById.has(artistId) && allArtistsById.has(artistId)) {
       const refs = unpublishedArtistRefs.get(artistId) || [];
       refs.push(String(row.EDITION_ID || ''));
@@ -4417,6 +4480,7 @@ function main() {
       edition,
       upcoming: !ISO_DATE.test(String(edition.DATE_END || '')) || String(edition.DATE_END || '') >= jstToday(),
     });
+    }
   }
   if (missingArtistRefs.size) {
     const details = [...missingArtistRefs.entries()]
