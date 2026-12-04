@@ -1487,6 +1487,70 @@
     1920,
     1440
   ],
+  "images/articles/rural-2027-lineup-1796404232208.webp": [
+    1200,
+    1200
+  ],
+  "images/articles/rural-2027-lineup-1796404350994.webp": [
+    472,
+    312
+  ],
+  "images/articles/rural-2027-lineup-1796404728891.webp": [
+    660,
+    440
+  ],
+  "images/articles/rural-2027-lineup-1796404953656.webp": [
+    1920,
+    1080
+  ],
+  "images/articles/rural-2027-lineup-1796405193494.webp": [
+    1440,
+    1440
+  ],
+  "images/articles/rural-2027-lineup-1796405619832.webp": [
+    1440,
+    1440
+  ],
+  "images/articles/rural-2027-lineup-1796405686935.webp": [
+    1920,
+    2402
+  ],
+  "images/articles/rural-2027-lineup-body01-e06c338b.webp": [
+    1441,
+    1920
+  ],
+  "images/articles/rural-2027-lineup-body02-bd429d1f.webp": [
+    1920,
+    1440
+  ],
+  "images/articles/rural-2027-lineup-body03-5fa2ae2f.webp": [
+    1200,
+    1200
+  ],
+  "images/articles/rural-2027-lineup-body04-0cc04665.webp": [
+    472,
+    312
+  ],
+  "images/articles/rural-2027-lineup-body05-84208afa.webp": [
+    660,
+    440
+  ],
+  "images/articles/rural-2027-lineup-body06-45c76c01.webp": [
+    1920,
+    1080
+  ],
+  "images/articles/rural-2027-lineup-body07-a1cb6c3b.webp": [
+    1440,
+    1440
+  ],
+  "images/articles/rural-2027-lineup-body08-02d66104.webp": [
+    1440,
+    1440
+  ],
+  "images/articles/rural-2027-lineup-body09-76614e43.webp": [
+    1535,
+    1920
+  ],
   "images/articles/rural-2027-lineup.webp": [
     1920,
     2558
@@ -1891,6 +1955,10 @@
     843,
     1264
   ],
+  "images/artists/akuma-no-numa.webp": [
+    495,
+    619
+  ],
   "images/artists/alabaster-deplume.webp": [
     640,
     480
@@ -1931,6 +1999,14 @@
     225,
     225
   ],
+  "images/artists/carl-craig.webp": [
+    1920,
+    2880
+  ],
+  "images/artists/chaos-in-the-cbd.webp": [
+    1920,
+    2879
+  ],
   "images/artists/chida.webp": [
     1200,
     800
@@ -1951,13 +2027,29 @@
     447,
     447
   ],
+  "images/artists/craig-richards.webp": [
+    1920,
+    2872
+  ],
+  "images/artists/daito-manabe.webp": [
+    1600,
+    1065
+  ],
   "images/artists/daniel-bell.webp": [
     1920,
     1080
   ],
+  "images/artists/danilo-plessow.webp": [
+    1920,
+    2866
+  ],
   "images/artists/daphni.webp": [
     707,
     434
+  ],
+  "images/artists/dea.webp": [
+    1920,
+    2881
   ],
   "images/artists/dj-hi-c.webp": [
     1440,
@@ -2123,6 +2215,14 @@
     1000,
     999
   ],
+  "images/artists/jane-fitz.webp": [
+    1200,
+    1200
+  ],
+  "images/artists/jeff-mills.webp": [
+    1920,
+    1280
+  ],
   "images/artists/joma.webp": [
     194,
     259
@@ -2147,6 +2247,10 @@
     1200,
     1200
   ],
+  "images/artists/jyoty.webp": [
+    1920,
+    2880
+  ],
   "images/artists/kazuma-onishi.webp": [
     1440,
     1440
@@ -2154,6 +2258,10 @@
   "images/artists/ken-ishii.webp": [
     640,
     615
+  ],
+  "images/artists/kenji-takimi.webp": [
+    1920,
+    1279
   ],
   "images/artists/kikiorix.webp": [
     800,
@@ -2174,6 +2282,10 @@
   "images/artists/kotsu.webp": [
     1440,
     1440
+  ],
+  "images/artists/kugel.webp": [
+    1170,
+    1534
   ],
   "images/artists/kuniyuki.webp": [
     1182,
@@ -2199,6 +2311,10 @@
     1440,
     1440
   ],
+  "images/artists/mad-professor.webp": [
+    1080,
+    1561
+  ],
   "images/artists/mala.webp": [
     1000,
     1500
@@ -2214,6 +2330,14 @@
   "images/artists/mayudepth.webp": [
     1000,
     1000
+  ],
+  "images/artists/meitei.webp": [
+    1000,
+    1250
+  ],
+  "images/artists/melina-serser.webp": [
+    660,
+    440
   ],
   "images/artists/mimu.webp": [
     640,
@@ -2243,9 +2367,17 @@
     1024,
     722
   ],
+  "images/artists/ntski.webp": [
+    1920,
+    2400
+  ],
   "images/artists/occa.webp": [
     1920,
     2880
+  ],
+  "images/artists/ogazon.webp": [
+    1920,
+    2879
   ],
   "images/artists/okadada.webp": [
     1440,
@@ -2258,6 +2390,10 @@
   "images/artists/ouissam.webp": [
     1440,
     1440
+  ],
+  "images/artists/palms-trax.webp": [
+    1920,
+    1563
   ],
   "images/artists/paquita-gordon.webp": [
     600,
@@ -2274,6 +2410,10 @@
   "images/artists/peter-van-hoesen.webp": [
     1440,
     1440
+  ],
+  "images/artists/philipp-otterbach.webp": [
+    1920,
+    1080
   ],
   "images/artists/pianeti-sintetici.webp": [
     1920,
@@ -2331,9 +2471,17 @@
     1477,
     1108
   ],
+  "images/artists/sofia-kourtesis.webp": [
+    1920,
+    1920
+  ],
   "images/artists/space-drum-meditation.webp": [
     1080,
     1080
+  ],
+  "images/artists/stanislav-tolkachev.webp": [
+    472,
+    312
   ],
   "images/artists/suguru-mochizuki.webp": [
     722,
@@ -2346,6 +2494,10 @@
   "images/artists/sunga.webp": [
     800,
     800
+  ],
+  "images/artists/sunju-hargun.webp": [
+    1440,
+    1440
   ],
   "images/artists/suze-ijo.webp": [
     1200,
@@ -2362,6 +2514,10 @@
   "images/artists/the-master-musicians-of-joujouka.webp": [
     447,
     447
+  ],
+  "images/artists/timothy-really-lab.webp": [
+    1920,
+    2880
   ],
   "images/artists/tonbo.webp": [
     1365,
@@ -2382,6 +2538,10 @@
   "images/artists/wata-igarashi.webp": [
     1440,
     1440
+  ],
+  "images/artists/xiaolin.webp": [
+    1920,
+    1517
   ],
   "images/artists/yama.webp": [
     500,
@@ -7655,6 +7815,10 @@
     800,
     1200
   ],
+  "images/derivatives/card/articles/rural-2027-lineup--7630e844-fourThree-center.webp": [
+    1200,
+    900
+  ],
   "images/derivatives/card/articles/rural-2027-lineup--7630e844-lg.webp": [
     721,
     960
@@ -7667,9 +7831,25 @@
     360,
     480
   ],
+  "images/derivatives/card/articles/rural-2027-lineup--7630e844-square-center.webp": [
+    1200,
+    1200
+  ],
+  "images/derivatives/card/articles/rural-2027-lineup--7630e844-wide-center.webp": [
+    1200,
+    675
+  ],
+  "images/derivatives/card/articles/rural-2027-lineup--7630e844-xl.webp": [
+    1440,
+    1918
+  ],
   "images/derivatives/card/articles/rural-2027-lineup--7630e844-xs.webp": [
     180,
     240
+  ],
+  "images/derivatives/card/articles/rural-2027-lineup--7630e844-xxl.webp": [
+    1920,
+    2558
   ],
   "images/derivatives/card/articles/rural-2027-lineup-1796397065802--bd19709d-lg.webp": [
     600,
@@ -7718,6 +7898,186 @@
   "images/derivatives/card/articles/rural-2027-lineup-1796404074942--b94d5742-xs.webp": [
     240,
     180
+  ],
+  "images/derivatives/card/articles/rural-2027-lineup-1796404232208--97f342e7-lg.webp": [
+    960,
+    960
+  ],
+  "images/derivatives/card/articles/rural-2027-lineup-1796404232208--97f342e7-md.webp": [
+    720,
+    720
+  ],
+  "images/derivatives/card/articles/rural-2027-lineup-1796404232208--97f342e7-sm.webp": [
+    480,
+    480
+  ],
+  "images/derivatives/card/articles/rural-2027-lineup-1796404232208--97f342e7-xs.webp": [
+    240,
+    240
+  ],
+  "images/derivatives/card/articles/rural-2027-lineup-1796404350994--e6923d0d-lg.webp": [
+    472,
+    312
+  ],
+  "images/derivatives/card/articles/rural-2027-lineup-1796404350994--e6923d0d-md.webp": [
+    472,
+    312
+  ],
+  "images/derivatives/card/articles/rural-2027-lineup-1796404350994--e6923d0d-sm.webp": [
+    472,
+    312
+  ],
+  "images/derivatives/card/articles/rural-2027-lineup-1796404350994--e6923d0d-xs.webp": [
+    240,
+    159
+  ],
+  "images/derivatives/card/articles/rural-2027-lineup-1796404728891--d0e687d2-lg.webp": [
+    660,
+    440
+  ],
+  "images/derivatives/card/articles/rural-2027-lineup-1796404728891--d0e687d2-md.webp": [
+    660,
+    440
+  ],
+  "images/derivatives/card/articles/rural-2027-lineup-1796404728891--d0e687d2-sm.webp": [
+    480,
+    320
+  ],
+  "images/derivatives/card/articles/rural-2027-lineup-1796404728891--d0e687d2-xs.webp": [
+    240,
+    160
+  ],
+  "images/derivatives/card/articles/rural-2027-lineup-1796404953656--6b5eee0b-lg.webp": [
+    960,
+    540
+  ],
+  "images/derivatives/card/articles/rural-2027-lineup-1796404953656--6b5eee0b-md.webp": [
+    720,
+    405
+  ],
+  "images/derivatives/card/articles/rural-2027-lineup-1796404953656--6b5eee0b-sm.webp": [
+    480,
+    270
+  ],
+  "images/derivatives/card/articles/rural-2027-lineup-1796404953656--6b5eee0b-xs.webp": [
+    240,
+    135
+  ],
+  "images/derivatives/card/articles/rural-2027-lineup-1796405193494--43d8d77f-lg.webp": [
+    960,
+    960
+  ],
+  "images/derivatives/card/articles/rural-2027-lineup-1796405193494--43d8d77f-md.webp": [
+    720,
+    720
+  ],
+  "images/derivatives/card/articles/rural-2027-lineup-1796405193494--43d8d77f-sm.webp": [
+    480,
+    480
+  ],
+  "images/derivatives/card/articles/rural-2027-lineup-1796405193494--43d8d77f-xs.webp": [
+    240,
+    240
+  ],
+  "images/derivatives/card/articles/rural-2027-lineup-1796405619832--4392e102-lg.webp": [
+    960,
+    960
+  ],
+  "images/derivatives/card/articles/rural-2027-lineup-1796405619832--4392e102-md.webp": [
+    720,
+    720
+  ],
+  "images/derivatives/card/articles/rural-2027-lineup-1796405619832--4392e102-sm.webp": [
+    480,
+    480
+  ],
+  "images/derivatives/card/articles/rural-2027-lineup-1796405619832--4392e102-xs.webp": [
+    240,
+    240
+  ],
+  "images/derivatives/card/articles/rural-2027-lineup-1796405686935--f059efb5-lg.webp": [
+    767,
+    960
+  ],
+  "images/derivatives/card/articles/rural-2027-lineup-1796405686935--f059efb5-md.webp": [
+    576,
+    720
+  ],
+  "images/derivatives/card/articles/rural-2027-lineup-1796405686935--f059efb5-sm.webp": [
+    384,
+    480
+  ],
+  "images/derivatives/card/articles/rural-2027-lineup-1796405686935--f059efb5-xs.webp": [
+    192,
+    240
+  ],
+  "images/derivatives/card/articles/rural-2027-lineup-body01-e06c338b--7e04f711-body-lg.webp": [
+    1200,
+    1599
+  ],
+  "images/derivatives/card/articles/rural-2027-lineup-body01-e06c338b--7e04f711-body-md.webp": [
+    800,
+    1066
+  ],
+  "images/derivatives/card/articles/rural-2027-lineup-body01-e06c338b--7e04f711-body-xl.webp": [
+    1440,
+    1919
+  ],
+  "images/derivatives/card/articles/rural-2027-lineup-body02-bd429d1f--7a628974-body-lg.webp": [
+    1200,
+    900
+  ],
+  "images/derivatives/card/articles/rural-2027-lineup-body02-bd429d1f--7a628974-body-md.webp": [
+    800,
+    600
+  ],
+  "images/derivatives/card/articles/rural-2027-lineup-body02-bd429d1f--7a628974-body-xl.webp": [
+    1440,
+    1080
+  ],
+  "images/derivatives/card/articles/rural-2027-lineup-body03-5fa2ae2f--72ee3f8e-body-md.webp": [
+    800,
+    800
+  ],
+  "images/derivatives/card/articles/rural-2027-lineup-body06-45c76c01--b38f122c-body-lg.webp": [
+    1200,
+    675
+  ],
+  "images/derivatives/card/articles/rural-2027-lineup-body06-45c76c01--b38f122c-body-md.webp": [
+    800,
+    450
+  ],
+  "images/derivatives/card/articles/rural-2027-lineup-body06-45c76c01--b38f122c-body-xl.webp": [
+    1440,
+    810
+  ],
+  "images/derivatives/card/articles/rural-2027-lineup-body07-a1cb6c3b--6fb0bfbc-body-lg.webp": [
+    1200,
+    1200
+  ],
+  "images/derivatives/card/articles/rural-2027-lineup-body07-a1cb6c3b--6fb0bfbc-body-md.webp": [
+    800,
+    800
+  ],
+  "images/derivatives/card/articles/rural-2027-lineup-body08-02d66104--bbb1950e-body-lg.webp": [
+    1200,
+    1200
+  ],
+  "images/derivatives/card/articles/rural-2027-lineup-body08-02d66104--bbb1950e-body-md.webp": [
+    800,
+    800
+  ],
+  "images/derivatives/card/articles/rural-2027-lineup-body09-76614e43--d1d9d169-body-lg.webp": [
+    1200,
+    1501
+  ],
+  "images/derivatives/card/articles/rural-2027-lineup-body09-76614e43--d1d9d169-body-md.webp": [
+    800,
+    1001
+  ],
+  "images/derivatives/card/articles/rural-2027-lineup-body09-76614e43--d1d9d169-body-xl.webp": [
+    1440,
+    1801
   ],
   "images/derivatives/card/articles/sawagi-festival-2026-info--96f703c5-fourThree-center.webp": [
     1200,
@@ -9203,6 +9563,22 @@
     160,
     240
   ],
+  "images/derivatives/card/artists/akuma-no-numa--e5446839-lg.webp": [
+    495,
+    619
+  ],
+  "images/derivatives/card/artists/akuma-no-numa--e5446839-md.webp": [
+    495,
+    619
+  ],
+  "images/derivatives/card/artists/akuma-no-numa--e5446839-sm.webp": [
+    384,
+    480
+  ],
+  "images/derivatives/card/artists/akuma-no-numa--e5446839-xs.webp": [
+    192,
+    240
+  ],
   "images/derivatives/card/artists/alabaster-deplume--c365e446-lg.webp": [
     640,
     480
@@ -9363,6 +9739,38 @@
     225,
     225
   ],
+  "images/derivatives/card/artists/carl-craig--effe4558-lg.webp": [
+    640,
+    960
+  ],
+  "images/derivatives/card/artists/carl-craig--effe4558-md.webp": [
+    480,
+    720
+  ],
+  "images/derivatives/card/artists/carl-craig--effe4558-sm.webp": [
+    320,
+    480
+  ],
+  "images/derivatives/card/artists/carl-craig--effe4558-xs.webp": [
+    160,
+    240
+  ],
+  "images/derivatives/card/artists/chaos-in-the-cbd--4657691a-lg.webp": [
+    640,
+    960
+  ],
+  "images/derivatives/card/artists/chaos-in-the-cbd--4657691a-md.webp": [
+    480,
+    720
+  ],
+  "images/derivatives/card/artists/chaos-in-the-cbd--4657691a-sm.webp": [
+    320,
+    480
+  ],
+  "images/derivatives/card/artists/chaos-in-the-cbd--4657691a-xs.webp": [
+    160,
+    240
+  ],
   "images/derivatives/card/artists/chida--b9bad40b-lg.webp": [
     960,
     640
@@ -9443,6 +9851,38 @@
     240,
     240
   ],
+  "images/derivatives/card/artists/craig-richards--ca2eb640-lg.webp": [
+    642,
+    960
+  ],
+  "images/derivatives/card/artists/craig-richards--ca2eb640-md.webp": [
+    481,
+    720
+  ],
+  "images/derivatives/card/artists/craig-richards--ca2eb640-sm.webp": [
+    321,
+    480
+  ],
+  "images/derivatives/card/artists/craig-richards--ca2eb640-xs.webp": [
+    160,
+    240
+  ],
+  "images/derivatives/card/artists/daito-manabe--bf53eee6-lg.webp": [
+    960,
+    639
+  ],
+  "images/derivatives/card/artists/daito-manabe--bf53eee6-md.webp": [
+    720,
+    479
+  ],
+  "images/derivatives/card/artists/daito-manabe--bf53eee6-sm.webp": [
+    480,
+    320
+  ],
+  "images/derivatives/card/artists/daito-manabe--bf53eee6-xs.webp": [
+    240,
+    160
+  ],
   "images/derivatives/card/artists/daniel-bell--eb6dbaab-lg.webp": [
     960,
     540
@@ -9459,6 +9899,22 @@
     240,
     135
   ],
+  "images/derivatives/card/artists/danilo-plessow--4e6e93ce-lg.webp": [
+    643,
+    960
+  ],
+  "images/derivatives/card/artists/danilo-plessow--4e6e93ce-md.webp": [
+    482,
+    720
+  ],
+  "images/derivatives/card/artists/danilo-plessow--4e6e93ce-sm.webp": [
+    322,
+    480
+  ],
+  "images/derivatives/card/artists/danilo-plessow--4e6e93ce-xs.webp": [
+    161,
+    240
+  ],
   "images/derivatives/card/artists/daphni--0f03d543-lg.webp": [
     707,
     434
@@ -9474,6 +9930,22 @@
   "images/derivatives/card/artists/daphni--0f03d543-xs.webp": [
     240,
     147
+  ],
+  "images/derivatives/card/artists/dea--550499a1-lg.webp": [
+    640,
+    960
+  ],
+  "images/derivatives/card/artists/dea--550499a1-md.webp": [
+    480,
+    720
+  ],
+  "images/derivatives/card/artists/dea--550499a1-sm.webp": [
+    320,
+    480
+  ],
+  "images/derivatives/card/artists/dea--550499a1-xs.webp": [
+    160,
+    240
   ],
   "images/derivatives/card/artists/dj-hi-c--760e3cc4-lg.webp": [
     960,
@@ -10131,6 +10603,38 @@
     240,
     240
   ],
+  "images/derivatives/card/artists/jane-fitz--5d4c2e04-lg.webp": [
+    960,
+    960
+  ],
+  "images/derivatives/card/artists/jane-fitz--5d4c2e04-md.webp": [
+    720,
+    720
+  ],
+  "images/derivatives/card/artists/jane-fitz--5d4c2e04-sm.webp": [
+    480,
+    480
+  ],
+  "images/derivatives/card/artists/jane-fitz--5d4c2e04-xs.webp": [
+    240,
+    240
+  ],
+  "images/derivatives/card/artists/jeff-mills--9ee65b0d-lg.webp": [
+    960,
+    640
+  ],
+  "images/derivatives/card/artists/jeff-mills--9ee65b0d-md.webp": [
+    720,
+    480
+  ],
+  "images/derivatives/card/artists/jeff-mills--9ee65b0d-sm.webp": [
+    480,
+    320
+  ],
+  "images/derivatives/card/artists/jeff-mills--9ee65b0d-xs.webp": [
+    240,
+    160
+  ],
   "images/derivatives/card/artists/joma--51d4393b-lg.webp": [
     194,
     259
@@ -10227,6 +10731,22 @@
     240,
     240
   ],
+  "images/derivatives/card/artists/jyoty--79bb418b-lg.webp": [
+    640,
+    960
+  ],
+  "images/derivatives/card/artists/jyoty--79bb418b-md.webp": [
+    480,
+    720
+  ],
+  "images/derivatives/card/artists/jyoty--79bb418b-sm.webp": [
+    320,
+    480
+  ],
+  "images/derivatives/card/artists/jyoty--79bb418b-xs.webp": [
+    160,
+    240
+  ],
   "images/derivatives/card/artists/kazuma-onishi--a6da19c4-lg.webp": [
     960,
     960
@@ -10258,6 +10778,22 @@
   "images/derivatives/card/artists/ken-ishii--fdb2218f-xs.webp": [
     240,
     231
+  ],
+  "images/derivatives/card/artists/kenji-takimi--164bba06-lg.webp": [
+    960,
+    640
+  ],
+  "images/derivatives/card/artists/kenji-takimi--164bba06-md.webp": [
+    720,
+    480
+  ],
+  "images/derivatives/card/artists/kenji-takimi--164bba06-sm.webp": [
+    480,
+    320
+  ],
+  "images/derivatives/card/artists/kenji-takimi--164bba06-xs.webp": [
+    240,
+    160
   ],
   "images/derivatives/card/artists/kikiorix--5ed809a7-lg.webp": [
     640,
@@ -10337,6 +10873,22 @@
   ],
   "images/derivatives/card/artists/kotsu--53a1a831-xs.webp": [
     240,
+    240
+  ],
+  "images/derivatives/card/artists/kugel--e3e7bf17-lg.webp": [
+    732,
+    960
+  ],
+  "images/derivatives/card/artists/kugel--e3e7bf17-md.webp": [
+    549,
+    720
+  ],
+  "images/derivatives/card/artists/kugel--e3e7bf17-sm.webp": [
+    366,
+    480
+  ],
+  "images/derivatives/card/artists/kugel--e3e7bf17-xs.webp": [
+    183,
     240
   ],
   "images/derivatives/card/artists/kuniyuki--a1e1417c-lg.webp": [
@@ -10435,6 +10987,22 @@
     240,
     240
   ],
+  "images/derivatives/card/artists/mad-professor--190444e5-lg.webp": [
+    664,
+    960
+  ],
+  "images/derivatives/card/artists/mad-professor--190444e5-md.webp": [
+    498,
+    720
+  ],
+  "images/derivatives/card/artists/mad-professor--190444e5-sm.webp": [
+    332,
+    480
+  ],
+  "images/derivatives/card/artists/mad-professor--190444e5-xs.webp": [
+    166,
+    240
+  ],
   "images/derivatives/card/artists/mala--c3f94e4f-lg.webp": [
     640,
     960
@@ -10498,6 +11066,38 @@
   "images/derivatives/card/artists/mayudepth--14b7a55f-xs.webp": [
     240,
     240
+  ],
+  "images/derivatives/card/artists/meitei--2c10c775-lg.webp": [
+    768,
+    960
+  ],
+  "images/derivatives/card/artists/meitei--2c10c775-md.webp": [
+    576,
+    720
+  ],
+  "images/derivatives/card/artists/meitei--2c10c775-sm.webp": [
+    384,
+    480
+  ],
+  "images/derivatives/card/artists/meitei--2c10c775-xs.webp": [
+    192,
+    240
+  ],
+  "images/derivatives/card/artists/melina-serser--a0cf49c0-lg.webp": [
+    660,
+    440
+  ],
+  "images/derivatives/card/artists/melina-serser--a0cf49c0-md.webp": [
+    660,
+    440
+  ],
+  "images/derivatives/card/artists/melina-serser--a0cf49c0-sm.webp": [
+    480,
+    320
+  ],
+  "images/derivatives/card/artists/melina-serser--a0cf49c0-xs.webp": [
+    240,
+    160
   ],
   "images/derivatives/card/artists/mimu--5bcf2ea0-lg.webp": [
     640,
@@ -10611,6 +11211,22 @@
     240,
     169
   ],
+  "images/derivatives/card/artists/ntski--f1ea5b64-lg.webp": [
+    768,
+    960
+  ],
+  "images/derivatives/card/artists/ntski--f1ea5b64-md.webp": [
+    576,
+    720
+  ],
+  "images/derivatives/card/artists/ntski--f1ea5b64-sm.webp": [
+    384,
+    480
+  ],
+  "images/derivatives/card/artists/ntski--f1ea5b64-xs.webp": [
+    192,
+    240
+  ],
   "images/derivatives/card/artists/occa--7a6d4db4-lg.webp": [
     640,
     960
@@ -10624,6 +11240,22 @@
     480
   ],
   "images/derivatives/card/artists/occa--7a6d4db4-xs.webp": [
+    160,
+    240
+  ],
+  "images/derivatives/card/artists/ogazon--2a111f3e-lg.webp": [
+    640,
+    960
+  ],
+  "images/derivatives/card/artists/ogazon--2a111f3e-md.webp": [
+    480,
+    720
+  ],
+  "images/derivatives/card/artists/ogazon--2a111f3e-sm.webp": [
+    320,
+    480
+  ],
+  "images/derivatives/card/artists/ogazon--2a111f3e-xs.webp": [
     160,
     240
   ],
@@ -10674,6 +11306,22 @@
   "images/derivatives/card/artists/ouissam--7fe09ac8-xs.webp": [
     240,
     240
+  ],
+  "images/derivatives/card/artists/palms-trax--4b9e3cfa-lg.webp": [
+    960,
+    782
+  ],
+  "images/derivatives/card/artists/palms-trax--4b9e3cfa-md.webp": [
+    720,
+    586
+  ],
+  "images/derivatives/card/artists/palms-trax--4b9e3cfa-sm.webp": [
+    480,
+    391
+  ],
+  "images/derivatives/card/artists/palms-trax--4b9e3cfa-xs.webp": [
+    240,
+    195
   ],
   "images/derivatives/card/artists/paquita-gordon--f9c53bc9-lg.webp": [
     600,
@@ -10738,6 +11386,22 @@
   "images/derivatives/card/artists/peter-van-hoesen--30a4beac-xs.webp": [
     240,
     240
+  ],
+  "images/derivatives/card/artists/philipp-otterbach--e605569e-lg.webp": [
+    960,
+    540
+  ],
+  "images/derivatives/card/artists/philipp-otterbach--e605569e-md.webp": [
+    720,
+    405
+  ],
+  "images/derivatives/card/artists/philipp-otterbach--e605569e-sm.webp": [
+    480,
+    270
+  ],
+  "images/derivatives/card/artists/philipp-otterbach--e605569e-xs.webp": [
+    240,
+    135
   ],
   "images/derivatives/card/artists/pianeti-sintetici--a10d8294-lg.webp": [
     960,
@@ -10963,6 +11627,22 @@
     240,
     180
   ],
+  "images/derivatives/card/artists/sofia-kourtesis--55b9b3c2-lg.webp": [
+    960,
+    960
+  ],
+  "images/derivatives/card/artists/sofia-kourtesis--55b9b3c2-md.webp": [
+    720,
+    720
+  ],
+  "images/derivatives/card/artists/sofia-kourtesis--55b9b3c2-sm.webp": [
+    480,
+    480
+  ],
+  "images/derivatives/card/artists/sofia-kourtesis--55b9b3c2-xs.webp": [
+    240,
+    240
+  ],
   "images/derivatives/card/artists/space-drum-meditation--161e7cb1-lg.webp": [
     960,
     960
@@ -10978,6 +11658,22 @@
   "images/derivatives/card/artists/space-drum-meditation--161e7cb1-xs.webp": [
     240,
     240
+  ],
+  "images/derivatives/card/artists/stanislav-tolkachev--dcb827fd-lg.webp": [
+    472,
+    312
+  ],
+  "images/derivatives/card/artists/stanislav-tolkachev--dcb827fd-md.webp": [
+    472,
+    312
+  ],
+  "images/derivatives/card/artists/stanislav-tolkachev--dcb827fd-sm.webp": [
+    472,
+    312
+  ],
+  "images/derivatives/card/artists/stanislav-tolkachev--dcb827fd-xs.webp": [
+    240,
+    159
   ],
   "images/derivatives/card/artists/suguru-mochizuki--04fc0da4-lg.webp": [
     693,
@@ -11024,6 +11720,22 @@
     480
   ],
   "images/derivatives/card/artists/sunga--f454f76d-xs.webp": [
+    240,
+    240
+  ],
+  "images/derivatives/card/artists/sunju-hargun--17639665-lg.webp": [
+    960,
+    960
+  ],
+  "images/derivatives/card/artists/sunju-hargun--17639665-md.webp": [
+    720,
+    720
+  ],
+  "images/derivatives/card/artists/sunju-hargun--17639665-sm.webp": [
+    480,
+    480
+  ],
+  "images/derivatives/card/artists/sunju-hargun--17639665-xs.webp": [
     240,
     240
   ],
@@ -11089,6 +11801,22 @@
   ],
   "images/derivatives/card/artists/the-master-musicians-of-joujouka--0a97c308-xs.webp": [
     240,
+    240
+  ],
+  "images/derivatives/card/artists/timothy-really-lab--22fd52b9-lg.webp": [
+    640,
+    960
+  ],
+  "images/derivatives/card/artists/timothy-really-lab--22fd52b9-md.webp": [
+    480,
+    720
+  ],
+  "images/derivatives/card/artists/timothy-really-lab--22fd52b9-sm.webp": [
+    320,
+    480
+  ],
+  "images/derivatives/card/artists/timothy-really-lab--22fd52b9-xs.webp": [
+    160,
     240
   ],
   "images/derivatives/card/artists/tonbo--04ab2e95-lg.webp": [
@@ -11170,6 +11898,22 @@
   "images/derivatives/card/artists/wata-igarashi--588d8680-xs.webp": [
     240,
     240
+  ],
+  "images/derivatives/card/artists/xiaolin--f4b0bec4-lg.webp": [
+    960,
+    759
+  ],
+  "images/derivatives/card/artists/xiaolin--f4b0bec4-md.webp": [
+    720,
+    569
+  ],
+  "images/derivatives/card/artists/xiaolin--f4b0bec4-sm.webp": [
+    480,
+    379
+  ],
+  "images/derivatives/card/artists/xiaolin--f4b0bec4-xs.webp": [
+    240,
+    190
   ],
   "images/derivatives/card/artists/yama--cfc4f27e-lg.webp": [
     500,
@@ -15571,6 +16315,10 @@
     1920,
     2560
   ],
+  "https://lh3.googleusercontent.com/d/1Adh0tyiXlepvIGTUGDIYdTqjNV1dLu-3=w2000": [
+    1920,
+    1080
+  ],
   "https://lh3.googleusercontent.com/d/1B0SViOBq61parRKmmJnhamGdnrBE3jjl=w2000": [
     1521,
     1521
@@ -15586,6 +16334,10 @@
   "https://lh3.googleusercontent.com/d/1BVrskCXsLZredKtznEaXls0fALISznPu=w2000": [
     1186,
     1381
+  ],
+  "https://lh3.googleusercontent.com/d/1BYJIgcBSAk2xcxQTYElhwLZMpXcwR0ls=w2000": [
+    1920,
+    2558
   ],
   "https://lh3.googleusercontent.com/d/1BcBCOTQrccSFzHXkeQi-sRaNHWSc1wg4=w2000": [
     1920,
@@ -15667,6 +16419,10 @@
     1920,
     2400
   ],
+  "https://lh3.googleusercontent.com/d/1KP2-UtW3r3SM3lAT8p2kO1jSQdfXNzmh=w2000": [
+    1920,
+    1440
+  ],
   "https://lh3.googleusercontent.com/d/1Klvvl03FpUKveGG1RbGmLbBizQ4XYS0W=w2000": [
     1920,
     1280
@@ -15683,12 +16439,20 @@
     1080,
     1350
   ],
+  "https://lh3.googleusercontent.com/d/1M3Kl2P1ZDIdSSPXfFiW4dxITgh1V8yhW=w2000": [
+    1920,
+    2402
+  ],
   "https://lh3.googleusercontent.com/d/1MHirqbPh936QQ4lvr8N7tO6Z-wfMGYAM=w2000": [
     1500,
     1000
   ],
   "https://lh3.googleusercontent.com/d/1Mkv3lsBrQJI-NOs7b9lp0ubkyu96yUlY=w2000": [
     1920,
+    1440
+  ],
+  "https://lh3.googleusercontent.com/d/1My1TNJyFJHoWVJZ7otsp93zeLARtTpwx=w2000": [
+    1440,
     1440
   ],
   "https://lh3.googleusercontent.com/d/1MzVHXNspJ2K5lhhY5sLJN3Vhd5J3-x1r=w2000": [
@@ -15915,6 +16679,10 @@
     1920,
     1280
   ],
+  "https://lh3.googleusercontent.com/d/1_04AhY1I6o-Q8iCIMm8Wa6he3-oIw4FU=w2000": [
+    1200,
+    1200
+  ],
   "https://lh3.googleusercontent.com/d/1_Hr1A_uHaUNUc6f6pA4fJmU3xn6VxrO-=w2000": [
     1920,
     2881
@@ -15998,6 +16766,10 @@
   "https://lh3.googleusercontent.com/d/1gUd0lx7sPktdlVJqdgsPCs0q36-jwoF1=w2000": [
     500,
     500
+  ],
+  "https://lh3.googleusercontent.com/d/1gWfNk5KhnaO-3-0D9cHuAg-Ie_40A6u2=w2000": [
+    660,
+    440
   ],
   "https://lh3.googleusercontent.com/d/1gfKlr7WczPBvmlSEdJXZ38KW2JMZPhh0=w2000": [
     1920,
@@ -16099,6 +16871,10 @@
     1920,
     1517
   ],
+  "https://lh3.googleusercontent.com/d/1n7lRyfZ-lAwFlZc6yjOSWwSU_e0efF0D=w2000": [
+    1440,
+    1440
+  ],
   "https://lh3.googleusercontent.com/d/1n7tVEzBOWPgGf-mzEfe6maMVq0pG-155=w2000": [
     1170,
     1560
@@ -16126,6 +16902,10 @@
   "https://lh3.googleusercontent.com/d/1ozgrK6SNNYVQeraGawi6TxKdy1xTqv03=w2000": [
     1920,
     1440
+  ],
+  "https://lh3.googleusercontent.com/d/1pcdyBYLTMhID2AAaOj3Q9sExx_US5V5L=w2000": [
+    472,
+    312
   ],
   "https://lh3.googleusercontent.com/d/1pjbPKf6vMDlhRXh0kB2dHb-6MCRMCiBz=w2000": [
     1920,
