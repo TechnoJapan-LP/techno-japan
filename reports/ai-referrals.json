@@ -1,27 +1,27 @@
 {
-  "generatedAt": "2026-12-03T19:44:10.362Z",
+  "generatedAt": "2026-12-05T01:16:52.869Z",
   "propertyId": "535755449",
   "periods": {
     "current": {
-      "startDate": "2026-11-07",
-      "endDate": "2026-12-04",
+      "startDate": "2026-11-08",
+      "endDate": "2026-12-05",
       "label": "直近28日"
     },
     "previous": {
-      "startDate": "2026-10-10",
-      "endDate": "2026-11-06",
+      "startDate": "2026-10-11",
+      "endDate": "2026-11-07",
       "label": "前の28日"
     }
   },
   "current": {
-    "sessions": 106,
-    "totalUsers": 103,
-    "share": 0.035678222820599126,
+    "sessions": 111,
+    "totalUsers": 108,
+    "share": 0.039403620873269436,
     "bySource": [
       {
         "source": "chatgpt.com",
-        "sessions": 98,
-        "totalUsers": 95
+        "sessions": 103,
+        "totalUsers": 100
       },
       {
         "source": "gemini.google.com",
@@ -42,8 +42,8 @@
       },
       {
         "landingPage": "/en/festivals/labyrinth.html",
-        "sessions": 7,
-        "totalUsers": 5
+        "sessions": 8,
+        "totalUsers": 6
       },
       {
         "landingPage": "/en/index.html",
@@ -64,6 +64,11 @@
         "landingPage": "/en/articles/japan-festival-2026-november.html",
         "sessions": 4,
         "totalUsers": 4
+      },
+      {
+        "landingPage": "/articles/feature-yuta.html",
+        "sessions": 3,
+        "totalUsers": 3
       },
       {
         "landingPage": "/en/articles/asia-festival-2026-second.html",
@@ -91,12 +96,12 @@
         "totalUsers": 3
       },
       {
-        "landingPage": "/articles/dei-fest-2026-info.html",
+        "landingPage": "(not set)",
         "sessions": 2,
         "totalUsers": 2
       },
       {
-        "landingPage": "/articles/feature-yuta.html",
+        "landingPage": "/articles/dei-fest-2026-info.html",
         "sessions": 2,
         "totalUsers": 2
       },
@@ -121,18 +126,13 @@
         "totalUsers": 2
       },
       {
-        "landingPage": "(not set)",
-        "sessions": 1,
-        "totalUsers": 1
-      },
-      {
         "landingPage": "/articles/denki-bodhisattva-2026-info.html",
         "sessions": 1,
         "totalUsers": 1
       }
     ],
-    "allSessions": 2971,
-    "allTotalUsers": 2285
+    "allSessions": 2817,
+    "allTotalUsers": 2187
   },
   "previous": {
     "sessions": 0,
@@ -202,6 +202,11 @@
         "totalUsers": 0
       },
       {
+        "landingPage": "/articles/sawagi-festival-2026-info.html",
+        "sessions": 0,
+        "totalUsers": 0
+      },
+      {
         "landingPage": "/articles/transcendence-2025-report.html",
         "sessions": 0,
         "totalUsers": 0
@@ -243,11 +248,6 @@
       },
       {
         "landingPage": "/en/articles/forest-sound-camp-info.html",
-        "sessions": 0,
-        "totalUsers": 0
-      },
-      {
-        "landingPage": "/en/articles/intergalactic-2026-info.html",
         "sessions": 0,
         "totalUsers": 0
       }
