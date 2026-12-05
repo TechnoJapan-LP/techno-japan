@@ -17168,3 +17168,29 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 - **変更したパターン**: `renderArtistTemplatePreview_` / `fetchTemplate` の判定 / `artistPreviewBilingualBody_`（JA/EN chip ボタン）/ リンクを `btn2`「Instagram ↗」形式に / `scripts/check_cms_artist_preview.mjs` に build 側クラスとの一致検査を追加。
 - **未確認の類似パターン**: フェス・会場の CMS プレビュー（`renderFestivalPreview` / `renderVenuePreview`）は今も独自の簡易レイアウトで、本番 v2 デザインとは別物（今回は未着手）。本番 CMS での実機確認はユーザーの Cmd+Shift+R 後。
 - **次の担当への注意・判断待ち**: CMS の Based in は生の city/country（本番は日本語化）。借用テンプレートの「最終更新」日付は借りたページのもの。
+
+## 2026-12-05 会場の英語住所・英語料金（address_en / charge_en）と検査2件の修正
+
+- **実施**:
+  - 2026-12-05 の Publish で VENUES 22件の address / charge が日本語文になり、EN 会場ページに日本語が出た（ユーザー判断「英語の欄を追加する」）。
+  - VENUES に `address_en` / `charge_en` を追加。EN ページは `*_en || 日本語` で表示、JSON-LD・FAQ も同じ規則。Google Maps のクエリは従来どおり。
+  - CMS: 2欄を追加し、読込・保存・export・data.js 生成・Publish 要約に通した。**Charge を select から自由入力に変更**（select だと文章の料金が保存時に消えていた）。cms.js v=233。
+  - 本番 GAS: COLUMNS 末尾に2列を追記（列幅整形用のみで、読み書きはヘッダー駆動）。デプロイは version 68「VENUES address_en charge_en 列 2026-12-05」。
+  - シート: VENUES の AG（GALLERY）が最終列だったため、右に2列を挿入し、AH1=`address_en`、AI1=`charge_en`。
+  - 22会場に英訳を update_row で書き込み（全列を読み、2列を足して送信）。読み直して、変わったのは2列と lastEditedAt だけと確認。
+  - 建物名の読みが不確かなもの（第5叶ビル、南炭屋町ビル）は建物名を省き、階と番地だけ英訳。
+  - `check_data_hub.mjs`: 予約公開前の記事があると TypeError で落ちていたのを修正。
+  - EN 可視日本語の基準を更新: 会場の日本語住所・料金（次の Publish で消える一時的なもの）、Kugel の香港のクラブ名「宀」、冥丁の「失日本」。
+- **コミット**: `fix(check): 予約公開前の記事…` / `feat(venues): 英語の住所 address_en・料金 charge_en…` / 本記録と基準更新。
+- **検証**:
+  - data.js に英訳を一時的に足して詳細ページを再生成し、`en/venues/womb.html` の Address が英語、JA は日本語、`en/venues/solfa.html` の Charge が英語。
+  - EN 可視日本語検査で会場の増加0件（Kugel・冥丁の2件のみ → 基準へ）。
+  - 一時変更は破棄済み。`check_gas_sync` 一致。
+- **変更したパターン**: VENUES の `*_en` 列の追加（hours_en / access_en と同じ経路）。CMS の Charge 入力欄。会場詳細 EN の住所・料金の表示規則。
+- **未確認の類似パターン**:
+  - FESTIVALS / EDITIONS の address（フェスの JSON-LD の streetAddress）の EN 対応: 未確認（JSON-LD のみで画面表示なし）。
+  - 本番 CMS で会場を開き、保存して料金と英訳が消えないこと: Publish 後に確認する。
+- **次の担当への注意・判断待ち**:
+  - **ユーザーの Publish Now 後**に `node scripts/check_en_visible_japanese.mjs --update` を実行し、会場の日本語住所・料金を基準から外してコミットする。
+  - CMS の Charge の旧選択値（no-cover / cover / varies）は今後は文字として表示される。
+  - 書き込み時の失敗例: シートの見出しに Tab 区切りで2語を入力すると、1セルに入る。見出しは1セルずつ入力すること。
