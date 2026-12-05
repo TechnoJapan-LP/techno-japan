@@ -17219,3 +17219,23 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 
 ### 次の担当への注意・判断待ち
 - 公開前に、指示どおり `bash scripts/preflight.sh` と実ブラウザ確認を実施すること。
+
+## 2026-12-05 ライター応募を Google フォーム＋回答シートに記録（本番反映済み）
+
+- **実施**: ユーザー依頼「Google フォームとシートに記録が残る形にしたい」。
+  - Google フォーム「TECHNO JAPAN ライター応募」を新規作成・公開（回答者: リンクを知っている全員、ログイン不要）。
+    - 質問: 名前（必須）entry.532442708 / メールアドレス（必須）entry.843186385 / SNS アカウント entry.697421613 / 過去の執筆記事（段落）entry.795798546。
+    - 回答シート「TECHNO JAPAN ライター応募（回答）」（spreadsheets/d/1ImVwD_CNOsU0Uup-8WOxIewAyieqiqkDPBKFPf7kCzc）に連携。
+    - 新しい回答のメール通知は有効（宛先はフォーム所有者の Gmail）。
+  - writers.html（JA/EN）を APPLY と同じ方式に変更: `writer-form.js` が Google フォームへ no-cors POST → FormSubmit AJAX で press@ にも送信。ハニーポットは維持。CSP に docs.google.com を追加。
+  - 検査 `scripts/check_writer_form.mjs` を preflight に追加（headless Chrome で fetch を差し替え、実送信なし）。
+  - 併せて、英語会場ページで住所・料金が空の会場に `undefined` が出る不具合を修正（前回の address_en / charge_en 追加時の式の誤り）。
+- **コミット**: `feat(writers): ライター応募を Google フォーム…` / `fix(check): WRITER…` / `fix(venues): …undefined…` / `fix(check): 会場の英語住所・料金の検査…`。push 8d8ac28a0、preflight 全99件成功、Deploy 47479305241 success、Publish pipeline 47479845928 success。
+- **検証**: 本番 /writers.html と /en/writers.html の form action が新フォームの formResponse で、entry 4つ、writer-form.js が 200。Chrome で本番ページを開いて確認。en/venues/bonobo.html に undefined 0件。cms.js v=233。
+- **変更したパターン**: 応募フォームの送信方式（APPLY と同一化）。会場 EN の `*_en` フォールバック式。
+- **未確認の類似パターン**:
+  - 実際の応募の送信（シートへの記録・press@ への到着）: 未確認。ユーザーのテスト送信待ち（FormSubmit は初回に有効化メールが来る可能性）。
+  - ABOUT の Get in touch は FormSubmit（メールのみ）のまま・変更なし。
+- **次の担当への注意・判断待ち**:
+  - 会場の英語住所・料金は、**ユーザーの Publish Now 後に** EN ページへ出る。その後 `node scripts/check_en_visible_japanese.mjs --update` で会場の日本語を基準から外してコミットする。
+  - 並行で Codex を動かしたまま preflight を流すと、ブラウザ系の検査が時間切れで落ちる（今回5件）。preflight 中は重い処理を動かさない。
