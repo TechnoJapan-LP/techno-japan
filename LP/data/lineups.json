@@ -1,6 +1,6 @@
 {
-  "_generatedAt": "2026-12-04T18:57:56.454Z",
-  "count": 1645,
+  "_generatedAt": "2026-12-05T19:15:12.241Z",
+  "count": 1889,
   "items": [
     {
       "EDITION_ID": "waifu-2026",
@@ -1869,6 +1869,1108 @@
       "ACT_LABEL": "Yu Su",
       "SET_TYPE": "dj",
       "SORT": "30"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2013",
+      "ACT_LABEL": "Dixon",
+      "SET_TYPE": "dj",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2013",
+      "ACT_LABEL": "DJ Nature",
+      "SET_TYPE": "dj",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2013",
+      "ACT_LABEL": "Kevin Yost",
+      "SET_TYPE": "dj",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2013",
+      "ACT_LABEL": "Cottam",
+      "SET_TYPE": "dj",
+      "SORT": "4"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2013",
+      "ACT_LABEL": "Sisi",
+      "SET_TYPE": "dj",
+      "SORT": "5"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2013",
+      "ACT_LABEL": "DJ Sprinkles",
+      "SET_TYPE": "dj",
+      "SORT": "6"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2013",
+      "ARTIST_ID": "kuniyuki",
+      "ACT_LABEL": "Kuniyuki",
+      "SET_TYPE": "dj",
+      "SORT": "7"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2013",
+      "ACT_LABEL": "Ena",
+      "SET_TYPE": "dj",
+      "SORT": "8"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2013",
+      "ACT_LABEL": "Yosa x Shu Okuyama",
+      "SET_TYPE": "dj",
+      "SORT": "9"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2013",
+      "ACT_LABEL": "Barker & Baumecker",
+      "SET_TYPE": "dj",
+      "SORT": "10"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2013",
+      "ARTIST_ID": "ben-ufo",
+      "ACT_LABEL": "Ben UFO",
+      "SET_TYPE": "dj",
+      "SORT": "11"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2013",
+      "ARTIST_ID": "gonno",
+      "ACT_LABEL": "Gonno",
+      "SET_TYPE": "dj",
+      "SORT": "12"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2013",
+      "ACT_LABEL": "Open Reel Ensemble",
+      "SET_TYPE": "dj",
+      "SORT": "13"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2014",
+      "ACT_LABEL": "Moodymann",
+      "SET_TYPE": "dj",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2014",
+      "ARTIST_ID": "prins-thomas",
+      "ACT_LABEL": "Prins Thomas",
+      "SET_TYPE": "dj",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2014",
+      "ACT_LABEL": "Magic Mountain High",
+      "SET_TYPE": "dj",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2014",
+      "ARTIST_ID": "ben-ufo",
+      "ACT_LABEL": "Ben UFO",
+      "SET_TYPE": "dj",
+      "SORT": "4"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2014",
+      "ACT_LABEL": "Pearson Sound",
+      "SET_TYPE": "dj",
+      "SORT": "5"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2014",
+      "ACT_LABEL": "Pangaea",
+      "SET_TYPE": "dj",
+      "SORT": "6"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2014",
+      "ACT_LABEL": "DJ Koze",
+      "SET_TYPE": "dj",
+      "SORT": "7"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2014",
+      "ACT_LABEL": "San Soda",
+      "SET_TYPE": "dj",
+      "SORT": "8"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2014",
+      "ARTIST_ID": "kuniyuki",
+      "ACT_LABEL": "Kuniyuki",
+      "SET_TYPE": "dj",
+      "SORT": "9"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2014",
+      "ACT_LABEL": "Hiroaki OBA",
+      "SET_TYPE": "dj",
+      "SORT": "10"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2014",
+      "ACT_LABEL": "Kez Ym",
+      "SET_TYPE": "dj",
+      "SORT": "11"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2014",
+      "ACT_LABEL": "Sisi",
+      "SET_TYPE": "dj",
+      "SORT": "12"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2017",
+      "ACT_LABEL": "Sisi",
+      "SET_TYPE": "dj",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2017",
+      "ACT_LABEL": "Hessle Audio",
+      "SET_TYPE": "dj",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2017",
+      "ARTIST_ID": "palms-trax",
+      "ACT_LABEL": "Palms Trax",
+      "SET_TYPE": "dj",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2017",
+      "ARTIST_ID": "gerd-janson",
+      "ACT_LABEL": "Gerd Janson",
+      "SET_TYPE": "dj",
+      "SORT": "4"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2017",
+      "ACT_LABEL": "Kaoru Inoue",
+      "SET_TYPE": "dj",
+      "SORT": "5"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2017",
+      "ARTIST_ID": "floating-points",
+      "ACT_LABEL": "Floating Points",
+      "SET_TYPE": "dj",
+      "SORT": "6"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2017",
+      "ACT_LABEL": "DJ Nobu b2b Fred P",
+      "ACT_PARTS": [
+        {
+          "name": "DJ Nobu",
+          "id": "dj-nobu"
+        },
+        {
+          "name": "Fred P",
+          "id": ""
+        }
+      ],
+      "ACT_JOINS": [
+        "b2b"
+      ],
+      "SET_TYPE": "b2b",
+      "SORT": "7"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2017",
+      "ACT_LABEL": "DJ Nori b2b Skeme Richards",
+      "SET_TYPE": "b2b",
+      "SORT": "8"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2017",
+      "ACT_LABEL": "San Proper",
+      "SET_TYPE": "dj",
+      "SORT": "9"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2017",
+      "ARTIST_ID": "antal",
+      "ACT_LABEL": "Antal",
+      "SET_TYPE": "dj",
+      "SORT": "10"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2017",
+      "ARTIST_ID": "hunee",
+      "ACT_LABEL": "Hunee",
+      "SET_TYPE": "dj",
+      "SORT": "11"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2017",
+      "ACT_LABEL": "Sadar Bahar",
+      "SET_TYPE": "dj",
+      "SORT": "12"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2017",
+      "ACT_LABEL": "Rush Hour Allstars",
+      "SET_TYPE": "dj",
+      "SORT": "13"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2019",
+      "ACT_LABEL": "DJ Harvey",
+      "SET_TYPE": "dj",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2019",
+      "ACT_LABEL": "Rush Hour Allstars (Antal, Hunee, San Proper, Masalo)",
+      "SET_TYPE": "dj",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2019",
+      "ACT_LABEL": "Matthew Herbert",
+      "SET_TYPE": "dj",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2019",
+      "ACT_LABEL": "DJ Nobu b2b Wata Igarashi",
+      "ACT_PARTS": [
+        {
+          "name": "DJ Nobu",
+          "id": "dj-nobu"
+        },
+        {
+          "name": "Wata Igarashi",
+          "id": "wata-igarashi"
+        }
+      ],
+      "ACT_JOINS": [
+        "b2b"
+      ],
+      "SET_TYPE": "b2b",
+      "SORT": "4"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2019",
+      "ARTIST_ID": "ben-ufo",
+      "ACT_LABEL": "Ben UFO",
+      "SET_TYPE": "dj",
+      "SORT": "5"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2019",
+      "ACT_LABEL": "Move D",
+      "SET_TYPE": "dj",
+      "SORT": "6"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2019",
+      "ARTIST_ID": "palms-trax",
+      "ACT_LABEL": "Palms Trax",
+      "SET_TYPE": "dj",
+      "SORT": "7"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2019",
+      "ACT_LABEL": "Jayda G",
+      "SET_TYPE": "dj",
+      "SORT": "8"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2019",
+      "ARTIST_ID": "kenji-takimi",
+      "ACT_LABEL": "Kenji Takimi",
+      "SET_TYPE": "dj",
+      "SORT": "9"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2019",
+      "ACT_LABEL": "Yoshinori Hayashi",
+      "SET_TYPE": "dj",
+      "SORT": "10"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2019",
+      "ACT_LABEL": "Sisi",
+      "SET_TYPE": "dj",
+      "SORT": "11"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2019",
+      "ARTIST_ID": "kikiorix",
+      "ACT_LABEL": "Kikiorix",
+      "SET_TYPE": "dj",
+      "SORT": "12"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2020",
+      "ACT_LABEL": "Licaxxx",
+      "SET_TYPE": "dj",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2020",
+      "ACT_LABEL": "CYK",
+      "SET_TYPE": "dj",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2020",
+      "ACT_LABEL": "machìna",
+      "SET_TYPE": "dj",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2020",
+      "ARTIST_ID": "dj-nobu",
+      "ACT_LABEL": "DJ Nobu",
+      "SET_TYPE": "dj",
+      "SORT": "4"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2020",
+      "ARTIST_ID": "kenji-takimi",
+      "ACT_LABEL": "Kenji Takimi",
+      "SET_TYPE": "dj",
+      "SORT": "5"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2020",
+      "ACT_LABEL": "Yoshinori Hayashi",
+      "SET_TYPE": "dj",
+      "SORT": "6"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2020",
+      "ACT_LABEL": "Sisi",
+      "SET_TYPE": "dj",
+      "SORT": "7"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2020",
+      "ACT_LABEL": "Soichi Terada",
+      "SET_TYPE": "dj",
+      "SORT": "8"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2020",
+      "ARTIST_ID": "wata-igarashi",
+      "ACT_LABEL": "Wata Igarashi",
+      "SET_TYPE": "dj",
+      "SORT": "9"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2020",
+      "ACT_LABEL": "sauce81",
+      "SET_TYPE": "dj",
+      "SORT": "10"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2020",
+      "ARTIST_ID": "kikiorix",
+      "ACT_LABEL": "Kikiorix",
+      "SET_TYPE": "dj",
+      "SORT": "11"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2021",
+      "ACT_LABEL": "Chee Shimizu",
+      "SET_TYPE": "dj",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2021",
+      "ARTIST_ID": "chida",
+      "ACT_LABEL": "CHIDA",
+      "SET_TYPE": "dj",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2021",
+      "ACT_LABEL": "CYK",
+      "SET_TYPE": "dj",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2021",
+      "ACT_LABEL": "DJ KOCO aka Shimokita",
+      "SET_TYPE": "dj",
+      "SORT": "4"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2021",
+      "ARTIST_ID": "dj-nobu",
+      "ACT_LABEL": "DJ Nobu",
+      "SET_TYPE": "dj",
+      "SORT": "5"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2021",
+      "ACT_LABEL": "DJ Sprinkles",
+      "SET_TYPE": "dj",
+      "SORT": "6"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2021",
+      "ACT_LABEL": "Elli Arakawa × Frankie $",
+      "SET_TYPE": "b2b",
+      "SORT": "7"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2021",
+      "ARTIST_ID": "kenji-takimi",
+      "ACT_LABEL": "Kenji Takimi",
+      "SET_TYPE": "dj",
+      "SORT": "8"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2021",
+      "ACT_LABEL": "Licaxxx",
+      "SET_TYPE": "dj",
+      "SORT": "9"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2021",
+      "ARTIST_ID": "mayudepth",
+      "ACT_LABEL": "Mayudepth",
+      "SET_TYPE": "dj",
+      "SORT": "10"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2022",
+      "ARTIST_ID": "antal",
+      "ACT_LABEL": "Antal",
+      "SET_TYPE": "dj",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2022",
+      "ACT_LABEL": "Anthony Naples",
+      "SET_TYPE": "dj",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2022",
+      "ACT_LABEL": "Chari Chari (Ambient Live Set)",
+      "SET_TYPE": "dj",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2022",
+      "ACT_LABEL": "CYK",
+      "SET_TYPE": "dj",
+      "SORT": "4"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2022",
+      "ARTIST_ID": "danilo-plessow",
+      "ACT_LABEL": "Danilo Plessow (MCDE)",
+      "SET_TYPE": "dj",
+      "SORT": "5"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2022",
+      "ACT_LABEL": "DJ Nobu × Sandrien",
+      "ACT_PARTS": [
+        {
+          "name": "DJ Nobu",
+          "id": "dj-nobu"
+        },
+        {
+          "name": "Sandrien",
+          "id": ""
+        }
+      ],
+      "ACT_JOINS": [
+        "×"
+      ],
+      "SET_TYPE": "b2b",
+      "SORT": "6"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2022",
+      "ARTIST_ID": "ge-ology",
+      "ACT_LABEL": "Ge-ology",
+      "SET_TYPE": "dj",
+      "SORT": "7"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2022",
+      "ARTIST_ID": "kenji-takimi",
+      "ACT_LABEL": "Kenji Takimi",
+      "SET_TYPE": "dj",
+      "SORT": "8"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2022",
+      "ARTIST_ID": "kikiorix",
+      "ACT_LABEL": "Kikiorix",
+      "SET_TYPE": "dj",
+      "SORT": "9"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2022",
+      "ACT_LABEL": "Kuniyuki × Soichi Terada × Sauce81 (Live Session)",
+      "SET_TYPE": "b2b",
+      "SORT": "10"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2022",
+      "ACT_LABEL": "Licaxxx",
+      "SET_TYPE": "dj",
+      "SORT": "11"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2022",
+      "ACT_LABEL": "machìna",
+      "SET_TYPE": "live",
+      "SORT": "12"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2022",
+      "ACT_LABEL": "Monkey Timers",
+      "SET_TYPE": "dj",
+      "SORT": "13"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2022",
+      "ACT_LABEL": "Moodymann",
+      "SET_TYPE": "dj",
+      "SORT": "14"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2022",
+      "ACT_LABEL": "Ron Morelli",
+      "SET_TYPE": "dj",
+      "SORT": "15"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2022",
+      "ACT_LABEL": "Satoshi & Makoto",
+      "SET_TYPE": "live",
+      "SORT": "16"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2022",
+      "ARTIST_ID": "shhhhh",
+      "ACT_LABEL": "Shhhhh",
+      "SET_TYPE": "dj",
+      "SORT": "17"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2022",
+      "ACT_LABEL": "Sisi",
+      "SET_TYPE": "dj",
+      "SORT": "18"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2022",
+      "ACT_LABEL": "Sobriety",
+      "SET_TYPE": "dj",
+      "SORT": "19"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2022",
+      "ACT_LABEL": "Torei",
+      "SET_TYPE": "dj",
+      "SORT": "20"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2022",
+      "ACT_LABEL": "Tornado Wallace",
+      "SET_TYPE": "dj",
+      "SORT": "21"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2022",
+      "ARTIST_ID": "wata-igarashi",
+      "ACT_LABEL": "Wata Igarashi",
+      "SET_TYPE": "live",
+      "SORT": "22"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2022",
+      "ACT_LABEL": "Yoshinori Hayashi",
+      "SET_TYPE": "dj",
+      "SORT": "23"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2022",
+      "ACT_LABEL": "Kozee",
+      "SET_TYPE": "dj",
+      "SORT": "24"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2023",
+      "ACT_LABEL": "Alex Kassian",
+      "SET_TYPE": "dj",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2023",
+      "ACT_LABEL": "Antal & Hunee",
+      "ACT_PARTS": [
+        {
+          "name": "Antal",
+          "id": "antal"
+        },
+        {
+          "name": "Hunee",
+          "id": "hunee"
+        }
+      ],
+      "ACT_JOINS": [
+        "&"
+      ],
+      "SET_TYPE": "dj",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2023",
+      "ARTIST_ID": "ben-ufo",
+      "ACT_LABEL": "Ben UFO",
+      "SET_TYPE": "dj",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2023",
+      "ACT_LABEL": "Changsie",
+      "SET_TYPE": "dj",
+      "SORT": "4"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2023",
+      "ARTIST_ID": "chaos-in-the-cbd",
+      "ACT_LABEL": "Chaos In The CBD",
+      "SET_TYPE": "dj",
+      "SORT": "5"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2023",
+      "ARTIST_ID": "daphni",
+      "ACT_LABEL": "Daphni",
+      "SET_TYPE": "dj",
+      "SORT": "6"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2023",
+      "ACT_LABEL": "DJ Nobu × Eris Drew",
+      "ACT_PARTS": [
+        {
+          "name": "DJ Nobu",
+          "id": "dj-nobu"
+        },
+        {
+          "name": "Eris Drew",
+          "id": ""
+        }
+      ],
+      "ACT_JOINS": [
+        "×"
+      ],
+      "SET_TYPE": "b2b",
+      "SORT": "7"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2023",
+      "ARTIST_ID": "jeff-mills",
+      "ACT_LABEL": "Jeff Mills",
+      "SET_TYPE": "dj",
+      "SORT": "8"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2023",
+      "ACT_LABEL": "Kamma & Masalo",
+      "SET_TYPE": "dj",
+      "SORT": "9"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2023",
+      "ARTIST_ID": "kenji-takimi",
+      "ACT_LABEL": "Kenji Takimi",
+      "SET_TYPE": "dj",
+      "SORT": "10"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2023",
+      "ARTIST_ID": "kikiorix",
+      "ACT_LABEL": "Kikiorix",
+      "SET_TYPE": "dj",
+      "SORT": "11"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2023",
+      "ACT_LABEL": "Lars Bartkuhn",
+      "SET_TYPE": "live",
+      "SORT": "12"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2023",
+      "ACT_LABEL": "Little Dead Girl",
+      "SET_TYPE": "dj",
+      "SORT": "13"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2023",
+      "ACT_LABEL": "Monkey Timers",
+      "SET_TYPE": "dj",
+      "SORT": "14"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2023",
+      "ACT_LABEL": "Moxie",
+      "SET_TYPE": "dj",
+      "SORT": "15"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2023",
+      "ARTIST_ID": "occa",
+      "ACT_LABEL": "OCCA",
+      "SET_TYPE": "dj",
+      "SORT": "16"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2023",
+      "ARTIST_ID": "palms-trax",
+      "ACT_LABEL": "Palms Trax",
+      "SET_TYPE": "dj",
+      "SORT": "17"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2023",
+      "ACT_LABEL": "San Proper",
+      "SET_TYPE": "dj",
+      "SORT": "18"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2023",
+      "ACT_LABEL": "Sisi",
+      "SET_TYPE": "dj",
+      "SORT": "19"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2023",
+      "ACT_LABEL": "Special Request",
+      "SET_TYPE": "dj",
+      "SORT": "20"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2023",
+      "ACT_LABEL": "Yoshinori Hayashi",
+      "SET_TYPE": "live",
+      "SORT": "21"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2023",
+      "ACT_LABEL": "Yu Su",
+      "SET_TYPE": "dj",
+      "SORT": "22"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2024",
+      "ARTIST_ID": "antal",
+      "ACT_LABEL": "Antal",
+      "SET_TYPE": "dj",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2024",
+      "ACT_LABEL": "DJ Nobu b2b DJ Masda",
+      "ACT_PARTS": [
+        {
+          "name": "DJ Nobu",
+          "id": "dj-nobu"
+        },
+        {
+          "name": "DJ Masda",
+          "id": "dj-masda"
+        }
+      ],
+      "ACT_JOINS": [
+        "b2b"
+      ],
+      "SET_TYPE": "b2b",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2024",
+      "ACT_LABEL": "FFAN",
+      "SET_TYPE": "dj",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2024",
+      "ARTIST_ID": "four-tet",
+      "ACT_LABEL": "Four Tet",
+      "SET_TYPE": "dj",
+      "SORT": "4"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2024",
+      "ACT_LABEL": "Hessle Audio (Ben UFO / Pangaea / Pearson Sound)",
+      "SET_TYPE": "dj",
+      "SORT": "5"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2024",
+      "ARTIST_ID": "kenji-takimi",
+      "ACT_LABEL": "Kenji Takimi",
+      "SET_TYPE": "dj",
+      "SORT": "6"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2024",
+      "ARTIST_ID": "kikiorix",
+      "ACT_LABEL": "Kikiorix",
+      "SET_TYPE": "dj",
+      "SORT": "7"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2024",
+      "ACT_LABEL": "Kuniyuki (Early Tapes Opening Live Set)",
+      "SET_TYPE": "dj",
+      "SORT": "8"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2024",
+      "ACT_LABEL": "Peach",
+      "SET_TYPE": "dj",
+      "SORT": "9"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2024",
+      "ACT_LABEL": "Precious Bloom",
+      "SET_TYPE": "live",
+      "SORT": "10"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2024",
+      "ARTIST_ID": "prins-thomas",
+      "ACT_LABEL": "Prins Thomas",
+      "SET_TYPE": "dj",
+      "SORT": "11"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2024",
+      "ACT_LABEL": "Shanti Celeste",
+      "SET_TYPE": "dj",
+      "SORT": "12"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2024",
+      "ACT_LABEL": "Sisi b2b Gero",
+      "SET_TYPE": "b2b",
+      "SORT": "13"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2024",
+      "ARTIST_ID": "yamarchy",
+      "ACT_LABEL": "YAMARCHY",
+      "SET_TYPE": "dj",
+      "SORT": "14"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2024",
+      "ACT_LABEL": "Chanaz",
+      "SET_TYPE": "dj",
+      "SORT": "15"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2024",
+      "ARTIST_ID": "haai",
+      "ACT_LABEL": "HAAi",
+      "SET_TYPE": "dj",
+      "SORT": "16"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2024",
+      "ACT_LABEL": "machìna",
+      "SET_TYPE": "live",
+      "SORT": "17"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2024",
+      "ACT_LABEL": "Mr. Ho",
+      "SET_TYPE": "dj",
+      "SORT": "18"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2024",
+      "ACT_LABEL": "salute",
+      "SET_TYPE": "dj",
+      "SORT": "19"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2024",
+      "ACT_LABEL": "SAMO (JP)",
+      "SET_TYPE": "dj",
+      "SORT": "20"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2024",
+      "ACT_LABEL": "Stones Taro",
+      "SET_TYPE": "dj",
+      "SORT": "21"
+    },
+    {
+      "EDITION_ID": "rainbow-disco-club-2024",
+      "ACT_LABEL": "Tim Reaper",
+      "SET_TYPE": "dj",
+      "SORT": "22"
+    },
+    {
+      "EDITION_ID": "big-fun-2018",
+      "ACT_LABEL": "Joaquin \"Joe\" Claussell",
+      "SET_TYPE": "dj",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "big-fun-2018",
+      "ARTIST_ID": "gonno",
+      "ACT_LABEL": "Gonno",
+      "SET_TYPE": "dj",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "big-fun-2018",
+      "ARTIST_ID": "kuniyuki",
+      "ACT_LABEL": "Kuniyuki Takahashi",
+      "SET_TYPE": "dj",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "big-fun-2018",
+      "ACT_LABEL": "宇宙文明",
+      "SET_TYPE": "dj",
+      "SORT": "4"
+    },
+    {
+      "EDITION_ID": "big-fun-2020",
+      "ARTIST_ID": "gonno",
+      "ACT_LABEL": "Gonno",
+      "SET_TYPE": "dj",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "big-fun-2020",
+      "ARTIST_ID": "yama",
+      "ACT_LABEL": "YAMA",
+      "SET_TYPE": "dj",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "big-fun-2020",
+      "ACT_LABEL": "SEIJI",
+      "SET_TYPE": "dj",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "big-fun-2020",
+      "ARTIST_ID": "kuniyuki",
+      "ACT_LABEL": "Kuniyuki",
+      "SET_TYPE": "dj",
+      "SORT": "4"
+    },
+    {
+      "EDITION_ID": "big-fun-2020",
+      "ACT_LABEL": "MITAYO",
+      "SET_TYPE": "dj",
+      "SORT": "5"
+    },
+    {
+      "EDITION_ID": "99flags-2024",
+      "ARTIST_ID": "dj-masda",
+      "ACT_LABEL": "DJ Masda",
+      "SET_TYPE": "dj",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "99flags-2024",
+      "ACT_LABEL": "Wada Yosuke",
+      "SET_TYPE": "dj",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "99flags-2024",
+      "ACT_LABEL": "DJ Shibata",
+      "SET_TYPE": "dj",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "99flags-2024",
+      "ACT_LABEL": "yama'",
+      "SET_TYPE": "dj",
+      "SORT": "4"
+    },
+    {
+      "EDITION_ID": "99flags-2024",
+      "ACT_LABEL": "Satoshi Otsuki",
+      "SET_TYPE": "dj",
+      "SORT": "5"
+    },
+    {
+      "EDITION_ID": "99flags-2024",
+      "ACT_LABEL": "Celter",
+      "SET_TYPE": "dj",
+      "SORT": "6"
+    },
+    {
+      "EDITION_ID": "99flags-2024",
+      "ACT_LABEL": "Karuta",
+      "SET_TYPE": "dj",
+      "SORT": "7"
+    },
+    {
+      "EDITION_ID": "99flags-2024",
+      "ARTIST_ID": "levolant",
+      "ACT_LABEL": "levolant",
+      "SET_TYPE": "dj",
+      "SORT": "8"
+    },
+    {
+      "EDITION_ID": "99flags-2024",
+      "ACT_LABEL": "DJ Bin",
+      "SET_TYPE": "dj",
+      "SORT": "9"
+    },
+    {
+      "EDITION_ID": "99flags-2024",
+      "ACT_LABEL": "Abura",
+      "SET_TYPE": "dj",
+      "SORT": "10"
+    },
+    {
+      "EDITION_ID": "99flags-2024",
+      "ACT_LABEL": "ENUOH",
+      "SET_TYPE": "dj",
+      "SORT": "11"
+    },
+    {
+      "EDITION_ID": "99flags-2024",
+      "ACT_LABEL": "Matsunami",
+      "SET_TYPE": "dj",
+      "SORT": "12"
+    },
+    {
+      "EDITION_ID": "99flags-2024",
+      "ACT_LABEL": "rinnai",
+      "SET_TYPE": "dj",
+      "SORT": "13"
+    },
+    {
+      "EDITION_ID": "99flags-2024",
+      "ACT_LABEL": "akg++",
+      "SET_TYPE": "dj",
+      "SORT": "14"
     },
     {
       "EDITION_ID": "fabulous-2026",
@@ -10134,6 +11236,498 @@
       "ACT_LABEL": "Akuma No Numa",
       "SET_TYPE": "dj",
       "SORT": "11"
+    },
+    {
+      "EDITION_ID": "fuji-rock-1997",
+      "ACT_LABEL": "Red Hot Chili Peppers",
+      "SET_TYPE": "live",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "fuji-rock-1997",
+      "ACT_LABEL": "Green Day",
+      "SET_TYPE": "live",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "fuji-rock-1998",
+      "ACT_LABEL": "Björk",
+      "SET_TYPE": "live",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "fuji-rock-1998",
+      "ACT_LABEL": "The Prodigy",
+      "SET_TYPE": "live",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "fuji-rock-1999",
+      "ACT_LABEL": "Rage Against the Machine",
+      "SET_TYPE": "live",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "fuji-rock-1999",
+      "ACT_LABEL": "Blur",
+      "SET_TYPE": "live",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "fuji-rock-1999",
+      "ACT_LABEL": "ZZ Top",
+      "SET_TYPE": "live",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "fuji-rock-2000",
+      "ACT_LABEL": "Blankey Jet City",
+      "SET_TYPE": "live",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "fuji-rock-2000",
+      "ACT_LABEL": "Thee Michelle Gun Elephant",
+      "SET_TYPE": "live",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "fuji-rock-2000",
+      "ACT_LABEL": "Primal Scream",
+      "SET_TYPE": "live",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "fuji-rock-2001",
+      "ACT_LABEL": "Oasis",
+      "SET_TYPE": "live",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "fuji-rock-2001",
+      "ACT_LABEL": "Neil Young & Crazy Horse",
+      "SET_TYPE": "live",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "fuji-rock-2001",
+      "ACT_LABEL": "Eminem",
+      "SET_TYPE": "live",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "fuji-rock-2002",
+      "ACT_LABEL": "The Prodigy",
+      "SET_TYPE": "live",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "fuji-rock-2002",
+      "ACT_LABEL": "The Chemical Brothers",
+      "SET_TYPE": "live",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "fuji-rock-2002",
+      "ACT_LABEL": "Red Hot Chili Peppers",
+      "SET_TYPE": "live",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "fuji-rock-2003",
+      "ACT_LABEL": "Underworld",
+      "SET_TYPE": "live",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "fuji-rock-2003",
+      "ACT_LABEL": "Björk",
+      "SET_TYPE": "live",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "fuji-rock-2003",
+      "ACT_LABEL": "Elvis Costello",
+      "SET_TYPE": "live",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "fuji-rock-2004",
+      "ACT_LABEL": "Lou Reed",
+      "SET_TYPE": "live",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "fuji-rock-2004",
+      "ACT_LABEL": "The Chemical Brothers",
+      "SET_TYPE": "live",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "fuji-rock-2004",
+      "ACT_LABEL": "The White Stripes",
+      "SET_TYPE": "live",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "fuji-rock-2005",
+      "ACT_LABEL": "Foo Fighters",
+      "SET_TYPE": "live",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "fuji-rock-2005",
+      "ACT_LABEL": "Fatboy Slim",
+      "SET_TYPE": "live",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "fuji-rock-2005",
+      "ACT_LABEL": "New Order",
+      "SET_TYPE": "live",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "fuji-rock-2006",
+      "ACT_LABEL": "Franz Ferdinand",
+      "SET_TYPE": "live",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "fuji-rock-2006",
+      "ACT_LABEL": "Red Hot Chili Peppers",
+      "SET_TYPE": "live",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "fuji-rock-2006",
+      "ACT_LABEL": "The Strokes",
+      "SET_TYPE": "live",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "fuji-rock-2007",
+      "ACT_LABEL": "The Cure",
+      "SET_TYPE": "live",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "fuji-rock-2007",
+      "ACT_LABEL": "Beastie Boys",
+      "SET_TYPE": "live",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "fuji-rock-2007",
+      "ACT_LABEL": "The Chemical Brothers",
+      "SET_TYPE": "live",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "fuji-rock-2008",
+      "ACT_LABEL": "My Bloody Valentine",
+      "SET_TYPE": "live",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "fuji-rock-2008",
+      "ACT_LABEL": "Underworld",
+      "SET_TYPE": "live",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "fuji-rock-2008",
+      "ACT_LABEL": "Primal Scream",
+      "SET_TYPE": "live",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "fuji-rock-2009",
+      "ACT_LABEL": "Oasis",
+      "SET_TYPE": "live",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "fuji-rock-2009",
+      "ACT_LABEL": "Franz Ferdinand",
+      "SET_TYPE": "live",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "fuji-rock-2009",
+      "ACT_LABEL": "Weezer",
+      "SET_TYPE": "live",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "fuji-rock-2010",
+      "ACT_LABEL": "Muse",
+      "SET_TYPE": "live",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "fuji-rock-2010",
+      "ACT_LABEL": "Roxy Music",
+      "SET_TYPE": "live",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "fuji-rock-2010",
+      "ACT_LABEL": "Massive Attack",
+      "SET_TYPE": "live",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "fuji-rock-2011",
+      "ACT_LABEL": "Coldplay",
+      "SET_TYPE": "live",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "fuji-rock-2011",
+      "ACT_LABEL": "The Faces",
+      "SET_TYPE": "live",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "fuji-rock-2011",
+      "ACT_LABEL": "The Chemical Brothers",
+      "SET_TYPE": "live",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "fuji-rock-2012",
+      "ACT_LABEL": "The Stone Roses",
+      "SET_TYPE": "live",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "fuji-rock-2012",
+      "ACT_LABEL": "Noel Gallagher's High Flying Birds",
+      "SET_TYPE": "live",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "fuji-rock-2012",
+      "ACT_LABEL": "Radiohead",
+      "SET_TYPE": "live",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "fuji-rock-2013",
+      "ACT_LABEL": "Nine Inch Nails",
+      "SET_TYPE": "live",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "fuji-rock-2013",
+      "ACT_LABEL": "Björk",
+      "SET_TYPE": "live",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "fuji-rock-2013",
+      "ACT_LABEL": "The Cure",
+      "SET_TYPE": "live",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "fuji-rock-2014",
+      "ACT_LABEL": "Franz Ferdinand",
+      "SET_TYPE": "live",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "fuji-rock-2014",
+      "ACT_LABEL": "Arcade Fire",
+      "SET_TYPE": "live",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "fuji-rock-2014",
+      "ACT_LABEL": "Jack Johnson",
+      "SET_TYPE": "live",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "fuji-rock-2015",
+      "ACT_LABEL": "Foo Fighters",
+      "SET_TYPE": "live",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "fuji-rock-2015",
+      "ACT_LABEL": "Muse",
+      "SET_TYPE": "live",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "fuji-rock-2015",
+      "ACT_LABEL": "Noel Gallagher's High Flying Birds",
+      "SET_TYPE": "live",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "fuji-rock-2016",
+      "ACT_LABEL": "Sigur Rós",
+      "SET_TYPE": "live",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "fuji-rock-2016",
+      "ACT_LABEL": "Beck",
+      "SET_TYPE": "live",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "fuji-rock-2016",
+      "ACT_LABEL": "Red Hot Chili Peppers",
+      "SET_TYPE": "live",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "fuji-rock-2017",
+      "ACT_LABEL": "Gorillaz",
+      "SET_TYPE": "live",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "fuji-rock-2017",
+      "ACT_LABEL": "Aphex Twin",
+      "SET_TYPE": "live",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "fuji-rock-2017",
+      "ACT_LABEL": "Björk",
+      "SET_TYPE": "live",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "fuji-rock-2018",
+      "ACT_LABEL": "N.E.R.D",
+      "SET_TYPE": "live",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "fuji-rock-2018",
+      "ACT_LABEL": "Kendrick Lamar",
+      "SET_TYPE": "live",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "fuji-rock-2018",
+      "ACT_LABEL": "Bob Dylan",
+      "SET_TYPE": "live",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "fuji-rock-2019",
+      "ACT_LABEL": "The Chemical Brothers",
+      "SET_TYPE": "live",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "fuji-rock-2019",
+      "ACT_LABEL": "Sia",
+      "SET_TYPE": "live",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "fuji-rock-2019",
+      "ACT_LABEL": "The Cure",
+      "SET_TYPE": "live",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "fuji-rock-2021",
+      "ACT_LABEL": "Radwimps",
+      "SET_TYPE": "live",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "fuji-rock-2021",
+      "ACT_LABEL": "King Gnu",
+      "SET_TYPE": "live",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "fuji-rock-2021",
+      "ACT_LABEL": "Denki Groove",
+      "SET_TYPE": "live",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "fuji-rock-2022",
+      "ACT_LABEL": "Vampire Weekend",
+      "SET_TYPE": "live",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "fuji-rock-2022",
+      "ACT_LABEL": "Jack White",
+      "SET_TYPE": "live",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "fuji-rock-2022",
+      "ACT_LABEL": "Halsey",
+      "SET_TYPE": "live",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "fuji-rock-2023",
+      "ACT_LABEL": "The Strokes",
+      "SET_TYPE": "live",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "fuji-rock-2023",
+      "ACT_LABEL": "Foo Fighters",
+      "SET_TYPE": "live",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "fuji-rock-2023",
+      "ACT_LABEL": "Lizzo",
+      "SET_TYPE": "live",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "fuji-rock-2024",
+      "ACT_LABEL": "The Killers",
+      "SET_TYPE": "live",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "fuji-rock-2024",
+      "ACT_LABEL": "Kraftwerk",
+      "SET_TYPE": "live",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "fuji-rock-2024",
+      "ACT_LABEL": "Noel Gallagher's High Flying Birds",
+      "SET_TYPE": "live",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "fuji-rock-2025",
+      "ACT_LABEL": "Fred Again",
+      "SET_TYPE": "live",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "fuji-rock-2025",
+      "ACT_LABEL": "Vulfpeck",
+      "SET_TYPE": "live",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "fuji-rock-2025",
+      "ACT_LABEL": "Vampire Weekend",
+      "SET_TYPE": "live",
+      "SORT": "3"
     }
   ]
 }
