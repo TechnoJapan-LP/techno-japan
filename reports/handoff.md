@@ -17194,3 +17194,28 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
   - **ユーザーの Publish Now 後**に `node scripts/check_en_visible_japanese.mjs --update` を実行し、会場の日本語住所・料金を基準から外してコミットする。
   - CMS の Charge の旧選択値（no-cover / cover / varies）は今後は文字として表示される。
   - 書き込み時の失敗例: シートの見出しに Tab 区切りで2語を入力すると、1セルに入る。見出しは1セルずつ入力すること。
+
+## 2026-12-05 会場詳細の英語住所・料金フォールバック優先順位を修正
+
+### 実施
+- `scripts/build-detail-pages.mjs` の `venuePage()` で、英語の `addressText` と `charge` を三項演算子全体の後に `|| ''` する形へ修正。
+- 同じ優先順位問題があった `venueFaqItems()` の英語住所式も修正。
+- `scripts/check_venue_details.mjs` の料金期待値を JA/EN のフォールバック規則に合わせ、英語値が両方無い場合に `undefined` と Charge 行が出ない回帰確認を追加。
+
+### コミット
+- 未コミット（ユーザー指示により git 操作は禁止）。
+
+### 検証
+- `node --check scripts/build-detail-pages.mjs` 成功。
+- `node scripts/check_venue_details.mjs` 成功（22件 × JA/EN）。
+- ビルド・Publish・実ブラウザ確認は未実施（ユーザー指示によりビルド禁止）。
+
+### 変更したパターン
+- `lang === 'en' ? (v.*_en || v.*) : v.*` の後段で `|| ''` する住所・料金式。
+
+### 未確認の類似パターン
+- `access_en` / `hours_en` は既存の後段利用で未定義表示が出ないことを確認済み・0件。
+- フェス・EDITIONS 側の住所式は今回の対象外。
+
+### 次の担当への注意・判断待ち
+- 公開前に、指示どおり `bash scripts/preflight.sh` と実ブラウザ確認を実施すること。

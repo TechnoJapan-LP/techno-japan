@@ -2391,7 +2391,7 @@ function faqJsonLd(items) {
 function venueFaqItems(v, venueName, venueFestivals, lang) {
   const access = lang === 'en' ? (v.access_en || v.access) : v.access;
   const hours = lang === 'en' ? (v.hours_en || v.hours) : v.hours;
-  const address = String(lang === 'en' ? (v.address_en || v.address) : v.address || '').trim();
+  const address = String((lang === 'en' ? (v.address_en || v.address) : v.address) || '').trim();
   const genres = (Array.isArray(v.genre) ? v.genre : String(v.genre || '').split('/'))
     .map((x) => String(x).trim()).filter(Boolean);
   const items = [];
@@ -3454,7 +3454,7 @@ function venuePage(v, lang = 'ja', allFestivals = [], editionsByFestival = new M
     : `${name}${place ? '（' + place + '）' : ''}の基本情報。日本のアンダーグラウンド・ダンスミュージックのクラブ／ヴェニュー。`);
   const accessText = lang === 'en' ? (v.access_en || v.access) : v.access;
   const hoursText = lang === 'en' ? (v.hours_en || v.hours) : v.hours;
-  const addressText = lang === 'en' ? (v.address_en || v.address) : v.address;
+  const addressText = String((lang === 'en' ? (v.address_en || v.address) : v.address) || '').trim();
   const stop = lang === 'en' ? '. ' : '。';
   const sentence = (text) => {
     const value = String(text || '').trim();
@@ -3500,7 +3500,7 @@ function venuePage(v, lang = 'ja', allFestivals = [], editionsByFestival = new M
   const genres = (Array.isArray(v.genre) ? v.genre : String(v.genre || '').split('/').filter(Boolean))
     .map((g) => String(g).trim()).filter(Boolean);
   const genreLine = genres.join(' / ');
-  const charge = String(lang === 'en' ? (v.charge_en || v.charge) : v.charge || '').trim();
+  const charge = String((lang === 'en' ? (v.charge_en || v.charge) : v.charge) || '').trim();
   const features = venueFeatures(v.features);
   const practical = features.filter((feature) => Object.prototype.hasOwnProperty.call(VENUE_PRACTICAL_FEATURES, feature));
   const goodToKnow = practical.map((feature) => venueFeatureLabel(feature, lang));

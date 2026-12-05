@@ -16,6 +16,19 @@ const venues = context.__out.VENUES.filter(v => v.name && v.city && v.city !== '
 const practical = new Set(['cash-only','cashless-only','id-required','no-photo','smoking','no-reentry']);
 const failures = [];
 let nearbyCount = 0;
+const localizedVenueText = (venue, field, lang) => String((lang === 'en'
+  ? (venue[`${field}_en`] || venue[field])
+  : venue[field]) || '').trim();
+
+// 回帰確認: 英語値も日本語値も無い場合、String(undefined) をHTMLへ出さない。
+const emptyCharge = localizedVenueText({ charge: undefined, charge_en: undefined }, 'charge', 'en');
+if (emptyCharge !== '') failures.push('EN料金フォールバック: charge/charge_enが無い場合は空文字になる');
+const emptyChargeFact = emptyCharge
+  ? `<div class="fact venue-fact"><span class="mono">Charge</span><span>${esc(emptyCharge)}</span></div>`
+  : '';
+if (emptyChargeFact.includes('undefined') || emptyChargeFact.includes('>Charge<')) {
+  failures.push('EN料金表示: charge/charge_enが無い場合はundefinedもCHARGE行も出ない');
+}
 
 for (const lang of ['ja', 'en']) {
   for (const venue of venues) {
@@ -32,7 +45,7 @@ for (const lang of ['ja', 'en']) {
     const hours = lang === 'en'
       ? String(venue.hours_en || venue.hours || '').trim()
       : String(venue.hours || venue.hours_en || '').trim();
-    const charge = String(venue.charge || '').trim();
+    const charge = localizedVenueText(venue, 'charge', lang);
     const hoursLabel = 'Hours';
     const hoursFallback = lang === 'ja' ? 'イベントにより異なります。公式サイトでご確認ください。' : 'Hours vary by event. Check the official site for details.';
     const escapedHours = esc(hours || hoursFallback);
@@ -43,6 +56,10 @@ for (const lang of ['ja', 'en']) {
     const chargeFact = factFor('Charge');
     if (charge && (!chargeFact || !chargeFact.includes(esc(charge)))) failures.push(`${lang}/${venue.id}: CHARGEがFactsに無い`);
     if (!charge && chargeFact) failures.push(`${lang}/${venue.id}: 空のCHARGE行がある`);
+    if (lang === 'en' && !venue.charge && !venue.charge_en
+      && (html.includes('undefined') || chargeFact)) {
+      failures.push(`${lang}/${venue.id}: charge/charge_enが無いのにundefinedまたはCHARGE行がある`);
+    }
     const features = (Array.isArray(venue.features) ? venue.features : String(venue.features || '').split(/[;,]/)).map(x => String(x).trim());
     const hasPractical = features.some(x => practical.has(x));
     if (hasPractical && !html.includes('GOOD TO KNOW')) failures.push(`${lang}/${venue.id}: GOOD TO KNOWが無い`);
