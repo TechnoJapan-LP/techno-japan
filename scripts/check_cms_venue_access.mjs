@@ -1,10 +1,11 @@
 #!/usr/bin/env node
-/* VENUES の追加4列が CMS の読込・保存・出力経路から落ちていないかを静的に検査する。 */
+/* VENUES の追加列が CMS の読込・保存・出力経路から落ちていないかを静的に検査する。 */
 import fs from 'node:fs';
 
 const cms = fs.readFileSync('LP/cms.js', 'utf8');
 const html = fs.readFileSync('LP/cms.html', 'utf8');
-const fields = ['name_kana', 'access', 'access_en', 'hours_en'];
+const build = fs.readFileSync('scripts/build-detail-pages.mjs', 'utf8');
+const fields = ['name_kana', 'access', 'access_en', 'hours_en', 'address_en', 'charge_en'];
 const failures = [];
 const check = (ok, message) => { if (!ok) failures.push(message); };
 
@@ -15,6 +16,7 @@ for (const field of fields) {
   check(new RegExp(`${field}:g\\('v-${field}'\\)`).test(cms), `${field} の保存読込がない`);
   check(new RegExp(`if\\(r\\.${field}\\) l\\.push`).test(cms), `buildVenuesJs が ${field} を出力しない`);
 }
+check(/id="v-charge"[^>]*type="text"|id="v-charge"[^>]*placeholder=/.test(html), 'v-charge が自由入力の text input ではない');
 
 const venuePayloads = [...cms.matchAll(/(?:Object\.assign\(payload,|payload=\{)[\s\S]*?\n\s*\};/g)]
   .map((match) => match[0]).filter((block) => block.includes("g('v-name')"));
@@ -27,9 +29,18 @@ for (const field of fields) {
 const exportBlock = cms.slice(cms.indexOf('function submitVenue()'), cms.indexOf('function submitFestival()'));
 for (const field of fields) check(exportBlock.includes(`${field}:g('v-${field}')`), `export builder に ${field} がない`);
 
+check(build.includes("const address = String(lang === 'en' ? (v.address_en || v.address) : v.address || '').trim();"),
+  '会場FAQの英語住所フォールバックがない');
+check(build.includes("const addressText = lang === 'en' ? (v.address_en || v.address) : v.address;"),
+  '会場詳細の英語住所フォールバックがない');
+check(build.includes("const charge = String(lang === 'en' ? (v.charge_en || v.charge) : v.charge || '').trim();"),
+  '会場詳細の英語料金フォールバックがない');
+check(build.includes("const mapQuery = v.lat && v.lng ? `${v.lat},${v.lng}` : (v.address || '');"),
+  'Google Mapsクエリが日本語住所優先のままではない');
+
 if (failures.length) {
   console.error('❌ CMS VENUES追加列検査');
   failures.forEach((message) => console.error(`  - ${message}`));
   process.exit(1);
 }
-console.log('✅ CMS VENUES追加4列: フォーム読込・両保存payload・export・SHEET_FIELD_NAMES・生成を確認');
+console.log('✅ CMS VENUES追加6列: フォーム読込・両保存payload・export・SHEET_FIELD_NAMES・生成・EN表示を確認');

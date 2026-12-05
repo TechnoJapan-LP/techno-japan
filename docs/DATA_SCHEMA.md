@@ -91,7 +91,8 @@
 | IMAGE | `images/venues/womb.jpg` | |
 | GENRE | `TECHNO · HOUSE` | §1.3 |
 | CAPACITY | `800` | 数値 |
-| ADDRESS / LAT / LNG | | |
+| ADDRESS / ADDRESS_EN / LAT / LNG | `2-16 Maruyama-cho, Shibuya-ku, Tokyo` (ADDRESS_EN) | ADDRESSは日本語の公式表記、ADDRESS_ENは英語ページ表示用。LAT/LNGがあれば地図検索を優先 |
+| CHARGE / CHARGE_EN | `¥2,000〜4,000＋1ドリンク` / `¥2,000–4,000 + 1 drink` | 英語ページはCHARGE_EN、未入力時はCHARGEへフォールバック |
 | URL / INSTAGRAM | | fetchスクリプトで相互混入チェック(§6) |
 | DESC_JA / DESC_EN | | 現DESCは英語 → DESC_ENへ移動 |
 | imagePosition | `center top` | 表示用 |

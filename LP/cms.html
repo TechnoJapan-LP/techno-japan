@@ -134,7 +134,9 @@ if (window.self === window.top) {
       <div class="form-group full"><label>アクセス（日本語）</label><input type="text" id="v-access" placeholder="例: JR・東京メトロ渋谷駅から徒歩8分"></div>
       <div class="form-group"><label>ACCESS (EN)</label><input type="text" id="v-access_en" placeholder="e.g. 8 min walk from Shibuya Station"></div>
       <div class="form-group"><label>営業時間 (EN)</label><input type="text" id="v-hours_en" placeholder="e.g. 7:00 PM–3:00 AM"></div>
-      <div class="form-group"><label>Charge</label><select id="v-charge"><option value="">—</option><option value="no-cover">No Cover</option><option value="cover">Cover</option><option value="varies">Varies</option></select></div>
+      <div class="form-group"><label>Charge</label><input type="text" id="v-charge" placeholder="例：¥2,000〜4,000＋1ドリンク（イベントにより異なる）"></div>
+      <div class="form-group full"><label>Address (EN)</label><input type="text" id="v-address_en" placeholder="2-16 Maruyama-cho, Shibuya-ku, Tokyo"></div>
+      <div class="form-group"><label>Charge (EN)</label><input type="text" id="v-charge_en" placeholder="e.g. ¥2,000–4,000 + 1 drink (varies by event)"></div>
       <div class="form-group"><label>Image Path</label><input type="text" id="v-image" placeholder="auto-filled" readonly></div>
       <div class="form-group full"><label>GALLERY（追加写真・最大2枚） <span class="label-hint">メイン写真とは別名（&lt;id&gt;-2 / &lt;id&gt;-3）で保存</span></label>
         <div id="v-gallery-note" class="label-hint" style="margin-bottom:8px">新規作成では入力できません。保存したあと、編集画面で入力できます。</div>
@@ -661,6 +663,6 @@ if (window.self === window.top) {
 </div>
 
 <script type="module" src="article-shortcodes.js?v=12"></script>
-<script src="cms.js?v=232" defer></script>
+<script src="cms.js?v=233" defer></script>
 </body>
 </html>

@@ -8,7 +8,7 @@ const readme = fs.readFileSync('scripts/gas-update/README.md', 'utf8');
    当初この検査は大文字を要求しており、実物と食い違っていた（2026-08-24 訂正）。
    大文字を足すと §9-69「大文字小文字で値が消える」を再現する。 */
 const applied = ['desc_en', 'subtype', 'hours', 'charge', 'features'];
-const pending = ['name_kana', 'access', 'access_en', 'hours_en'];
+const pending = ['name_kana', 'access', 'access_en', 'hours_en', 'address_en', 'charge_en'];
 const missingPatch = [...applied, ...pending].filter((name) => !patch.includes(`'${name}'`));
 const failures = [];
 if (missingPatch.length) failures.push(`手貼りパッチに不足: ${missingPatch.join(', ')}`);

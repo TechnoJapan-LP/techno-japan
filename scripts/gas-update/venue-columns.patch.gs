@@ -7,14 +7,15 @@
  *   デプロイIDは cms.js の GAS_URL と一致（AKfycbxhJ6rtGoAirNyV5TtBvzWHNOT8RuB0nf...）。
  *
  * 【未適用（2026-10-19 追加）】
- *   name_kana / access / access_en / hours_en は、本番GASとVENUESシートに
- *   まだ適用されていない。次の手順をすべて実施すること。
+ *   name_kana / access / access_en / hours_en / address_en / charge_en は、
+ *   本番GASとVENUESシートにまだ適用されていない。次の手順をすべて実施すること。
  *   1. Apps Script「Techno Japan」コード.gs の `const COLUMNS = [...]` の
- *      VENUES 用の並びの末尾に 'name_kana','access','access_en','hours_en' を
+ *      VENUES 用の並びの末尾に 'name_kana','access','access_en','hours_en',
+ *      'address_en','charge_en' を
  *      小文字で追記して保存する。
  *   2. デプロイ → デプロイを管理 → 鉛筆 → バージョン「新バージョン」→ デプロイ
  *      （URL は変えない）。
- *   3. スプレッドシート VENUES シートの1行目の右端に同じ4つの見出しを追記する
+ *   3. スプレッドシート VENUES シートの1行目の右端に同じ6つの見出しを追記する
  *      （既存の見出しは動かさない）。
  *   4. node scripts/gas-update/snapshot.js で指紋を更新する。
  *
@@ -42,13 +43,15 @@ const VENUE_COLUMNS_REQUIRED = Object.freeze([
   'access',
   'access_en',
   'hours_en',
+  'address_en',
+  'charge_en',
 ]);
 
 /* オーナー向け手貼り手順（既存列は絶対に並べ替えない）。
  * Apps Script の VENUES セクションにある `const COLUMNS = [...]` の末尾へ
- * 'name_kana', 'access', 'access_en', 'hours_en' を追加し、保存する。
+ * 'name_kana', 'access', 'access_en', 'hours_en', 'address_en', 'charge_en' を追加し、保存する。
  * デプロイ → デプロイを管理 → 編集 → 新バージョン → デプロイを実行する。
- * その後、VENUES シート row 1 の末尾へ同じ4つの小文字ヘッダーを追加する。
+ * その後、VENUES シート row 1 の末尾へ同じ6つの小文字ヘッダーを追加する。
  * 既存ヘッダーは絶対に並べ替えない。
  */
 

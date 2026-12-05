@@ -2391,7 +2391,7 @@ function faqJsonLd(items) {
 function venueFaqItems(v, venueName, venueFestivals, lang) {
   const access = lang === 'en' ? (v.access_en || v.access) : v.access;
   const hours = lang === 'en' ? (v.hours_en || v.hours) : v.hours;
-  const address = String(v.address || '').trim();
+  const address = String(lang === 'en' ? (v.address_en || v.address) : v.address || '').trim();
   const genres = (Array.isArray(v.genre) ? v.genre : String(v.genre || '').split('/'))
     .map((x) => String(x).trim()).filter(Boolean);
   const items = [];
@@ -3454,6 +3454,7 @@ function venuePage(v, lang = 'ja', allFestivals = [], editionsByFestival = new M
     : `${name}${place ? '（' + place + '）' : ''}の基本情報。日本のアンダーグラウンド・ダンスミュージックのクラブ／ヴェニュー。`);
   const accessText = lang === 'en' ? (v.access_en || v.access) : v.access;
   const hoursText = lang === 'en' ? (v.hours_en || v.hours) : v.hours;
+  const addressText = lang === 'en' ? (v.address_en || v.address) : v.address;
   const stop = lang === 'en' ? '. ' : '。';
   const sentence = (text) => {
     const value = String(text || '').trim();
@@ -3491,7 +3492,7 @@ function venuePage(v, lang = 'ja', allFestivals = [], editionsByFestival = new M
       const same = [v.url, v.instagram].map((u) => String(u || '').trim()).filter(Boolean);
       return same.length ? { sameAs: same.length === 1 ? same[0] : same } : {};
     })()),
-    address: { '@type': 'PostalAddress', addressLocality: v.city || '', addressCountry: 'JP', ...(v.address ? { streetAddress: v.address } : {}) },
+    address: { '@type': 'PostalAddress', addressLocality: v.city || '', addressCountry: 'JP', ...(addressText ? { streetAddress: addressText } : {}) },
     ...(v.lat && v.lng ? { geo: { '@type': 'GeoCoordinates', latitude: v.lat, longitude: v.lng } } : {}),
     ...(v.capacity ? { maximumAttendeeCapacity: v.capacity } : {}),
   };
@@ -3499,7 +3500,7 @@ function venuePage(v, lang = 'ja', allFestivals = [], editionsByFestival = new M
   const genres = (Array.isArray(v.genre) ? v.genre : String(v.genre || '').split('/').filter(Boolean))
     .map((g) => String(g).trim()).filter(Boolean);
   const genreLine = genres.join(' / ');
-  const charge = String(v.charge || '').trim();
+  const charge = String(lang === 'en' ? (v.charge_en || v.charge) : v.charge || '').trim();
   const features = venueFeatures(v.features);
   const practical = features.filter((feature) => Object.prototype.hasOwnProperty.call(VENUE_PRACTICAL_FEATURES, feature));
   const goodToKnow = practical.map((feature) => venueFeatureLabel(feature, lang));
@@ -3571,8 +3572,8 @@ function venuePage(v, lang = 'ja', allFestivals = [], editionsByFestival = new M
     instagramLink,
     buttonLink('Google Maps', mapUrl),
   ].filter(Boolean).join('');
-  const addressValue = v.address
-    ? `${esc(v.address)}${mapUrl ? ` <a class="mono venue-fact-link" href="${esc(safeUrl(mapUrl))}" target="_blank" rel="noopener">Google Maps ↗</a>` : ''}`
+  const addressValue = addressText
+    ? `${esc(addressText)}${mapUrl ? ` <a class="mono venue-fact-link" href="${esc(safeUrl(mapUrl))}" target="_blank" rel="noopener">Google Maps ↗</a>` : ''}`
     : '—';
   const factsHtml = `<div class="venue-facts">
       <span class="mono red venue-facts-heading">Facts</span>

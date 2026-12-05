@@ -51,9 +51,9 @@ ARTISTS は既に name_en / bio_en / ogImage / metaDescription / editorNotes / t
 
 `desc_en` / `subtype` / `hours` / `charge` / `features` は 2026-08-24 に
 適用・デプロイ済み（バージョン62）。`name_kana` / `access` / `access_en` /
-`hours_en` はまだ本番GASとVENUESシートに適用されていない。
+`hours_en` / `address_en` / `charge_en` はまだ本番GASとVENUESシートに適用されていない。
 
-以下の4列はオーナーによる手貼り・再デプロイが必要である。
+以下の6列はオーナーによる手貼り・再デプロイが必要である。
 
 ### ⚠️ 列名は小文字。大文字で足さないこと
 
@@ -66,10 +66,10 @@ AUDIT §9-69「大文字小文字で値が消える」は、まさにこの取�
 
 1. Apps Scriptの「Techno Japan」プロジェクトを開く。
 2. `コード.gs` 先頭の `const COLUMNS = [...]` を開く。
-3. 既存の列を削除せず、VENUES用の並びの末尾へ次の4列を追加する。**小文字**であること。
+3. 既存の列を削除せず、VENUES用の並びの末尾へ次の6列を追加する。**小文字**であること。
 
    ```js
-   'name_kana', 'access', 'access_en', 'hours_en'
+   'name_kana', 'access', 'access_en', 'hours_en', 'address_en', 'charge_en'
    ```
 
    すでにある列は重複させない。
