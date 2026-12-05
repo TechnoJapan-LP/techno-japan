@@ -29,11 +29,11 @@ for (const field of fields) {
 const exportBlock = cms.slice(cms.indexOf('function submitVenue()'), cms.indexOf('function submitFestival()'));
 for (const field of fields) check(exportBlock.includes(`${field}:g('v-${field}')`), `export builder に ${field} がない`);
 
-check(build.includes("const address = String(lang === 'en' ? (v.address_en || v.address) : v.address || '').trim();"),
+check(/const\s+address\s*=\s*String\(\s*\(\s*lang\s*===\s*'en'\s*\?\s*\(\s*v\.address_en\s*\|\|\s*v\.address\s*\)\s*:\s*v\.address\s*\)\s*\|\|\s*''\s*\)\.trim\(\);/.test(build),
   '会場FAQの英語住所フォールバックがない');
-check(build.includes("const addressText = lang === 'en' ? (v.address_en || v.address) : v.address;"),
+check(/const\s+addressText\s*=\s*String\(\s*\(\s*lang\s*===\s*'en'\s*\?\s*\(\s*v\.address_en\s*\|\|\s*v\.address\s*\)\s*:\s*v\.address\s*\)\s*\|\|\s*''\s*\)\.trim\(\);/.test(build),
   '会場詳細の英語住所フォールバックがない');
-check(build.includes("const charge = String(lang === 'en' ? (v.charge_en || v.charge) : v.charge || '').trim();"),
+check(/const\s+charge\s*=\s*String\(\s*\(\s*lang\s*===\s*'en'\s*\?\s*\(\s*v\.charge_en\s*\|\|\s*v\.charge\s*\)\s*:\s*v\.charge\s*\)\s*\|\|\s*''\s*\)\.trim\(\);/.test(build),
   '会場詳細の英語料金フォールバックがない');
 check(build.includes("const mapQuery = v.lat && v.lng ? `${v.lat},${v.lng}` : (v.address || '');"),
   'Google Mapsクエリが日本語住所優先のままではない');
