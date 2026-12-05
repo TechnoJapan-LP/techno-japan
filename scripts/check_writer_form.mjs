@@ -71,7 +71,7 @@ function cdp(ws, method, params = {}) {
 cdp.nextId = 0;
 async function evaluate(ws, expression) {
   const result = await cdp(ws, 'Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true });
-  if (result.exceptionDetails) throw new Error(result.exceptionDetails.text || 'writer browser evaluation failed');
+  if (result.exceptionDetails) throw new Error((result.exceptionDetails.exception && result.exceptionDetails.exception.description) || result.exceptionDetails.text);
   return result.result?.value;
 }
 const fetchProbe = `window.__writerFetchCalls=[]; window.fetch=function(url, options){var body=options&&options.body; if(body&&typeof body.entries==='function')body=Array.from(body.entries()); window.__writerFetchCalls.push({url:String(url),method:options&&options.method,mode:options&&options.mode,headers:options&&options.headers,body:body}); return Promise.resolve({ok:true,status:200,type:'opaque'});};`;
@@ -84,9 +84,15 @@ async function browserCheck() {
     if (['EPERM', 'EACCES'].includes(error.code)) { console.warn('⚠️ WRITER応募フォームの実ブラウザ検査: localhostにbindできないため静的検査のみ'); return false; }
     throw error;
   }
+  try {
+    await new Promise((resolve, reject) => { server.once('error', reject); server.listen(port, '127.0.0.1', resolve); });
+  } catch (error) {
+    if (['EPERM', 'EACCES'].includes(error.code)) { console.warn('⚠️ WRITER応募フォームの実ブラウザ検査: localhostにbindできないため静的検査のみ'); return false; }
+    throw error;
+  }
   let debugPort;
   try { debugPort = await freePort(); } catch (error) {
-    if (['EPERM', 'EACCES'].includes(error.code)) { console.warn('⚠️ WRITER応募フォームの実ブラウザ検査: デバッグポートを確保できないため静的検査のみ'); return false; }
+    if (['EPERM', 'EACCES'].includes(error.code)) { console.warn('⚠️ WRITER応募フォームの実ブラウザ検査: デバッグポートを確保できないため静的検査のみ'); if (server.listening) server.close(); return false; }
     throw error;
   }
   const profileDir = fs.mkdtempSync(path.join(os.tmpdir(), 'tj-writer-form-'));
@@ -116,14 +122,14 @@ async function browserCheck() {
       const payload = JSON.parse(mail.body); if (payload._subject !== 'TECHNO JAPAN — Writer application' || payload._template !== 'table') fail(`${page}: FormSubmit の件名またはテンプレートが違う`);
       const labels = await evaluate(ws, `[...document.querySelectorAll('.writer-field label')].map(label => label.textContent.trim())`);
       for (const label of labels) if (!(label in payload)) fail(`${page}: FormSubmit に「${label}」がない`);
-      const notice = await evaluate(ws, '({ visible: !document.querySelector("#sent-notice").hidden, values: [...document.querySelectorAll("[name^=entry.]")].map(control => control.value) })');
+      const notice = await evaluate(ws, `({ visible: !document.querySelector("#sent-notice").hidden, values: [...document.querySelectorAll("[name^='entry.']")].map(control => control.value) })`);
       if (!notice.visible || notice.values.some(Boolean)) fail(`${page}: 送信後の通知表示またはフォームリセットが違う`);
 
       await cdp(ws, 'Page.navigate', { url: `http://127.0.0.1:${port}/${page.replace(/^LP\//, '')}` }); await delay(400);
       await evaluate(ws, `(() => { const form=document.querySelector('.writer-form'); form.querySelector('[name="entry.532442708"]').value='Fixture Writer'; form.querySelector('[name="entry.843186385"]').value='writer@example.com'; form.querySelector('[name="tj-honeypot"]').value='bot'; form.requestSubmit(); })()`);
       await delay(300); const honey = await evaluate(ws, 'window.__writerFetchCalls || []'); if (honey.length) fail(`${page}: ハニーポット入力時に送信された`);
     }
-  } finally { if (ws) ws.close(); await stop(browser); server.close(); try { fs.rmSync(profileDir, { recursive: true, force: true }); } catch {} }
+  } finally { if (ws) ws.close(); await stop(browser); if (server.listening) server.close(); try { fs.rmSync(profileDir, { recursive: true, force: true }); } catch {} }
   return true;
 }
 
