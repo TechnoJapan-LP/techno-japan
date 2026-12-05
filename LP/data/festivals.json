@@ -1,5 +1,5 @@
 {
-  "_generatedAt": "2026-12-04T18:57:56.454Z",
+  "_generatedAt": "2026-12-05T06:06:03.961Z",
   "count": 93,
   "items": [
     {
@@ -698,9 +698,11 @@
       "DATE": "2026-06-27/2026-06-28",
       "CITY": "Hokkaido",
       "GENRE": "TECHNO, HOUSE, LIVE",
-      "DESC": "HALOLA CAMPは、北海道の大自然を舞台に、電子音楽を愛する人々が集うアットホームな野外イベントだ。ハウスからテクノまで幅広くカバーする、丁寧にキュレーションされたラインナップを通して、コミュニティとのつながりを大切にしているのが特徴である。日本最北の地を背景に繰り広げられるこのフェスは、都市型フェスティバルとは一線を画す、より内省的なオルタナティブとして存在感を放っている。",
+      "DESC": "北海道勇払郡むかわ町の山林「ハロラの森」で毎年6月に開催される野外音楽フェスティバル。主催および音響を手掛けるHALOLA SOUNDらが山を切り開き、手作りで会場を整備しているのが特徴だ。道内外から集まるアーティストによるDJやライブ演奏を中心に、ファイヤーパフォーマンス、VJ、空間デコレーション、地元飲食店などによるフードやドリンクの出店も展開。テント泊が可能で、大自然と音楽が一体となる空間を提供している。",
+      "EDITIONS": "[{\"_row\":39,\"_editionId\":\"halola-camp-2026\",\"year\":\"2026\",\"edition\":\"\",\"date\":\"2026-06-27/2026-06-28\",\"location\":\"\",\"location_ja\":\"\",\"pref\":\"Hokkaido\",\"venueId\":\"\",\"address\":\"\",\"lat\":\"\",\"lng\":\"\",\"ticketUrl\":\"\",\"flyer\":\"\",\"status\":\"finished\",\"lineup\":[]}]",
       "STATUS": "published",
-      "DESC_EN": "HALOLA CAMP brings together electronic music enthusiasts in Hokkaido's natural landscape for an intimate outdoor gathering. The festival emphasizes community and connection through carefully curated lineups that span house and techno territories. Set against the backdrop of Japan's northernmost island, it offers a more contemplative alternative to urban festival experiences.",
+      "name_en": "HALOLA CAMP",
+      "DESC_EN": "An open-air music festival held every June in \"Halola no Mori,\" a stretch of mountain forest in Mukawa, Yufutsu District, Hokkaido. What sets it apart is that HALOLA SOUND, who both organize the event and handle the sound system, cleared the mountainside themselves and continue to build out the site by hand. Centered on DJ sets and live performances by artists from across Hokkaido and beyond, the festival also features fire performances, VJs, spatial decoration, and food and drink stalls run by local businesses. Camping is permitted, offering a space where wild nature and music become one.",
       "COUNTRY": "JP"
     },
     {

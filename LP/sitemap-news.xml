@@ -12,15 +12,4 @@
       <news:title>rural 2027 | Djrumが帰還、Jane FitzやStanislav Tolkachevら第一弾11組を発表</news:title>
     </news:news>
   </url>
-  <url>
-    <loc>https://techno-japan.media/articles/nippachi-2026-info.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>TECHNO JAPAN</news:name>
-        <news:language>ja</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-03T15:00:00+09:00</news:publication_date>
-      <news:title>ニッパチ祭 | 創建1300年を目前にした神田明神で、初の東京開催</news:title>
-    </news:news>
-  </url>
 </urlset>
