@@ -1,5 +1,5 @@
 {
-  "_generatedAt": "2026-12-04T18:57:56.454Z",
+  "_generatedAt": "2026-12-05T03:30:42.034Z",
   "count": 22,
   "items": [
     {
@@ -24,7 +24,8 @@
       "name_kana": "ウーム",
       "access": "JR渋谷駅ハチ公口から徒歩10分、京王井の頭線神泉駅から徒歩3分",
       "access_en": "10 min walk from Shibuya Station (JR, Hachiko Exit); 3 min from Shinsen Station (Keio Inokashira Line)",
-      "hours_en": "Varies by event (mainly Thu–Sat and nights before holidays, 23:00–04:30)"
+      "hours_en": "Varies by event (mainly Thu–Sat and nights before holidays, 23:00–04:30)",
+      "address_en": "2-16 Maruyama-cho, Shibuya-ku, Tokyo"
     },
     {
       "ID": "circus-tokyo",
@@ -47,7 +48,8 @@
       "HOURS": "イベントにより異なる（クラブイベントは概ね 23:00–05:00）",
       "FEATURES": "id-required",
       "name_kana": "サーカス東京",
-      "hours_en": "Varies by event (club nights usually 23:00–05:00)"
+      "hours_en": "Varies by event (club nights usually 23:00–05:00)",
+      "address_en": "1F & B1F, 3-26-16 Shibuya, Shibuya-ku, Tokyo"
     },
     {
       "ID": "saloon",
@@ -72,7 +74,9 @@
       "name_kana": "サルーン",
       "access": "東急東横線代官山駅から徒歩1分",
       "access_en": "1 min walk from Daikanyama Station (Tokyu Toyoko Line)",
-      "hours_en": "Varies by event"
+      "hours_en": "Varies by event",
+      "address_en": "B3F, Za HOUSE Building, 1-34-17 Ebisu-Nishi, Shibuya-ku, Tokyo",
+      "charge_en": "Varies by event (roughly ¥1,500–4,500)"
     },
     {
       "ID": "solfa",
@@ -95,7 +99,9 @@
       "HOURS": "イベントにより異なる（ナイトは概ね 22:00–05:00、夕方からのイベントもあり）",
       "CHARGE": "イベントにより異なる（例：¥2,000〜4,500＋1ドリンク）",
       "name_kana": "ソルファ",
-      "hours_en": "Varies by event (night events usually 22:00–05:00; some early-evening events)"
+      "hours_en": "Varies by event (night events usually 22:00–05:00; some early-evening events)",
+      "address_en": "B1F, oak build, 1-20-5 Aobadai, Meguro-ku, Tokyo",
+      "charge_en": "Varies by event (e.g. ¥2,000–4,500 + 1 drink)"
     },
     {
       "ID": "unit",
@@ -120,7 +126,8 @@
       "name_kana": "ユニット",
       "access": "東急東横線代官山駅から徒歩2分",
       "access_en": "2 min walk from Daikanyama Station (Tokyu Toyoko Line)",
-      "hours_en": "Varies by show/event"
+      "hours_en": "Varies by show/event",
+      "address_en": "B2F, Za HOUSE Building, 1-34-17 Ebisu-Nishi, Shibuya-ku, Tokyo"
     },
     {
       "ID": "liquidroom",
@@ -144,7 +151,8 @@
       "name_kana": "リキッドルーム",
       "access": "JR恵比寿駅西口・東京メトロ日比谷線恵比寿駅2番出口から徒歩3分",
       "access_en": "3 min walk from Ebisu Station (JR West Exit / Tokyo Metro Hibiya Line Exit 2)",
-      "hours_en": "Varies by show"
+      "hours_en": "Varies by show",
+      "address_en": "3-16-6 Higashi, Shibuya-ku, Tokyo"
     },
     {
       "ID": "clubasia",
@@ -168,7 +176,8 @@
       "name_kana": "クラブエイジア",
       "access": "JR渋谷駅ハチ公口から徒歩10分、京王井の頭線神泉駅から徒歩5分",
       "access_en": "10 min walk from Shibuya Station (JR, Hachiko Exit); 5 min from Shinsen Station (Keio Inokashira Line)",
-      "hours_en": "Varies by event (club nights usually start at 23:00 or midnight)"
+      "hours_en": "Varies by event (club nights usually start at 23:00 or midnight)",
+      "address_en": "1-8 Maruyama-cho, Shibuya-ku, Tokyo"
     },
     {
       "ID": "mitsuki",
@@ -194,7 +203,9 @@
       "name_kana": "ミツキ",
       "access": "渋谷駅から徒歩9分",
       "access_en": "9 min walk from Shibuya Station",
-      "hours_en": "Varies by event (usually 23:00–05:00)"
+      "hours_en": "Varies by event (usually 23:00–05:00)",
+      "address_en": "B1F, Nagashima Daiichi Building, 1-22-12 Dogenzaka, Shibuya-ku, Tokyo",
+      "charge_en": "Varies by event"
     },
     {
       "ID": "the-room",
@@ -219,7 +230,8 @@
       "name_kana": "ザ・ルーム",
       "access": "JR渋谷駅南口から徒歩約3分",
       "access_en": "About 3 min walk from Shibuya Station (JR South Exit)",
-      "hours_en": "Varies by event"
+      "hours_en": "Varies by event",
+      "address_en": "B1F, Daihachi Toto Building, 15-19 Sakuragaoka-cho, Shibuya-ku, Tokyo"
     },
     {
       "ID": "oath",
@@ -246,7 +258,9 @@
       "name_kana": "オース",
       "access": "渋谷駅から徒歩2分",
       "access_en": "2 min walk from Shibuya Station",
-      "hours_en": "Daily 20:00–05:00 (varies by event; later on some weekends)"
+      "hours_en": "Daily 20:00–05:00 (varies by event; later on some weekends)",
+      "address_en": "B1F, 1-6-5 Dogenzaka, Shibuya-ku, Tokyo",
+      "charge_en": "Varies by event (roughly ¥1,000–1,500)"
     },
     {
       "ID": "www",
@@ -270,7 +284,8 @@
       "FEATURES": "id-required",
       "access": "渋谷駅ハチ公口から徒歩7分",
       "access_en": "7 min walk from Shibuya Station (Hachiko Exit)",
-      "hours_en": "Varies by event"
+      "hours_en": "Varies by event",
+      "address_en": "B1F, Rise Building, 13-17 Udagawa-cho, Shibuya-ku, Tokyo"
     },
     {
       "ID": "o-east",
@@ -294,7 +309,8 @@
       "name_kana": "オー・イースト",
       "access": "JR・東京メトロ銀座線・副都心線・東急東横線渋谷駅から徒歩10分、京王井の頭線・東急田園都市線・東京メトロ半蔵門線渋谷駅から徒歩8分",
       "access_en": "10 min walk from Shibuya Station (JR, Ginza, Fukutoshin and Tokyu Toyoko lines); 8 min from Shibuya Station (Keio Inokashira, Tokyu Den-en-toshi and Hanzomon lines)",
-      "hours_en": "Varies by event"
+      "hours_en": "Varies by event",
+      "address_en": "2F, O-EAST Building, 2-14-8 Dogenzaka, Shibuya-ku, Tokyo"
     },
     {
       "ID": "bonobo",
@@ -320,7 +336,8 @@
       "name_kana": "ボノボ",
       "access": "東京メトロ副都心線北参道駅2番出口から徒歩10分、都営大江戸線国立競技場駅A3出口から徒歩10分、東京メトロ千代田線・副都心線明治神宮前駅5番出口から徒歩13分",
       "access_en": "10 min walk from Kita-sando Station (Fukutoshin Line, Exit 2); 10 min from Kokuritsu-kyogijo Station (Toei Oedo Line, Exit A3); 13 min from Meiji-jingumae Station (Chiyoda/Fukutoshin lines, Exit 5)",
-      "hours_en": "Varies by event (some nights run until early morning)"
+      "hours_en": "Varies by event (some nights run until early morning)",
+      "address_en": "2-23-4 Jingumae, Shibuya-ku, Tokyo"
     },
     {
       "ID": "forestlimit",
@@ -345,7 +362,9 @@
       "name_kana": "フォレストリミット",
       "access": "京王新線幡ヶ谷駅北口から徒歩1分",
       "access_en": "1 min walk from Hatagaya Station (Keio New Line, North Exit)",
-      "hours_en": "Varies by event (evening shows often open 18:00; all-nighters 23:00–05:00)"
+      "hours_en": "Varies by event (evening shows often open 18:00; all-nighters 23:00–05:00)",
+      "address_en": "B1F-102, Hatagaya KODA Building, 2-8-15 Hatagaya, Shibuya-ku, Tokyo",
+      "charge_en": "Varies by event (free to around ¥3,300 + 1 drink)"
     },
     {
       "ID": "vent",
@@ -368,7 +387,9 @@
       "HOURS": "主に金土 23:00〜翌5:30（イベントにより異なる）",
       "CHARGE": "イベントにより異なる（概ね ¥2,000〜4,000）",
       "name_kana": "ヴェント",
-      "hours_en": "Mainly Fri & Sat 23:00–05:30 (varies by event)"
+      "hours_en": "Mainly Fri & Sat 23:00–05:30 (varies by event)",
+      "address_en": "B1F, Festa Omotesando Building, 3-18-19 Minami-Aoyama, Minato-ku, Tokyo",
+      "charge_en": "Varies by event (roughly ¥2,000–4,000)"
     },
     {
       "ID": "circus-osaka",
@@ -392,7 +413,9 @@
       "CHARGE": "イベントにより異なる",
       "FEATURES": "id-required",
       "name_kana": "サーカス大阪",
-      "hours_en": "Varies by event (typically Thu/Sun from 22:00; Fri/Sat 23:00–around 05:00)"
+      "hours_en": "Varies by event (typically Thu/Sun from 22:00; Fri/Sat 23:00–around 05:00)",
+      "address_en": "2F, Nakanishi Building, 1-8-16 Nishishinsaibashi, Chuo-ku, Osaka",
+      "charge_en": "Varies by event"
     },
     {
       "ID": "club-joule",
@@ -417,7 +440,8 @@
       "name_kana": "クラブジュール",
       "access": "Osaka Metro四つ橋線四ツ橋駅から徒歩5分、御堂筋線心斎橋駅から徒歩6分",
       "access_en": "5 min walk from Yotsubashi Station (Osaka Metro Yotsubashi Line); 6 min from Shinsaibashi Station (Osaka Metro Midosuji Line)",
-      "hours_en": "Varies by event (usually from 22:00)"
+      "hours_en": "Varies by event (usually from 22:00)",
+      "address_en": "2F–4F, 2-11-7 Nishishinsaibashi, Chuo-ku, Osaka"
     },
     {
       "ID": "compufunk",
@@ -440,7 +464,8 @@
       "HOURS": "ショップ 15:00–23:00（日曜は21:00まで）、月曜定休／パーティーは概ね 23:00〜（イベントにより異なる）",
       "FEATURES": "vinyl",
       "name_kana": "コンピューファンク",
-      "hours_en": "Shop 15:00–23:00 (Sun until 21:00), closed Mondays; parties usually from 23:00 (varies by event)"
+      "hours_en": "Shop 15:00–23:00 (Sun until 21:00), closed Mondays; parties usually from 23:00 (varies by event)",
+      "address_en": "2F, GROW Kitahama Building (Kitahama Building No. 2), 1-29 Kitahama-Higashi, Chuo-ku, Osaka"
     },
     {
       "ID": "noon",
@@ -465,7 +490,8 @@
       "name_kana": "ヌーン",
       "access": "大阪メトロ谷町線中崎町駅から徒歩6分、梅田駅から徒歩12分",
       "access_en": "6 min walk from Nakazakicho Station (Osaka Metro Tanimachi Line); 12 min from Umeda Station",
-      "hours_en": "Varies by event (e.g. Fri 21:00–04:30)"
+      "hours_en": "Varies by event (e.g. Fri 21:00–04:30)",
+      "address_en": "Under the JR Kyoto Line overpass, 3-3-8 Nakazaki-Nishi, Kita-ku, Osaka"
     },
     {
       "ID": "triangle",
@@ -487,7 +513,8 @@
       "DESC_EN": "TRIANGLE occupies the third to fifth floors of a building facing Triangle Park in Amerikamura. Its three floors can run different sounds side by side, from hard techno and bass music to more experimental electronics. Regular parties by local crews sit alongside touring international guests, making it one of Minami's busiest nightlife hubs.",
       "HOURS": "イベントにより異なる（深夜帯は概ね 23:00〜翌6:00）",
       "name_kana": "トライアングル",
-      "hours_en": "Varies by event (late-night events typically 23:00–06:00)"
+      "hours_en": "Varies by event (late-night events typically 23:00–06:00)",
+      "address_en": "3F–5F, Ribia, 2-18-5 Nishishinsaibashi, Chuo-ku, Osaka"
     },
     {
       "ID": "sunhall",
@@ -511,7 +538,8 @@
       "name_kana": "サンホール",
       "access": "地下鉄四ツ橋駅5番出口から徒歩約3分、心斎橋駅7番出口から徒歩約5分",
       "access_en": "About 3 min walk from Yotsubashi Station (Exit 5); about 5 min from Shinsaibashi Station (Exit 7)",
-      "hours_en": "Varies by event"
+      "hours_en": "Varies by event",
+      "address_en": "B2, Big Step South, 2-9-28 Nishishinsaibashi, Chuo-ku, Osaka"
     },
     {
       "ID": "club-metro",
@@ -537,7 +565,9 @@
       "name_kana": "クラブメトロ",
       "access": "京阪神宮丸太町駅2番出口直結",
       "access_en": "Directly connected to Exit 2 of Jingu-Marutamachi Station (Keihan Line)",
-      "hours_en": "Varies by event (club nights usually open at 22:00)"
+      "hours_en": "Varies by event (club nights usually open at 22:00)",
+      "address_en": "B1F, Ebisu Building, 82 Shimotsutsumi-cho, Kawabata-Marutamachi-sagaru, Sakyo-ku, Kyoto",
+      "charge_en": "Varies by event (plus a separate 1-drink charge)"
     }
   ]
 }

@@ -1,7 +1,7 @@
 # TECHNO JAPAN
 
 > 日本のテクノ / ハウスの独立メディア。フェスティバル93件・
-> アーティスト160名・会場22件・記事29本を日英で掲載し、
+> アーティスト160名・会場22件・記事30本を日英で掲載し、
 > 開催日・場所・出演者を構造化データ（schema.org）付きで公開している。
 
 ## 今後の開催予定（9件）
@@ -26,6 +26,7 @@
 
 ## 最新記事
 
+- 2026-12-04: [rural 2027 | Djrumが帰還、Jane FitzやStanislav Tolkachevら第一弾11組を発表](https://techno-japan.media/articles/rural-2027-lineup.html) — 2027年7月16日から19日まで福島・沼尻高原で開催されるrural 2027が、第一弾ラインナップ11組を発表。2019年に続いて再び出演するDjrum、Jane Fitz、Stanislav Tolkachevらが名を連ねる。 / [EN](https://techno-japan.media/en/articles/rural-2027-lineup.html)
 - 2026-12-01: [Rainbow Disco Club 2027 | Carl Craig、Mad Professorら11組を追加し全22組のフルラインナップ発表](https://techno-japan.media/articles/rdc-2027-lineup.html) — 東伊豆で18年目を迎えるRainbow Disco Clubが2027年のフルラインナップと日割りを発表。Carl Craig、Mad Professorを含む11組が追加され、出演者は全22組となった。 / [EN](https://techno-japan.media/en/articles/rdc-2027-lineup.html)
 - 2026-12-01: [ニッパチ祭 | 創建1300年を目前にした神田明神で、初の東京開催](https://techno-japan.media/articles/nippachi-2026-info.html) — 12月12日、神田明神の境内にある神田明神文化交流館で「ニッパチ祭」が初の東京開催。真鍋大度、明和電機、冥丁、民謡クルセイダーズら18組が3つのステージに出演し、一日限りの「ハレの日」をつくる。 / [EN](https://techno-japan.media/en/articles/nippachi-2026-info.html)
 - 2026-11-21: [DEI FEST | 法政大学の多摩キャンパスが、入場無料のテクノレイヴになる](https://techno-japan.media/articles/dei-fest-2026-info.html) — 11月27日、法政大学多摩キャンパスでDEI FEST 2026が開催される。学生と若手クリエイターが運営する入場無料の非営利フリーレイヴで、RISA TANIGUCHI、Herbalistekら4組が出演する。 / [EN](https://techno-japan.media/en/articles/dei-fest-2026-info.html)
@@ -45,7 +46,6 @@
 - 2026-09-24: [Odyssey | 宮崎・標高1,000mの森と天文台に、九州の50組が集うローカルレイヴ](https://techno-japan.media/articles/odyssey-2026-info.html) — 標高1,000mの森と天文台をまるごと使い、九州の50組超が集う3日間。10年の物語の第2章となる今年のテーマはRE:ROOTS、熊本地震の復興支援と結びつく。銀河村での開催は今年が最後、森と星空のフロアを行き来しながら山で朝を迎える。 / [EN](https://techno-japan.media/en/articles/odyssey-2026-info.html)
 - 2026-09-21: [Synapse Festival | 福岡・海の中道で初の3日間開催へ](https://techno-japan.media/articles/synapse-2026-info.html) — 10月2日からの3日間、福岡・海の中道海浜公園のなかにある泊まれる公園で、Synapse Festivalが会場を移して初の3日間開催を迎える。閉園後の国営公園に立つ3つのステージにGE-OLOGYやIdjut Boysら40組が集い、サウナや焚き火、朝焼けまでが一続きの時間として設計される。 / [EN](https://techno-japan.media/en/articles/synapse-2026-info.html)
 - 2026-09-14: [御月民 OTSUKIMI 2026 | 満月の夜に始まる、北アルプスの麓の3日間](https://techno-japan.media/articles/otsukimi-2026-info.html) — 中秋の名月に合わせて開かれる野外フェスティバルが、7年目を迎え新潟・糸魚川の池のほとりへ。EfdeminやAnthony Linell、.VRILら国内外16組が、北アルプスの麓の芝生で満月の夜から3日間をつないでいく。 / [EN](https://techno-japan.media/en/articles/otsukimi-2026-info.html)
-- 2026-09-13: [Shi Fu Miz | 香港の谷で16時間踊り続ける都市型フェスティバルが10周年アニバーサリー](https://techno-japan.media/articles/shifumiz-2026-info.html) — 香港の摩天楼から車で10分、ライチの森に囲まれた元朗の谷で、正午から翌朝4時まで16時間踊り続ける。10周年を迎えるShi Fu Miz Festivalに、Chez DamierやDr. Rubinsteinらパイオニアとアジア各都市のコレクティブが集結する。 / [EN](https://techno-japan.media/en/articles/shifumiz-2026-info.html)
 
 ## 機械可読データ
 
