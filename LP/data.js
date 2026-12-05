@@ -1118,8 +1118,10 @@ const ARTISTS = [
     city: "TOKYO",
     country: "JAPAN",
     genre: "HOUSE",
+    image: "images/artists/yellowuhuru.webp",
     bio: "DJ／プロデューサー。パーティー兼レーベルFLATTOPを主宰し、ハウスを根底に置きながら電子音と生音を有機的に混ぜる。FLATTOPは2025年1月、渋谷WWWで10周年を迎えた。2024年6月にはSHIBUYA CLUB QUATTROで、バンドthe hatchとのオールナイト「NAKED ORANGE」を開いた。",
     bio_en: "DJ and producer, and the founder of FLATTOP, a party and label that marked its tenth anniversary at WWW in Shibuya in January 2025. House sits at the core, blended organically with electronics and live, acoustic sound. In June 2024 YELLOWUHURU teamed up with the band the hatch for NAKED ORANGE, an all-nighter at Shibuya CLUB QUATTRO.",
+    name_en: "YELLOWUHURU",
     links: {
       instagram: "https://www.instagram.com/yellowuhuru/",
       soundcloud: "https://soundcloud.com/yellowuhuru",
@@ -2250,7 +2252,7 @@ const ARTISTS = [
     genre: "AMBIENT · EXPERIMENTAL · ELECTRONIC",
     image: "images/artists/meitei.webp",
     bio: "冥丁。広島・尾道出身、京都を拠点とするアーティスト。言葉にしがたい日本の情緒を「失日本」と名付け、それを主題に作品をつくる。『怪談』『小町』『古風』（Part I〜III）からなる三部作を国内外のレーベルから発表してきた。寺院や歴史的建造物での公演も行い、近作『瑪瑙』の発表に合わせて京都・清水寺で奉納演奏を行った。",
-    bio_en: "Meitei is an artist from Onomichi in Hiroshima, now based in Kyoto. The work centers on a feeling about Japan that is hard to put into words, which Meitei calls \"Lost Japanese Mood\" (失日本). The trilogy of Kwaidan, Komachi and Kofū (Parts I to III) came out on labels in Japan and abroad. Meitei also performs in temples and historic buildings, and marked the release of the recent work Menō with a dedicatory performance at Kiyomizu-dera in Kyoto.",
+    bio_en: "Meitei is an artist from Onomichi in Hiroshima, now based in Kyoto. The work centers on a feeling about Japan that is hard to put into words, which Meitei calls \"Lost Japanese Mood\" (失日本). The trilogy of Kwaidan, Komachi and Kofū (Parts I to III) came out on labels in Japan and abroad. Meitei also performs in temples and historic buildings, and marked the release of the recent work AGATE with a dedicatory performance at Kiyomizu-dera in Kyoto.",
     name_en: "MEITEI",
     links: {
       instagram: "https://www.instagram.com/meitei.japan/",
@@ -3222,8 +3224,12 @@ const FESTIVALS = [
     city: "Hokkaido",
     country: "JP",
     genre: ["TECHNO", "HOUSE", "LIVE"],
-    desc: "HALOLA CAMPは、北海道の大自然を舞台に、電子音楽を愛する人々が集うアットホームな野外イベントだ。ハウスからテクノまで幅広くカバーする、丁寧にキュレーションされたラインナップを通して、コミュニティとのつながりを大切にしているのが特徴である。日本最北の地を背景に繰り広げられるこのフェスは、都市型フェスティバルとは一線を画す、より内省的なオルタナティブとして存在感を放っている。",
-    desc_en: "HALOLA CAMP brings together electronic music enthusiasts in Hokkaido's natural landscape for an intimate outdoor gathering. The festival emphasizes community and connection through carefully curated lineups that span house and techno territories. Set against the backdrop of Japan's northernmost island, it offers a more contemplative alternative to urban festival experiences.",
+    desc: "北海道勇払郡むかわ町の山林「ハロラの森」で毎年6月に開催される野外音楽フェスティバル。主催および音響を手掛けるHALOLA SOUNDらが山を切り開き、手作りで会場を整備しているのが特徴だ。道内外から集まるアーティストによるDJやライブ演奏を中心に、ファイヤーパフォーマンス、VJ、空間デコレーション、地元飲食店などによるフードやドリンクの出店も展開。テント泊が可能で、大自然と音楽が一体となる空間を提供している。",
+    desc_en: "An open-air music festival held every June in \"Halola no Mori,\" a stretch of mountain forest in Mukawa, Yufutsu District, Hokkaido. What sets it apart is that HALOLA SOUND, who both organize the event and handle the sound system, cleared the mountainside themselves and continue to build out the site by hand. Centered on DJ sets and live performances by artists from across Hokkaido and beyond, the festival also features fire performances, VJs, spatial decoration, and food and drink stalls run by local businesses. Camping is permitted, offering a space where wild nature and music become one.",
+    name_en: "HALOLA CAMP",
+    editions: [
+      { year: 2026, editionKey: "2026", date: "2026-06-27/2026-06-28", lineup: [] },
+    ],
   },
   {
     id: "nu-festival",
