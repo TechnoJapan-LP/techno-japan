@@ -86,11 +86,15 @@ for (const name of DATASETS) {
 
 const missing = [];
 for (const [name, fields] of Object.entries(REQUIRED)) {
-  data[name].forEach((row, index) => fields.forEach((field) => {
-    if (hasValue(row[field]) && !hasValue(hub[name][index][field])) {
+  (expectedHub[name] || []).forEach((row, index) => {
+    const hubRow = hub[name].find((candidate) => candidate.id === row.id);
+    if (!hubRow) fail(`${name}[${index}] ${row.id}: data-hub.js に対応する id がありません`);
+    fields.forEach((field) => {
+      if (hasValue(row[field]) && !hasValue(hubRow[field])) {
       missing.push(`${name}[${index}] ${row.id}: ${field}`);
-    }
-  }));
+      }
+    });
+  });
 }
 if (missing.length) fail(`保持項目が欠落しています:\n${missing.join('\n')}`);
 console.log('✅ 保持項目: data.js に値がある項目は欠落なし');
