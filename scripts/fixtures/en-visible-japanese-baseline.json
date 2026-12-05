@@ -46,6 +46,7 @@
   "articles/rdc-2027-lineup.html": [],
   "articles/rebirth-2026-info.html": [],
   "articles/resonance-2026-info.html": [],
+  "articles/rural-2027-lineup.html": [],
   "articles/sawagi-festival-2026-info.html": [
     "DECO / ART comes from six crews: Bivouac, Bubble Art Onchi, HEAVEN HUG DESIGN, R領域, SAMAYA DESIGN and STONE63. VJ / LIGHTING is handled by four: comboy, DOT TV, idealsolution and sarunotuku."
   ],
@@ -59,9 +60,7 @@
   ],
   "articles/transcendence-2025-report.html": [],
   "articles/treak-2026-info.html": [],
-  "artists.html": [
-    "Seoul-based DJ Kugel is a resident at the club Nyapi, where Kugel also runs the bimonthly party Weird Circle. Originally from Busan, Kugel moved to Berlin as a student, and nights at the club Sameheads opened the door to kosmische music and psychedelia: intricate synth work, slow and heavy syncopation, and emotion found in the spaces between repetition. Rather than sitting inside a genre, each set is built to connect Kugel's own feelings with the dancers in the room. Kugel has played clubs across Asia, including Mitsuki (Japan), Zodiac (Indonesia) and 宀 (Hong Kong), as well as Rainbow Disco Club and The Air House Festival, and in 2025 joined DJ Nobu's Future Terror as a resident."
-  ],
+  "artists.html": [],
   "artists/acid-pauli.html": [],
   "artists/adhemar.html": [],
   "artists/akie.html": [],
@@ -333,80 +332,28 @@
   "news.html": [],
   "submit.html": [],
   "venues.html": [],
-  "venues/bonobo.html": [
-    "東京都渋谷区神宮前2-23-4"
-  ],
-  "venues/circus-osaka.html": [
-    "イベントにより異なる",
-    "大阪府大阪市中央区西心斎橋1-8-16 中西ビル2F"
-  ],
-  "venues/circus-tokyo.html": [
-    "東京都渋谷区渋谷3-26-16 第5叶ビル 1F・B1F"
-  ],
-  "venues/club-joule.html": [
-    "大阪府大阪市中央区西心斎橋2-11-7 南炭屋町ビル2F〜4F"
-  ],
-  "venues/club-metro.html": [
-    "イベントにより異なる（別途1ドリンク代が必要）",
-    "京都府京都市左京区川端丸太町下ル下堤町82 恵美須ビルB1F"
-  ],
-  "venues/clubasia.html": [
-    "東京都渋谷区円山町1-8"
-  ],
-  "venues/compufunk.html": [
-    "大阪府大阪市中央区北浜東1-29 GROW北浜ビル（北浜ビル2号館）2F"
-  ],
-  "venues/forestlimit.html": [
-    "イベントにより異なる（無料〜¥3,300＋1ドリンク程度）",
-    "東京都渋谷区幡ヶ谷2-8-15 幡ヶ谷KODAビルB1F 102"
-  ],
-  "venues/liquidroom.html": [
-    "東京都渋谷区東3-16-6"
-  ],
-  "venues/mitsuki.html": [
-    "イベントにより異なる",
-    "東京都渋谷区道玄坂1-22-12 長島第一ビルB1F"
-  ],
-  "venues/noon.html": [
-    "大阪府大阪市北区中崎西3-3-8 JR京都線高架下"
-  ],
-  "venues/o-east.html": [
-    "東京都渋谷区道玄坂2-14-8 O-EASTビル2F"
-  ],
-  "venues/oath.html": [
-    "イベントにより異なる（概ね ¥1,000〜1,500）",
-    "東京都渋谷区道玄坂1-6-5 B1F"
-  ],
-  "venues/saloon.html": [
-    "イベントにより異なる（概ね ¥1,500〜4,500）",
-    "東京都渋谷区恵比寿西1-34-17 Za HOUSEビルB3F"
-  ],
-  "venues/solfa.html": [
-    "イベントにより異なる（例：¥2,000〜4,500＋1ドリンク）",
-    "東京都目黒区青葉台1-20-5 oak build B1F"
-  ],
-  "venues/sunhall.html": [
-    "大阪府大阪市中央区西心斎橋2-9-28 ビッグステップサウスB2"
-  ],
-  "venues/the-room.html": [
-    "東京都渋谷区桜丘町15-19 第八東都ビルB1F"
-  ],
-  "venues/triangle.html": [
-    "大阪府大阪市中央区西心斎橋2-18-5 Ribia 3F〜5F"
-  ],
-  "venues/unit.html": [
-    "東京都渋谷区恵比寿西1-34-17 Za HOUSEビルB2F"
-  ],
-  "venues/vent.html": [
-    "イベントにより異なる（概ね ¥2,000〜4,000）",
-    "東京都港区南青山3-18-19 フェスタ表参道ビルB1F"
-  ],
-  "venues/womb.html": [
-    "東京都渋谷区円山町2-16"
-  ],
-  "venues/www.html": [
-    "東京都渋谷区宇田川町13-17 ライズビルB1F"
-  ],
+  "venues/bonobo.html": [],
+  "venues/circus-osaka.html": [],
+  "venues/circus-tokyo.html": [],
+  "venues/club-joule.html": [],
+  "venues/club-metro.html": [],
+  "venues/clubasia.html": [],
+  "venues/compufunk.html": [],
+  "venues/forestlimit.html": [],
+  "venues/liquidroom.html": [],
+  "venues/mitsuki.html": [],
+  "venues/noon.html": [],
+  "venues/o-east.html": [],
+  "venues/oath.html": [],
+  "venues/saloon.html": [],
+  "venues/solfa.html": [],
+  "venues/sunhall.html": [],
+  "venues/the-room.html": [],
+  "venues/triangle.html": [],
+  "venues/unit.html": [],
+  "venues/vent.html": [],
+  "venues/womb.html": [],
+  "venues/www.html": [],
   "writers.html": [],
   "writers/masafumi-take.html": []
 }
