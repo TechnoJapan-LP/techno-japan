@@ -1,0 +1,10 @@
+{
+  "formId": "1FAIpQLSd2UQjJrUfad2MFvx-EMJglCblZfb9Sg7Tbyh7GvgCFkTVuMw",
+  "action": "https://docs.google.com/forms/d/e/1FAIpQLSd2UQjJrUfad2MFvx-EMJglCblZfb9Sg7Tbyh7GvgCFkTVuMw/formResponse",
+  "questions": [
+    { "entry": "entry.532442708", "type": "short_text", "required": true, "title": "名前" },
+    { "entry": "entry.843186385", "type": "email", "required": true, "title": "メールアドレス" },
+    { "entry": "entry.697421613", "type": "short_text", "required": false, "title": "SNS アカウント" },
+    { "entry": "entry.795798546", "type": "paragraph", "required": false, "title": "過去の執筆記事" }
+  ]
+}

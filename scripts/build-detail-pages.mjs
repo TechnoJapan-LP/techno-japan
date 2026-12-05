@@ -87,6 +87,7 @@ const DATA_HUB_VERSION = 11;
 const SEARCH_JS_VERSION = 11;
 const LANG_TOGGLE_VERSION = 4;
 const SUBMIT_FORM_VERSION = 4;
+const WRITER_FORM_VERSION = 1;
 const MAGAZINE_JS_VERSION = 8;   // 2026-10-28 preferred source link in newsletter blocks
 const FAVORITES_JS_VERSION = 5;
 const MAP_TILES_JS_VERSION = 2;
@@ -1062,6 +1063,7 @@ const PERMISSIONS_POLICY = 'geolocation=(), microphone=(), camera=(), interest-c
 
 const CSP = `default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' https:; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://stats.g.doubleclick.net; frame-src 'self' https://www.google.com https://www.youtube.com https://www.youtube-nocookie.com; form-action 'self' https://formsubmit.co https://buttondown.com; base-uri 'self'; object-src 'none'; upgrade-insecure-requests`;
 const APPLY_CSP = CSP.replace("connect-src 'self'", "connect-src 'self' https://docs.google.com https://formsubmit.co");
+const WRITER_CSP = APPLY_CSP.replace("form-action 'self' https://formsubmit.co", "form-action 'self' https://docs.google.com https://formsubmit.co");
 
 const FONT_HEAD = `<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1219,7 +1221,8 @@ function normalizeStaticChrome(fileName, lang) {
   next = next.replace(/href="(?:\.\/|\/)?common\.css\?v=\d+"/g, `href="/common.css?v=${COMMON_CSS_VERSION}"`)
     .replace(/(?:src|href)="(?:\.\/)?common\.js\?v=\d+"/g, (m) => m.replace(/"[^"/]*common\.js/, `"/common.js`).replace(/\?v=\d+/, `?v=${COMMON_JS_VERSION}`))
     .replace(/src="(?:\.\/|\/)?magazine\.js\?v=\d+"/g, `src="/magazine.js?v=${MAGAZINE_JS_VERSION}"`)
-    .replace(/src="(?:\.\/|\/)?submit-form\.js\?v=\d+"/g, `src="/submit-form.js?v=${SUBMIT_FORM_VERSION}"`);
+    .replace(/src="(?:\.\/|\/)?submit-form\.js\?v=\d+"/g, `src="/submit-form.js?v=${SUBMIT_FORM_VERSION}"`)
+    .replace(/src="(?:\.\/|\/)?writer-form\.js\?v=\d+"/g, `src="/writer-form.js?v=${WRITER_FORM_VERSION}"`);
   next = next.replace(/((?:src|href)=")(?!\/|https?:|#|data:)([^"\s]+\.(?:js|css)(?:\?v=\d+)?)(")/g, '$1/$2$3');
   // 旧版の累積分も含め、手書きページの連続空行は最大2行に揃える。
   next = next.replace(/(?:\r?\n[ \t]*){3,}/g, '\n\n');
@@ -3840,6 +3843,7 @@ const EN_PAGE_TEXT = {
   ],
   'writers.html': [
     ['応募を受け付けました。編集部から連絡します。', "Thanks — we've received your application. The editors will be in touch."],
+    ['送信できませんでした。入力内容を確認してください。', 'We could not send your application. Please check your entries.'],
     ['TECHNO JAPAN の<wbr>ライター募集', 'Write for TECHNO JAPAN'],
     ['日本のアンダーグラウンドなダンスミュージックの現場を、現場にいる人の目で書き残したいと考えています。', "We want to document Japan's underground dance music scene through the eyes of the people who are actually there."],
     ['レポート、インタビュー、ガイド、短報を募集しています。', "We're looking for reports, interviews, guides and short news pieces."],
@@ -4122,7 +4126,7 @@ function fixJaHub(fileName) {
   }
 
   s = s.replace(/<html lang="[^"]*"/, '<html lang="ja"');
-  s = s.replace(/(<meta http-equiv="Content-Security-Policy" content=")[^"]*/, `$1${fileName === 'submit.html' ? APPLY_CSP : CSP}`);
+  s = s.replace(/(<meta http-equiv="Content-Security-Policy" content=")[^"]*/, `$1${fileName === 'submit.html' ? APPLY_CSP : fileName === 'writers.html' ? WRITER_CSP : CSP}`);
 
   if ((fileName === 'submit.html' || fileName === 'writers.html') && !s.includes("G-4MHCNR7D26")) {
     s = s.replace('</head>', `${STATIC_GA}\n</head>`);

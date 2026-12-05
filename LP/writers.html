@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' https:; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://stats.g.doubleclick.net; frame-src 'self' https://www.google.com https://www.youtube.com https://www.youtube-nocookie.com; form-action 'self' https://formsubmit.co https://buttondown.com; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' https:; connect-src 'self' https://docs.google.com https://formsubmit.co https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://stats.g.doubleclick.net; frame-src 'self' https://www.google.com https://www.youtube.com https://www.youtube-nocookie.com; form-action 'self' https://docs.google.com https://formsubmit.co https://buttondown.com; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="icon" href="/favicon.ico?v=2" sizes="32x32">
@@ -197,15 +197,13 @@ body{overflow-x:hidden}
       </div>
       <div class="writer-sec">
         <div id="sent-notice" class="notice" hidden>応募を受け付けました。編集部から連絡します。</div>
-        <form class="writer-form" action="https://formsubmit.co/press@techno-japan.media" method="POST">
-          <div class="writer-field"><label for="name">NAME</label><input id="name" type="text" name="name" required></div>
-          <div class="writer-field"><label for="email">EMAIL</label><input id="email" type="email" name="email" required></div>
-          <div class="writer-field full"><label for="articles">過去の執筆記事</label><textarea id="articles" name="articles" rows="3" placeholder="URL を改行で。無ければ空欄で構いません"></textarea></div>
-          <div class="writer-field full"><label for="sns">SNS アカウント</label><input id="sns" type="text" name="sns" placeholder="Instagram / X / Threads など"></div>
-          <input type="text" name="_honey" tabindex="-1" autocomplete="off" class="tj-honeypot" aria-hidden="true">
-          <input type="hidden" name="_subject" value="TECHNO JAPAN — Writer application">
-          <input type="hidden" name="_captcha" value="true">
-          <input type="hidden" name="_next" value="https://techno-japan.media/writers.html?sent=1">
+        <div id="writer-error" class="notice" hidden>送信できませんでした。入力内容を確認してください。</div>
+        <form class="writer-form" action="https://docs.google.com/forms/d/e/1FAIpQLSd2UQjJrUfad2MFvx-EMJglCblZfb9Sg7Tbyh7GvgCFkTVuMw/formResponse" method="POST">
+          <div class="writer-field"><label for="name">NAME</label><input id="name" type="text" name="entry.532442708" required></div>
+          <div class="writer-field"><label for="email">EMAIL</label><input id="email" type="email" name="entry.843186385" required></div>
+          <div class="writer-field full"><label for="articles">過去の執筆記事</label><textarea id="articles" name="entry.795798546" rows="3" placeholder="URL を改行で。無ければ空欄で構いません"></textarea></div>
+          <div class="writer-field full"><label for="sns">SNS アカウント</label><input id="sns" type="text" name="entry.697421613" placeholder="Instagram / X / Threads など"></div>
+          <input type="text" name="tj-honeypot" tabindex="-1" autocomplete="off" class="tj-honeypot" aria-hidden="true">
           <button type="submit" class="btn writer-submit">APPLY</button>
         </form>
       </div>
@@ -239,6 +237,7 @@ body{overflow-x:hidden}
 <script src="/localize.js?v=16"></script>
 <script src="/data-hub.js?v=11"></script>
 <script src="/search.js?v=11" defer></script>
+<script src="/writer-form.js?v=1" defer></script>
 <script>
   (() => {
     const authors = new Map();
