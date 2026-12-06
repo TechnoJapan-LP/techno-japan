@@ -17259,3 +17259,31 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 - **次の担当への注意・判断待ち**:
   - 会場の Features 行は、同一会場ならテンプレートのまま。新規時は出さない場合がある。
   - タブ切替など、ページの JS はプレビュー内では動かない（Overview は表示される）。
+
+## 2026-12-06 フェス情報の食い違い修正（本番データ）
+
+### 実施
+- ユーザー承認のうえ、本番シートを update_row で修正（全項目を読み、変更点だけ差し替えて送信→読み直しで照合）。
+  - EDITIONS 38行 hacha-mecha-2026: PREF Akita → Gunma（会場は群馬県桐生市・新川公園。FAQ に「…稲荷町1、Akitaです」と出ていた）。
+  - EDITIONS 17行 circus-2025 / 18行 circus-2026: ADDRESS「東京都江東区青海1丁目1（」→「東京都江東区青海1-1-16」（出典: circus-tokyo.jp/event/circus-odaiba-2026/）。
+  - EDITIONS 20行 colors-presents-soundcamp-2026 と FESTIVALS 13行: LOCATION Secret Location → Ishikari Bay New Port、LOCATION_JA 空 → 石狩湾新港（ユーザー確認「石狩湾新港でよい」。公式の告知は Claude 側で見つけられず）。
+- 直さなかったもの:
+  - circus 2026 の日付 9/22〜23 は維持。公式（CIRCUS TOKYO）は 9/22 のみ、9/23 は同会場の「CIRCUS × CIRCUS ODAIBA」で、Festival Life は 2DAYS と紹介。
+  - rural-2027（7/16〜19）は 11/26 巡回で high 確認済み。
+
+### コミット
+- このエントリを含むコミット
+
+### 検証
+- 読み直し差分: 5行とも変更項目のみ（FESTIVALS は lastEditedAt が自動更新）。他列の消失なし。
+- 本番ページへの反映は Publish Now 待ち（**実機未確認**）。
+
+### 変更したパターン
+- 本番 EDITIONS 4行・FESTIVALS 1行。コード変更なし。
+
+### 未確認の類似パターン
+- 開催日が過ぎても STATUS=announced の開催回が29件。表示は日付で「終了」判定（build-detail-pages.mjs の editionEnded）なので見た目の影響なし。未修正。
+- ADDRESS が括弧などで途中切れしている行の全件点検は未実施。
+
+### 次の担当への注意・判断待ち
+- ユーザーの Publish Now 後、hacha-mecha の FAQ と circus の住所、soundcamp の会場名が本番ページに出ているか確認する。
