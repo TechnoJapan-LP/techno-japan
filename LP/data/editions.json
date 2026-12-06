@@ -1,5 +1,5 @@
 {
-  "_generatedAt": "2026-12-05T19:15:12.241Z",
+  "_generatedAt": "2026-12-06T03:05:07.669Z",
   "count": 201,
   "items": [
     {
@@ -201,7 +201,7 @@
       "LOCATION": "Odaiba Outdoor Special Venue",
       "LOCATION_JA": "お台場青海地区P区画",
       "PREF": "Tokyo",
-      "ADDRESS": "東京都江東区青海1丁目1（",
+      "ADDRESS": "東京都江東区青海1-1-16",
       "LAT": "35.6258",
       "LNG": "139.7758",
       "FLYER": "images/festivals/circus-2025-flyer.jpg",
@@ -216,7 +216,7 @@
       "LOCATION": "Odaiba Outdoor Special Venue",
       "LOCATION_JA": "お台場青海地区P区画",
       "PREF": "Tokyo",
-      "ADDRESS": "東京都江東区青海1丁目1（",
+      "ADDRESS": "東京都江東区青海1-1-16",
       "LAT": "35.6258",
       "LNG": "139.7758",
       "STATUS": "announced"
@@ -241,7 +241,8 @@
       "EDITION": "2026",
       "DATE_START": "2026-09-20",
       "DATE_END": "2026-09-22",
-      "LOCATION": "Secret Location",
+      "LOCATION": "Ishikari Bay New Port",
+      "LOCATION_JA": "石狩湾新港",
       "PREF": "Hokkaido",
       "ADDRESS": "石狩市新港中央1丁目",
       "LAT": "43.1101",
@@ -335,15 +336,6 @@
       "LNG": "138.266241",
       "TICKETURL": "https://etsuetsu2026.peatix.com/",
       "FLYER": "images/festivals/etsuetsu-flyer.webp",
-      "STATUS": "finished"
-    },
-    {
-      "EDITION_ID": "euphoria-2025",
-      "FESTIVAL_ID": "euphoria",
-      "EDITION": "2025",
-      "DATE_START": "2025-07-11",
-      "DATE_END": "2025-07-12",
-      "PREF": "Tokyo",
       "STATUS": "finished"
     },
     {
@@ -481,7 +473,7 @@
       "DATE_END": "2026-08-08",
       "LOCATION": "Shinkawa Park",
       "LOCATION_JA": "新川公園",
-      "PREF": "Akita",
+      "PREF": "Gunma",
       "ADDRESS": "群馬県桐生市稲荷町1",
       "LAT": "36.4082",
       "LNG": "139.3331",
@@ -711,7 +703,10 @@
       "EDITION": "2025",
       "DATE_START": "2025-10-11",
       "DATE_END": "2025-10-12",
-      "PREF": "Tokyo",
+      "LOCATION": "LAND KNOT",
+      "LOCATION_JA": "LAND KNOT",
+      "PREF": "Kanagawa",
+      "ADDRESS": "神奈川県藤沢市葛原489-5",
       "STATUS": "finished"
     },
     {
@@ -2666,6 +2661,15 @@
       "LAT": "36.7919",
       "LNG": "138.7847",
       "STATUS": "finished"
+    },
+    {
+      "EDITION_ID": "euphoria-2025",
+      "FESTIVAL_ID": "euphoria",
+      "EDITION": "2025",
+      "DATE_START": "2025-07-11",
+      "DATE_END": "2025-07-12",
+      "PREF": "Tokyo",
+      "SYNTHESIZED": "1"
     }
   ]
 }

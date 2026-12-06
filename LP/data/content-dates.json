@@ -196,8 +196,8 @@
     "date": "2026-10-22"
   },
   "artist:feline": {
-    "hash": "e7c06f785ab9b7ea52c092cbee26012f60ecd2b01b56810c6dccb4de17cc7ddd",
-    "date": "2026-10-22"
+    "hash": "2a8900ab9031a4fb093d17d005acd793813b184faa6bed81b1f3d4968681ba18",
+    "date": "2026-12-06"
   },
   "artist:floating-points": {
     "hash": "aa94b1902f8718db40413f8e98364b5ffa0595e55f769754e724e8d89821c232",
@@ -340,8 +340,8 @@
     "date": "2026-11-19"
   },
   "artist:kohra": {
-    "hash": "1d10c407c37a45d8591037322cb3931dcd7d8d09e3c2893b61dab61bc5f08707",
-    "date": "2026-11-19"
+    "hash": "1b1c3e369ce9e48978fc3f3db1757fc9ba65b022d745a1d2be9be040451e99c1",
+    "date": "2026-12-06"
   },
   "artist:kotsu": {
     "hash": "1fee704c1154eb7d673b989cb5a11a9fd02e4fd4e91072e27e92389e1111b6cc",
@@ -364,8 +364,8 @@
     "date": "2026-11-19"
   },
   "artist:lady-shaka": {
-    "hash": "089a9e5e7a673ad1371c293fb1fb2a991c9247ab63675db477879fbb1dc3a96a",
-    "date": "2026-11-19"
+    "hash": "d712be4778c24cd49111a4488ca474c57026c84a9d84e63c6a52c328bf8feec4",
+    "date": "2026-12-06"
   },
   "artist:levolant": {
     "hash": "dd626dfa41695ff375c53f57bcf75c5bf48ed06053fb48f60b2c1adf12f128f9",
@@ -420,23 +420,23 @@
     "date": "2026-11-19"
   },
   "artist:nasthug": {
-    "hash": "8f18e940f205f51bfe9ee46387975215da410cc223de9b6ac995afbcaa2941bf",
-    "date": "2026-10-21"
+    "hash": "422590d3308ac8af548be063a12ed00e2abe909cf4554fd3ec2c218ce79895c0",
+    "date": "2026-12-06"
   },
   "artist:nc4k": {
     "hash": "6b6103288bcb2b03fb3578b0ff99cbf120f8c769564c3cd040c9bb49ee06e772",
     "date": "2026-10-22"
   },
   "artist:noco": {
-    "hash": "a0a69171b745929daf28c8eaf1f1320b8eb70f7aa8348febf6e60db03ec67fbf",
-    "date": "2026-10-22"
+    "hash": "f416501c7badfa007320130fa12e3c3af6d2b3b93ee76f8358f012c28a9ee0c3",
+    "date": "2026-12-06"
   },
   "artist:ntski": {
     "hash": "5e3296ca4b4cfed5de1eb1c06dae2c5781b0f4529610d4c27726649395fa595a",
     "date": "2026-12-05"
   },
   "artist:occa": {
-    "hash": "2cc134619e6e2206c9db11d359f2e36b9c3c6a503db71d68d930715b9db3da55",
+    "hash": "4a4254620f10b78e591290dad6f8204f498cb4ff95fb681e07283e14ff199688",
     "date": "2026-12-06"
   },
   "artist:ogazon": {
@@ -444,8 +444,8 @@
     "date": "2026-12-05"
   },
   "artist:okadada": {
-    "hash": "0e811369c51717d7ab3332acb38461de9f33abf615400a626c7226882b9f47f5",
-    "date": "2026-10-31"
+    "hash": "937ce3b4e2f557d3b7c5e4be863423f823312974bfefaa9445d9c8f1db2339f5",
+    "date": "2026-12-06"
   },
   "artist:olive-oil": {
     "hash": "e4ce117dfa5908f32a81fe7d23424efce1b276d3428f57959cc7981cf7a73ba4",
@@ -460,8 +460,8 @@
     "date": "2026-12-06"
   },
   "artist:paquita-gordon": {
-    "hash": "d8d985559066e87c6bdeb8e3a74392564e0522f2a1d60ebf090233ecd564e7e6",
-    "date": "2026-11-19"
+    "hash": "8fe525e1a2a126f00f3304426cd001e8b4a0859beca6599e742d25441cd7b36f",
+    "date": "2026-12-06"
   },
   "artist:peggy-gou": {
     "hash": "405e1e7defff1a6a403a96b900b18d0e30ff3958d7eaecc9d7dccdb00fbb1776",
@@ -476,8 +476,8 @@
     "date": "2026-11-19"
   },
   "artist:philipp-otterbach": {
-    "hash": "3ba221d4311199bcd7e125727371304c720988af03902a64df277b10356bd6ba",
-    "date": "2026-12-05"
+    "hash": "0885a7283b0a460bd343188fa3a60eff5d93fd0f3b2a4eb7828eeedb28805514",
+    "date": "2026-12-06"
   },
   "artist:pianeti-sintetici": {
     "hash": "50f3e63a3050108721dbd9ef760f596d8ec815fa01ac95ca433a455fc7db7325",
@@ -612,7 +612,7 @@
     "date": "2026-12-06"
   },
   "artist:yamarchy": {
-    "hash": "7a333ae6e1526f45ce44356ad2051988e983d706c20443b86e203c0ecae854d0",
+    "hash": "134a820f9a186c6ac6730d481001d09948ca0f9e3bb35cea0d75274b057966a5",
     "date": "2026-12-06"
   },
   "artist:yellowuhuru": {
@@ -692,11 +692,11 @@
     "date": "2026-10-21"
   },
   "festival:circus": {
-    "hash": "734b2282c95d507913d44df08ac35f3c7d7982f99854972c07de4cb5cb7126c4",
-    "date": "2026-10-20"
+    "hash": "d7963ed2dc435dd96a9e38b0ad687c2d5dbe9cc93f1535f4605b26398f63e474",
+    "date": "2026-12-06"
   },
   "festival:colors-presents-soundcamp": {
-    "hash": "7702221d82f76226526de1580515a6b893ccba6ae96bd6403c3b2bcb0a2b40a2",
+    "hash": "12a57b48432c607ad2896b65fa540bf80d286c35c43c23d387d21690f78855c7",
     "date": "2026-12-06"
   },
   "festival:delta-commit": {
@@ -736,8 +736,8 @@
     "date": "2026-11-26"
   },
   "festival:euphoria": {
-    "hash": "24545aa8365a20960a9db3379770ff9aa1be465f7730e8c5b6b7bc1a4d6011be",
-    "date": "2026-09-15"
+    "hash": "7c23008683206774c190eb546d510476ec505c31bbad82a15f4b5940718d6493",
+    "date": "2026-12-06"
   },
   "festival:fabulous": {
     "hash": "3f949f5dc136701876ee87fef738d7fcf8ffd4e4d3d4c902115bfcd3add2e020",
@@ -776,8 +776,8 @@
     "date": "2026-10-31"
   },
   "festival:hacha-mecha": {
-    "hash": "e9e49f4f6276266b376bea1518b4639ac96d86e1e38f4cd168ee0e3e94785cf9",
-    "date": "2026-09-15"
+    "hash": "0770cdb0cd6120850ee995939124497b284caa59efeeb6978426f44d0ccbb7bf",
+    "date": "2026-12-06"
   },
   "festival:halola-camp": {
     "hash": "a1c6da8688d246c240272c3dcd6211de9f3190e3b54f81d06348c89d92dc8821",
@@ -844,8 +844,8 @@
     "date": "2026-10-28"
   },
   "festival:music": {
-    "hash": "e98f1f77e8fc72a234f5df8fb1400db4f80e824063cf6786aa48e6302bf370a7",
-    "date": "2026-09-15"
+    "hash": "cb792c8953fed71b2bb12b53748cf2f555c6819057df35f9599f8e9b75e1c1e2",
+    "date": "2026-12-06"
   },
   "festival:mutek": {
     "hash": "ff3cff529794ff80dcf76183d30bcc0636e702b3fb0d66862c1a6699834d3723",

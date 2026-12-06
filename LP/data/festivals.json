@@ -1,5 +1,5 @@
 {
-  "_generatedAt": "2026-12-05T06:06:03.961Z",
+  "_generatedAt": "2026-12-06T03:05:07.669Z",
   "count": 93,
   "items": [
     {
@@ -277,7 +277,7 @@
       "TYPE": "festival",
       "NAME": "COLORS Presents SOUNDCAMP",
       "DATE": "2026-09-20/2026-09-22",
-      "LOCATION": "Secret Location",
+      "LOCATION": "Ishikari Bay New Port",
       "CITY": "Hokkaido",
       "ADDRESS": "石狩市新港中央1丁目",
       "LAT": "43.1101",
@@ -293,6 +293,7 @@
       "STATUS": "published",
       "metaDescription": "北海道の石狩湾新港で開かれる野外レイヴが、2026年に初の3日間開催へ。深夜から朝は音を止め、日常に近いリズムで過ごすことで育つ連帯感がフロアのグルーヴを押し上げる。FELINEやNOCOら道外4名と地元勢10名の計14名が出演し、音響設計はwool100wが担う。",
       "DESC_EN": "An open-air rave held at Ishikari Bay New Port in Hokkaido. Taking advantage of an extended holiday stretch, 2026 marks the first time the event runs across three full days. Its defining trait is that the sound deliberately stops for a stretch between late night and morning. The music doesn't run non-stop because the intention is for everyone on site to share the experience on a rhythm close to that of ordinary life — and that accumulation breeds the sense of living out the same story together. The solidarity that builds slowly over those hours eventually lifts the groove on the floor.\n\nFour artists travel in from outside the prefecture — FELINE, NOCO, Yamarchy and YOUFORGOT — joined by ten locals from Hokkaido including ECHO and KAZUYA PEE, fourteen in all carrying the three days from one to the next. Sound design is handled by wool100w. On a grass floor ringed by forest and open meadow, two nights will be crossed.",
+      "location_ja": "石狩湾新港",
       "COUNTRY": "JP",
       "name_ja": "サウンドキャンプ"
     },
@@ -1419,7 +1420,9 @@
       "ID": "music",
       "NAME": "＋music",
       "DATE": "2025-10-11/2025-10-12",
-      "CITY": "Tokyo",
+      "LOCATION": "LAND KNOT",
+      "CITY": "Kanagawa",
+      "ADDRESS": "神奈川県藤沢市葛原489-5",
       "GENRE": "TECHNO · HOUSE",
       "DESC": "+musicが、先進的な電子音楽を厳選したラインナップとともに東京に帰ってくる。同フェスティバルは、テクノからハウスに至る幅広いスペクトラムの中で、実績あるアーティストと新進気鋭のアーティストの双方を支持し続けており、日本のアンダーグラウンド・ダンスミュージック・コミュニティにとって重要な集いの場としての評価を確たるものにしている。",
       "DESC_EN": "＋music returns to Tokyo with its carefully curated lineup of forward-thinking electronic music. The festival continues to champion both established and emerging artists across the techno and house spectrum, maintaining its reputation as a key gathering point for Japan's underground dance community.",
