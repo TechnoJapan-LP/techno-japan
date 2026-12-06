@@ -17312,3 +17312,27 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 ### 次の担当への注意・判断待ち
 - 次の Publish 後に EN 記事の SOUL BEAT ASIA 表示を確認し、`node scripts/check_en_visible_japanese.mjs --update` で基準を縮める（3件減の見込み）。
 - `node scripts/audit_analytics.mjs --login` はユーザーのサインインが必要。
+
+## 2026-12-06 終了済み開催回の STATUS を finished に整理
+
+### 実施
+- 本番 EDITIONS のうち、終了日（DATE_END、無ければ DATE_START）が 2026-12-06 より前で STATUS が announced / published の43行を finished に変更（update_row、全列＋status、1本ずつ逐次）。
+  - うち published の15行は EDITIONS の規約（announced / on-sale / soldout / finished / cancelled、DATA_SCHEMA）外の値だった。CMS の Status 選択肢に無いため、CMS で開くと announced 表示になり保存時に書き換わる状態だった。
+  - ローカル data の labyrinth-2025 はシートでは既に finished（対象外）。
+- 影響確認: 終了表示は日付でも判定（build-detail-pages.mjs editionEnded）、finished を条件にする処理は他に無し。
+
+### コミット
+- このエントリを含むコミット
+
+### 検証
+- 読み直し: 43行すべて、変わった列は status のみ・値は finished。総行数231で不変。
+- 本番反映は次の Publish 待ち（**実機未確認**。見た目の変化は無い想定）。
+
+### 変更したパターン
+- 本番 EDITIONS 43行の STATUS。コード変更なし。
+
+### 未確認の類似パターン
+- 今後終わる開催回は手動のまま（自動で finished にする仕組みは無い）。表示は日付判定なので実害なし。
+
+### 次の担当への注意・判断待ち
+- 未 Publish: 本件と ARTICLES japan-festival-2026-november の body_en（SOUL BEAT ASIA）。Publish 後に EN 記事の表示確認と `check_en_visible_japanese.mjs --update` で基準縮小。
