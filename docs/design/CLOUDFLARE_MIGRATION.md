@@ -121,3 +121,8 @@ Worker は静的アセットの miss のときだけ動き、`/` や `/en/` に�
 - SSL/TLS は Automatic（Full）。Universal 証明書は Active（2027-02-28）。オリジン（GitHub）には Worker が届かせないので実質無関係。
 - 未解決: HTML に ETag が付かない（JS/CSS・画像には付く）。workers.dev でも同じなので Workers 静的配信側の挙動とみられる。HTML は毎回取り直し（TOP で約27KB）。
 - 戻し方: DNS の A 4件と www を DNS only に戻す（数秒）。GitHub Pages は段階5まで並行で更新継続。
+
+## 配信順序の入れ替え（2026-12-06）
+- Publish pipeline で `Deploy to GitHub Pages` が一時エラー（Deployment failed, try again later）で失敗し、後ろの Cloudflare 配信が skipped になって本番が更新されなかった（手動再実行で復旧）。
+- `publish-pipeline.yml` / `deploy-pages.yml` を「Cloudflare（本番・失敗したらジョブ失敗・トークン未登録もエラー）→ GitHub Pages（continue-on-error、失敗時は警告とサマリー）」の順に変更。`_headers` は Cloudflare 配信後に消し、Pages の成果物には入れない（従来どおり）。
+- 段階5で GitHub Pages の手順を外すときは、Pages の3ステップ（Setup / Upload / Deploy）と警告ステップを消す。

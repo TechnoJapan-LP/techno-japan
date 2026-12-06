@@ -17336,3 +17336,29 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 
 ### 次の担当への注意・判断待ち
 - 未 Publish: 本件と ARTICLES japan-festival-2026-november の body_en（SOUL BEAT ASIA）。Publish 後に EN 記事の表示確認と `check_en_visible_japanese.mjs --update` で基準縮小。
+
+## 2026-12-06 本番配信（Cloudflare）を GitHub Pages より先に
+
+### 実施
+- 13:26 の Publish で `Deploy to GitHub Pages` が一時エラーになり、後ろの `Deploy to Cloudflare` が skipped（本番未更新）。手動で Publish pipeline を再実行して復旧した。
+- 再発防止: `.github/workflows/publish-pipeline.yml` と `deploy-pages.yml` の配信順を入れ替え（実装 Codex）。
+  - `Deploy to Cloudflare (production)`: Pages より先。continue-on-error なし、トークン未登録はエラー、配信後に `LP/_headers` を削除。
+  - `Deploy to GitHub Pages`: continue-on-error: true。失敗時は `Warn if GitHub Pages fallback deploy failed` が警告とジョブサマリーを出す。
+- docs/design/CLOUDFLARE_MIGRATION.md に経緯と段階5での外し方を追記。
+
+### コミット
+- このエントリを含むコミット
+
+### 検証
+- YAML 構文検査成功（actionlint はローカル未導入、CI の lint-actions に任せる）。2ファイルの差分が同一であることを diff で確認。
+- push 後の deploy-pages 実行と、手動 Publish pipeline 実行で、Cloudflare → Pages の順に両方 success になることを確認する（結果は下に追記）。
+
+### 変更したパターン
+- 本番配信ステップの順序と失敗時の扱い（2ワークフロー）。
+
+### 未確認の類似パターン
+- 他に配信するワークフロー: popular.yml は push のみで配信しない（確認済み・0件）。
+- Pages 失敗の模擬（意図的に失敗させる試験）は未実施。continue-on-error と if 条件は GitHub Actions の標準挙動。
+
+### 次の担当への注意・判断待ち
+- 段階5（12月中旬）で Pages 関連ステップを外す。
