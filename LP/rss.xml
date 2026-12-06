@@ -5,8 +5,8 @@
     <link>https://techno-japan.media</link>
     <description>Japan&apos;s underground techno and house music media platform.</description>
     <language>ja-JP</language>
-    <lastBuildDate>Sat, 05 Dec 2026 12:37:40 +0900</lastBuildDate>
-    <!-- items-hash: 1111aebd19fbb9d3f94314e1ede088952aa11d578186b764c644e79b36b75a29 -->
+    <lastBuildDate>Sun, 06 Dec 2026 13:32:43 +0900</lastBuildDate>
+    <!-- items-hash: 9a9fef53a8fb05638572dfbf64cf8b877ae64172f71692d3b44a70238ad5fd6c -->
     <atom:link href="https://techno-japan.media/rss.xml" rel="self" type="application/rss+xml"/>
     <item>
       <title>TAKARAJIMA</title>
@@ -14,7 +14,7 @@
       <guid isPermaLink="true">https://techno-japan.media/festivals/takarajima-beach-cleaning-party.html</guid>
       <pubDate>Sat, 28 Nov 2026 00:00:00 +0900</pubDate>
       <category>Festival</category>
-      <description>Okinawa — TAKARAJIMAは、沖縄の海岸線を舞台に環境保護活動とエレクトロニック・ミュージックのプログラミングを融合させたフェスティバルだ。ビーチクリーン活動とDJセットを一体化させ、海洋保全をテーマにしながらアンダーグラウンド・ダンス・ミュージックを紹介するというユニークなフォーマットを生み出している。参加者は複数日にわたるプログラムを通じて、生態系の再生と音楽の祭典の両方に関わることになる。</description>
+      <description>Okinawa — 石垣島のどこかで開かれるビーチクリーニング・パーティ。会場は公開されず、「Somewhere In Ishigaki」とだけ告げられる。参加者はビーチを掃除し、同じ砂浜で踊る。11月末の八重山の海を舞台に2日間続き、2025年に続いて2026年も開かれた。</description>
     </item>
     <item>
       <title>Resonance</title>
@@ -23,6 +23,14 @@
       <pubDate>Sun, 22 Nov 2026 00:00:00 +0900</pubDate>
       <category>Festival</category>
       <description>Saitama — Resonanceは、ラテン語の resonare（響き返す）に由来し、その語源の通り、外界から受けた刺激が内面へと響き、新たな調和を生み出すプロセスそのものを芸術として表現することを理念としています。クラブカルチャー、インスタレーションアート、そして神経科学を横断するこの試みは、イベントを単に「鑑賞するもの」から「知覚そのものの体験」へと拡張します。川口の工場地帯に突如出現する、3,000坪を有する自然豊かな大泉工場「OKS KAWAGUCHI CAMPUS」の開放的な空間の中で、音と身体が共鳴する特別な2日間をお届けします。</description>
+    </item>
+    <item>
+      <title>WORMHOLE</title>
+      <link>https://techno-japan.media/festivals/wormhole.html</link>
+      <guid isPermaLink="true">https://techno-japan.media/festivals/wormhole.html</guid>
+      <pubDate>Sat, 21 Nov 2026 00:00:00 +0900</pubDate>
+      <category>Festival</category>
+      <description>Mie — 三重を拠点に開かれてきたレイヴ。野外での開催はこれまで一度きりで、2024年10月26日から27日にかけて、亀山市安坂山町のX Adventuresで昼から翌日の昼まで24時間にわたって開かれた。出演はALTZ、YAMA、CMT、DJ KURI、APOLLO、HATTORIらのDJに、Shingo Suwa、Ramza、Sotaro Fujiwaraのライブを加えた14組。2026年は津市大門のdadaに場所を移し、「WORMHOLE 2026 indoor RAVE」として11月21日15時から翌22日15時まで開かれた。22日の朝6時からはアフターアワーズとして続いた。</description>
     </item>
     <item>
       <title>RAPTVANA</title>
@@ -38,7 +46,7 @@
       <guid isPermaLink="true">https://techno-japan.media/festivals/mutek.html</guid>
       <pubDate>Fri, 20 Nov 2026 00:00:00 +0900</pubDate>
       <category>Festival</category>
-      <description>Tokyo — MUTEK Tokyoは、モントリオール発の同フェスティバルが誇るオーディオビジュアル・パフォーマンスと電子音楽実験の融合を、日本の首都に届ける。会場では最先端のデジタルアート・インスタレーションとライブ・エレクトロニック・ミュージックのパフォーマンスが並行して展開され、サウンドとビジュアルテクノロジーが交差する領域でのイノベーションを追求するというブランドの根幹が貫かれている。</description>
+      <description>Tokyo — 2000年にカナダ・モントリオールで始まった、電子音楽とデジタルクリエイティビティの国際フェスティバルの日本版。MUTEK.JPは2016年に設立され、アジアで唯一の開催地として、オーディオビジュアルのショーケースを軸に、カンファレンスやワークショップで国内外のアーティスト、クリエイター、研究者をつないできた。2025年は渋谷のWWWとSpotify O-EASTなどを会場に、Alva Notoが10年ぶりに帰還した。11回目の2026年はJR東日本との共催で高輪ゲートウェイシティのMoN Takanawaへ移り、シアター型のBox1000で「A/Visions」、スタンディングのBox300で実験的なAVライブ「Play」を並行して進めた。最終日にはRichie HawtinとAli DemirelによるPLASTIKMAN | POLYPHONIC FERMENTATIONが世界初披露された。</description>
     </item>
     <item>
       <title>橋の下世界音楽祭</title>
@@ -54,7 +62,7 @@
       <guid isPermaLink="true">https://techno-japan.media/festivals/grow-the-culture-open-air.html</guid>
       <pubDate>Sat, 07 Nov 2026 00:00:00 +0900</pubDate>
       <category>Festival</category>
-      <description>Tokyo — GROW THE CULTURE OPEN AIRは、本物のエレクトロニック・ミュージック・カルチャーを重視した屋外の場に、東京のアンダーグラウンド・ダンスミュージック・コミュニティを集結させる。複数のステージにわたって国内外のアーティストをフィーチャーし、商業的な訴求力よりもクオリティの高いプログラミングにこだわりを持ち続けている。</description>
+      <description>Tokyo — 2021年に東京で始まったレーベル兼コレクティブGROW THE CULTUREが開く野外パーティ。「東京で唯一のベースミュージック・フェスティバル」を掲げ、UKのサウンドシステム文化を軸に、ジャンルを横断するロウエンドを20時間鳴らす。会場は西多摩・日の出町のおおばキャンプ村。音響はGTCのために調整されたVOID Acousticsが担う。4章目となる2026年はUKからFractureとNeffa-Tを迎え、akii、Dayzero、Dx、okadada、Stones Taro、Submerse、Velocityら17組が並んだ。バンガローとキャンプサイトで朝まで過ごせ、冷え込む11月の夜には入口でカイロが配られる。</description>
     </item>
     <item>
       <title>SANGENJAYA ART MUSIC FESTIVAL</title>
@@ -78,7 +86,7 @@
       <guid isPermaLink="true">https://techno-japan.media/festivals/festival-de-frue.html</guid>
       <pubDate>Sat, 31 Oct 2026 00:00:00 +0900</pubDate>
       <category>Festival</category>
-      <description>Shizuoka — FESTIVAL de FRUEは、静岡県掛川市の「つま恋リゾート 彩の郷」で開催される、ジャンルや国境を越えた唯一無二の音楽フェスティバルです。「魂の震える音楽」をコンセプトに、ジャズ、ブラジル音楽、テクノ、サイケデリック、ロックなど、世界中から選りすぐられた本物のアーティストがラインナップ。妥協のない高品位なサウンドシステムと、豊かな緑に囲まれた開放的なロケーションが極上の音響体験を生み出します。商用感のない親密で自由な空気感と、多様な音楽文化が交差するディープな没入感が魅力の、音楽愛好家から絶大な信頼を集める特別なオープンエア・イベントです。</description>
+      <description>Shizuoka — 「魂のふるえる音楽体験」を掲げ、2017年から静岡・掛川のつま恋リゾート 彩の郷で開かれてきたフェスティバル。ダンスミュージックの側からではなく、実験音楽とワールドミュージックの側から編まれたラインナップが特徴で、ジャズ、ブラジル音楽、テクノ、サイケデリック、ロックが同じ2日間に並ぶ。10回目の2026年は、モロッコのThe Master Musicians of Joujouka、Acid Pauli、Juana Molina、Sylvan Esso、Sam Gendel、坂本慎太郎、悪魔の沼ら23組が出演した。都市型の1日限りのスピンオフとして、東京・立川ステージガーデンでFESTIVAL FRUEZINHOも開かれている。</description>
     </item>
     <item>
       <title>PARALLEL WORLD</title>
@@ -110,7 +118,7 @@
       <guid isPermaLink="true">https://techno-japan.media/festivals/sawagi-festival.html</guid>
       <pubDate>Fri, 23 Oct 2026 00:00:00 +0900</pubDate>
       <category>Festival</category>
-      <description>Gunma — SAWAGI FESTIVALはアンダーグラウンド・シーンを牽引する国内屈指のDJ・アーティストが一堂に集結し、ダンスミュージックの真髄を極めた重厚なサウンドと熱量の高いパフォーマンスを展開。標高の高い豊かな自然に囲まれた開放的な空間で、音とスピリットを全身で共有する圧倒的な没入感と、自由でアットホームなコミュニティ感が魅力のオープンエア・パーティです。</description>
+      <description>Gunma — キャンプイン型の野外フェスティバル。これまで山梨で開催を重ね、10年の節目を越えた11年目の2026年は「深化と拡張」を掲げて群馬県東吾妻町のSUTEKI VILLAGE CAMPINGへ移った。約1万坪の山の敷地に2つのステージを組み、58組が出演。COMPUMA、DJ KENSEI、DJ SODEYAMA、札幌Precious Hallで「Archiv」を続けるOCCA、北九州のベニューαを運営するYSKら、各地で現場をつくってきたDJが並び、ライブにはASUNA + OpitopeやSOFTが加わった。アンビエント、テクノ、ハウスを3日間かけて組み上げる構成が軸にある。チケットは3日通し券のみで、芝のテントサイトは無料。渋谷からシャトルバスも運行する。</description>
     </item>
     <item>
       <title>Wonderfruit Kyoto</title>
@@ -126,7 +134,7 @@
       <guid isPermaLink="true">https://techno-japan.media/festivals/annahme.html</guid>
       <pubDate>Sat, 17 Oct 2026 00:00:00 +0900</pubDate>
       <category>Festival</category>
-      <description>Kochi — 高知県吾川郡いの町の豊かな自然に囲まれた会場で開催され、ドイツ語で「受容」を意味する名の通り、音楽・自然・人々が互いをありのまま受け入れ合う「調和と解放の空間」をコンセプトに掲げています。透明度の高い“仁淀ブルー”で知られる仁淀川流域のクリアな環境と洗練された音響、選び抜かれたアンダーグラウンド・ラインナップが融合。自然との一体感とあたたかなコミュニティ体験を提供する特別なオーガニック・オープンエアです。</description>
+      <description>Kochi — 高知県いの町の山間、グリーンパークほどので開かれる野外パーティ。名前はドイツ語で「受容」を意味し、音楽、自然、人が互いをそのまま受け入れ合う場をコンセプトに掲げる。四国のまんなかに位置する標高の高いキャンプ場で、晴れた夜には満天の星が広がり、周囲には100mを超えて連続する西滝や、仁淀ブルーで知られるにこ淵がある。2025年に続き2026年も同じ会場で開かれ、四国のローカルシーンがこの山の上に集まる。</description>
     </item>
     <item>
       <title>Lost&amp;Find</title>
@@ -134,7 +142,7 @@
       <guid isPermaLink="true">https://techno-japan.media/festivals/lost-find.html</guid>
       <pubDate>Sat, 17 Oct 2026 00:00:00 +0900</pubDate>
       <category>Festival</category>
-      <description>Shizuoka — Lost&amp;Find -Open Airは、静岡県浜松市の自然豊かな山あいの美しいロケーションの中、テクノやハウスを中心とした洗練されたダンスミュージックを楽しめるのが音楽フェスティバルです。豊かな自然に囲まれたプライベート感あふれる空間のなかで、上質なサウンドと心地よい一体感を味わえる特別なオープンエア・イベントです。</description>
+      <description>Shizuoka — 静岡・浜松の山あい、標高600mの龍山秘密村で開かれるオープンエア。テクノ、プログレッシブ、トランスを軸にした2日間で、2026年はKEN ISHII、HIROSHI WATANABE aka KAITO、Shingo Nakamura、A.Mochi、Yebisu303ら50組を超えるアーティストが出演した。小川が流れるキャンプ場にテント村ができ、気に入った音の場所に構えて過ごせる。設置済みのレンタルテントや6人用ロッジ、浜松駅からのシャトル便も用意される。2025年に続き、同じ会場での開催となった。</description>
     </item>
     <item>
       <title>Intergalactic Festival</title>
@@ -166,15 +174,7 @@
       <guid isPermaLink="true">https://techno-japan.media/festivals/each-story.html</guid>
       <pubDate>Sat, 03 Oct 2026 00:00:00 +0900</pubDate>
       <category>Festival</category>
-      <description>Nagano — EACH STORYは、長野・五光牧場オートキャンプ場で開催される野外音楽フェスティバルです。広大な自然のなかでアンビエント、フォーク、ジャズ、極上のDJプレイなど、洗練された音響と音楽を提供します。地元の食やクラフト、空間演出にもこだわり、五感で自然と音の共鳴を愉しむ贅沢でゆったりとした時間と体験を創出。音楽ファンやキャンプ愛好家から高い支持を集めるオーガニックで特別なレセプションイベントです。</description>
-    </item>
-    <item>
-      <title>Synapse Festival</title>
-      <link>https://techno-japan.media/festivals/synapse-festival.html</link>
-      <guid isPermaLink="true">https://techno-japan.media/festivals/synapse-festival.html</guid>
-      <pubDate>Fri, 02 Oct 2026 00:00:00 +0900</pubDate>
-      <category>Festival</category>
-      <description>Fukuoka — Synapse Festivalは、福岡の親密な雰囲気を持つ会場で、エレクトロニック・ミュージックの知的な側面を結集させるイベントだ。ディープ・テクノや実験的なサウンドに焦点を当て、商業的な訴求力よりもサウンドの探求を優先するアーティストたちを惹きつけている。地元の才能と、エレクトロニック・ミュージックの境界を押し広げる海外アクトを融合させた、丁寧にキュレーションされたラインナップで知られている。</description>
+      <description>Nagano — 長野・野辺山高原、標高約1,350mの五光牧場オートキャンプ場で開かれるリスニングフェスティバル。2019年に始まり、大規模化を目指さず口コミで育ってきた。八ヶ岳を望む草原と森、ステージ前の池に音が揺らめく環境で、「深く聴く」ことを軸に据える。2026年は10カ国から25組が出演し、Fennesz、Alice Phoebe Lou、Goldmund、Jim O</description>
     </item>
     <item>
       <title>Transcendence | 野外テクノパーティで見た次世代ジェネレーションの可能性</title>

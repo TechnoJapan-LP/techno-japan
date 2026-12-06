@@ -1,6 +1,6 @@
 {
-  "_generatedAt": "2026-12-06T03:05:07.669Z",
-  "count": 201,
+  "_generatedAt": "2026-12-06T04:27:03.954Z",
+  "count": 231,
   "items": [
     {
       "EDITION_ID": "99flags-2026",
@@ -119,7 +119,7 @@
       "ADDRESS": "北海道札幌市南区砥山126",
       "LAT": "42.9649",
       "LNG": "141.2215",
-      "STATUS": "announced"
+      "STATUS": "finished"
     },
     {
       "EDITION_ID": "body-soul-2025",
@@ -190,7 +190,7 @@
       "DATE_START": "2026-07-25",
       "DATE_END": "2026-07-25",
       "LOCATION": "Secret location",
-      "STATUS": "published"
+      "STATUS": "finished"
     },
     {
       "EDITION_ID": "circus-2025",
@@ -219,7 +219,7 @@
       "ADDRESS": "東京都江東区青海1-1-16",
       "LAT": "35.6258",
       "LNG": "139.7758",
-      "STATUS": "announced"
+      "STATUS": "finished"
     },
     {
       "EDITION_ID": "colors-presents-soundcamp-2025",
@@ -248,7 +248,7 @@
       "LAT": "43.1101",
       "LNG": "141.1746",
       "FLYER": "images/festivals/colors-presents-soundcamp-2026-flyer.webp",
-      "STATUS": "announced"
+      "STATUS": "finished"
     },
     {
       "EDITION_ID": "delta-commit-2025",
@@ -293,7 +293,7 @@
       "LOCATION_JA": "日本庭園",
       "PREF": "Akita",
       "FLYER": "images/festivals/e-groove-flyer.webp",
-      "STATUS": "published"
+      "STATUS": "finished"
     },
     {
       "EDITION_ID": "each-story-2025",
@@ -352,7 +352,7 @@
       "LNG": "138.0415",
       "TICKETURL": "https://shop.frue.jp/",
       "FLYER": "images/festivals/festival-de-frue-flyer.jpg",
-      "STATUS": "announced"
+      "STATUS": "finished"
     },
     {
       "EDITION_ID": "festival-fruezinho-2026",
@@ -394,7 +394,7 @@
       "ADDRESS": "静岡県下田市白浜2732-7",
       "LAT": "34.6934",
       "LNG": "138.9712",
-      "STATUS": "announced"
+      "STATUS": "finished"
     },
     {
       "EDITION_ID": "fuji-rock-2026",
@@ -449,7 +449,7 @@
       "LNG": "138.6534",
       "TICKETURL": "https://globalark.zaiko.io/en/e/global-ark-2026",
       "FLYER": "images/festivals/global-ark-flyer.webp",
-      "STATUS": "announced"
+      "STATUS": "finished"
     },
     {
       "EDITION_ID": "grow-the-culture-open-air-2025",
@@ -479,7 +479,7 @@
       "LNG": "139.3331",
       "TICKETURL": "https://hacha-mecha-ticket.myshopify.com/",
       "FLYER": "images/festivals/hacha-mecha-flyer.webp",
-      "STATUS": "published"
+      "STATUS": "finished"
     },
     {
       "EDITION_ID": "halola-camp-2026",
@@ -557,7 +557,7 @@
       "LNG": "139.0655",
       "TICKETURL": "https://mindgames.zaiko.io/en/e/labyrinth2026",
       "FLYER": "images/festivals/labyrinth-2026-flyer.webp",
-      "STATUS": "announced"
+      "STATUS": "finished"
     },
     {
       "EDITION_ID": "letus-music-camp-2026",
@@ -616,7 +616,7 @@
       "ADDRESS": "茨城県鉾田市汲上2525",
       "LAT": "36.0827",
       "LNG": "140.596",
-      "STATUS": "announced"
+      "STATUS": "finished"
     },
     {
       "EDITION_ID": "lost-find-2025",
@@ -751,7 +751,7 @@
       "ADDRESS": "宮崎県東臼杵郡美郷町北郷宇納間7527-17",
       "LAT": "32.5029",
       "LNG": "131.4283",
-      "STATUS": "announced"
+      "STATUS": "finished"
     },
     {
       "EDITION_ID": "one-music-camp-2025",
@@ -773,7 +773,7 @@
       "PREF": "Fukui",
       "LAT": "36.0652",
       "LNG": "136.2195",
-      "STATUS": "announced"
+      "STATUS": "finished"
     },
     {
       "EDITION_ID": "one-park-riverfes-2025",
@@ -827,7 +827,7 @@
       "ADDRESS": "新潟県糸魚川市小滝19336",
       "LAT": "36.9079",
       "LNG": "137.8872",
-      "STATUS": "announced"
+      "STATUS": "finished"
     },
     {
       "EDITION_ID": "parallel-world-2024",
@@ -900,7 +900,7 @@
       "LAT": "35.9472",
       "LNG": "137.8183",
       "FLYER": "images/festivals/re-birth-festival-flyer.jpg",
-      "STATUS": "announced"
+      "STATUS": "finished"
     },
     {
       "EDITION_ID": "rural-2026",
@@ -909,12 +909,13 @@
       "DATE_START": "2026-07-17",
       "DATE_END": "2026-07-20",
       "LOCATION": "nowhere CAMP",
+      "PREF": "Fukushima",
       "ADDRESS": "福島県耶麻郡猪苗代町大字蚕養字沼尻山甲2864",
       "LAT": "37.602",
       "LNG": "140.1982",
       "TICKETURL": "https://ruraljp.zaiko.io/e/rural2026",
       "FLYER": "images/festivals/rural-flyer.webp",
-      "STATUS": "announced"
+      "STATUS": "finished"
     },
     {
       "EDITION_ID": "samsara-2026",
@@ -997,7 +998,7 @@
       "LOCATION": "Secret Location",
       "TICKETURL": "https://tiget.net/events/484557",
       "FLYER": "images/festivals/sub-tide-flyer.webp",
-      "STATUS": "published"
+      "STATUS": "finished"
     },
     {
       "EDITION_ID": "takarajima-beach-cleaning-party-2025",
@@ -1092,7 +1093,7 @@
       "LNG": "139.7761",
       "TICKETURL": "https://ultrajapan.com/ja/tickets-2026",
       "FLYER": "images/festivals/ultra-japan-2026-flyer.webp",
-      "STATUS": "announced"
+      "STATUS": "finished"
     },
     {
       "EDITION_ID": "waifu-2026",
@@ -1116,7 +1117,7 @@
       "DATE_END": "2026-10-25",
       "LOCATION": "Kyoto (Ohara Sanso / ACG Villa Kyoto / Kurama Mountain / Ochill TeaRoom)",
       "FLYER": "images/festivals/wonderfruit-kyoto-2026-flyer.jpg",
-      "STATUS": "published"
+      "STATUS": "finished"
     },
     {
       "EDITION_ID": "wormhole-2024",
@@ -1168,7 +1169,7 @@
       "ADDRESS": "福岡県福岡市東区西戸崎18-26",
       "LAT": "33.6682",
       "LNG": "130.3756",
-      "STATUS": "announced"
+      "STATUS": "finished"
     },
     {
       "EDITION_ID": "snow-machine-japan-2027",
@@ -1206,7 +1207,7 @@
       "LAT": "35.6394",
       "LNG": "139.7417",
       "FLYER": "images/festivals/mutek-2026-flyer.jpg",
-      "STATUS": "announced"
+      "STATUS": "finished"
     },
     {
       "EDITION_ID": "grow-the-culture-open-air-2026",
@@ -1222,7 +1223,7 @@
       "LNG": "139.209443",
       "TICKETURL": "https://growtheculture.jp/openair2026#tickets",
       "FLYER": "images/festivals/grow-the-culture-open-air-2026-flyer.jpg",
-      "STATUS": "published"
+      "STATUS": "finished"
     },
     {
       "EDITION_ID": "fabulous-2026",
@@ -1235,7 +1236,7 @@
       "LAT": "35.5298",
       "LNG": "135.2106",
       "FLYER": "images/festivals/fabulous-flyer.webp",
-      "STATUS": "published"
+      "STATUS": "finished"
     },
     {
       "EDITION_ID": "bondisco-2026",
@@ -1249,7 +1250,7 @@
       "ADDRESS": "兵庫県三田市波豆川282-1",
       "LAT": "34.9197",
       "LNG": "135.2892",
-      "STATUS": "announced"
+      "STATUS": "finished"
     },
     {
       "EDITION_ID": "forest-sound-camp-2026",
@@ -1264,7 +1265,7 @@
       "LNG": "139.2081",
       "TICKETURL": "https://universal-music-box.zaiko.io/en/e/forest-sound-camp",
       "FLYER": "images/festivals/forest-sound-camp-flyer.webp",
-      "STATUS": "published"
+      "STATUS": "finished"
     },
     {
       "EDITION_ID": "orbit-2026",
@@ -1292,7 +1293,7 @@
       "LNG": "137.9542",
       "TICKETURL": "https://ringofes.info/fes2026/ticket/",
       "FLYER": "images/festivals/ringo-festival-flyer.jpg",
-      "STATUS": "published"
+      "STATUS": "finished"
     },
     {
       "EDITION_ID": "each-story-2026",
@@ -1307,7 +1308,7 @@
       "LAT": "35.9754",
       "LNG": "138.4556",
       "TICKETURL": "https://www.eachstory.net/event-details/each-story-2026-pass",
-      "STATUS": "announced"
+      "STATUS": "finished"
     },
     {
       "EDITION_ID": "treks-2026",
@@ -1322,7 +1323,7 @@
       "LAT": "35.2656",
       "LNG": "135.8239",
       "TICKETURL": "https://treks.zaiko.io/ja/e/trek-2026-kugo",
-      "STATUS": "announced"
+      "STATUS": "finished"
     },
     {
       "EDITION_ID": "labyrinth-2025",
@@ -1336,7 +1337,7 @@
       "ADDRESS": "群馬県利根郡みなかみ町藤原915-1",
       "LAT": "36.8572",
       "LNG": "139.0655",
-      "STATUS": "announced"
+      "STATUS": "finished"
     },
     {
       "EDITION_ID": "lost-find-2026",
@@ -1352,7 +1353,7 @@
       "LNG": "137.8286",
       "TICKETURL": "https://lost-and-find.zaiko.io/ja/e/lost-find-openair-2026",
       "FLYER": "images/festivals/lost-find-2026-flyer.webp",
-      "STATUS": "announced"
+      "STATUS": "finished"
     },
     {
       "EDITION_ID": "annahme-2026",
@@ -1368,7 +1369,7 @@
       "LNG": "133.2201",
       "TICKETURL": "https://annahme.zaiko.io/ja/e/annahme-2026",
       "FLYER": "images/festivals/annahme-2026-flyer.webp",
-      "STATUS": "announced"
+      "STATUS": "finished"
     },
     {
       "EDITION_ID": "sawagi-festival-2026",
@@ -1384,7 +1385,7 @@
       "LNG": "138.6818",
       "TICKETURL": "https://sawagi-festival.zaiko.io/ja/e/sawagi-festival-2026",
       "FLYER": "images/festivals/sawagi-festival-2026-flyer.webp",
-      "STATUS": "announced"
+      "STATUS": "finished"
     },
     {
       "EDITION_ID": "intergalactic-2025-2",
@@ -1398,7 +1399,7 @@
       "ADDRESS": "東京都西多摩郡日の出町大久野3741",
       "LAT": "35.7533",
       "LNG": "139.2081",
-      "STATUS": "announced"
+      "STATUS": "finished"
     },
     {
       "EDITION_ID": "intergalactic-2026",
@@ -1412,7 +1413,7 @@
       "ADDRESS": "東京都西多摩郡日の出町大久野3741",
       "LAT": "35.7533",
       "LNG": "139.2081",
-      "STATUS": "announced"
+      "STATUS": "finished"
     },
     {
       "EDITION_ID": "parallel-world-2026",
@@ -1421,7 +1422,7 @@
       "DATE_START": "2026-10-31",
       "DATE_END": "2026-11-01",
       "LOCATION": "Secret Venue",
-      "STATUS": "announced"
+      "STATUS": "finished"
     },
     {
       "EDITION_ID": "denki-bodhisattva-2026",
@@ -1436,7 +1437,7 @@
       "LNG": "140.3842",
       "TICKETURL": "https://www.plvr.io/events/denki-bodhisattva-24h-open-air-rave-20261031-jp",
       "FLYER": "images/festivals/denki-bodhisattva-2026-flyer.webp",
-      "STATUS": "published"
+      "STATUS": "finished"
     },
     {
       "EDITION_ID": "topia-2026",
@@ -1447,7 +1448,7 @@
       "PREF": "Chiba",
       "TICKETURL": "https://topia261024.peatix.com/view",
       "FLYER": "images/festivals/topia-2026-flyer.webp",
-      "STATUS": "announced"
+      "STATUS": "finished"
     },
     {
       "EDITION_ID": "takarajima-beach-cleaning-party-2026",
@@ -1457,7 +1458,7 @@
       "DATE_END": "2026-11-29",
       "LOCATION": "Secret Location",
       "PREF": "Okinawa",
-      "STATUS": "announced"
+      "STATUS": "finished"
     },
     {
       "EDITION_ID": "sangenjaya-art-music-festival-2026",
@@ -1472,7 +1473,7 @@
       "LNG": "139.6712",
       "TICKETURL": "https://sangenjaya-mf.zaiko.io/ja/e/smaf-2026",
       "FLYER": "images/festivals/sangenjaya-art-music-festival-flyer.webp",
-      "STATUS": "published"
+      "STATUS": "finished"
     },
     {
       "EDITION_ID": "detox-2026",
@@ -1487,7 +1488,7 @@
       "LNG": "137.0864",
       "TICKETURL": "https://gray-mart.com/2026/08/09/event-news-2026-9-26satdetox-vol-4-cafe-goofy/",
       "FLYER": "images/festivals/detox-flyer.webp",
-      "STATUS": "published"
+      "STATUS": "finished"
     },
     {
       "EDITION_ID": "resonance-2026",
@@ -1502,7 +1503,7 @@
       "LNG": "139.7523",
       "TICKETURL": "https://ja.ra.co/events/2542714",
       "FLYER": "images/festivals/resonance-flyer.webp",
-      "STATUS": "published"
+      "STATUS": "finished"
     },
     {
       "EDITION_ID": "prox-2026",
@@ -1516,7 +1517,7 @@
       "LNG": "139.2783",
       "TICKETURL": "https://ticketme.io/event/group/04aed4f2-15e5-45cd-9ba0-126edde884d2/4a0e1302-ef83-4fb3-ab49-a0d8548282d2",
       "FLYER": "images/festivals/prox-flyer.webp",
-      "STATUS": "published"
+      "STATUS": "finished"
     },
     {
       "EDITION_ID": "soul-beat-asia-2026",
@@ -1531,7 +1532,7 @@
       "LNG": "137.1656",
       "TICKETURL": "https://eplus.jp/sf/detail/4134150001?P6=001&P1=0402&P59=1",
       "FLYER": "images/festivals/soul-beat-asia-flyer.webp",
-      "STATUS": "published"
+      "STATUS": "finished"
     },
     {
       "EDITION_ID": "raptvana-2026",
@@ -1545,7 +1546,7 @@
       "ADDRESS": "長野県下伊那郡下條村睦沢7144",
       "LAT": "35.4312",
       "LNG": "137.7842",
-      "STATUS": "announced"
+      "STATUS": "finished"
     },
     {
       "EDITION_ID": "spring-love-harukaze-2027",
@@ -1625,6 +1626,7 @@
       "DATE_START": "2027-07-16",
       "DATE_END": "2027-07-19",
       "LOCATION": "nowhere CAMP",
+      "PREF": "Fukushima",
       "ADDRESS": "福島県耶麻郡猪苗代町大字蚕養字沼尻山甲2864",
       "LAT": "37.602",
       "LNG": "140.1982",
@@ -2660,6 +2662,351 @@
       "ADDRESS": "新潟県南魚沼郡湯沢町三国202",
       "LAT": "36.7919",
       "LNG": "138.7847",
+      "STATUS": "finished"
+    },
+    {
+      "EDITION_ID": "rural-2011",
+      "FESTIVAL_ID": "rural",
+      "EDITION": "2011",
+      "DATE_START": "2011-07-16",
+      "DATE_END": "2011-07-18",
+      "LOCATION": "Umegashima Camping Ground",
+      "LOCATION_JA": "梅ヶ島キャンプ場",
+      "PREF": "Shizuoka",
+      "ADDRESS": "静岡県静岡市葵区梅ヶ島3198",
+      "STATUS": "finished"
+    },
+    {
+      "EDITION_ID": "rural-2012",
+      "FESTIVAL_ID": "rural",
+      "EDITION": "2012",
+      "DATE_START": "2012-07-14",
+      "DATE_END": "2012-07-16",
+      "LOCATION": "Tamagawa Camp Village",
+      "LOCATION_JA": "玉川キャンプ村",
+      "PREF": "Yamanashi",
+      "ADDRESS": "山梨県北都留郡小菅村2202",
+      "STATUS": "finished"
+    },
+    {
+      "EDITION_ID": "rural-2013",
+      "FESTIVAL_ID": "rural",
+      "EDITION": "2013",
+      "DATE_START": "2013-07-13",
+      "DATE_END": "2013-07-15",
+      "LOCATION": "Tamagawa Camp Village",
+      "LOCATION_JA": "玉川キャンプ村",
+      "PREF": "Yamanashi",
+      "ADDRESS": "山梨県北都留郡小菅村2202",
+      "STATUS": "finished"
+    },
+    {
+      "EDITION_ID": "rural-2014",
+      "FESTIVAL_ID": "rural",
+      "EDITION": "2014",
+      "DATE_START": "2014-07-19",
+      "DATE_END": "2014-07-21",
+      "LOCATION": "Mountain Park Tsunan",
+      "LOCATION_JA": "マウンテンパーク津南",
+      "PREF": "Niigata",
+      "STATUS": "finished"
+    },
+    {
+      "EDITION_ID": "rural-2015",
+      "FESTIVAL_ID": "rural",
+      "EDITION": "2015",
+      "DATE_START": "2015-07-18",
+      "DATE_END": "2015-07-20",
+      "LOCATION": "Mountain Park Tsunan",
+      "LOCATION_JA": "マウンテンパーク津南",
+      "PREF": "Niigata",
+      "STATUS": "finished"
+    },
+    {
+      "EDITION_ID": "rural-2016",
+      "FESTIVAL_ID": "rural",
+      "EDITION": "2016",
+      "DATE_START": "2016-07-16",
+      "DATE_END": "2016-07-18",
+      "LOCATION": "Yunomaru Highland",
+      "LOCATION_JA": "湯の丸高原",
+      "PREF": "Nagano",
+      "STATUS": "finished"
+    },
+    {
+      "EDITION_ID": "rural-2017",
+      "FESTIVAL_ID": "rural",
+      "EDITION": "2017",
+      "DATE_START": "2017-07-15",
+      "DATE_END": "2017-07-17",
+      "LOCATION": "Uchiyama Farm Camping Ground",
+      "LOCATION_JA": "内山牧場キャンプ場",
+      "PREF": "Nagano",
+      "STATUS": "finished"
+    },
+    {
+      "EDITION_ID": "rural-2018",
+      "FESTIVAL_ID": "rural",
+      "EDITION": "2018",
+      "DATE_START": "2018-07-14",
+      "DATE_END": "2018-07-16",
+      "LOCATION": "Uchiyama Farm Camping Ground",
+      "LOCATION_JA": "内山牧場キャンプ場",
+      "PREF": "Nagano",
+      "STATUS": "finished"
+    },
+    {
+      "EDITION_ID": "rural-2019",
+      "FESTIVAL_ID": "rural",
+      "EDITION": "2019",
+      "DATE_START": "2019-09-20",
+      "DATE_END": "2019-09-23",
+      "LOCATION": "Sutakako Camping Ground",
+      "LOCATION_JA": "スタカ湖キャンプ場",
+      "PREF": "Nagano",
+      "STATUS": "finished"
+    },
+    {
+      "EDITION_ID": "rural-2022",
+      "FESTIVAL_ID": "rural",
+      "EDITION": "2022",
+      "DATE_START": "2022-07-16",
+      "DATE_END": "2022-07-18",
+      "LOCATION": "New Acao",
+      "LOCATION_JA": "ニューアカオ",
+      "PREF": "Shizuoka",
+      "STATUS": "finished"
+    },
+    {
+      "EDITION_ID": "rural-2023",
+      "FESTIVAL_ID": "rural",
+      "EDITION": "2023",
+      "DATE_START": "2023-07-15",
+      "DATE_END": "2023-07-17",
+      "LOCATION": "Naeba Greenland",
+      "LOCATION_JA": "苗場グリーンランド",
+      "PREF": "Niigata",
+      "ADDRESS": "新潟県南魚沼郡湯沢町三国",
+      "STATUS": "finished"
+    },
+    {
+      "EDITION_ID": "rural-2024",
+      "FESTIVAL_ID": "rural",
+      "EDITION": "2024",
+      "DATE_START": "2024-07-12",
+      "DATE_END": "2024-07-15",
+      "LOCATION": "nowhere CAMP",
+      "PREF": "Fukushima",
+      "ADDRESS": "福島県耶麻郡猪苗代町大字蚕養字沼尻山甲2864",
+      "STATUS": "finished"
+    },
+    {
+      "EDITION_ID": "rural-2025",
+      "FESTIVAL_ID": "rural",
+      "EDITION": "2025",
+      "DATE_START": "2025-07-18",
+      "DATE_END": "2025-07-21",
+      "LOCATION": "nowhere CAMP",
+      "PREF": "Fukushima",
+      "ADDRESS": "福島県耶麻郡猪苗代町大字蚕養字沼尻山甲2864",
+      "STATUS": "finished"
+    },
+    {
+      "EDITION_ID": "labyrinth-2009",
+      "FESTIVAL_ID": "labyrinth",
+      "EDITION": "2009",
+      "DATE_START": "2009-09-19",
+      "DATE_END": "2009-09-22",
+      "LOCATION": "Naeba Greenland",
+      "LOCATION_JA": "苗場グリーンランド",
+      "PREF": "Niigata",
+      "ADDRESS": "新潟県南魚沼郡湯沢町三国",
+      "STATUS": "finished"
+    },
+    {
+      "EDITION_ID": "labyrinth-2010",
+      "FESTIVAL_ID": "labyrinth",
+      "EDITION": "2010",
+      "DATE_START": "2010-09-18",
+      "DATE_END": "2010-09-20",
+      "LOCATION": "Naeba Greenland",
+      "LOCATION_JA": "苗場グリーンランド",
+      "PREF": "Niigata",
+      "ADDRESS": "新潟県南魚沼郡湯沢町三国",
+      "STATUS": "finished"
+    },
+    {
+      "EDITION_ID": "labyrinth-2011",
+      "FESTIVAL_ID": "labyrinth",
+      "EDITION": "2011",
+      "DATE_START": "2011-09-17",
+      "DATE_END": "2011-09-19",
+      "LOCATION": "Naeba Greenland",
+      "LOCATION_JA": "苗場グリーンランド",
+      "PREF": "Niigata",
+      "ADDRESS": "新潟県南魚沼郡湯沢町三国",
+      "STATUS": "finished"
+    },
+    {
+      "EDITION_ID": "labyrinth-2012",
+      "FESTIVAL_ID": "labyrinth",
+      "EDITION": "2012",
+      "DATE_START": "2012-09-15",
+      "DATE_END": "2012-09-17",
+      "LOCATION": "Naeba Greenland",
+      "LOCATION_JA": "苗場グリーンランド",
+      "PREF": "Niigata",
+      "ADDRESS": "新潟県南魚沼郡湯沢町三国",
+      "STATUS": "finished"
+    },
+    {
+      "EDITION_ID": "labyrinth-2013",
+      "FESTIVAL_ID": "labyrinth",
+      "EDITION": "2013",
+      "DATE_START": "2013-09-14",
+      "DATE_END": "2013-09-16",
+      "LOCATION": "Naeba Greenland",
+      "LOCATION_JA": "苗場グリーンランド",
+      "PREF": "Niigata",
+      "ADDRESS": "新潟県南魚沼郡湯沢町三国",
+      "STATUS": "finished"
+    },
+    {
+      "EDITION_ID": "labyrinth-2014",
+      "FESTIVAL_ID": "labyrinth",
+      "EDITION": "2014",
+      "DATE_START": "2014-09-13",
+      "DATE_END": "2014-09-15",
+      "LOCATION": "Naeba Greenland",
+      "LOCATION_JA": "苗場グリーンランド",
+      "PREF": "Niigata",
+      "ADDRESS": "新潟県南魚沼郡湯沢町三国",
+      "STATUS": "finished"
+    },
+    {
+      "EDITION_ID": "labyrinth-2015",
+      "FESTIVAL_ID": "labyrinth",
+      "EDITION": "2015",
+      "DATE_START": "2015-09-19",
+      "DATE_END": "2015-09-21",
+      "LOCATION": "Naeba Greenland",
+      "LOCATION_JA": "苗場グリーンランド",
+      "PREF": "Niigata",
+      "ADDRESS": "新潟県南魚沼郡湯沢町三国",
+      "STATUS": "finished"
+    },
+    {
+      "EDITION_ID": "labyrinth-2016",
+      "FESTIVAL_ID": "labyrinth",
+      "EDITION": "2016",
+      "DATE_START": "2016-09-17",
+      "DATE_END": "2016-09-19",
+      "LOCATION": "Naeba Greenland",
+      "LOCATION_JA": "苗場グリーンランド",
+      "PREF": "Niigata",
+      "ADDRESS": "新潟県南魚沼郡湯沢町三国",
+      "STATUS": "finished"
+    },
+    {
+      "EDITION_ID": "labyrinth-2017",
+      "FESTIVAL_ID": "labyrinth",
+      "EDITION": "2017",
+      "DATE_START": "2017-09-16",
+      "DATE_END": "2017-09-18",
+      "LOCATION": "Naeba Greenland",
+      "LOCATION_JA": "苗場グリーンランド",
+      "PREF": "Niigata",
+      "ADDRESS": "新潟県南魚沼郡湯沢町三国",
+      "STATUS": "finished"
+    },
+    {
+      "EDITION_ID": "labyrinth-2018",
+      "FESTIVAL_ID": "labyrinth",
+      "EDITION": "2018",
+      "DATE_START": "2018-09-22",
+      "DATE_END": "2018-09-24",
+      "LOCATION": "Naeba Greenland",
+      "LOCATION_JA": "苗場グリーンランド",
+      "PREF": "Niigata",
+      "ADDRESS": "新潟県南魚沼郡湯沢町三国",
+      "STATUS": "finished"
+    },
+    {
+      "EDITION_ID": "labyrinth-2019",
+      "FESTIVAL_ID": "labyrinth",
+      "EDITION": "2019",
+      "DATE_START": "2019-10-12",
+      "DATE_END": "2019-10-14",
+      "LOCATION": "Minakami Hodaigi Camping Ground",
+      "LOCATION_JA": "みなかみ宝台樹キャンプ場",
+      "PREF": "Gunma",
+      "ADDRESS": "群馬県利根郡みなかみ町藤原915-1",
+      "STATUS": "finished"
+    },
+    {
+      "EDITION_ID": "labyrinth-2022",
+      "FESTIVAL_ID": "labyrinth",
+      "EDITION": "2022",
+      "DATE_START": "2022-10-08",
+      "DATE_END": "2022-10-10",
+      "LOCATION": "Minakami Hodaigi Camping Ground",
+      "LOCATION_JA": "みなかみ宝台樹キャンプ場",
+      "PREF": "Gunma",
+      "ADDRESS": "群馬県利根郡みなかみ町藤原915-1",
+      "STATUS": "finished"
+    },
+    {
+      "EDITION_ID": "labyrinth-2023",
+      "FESTIVAL_ID": "labyrinth",
+      "EDITION": "2023",
+      "DATE_START": "2023-10-07",
+      "DATE_END": "2023-10-09",
+      "LOCATION": "Minakami Hodaigi Camping Ground",
+      "LOCATION_JA": "みなかみ宝台樹キャンプ場",
+      "PREF": "Gunma",
+      "ADDRESS": "群馬県利根郡みなかみ町藤原915-1",
+      "STATUS": "finished"
+    },
+    {
+      "EDITION_ID": "labyrinth-2024",
+      "FESTIVAL_ID": "labyrinth",
+      "EDITION": "2024",
+      "DATE_START": "2024-10-12",
+      "DATE_END": "2024-10-14",
+      "LOCATION": "Minakami Hodaigi Camping Ground",
+      "LOCATION_JA": "みなかみ宝台樹キャンプ場",
+      "PREF": "Gunma",
+      "ADDRESS": "群馬県利根郡みなかみ町藤原915-1",
+      "STATUS": "finished"
+    },
+    {
+      "EDITION_ID": "one-music-camp-2024",
+      "FESTIVAL_ID": "one-music-camp",
+      "EDITION": "2024",
+      "DATE_START": "2024-08-24",
+      "DATE_END": "2024-08-25",
+      "LOCATION": "Sanda Athletic",
+      "PREF": "Hyogo",
+      "STATUS": "finished"
+    },
+    {
+      "EDITION_ID": "mirrorball-village-2023",
+      "FESTIVAL_ID": "mirrorball-village",
+      "EDITION": "2023",
+      "DATE_START": "2023-10-07",
+      "DATE_END": "2023-10-09",
+      "LOCATION": "Torikabuto Seikatsu Kagaku Kenkyujo",
+      "PREF": "Nagasaki",
+      "STATUS": "finished"
+    },
+    {
+      "EDITION_ID": "festival-fruezinho-2025",
+      "FESTIVAL_ID": "festival-fruezinho",
+      "EDITION": "2025",
+      "DATE_START": "2025-06-14",
+      "DATE_END": "2025-06-14",
+      "LOCATION": "Tachikawa Stage Garden",
+      "PREF": "Tokyo",
       "STATUS": "finished"
     },
     {
