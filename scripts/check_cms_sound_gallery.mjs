@@ -17,8 +17,10 @@ check(/id="v-gallery"/.test(html) && /id="v-gallery-2-path"/.test(html) && /id="
 check((html.match(/data-gallery-control/g) || []).length >= 6, 'GALLERY の操作部品が不足している');
 check(/setSoundGalleryAvailability\('festival', false\)/.test(cms), '新規フェスで SOUND を無効化していない');
 check(/setSoundGalleryAvailability\('venue', false\)/.test(cms), '新規会場で GALLERY を無効化していない');
-check(/hasSheetField\(state,'sound'\).*payload\.sound=g\('f-sound'\)/s.test(cms), '既存フェス編集の SOUND payload がない');
-check(/hasSheetField\(state,'gallery'\).*payload\.gallery=g\('v-gallery'\)/s.test(cms), '既存会場編集の GALLERY payload がない');
+check(/setSoundGalleryAvailability\('festival', true\)/.test(cms), '既存フェス編集の SOUND を有効化していない');
+check(/setSoundGalleryAvailability\('venue', true\)/.test(cms), '既存会場編集の GALLERY を有効化していない');
+check(/payload\.sound=g\('f-sound'\)/.test(cms), '既存フェス編集の SOUND payload がない');
+check(/payload\.gallery=g\('v-gallery'\)/.test(cms), '既存会場編集の GALLERY payload がない');
 check(/'sound','gallery'/.test(cms), 'SHEET_FIELD_NAMES に SOUND/GALLERY がない');
 check(/get_sheet.*latest|最新の行を取得/s.test(cms), '一括保存の直前再取得がない');
 const addStart = cms.indexOf('function submitToSheet');

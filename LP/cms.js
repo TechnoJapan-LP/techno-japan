@@ -1035,13 +1035,10 @@ function autoFillVenueImage() {
   document.getElementById('v-image').value = id ? 'images/venues/'+id+'.jpg' : '';
 }
 
-/* SOUND / GALLERY は新規追加のGAS契約が未確認なので、既存行の編集だけ許可する。 */
+/* SOUND / GALLERY は新規追加のGAS契約が未確認なので、既存行の編集だけ許可する。
+   列の有無は get_sheet が空セルを省くため判定できない。GAS updateRow は
+   見出しに無いキーを無視するので、既存行の保存では常に送る。 */
 const GALLERY_SLOTS = [2, 3];
-function hasSheetField(row, field){
-  if(!row || typeof row !== 'object') return false;
-  return Object.prototype.hasOwnProperty.call(row, field)
-    || Object.prototype.hasOwnProperty.call(row, field.toUpperCase());
-}
 function setSoundGalleryAvailability(section, available){
   const enabled = !!available;
   if(section === 'festival'){
@@ -1050,7 +1047,7 @@ function setSoundGalleryAvailability(section, available){
     const note = document.getElementById('f-sound-note');
     if(note) note.textContent = enabled
       ? '入力できます。空欄で保存すると SOUND 列も空になります。'
-      : '新規作成では入力できません。保存したあと、編集画面で入力できます。スプレッドシートの FESTIVALS シートの見出しの最後に SOUND 列を足すと入力できます。';
+      : '新規作成では入力できません。保存したあと、編集画面で入力できます。';
   }
   if(section === 'venue'){
     document.querySelectorAll('#form-venue [data-gallery-control]').forEach(el=>{
@@ -1068,7 +1065,7 @@ function setSoundGalleryAvailability(section, available){
     const note=document.getElementById('v-gallery-note');
     if(note) note.textContent = enabled
       ? 'ファイル名はメイン写真と分け、<id>-2 / <id>-3 で保存します。空欄で保存すると GALLERY 列も空になります。'
-      : '新規作成では入力できません。保存したあと、編集画面で入力できます。スプレッドシートの VENUES シートの見出しの最後に GALLERY 列を足すと入力できます。';
+      : '新規作成では入力できません。保存したあと、編集画面で入力できます。';
   }
 }
 function parseGalleryValue(value){
@@ -6336,7 +6333,7 @@ function editRow(section, rowNum){
     setVal('v-lat',row.lat); setVal('v-lng',row.lng);
     setVal('v-instagram',row.instagram); setVal('v-desc',row.desc);
     setGalleryValue(row.gallery ?? row.GALLERY ?? '');
-    setSoundGalleryAvailability('venue', hasSheetField(row,'gallery'));
+    setSoundGalleryAvailability('venue', true);
     setVal('v-imagePosition',row.imagePosition || '');
     setSelectedGenres('v-genre',parseGenreValues(row.genre));
     setSelectedFeatures('v-features',String(row.features||'').split(/[;,]/));
@@ -6353,7 +6350,7 @@ function editRow(section, rowNum){
     setVal('f-location',row.location); setVal('f-url',row.url);
     setVal('f-location_ja',row.location_ja);
     setVal('f-sound',row.sound ?? row.SOUND ?? '');
-    setSoundGalleryAvailability('festival', hasSheetField(row,'sound'));
+    setSoundGalleryAvailability('festival', true);
     setVal('f-ticketUrl',row.ticketUrl); setVal('f-instagram',row.instagram); setVal('f-address',row.address);
     setVal('f-lat',row.lat); setVal('f-lng',row.lng);
     setVal('f-image',row.image); setVal('f-flyer',row.flyer);
@@ -6746,6 +6743,7 @@ function saveEdit(section){
     window.articleImageUploading = false;
   }
   if (section === 'article') flushArticleEditorSync();
+  if (section === 'venue') syncGalleryValue();
   if (['venue','festival','artist'].includes(section)
       && String(state.genre || '').trim()
       && !(section === 'artist' ? String(g('a-genre') || '').trim() : getSelectedGenres(section === 'venue' ? 'v-genre' : 'f-genre').length)) {
@@ -6758,7 +6756,7 @@ function saveEdit(section){
       type:g('v-type'),subtype:g('v-subtype'),hours:g('v-hours'),hours_en:g('v-hours_en'),name_kana:g('v-name_kana'),access:g('v-access'),access_en:g('v-access_en'),charge:g('v-charge'),charge_en:g('v-charge_en'),features:getSelectedFeatures('v-features').join('; '),image:g('v-image'),imagePosition:g('v-imagePosition'),genre:getSelectedGenres('v-genre').join(', '),
       capacity:g('v-capacity'),address:g('v-address'),address_en:g('v-address_en'),lat:g('v-lat'),lng:g('v-lng'),
       url:g('v-url'),instagram:g('v-instagram'),desc:g('v-desc')});
-    if(hasSheetField(state,'gallery')) payload.gallery=g('v-gallery');
+    payload.gallery=g('v-gallery');
   }
   else if(section==='festival'){
     const ds=g('f-dateStart'),de=g('f-dateEnd');
@@ -6772,7 +6770,7 @@ function saveEdit(section){
       image:g('f-image'),imagePosition:g('f-imagePosition'),flyer:g('f-flyer'),heroGradient:g('f-heroGradient'),
       desc:g('f-desc'),lineup:cleanLineup(lineups.f).join(', '),
       editions:festivalEditionsForSave()});
-    if(hasSheetField(state,'sound')) payload.sound=g('f-sound');
+    payload.sound=g('f-sound');
   }
   else if(section==='artist'){
     Object.assign(payload,{id:g('a-id'),name:g('a-name'),city:g('a-city'),country:g('a-country'),

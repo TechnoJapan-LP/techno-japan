@@ -17383,3 +17383,35 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 
 ### 次の担当への注意・判断待ち
 - なし。
+
+## 2026-12-07 CMS: 会場 GALLERY / フェス SOUND を既存行編集で常に使えるように
+
+### 実施
+- 原因: VENUES の `GALLERY`（AG列）と FESTIVALS の `SOUND`（AG列）は見出しが既にあるが全行空。GAS `get_sheet` は空セルのキーを省くため、CMS の `hasSheetField` 判定が「列が無い」と誤判定し、入力欄が永久に無効だった。
+- GAS 実物を Apps Script エディタで読み取り確認（変更なし）: `updateRow` は `buildRowFromHeaders` で見出し名に合わせて書く。見出しに無いキーは無視、送らなかった列は空になる。
+- `LP/cms.js`: 既存行編集では `setSoundGalleryAvailability(...,true)`、保存 payload に `gallery` / `sound` を常に含める、保存前に `syncGalleryValue()`。`hasSheetField` 削除。新規作成は従来どおり無効（add 系 GAS の新列対応は未確認のため）。案内文から「列を足すと入力できます」を削除。`cms.js?v=235`。
+- `scripts/check_cms_sound_gallery.mjs` を新しい形に更新、`docs/DATA_SCHEMA.md` を「列追加済み」に更新。実装は Codex。
+
+### コミット
+- このエントリを含むコミット
+
+### 検証
+- `bash scripts/preflight.sh`: 98成功・2失敗（CLS の news.html CDP タイムアウト / EN 可視日本語の anthony-linell 読み込み未完了）。同時刻に別の headless 検査を並走させていた。両検査を単独で再実行し成功（CLS 28ページ / EN 増加0件）。push 時の pre-push で全件を再実行する。
+- ローカル headless Chrome（http://127.0.0.1:8765/cms.html、1400×1000、GAS 通信は横取りし本番へは送信なし）:
+  - 初期（新規）: PHOTO 2/3 の欄・URL・アップロード・SOUND すべて無効 → 期待どおり
+  - GALLERY キー無しの既存会場を編集: 全欄有効、PHOTO 2 を入れて保存 → `update_row` に `gallery:"images/venues/womb-2.webp"`（39キー、他項目保持）
+  - 2枚ある会場を開き直し → 2欄と hidden に復元。PHOTO 3 を消して保存 → `gallery` は1枚のみ、`desc`/`image` 保持
+  - SOUND キー無しの既存フェス: 有効、`sound:"Funktion-One"` が送られる
+  - 例外 0 件
+
+### 変更したパターン
+- 「get_sheet のキー有無で列の存在を判定する」パターンを廃止（GALLERY / SOUND の2箇所）。
+
+### 未確認の類似パターン
+- `hasSheetField` 相当のキー有無判定の他の使用: grep で確認済み・0件。
+- 本番 CMS での実保存（本番データへの書き込みはユーザーが行う）: 未確認。
+- add_venue / add_festival が GALLERY / SOUND を書くか: 未確認（新規作成では送らない）。
+
+### 次の担当への注意・判断待ち
+- 本番 CMS は Cmd+Shift+R で強制リロードしてから使う。
+- 実際に会場へ写真を入れて保存→Publish したときの詳細ページ表示（2枚そろうと3枚並び）は、ユーザー保存後に確認する。
