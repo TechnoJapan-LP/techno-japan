@@ -1,26 +1,26 @@
 # AI経由の流入
 
-取得日時: 2026-12-05T01:16:52.869Z
+取得日時: 2026-12-06T00:18:36.893Z
 
 | 期間 | AIセッション | 全体セッション | AI割合 |
 |---|---:|---:|---:|
-| 直近28日（2026-11-08〜2026-12-05） | 111 | 2817 | 3.94% |
-| 前の28日（2026-10-11〜2026-11-07） | 0 | 0 | 0.00% |
+| 直近28日（2026-11-09〜2026-12-06） | 114 | 2673 | 4.26% |
+| 前の28日（2026-10-12〜2026-11-08） | 0 | 0 | 0.00% |
 
 ## 直近28日：参照元別
 
 | 参照元 | セッション | ユーザー |
 |---|---:|---:|
-| chatgpt.com | 103 | 100 |
+| chatgpt.com | 106 | 103 |
 | gemini.google.com | 8 | 8 |
 
 ### 直近28日：ランディングページ上位20
 
 | ランディングページ | セッション | ユーザー |
 |---|---:|---:|
-| / | 13 | 13 |
+| / | 14 | 14 |
 | /en/articles/topia-2026-info.html | 13 | 13 |
-| /en/festivals/labyrinth.html | 8 | 6 |
+| /en/festivals/labyrinth.html | 9 | 7 |
 | /en/index.html | 7 | 6 |
 | /festivals/raptvana.html | 6 | 6 |
 | /en/articles/denki-bodhisattva-2026-info.html | 5 | 5 |
@@ -35,9 +35,9 @@
 | /articles/dei-fest-2026-info.html | 2 | 2 |
 | /articles/japan-festival-2026-november.html | 2 | 2 |
 | /en/ | 2 | 2 |
+| /en/articles/rebirth-2026-info.html | 2 | 2 |
 | /en/articles/sawagi-festival-2026-info.html | 2 | 2 |
 | /en/articles/transcendence-2025-report.html | 2 | 2 |
-| /articles/denki-bodhisattva-2026-info.html | 1 | 1 |
 
 ## 前の28日：参照元別
 
