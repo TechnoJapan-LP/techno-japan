@@ -17287,3 +17287,28 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 
 ### 次の担当への注意・判断待ち
 - ユーザーの Publish Now 後、hacha-mecha の FAQ と circus の住所、soundcamp の会場名が本番ページに出ているか確認する。
+
+## 2026-12-06 EN ページの日本語残り点検／Cloudflare 切替後の検索・計測の見守り
+
+### 実施
+- EN 可視日本語の基準27件を全件点検。ほぼすべて公式に日本語表記の固有名詞（出演者・クルー・店・イベント名、中国語の出演者名、冥丁「失日本」等）で、残すのが正しいと判断。
+- 修正1件: ARTICLES 23行 japan-festival-2026-november の body_en で `[[event|橋の下世界音楽祭|…]]` → `[[event|SOUL BEAT ASIA|…]]`（フェス詳細 EN と見出しは既に SOUL BEAT ASIA）。全列読み→date は YYYY-MM-DD で送信→読み直しで差分は body_en と lastEditedAt のみ。
+- 「フェス住所の英語化」は JSON-LD のみで画面に出ない（rural EN で確認）ため着手せず。
+- Search Console（URL プレフィックス）: 11/7〜12/4 のクリック・表示回数は 12/1 前後で変化なし（表示 950〜1,170/日）。掲載順位は 11/28〜12/2 に 10〜11 台へ下がり 12/3〜4 に 8 前後へ戻った（切替前から始まっており切替起因とは言えない）。クロール統計はホストの問題なし・200 が97%・平均74ms。404 は意図して外したページ（kyoumei-gathering, en/artists/kevin-miyagi）とでたらめな URL のみ。
+- GA4: 本番 festivals.html で gtag 読込と g/collect 送信を確認（Chrome 実機）。`audit_analytics.mjs` はログイン切れ（`--login` が必要）。
+
+### コミット
+- このエントリを含むコミット
+
+### 検証
+- 上記のとおり。記事の修正は Publish 前（**実機未確認**。12:04 の Publish の後に書き込んだため次の Publish 待ち）。
+
+### 変更したパターン
+- 本番 ARTICLES 1行（body_en）。コード変更なし。
+
+### 未確認の類似パターン
+- 他記事の `[[event|日本語名|…]]` で EN 側も日本語名のもの → 基準27件の点検で該当は本件のみ（確認済み・0件）。
+
+### 次の担当への注意・判断待ち
+- 次の Publish 後に EN 記事の SOUL BEAT ASIA 表示を確認し、`node scripts/check_en_visible_japanese.mjs --update` で基準を縮める（3件減の見込み）。
+- `node scripts/audit_analytics.mjs --login` はユーザーのサインインが必要。
