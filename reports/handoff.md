@@ -17362,3 +17362,24 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 
 ### 次の担当への注意・判断待ち
 - 段階5（12月中旬）で Pages 関連ステップを外す。
+
+## 2026-12-06 配信順入れ替えの実機確認（追記）
+
+### 実施
+- push（b30ac22d7）で起動した「Deploy LP to GitHub Pages」と、手動の Publish pipeline（run 47625242392）の結果を確認。
+
+### コミット
+- このエントリを含むコミット
+
+### 検証
+- 両ワークフローとも success。順序は Deploy to Cloudflare (production) → Upload artifact → Deploy to GitHub Pages、警告ステップは skipped（Pages 成功のため）。Lint GitHub Actions も success。
+- 本番 `https://techno-japan.media/` は 200・server: cloudflare。`/_headers` は 404（成果物に入っていない）。
+
+### 変更したパターン
+- なし（確認のみ）。
+
+### 未確認の類似パターン
+- Pages 失敗時に警告だけで続行する経路は実際の失敗が起きるまで未確認（GitHub Actions 標準の continue-on-error）。
+
+### 次の担当への注意・判断待ち
+- なし。
