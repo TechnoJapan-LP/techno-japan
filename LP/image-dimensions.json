@@ -15027,6 +15027,22 @@
     192,
     240
   ],
+  "images/derivatives/card/venues/88block--95402336-lg.webp": [
+    960,
+    640
+  ],
+  "images/derivatives/card/venues/88block--95402336-md.webp": [
+    720,
+    480
+  ],
+  "images/derivatives/card/venues/88block--95402336-sm.webp": [
+    480,
+    320
+  ],
+  "images/derivatives/card/venues/88block--95402336-xs.webp": [
+    240,
+    160
+  ],
   "images/derivatives/card/venues/bonobo--7433d866-lg.webp": [
     960,
     600
@@ -16082,6 +16098,10 @@
   "images/og-default.png": [
     1200,
     630
+  ],
+  "images/venues/88block.webp": [
+    1520,
+    1013
   ],
   "images/venues/bonobo.webp": [
     1280,
