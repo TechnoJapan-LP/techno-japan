@@ -17597,3 +17597,33 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 ### 本番確認（2026-12-07、f02751012 deploy success）
 - curl（UA TJAudit）: `festivals/rural.html`・`en/festivals/rural.html`・`artists/occa.html`・`artists/sunju-hargun.html`・`artists/djrum.html`・`en/artists/jane-fitz.html` に `rural-2027-lineup` へのリンク。記事ページ（dei-fest-2026-info）の関連記事に NEWS 記事は0件。
 - headless Chrome（CDP 390px・dpr2・touch）で本番 `festivals/rural.html` の Stories タブと `artists/occa.html` の Stories を撮影: 「NEWS · 2026.12.04 / RURAL 2027」カードが表示され、横はみ出しなし（scrollWidth 390）。
+## 2026-12-07 CMS記事編集「Instagram 用画像を作る」
+
+### 実施
+- ユーザー相談: 記事を Instagram に出すとき記事ページをスクショしていた。Instagram はフィードでリンク不可・外部ページの再共有機能なし（仕様）のため、CMS で投稿用画像とキャプションを作る（ユーザー「Instagram のみ。1を進めて」）。
+- `LP/cms.html` / `LP/cms.js`（`cms.js?v=238`）: 記事フォームに「Instagram 用」。JA/EN 切替、フィード 1080×1350／ストーリー 1080×1920 の canvas、JPEG 保存、`navigator.canShare({files})` が真の端末だけ「共有…」、編集できるキャプションとコピー。画面内だけで完結（保存・公開・GAS 呼び出しなし）。速報画像（news-flash-*）は変更なし。
+- 画像の組み: 記事 TOP 画像を全面＋下側グラデーション、タイトル直上に「カテゴリ · YYYY.MM.DD」（赤・Space Mono）、メインタイトル（｜の前、Bebas Neue 大文字、幅に合わせ縮小）、サブタイトル（｜の後、無ければ excerpt。日本語は BudouX で文節改行、最大3行）、ロゴと techno-japan.media。文字だけに影。ストーリーは下 470px をリンクスタンプ用に空ける。
+- キャプション: タイトル／excerpt／「記事はプロフィールのリンクから。」／記事URL／#technojapan＋tags。EN は title_en・excerpt_en・/en/ の URL。全角ダッシュ不使用。
+- BudouX を `scripts/vendor/budoux/` → `LP/vendor/budoux/` に移し、`scripts/lib/phrase-breaks.mjs` もそこを読む（1か所に統一）。
+- 検査 `scripts/check_cms_instagram_image.mjs` を追加し preflight に登録。CMS 読み込み時のダイアログで CDP が止まるため、`Page.addScriptToEvaluateOnNewDocument` で alert/confirm/prompt・cms_token・GAS fetch をスタブ。実装は Codex。
+
+### コミット
+- このエントリを含むコミット
+
+### 検証
+- `node scripts/check_cms_instagram_image.mjs --samples-dir …/ig-samples`（ローカル配信＋headless Chrome）成功: rdc-2027-lineup / resonance-2026-info × JA/EN で canvas 1080×1350・1080×1920、toBlob 成功、エラー表示なし。書き出した画像を目視:
+  - 1回目: 赤ラベルが画像最上部で明るい空の上だと読めない → タイトル直上へ移動・文字に影・グラデーション開始を上げた。
+  - 「Carl Craig、 Mad Professor」の余計な空白（BudouX 連結時に空白を足していた）→ BudouX 経路はそのまま連結。
+  - 英語「lineup of22 acts」の空白欠け（数字始まりの語に空白を入れていなかった）→ 空白区切り経路は常に半角スペース。
+- ローカル http.server＋headless Chrome（1280px）で CMS 記事フォームの「INSTAGRAM 用」欄を撮影: ボタン・JA/EN・2つのプレビュー・保存/共有・キャプションが並ぶ。説明文を非エンジニア向けに変更。
+- `node scripts/test_phrase_breaks.mjs`・`check_asset_paths.py` 成功（Codex 実行）。
+
+### 変更したパターン
+- CMS 記事フォームの画面内ツール追加、BudouX の置き場所。
+
+### 未確認の類似パターン
+- iPhone 実機での「共有…」から Instagram アプリへの送信: 未確認（ユーザーに試してもらう）。
+- 外部 URL の記事画像（Drive 等）での CORS: 同一オリジン画像のみ確認。外部画像は読み込み失敗時に文言表示する作り（未確認）。
+
+### 次の担当への注意・判断待ち
+- 本番反映後、ユーザーに Cmd+Shift+R を案内。

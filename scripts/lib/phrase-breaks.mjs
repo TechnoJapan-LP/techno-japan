@@ -1,5 +1,5 @@
-import { Parser } from '../vendor/budoux/parser.js';
-import { model } from '../vendor/budoux/model-ja.js';
+import { Parser } from '../../LP/vendor/budoux/parser.js';
+import { model } from '../../LP/vendor/budoux/model-ja.js';
 
 const parser = new Parser(model);
 const KINSOKU_CLOSE = new Set([...`、。，．・ー々ぁぃぅぇぉっゃゅょ）」』】〉》〕］}ゝゞ々,.!?:;)]}`]);
