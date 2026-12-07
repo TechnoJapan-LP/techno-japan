@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { resolveActLabel, splitCompositeActLabel } from './lineup-label-resolution.mjs';
+import { resolveActLabel, splitCompositeActLabel, splitLineupComposite } from './lineup-label-resolution.mjs';
 
 const nameToArtist = new Map([
   ['dj kensei', 'dj-kensei'],
@@ -44,4 +44,21 @@ const exactNameMap = new Map(nameToArtist);
 exactNameMap.set('foo & bar', 'foo-bar');
 assert.equal(splitCompositeActLabel('Foo & Bar', exactNameMap, new Set([...publishedArtistIds, 'foo-bar'])), null);
 
-console.log('ACT_LABEL解決の単体テスト: 16件成功');
+const invalidRawArtistId = 'occa-b2b-sunju-hargun';
+const invalidArtistId = publishedArtistIds.has(invalidRawArtistId) ? invalidRawArtistId : '';
+assert.equal(invalidArtistId, '', 'テスト用の ARTIST_ID は公開アーティストに存在しない');
+assert.deepEqual(splitLineupComposite({
+  artistId: invalidArtistId,
+  rawActLabel: 'OCCA B2B Sunju Hargun',
+  actLabel: 'OCCA B2B Sunju Hargun',
+  nameToArtist: new Map([
+    ['occa', 'occa'],
+    ['sunju hargun', 'sunju-hargun'],
+  ]),
+  publishedArtistIds: new Set(['occa', 'sunju-hargun']),
+}), {
+  parts: [{ name: 'OCCA', id: 'occa' }, { name: 'Sunju Hargun', id: 'sunju-hargun' }],
+  joins: ['B2B'],
+}, '無効な ARTIST_ID の B2B も ACT_PARTS に分解');
+
+console.log('ACT_LABEL解決の単体テスト: 18件成功');

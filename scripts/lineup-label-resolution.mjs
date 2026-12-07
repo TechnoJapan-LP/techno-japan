@@ -47,6 +47,17 @@ export function splitCompositeActLabel(actLabel, nameToArtist, publishedArtistId
 }
 
 /**
+ * 正式 LINEUPS 経路で、ARTIST_ID の検証後に複合枠を分解する。
+ * シート側の ACT_LABEL を優先し、空欄なら解決後のラベルを使う。
+ */
+export function splitLineupComposite({ artistId, rawActLabel, actLabel, nameToArtist, publishedArtistIds }) {
+  const label = rawActLabel || actLabel;
+  return !artistId && label
+    ? splitCompositeActLabel(label, nameToArtist, publishedArtistIds)
+    : null;
+}
+
+/**
  * @param {object} options
  * @param {string} options.actLabel
  * @param {string} options.setType

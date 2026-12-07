@@ -1,6 +1,5 @@
 #!/usr/bin/env node
 import assert from 'node:assert/strict';
-import fs from 'node:fs';
 import { articleEditionFor } from './lib/article-edition.mjs';
 import { articleMatchReason, artistNameMatches } from './lib/artist-page-utils.mjs';
 
@@ -29,8 +28,6 @@ const missingYearArticle = { id: 'x-2025-info', festivalId: 'fest', date: '2025-
 const missingYearEdition = articleEditionFor(missingYearArticle, 'fest', editions.filter((edition) => edition.EDITION !== '2025'));
 assert.equal(missingYearEdition, null);
 assert.deepEqual(missingYearEdition ? ['b'] : [], [], '開催回が無い記事は自動紐づけ0件');
-const transcendencePage = fs.readFileSync(new URL('../LP/articles/transcendence-2025-report.html', import.meta.url), 'utf8');
-assert.equal(transcendencePage.includes('class="article-overview"'), false, '開催回が無い記事は開催概要なし');
 
 const article = { id: 'x-2026-info', festivalId: 'fest', date: '2026-11-20', title: 'Artist B is not in this edition', body: 'Artist A' };
 const context = { artistFestivalIds: ['fest'], festivals: [festival], editionsByFestival: byFestival };

@@ -17462,3 +17462,30 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 
 ### 次の担当への注意・判断待ち
 - paramount-2020 の開催日空欄はユーザー判断待ち（入れなくても Publish は通る）。
+
+## 2026-12-07 B2B 出演者のリンク点検と、無効 ARTIST_ID の B2B を分割する修正
+
+### 実施
+- 点検（ユーザー依頼）: LINEUPS の複合枠（B2B / & / × / x）を全件照合。ACT_PARTS で分割済み42枠・リンク対象54人は、フェス詳細（JA/EN）の LINEUP で各人が `/artists/<id>.html` にリンクされ、各アーティスト詳細の出演歴にもそのフェスが載っていた（漏れ0）。
+- 漏れ1件: rural-2027 `OCCA B2B Sunju Hargun`。LINEUPS の ARTIST_ID 欄に実在しない `occa-b2b-sunju-hargun` が入っており、`fetch-data.mjs` が「ARTIST_ID がある行は分割しない」判定を、不正 ID を空にする前に行っていたため分割されなかった。
+- `scripts/fetch-data.mjs`: 不正 ARTIST_ID を空にした後に分割するよう順序を変更（`splitLineupComposite` を `lineup-label-resolution.mjs` に追加）。参照切れの警告はそのまま出る。回帰検査を `check_lineup_label_resolution.mjs` に追加。実装は Codex。
+- データ修正（ユーザー指示「直して」）: LINEUPS 2042行目（rural-2027 / OCCA B2B Sunju Hargun）の ARTIST_ID を空、SET_TYPE を dj→b2b に。Sheets API で B2042 / D2042 の2セルだけ更新し、前後行とあわせて読み直して確認。
+- `scripts/test_article_edition.mjs`: 実ページ `transcendence-2025-report.html` に開催概要が無いことを前提にした assert を削除（12/7 の Publish で EDITIONS に transcendence-2025 が入り、記事に開催概要が正しく出るようになったため。開催回が無い場合の挙動は同ファイルの単体 assert で検査済み）。これが push 前検査で落ちていた。実装は Codex。
+
+### コミット
+- このエントリを含むコミット
+
+### 検証
+- `npm run fetch`（最新シート）: lineups.json の差分は rural-2027 の該当1行だけ（ACT_PARTS occa / sunju-hargun、ACT_JOINS B2B）。
+- `build-detail-pages.mjs` 後: `festivals/rural.html` と `en/festivals/rural.html` で Occa / Sunju Hargun が個別リンク。`artists/occa.html` / `artists/sunju-hargun.html`（JA/EN）の出演歴に rural 2027（UPCOMING）が追加。再点検で漏れ0（分割43枠・リンク56人）。`check_festival_lineup_render.mjs` 成功。生成物は破棄（Publish pipeline が再生成）。
+- `node scripts/check_lineup_label_resolution.mjs` 18件成功。
+
+### 変更したパターン
+- 正式 LINEUPS 経路の複合枠分割のタイミング（不正 ARTIST_ID の空化後）。
+
+### 未確認の類似パターン
+- 互換モード・旧 FESTIVALS.LINEUP 列からの導出: もともと解決後の空 ID で分割しており同じ穴なし（確認済み・0件）。
+- 括弧付きの枠（例 `Dungeoneering (Albino Sound & Daigos)`）は設計上分割しない（ユニット名の可能性があるため）。変更なし。
+
+### 次の担当への注意・判断待ち
+- Publish 経路（fetch-data.mjs）の変更のため、push 後に Publish pipeline を流して本番で rural のリンクを確認する。

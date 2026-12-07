@@ -23,7 +23,7 @@ import { writeFile, mkdir, readFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { ID_RE, resolveActLabel, splitCompositeActLabel } from './lineup-label-resolution.mjs';
+import { ID_RE, resolveActLabel, splitCompositeActLabel, splitLineupComposite } from './lineup-label-resolution.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -471,10 +471,6 @@ async function main() {
         actLabel = resolved.actLabel;
       }
 
-      const composite = !artistId && r.ACT_LABEL
-        ? splitCompositeActLabel(r.ACT_LABEL, nameToArtist, publishedArtistIds)
-        : null;
-
       if (artistId && !publishedArtistIds.has(artistId)) {
         const known = artistNameById.get(artistId);
         actLabel = actLabel || known || artistId;
@@ -483,6 +479,10 @@ async function main() {
           ? `LINEUPS ${editionId}: "${rawArtistId}" は draft/archived のため、リンク無しの「${actLabel}」として出します`
           : `LINEUPS ${editionId}: ARTIST_ID参照切れ "${rawArtistId}" — ARTISTS に存在しません（名前だけ出します）`);
       }
+      const composite = splitLineupComposite({
+        artistId, rawActLabel: r.ACT_LABEL, actLabel,
+        nameToArtist, publishedArtistIds,
+      });
       lineups.push(stripMeta({
         EDITION_ID:editionId, ARTIST_ID:artistId, ACT_LABEL:actLabel,
         ...(composite ? { ACT_PARTS: composite.parts, ACT_JOINS: composite.joins } : {}),
