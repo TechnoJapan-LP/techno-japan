@@ -14,6 +14,8 @@ const root = process.cwd(), lp = path.join(root, 'LP');
 const sampleDirArgIndex = process.argv.indexOf('--samples-dir');
 const sampleDir = sampleDirArgIndex >= 0 ? process.argv[sampleDirArgIndex + 1] || '' : '';
 const source = fs.readFileSync(path.join(lp, 'cms.js'), 'utf8');
+assert(source.includes("renderFeedCard"), 'CMS feed は共通 renderFeedCard を使っていません');
+assert(source.includes("background:'hp'"), 'CMS story の既定背景が hp ではありません');
 const dataSource = fs.readFileSync(path.join(lp, 'data.js'), 'utf8');
 function article(id) {
   const start = dataSource.indexOf(`id: "${id}"`);

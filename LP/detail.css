@@ -590,6 +590,7 @@ a.lineup-item:hover { border-color: var(--accent); color: var(--accent); opacity
   stroke: currentColor;
   stroke-width: 1.5;
 }
+.article-share .share-image-btn svg { stroke: currentColor; stroke-width: 1.5; fill: none; }
 .article-share .share-btn.copied {
   background: var(--white-a08);
   opacity: 1;

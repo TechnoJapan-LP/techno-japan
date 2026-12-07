@@ -268,7 +268,7 @@
 
     /* 5) 記事共有（既存の outbound_click はそのまま併送する）。 */
     document.addEventListener('click', function (e) {
-      var button = e.target.closest && e.target.closest('.article-share .share-btn, .article-share-btn');
+      var button = e.target.closest && e.target.closest('.article-share .share-btn:not(.share-image-btn), .article-share-btn');
       if (!button) return;
       var href = button.getAttribute('href') || '';
       var label = button.getAttribute('aria-label') || '';

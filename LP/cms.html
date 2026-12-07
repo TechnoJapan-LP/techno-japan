@@ -141,26 +141,6 @@ if (window.self === window.top) {
       <div class="form-group full"><label>Address (EN)</label><input type="text" id="v-address_en" placeholder="2-16 Maruyama-cho, Shibuya-ku, Tokyo"></div>
       <div class="form-group"><label>Charge (EN)</label><input type="text" id="v-charge_en" placeholder="e.g. ¥2,000–4,000 + 1 drink (varies by event)"></div>
       <div class="form-group"><label>Image Path</label><input type="text" id="v-image" placeholder="auto-filled" readonly></div>
-      <div class="form-group full"><label>GALLERY（追加写真・最大2枚） <span class="label-hint">メイン写真とは別名（&lt;id&gt;-2 / &lt;id&gt;-3）で保存</span></label>
-        <div id="v-gallery-note" class="label-hint" style="margin-bottom:8px">新規作成では入力できません。保存したあと、編集画面で入力できます。</div>
-        <input type="hidden" id="v-gallery">
-        <div class="gallery-slot" style="display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap;margin-bottom:8px">
-          <div style="min-width:54px;font-family:var(--font-mono);font-size:.7rem;padding-top:8px">PHOTO 2</div>
-          <div style="flex:1;min-width:220px"><input type="text" id="v-gallery-2-path" placeholder="images/venues/&lt;id&gt;-2.webp" readonly style="width:100%">
-            <div class="input-row" style="margin-top:5px"><input type="url" id="v-gallery-2-url" placeholder="画像の直接URL"><button type="button" class="btn btn-sm btn-accent" data-gallery-control onclick="uploadFromUrl('v','venue-gallery-2','v-gallery-2-path','v-gallery-2-url','preview-v-gallery-2')">UPLOAD</button></div>
-            <div class="img-preview" id="preview-v-gallery-2"></div>
-            <div class="upload-area" data-gallery-control style="margin-top:5px" onclick="this.querySelector('input').click()"><span class="icon">&#8679;</span><span>Upload Image</span><input type="file" data-gallery-control accept="image/*" onchange="uploadImage(this,'venue-gallery-2','v')"></div>
-          </div><button type="button" class="btn btn-sm" data-gallery-control onclick="clearGallerySlot(2)">✕ 消す</button>
-        </div>
-        <div class="gallery-slot" style="display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap">
-          <div style="min-width:54px;font-family:var(--font-mono);font-size:.7rem;padding-top:8px">PHOTO 3</div>
-          <div style="flex:1;min-width:220px"><input type="text" id="v-gallery-3-path" placeholder="images/venues/&lt;id&gt;-3.webp" readonly style="width:100%">
-            <div class="input-row" style="margin-top:5px"><input type="url" id="v-gallery-3-url" placeholder="画像の直接URL"><button type="button" class="btn btn-sm btn-accent" data-gallery-control onclick="uploadFromUrl('v','venue-gallery-3','v-gallery-3-path','v-gallery-3-url','preview-v-gallery-3')">UPLOAD</button></div>
-            <div class="img-preview" id="preview-v-gallery-3"></div>
-            <div class="upload-area" data-gallery-control style="margin-top:5px" onclick="this.querySelector('input').click()"><span class="icon">&#8679;</span><span>Upload Image</span><input type="file" data-gallery-control accept="image/*" onchange="uploadImage(this,'venue-gallery-3','v')"></div>
-          </div><button type="button" class="btn btn-sm" data-gallery-control onclick="clearGallerySlot(3)">✕ 消す</button>
-        </div>
-      </div>
       <div class="form-group full"><label>Genre</label><div class="chip-group" id="v-genre"></div></div>
       <div class="form-group full"><label>Features</label><div class="chip-group" id="v-features" aria-label="Venue features"></div></div>
       <div class="form-group"><label>Capacity</label><input type="number" id="v-capacity" placeholder="e.g. 300"></div>
@@ -188,6 +168,26 @@ if (window.self === window.top) {
         </div>
         <!-- aspect-ratio は詳細ページの枠と揃える。会場は detail.css の .detail-hero と同じ 16/9。AUDIT §9-84 -->
         <div class="img-pos-preview" id="v-imagePosPreview" style="margin-top:12px;width:100%;max-width:320px;aspect-ratio:16/9;background:#1a1a1a;background-size:cover;background-position:center;border:1px solid #333;display:none"></div>
+      </div>
+      <div class="form-group full"><label>GALLERY（追加写真・最大2枚） <span class="label-hint">メイン写真とは別名（&lt;id&gt;-2 / &lt;id&gt;-3）で保存</span></label>
+        <div id="v-gallery-note" class="label-hint" style="margin-bottom:8px">新規作成では入力できません。保存したあと、編集画面で入力できます。</div>
+        <input type="hidden" id="v-gallery">
+        <div class="gallery-slot" style="display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap;margin-bottom:8px">
+          <div style="min-width:54px;font-family:var(--font-mono);font-size:.7rem;padding-top:8px">PHOTO 2</div>
+          <div style="flex:1;min-width:220px"><input type="text" id="v-gallery-2-path" placeholder="images/venues/&lt;id&gt;-2.webp" readonly style="width:100%">
+            <div class="input-row" style="margin-top:5px"><input type="url" id="v-gallery-2-url" placeholder="画像の直接URL"><button type="button" class="btn btn-sm btn-accent" data-gallery-control onclick="uploadFromUrl('v','venue-gallery-2','v-gallery-2-path','v-gallery-2-url','preview-v-gallery-2')">UPLOAD</button></div>
+            <div class="img-preview" id="preview-v-gallery-2"></div>
+            <div class="upload-area" data-gallery-control style="margin-top:5px" onclick="this.querySelector('input').click()"><span class="icon">&#8679;</span><span>Upload Image</span><input type="file" data-gallery-control accept="image/*" onchange="uploadImage(this,'venue-gallery-2','v')"></div>
+          </div><button type="button" class="btn btn-sm" data-gallery-control onclick="clearGallerySlot(2)">✕ 消す</button>
+        </div>
+        <div class="gallery-slot" style="display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap">
+          <div style="min-width:54px;font-family:var(--font-mono);font-size:.7rem;padding-top:8px">PHOTO 3</div>
+          <div style="flex:1;min-width:220px"><input type="text" id="v-gallery-3-path" placeholder="images/venues/&lt;id&gt;-3.webp" readonly style="width:100%">
+            <div class="input-row" style="margin-top:5px"><input type="url" id="v-gallery-3-url" placeholder="画像の直接URL"><button type="button" class="btn btn-sm btn-accent" data-gallery-control onclick="uploadFromUrl('v','venue-gallery-3','v-gallery-3-path','v-gallery-3-url','preview-v-gallery-3')">UPLOAD</button></div>
+            <div class="img-preview" id="preview-v-gallery-3"></div>
+            <div class="upload-area" data-gallery-control style="margin-top:5px" onclick="this.querySelector('input').click()"><span class="icon">&#8679;</span><span>Upload Image</span><input type="file" data-gallery-control accept="image/*" onchange="uploadImage(this,'venue-gallery-3','v')"></div>
+          </div><button type="button" class="btn btn-sm" data-gallery-control onclick="clearGallerySlot(3)">✕ 消す</button>
+        </div>
       </div>
       <div class="form-group full"><label>Description</label><textarea id="v-desc" rows="8" placeholder="Venue description..." style="width:100%;margin-bottom:8px"></textarea><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn btn-green btn-sm" onclick="aiGenerate('venue')">AI Generate</button><button class="btn btn-sm" onclick="translateField('v-desc','en-to-jp')">EN→JP</button><button class="btn btn-sm" onclick="translateField('v-desc','jp-to-en')">JP→EN</button></div></div>
       <div class="full btn-row" id="venue-btn-new">
@@ -686,6 +686,6 @@ if (window.self === window.top) {
 </div>
 
 <script type="module" src="article-shortcodes.js?v=12"></script>
-<script src="cms.js?v=239" defer></script>
+<script src="cms.js?v=241" defer></script>
 </body>
 </html>

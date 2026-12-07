@@ -4803,15 +4803,10 @@ async function generateNewsFlashImage(){
 */
 let instagramLanguage_ = 'ja';
 let instagramBudouxParser_ = null;
-const INSTAGRAM_IMAGE_SIZES_ = { feed: [1080, 1350], story: [1080, 1920] };
 
 function instagramSplitTitle_(value){
   const parts = String(value || '').split(/[|｜]/);
   return {main:parts[0].trim(), sub:(parts[1] || '').trim()};
-}
-function instagramDate_(value){
-  const m = String(value || '').trim().match(/^(\d{4})-(\d{2})-(\d{2})/);
-  return m ? `${m[1]}.${m[2]}.${m[3]}` : String(value || '').trim();
 }
 function instagramTags_(value){
   const values = Array.isArray(value) ? value : String(value || '').split(/[,、\n]/);
@@ -4834,31 +4829,6 @@ function instagramImagePath_(value){
   if (!path) return '';
   return /^https?:\/\//i.test(path) ? path : '/' + path.replace(/^\/+/, '');
 }
-async function instagramLoadImage_(src, label, required=false){
-  if (!src) return null;
-  return new Promise((resolve, reject) => {
-    const image = new Image();
-    if (/^https?:\/\//i.test(src) && !src.startsWith(location.origin)) image.crossOrigin = 'anonymous';
-    image.onload = () => resolve(image);
-    image.onerror = () => required ? reject(new Error(`${label}を読み込めませんでした: ${src}`)) : resolve(null);
-    image.src = src;
-  });
-}
-function instagramCover_(ctx, image, width, height){
-  if (!image) return;
-  const scale = Math.max(width / image.naturalWidth, height / image.naturalHeight);
-  const w = image.naturalWidth * scale, h = image.naturalHeight * scale;
-  ctx.drawImage(image, (width - w) / 2, (height - h) / 2, w, h);
-}
-function instagramFitText_(ctx, text, maxWidth, startSize, family){
-  let size = startSize;
-  while (size > 34) { ctx.font = `400 ${size}px ${family}`; if (ctx.measureText(text).width <= maxWidth) return {lines:[text],size}; size -= 4; }
-  ctx.font = `400 ${size}px ${family}`;
-  const words = text.includes(' ') ? text.split(/\s+/) : Array.from(text);
-  const lines = ['', ''];
-  for (const word of words) { const next = lines[0] ? `${lines[0]}${text.includes(' ') ? ' ' : ''}${word}` : word; if (ctx.measureText(next).width <= maxWidth || !lines[0]) lines[0] = next; else lines[1] += `${lines[1] ? text.includes(' ') ? ' ' : '' : ''}${word}`; }
-  return {lines:lines.filter(Boolean).slice(0,2),size};
-}
 async function instagramPhrases_(text){
   if (!instagramBudouxParser_) {
     const module = await import('/vendor/budoux/parser.js');
@@ -4872,41 +4842,16 @@ function instagramJoinPhrases_(current, phrase, budoux){
   if (!current) return value.trimStart();
   return budoux ? `${current}${value}` : `${current} ${value}`;
 }
-async function instagramDrawSubtitle_(ctx, text, x, y, maxWidth, maxLines){
-  ctx.font = '400 38px "DM Sans", "Hiragino Sans", "Noto Sans JP", sans-serif';
-  const budoux = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u.test(text);
-  const phrases = budoux ? await instagramPhrases_(text) : String(text || '').split(/\s+/).filter(Boolean);
-  const lines = [];
-  for (const phrase of phrases) { const current = lines.at(-1) || ''; const next = instagramJoinPhrases_(current, phrase, budoux); if (ctx.measureText(next).width <= maxWidth || !current) { if (lines.length) lines[lines.length - 1] = next; else lines.push(next); } else lines.push(String(phrase).trimStart()); }
-  if (lines.length > maxLines) { lines.length = maxLines; let last = lines[maxLines - 1]; while (ctx.measureText(`${last}…`).width > maxWidth && last) last = Array.from(last).slice(0, -1).join(''); lines[maxLines - 1] = `${last}…`; }
-  lines.forEach((line, index) => ctx.fillText(line, x, y + index * 50));
-  return lines;
-}
 async function instagramDraw_(kind, article, lang){
   const canvas = document.getElementById(`ig-${kind}-canvas`), error = document.getElementById('instagram-image-error');
   if (!canvas) throw new Error(`${kind} canvas が見つかりません`);
-  const [width, height] = INSTAGRAM_IMAGE_SIZES_[kind], ctx = canvas.getContext('2d');
-  ctx.fillStyle = '#111'; ctx.fillRect(0, 0, width, height);
-  const imagePath = instagramImagePath_(article.image);
-  let image = null;
-  let imageError = '';
-  if (imagePath) { try { image = await instagramLoadImage_(imagePath, '記事画像', true); } catch (e) { imageError = e.message; } }
-  instagramCover_(ctx, image, width, height);
-  const gradient = ctx.createLinearGradient(0, height * .30, 0, height * .78); gradient.addColorStop(0, 'rgba(0,0,0,0)'); gradient.addColorStop(1, 'rgba(0,0,0,.94)'); ctx.fillStyle = gradient; ctx.fillRect(0, 0, width, height);
-  await (document.fonts?.ready || Promise.resolve());
-  const setTextShadow = () => { ctx.shadowColor = 'rgba(0,0,0,.55)'; ctx.shadowBlur = 18; ctx.shadowOffsetY = 2; };
-  const resetTextShadow = () => { ctx.shadowColor = 'transparent'; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0; };
-  const pad = 72, bottom = kind === 'story' ? height - 470 : height - 170;
-  const title = instagramSplitTitle_((lang === 'en' ? article.title_en : article.title) || article.title || article.title_en);
-  const excerpt = (lang === 'en' ? article.excerpt_en : article.excerpt) || article.excerpt || article.excerpt_en || '';
-  ctx.fillStyle = '#fff'; const main = instagramFitText_(ctx, title.main.toUpperCase(), width - pad * 2, kind === 'story' ? 104 : 112, '"Bebas Neue", sans-serif');
-  const titleY = bottom - (main.lines.length * main.size * 1.02 + 170); ctx.font = `400 ${main.size}px "Bebas Neue", sans-serif`; setTextShadow(); try { main.lines.forEach((line, index) => ctx.fillText(line, pad, titleY + index * main.size * 1.02)); } finally { resetTextShadow(); }
-  ctx.fillStyle = '#f04b45'; ctx.font = '700 28px "Space Mono", monospace'; setTextShadow(); try { ctx.fillText(`${String(article.category || 'NEWS').toUpperCase()} · ${instagramDate_(article.date)}`, pad, titleY - main.size - 24); } finally { resetTextShadow(); }
-  const sub = title.sub || excerpt; ctx.fillStyle = 'rgba(255,255,255,.9)'; setTextShadow(); try { await instagramDrawSubtitle_(ctx, sub, pad, titleY + main.lines.length * main.size * 1.02 + 42, width - pad * 2, 3); } finally { resetTextShadow(); }
-  const logo = await instagramLoadImage_('/images/logo-wordmark.png', 'ロゴ'); if (logo) ctx.drawImage(logo, pad, bottom + 48, 260, 42);
-  ctx.fillStyle = 'rgba(255,255,255,.7)'; ctx.font = '700 25px "Space Mono", monospace'; setTextShadow(); try { ctx.fillText('techno-japan.media', pad, bottom + 125); } finally { resetTextShadow(); }
-  try { await instagramBlob_(canvas); } catch (e) { if (error) error.textContent = `画像を書き出せませんでした: ${e.message}`; throw e; }
-  if (error && imageError) error.textContent = imageError;
+  const renderer = await import('/share-card.js?v=2');
+  const payload = {title:(lang === 'en' ? article.title_en : article.title) || article.title || article.title_en, excerpt:(lang === 'en' ? article.excerpt_en : article.excerpt) || article.excerpt || article.excerpt_en || '', category:article.category || 'NEWS', date:article.date, image:instagramImagePath_(article.image), lang};
+  try {
+    if (kind === 'feed') await renderer.renderFeedCard(canvas, payload, {lang});
+    else await renderer.renderStoryCard(canvas, payload, {background:'hp', lang});
+    await instagramBlob_(canvas);
+  } catch (e) { if (error) error.textContent = `画像を作れませんでした: ${e.message}`; throw e; }
   return canvas;
 }
 function setInstagramLanguage(lang){ instagramLanguage_ = lang === 'en' ? 'en' : 'ja'; document.querySelectorAll('.ig-lang').forEach(button => button.classList.toggle('active', button.dataset.igLang === instagramLanguage_)); }

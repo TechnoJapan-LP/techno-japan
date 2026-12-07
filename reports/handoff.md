@@ -17647,3 +17647,67 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 - 編集モード（Edit から開いた時）のボタン行は同じ `#article-btn-new` を使う前提。本番で Edit から開いた時の位置は本番確認で見る。
 ### 次の担当への注意・判断待ち
 - 画像デザインの改訂案（A カード型 / B ポスター型 / C 分割型）と、記事ページからのシェア画像機能はユーザー判断待ち。
+
+## 2026-12-08 記事シェア画像をA2 / D2へ確定
+
+### 実施
+- `LP/share-card.js` のストーリーをA2（1080×1920）へ更新。背景は読む人がTJ（hp）／RED（hpglow）／PHOTO（blur）から選択、既定はhp。hpはbg-grainの1.5倍タイル＋90px格子、カード外周線、文字パネルもhp質感。bg-grain失敗時は格子だけで継続。
+- `renderFeedCard` を追加し、フィードをD2（1080×1350、fade2のgrid相当）へ統一。写真は上72%からdestination-inで溶かし、下部に区切り線・元比率ロゴ・techno-japan.mediaを配置。
+- 記事詳細のコピーURLボタン後に、同一オリジンのヒーロー画像がある場合だけ「シェア画像を作る」ボタンを生成。クリック後だけ `share-card.js` / `share-sheet.js` / `share-sheet.css` を読み込むシートを追加。
+- シートにcanvasプレビュー、TJ / RED / PHOTOの3背景切替、Web Share／JPEG保存、リンクコピー、X・LINE、GA計測を実装。記事ページはストーリーのみ。
+- CMSのfeed/story描画を共通rendererへ動的importで差し替え、storyはhp固定。`cms.js?v=241`、share-card / share-sheet / share-sheet.css は `?v=2`へ更新。
+- `scripts/check_article_share_card.mjs` をpreflightへ登録し、純関数・生成物・任意の`--samples-dir`出力・JA/ENブラウザ検査を追加。
+
+### コミット
+- 未実施（ユーザー指定により commit / push なし）
+
+### 検証
+- `node --check LP/share-card.js LP/share-sheet.js LP/detail.js LP/cms.js scripts/check_article_share_card.mjs` 相当: 成功。
+- `node scripts/check_article_share_card.mjs --helpers-only`: 成功。
+- `node scripts/check_cms_instagram_image.mjs --helpers-only`: 成功。
+- `node scripts/build-detail-pages.mjs`: 成功（外部画像寸法取得のためネットワーク許可で実行）。
+- `node scripts/check_article_share_card.mjs --helpers-only`: 成功。背景3種（hp / hpglow / blur）を検査対象へ更新。
+- `node scripts/check_cms_instagram_image.mjs --helpers-only`: 成功。feedはrenderFeedCard、storyはhp固定を検査。
+- `python3 scripts/check_asset_paths.py`、`python3 scripts/check_asset_versions.py --no-diff`: 成功。
+- 実ブラウザ検査: localhost HTTPサーバー起動がこの環境でEPERM、未確認。
+- iPhone実機の共有画面→Instagram送信: 未確認。
+
+### 変更したパターン
+- 記事詳細ページの共有ボタン列、記事JA/ENのshare-image data属性、A2/D2共通canvas描画、CMS独自feed描画削除、既存share GA計測除外、preflight検査。
+
+### 未確認の類似パターン
+- headless Chromeでの記事JA/ENのシート開閉・3背景・canvas・初期遅延ロード: 未確認（この環境ではlocalhost bindがEPERM）。
+- iPhone実機の`navigator.share({files})`からInstagramへの送信: 未確認。
+- 外部URL記事画像をボタン対象外にする経路: 生成条件は実装済みだが実ブラウザ未確認。
+
+### 次の担当への注意・判断待ち
+- commit / pushはしていない。公開前に `bash scripts/preflight.sh` を省略なしで実行し、localhost検査が通る環境で新検査と既存CMS検査を完了すること。
+- CMS変更を含むため、本番公開前はPublish pipelineとCMS実機確認が必要。GAS・シートへの書き込みは今回行っていない。
+- CMSを変更したため、確認時は `cms.html?cb=<乱数>` とCmd+Shift+Rを使用すること。
+
+## 2026-12-08 CMS VENUE の GALLERY（追加写真）欄を Image Position の下へ移動
+
+### 実施
+- ユーザー依頼。`LP/cms.html` で VENUE の GALLERY（追加写真）フォームグループを Image Position の直後、Description（`v-desc`）の直前へ移動。中身の変更はなし。
+
+### コミット
+- 未実施・未 push（ユーザー指定どおり）。
+
+### 検証
+- Claude がローカル headless Chrome で確認（追記予定）。
+
+### 変更したパターン
+- CMS VENUE フォーム内の GALLERY フォームグループの配置のみ。
+
+### 未確認の類似パターン
+- 確認済み・0件。
+
+### 次の担当への注意・判断待ち
+- 公開前に `bash scripts/preflight.sh` を省略なしで実行すること。CMS変更のため、公開前は Publish pipeline と実機確認が必要。
+
+### 検証（Claude、2026-12-08 ローカル）
+- `node scripts/build-detail-pages.mjs` 後、`articles/rural-2027-lineup.html`・`en/articles/rural-2027-lineup.html` に share-image-btn 1件、`festivals/rural.html` は0件。
+- `node scripts/check_article_share_card.mjs --samples-dir …` 成功（helpers / 生成物 / JA・EN ブラウザ）。`check_cms_instagram_image.mjs --samples-dir …` 成功（2記事×JA/EN、フィード D2・ストーリー A2）。書き出し画像を目視。
+- headless Chrome・CDP で iPhone 相当（390×844・dpr3・touch・iPhone UA）: `articles/rural-2027-lineup.html` と `en/articles/rdc-2027-lineup.html` で SHARE 欄の画像ボタンをタップ → シートが画面下に開く（top 228 / bottom 832）、既定背景 TJ（hp）が押下状態、「画像をシェア」/"Share image" が有効、背景 RED・PHOTO に切替してプレビュー更新、Esc で閉じる、例外・console error なし。初期表示で share-card.js / share-sheet.js は未取得（logo-wordmark.png・bg-grain.webp はページ本体が元々読む）。
+- CMS（ローカル・認証/GAS スタブ、1280px）: VENUE フォームの並びが Image from URL → 手動アップロード → Image Position → GALLERY → 説明（Description）。
+- 未確認: iPhone 実機での共有シート → Instagram ストーリーズ送信、リンクのクリップボードコピー（実機）。本番反映後にユーザーに依頼。

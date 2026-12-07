@@ -82,7 +82,7 @@ const ARTICLE_FX_CSS_VERSION = 25;
    （変更しても次のビルドで戻り、直したつもりが直らない）。 */
 const COMMON_JS_VERSION = 23;   // 2026-11-18 newsletter/share GA4 events
 const COMMON_CSS_VERSION = 62;   // 2026-11-19 move shared font faces to common.css
-const DETAIL_JS_VERSION = 1;     // 2026-11-19 shared detail-page behavior
+const DETAIL_JS_VERSION = 3;     // 2026-12-08 story image loader
 const DATA_HUB_VERSION = 11;
 const SEARCH_JS_VERSION = 11;
 const LANG_TOGGLE_VERSION = 4;
@@ -1939,7 +1939,7 @@ function articlePage(a, resolveEntities, lang = 'ja', festivals = [], editionsBy
       <div class="article-content">
         <div class="article-excerpt">${esc(L.excerpt || '')}</div>
         <div class="article-body">${renderedBody}</div>
-        <div class="article-share">${festivalShareButtons(L.title, canonical, lang)}</div>
+        <div class="article-share">${festivalShareButtons(L.title, canonical, lang, { excerpt: L.excerpt || truncate(stripTags(L.body || ''), 160), category: a.category || 'NEWS', date: a.date, image: a.image })}</div>
         ${articlePreferredSourceHtml(lang)}
       </div>
       <aside class="article-sidebar">
@@ -2599,10 +2599,13 @@ function festivalRelatedCardsForPage(current, lang, allFestivals, editionsByFest
 }
 
 // 記事ページでも使う共有ボタン markup。
-function festivalShareButtons(name, canonical, lang) {
+function festivalShareButtons(name, canonical, lang, storyData = null) {
   const title = encodeURIComponent(`${name} — TECHNO JAPAN`);
   const url = encodeURIComponent(canonical);
   const label = lang === 'en' ? 'Share' : '共有';
+  const localImage = storyData?.image && !/^https?:\/\//i.test(String(storyData.image)) ? `/${String(storyData.image).replace(/^\/+/, '')}` : '';
+  const storyButton = storyData && localImage
+    ? `<button class="share-btn share-image-btn" type="button" data-share-title="${esc(name)}" data-share-excerpt="${esc(storyData.excerpt || '')}" data-share-category="${esc(storyData.category || 'NEWS')}" data-share-date="${esc(storyData.date || '')}" data-share-image="${esc(localImage)}" data-share-url="${esc(canonical)}" aria-label="${lang === 'en' ? 'Create share image' : 'シェア画像を作る'}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"></rect><circle cx="9" cy="9" r="1.5"></circle><path d="m6 17 4-4 3 3 2-2 3 3"></path></svg></button>` : '';
   return `<div class="share-buttons">
       <span class="share-buttons-label">SHARE</span>
       <a class="share-btn" href="https://twitter.com/intent/tweet?text=${title}&url=${url}" target="_blank" rel="noopener" aria-label="${label}: X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg></a>
@@ -2611,6 +2614,7 @@ function festivalShareButtons(name, canonical, lang) {
       <button class="share-btn share-copy-btn" type="button" data-copy-url="${esc(canonical)}" aria-label="${lang === 'en' ? 'Copy URL' : 'URLをコピー'}">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7h11v14H8zM5 17H3V3h12v2"></path></svg>
       </button>
+      ${storyButton}
     </div>`;
 }
 
