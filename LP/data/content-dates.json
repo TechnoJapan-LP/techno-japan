@@ -540,8 +540,8 @@
     "date": "2026-12-05"
   },
   "artist:space-drum-meditation": {
-    "hash": "da93eee39b83a0e407810596335ca88c368aee0aa25022f74474f3bef4ed7f73",
-    "date": "2026-11-19"
+    "hash": "12fef3f508f5eb188f777f9aefd231dee772d8d4b421a55d3caed669f5d04ccb",
+    "date": "2026-12-07"
   },
   "artist:stanislav-tolkachev": {
     "hash": "2e5157072f0ea882cc22156513d7d334e51cc1d57239f603973977f8b78f58c5",
@@ -608,7 +608,7 @@
     "date": "2026-12-05"
   },
   "artist:yama": {
-    "hash": "c81ca7ac6aa36b76bb81713ae4bcf1c17fb4e3185d685b1ca3ddb75216c6bcd0",
+    "hash": "f9f6d1ef2505faa5ed2499b1bd55299de633066d20aff81d00c3c3f2605fb6ed",
     "date": "2026-12-07"
   },
   "artist:yamarchy": {
@@ -620,8 +620,8 @@
     "date": "2026-12-07"
   },
   "artist:you-forgot": {
-    "hash": "e78225f90a0fbaa07f46629c86b6cd07ec19b26f8f18fc0f1a4b91251d0e0bc2",
-    "date": "2026-11-19"
+    "hash": "8709f1115a201e390dc0c5d4b564781d49a5e47ad573c65eba5c74a4e7ed49b4",
+    "date": "2026-12-07"
   },
   "artist:ysk": {
     "hash": "595afa95a379b161a3544d493e75410c0ae5edde38b3cbe9c8e3d7229d0dc309",
@@ -640,8 +640,8 @@
     "date": "2026-12-06"
   },
   "festival:99flags": {
-    "hash": "bce4f4a96771767eda937def437bf8d59ccf91d6f12d84f715ab31b0ef0e35bc",
-    "date": "2026-12-06"
+    "hash": "b9a03efdb0464cdb851cf4c95072c05654da0dfbeb464ebe5187dcb33342e11a",
+    "date": "2026-12-07"
   },
   "festival:ala": {
     "hash": "0b17a37871907f6f34f97f633370f42e05555d8a0ae9d48a16c34dabbdf0f06e",
@@ -696,8 +696,8 @@
     "date": "2026-12-06"
   },
   "festival:colors-presents-soundcamp": {
-    "hash": "0f10a1b3ea8a0ea554a4daab2409d58b3d1a78b8999faf672a315be9cb19130d",
-    "date": "2026-12-06"
+    "hash": "dee6b661fc05c71d2363a0d8d1535a0f571b3c9a8f3504270af69aa5fb3b7b4b",
+    "date": "2026-12-07"
   },
   "festival:delta-commit": {
     "hash": "350e31b81b4dd7705581a81f48a51068eb55a7e031e9d4852a01320b95b214fc",
@@ -836,7 +836,7 @@
     "date": "2026-12-06"
   },
   "festival:moment": {
-    "hash": "90a8209e1e03ffba4df96cd7b35379ebfb236c9a1e235d17408cf599a6eecd53",
+    "hash": "253a8b7af36ac7854aac529e63b1f7a225752c2514c8094a2adfc60c72bc61f1",
     "date": "2026-12-07"
   },
   "festival:mori-michi-ichiba": {
@@ -884,7 +884,7 @@
     "date": "2026-12-06"
   },
   "festival:otsukimi": {
-    "hash": "e32b09a3531f95ca6b1ba8a993b7c0a7a89919a655d66ea1e05b8be3fb057999",
+    "hash": "81933343049d4d32af1a5792b404c919264c9e471af01e9317c487032e2994ac",
     "date": "2026-12-07"
   },
   "festival:parallel-world": {
@@ -892,7 +892,7 @@
     "date": "2026-12-06"
   },
   "festival:paramount": {
-    "hash": "da8f18dd432db8d1421957fceb2daab19598780e5c1cb50790bcbcea0f7b9c87",
+    "hash": "11ad4468784b4f5989527502fb485aed03332a349c51bc517fda3cb0ef1c5826",
     "date": "2026-12-07"
   },
   "festival:prox": {

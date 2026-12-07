@@ -1,5 +1,5 @@
 {
-  "_generatedAt": "2026-12-07T03:45:06.875Z",
+  "_generatedAt": "2026-12-07T04:25:58.854Z",
   "count": 3960,
   "items": [
     {
@@ -621,8 +621,9 @@
     },
     {
       "EDITION_ID": "paramount-2026",
-      "ACT_LABEL": "Space Drum Meditation - Live",
-      "SET_TYPE": "dj",
+      "ARTIST_ID": "space-drum-meditation",
+      "ACT_LABEL": "Space Drum Meditation",
+      "SET_TYPE": "live",
       "SORT": "3"
     },
     {
@@ -1289,7 +1290,7 @@
     },
     {
       "EDITION_ID": "otsukimi-2025",
-      "ACT_LABEL": "YouForgot",
+      "ARTIST_ID": "you-forgot",
       "SET_TYPE": "dj",
       "SORT": "3"
     },
@@ -2660,7 +2661,7 @@
     },
     {
       "EDITION_ID": "99flags-2024",
-      "ACT_LABEL": "yama'",
+      "ARTIST_ID": "yama",
       "SET_TYPE": "dj",
       "SORT": "4"
     },
@@ -6201,7 +6202,7 @@
     },
     {
       "EDITION_ID": "colors-presents-soundcamp-2026",
-      "ACT_LABEL": "YOUFORGOT",
+      "ARTIST_ID": "you-forgot",
       "SET_TYPE": "dj",
       "SORT": "12"
     },
@@ -21781,7 +21782,7 @@
     },
     {
       "EDITION_ID": "moment-2023",
-      "ACT_LABEL": "YOUFORGOT",
+      "ARTIST_ID": "you-forgot",
       "SET_TYPE": "dj",
       "SORT": "19"
     },
@@ -23156,7 +23157,7 @@
     },
     {
       "EDITION_ID": "otsukimi-2022",
-      "ACT_LABEL": "YOUFORGOT",
+      "ARTIST_ID": "you-forgot",
       "SET_TYPE": "dj",
       "SORT": "14"
     },
@@ -23242,7 +23243,7 @@
     },
     {
       "EDITION_ID": "otsukimi-2023",
-      "ACT_LABEL": "YOUFORGOT",
+      "ARTIST_ID": "you-forgot",
       "SET_TYPE": "dj",
       "SORT": "11"
     },
