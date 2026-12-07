@@ -17711,3 +17711,10 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 - headless Chrome・CDP で iPhone 相当（390×844・dpr3・touch・iPhone UA）: `articles/rural-2027-lineup.html` と `en/articles/rdc-2027-lineup.html` で SHARE 欄の画像ボタンをタップ → シートが画面下に開く（top 228 / bottom 832）、既定背景 TJ（hp）が押下状態、「画像をシェア」/"Share image" が有効、背景 RED・PHOTO に切替してプレビュー更新、Esc で閉じる、例外・console error なし。初期表示で share-card.js / share-sheet.js は未取得（logo-wordmark.png・bg-grain.webp はページ本体が元々読む）。
 - CMS（ローカル・認証/GAS スタブ、1280px）: VENUE フォームの並びが Image from URL → 手動アップロード → Image Position → GALLERY → 説明（Description）。
 - 未確認: iPhone 実機での共有シート → Instagram ストーリーズ送信、リンクのクリップボードコピー（実機）。本番反映後にユーザーに依頼。
+
+### 本番確認（2026-12-08、db081979d deploy success・Publish pipeline success）
+- preflight: 1回目「?v の上げ忘れ」（common.js / detail.css）→ COMMON_JS 24・DETAIL_CSS 102 に上げ生成物を再生成。2回目「ARTICLE本番表示プレビュー」（cms.js の記事プレビューが detail.css?v=101）→ 102 に修正。3回目全103件成功。
+- curl（UA TJAudit）: `articles/rural-2027-lineup.html` に share-image-btn・common.js?v=24・detail.js?v=3、`/share-card.js?v=3` 200、`cms.html` が `cms.js?v=242`。
+- 本番を headless Chrome・CDP iPhone 相当（390×844・dpr3・touch・iPhone UA）で `articles/rural-2027-lineup.html` と `en/articles/rdc-2027-lineup.html`: ボタンをタップ → シート表示、既定 TJ、「画像をシェア」/"Share image" 有効、RED・PHOTO 切替、Esc で閉じる、例外・console error（CSP 含む）なし。
+- 本番 CMS（認証と GAS 通信はスタブ・書き込みなし）: 記事フォーム最下部の「Instagram 用」でフィード D2・ストーリー A2・キャプション生成。VENUE フォームの並び Image from URL → 手動アップロード → Image Position → GALLERY → Description。
+- 未確認: iPhone 実機の共有シート → Instagram ストーリーズ送信、実機でのリンクのクリップボードコピー（ユーザーに依頼）。
