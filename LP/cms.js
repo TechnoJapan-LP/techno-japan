@@ -2710,7 +2710,12 @@ function festPickerSetValue(id){
     });
   }
 }
-function entityPickerRows(entity) { return readSheetCache(entity) || []; }
+function entityPickerConfig(entity) {
+  return entity === 'artistVenue'
+    ? { source: 'venue', field: 'a-venueIds' }
+    : { source: entity, field: 'ar-' + entity + 'Ids' };
+}
+function entityPickerRows(entity) { return readSheetCache(entityPickerConfig(entity).source) || []; }
 
 // 関連アーティストの一括入力は、表示用の表記と保存用のIDを分離する。
 function artistBulkKey(s){
@@ -2803,18 +2808,19 @@ function artistBulkAddSelected(){
   artistBulkResult('選択したアーティストを追加しました');
 }
 function entityPickerFilter(entity) {
-  const input = document.getElementById('ar-' + entity + 'Ids-search');
-  const list = document.getElementById('ar-' + entity + 'Ids-list');
+  const cfg = entityPickerConfig(entity);
+  const input = document.getElementById(cfg.field + '-search');
+  const list = document.getElementById(cfg.field + '-list');
   if (!input || !list) return;
   const rows = entityPickerRows(entity).filter((row) => row.id);
   if (!rows.length) {
     list.innerHTML = '<div class="fp-empty">一覧を読み込み中…</div>';
     list.hidden = false;
-    ensureSheetCache(entity).then(() => { if (!list.hidden) entityPickerFilter(entity); });
+    ensureSheetCache(cfg.source).then(() => { if (!list.hidden) entityPickerFilter(entity); });
     return;
   }
   const q = input.value.toLocaleLowerCase().trim();
-  const selected = new Set(g('ar-' + entity + 'Ids').split(',').filter(Boolean));
+  const selected = new Set(g(cfg.field).split(',').filter(Boolean));
   const hits = rows.filter((row) => {
     const names = [row.name, row.name_en, row.NAME, row.NAME_EN, row.id].filter(Boolean).map(String).join(' ').toLocaleLowerCase();
     return (!q || names.includes(q)) && !selected.has(String(row.id));
@@ -2825,26 +2831,29 @@ function entityPickerFilter(entity) {
   list.hidden = false;
 }
 function entityPickerSelect(entity, id, name) {
-  const input = document.getElementById('ar-' + entity + 'Ids');
+  const cfg = entityPickerConfig(entity);
+  const input = document.getElementById(cfg.field);
   const ids = input.value.split(',').map((value) => value.trim()).filter(Boolean);
   if (!ids.includes(id)) ids.push(id);
   input.value = ids.join(',');
-  const selected = document.getElementById('ar-' + entity + 'Ids-selected');
+  const selected = document.getElementById(cfg.field + '-selected');
   selected.innerHTML = ids.map((value) => '<span class="entity-chip">'+esc((value === id ? name : (entityPickerRows(entity).find((row) => String(row.id) === value)?.name || value)))+' <button type="button" class="fp-clear" data-picker-remove="'+esc(value)+'" data-picker-entity="'+entity+'" title="解除">×</button></span>').join('');
   selected.hidden = false;
-  document.getElementById('ar-' + entity + 'Ids-search').value = '';
-  document.getElementById('ar-' + entity + 'Ids-list').hidden = true;
+  document.getElementById(cfg.field + '-search').value = '';
+  document.getElementById(cfg.field + '-list').hidden = true;
   markFormDirty();
 }
 function entityPickerRemove(entity, id) {
-  const ids = g('ar-' + entity + 'Ids').split(',').filter((value) => value && value !== id);
-  document.getElementById('ar-' + entity + 'Ids').value = ids.join(',');
+  const cfg = entityPickerConfig(entity);
+  const ids = g(cfg.field).split(',').filter((value) => value && value !== id);
+  document.getElementById(cfg.field).value = ids.join(',');
   entityPickerRender(entity);
   markFormDirty();
 }
 function entityPickerRender(entity) {
-  const input = document.getElementById('ar-' + entity + 'Ids');
-  const selected = document.getElementById('ar-' + entity + 'Ids-selected');
+  const cfg = entityPickerConfig(entity);
+  const input = document.getElementById(cfg.field);
+  const selected = document.getElementById(cfg.field + '-selected');
   if (!input || !selected || !input.value) { if (selected) selected.hidden = true; return; }
   selected.innerHTML = input.value.split(',').filter(Boolean).map((id) => {
     const row = entityPickerRows(entity).find((item) => String(item.id) === id);
@@ -2853,13 +2862,14 @@ function entityPickerRender(entity) {
   selected.hidden = false;
 }
 function entityPickerSetValue(entity, value) {
+  const cfg = entityPickerConfig(entity);
   const ids = (Array.isArray(value) ? value : String(value || '').split(',')).map((id) => String(id).trim()).filter(Boolean);
-  const input = document.getElementById('ar-' + entity + 'Ids');
+  const input = document.getElementById(cfg.field);
   if (!input) return;
   input.value = [...new Set(ids)].join(',');
   if(entity==='artist') artistBulkClear();
   entityPickerRender(entity);
-  if (!entityPickerRows(entity).length) ensureSheetCache(entity).then(() => entityPickerRender(entity));
+  if (!entityPickerRows(entity).length) ensureSheetCache(cfg.source).then(() => entityPickerRender(entity));
 }
 document.addEventListener('click', (event) => {
   const bulk=event.target.closest('[data-artist-bulk]');
@@ -5948,7 +5958,7 @@ const SHEET_FIELD_NAMES = [
   'title_en','excerpt_en','body_en','cardRatio','heroRatio','festivalId','artistIds','venueIds','readTime','updatedAt',
   'metaDescription','publishAt','ogImage','editorNotes','authorId',
   // FESTIVALS / VENUES / ARTISTS
-  'name_en','desc_en','bio_en','location_ja','name_ja','ticketUrl','venueId','instagramUrl',
+  'name_en','desc_en','bio_en','location_ja','name_ja','ticketUrl','venueId','venueIds','instagramUrl',
   'subtype','hours','hours_en','charge','charge_en','features','name_kana','access','access_en','address_en','sound','gallery',
   // EDITIONS / LINEUPS（camelCase 消費箇所向け）
   'editionId','festivalId','artistId','actLabel','setType',
@@ -6438,6 +6448,7 @@ function editRow(section, rowNum){
     setVal('a-imagePosition',row.imagePosition || '');
     setVal('a-instagram',row.instagram); setVal('a-soundcloud',row.soundcloud);
     setVal('a-bandcamp',row.bandcamp); setVal('a-website',row.website);
+    entityPickerSetValue('artistVenue', row.venueIds || row.venueids || '');
     if(typeof syncArtistImagePos==='function') syncArtistImagePos();
     if(row.image) showCurrentImage('preview-a-image',row.image,"clearImageField('a',{section:'artist'})");
   }
@@ -6809,7 +6820,7 @@ function saveEdit(section){
   }
   else if(section==='artist'){
     Object.assign(payload,{id:g('a-id'),name:g('a-name'),city:g('a-city'),country:g('a-country'),
-      genre:normalizeArtistGenre_(g('a-genre')),image:g('a-image'),imagePosition:g('a-imagePosition'),bio:g('a-bio'),
+      genre:normalizeArtistGenre_(g('a-genre')),image:g('a-image'),imagePosition:g('a-imagePosition'),bio:g('a-bio'),venueIds:g('a-venueIds'),
       instagram:g('a-instagram'),soundcloud:g('a-soundcloud'),
       bandcamp:g('a-bandcamp'),website:g('a-website')});
   }
@@ -8055,7 +8066,7 @@ function submitToSheet(section){
   }
   else if(section==='artist'){
     payload={action:'add_artist',id:g('a-id'),name:g('a-name'),city:g('a-city'),country:g('a-country'),
-      genre:normalizeArtistGenre_(g('a-genre')),image:g('a-image'),imagePosition:g('a-imagePosition'),bio:g('a-bio'),
+      genre:normalizeArtistGenre_(g('a-genre')),image:g('a-image'),imagePosition:g('a-imagePosition'),bio:g('a-bio'),venueIds:g('a-venueIds'),
       instagram:g('a-instagram'),soundcloud:g('a-soundcloud'),bandcamp:g('a-bandcamp'),website:g('a-website')};
     if(!payload.id||!payload.name)return toast('ID and Name required','error');
   }
@@ -9374,6 +9385,9 @@ function buildArtistsJs(rows){
     if(r.bio) l.push('    bio: "'+q(r.bio)+'",');
     if(r.bio_en) l.push('    bio_en: "'+q(r.bio_en)+'",');
     if(r.name_en) l.push('    name_en: "'+q(r.name_en)+'",');
+    const venueIds = [...new Set((Array.isArray(r.venueIds) ? r.venueIds : String(r.venueIds || r.venueids || '').split(','))
+      .map(v => String(v).trim().toLowerCase()).filter(v => /^[a-z0-9-]+$/.test(v)))];
+    if(venueIds.length) l.push('    venueIds: '+JSON.stringify(venueIds)+',');
     const links=[];
     if(r.instagram) links.push('      instagram: "'+q(r.instagram)+'"');
     if(r.soundcloud) links.push('      soundcloud: "'+q(r.soundcloud)+'"');
@@ -9648,11 +9662,12 @@ function submitFestival(){
    GENERATE CODE — ARTIST
    ============================================================== */
 function submitArtist(){
-  const d={id:g('a-id'),name:g('a-name'),city:g('a-city'),country:g('a-country'),genre:g('a-genre'),image:g('a-image'),imagePosition:g('a-imagePosition'),bio:g('a-bio'),instagram:g('a-instagram'),soundcloud:g('a-soundcloud'),bandcamp:g('a-bandcamp'),website:g('a-website')};
+  const d={id:g('a-id'),name:g('a-name'),city:g('a-city'),country:g('a-country'),genre:g('a-genre'),image:g('a-image'),imagePosition:g('a-imagePosition'),bio:g('a-bio'),venueIds:g('a-venueIds'),instagram:g('a-instagram'),soundcloud:g('a-soundcloud'),bandcamp:g('a-bandcamp'),website:g('a-website')};
   if(!d.id||!d.name)return toast('ID and Name required','error');
   const lines=[`  {`,`    id: "${d.id}",`,`    name: "${d.name}",`,`    city: "${d.city}",`,`    country: "${d.country}",`,`    genre: "${d.genre}",`,`    image: "${d.image}",`];
   if(d.imagePosition) lines.push(`    imagePosition: "${d.imagePosition}",`);
   lines.push(`    bio: "${escDesc(d.bio)}",`);
+  if(d.venueIds) lines.push(`    venueIds: ${JSON.stringify(d.venueIds.split(',').map(v=>v.trim().toLowerCase()).filter(Boolean))},`);
   const links=[];
   if(d.instagram)links.push(`      instagram: "${d.instagram}",`);
   if(d.soundcloud)links.push(`      soundcloud: "${d.soundcloud}",`);
@@ -9736,7 +9751,7 @@ function resetForm(section){
   const fields={
     venue:['v-id','v-name','v-city','v-area','v-subtype','v-name_kana','v-access','v-access_en','v-hours','v-hours_en','v-charge','v-charge_en','v-image','v-imagePosition','v-gallery','v-gallery-2-path','v-gallery-3-path','v-capacity','v-address','v-address_en','v-lat','v-lng','v-url','v-instagram','v-desc','v-imageUrl','v-gallery-2-url','v-gallery-3-url'],
     festival:['f-id','f-name','f-name_ja','f-city','f-sound','f-location','f-location_ja','f-url','f-ticketUrl','f-instagram','f-address','f-lat','f-lng','f-dateStart','f-dateEnd','f-image','f-imagePosition','f-flyer','f-heroGradient','f-desc','f-imageUrl','f-flyerUrl'],
-    artist:['a-id','a-name','a-city','a-country','a-genre','a-image','a-imagePosition','a-bio','a-instagram','a-soundcloud','a-bandcamp','a-website','a-imageUrl'],
+    artist:['a-id','a-name','a-city','a-country','a-genre','a-image','a-imagePosition','a-bio','a-venueIds','a-instagram','a-soundcloud','a-bandcamp','a-website','a-imageUrl'],
     event:['e-name','e-date','e-venue','e-city','e-time','e-desc','e-link'],
     article:['ar-id','ar-title','ar-category','ar-date','ar-updatedAt','ar-author','ar-image','ar-imageUrl','ar-readTime','ar-views','ar-excerpt','ar-body','ar-tags','ar-cardRatio','ar-heroRatio','ar-festivalId','ar-artistIds','ar-venueIds','ar-title_en','ar-excerpt_en','ar-body_en'],
     author:['au-id','au-name','au-bio','au-image','au-instagram','au-twitter','au-website'],
@@ -9749,6 +9764,7 @@ function resetForm(section){
   if(section==='festival') { setFestivalDateEditingMode(false); setSoundGalleryAvailability('festival',false); }
   if(section==='event'){lineups.e=[];renderLineupTags('e')}
   if(section==='article'){document.getElementById('ar-category').value='REPORT';document.getElementById('ar-featured').value='false';document.getElementById('ar-status').value='draft';document.getElementById('ar-author').value='TECHNO JAPAN 編集部';entityPickerRender('artist');entityPickerRender('venue');artistBulkClear();setArticleBody('')}
+  if(section==='artist') entityPickerRender('artistVenue');
   // Publishing fields をクリア（author以外）
   if(section !== 'author') clearPubFields(section);
   // author には出力ボックスが無い（無い場合に落ちると保存フローが途中で死ぬ）

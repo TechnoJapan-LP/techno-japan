@@ -17525,3 +17525,36 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 ### 本番確認（2026-12-07、ded7b04e3 ＋ Publish pipeline 47748439238 success）
 - https://techno-japan.media の静的ページを curl（UA に TJAudit）で確認: `festivals/rural.html` に `/artists/occa.html`・`/artists/sunju-hargun.html` のリンク、両アーティストページに rural。`artists/kuniyuki.html` に big-fun / mutek / each-story / rainbow-disco-club。`artists/you-forgot.html` に colors-presents-soundcamp / otsukimi / moment。`artists/yama.html` に 99flags。`artists/space-drum-meditation.html` に paramount、`festivals/paramount.html` から space-drum-meditation へリンク。
 - 本番 CMS（Chrome・ログイン済み・`cms.html?cb=…`、`cms.js?v=236` を確認）で ARTIST_DB 224件を読み込み、関数を直接呼んで確認（保存なし）: YOUFORGOT / YouForgot → you-forgot、yama' → yama、`YOUFORGOT b2b Yama` → 2人に分割、Yuta USHIMADO / Haruka Hirata / Haruka Katagata は未リンク、`lineupArtistByLabel('7e')`（下書き）は従来どおり 7e。例外なし。
+
+## 2026-12-07 アーティスト⇄会場相互リンク（ARTISTS.venueIds）と記事の紐づけ修正
+
+### 実施
+- 背景（ユーザー依頼「会場への道から進めて」）: 会場22件への内部リンクは会場同士・一覧・記事2本だけだった。フェス開催回278件と会場（全て都市部クラブ）は重ならず、フェス⇄会場の紐づけは対象0件のため見送り。
+- ARTISTS に `venueIds`（ホームの会場、VENUES の ID をカンマ区切り）を追加する実装。fetch-data.mjs で正規化（小文字・重複除去）と参照切れ／非公開 VENUE の警告、CMS の data.js 出力にも載せる。実装は Codex。
+- 表示: アーティスト詳細（JA/EN）に `HOME VENUE`、会場詳細（JA/EN）に `RESIDENTS`（公開アーティストを名前順）。見出しは既存の節（APPEARANCES / NEARBY / RELATED）に合わせ英語大文字で JA/EN 共通。JSON-LD は変更なし。
+- CMS: ARTIST フォームに VENUES の entity picker「ホームの会場（VENUES）」。編集読み込み・update_row（saveEdit）・新規 add_artist・コード生成・リセットに venueIds。`cms.js?v=237`。
+- 入れる基準（ユーザー判断）: **クラブのレジデントのみ**。レジデントパーティー（DJ Nobu の WOMB「Reprise」、iron の VENT「SAMSARA」）・主宰・常連・出演歴は入れない。初回は risa-taniguchi→womb、yamarchy→mitsuki、levolant→mitsuki。会場名の自動判定はしない（"unit" "the room" などが英文紹介文に普通の単語として出るのを実測）。
+- データ修正（ユーザー承認、Sheets API でセル単位、読み直して前後不変を確認）:
+  - ARTICLES 27行目 resonance-2026-info の venueIds（AD27）に `forestlimit`。
+  - ARTICLES 31行目 rural-2027-lineup の artistIds（AC31）の `occa-b2b-sunju-hargun` を `occa,sunju-hargun` に。
+  - treak-2026-info は本文の「bar bonobo」が京都の別店で、東京の BONOBO ではないため紐づけない。
+- 検査 `scripts/check_artist_venue_links.mjs` を追加し preflight に登録。
+
+### コミット
+- このエントリを含むコミット
+
+### 検証
+- 擬似データ（data.js の3人に venueIds）で `build-detail-pages.mjs` 完走。`artists/risa-taniguchi.html` → `/venues/womb.html`、`artists/yamarchy.html` → `/venues/mitsuki.html`、`en/artists/levolant.html` → `/en/venues/mitsuki.html`。`venues/womb.html` に risa-taniguchi、`venues/mitsuki.html`・`en/venues/mitsuki.html` に levolant / yamarchy。venueIds の無い dj-nobu・circus-tokyo には節が出ない。JA/EN 行数一致（risa-taniguchi 240/240、womb 209/209）。生成物と data.js は元に戻した。
+- ローカル http.server ＋ headless Chrome: PC 1280px（venues/mitsuki・artists/yamarchy の全体スクリーンショットで崩れなし）、スマホ 390px（CDP Emulation、dpr2・touch）で横はみ出しなし（scrollWidth 390）、カード2列。
+- `node scripts/check_artist_venue_links.mjs` 成功。
+
+### 変更したパターン
+- ARTISTS の新列 venueIds の取得・生成・表示（アーティスト詳細／会場詳細、JA/EN）。
+- CMS の entity picker を記事以外（ARTIST フォーム）でも使えるよう設定化（`entityPickerConfig`）。
+
+### 未確認の類似パターン
+- 本番 CMS での入力→保存→再表示: 本番データへの保存になるため、シートへの値入力は Sheets API で行い、CMS では読み込み表示のみ確認する（push 後に実施）。
+- 非公開アーティスト64人の紹介文に出てくる会場: 未確認（公開時に基準どおり確認）。
+
+### 次の担当への注意・判断待ち
+- push 後: ARTISTS シートに列 `venueIds` を追加（V1、ヘッダー行の既存セルは触らない）→ 3人のセルに値 → Publish pipeline → 本番確認。

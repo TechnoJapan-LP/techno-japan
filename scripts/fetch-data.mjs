@@ -308,6 +308,9 @@ async function main() {
 
   const artistIds = new Set(raw.ARTISTS.map(r => r.ID).filter(Boolean));
   const venueIds = new Set(raw.VENUES.map(r => r.ID).filter(Boolean));
+  const publishedVenueIds = new Set(raw.VENUES.filter(r => isPublished(r)).map(r => String(r.ID || '').trim()).filter(Boolean));
+  const refIds = (value) => [...new Set((Array.isArray(value) ? value : String(value || '').split(','))
+    .map(v => String(v).trim().toLowerCase()).filter(v => ID_RE.test(v)))];
 
   // --- ARTISTS ---
   const seenA = new Map();
@@ -317,8 +320,13 @@ async function main() {
     validateId('ARTISTS', r.ID, seenA, pub, r._row);
     checkGenre('ARTISTS', r.ID, r.GENRE);
     if (r.URL && /instagram\.com/i.test(r.URL)) warnings.push(`ARTISTS ${r.ID}: URLカラムにinstagram.com`);
+    const artistVenueIds = refIds(r.venueIds || r.venueids || r.VENUE_IDS);
+    for (const venueId of artistVenueIds) {
+      if (!venueIds.has(venueId)) warnings.push(`ARTISTS ${r.ID}: venueIds参照切れ "${venueId}"`);
+      else if (!publishedVenueIds.has(venueId)) warnings.push(`ARTISTS ${r.ID}: venueIdsに非公開VENUE "${venueId}"`);
+    }
     if (!pub) continue;
-    artists.push(stripMeta(r));
+    artists.push(stripMeta({ ...r, ...(artistVenueIds.length ? { venueIds: artistVenueIds } : {}) }));
   }
 
   // --- VENUES ---

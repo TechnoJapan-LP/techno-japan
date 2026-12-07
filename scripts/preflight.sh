@@ -154,6 +154,7 @@ run "日本語・英語トップURL"              python3 scripts/check_top_link
 run "構造化データと AI 向けファイル"       node scripts/check_jsonld.mjs
 run "タイトル長と終了年"                  node scripts/check_titles.mjs
 run "アーティスト詳細ページ"              node scripts/check_artist_pages.mjs
+run "アーティスト⇄会場リンク"              node scripts/check_artist_venue_links.mjs
 run "CMS の Image Position が届く"      node scripts/check_image_position.mjs
 run "ヘッダー・フッターのロゴ"      node scripts/check_header_logo.mjs
 run "共通ヘッダー・メニュー・フッター" python3 scripts/check_shared_chrome.py

@@ -3073,7 +3073,7 @@ function artistStableHash(left, right) {
   return hash >>> 0;
 }
 
-function artistPage(a, artistsById, lang = 'ja', artistAppearances = new Map(), editionsByFestival = new Map(), articles = []) {
+function artistPage(a, artistsById, lang = 'ja', artistAppearances = new Map(), editionsByFestival = new Map(), articles = [], venues = []) {
   const hubHref = `${lang === 'en' ? '/en' : ''}/artists.html`;
   const prefix = lang === 'en' ? '/en' : '';
   const altHref = (lang === 'ja' ? '/en' : '') + `/artists/${a.id}.html`;
@@ -3198,6 +3198,25 @@ function artistPage(a, artistsById, lang = 'ja', artistAppearances = new Map(), 
       <div class="artist-appearance-columns row mono"><span>Date</span><span>Festival</span><span class="hide">Location</span><span>Status</span></div>${upcomingBlock}${pastBlock}
     </section>`
     : '';
+  const homeVenues = articleRefIds(a, 'venueIds')
+    .map((id) => venues.find((venue) => String(venue.id || '').toLowerCase() === id))
+    .filter(Boolean);
+  const homeVenuesHtml = homeVenues.length
+    ? `<section class="venue-nearby artist-home-venues">
+      <div class="festival-section-heading"><h2 class="disp">HOME VENUE</h2></div>
+      <div class="venue-nearby-grid">${homeVenues.map((venue) => {
+        const venueName = lang === 'en' ? (venue.name_en || venue.name) : venue.name;
+        const venueArea = lang === 'en' ? placeEn(venue.area || venue.city) : placeJa(venue.area || venue.city);
+        const venueImage = venue.image ? cardImagePath(venue.image) : '';
+        const venueSrc = venueImage ? (/^https?:/i.test(venueImage) ? venueImage : `/${venueImage}`) : '';
+        return `<a class="venue-nearby-card card" href="${prefix}/venues/${encodeURIComponent(venue.id)}.html">
+          <div class="venue-nearby-image img">${venueSrc ? `<img ${dimensionAttrs(venueImage)} src="${esc(venueSrc)}"${largeSrcsetAttr(venue.image, '(max-width: 900px) calc((100vw - 48px) / 2), calc((min(100vw, 1360px) - 80px - 72px) / 4)')} alt="${esc(venueName)}" loading="lazy" decoding="async"${imagePositionStyle(venue)}>` : ''}</div>
+          <span class="disp venue-nearby-name">${esc(venueName)}</span>
+          <span class="mono">${esc(venueArea || '')}</span>
+        </a>`;
+      }).join('')}</div>
+    </section>`
+    : '';
   const relatedCandidates = [...artistsById.values()]
     .filter((artist) => String(artist.id) !== String(a.id))
     .map((artist) => {
@@ -3259,8 +3278,8 @@ function artistPage(a, artistsById, lang = 'ja', artistAppearances = new Map(), 
   const headImage = a.image
     ? `<img ${dimensionAttrs(a.image)} src="/${String(a.image).replace(/^\//, '')}"${heroSrcsetAttr(a.image, '(max-width: 900px) calc(100vw - 32px), min(510px, 41vw)')} alt="${esc(name)}" fetchpriority="high"${imagePositionStyle(a)}>`
     : '';
-  const sectionsHtml = appearancesHtml || relatedHtml || articlesHtml || faqHtml
-    ? `\n    ${appearancesHtml}${relatedHtml}${articlesHtml}${faqHtml}`
+  const sectionsHtml = appearancesHtml || homeVenuesHtml || relatedHtml || articlesHtml || faqHtml
+    ? `\n    ${appearancesHtml}${homeVenuesHtml}${relatedHtml}${articlesHtml}${faqHtml}`
     : '';
 
   const body = `<article class="detail-page artist-detail artist-detail-v2">
@@ -3650,6 +3669,22 @@ function venuePage(v, lang = 'ja', allFestivals = [], editionsByFestival = new M
       <div class="festival-section-heading"><h2 class="disp">Stories</h2><a class="mono" href="${prefix}/news.html">All stories →</a></div>
       ${relatedStoryCardsHtml(venueArticles, lang, { forceEnglishPath: true, compactDate: true, grid: true, heading: '' })}
     </section>` : '';
+  const venueArtists = [...artistsById.values()]
+    .filter((artist) => articleRefIds(artist, 'venueIds').includes(String(v.id || '').toLowerCase()))
+    .sort((a, b) => String(a.name || '').localeCompare(String(b.name || ''), 'ja') || String(a.id).localeCompare(String(b.id)));
+  const venueArtistsHtml = venueArtists.length ? `<section class="artist-related-artists venue-artists">
+      <div class="festival-section-heading"><h2 class="disp">RESIDENTS</h2></div>
+      <div class="artist-related-grid">${venueArtists.map((artist) => {
+        const artistName = lang === 'en' ? (artist.name_en || artist.name) : artist.name;
+        const artistGenreText = artistGenres(artist).join(' / ');
+        const artistImage = artist.image;
+        return `<a class="artist-related-card card" href="${prefix}/artists/${encodeURIComponent(artist.id)}.html">
+          <div class="artist-related-image img">${artistImage ? `<img ${dimensionAttrs(cardImagePath(artistImage))} src="/${cardImagePath(artistImage)}"${largeSrcsetAttr(artistImage, '(max-width: 900px) calc((100vw - 48px) / 2), calc((min(100vw, 1360px) - 80px - 72px) / 5)')} alt="${esc(artistName)}" loading="lazy" decoding="async"${imagePositionStyle(artist)}>` : ''}</div>
+          <span class="disp artist-related-name">${esc(artistName)}</span>
+          <span class="mono">${esc(artistGenreText)}</span>
+        </a>`;
+      }).join('')}</div>
+    </section>` : '';
 
   const body = `<article class="detail-page venue-detail venue-detail-v2">
   <div class="wrap venue-detail-wrap">
@@ -3667,6 +3702,7 @@ function venuePage(v, lang = 'ja', allFestivals = [], editionsByFestival = new M
     </section>
     ${eventsHtml}
     ${nearbyHtml}
+    ${venueArtistsHtml}
     ${storiesHtml}
     ${faqItems.length ? `\n    <section class="venue-faq">${festivalFaqDetailsHtml(faqItems, lang, true)}</section>` : ''}
     ${updatedLabel(modified, lang)}
@@ -4559,14 +4595,14 @@ ${FAVICON_TAGS}
   const counts = {
     articles: writeAll(pubArticles.map((a) => articlePage(a, resolveEntities, 'ja', pubFests, editionsByFestival, pubVenues, festivalData, ARTICLES, ARTISTS, authorIndex, lineupsByEdition, ALL_ARTISTS)).concat(redirectStubs('articles', liveArticleIds)), 'articles'),
     festivals: writeAll(pubFests.map((f) => festivalPage(f, editionsByFestival.get(f.id) || [], lineupsByEdition, artistsById, allArtistsById, ARTICLES, pubFests, editionsByFestival, 'ja')).concat(redirectStubs('festivals', liveFestivalIds)), 'festivals'),
-    artists: writeAll(pubArtists.map((a) => artistPage(a, artistsById, 'ja', artistAppearances, editionsByFestival, pubArticles)).concat(redirectStubs('artists', liveArtistIds)), 'artists'),
+    artists: writeAll(pubArtists.map((a) => artistPage(a, artistsById, 'ja', artistAppearances, editionsByFestival, pubArticles, pubVenues)).concat(redirectStubs('artists', liveArtistIds)), 'artists'),
     venues: writeAll(pubVenues.map((v) => venuePage(v, 'ja', pubFests, editionsByFestival, pubArticles, lineupsByEdition, artistsById, allArtistsById)), 'venues'),
     writers: writeAll(pubAuthors.map((author) => writerPage(author, 'ja', authorIndex)), 'writers'),
     // 英語版（/en/…）。未翻訳フィールドは articlePage 内で元データへ
     // フォールバックし、EN ハブの通常遷移先を必ず実在させる。
     'en/articles': writeAll(pubArticles.map((a) => articlePage(a, resolveEntities, 'en', pubFests, editionsByFestival, pubVenues, festivalData, ARTICLES, ARTISTS, authorIndex, lineupsByEdition, ALL_ARTISTS)), 'en/articles'),
     'en/festivals': writeAll(pubFests.map((f) => festivalPage(f, editionsByFestival.get(f.id) || [], lineupsByEdition, artistsById, allArtistsById, ARTICLES, pubFests, editionsByFestival, 'en')).concat(redirectStubs('en/festivals', liveFestivalIds)), 'en/festivals'),
-    'en/artists': writeAll(pubArtists.map((a) => artistPage(a, artistsById, 'en', artistAppearances, editionsByFestival, pubArticles)).concat(redirectStubs('en/artists', liveArtistIds)), 'en/artists'),
+    'en/artists': writeAll(pubArtists.map((a) => artistPage(a, artistsById, 'en', artistAppearances, editionsByFestival, pubArticles, pubVenues)).concat(redirectStubs('en/artists', liveArtistIds)), 'en/artists'),
     'en/venues': writeAll(pubVenues.map((v) => venuePage(v, 'en', pubFests, editionsByFestival, pubArticles, lineupsByEdition, artistsById, allArtistsById)), 'en/venues'),
     'en/writers': writeAll(pubAuthors.map((author) => writerPage(author, 'en', authorIndex)), 'en/writers'),
   };
