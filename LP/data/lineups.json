@@ -1,6 +1,6 @@
 {
-  "_generatedAt": "2026-12-06T04:27:03.954Z",
-  "count": 3330,
+  "_generatedAt": "2026-12-07T02:39:13.163Z",
+  "count": 3960,
   "items": [
     {
       "EDITION_ID": "waifu-2026",
@@ -21178,6 +21178,4121 @@
       "ACT_LABEL": "Nick The Record",
       "SET_TYPE": "dj",
       "SORT": "4"
+    },
+    {
+      "EDITION_ID": "transcendence-2023",
+      "ACT_LABEL": "Agonis",
+      "SET_TYPE": "live",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "transcendence-2023",
+      "ACT_LABEL": "Carl H",
+      "SET_TYPE": "dj",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "transcendence-2023",
+      "ARTIST_ID": "dj-maria",
+      "SET_TYPE": "dj",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "transcendence-2023",
+      "ACT_LABEL": "Dream Software",
+      "SET_TYPE": "dj",
+      "SORT": "4"
+    },
+    {
+      "EDITION_ID": "transcendence-2023",
+      "ACT_LABEL": "Garçon",
+      "SET_TYPE": "dj",
+      "SORT": "5"
+    },
+    {
+      "EDITION_ID": "transcendence-2023",
+      "ARTIST_ID": "jane-fitz",
+      "SET_TYPE": "dj",
+      "SORT": "6"
+    },
+    {
+      "EDITION_ID": "transcendence-2023",
+      "ACT_LABEL": "Kia",
+      "SET_TYPE": "dj",
+      "SORT": "7"
+    },
+    {
+      "EDITION_ID": "transcendence-2023",
+      "ARTIST_ID": "akiram-en",
+      "SET_TYPE": "dj",
+      "SORT": "8"
+    },
+    {
+      "EDITION_ID": "transcendence-2023",
+      "ACT_LABEL": "Atsuko Satori",
+      "SET_TYPE": "dj",
+      "SORT": "9"
+    },
+    {
+      "EDITION_ID": "transcendence-2023",
+      "ACT_LABEL": "Endurance",
+      "SET_TYPE": "dj",
+      "SORT": "10"
+    },
+    {
+      "EDITION_ID": "transcendence-2023",
+      "ACT_LABEL": "Keita",
+      "SET_TYPE": "dj",
+      "SORT": "11"
+    },
+    {
+      "EDITION_ID": "transcendence-2023",
+      "ACT_LABEL": "Lynne",
+      "SET_TYPE": "dj",
+      "SORT": "12"
+    },
+    {
+      "EDITION_ID": "transcendence-2023",
+      "ACT_LABEL": "MAYURASHKA",
+      "SET_TYPE": "dj",
+      "SORT": "13"
+    },
+    {
+      "EDITION_ID": "transcendence-2023",
+      "ARTIST_ID": "occa",
+      "SET_TYPE": "dj",
+      "SORT": "14"
+    },
+    {
+      "EDITION_ID": "transcendence-2023",
+      "ACT_LABEL": "Takumi Inamoto",
+      "SET_TYPE": "dj",
+      "SORT": "15"
+    },
+    {
+      "EDITION_ID": "transcendence-2024",
+      "ACT_LABEL": "Aaron J",
+      "SET_TYPE": "dj",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "transcendence-2024",
+      "ARTIST_ID": "chida",
+      "SET_TYPE": "dj",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "transcendence-2024",
+      "ARTIST_ID": "dj-maria",
+      "SET_TYPE": "dj",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "transcendence-2024",
+      "ARTIST_ID": "dj-yazi",
+      "SET_TYPE": "dj",
+      "SORT": "4"
+    },
+    {
+      "EDITION_ID": "transcendence-2024",
+      "ACT_LABEL": "Garçon",
+      "SET_TYPE": "dj",
+      "SORT": "5"
+    },
+    {
+      "EDITION_ID": "transcendence-2024",
+      "ACT_LABEL": "Kaisei",
+      "SET_TYPE": "dj",
+      "SORT": "6"
+    },
+    {
+      "EDITION_ID": "transcendence-2024",
+      "ARTIST_ID": "occa",
+      "SET_TYPE": "dj",
+      "SORT": "7"
+    },
+    {
+      "EDITION_ID": "transcendence-2024",
+      "ACT_LABEL": "So-Fi",
+      "SET_TYPE": "dj",
+      "SORT": "8"
+    },
+    {
+      "EDITION_ID": "transcendence-2024",
+      "ACT_LABEL": "Sybil",
+      "SET_TYPE": "dj",
+      "SORT": "9"
+    },
+    {
+      "EDITION_ID": "transcendence-2024",
+      "ACT_LABEL": "Takumi Inamoto",
+      "SET_TYPE": "dj",
+      "SORT": "10"
+    },
+    {
+      "EDITION_ID": "transcendence-2024",
+      "ACT_LABEL": "Toner",
+      "SET_TYPE": "dj",
+      "SORT": "11"
+    },
+    {
+      "EDITION_ID": "transcendence-2025",
+      "ACT_LABEL": "Agonis",
+      "SET_TYPE": "dj",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "transcendence-2025",
+      "ARTIST_ID": "akie",
+      "SET_TYPE": "dj",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "transcendence-2025",
+      "ARTIST_ID": "dj-maria",
+      "SET_TYPE": "dj",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "transcendence-2025",
+      "ACT_LABEL": "Garçon",
+      "SET_TYPE": "dj",
+      "SORT": "4"
+    },
+    {
+      "EDITION_ID": "transcendence-2025",
+      "ACT_LABEL": "Konduku",
+      "SET_TYPE": "dj",
+      "SORT": "5"
+    },
+    {
+      "EDITION_ID": "transcendence-2025",
+      "ARTIST_ID": "kuniyuki",
+      "SET_TYPE": "live",
+      "SORT": "6"
+    },
+    {
+      "EDITION_ID": "transcendence-2025",
+      "ARTIST_ID": "occa",
+      "SET_TYPE": "dj",
+      "SORT": "7"
+    },
+    {
+      "EDITION_ID": "transcendence-2025",
+      "ACT_LABEL": "Spekki Webu",
+      "SET_TYPE": "live",
+      "SORT": "8"
+    },
+    {
+      "EDITION_ID": "transcendence-2025",
+      "ACT_LABEL": "Takumi Inamoto",
+      "SET_TYPE": "dj",
+      "SORT": "9"
+    },
+    {
+      "EDITION_ID": "transcendence-2025",
+      "ACT_LABEL": "Timnah",
+      "SET_TYPE": "dj",
+      "SORT": "10"
+    },
+    {
+      "EDITION_ID": "transcendence-2025",
+      "ACT_LABEL": "Vlada",
+      "SET_TYPE": "dj",
+      "SORT": "11"
+    },
+    {
+      "EDITION_ID": "transcendence-2023",
+      "ACT_LABEL": "Agonis B2B Garçon",
+      "SET_TYPE": "b2b",
+      "SORT": "16"
+    },
+    {
+      "EDITION_ID": "transcendence-2023",
+      "ACT_LABEL": "Jane Fitz B2B Carl H",
+      "ACT_PARTS": [
+        {
+          "name": "Jane Fitz",
+          "id": "jane-fitz"
+        },
+        {
+          "name": "Carl H",
+          "id": ""
+        }
+      ],
+      "ACT_JOINS": [
+        "B2B"
+      ],
+      "SET_TYPE": "b2b",
+      "SORT": "17"
+    },
+    {
+      "EDITION_ID": "moment-2021",
+      "ARTIST_ID": "dj-nobu",
+      "SET_TYPE": "dj",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "moment-2021",
+      "ACT_LABEL": "Kaoru Inoue",
+      "SET_TYPE": "dj",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "moment-2021",
+      "ARTIST_ID": "wata-igarashi",
+      "SET_TYPE": "dj",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "moment-2021",
+      "ARTIST_ID": "aoki-takamasa",
+      "SET_TYPE": "live",
+      "SORT": "4"
+    },
+    {
+      "EDITION_ID": "moment-2021",
+      "ARTIST_ID": "dj-yazi",
+      "SET_TYPE": "dj",
+      "SORT": "5"
+    },
+    {
+      "EDITION_ID": "moment-2021",
+      "ACT_LABEL": "ALTZ",
+      "SET_TYPE": "dj",
+      "SORT": "6"
+    },
+    {
+      "EDITION_ID": "moment-2021",
+      "ARTIST_ID": "yuta",
+      "SET_TYPE": "dj",
+      "SORT": "7"
+    },
+    {
+      "EDITION_ID": "moment-2021",
+      "ACT_LABEL": "TEZ",
+      "SET_TYPE": "dj",
+      "SORT": "8"
+    },
+    {
+      "EDITION_ID": "moment-2021",
+      "ACT_LABEL": "KAZUMA",
+      "SET_TYPE": "dj",
+      "SORT": "9"
+    },
+    {
+      "EDITION_ID": "moment-2021",
+      "ARTIST_ID": "dj-hi-c",
+      "SET_TYPE": "dj",
+      "SORT": "10"
+    },
+    {
+      "EDITION_ID": "moment-2021",
+      "ACT_LABEL": "DJ Senoh",
+      "SET_TYPE": "dj",
+      "SORT": "11"
+    },
+    {
+      "EDITION_ID": "moment-2021",
+      "ARTIST_ID": "dj-maria",
+      "SET_TYPE": "dj",
+      "SORT": "12"
+    },
+    {
+      "EDITION_ID": "moment-2021",
+      "ACT_LABEL": "Swallow Brothers",
+      "SET_TYPE": "dj",
+      "SORT": "13"
+    },
+    {
+      "EDITION_ID": "moment-2021",
+      "ACT_LABEL": "KAHOKO",
+      "SET_TYPE": "dj",
+      "SORT": "14"
+    },
+    {
+      "EDITION_ID": "moment-2021",
+      "ACT_LABEL": "Ebo",
+      "SET_TYPE": "dj",
+      "SORT": "15"
+    },
+    {
+      "EDITION_ID": "moment-2022",
+      "ACT_LABEL": "AKIHIRO",
+      "SET_TYPE": "dj",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "moment-2022",
+      "ACT_LABEL": "ALTZ",
+      "SET_TYPE": "dj",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "moment-2022",
+      "ACT_LABEL": "AOKI takamasa × KAZUMA",
+      "ACT_PARTS": [
+        {
+          "name": "AOKI takamasa",
+          "id": "aoki-takamasa"
+        },
+        {
+          "name": "KAZUMA",
+          "id": ""
+        }
+      ],
+      "ACT_JOINS": [
+        "×"
+      ],
+      "SET_TYPE": "dj",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "moment-2022",
+      "ARTIST_ID": "dj-nobu",
+      "SET_TYPE": "dj",
+      "SORT": "4"
+    },
+    {
+      "EDITION_ID": "moment-2022",
+      "ARTIST_ID": "dj-maria",
+      "SET_TYPE": "dj",
+      "SORT": "5"
+    },
+    {
+      "EDITION_ID": "moment-2022",
+      "ACT_LABEL": "DJ Senoh",
+      "SET_TYPE": "dj",
+      "SORT": "6"
+    },
+    {
+      "EDITION_ID": "moment-2022",
+      "ARTIST_ID": "dj-yazi",
+      "SET_TYPE": "dj",
+      "SORT": "7"
+    },
+    {
+      "EDITION_ID": "moment-2022",
+      "ACT_LABEL": "Endurance",
+      "SET_TYPE": "live",
+      "SORT": "8"
+    },
+    {
+      "EDITION_ID": "moment-2022",
+      "ARTIST_ID": "ground",
+      "SET_TYPE": "dj",
+      "SORT": "9"
+    },
+    {
+      "EDITION_ID": "moment-2022",
+      "ARTIST_ID": "dj-hi-c",
+      "SET_TYPE": "dj",
+      "SORT": "10"
+    },
+    {
+      "EDITION_ID": "moment-2022",
+      "ACT_LABEL": "Kaoru Inoue",
+      "SET_TYPE": "dj",
+      "SORT": "11"
+    },
+    {
+      "EDITION_ID": "moment-2022",
+      "ACT_LABEL": "KENYA",
+      "SET_TYPE": "dj",
+      "SORT": "12"
+    },
+    {
+      "EDITION_ID": "moment-2022",
+      "ARTIST_ID": "occa",
+      "SET_TYPE": "dj",
+      "SORT": "13"
+    },
+    {
+      "EDITION_ID": "moment-2022",
+      "ARTIST_ID": "suimin",
+      "SET_TYPE": "dj",
+      "SORT": "14"
+    },
+    {
+      "EDITION_ID": "moment-2022",
+      "ACT_LABEL": "TEZ",
+      "SET_TYPE": "dj",
+      "SORT": "15"
+    },
+    {
+      "EDITION_ID": "moment-2022",
+      "ARTIST_ID": "wata-igarashi",
+      "SET_TYPE": "dj",
+      "SORT": "16"
+    },
+    {
+      "EDITION_ID": "moment-2022",
+      "ARTIST_ID": "yama",
+      "SET_TYPE": "dj",
+      "SORT": "17"
+    },
+    {
+      "EDITION_ID": "moment-2022",
+      "ARTIST_ID": "ysk",
+      "ACT_LABEL": "YSK",
+      "SET_TYPE": "dj",
+      "SORT": "18"
+    },
+    {
+      "EDITION_ID": "moment-2022",
+      "ARTIST_ID": "yuta",
+      "SET_TYPE": "dj",
+      "SORT": "19"
+    },
+    {
+      "EDITION_ID": "moment-2022",
+      "ACT_LABEL": "yu1",
+      "SET_TYPE": "dj",
+      "SORT": "20"
+    },
+    {
+      "EDITION_ID": "moment-2023",
+      "ARTIST_ID": "aoki-takamasa",
+      "SET_TYPE": "dj",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "moment-2023",
+      "ARTIST_ID": "cmt",
+      "SET_TYPE": "dj",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "moment-2023",
+      "ARTIST_ID": "dj-hi-c",
+      "SET_TYPE": "dj",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "moment-2023",
+      "ARTIST_ID": "dj-maria",
+      "SET_TYPE": "dj",
+      "SORT": "4"
+    },
+    {
+      "EDITION_ID": "moment-2023",
+      "ARTIST_ID": "dj-nobu",
+      "SET_TYPE": "dj",
+      "SORT": "5"
+    },
+    {
+      "EDITION_ID": "moment-2023",
+      "ACT_LABEL": "DJ Senoh",
+      "SET_TYPE": "dj",
+      "SORT": "6"
+    },
+    {
+      "EDITION_ID": "moment-2023",
+      "ARTIST_ID": "dj-yazi",
+      "SET_TYPE": "dj",
+      "SORT": "7"
+    },
+    {
+      "EDITION_ID": "moment-2023",
+      "ARTIST_ID": "doltz",
+      "SET_TYPE": "live",
+      "SORT": "8"
+    },
+    {
+      "EDITION_ID": "moment-2023",
+      "ACT_LABEL": "Endurance",
+      "SET_TYPE": "live",
+      "SORT": "9"
+    },
+    {
+      "EDITION_ID": "moment-2023",
+      "ACT_LABEL": "Kage",
+      "SET_TYPE": "dj",
+      "SORT": "10"
+    },
+    {
+      "EDITION_ID": "moment-2023",
+      "ACT_LABEL": "Kaoru Inoue",
+      "SET_TYPE": "dj",
+      "SORT": "11"
+    },
+    {
+      "EDITION_ID": "moment-2023",
+      "ACT_LABEL": "KAZUMA",
+      "SET_TYPE": "dj",
+      "SORT": "12"
+    },
+    {
+      "EDITION_ID": "moment-2023",
+      "ACT_LABEL": "MOMO",
+      "SET_TYPE": "dj",
+      "SORT": "13"
+    },
+    {
+      "EDITION_ID": "moment-2023",
+      "ACT_LABEL": "Polygonia",
+      "SET_TYPE": "dj",
+      "SORT": "14"
+    },
+    {
+      "EDITION_ID": "moment-2023",
+      "ACT_LABEL": "Shoal",
+      "SET_TYPE": "live",
+      "SORT": "15"
+    },
+    {
+      "EDITION_ID": "moment-2023",
+      "ACT_LABEL": "TAIHEI",
+      "SET_TYPE": "dj",
+      "SORT": "16"
+    },
+    {
+      "EDITION_ID": "moment-2023",
+      "ACT_LABEL": "Tasoko",
+      "SET_TYPE": "dj",
+      "SORT": "17"
+    },
+    {
+      "EDITION_ID": "moment-2023",
+      "ARTIST_ID": "yama",
+      "SET_TYPE": "dj",
+      "SORT": "18"
+    },
+    {
+      "EDITION_ID": "moment-2023",
+      "ACT_LABEL": "YOUFORGOT",
+      "SET_TYPE": "dj",
+      "SORT": "19"
+    },
+    {
+      "EDITION_ID": "moment-2023",
+      "ACT_LABEL": "yu1",
+      "SET_TYPE": "dj",
+      "SORT": "20"
+    },
+    {
+      "EDITION_ID": "moment-2023",
+      "ACT_LABEL": "Yukari Okamura",
+      "SET_TYPE": "dj",
+      "SORT": "21"
+    },
+    {
+      "EDITION_ID": "moment-2024",
+      "ACT_LABEL": "AKIHIRO",
+      "SET_TYPE": "dj",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "moment-2024",
+      "ARTIST_ID": "aoki-takamasa",
+      "SET_TYPE": "dj",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "moment-2024",
+      "ACT_LABEL": "Ario",
+      "SET_TYPE": "dj",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "moment-2024",
+      "ACT_LABEL": "Chie Otomi",
+      "SET_TYPE": "live",
+      "SORT": "4"
+    },
+    {
+      "EDITION_ID": "moment-2024",
+      "ARTIST_ID": "dj-hi-c",
+      "SET_TYPE": "dj",
+      "SORT": "5"
+    },
+    {
+      "EDITION_ID": "moment-2024",
+      "ARTIST_ID": "dj-maria",
+      "SET_TYPE": "dj",
+      "SORT": "6"
+    },
+    {
+      "EDITION_ID": "moment-2024",
+      "ACT_LABEL": "DJ Senoh",
+      "SET_TYPE": "dj",
+      "SORT": "7"
+    },
+    {
+      "EDITION_ID": "moment-2024",
+      "ARTIST_ID": "doltz",
+      "SET_TYPE": "live",
+      "SORT": "8"
+    },
+    {
+      "EDITION_ID": "moment-2024",
+      "ACT_LABEL": "Endurance",
+      "SET_TYPE": "dj",
+      "SORT": "9"
+    },
+    {
+      "EDITION_ID": "moment-2024",
+      "ARTIST_ID": "gonno",
+      "SET_TYPE": "dj",
+      "SORT": "10"
+    },
+    {
+      "EDITION_ID": "moment-2024",
+      "ACT_LABEL": "Kage",
+      "SET_TYPE": "dj",
+      "SORT": "11"
+    },
+    {
+      "EDITION_ID": "moment-2024",
+      "ACT_LABEL": "Kasper Marott",
+      "SET_TYPE": "dj",
+      "SORT": "12"
+    },
+    {
+      "EDITION_ID": "moment-2024",
+      "ACT_LABEL": "KAZUMA",
+      "SET_TYPE": "dj",
+      "SORT": "13"
+    },
+    {
+      "EDITION_ID": "moment-2024",
+      "ACT_LABEL": "Kuba'97",
+      "SET_TYPE": "dj",
+      "SORT": "14"
+    },
+    {
+      "EDITION_ID": "moment-2024",
+      "ACT_LABEL": "Loe",
+      "SET_TYPE": "dj",
+      "SORT": "15"
+    },
+    {
+      "EDITION_ID": "moment-2024",
+      "ARTIST_ID": "occa",
+      "SET_TYPE": "dj",
+      "SORT": "16"
+    },
+    {
+      "EDITION_ID": "moment-2024",
+      "ACT_LABEL": "Ryogo",
+      "SET_TYPE": "dj",
+      "SORT": "17"
+    },
+    {
+      "EDITION_ID": "moment-2024",
+      "ARTIST_ID": "sapphire-slows",
+      "SET_TYPE": "live",
+      "SORT": "18"
+    },
+    {
+      "EDITION_ID": "moment-2024",
+      "ARTIST_ID": "shhhhh",
+      "SET_TYPE": "dj",
+      "SORT": "19"
+    },
+    {
+      "EDITION_ID": "moment-2024",
+      "ARTIST_ID": "sunga",
+      "SET_TYPE": "dj",
+      "SORT": "20"
+    },
+    {
+      "EDITION_ID": "moment-2024",
+      "ACT_LABEL": "TAIHEI",
+      "SET_TYPE": "dj",
+      "SORT": "21"
+    },
+    {
+      "EDITION_ID": "moment-2024",
+      "ARTIST_ID": "yama",
+      "SET_TYPE": "dj",
+      "SORT": "22"
+    },
+    {
+      "EDITION_ID": "moment-2024",
+      "ACT_LABEL": "yu1",
+      "SET_TYPE": "dj",
+      "SORT": "23"
+    },
+    {
+      "EDITION_ID": "moment-2025",
+      "ARTIST_ID": "akiram-en",
+      "SET_TYPE": "dj",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "moment-2025",
+      "ACT_LABEL": "Barker",
+      "SET_TYPE": "live",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "moment-2025",
+      "ACT_LABEL": "BUSHMIND",
+      "SET_TYPE": "dj",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "moment-2025",
+      "ARTIST_ID": "calpiss",
+      "SET_TYPE": "dj",
+      "SORT": "4"
+    },
+    {
+      "EDITION_ID": "moment-2025",
+      "ACT_LABEL": "Chanaz",
+      "SET_TYPE": "dj",
+      "SORT": "5"
+    },
+    {
+      "EDITION_ID": "moment-2025",
+      "ARTIST_ID": "dj-hi-c",
+      "SET_TYPE": "dj",
+      "SORT": "6"
+    },
+    {
+      "EDITION_ID": "moment-2025",
+      "ARTIST_ID": "dj-kuri",
+      "SET_TYPE": "dj",
+      "SORT": "7"
+    },
+    {
+      "EDITION_ID": "moment-2025",
+      "ARTIST_ID": "dj-maria",
+      "SET_TYPE": "dj",
+      "SORT": "8"
+    },
+    {
+      "EDITION_ID": "moment-2025",
+      "ACT_LABEL": "DJ Senoh",
+      "SET_TYPE": "dj",
+      "SORT": "9"
+    },
+    {
+      "EDITION_ID": "moment-2025",
+      "ARTIST_ID": "doltz",
+      "SET_TYPE": "live",
+      "SORT": "10"
+    },
+    {
+      "EDITION_ID": "moment-2025",
+      "ACT_LABEL": "DUP SYS",
+      "SET_TYPE": "live",
+      "SORT": "11"
+    },
+    {
+      "EDITION_ID": "moment-2025",
+      "ACT_LABEL": "Elements Link",
+      "SET_TYPE": "dj",
+      "SORT": "12"
+    },
+    {
+      "EDITION_ID": "moment-2025",
+      "ACT_LABEL": "Endurance",
+      "SET_TYPE": "dj",
+      "SORT": "13"
+    },
+    {
+      "EDITION_ID": "moment-2025",
+      "ARTIST_ID": "ground",
+      "SET_TYPE": "dj",
+      "SORT": "14"
+    },
+    {
+      "EDITION_ID": "moment-2025",
+      "ARTIST_ID": "jakojako",
+      "ACT_LABEL": "JakoJako",
+      "SET_TYPE": "live",
+      "SORT": "15"
+    },
+    {
+      "EDITION_ID": "moment-2025",
+      "ACT_LABEL": "KAZUMA",
+      "SET_TYPE": "dj",
+      "SORT": "16"
+    },
+    {
+      "EDITION_ID": "moment-2025",
+      "ACT_LABEL": "Kamome",
+      "SET_TYPE": "dj",
+      "SORT": "17"
+    },
+    {
+      "EDITION_ID": "moment-2025",
+      "ACT_LABEL": "Loe",
+      "SET_TYPE": "dj",
+      "SORT": "18"
+    },
+    {
+      "EDITION_ID": "moment-2025",
+      "ACT_LABEL": "Sam Goku",
+      "SET_TYPE": "dj",
+      "SORT": "19"
+    },
+    {
+      "EDITION_ID": "moment-2025",
+      "ACT_LABEL": "SHUN145",
+      "SET_TYPE": "dj",
+      "SORT": "20"
+    },
+    {
+      "EDITION_ID": "moment-2025",
+      "ARTIST_ID": "wata-igarashi",
+      "SET_TYPE": "dj",
+      "SORT": "21"
+    },
+    {
+      "EDITION_ID": "moment-2025",
+      "ARTIST_ID": "yama",
+      "SET_TYPE": "dj",
+      "SORT": "22"
+    },
+    {
+      "EDITION_ID": "moment-2025",
+      "ACT_LABEL": "YMT",
+      "SET_TYPE": "dj",
+      "SORT": "23"
+    },
+    {
+      "EDITION_ID": "moment-2025",
+      "ACT_LABEL": "yu1",
+      "SET_TYPE": "dj",
+      "SORT": "24"
+    },
+    {
+      "EDITION_ID": "ffkt-2019",
+      "ACT_LABEL": "Alva Noto",
+      "SET_TYPE": "dj",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "ffkt-2019",
+      "ACT_LABEL": "asuka ando",
+      "SET_TYPE": "dj",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "ffkt-2019",
+      "ACT_LABEL": "Black Boboi",
+      "SET_TYPE": "live",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "ffkt-2019",
+      "ACT_LABEL": "Bruce",
+      "SET_TYPE": "dj",
+      "SORT": "4"
+    },
+    {
+      "EDITION_ID": "ffkt-2019",
+      "ACT_LABEL": "Cabanne",
+      "SET_TYPE": "dj",
+      "SORT": "5"
+    },
+    {
+      "EDITION_ID": "ffkt-2019",
+      "ACT_LABEL": "Chee Shimizu",
+      "SET_TYPE": "dj",
+      "SORT": "6"
+    },
+    {
+      "EDITION_ID": "ffkt-2019",
+      "ACT_LABEL": "Clark",
+      "SET_TYPE": "dj",
+      "SORT": "7"
+    },
+    {
+      "EDITION_ID": "ffkt-2019",
+      "ACT_LABEL": "Cornelius",
+      "SET_TYPE": "live",
+      "SORT": "8"
+    },
+    {
+      "EDITION_ID": "ffkt-2019",
+      "ACT_LABEL": "D.A.N.",
+      "SET_TYPE": "live",
+      "SORT": "9"
+    },
+    {
+      "EDITION_ID": "ffkt-2019",
+      "ARTIST_ID": "dj-nobu",
+      "SET_TYPE": "dj",
+      "SORT": "10"
+    },
+    {
+      "EDITION_ID": "ffkt-2019",
+      "ACT_LABEL": "Donna Leake",
+      "SET_TYPE": "dj",
+      "SORT": "11"
+    },
+    {
+      "EDITION_ID": "ffkt-2019",
+      "ACT_LABEL": "Florian Kupfer",
+      "SET_TYPE": "dj",
+      "SORT": "12"
+    },
+    {
+      "EDITION_ID": "ffkt-2019",
+      "ACT_LABEL": "Hibiya Line",
+      "SET_TYPE": "dj",
+      "SORT": "13"
+    },
+    {
+      "EDITION_ID": "ffkt-2019",
+      "ACT_LABEL": "jan and naomi",
+      "SET_TYPE": "live",
+      "SORT": "14"
+    },
+    {
+      "EDITION_ID": "ffkt-2019",
+      "ACT_LABEL": "Joe Armon-Jones",
+      "SET_TYPE": "live",
+      "SORT": "15"
+    },
+    {
+      "EDITION_ID": "ffkt-2019",
+      "ACT_LABEL": "Kubota Takeshi",
+      "SET_TYPE": "dj",
+      "SORT": "16"
+    },
+    {
+      "EDITION_ID": "ffkt-2019",
+      "ACT_LABEL": "Lee Gamble",
+      "SET_TYPE": "dj",
+      "SORT": "17"
+    },
+    {
+      "EDITION_ID": "ffkt-2019",
+      "ACT_LABEL": "Luke Vibert",
+      "SET_TYPE": "dj",
+      "SORT": "18"
+    },
+    {
+      "EDITION_ID": "ffkt-2019",
+      "ACT_LABEL": "Mendy Indigo",
+      "SET_TYPE": "dj",
+      "SORT": "19"
+    },
+    {
+      "EDITION_ID": "ffkt-2019",
+      "ACT_LABEL": "MIIIA",
+      "SET_TYPE": "dj",
+      "SORT": "20"
+    },
+    {
+      "EDITION_ID": "ffkt-2019",
+      "ACT_LABEL": "mitsume",
+      "SET_TYPE": "live",
+      "SORT": "21"
+    },
+    {
+      "EDITION_ID": "ffkt-2019",
+      "ARTIST_ID": "moodman",
+      "SET_TYPE": "dj",
+      "SORT": "22"
+    },
+    {
+      "EDITION_ID": "ffkt-2019",
+      "ACT_LABEL": "Mount Kimbie",
+      "SET_TYPE": "live",
+      "SORT": "23"
+    },
+    {
+      "EDITION_ID": "ffkt-2019",
+      "ACT_LABEL": "MURO",
+      "SET_TYPE": "dj",
+      "SORT": "24"
+    },
+    {
+      "EDITION_ID": "ffkt-2019",
+      "ACT_LABEL": "Nick the Record",
+      "SET_TYPE": "dj",
+      "SORT": "25"
+    },
+    {
+      "EDITION_ID": "ffkt-2019",
+      "ARTIST_ID": "powder",
+      "SET_TYPE": "dj",
+      "SORT": "26"
+    },
+    {
+      "EDITION_ID": "ffkt-2019",
+      "ACT_LABEL": "RHYE",
+      "SET_TYPE": "live",
+      "SORT": "27"
+    },
+    {
+      "EDITION_ID": "ffkt-2019",
+      "ACT_LABEL": "SIRUP",
+      "SET_TYPE": "live",
+      "SORT": "28"
+    },
+    {
+      "EDITION_ID": "ffkt-2019",
+      "ACT_LABEL": "Skee Mask",
+      "SET_TYPE": "dj",
+      "SORT": "29"
+    },
+    {
+      "EDITION_ID": "ffkt-2019",
+      "ACT_LABEL": "Spangle call Lilli line",
+      "SET_TYPE": "live",
+      "SORT": "30"
+    },
+    {
+      "EDITION_ID": "ffkt-2019",
+      "ACT_LABEL": "Tajima Hal",
+      "SET_TYPE": "dj",
+      "SORT": "31"
+    },
+    {
+      "EDITION_ID": "ffkt-2019",
+      "ACT_LABEL": "Tentenko",
+      "SET_TYPE": "live",
+      "SORT": "32"
+    },
+    {
+      "EDITION_ID": "ffkt-2019",
+      "ACT_LABEL": "toe",
+      "SET_TYPE": "live",
+      "SORT": "33"
+    },
+    {
+      "EDITION_ID": "ffkt-2019",
+      "ACT_LABEL": "Visible Cloaks",
+      "SET_TYPE": "dj",
+      "SORT": "34"
+    },
+    {
+      "EDITION_ID": "ffkt-2019",
+      "ACT_LABEL": "WONK",
+      "SET_TYPE": "live",
+      "SORT": "35"
+    },
+    {
+      "EDITION_ID": "ffkt-2019",
+      "ACT_LABEL": "yahyel",
+      "SET_TYPE": "live",
+      "SORT": "36"
+    },
+    {
+      "EDITION_ID": "ffkt-2019",
+      "ACT_LABEL": "Young Juvenile Youth",
+      "SET_TYPE": "dj",
+      "SORT": "37"
+    },
+    {
+      "EDITION_ID": "ffkt-2022",
+      "ACT_LABEL": "Andy Stott",
+      "SET_TYPE": "live",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "ffkt-2022",
+      "ACT_LABEL": "Ichiko Aoba",
+      "SET_TYPE": "live",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "ffkt-2022",
+      "ACT_LABEL": "BENEDEK",
+      "SET_TYPE": "live",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "ffkt-2022",
+      "ACT_LABEL": "Chee Shimizu + miku-mari",
+      "SET_TYPE": "live",
+      "SORT": "4"
+    },
+    {
+      "EDITION_ID": "ffkt-2022",
+      "ACT_LABEL": "D.A.N.",
+      "SET_TYPE": "live",
+      "SORT": "5"
+    },
+    {
+      "EDITION_ID": "ffkt-2022",
+      "ACT_LABEL": "Dongurizu",
+      "SET_TYPE": "live",
+      "SORT": "6"
+    },
+    {
+      "EDITION_ID": "ffkt-2022",
+      "ACT_LABEL": "Dos Monos",
+      "SET_TYPE": "live",
+      "SORT": "7"
+    },
+    {
+      "EDITION_ID": "ffkt-2022",
+      "ACT_LABEL": "GEZAN",
+      "SET_TYPE": "live",
+      "SORT": "8"
+    },
+    {
+      "EDITION_ID": "ffkt-2022",
+      "ACT_LABEL": "Hakushi Hasegawa",
+      "SET_TYPE": "live",
+      "SORT": "9"
+    },
+    {
+      "EDITION_ID": "ffkt-2022",
+      "ACT_LABEL": "John Carroll Kirby",
+      "SET_TYPE": "live",
+      "SORT": "10"
+    },
+    {
+      "EDITION_ID": "ffkt-2022",
+      "ACT_LABEL": "Kangding Ray",
+      "SET_TYPE": "live",
+      "SORT": "11"
+    },
+    {
+      "EDITION_ID": "ffkt-2022",
+      "ACT_LABEL": "KID FRESINO",
+      "SET_TYPE": "live",
+      "SORT": "12"
+    },
+    {
+      "EDITION_ID": "ffkt-2022",
+      "ACT_LABEL": "naomi paris tokyo",
+      "SET_TYPE": "live",
+      "SORT": "13"
+    },
+    {
+      "EDITION_ID": "ffkt-2022",
+      "ACT_LABEL": "never young beach",
+      "SET_TYPE": "live",
+      "SORT": "14"
+    },
+    {
+      "EDITION_ID": "ffkt-2022",
+      "ARTIST_ID": "ntski",
+      "SET_TYPE": "live",
+      "SORT": "15"
+    },
+    {
+      "EDITION_ID": "ffkt-2022",
+      "ACT_LABEL": "PETROLZ",
+      "SET_TYPE": "live",
+      "SORT": "16"
+    },
+    {
+      "EDITION_ID": "ffkt-2022",
+      "ACT_LABEL": "Scha Dara Parr",
+      "SET_TYPE": "live",
+      "SORT": "17"
+    },
+    {
+      "EDITION_ID": "ffkt-2022",
+      "ACT_LABEL": "Smerz",
+      "SET_TYPE": "live",
+      "SORT": "18"
+    },
+    {
+      "EDITION_ID": "ffkt-2022",
+      "ACT_LABEL": "Tempalay",
+      "SET_TYPE": "live",
+      "SORT": "19"
+    },
+    {
+      "EDITION_ID": "ffkt-2022",
+      "ACT_LABEL": "Tohji",
+      "SET_TYPE": "live",
+      "SORT": "20"
+    },
+    {
+      "EDITION_ID": "ffkt-2022",
+      "ACT_LABEL": "Yogee New Waves",
+      "SET_TYPE": "live",
+      "SORT": "21"
+    },
+    {
+      "EDITION_ID": "ffkt-2022",
+      "ACT_LABEL": "Air Max '97",
+      "SET_TYPE": "dj",
+      "SORT": "22"
+    },
+    {
+      "EDITION_ID": "ffkt-2022",
+      "ARTIST_ID": "dj-nobu",
+      "SET_TYPE": "dj",
+      "SORT": "23"
+    },
+    {
+      "EDITION_ID": "ffkt-2022",
+      "ARTIST_ID": "djrum",
+      "SET_TYPE": "dj",
+      "SORT": "24"
+    },
+    {
+      "EDITION_ID": "ffkt-2022",
+      "ACT_LABEL": "Donna Leake",
+      "SET_TYPE": "dj",
+      "SORT": "25"
+    },
+    {
+      "EDITION_ID": "ffkt-2022",
+      "ACT_LABEL": "∈Y∋",
+      "SET_TYPE": "dj",
+      "SORT": "26"
+    },
+    {
+      "EDITION_ID": "ffkt-2022",
+      "ACT_LABEL": "Fumiya Tanaka",
+      "SET_TYPE": "dj",
+      "SORT": "27"
+    },
+    {
+      "EDITION_ID": "ffkt-2022",
+      "ACT_LABEL": "Hibi Bliss",
+      "SET_TYPE": "dj",
+      "SORT": "28"
+    },
+    {
+      "EDITION_ID": "ffkt-2022",
+      "ACT_LABEL": "INOYAMALAND",
+      "SET_TYPE": "live",
+      "SORT": "29"
+    },
+    {
+      "EDITION_ID": "ffkt-2022",
+      "ACT_LABEL": "JASSS",
+      "SET_TYPE": "dj",
+      "SORT": "30"
+    },
+    {
+      "EDITION_ID": "ffkt-2022",
+      "ARTIST_ID": "moodman",
+      "SET_TYPE": "dj",
+      "SORT": "31"
+    },
+    {
+      "EDITION_ID": "ffkt-2022",
+      "ACT_LABEL": "Mr. Ties",
+      "SET_TYPE": "dj",
+      "SORT": "32"
+    },
+    {
+      "EDITION_ID": "ffkt-2022",
+      "ARTIST_ID": "suimin",
+      "SET_TYPE": "dj",
+      "SORT": "33"
+    },
+    {
+      "EDITION_ID": "ffkt-2022",
+      "ACT_LABEL": "Total Freedom",
+      "SET_TYPE": "dj",
+      "SORT": "34"
+    },
+    {
+      "EDITION_ID": "ffkt-2022",
+      "ARTIST_ID": "akiram-en",
+      "SET_TYPE": "dj",
+      "SORT": "35"
+    },
+    {
+      "EDITION_ID": "ffkt-2022",
+      "ACT_LABEL": "Alisa Berger",
+      "SET_TYPE": "dj",
+      "SORT": "36"
+    },
+    {
+      "EDITION_ID": "ffkt-2022",
+      "ACT_LABEL": "Charlton",
+      "SET_TYPE": "live",
+      "SORT": "37"
+    },
+    {
+      "EDITION_ID": "ffkt-2022",
+      "ACT_LABEL": "CMYK",
+      "SET_TYPE": "dj",
+      "SORT": "38"
+    },
+    {
+      "EDITION_ID": "ffkt-2022",
+      "ACT_LABEL": "Kay Suzuki",
+      "SET_TYPE": "dj",
+      "SORT": "39"
+    },
+    {
+      "EDITION_ID": "ffkt-2022",
+      "ACT_LABEL": "Plastic Mai",
+      "SET_TYPE": "dj",
+      "SORT": "40"
+    },
+    {
+      "EDITION_ID": "ffkt-2022",
+      "ACT_LABEL": "Rintaro Sekizuka",
+      "SET_TYPE": "dj",
+      "SORT": "41"
+    },
+    {
+      "EDITION_ID": "ffkt-2022",
+      "ACT_LABEL": "RYOTA OPP",
+      "SET_TYPE": "dj",
+      "SORT": "42"
+    },
+    {
+      "EDITION_ID": "ffkt-2022",
+      "ACT_LABEL": "Sanshiro",
+      "SET_TYPE": "dj",
+      "SORT": "43"
+    },
+    {
+      "EDITION_ID": "ffkt-2022",
+      "ACT_LABEL": "Scott Pelloux",
+      "SET_TYPE": "dj",
+      "SORT": "44"
+    },
+    {
+      "EDITION_ID": "ffkt-2022",
+      "ACT_LABEL": "Shunhor",
+      "SET_TYPE": "dj",
+      "SORT": "45"
+    },
+    {
+      "EDITION_ID": "ffkt-2022",
+      "ACT_LABEL": "Kisei Shiojiri",
+      "SET_TYPE": "dj",
+      "SORT": "46"
+    },
+    {
+      "EDITION_ID": "ffkt-2023",
+      "ACT_LABEL": "Actress",
+      "SET_TYPE": "dj",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "ffkt-2023",
+      "ACT_LABEL": "Ichiko Aoba",
+      "SET_TYPE": "live",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "ffkt-2023",
+      "ACT_LABEL": "Buttechno",
+      "SET_TYPE": "live",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "ffkt-2023",
+      "ACT_LABEL": "Cabanne",
+      "SET_TYPE": "dj",
+      "SORT": "4"
+    },
+    {
+      "EDITION_ID": "ffkt-2023",
+      "ACT_LABEL": "Charlton",
+      "SET_TYPE": "dj",
+      "SORT": "5"
+    },
+    {
+      "EDITION_ID": "ffkt-2023",
+      "ACT_LABEL": "CMYK",
+      "SET_TYPE": "dj",
+      "SORT": "6"
+    },
+    {
+      "EDITION_ID": "ffkt-2023",
+      "ACT_LABEL": "Dongurizu",
+      "SET_TYPE": "live",
+      "SORT": "7"
+    },
+    {
+      "EDITION_ID": "ffkt-2023",
+      "ACT_LABEL": "GEZAN",
+      "SET_TYPE": "live",
+      "SORT": "8"
+    },
+    {
+      "EDITION_ID": "ffkt-2023",
+      "ACT_LABEL": "Gigi Masin",
+      "SET_TYPE": "dj",
+      "SORT": "9"
+    },
+    {
+      "EDITION_ID": "ffkt-2023",
+      "ACT_LABEL": "Shuta Hasunuma & U-zhaan",
+      "SET_TYPE": "live",
+      "SORT": "10"
+    },
+    {
+      "EDITION_ID": "ffkt-2023",
+      "ACT_LABEL": "Lil Mofo",
+      "SET_TYPE": "dj",
+      "SORT": "11"
+    },
+    {
+      "EDITION_ID": "ffkt-2023",
+      "ACT_LABEL": "maya ongaku",
+      "SET_TYPE": "live",
+      "SORT": "12"
+    },
+    {
+      "EDITION_ID": "ffkt-2023",
+      "ARTIST_ID": "moodman",
+      "SET_TYPE": "dj",
+      "SORT": "13"
+    },
+    {
+      "EDITION_ID": "ffkt-2023",
+      "ACT_LABEL": "Mr. Ties",
+      "SET_TYPE": "dj",
+      "SORT": "14"
+    },
+    {
+      "EDITION_ID": "ffkt-2023",
+      "ACT_LABEL": "NAGAN SERVER and DANCEMBLE",
+      "SET_TYPE": "live",
+      "SORT": "15"
+    },
+    {
+      "EDITION_ID": "ffkt-2023",
+      "ACT_LABEL": "Tavito Nanao",
+      "SET_TYPE": "live",
+      "SORT": "16"
+    },
+    {
+      "EDITION_ID": "ffkt-2023",
+      "ACT_LABEL": "Nariaki Obukuro",
+      "SET_TYPE": "dj",
+      "SORT": "17"
+    },
+    {
+      "EDITION_ID": "ffkt-2023",
+      "ACT_LABEL": "Perko",
+      "SET_TYPE": "dj",
+      "SORT": "18"
+    },
+    {
+      "EDITION_ID": "ffkt-2023",
+      "ACT_LABEL": "Peterparker69",
+      "SET_TYPE": "dj",
+      "SORT": "19"
+    },
+    {
+      "EDITION_ID": "ffkt-2023",
+      "ARTIST_ID": "powder",
+      "SET_TYPE": "dj",
+      "SORT": "20"
+    },
+    {
+      "EDITION_ID": "ffkt-2023",
+      "ARTIST_ID": "rrose",
+      "SET_TYPE": "dj",
+      "SORT": "21"
+    },
+    {
+      "EDITION_ID": "ffkt-2023",
+      "ACT_LABEL": "Scha Dara Parr",
+      "SET_TYPE": "live",
+      "SORT": "22"
+    },
+    {
+      "EDITION_ID": "ffkt-2023",
+      "ACT_LABEL": "Skee Mask",
+      "SET_TYPE": "dj",
+      "SORT": "23"
+    },
+    {
+      "EDITION_ID": "ffkt-2023",
+      "ACT_LABEL": "SUCHI",
+      "SET_TYPE": "dj",
+      "SORT": "24"
+    },
+    {
+      "EDITION_ID": "ffkt-2023",
+      "ARTIST_ID": "suimin",
+      "SET_TYPE": "dj",
+      "SORT": "25"
+    },
+    {
+      "EDITION_ID": "ffkt-2023",
+      "ACT_LABEL": "Suzanne Kraft",
+      "SET_TYPE": "dj",
+      "SORT": "26"
+    },
+    {
+      "EDITION_ID": "ffkt-2023",
+      "ACT_LABEL": "Takuya Nakamura",
+      "SET_TYPE": "dj",
+      "SORT": "27"
+    },
+    {
+      "EDITION_ID": "ffkt-2023",
+      "ACT_LABEL": "TOSHIO MATSUURA",
+      "SET_TYPE": "dj",
+      "SORT": "28"
+    },
+    {
+      "EDITION_ID": "ffkt-2023",
+      "ACT_LABEL": "yonawo",
+      "SET_TYPE": "live",
+      "SORT": "29"
+    },
+    {
+      "EDITION_ID": "ffkt-2023-2",
+      "ACT_LABEL": "1morning",
+      "SET_TYPE": "dj",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "ffkt-2023-2",
+      "ACT_LABEL": "BENEDEK",
+      "SET_TYPE": "dj",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "ffkt-2023-2",
+      "ACT_LABEL": "Calm",
+      "SET_TYPE": "dj",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "ffkt-2023-2",
+      "ACT_LABEL": "CELTER",
+      "SET_TYPE": "dj",
+      "SORT": "4"
+    },
+    {
+      "EDITION_ID": "ffkt-2023-2",
+      "ACT_LABEL": "Charlton",
+      "SET_TYPE": "dj",
+      "SORT": "5"
+    },
+    {
+      "EDITION_ID": "ffkt-2023-2",
+      "ACT_LABEL": "chihei hatakeyama",
+      "SET_TYPE": "live",
+      "SORT": "6"
+    },
+    {
+      "EDITION_ID": "ffkt-2023-2",
+      "ACT_LABEL": "CMYK",
+      "SET_TYPE": "dj",
+      "SORT": "7"
+    },
+    {
+      "EDITION_ID": "ffkt-2023-2",
+      "ACT_LABEL": "Donna Leake",
+      "SET_TYPE": "dj",
+      "SORT": "8"
+    },
+    {
+      "EDITION_ID": "ffkt-2023-2",
+      "ACT_LABEL": "Fabiano do Nascimento",
+      "SET_TYPE": "dj",
+      "SORT": "9"
+    },
+    {
+      "EDITION_ID": "ffkt-2023-2",
+      "ACT_LABEL": "Jasmín",
+      "SET_TYPE": "dj",
+      "SORT": "10"
+    },
+    {
+      "EDITION_ID": "ffkt-2023-2",
+      "ACT_LABEL": "K8",
+      "SET_TYPE": "dj",
+      "SORT": "11"
+    },
+    {
+      "EDITION_ID": "ffkt-2023-2",
+      "ACT_LABEL": "Kassem Mosse",
+      "SET_TYPE": "dj",
+      "SORT": "12"
+    },
+    {
+      "EDITION_ID": "ffkt-2023-2",
+      "ARTIST_ID": "moodman",
+      "SET_TYPE": "dj",
+      "SORT": "13"
+    },
+    {
+      "EDITION_ID": "ffkt-2023-2",
+      "ACT_LABEL": "mok",
+      "SET_TYPE": "dj",
+      "SORT": "14"
+    },
+    {
+      "EDITION_ID": "ffkt-2023-2",
+      "ACT_LABEL": "Mr. Ties",
+      "SET_TYPE": "dj",
+      "SORT": "15"
+    },
+    {
+      "EDITION_ID": "ffkt-2023-2",
+      "ARTIST_ID": "ntski",
+      "SET_TYPE": "dj",
+      "SORT": "16"
+    },
+    {
+      "EDITION_ID": "ffkt-2023-2",
+      "ACT_LABEL": "Kisei Shiojiri",
+      "SET_TYPE": "dj",
+      "SORT": "17"
+    },
+    {
+      "EDITION_ID": "ffkt-2023-2",
+      "ACT_LABEL": "TOMA KAMI",
+      "SET_TYPE": "dj",
+      "SORT": "18"
+    },
+    {
+      "EDITION_ID": "ffkt-2023-2",
+      "ACT_LABEL": "Vincentiulian",
+      "SET_TYPE": "dj",
+      "SORT": "19"
+    },
+    {
+      "EDITION_ID": "ffkt-2023-2",
+      "ARTIST_ID": "yellowuhuru",
+      "SET_TYPE": "dj",
+      "SORT": "20"
+    },
+    {
+      "EDITION_ID": "ffkt-2024",
+      "ARTIST_ID": "akiram-en",
+      "SET_TYPE": "dj",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "ffkt-2024",
+      "ACT_LABEL": "Anthony Naples",
+      "SET_TYPE": "dj",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "ffkt-2024",
+      "ACT_LABEL": "Atoris",
+      "SET_TYPE": "live",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "ffkt-2024",
+      "ACT_LABEL": "Chanaz",
+      "SET_TYPE": "dj",
+      "SORT": "4"
+    },
+    {
+      "EDITION_ID": "ffkt-2024",
+      "ACT_LABEL": "CHO CO PA CO CHO CO QUIN QUIN",
+      "SET_TYPE": "live",
+      "SORT": "5"
+    },
+    {
+      "EDITION_ID": "ffkt-2024",
+      "ACT_LABEL": "dreamcastmoe",
+      "SET_TYPE": "dj",
+      "SORT": "6"
+    },
+    {
+      "EDITION_ID": "ffkt-2024",
+      "ACT_LABEL": "ILLUHA",
+      "SET_TYPE": "live",
+      "SORT": "7"
+    },
+    {
+      "EDITION_ID": "ffkt-2024",
+      "ACT_LABEL": "Michael J. Blood",
+      "SET_TYPE": "dj",
+      "SORT": "8"
+    },
+    {
+      "EDITION_ID": "ffkt-2024",
+      "ACT_LABEL": "Minna-no-Kimochi",
+      "SET_TYPE": "dj",
+      "SORT": "9"
+    },
+    {
+      "EDITION_ID": "ffkt-2024",
+      "ACT_LABEL": "NOOLIO",
+      "SET_TYPE": "dj",
+      "SORT": "10"
+    },
+    {
+      "EDITION_ID": "ffkt-2024",
+      "ACT_LABEL": "Olga Korol",
+      "SET_TYPE": "dj",
+      "SORT": "11"
+    },
+    {
+      "EDITION_ID": "ffkt-2024",
+      "ACT_LABEL": "Peterparker69",
+      "SET_TYPE": "live",
+      "SORT": "12"
+    },
+    {
+      "EDITION_ID": "ffkt-2024",
+      "ACT_LABEL": "Photay",
+      "SET_TYPE": "live",
+      "SORT": "13"
+    },
+    {
+      "EDITION_ID": "ffkt-2024",
+      "ACT_LABEL": "Shinichi Atobe",
+      "SET_TYPE": "live",
+      "SORT": "14"
+    },
+    {
+      "EDITION_ID": "otsukimi-2021",
+      "ARTIST_ID": "haruka",
+      "SET_TYPE": "dj",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "otsukimi-2021",
+      "ACT_LABEL": "Takaaki Itoh",
+      "SET_TYPE": "dj",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "otsukimi-2021",
+      "ARTIST_ID": "dj-yazi",
+      "SET_TYPE": "dj",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "otsukimi-2021",
+      "ACT_LABEL": "Chris SSG",
+      "SET_TYPE": "dj",
+      "SORT": "4"
+    },
+    {
+      "EDITION_ID": "otsukimi-2021",
+      "ARTIST_ID": "noco",
+      "SET_TYPE": "dj",
+      "SORT": "5"
+    },
+    {
+      "EDITION_ID": "otsukimi-2021",
+      "ACT_LABEL": "eRee",
+      "SET_TYPE": "dj",
+      "SORT": "6"
+    },
+    {
+      "EDITION_ID": "otsukimi-2021",
+      "ACT_LABEL": "Sei",
+      "SET_TYPE": "dj",
+      "SORT": "7"
+    },
+    {
+      "EDITION_ID": "otsukimi-2021",
+      "ACT_LABEL": "Mamazu",
+      "SET_TYPE": "dj",
+      "SORT": "8"
+    },
+    {
+      "EDITION_ID": "otsukimi-2021",
+      "ACT_LABEL": "Ko Umehara",
+      "SET_TYPE": "dj",
+      "SORT": "9"
+    },
+    {
+      "EDITION_ID": "otsukimi-2021",
+      "ACT_LABEL": "Ryogo Yamamori",
+      "SET_TYPE": "dj",
+      "SORT": "10"
+    },
+    {
+      "EDITION_ID": "otsukimi-2021",
+      "ACT_LABEL": "Masafumi Take",
+      "SET_TYPE": "dj",
+      "SORT": "11"
+    },
+    {
+      "EDITION_ID": "otsukimi-2021",
+      "ACT_LABEL": "Yoshitaka Shirakura",
+      "SET_TYPE": "dj",
+      "SORT": "12"
+    },
+    {
+      "EDITION_ID": "otsukimi-2021",
+      "ACT_LABEL": "Junya Yamamura",
+      "SET_TYPE": "dj",
+      "SORT": "13"
+    },
+    {
+      "EDITION_ID": "otsukimi-2021",
+      "ACT_LABEL": "Tomoya",
+      "SET_TYPE": "dj",
+      "SORT": "14"
+    },
+    {
+      "EDITION_ID": "otsukimi-2021",
+      "ACT_LABEL": "naotsun",
+      "SET_TYPE": "dj",
+      "SORT": "15"
+    },
+    {
+      "EDITION_ID": "otsukimi-2021",
+      "ARTIST_ID": "dj-maria",
+      "SET_TYPE": "dj",
+      "SORT": "16"
+    },
+    {
+      "EDITION_ID": "otsukimi-2021",
+      "ACT_LABEL": "AYUMI",
+      "SET_TYPE": "dj",
+      "SORT": "17"
+    },
+    {
+      "EDITION_ID": "otsukimi-2021",
+      "ACT_LABEL": "KENYA",
+      "SET_TYPE": "dj",
+      "SORT": "18"
+    },
+    {
+      "EDITION_ID": "otsukimi-2021",
+      "ACT_LABEL": "SONCHO",
+      "SET_TYPE": "dj",
+      "SORT": "19"
+    },
+    {
+      "EDITION_ID": "otsukimi-2021",
+      "ACT_LABEL": "Keita x Dsk",
+      "SET_TYPE": "b2b",
+      "SORT": "20"
+    },
+    {
+      "EDITION_ID": "otsukimi-2022",
+      "ACT_LABEL": "Blazej Malinowski",
+      "SET_TYPE": "dj",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "otsukimi-2022",
+      "ACT_LABEL": "Refracted",
+      "SET_TYPE": "dj",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "otsukimi-2022",
+      "ACT_LABEL": "Yuka",
+      "SET_TYPE": "dj",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "otsukimi-2022",
+      "ARTIST_ID": "akie",
+      "SET_TYPE": "dj",
+      "SORT": "4"
+    },
+    {
+      "EDITION_ID": "otsukimi-2022",
+      "ARTIST_ID": "akiram-en",
+      "SET_TYPE": "dj",
+      "SORT": "5"
+    },
+    {
+      "EDITION_ID": "otsukimi-2022",
+      "ACT_LABEL": "Aluca",
+      "SET_TYPE": "dj",
+      "SORT": "6"
+    },
+    {
+      "EDITION_ID": "otsukimi-2022",
+      "ACT_LABEL": "Chris SSG",
+      "SET_TYPE": "dj",
+      "SORT": "7"
+    },
+    {
+      "EDITION_ID": "otsukimi-2022",
+      "ARTIST_ID": "dj-maria",
+      "SET_TYPE": "dj",
+      "SORT": "8"
+    },
+    {
+      "EDITION_ID": "otsukimi-2022",
+      "ACT_LABEL": "DJ mew",
+      "SET_TYPE": "dj",
+      "SORT": "9"
+    },
+    {
+      "EDITION_ID": "otsukimi-2022",
+      "ARTIST_ID": "dj-yazi",
+      "SET_TYPE": "dj",
+      "SORT": "10"
+    },
+    {
+      "EDITION_ID": "otsukimi-2022",
+      "ACT_LABEL": "Keita",
+      "SET_TYPE": "dj",
+      "SORT": "11"
+    },
+    {
+      "EDITION_ID": "otsukimi-2022",
+      "ACT_LABEL": "Ko Umehara",
+      "SET_TYPE": "dj",
+      "SORT": "12"
+    },
+    {
+      "EDITION_ID": "otsukimi-2022",
+      "ARTIST_ID": "sakuma",
+      "SET_TYPE": "dj",
+      "SORT": "13"
+    },
+    {
+      "EDITION_ID": "otsukimi-2022",
+      "ACT_LABEL": "YOUFORGOT",
+      "SET_TYPE": "dj",
+      "SORT": "14"
+    },
+    {
+      "EDITION_ID": "otsukimi-2022",
+      "ARTIST_ID": "yuta",
+      "SET_TYPE": "dj",
+      "SORT": "15"
+    },
+    {
+      "EDITION_ID": "otsukimi-2023",
+      "ACT_LABEL": "Sebastian Mullaert",
+      "SET_TYPE": "live",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "otsukimi-2023",
+      "ACT_LABEL": "Evigt Mörker",
+      "SET_TYPE": "live",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "otsukimi-2023",
+      "ACT_LABEL": "Hydrangea",
+      "SET_TYPE": "dj",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "otsukimi-2023",
+      "ACT_LABEL": "Valentin Ginies",
+      "SET_TYPE": "dj",
+      "SORT": "4"
+    },
+    {
+      "EDITION_ID": "otsukimi-2023",
+      "ACT_LABEL": "Hypnotic Black Magic",
+      "SET_TYPE": "dj",
+      "SORT": "5"
+    },
+    {
+      "EDITION_ID": "otsukimi-2023",
+      "ARTIST_ID": "haruka",
+      "SET_TYPE": "dj",
+      "SORT": "6"
+    },
+    {
+      "EDITION_ID": "otsukimi-2023",
+      "ARTIST_ID": "akuma-no-numa",
+      "SET_TYPE": "dj",
+      "SORT": "7"
+    },
+    {
+      "EDITION_ID": "otsukimi-2023",
+      "ARTIST_ID": "ysk",
+      "ACT_LABEL": "YSK",
+      "SET_TYPE": "dj",
+      "SORT": "8"
+    },
+    {
+      "EDITION_ID": "otsukimi-2023",
+      "ACT_LABEL": "Sancho Meiso Chaya",
+      "SET_TYPE": "live",
+      "SORT": "9"
+    },
+    {
+      "EDITION_ID": "otsukimi-2023",
+      "ACT_LABEL": "AYUMI & Noco",
+      "ACT_PARTS": [
+        {
+          "name": "AYUMI",
+          "id": ""
+        },
+        {
+          "name": "Noco",
+          "id": "noco"
+        }
+      ],
+      "ACT_JOINS": [
+        "&"
+      ],
+      "SET_TYPE": "b2b",
+      "SORT": "10"
+    },
+    {
+      "EDITION_ID": "otsukimi-2023",
+      "ACT_LABEL": "YOUFORGOT",
+      "SET_TYPE": "dj",
+      "SORT": "11"
+    },
+    {
+      "EDITION_ID": "otsukimi-2023",
+      "ACT_LABEL": "Adak7",
+      "SET_TYPE": "dj",
+      "SORT": "12"
+    },
+    {
+      "EDITION_ID": "otsukimi-2023",
+      "ACT_LABEL": "Chris SSG",
+      "SET_TYPE": "dj",
+      "SORT": "13"
+    },
+    {
+      "EDITION_ID": "otsukimi-2023",
+      "ACT_LABEL": "Dsk",
+      "SET_TYPE": "dj",
+      "SORT": "14"
+    },
+    {
+      "EDITION_ID": "otsukimi-2023",
+      "ACT_LABEL": "Keita & SONCHO",
+      "SET_TYPE": "b2b",
+      "SORT": "15"
+    },
+    {
+      "EDITION_ID": "bonna-pot-2020",
+      "ACT_LABEL": "Toshio \"BING\" Kajiwara",
+      "SET_TYPE": "dj",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "bonna-pot-2020",
+      "ARTIST_ID": "shhhhh",
+      "SET_TYPE": "dj",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "bonna-pot-2020",
+      "ARTIST_ID": "ground",
+      "SET_TYPE": "dj",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "bonna-pot-2020",
+      "ACT_LABEL": "Mamazu",
+      "SET_TYPE": "dj",
+      "SORT": "4"
+    },
+    {
+      "EDITION_ID": "bonna-pot-2020",
+      "ACT_LABEL": "7e",
+      "SET_TYPE": "dj",
+      "SORT": "5"
+    },
+    {
+      "EDITION_ID": "bonna-pot-2021",
+      "ARTIST_ID": "akiram-en",
+      "SET_TYPE": "dj",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "bonna-pot-2021",
+      "ACT_LABEL": "BUSHMIND",
+      "SET_TYPE": "dj",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "bonna-pot-2021",
+      "ARTIST_ID": "calpiss",
+      "SET_TYPE": "dj",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "bonna-pot-2021",
+      "ARTIST_ID": "ground",
+      "SET_TYPE": "dj",
+      "SORT": "4"
+    },
+    {
+      "EDITION_ID": "bonna-pot-2021",
+      "ACT_LABEL": "Lil Mofo",
+      "SET_TYPE": "dj",
+      "SORT": "5"
+    },
+    {
+      "EDITION_ID": "bonna-pot-2021",
+      "ACT_LABEL": "Mamazu",
+      "SET_TYPE": "dj",
+      "SORT": "6"
+    },
+    {
+      "EDITION_ID": "bonna-pot-2021",
+      "ACT_LABEL": "mAsa niwayama",
+      "SET_TYPE": "dj",
+      "SORT": "7"
+    },
+    {
+      "EDITION_ID": "bonna-pot-2021",
+      "ACT_LABEL": "mitokon",
+      "SET_TYPE": "dj",
+      "SORT": "8"
+    },
+    {
+      "EDITION_ID": "bonna-pot-2021",
+      "ARTIST_ID": "sapphire-slows",
+      "SET_TYPE": "live",
+      "SORT": "9"
+    },
+    {
+      "EDITION_ID": "bonna-pot-2021",
+      "ARTIST_ID": "shhhhh",
+      "SET_TYPE": "dj",
+      "SORT": "10"
+    },
+    {
+      "EDITION_ID": "bonna-pot-2021",
+      "ARTIST_ID": "suimin",
+      "SET_TYPE": "dj",
+      "SORT": "11"
+    },
+    {
+      "EDITION_ID": "bonna-pot-2021",
+      "ACT_LABEL": "Toshio \"BING\" Kajiwara",
+      "SET_TYPE": "dj",
+      "SORT": "12"
+    },
+    {
+      "EDITION_ID": "bonna-pot-2021",
+      "ACT_LABEL": "TRAKS BOYS",
+      "SET_TYPE": "dj",
+      "SORT": "13"
+    },
+    {
+      "EDITION_ID": "bonna-pot-2021",
+      "ARTIST_ID": "yama",
+      "SET_TYPE": "dj",
+      "SORT": "14"
+    },
+    {
+      "EDITION_ID": "bonna-pot-2021",
+      "ACT_LABEL": "7e",
+      "SET_TYPE": "dj",
+      "SORT": "15"
+    },
+    {
+      "EDITION_ID": "bonna-pot-2022",
+      "ARTIST_ID": "akiram-en",
+      "SET_TYPE": "dj",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "bonna-pot-2022",
+      "ARTIST_ID": "calpiss",
+      "SET_TYPE": "dj",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "bonna-pot-2022",
+      "ARTIST_ID": "ground",
+      "SET_TYPE": "dj",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "bonna-pot-2022",
+      "ACT_LABEL": "IGGYTHEDOCTOR",
+      "SET_TYPE": "dj",
+      "SORT": "4"
+    },
+    {
+      "EDITION_ID": "bonna-pot-2022",
+      "ACT_LABEL": "Little Dead Girl",
+      "SET_TYPE": "dj",
+      "SORT": "5"
+    },
+    {
+      "EDITION_ID": "bonna-pot-2022",
+      "ARTIST_ID": "powder",
+      "SET_TYPE": "dj",
+      "SORT": "6"
+    },
+    {
+      "EDITION_ID": "bonna-pot-2022",
+      "ACT_LABEL": "Saeko Killy",
+      "SET_TYPE": "dj",
+      "SORT": "7"
+    },
+    {
+      "EDITION_ID": "bonna-pot-2022",
+      "ACT_LABEL": "SEI",
+      "SET_TYPE": "dj",
+      "SORT": "8"
+    },
+    {
+      "EDITION_ID": "bonna-pot-2022",
+      "ARTIST_ID": "shhhhh",
+      "SET_TYPE": "dj",
+      "SORT": "9"
+    },
+    {
+      "EDITION_ID": "bonna-pot-2022",
+      "ACT_LABEL": "THOMASH",
+      "SET_TYPE": "live",
+      "SORT": "10"
+    },
+    {
+      "EDITION_ID": "bonna-pot-2022",
+      "ACT_LABEL": "5ive",
+      "SET_TYPE": "dj",
+      "SORT": "11"
+    },
+    {
+      "EDITION_ID": "bonna-pot-2022",
+      "ACT_LABEL": "7e",
+      "SET_TYPE": "dj",
+      "SORT": "12"
+    },
+    {
+      "EDITION_ID": "bonna-pot-2022",
+      "ACT_LABEL": "Iryoku",
+      "SET_TYPE": "dj",
+      "SORT": "13"
+    },
+    {
+      "EDITION_ID": "otsukimi-2020",
+      "ARTIST_ID": "wata-igarashi",
+      "SET_TYPE": "dj",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "otsukimi-2020",
+      "ACT_LABEL": "Takaaki Itoh",
+      "SET_TYPE": "dj",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "otsukimi-2020",
+      "ACT_LABEL": "Chris SSG",
+      "SET_TYPE": "dj",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "otsukimi-2020",
+      "ARTIST_ID": "yuta",
+      "SET_TYPE": "dj",
+      "SORT": "4"
+    },
+    {
+      "EDITION_ID": "otsukimi-2020",
+      "ACT_LABEL": "Sancho Meiso Chaya",
+      "SET_TYPE": "dj",
+      "SORT": "5"
+    },
+    {
+      "EDITION_ID": "otsukimi-2020",
+      "ACT_LABEL": "Ko Umehara",
+      "SET_TYPE": "dj",
+      "SORT": "6"
+    },
+    {
+      "EDITION_ID": "otsukimi-2020",
+      "ACT_LABEL": "Masafumi Take",
+      "SET_TYPE": "dj",
+      "SORT": "7"
+    },
+    {
+      "EDITION_ID": "otsukimi-2020",
+      "ACT_LABEL": "Erik Luebs",
+      "SET_TYPE": "dj",
+      "SORT": "8"
+    },
+    {
+      "EDITION_ID": "otsukimi-2020",
+      "ARTIST_ID": "qmico",
+      "ACT_LABEL": "Qmico",
+      "SET_TYPE": "dj",
+      "SORT": "9"
+    },
+    {
+      "EDITION_ID": "otsukimi-2020",
+      "ACT_LABEL": "Sou",
+      "SET_TYPE": "dj",
+      "SORT": "10"
+    },
+    {
+      "EDITION_ID": "otsukimi-2020",
+      "ARTIST_ID": "dj-maria",
+      "SET_TYPE": "dj",
+      "SORT": "11"
+    },
+    {
+      "EDITION_ID": "otsukimi-2020",
+      "ACT_LABEL": "SONCHO",
+      "SET_TYPE": "dj",
+      "SORT": "12"
+    },
+    {
+      "EDITION_ID": "otsukimi-2020",
+      "ACT_LABEL": "Keita",
+      "SET_TYPE": "dj",
+      "SORT": "13"
+    },
+    {
+      "EDITION_ID": "otsukimi-2020",
+      "ACT_LABEL": "Dsk",
+      "SET_TYPE": "dj",
+      "SORT": "14"
+    },
+    {
+      "EDITION_ID": "bonna-pot-2019",
+      "ACT_LABEL": "Carrot Green",
+      "SET_TYPE": "dj",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "bonna-pot-2019",
+      "ARTIST_ID": "shhhhh",
+      "SET_TYPE": "dj",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "bonna-pot-2019",
+      "ARTIST_ID": "ground",
+      "SET_TYPE": "dj",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "bonna-pot-2019",
+      "ACT_LABEL": "Mamazu",
+      "SET_TYPE": "dj",
+      "SORT": "4"
+    },
+    {
+      "EDITION_ID": "bonna-pot-2019",
+      "ACT_LABEL": "7e",
+      "SET_TYPE": "dj",
+      "SORT": "5"
+    },
+    {
+      "EDITION_ID": "otsukimi-2022",
+      "ACT_LABEL": "Masafumi Take",
+      "SET_TYPE": "dj",
+      "SORT": "16"
+    },
+    {
+      "EDITION_ID": "ffkt-2022",
+      "ACT_LABEL": "MASUO",
+      "SET_TYPE": "dj",
+      "SORT": "47"
+    },
+    {
+      "EDITION_ID": "ffkt-2022",
+      "ACT_LABEL": "yangdead",
+      "SET_TYPE": "dj",
+      "SORT": "48"
+    },
+    {
+      "EDITION_ID": "paramount-2022",
+      "ACT_LABEL": "Alessandro Adriani",
+      "SET_TYPE": "dj",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "paramount-2022",
+      "ACT_LABEL": "Dorisburg",
+      "SET_TYPE": "dj",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "paramount-2022",
+      "ACT_LABEL": "Konduku",
+      "SET_TYPE": "dj",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "paramount-2022",
+      "ACT_LABEL": "Mor Elian",
+      "SET_TYPE": "dj",
+      "SORT": "4"
+    },
+    {
+      "EDITION_ID": "paramount-2022",
+      "ACT_LABEL": "Patrick Russell",
+      "SET_TYPE": "dj",
+      "SORT": "5"
+    },
+    {
+      "EDITION_ID": "paramount-2022",
+      "ACT_LABEL": "Phuong Dan",
+      "SET_TYPE": "dj",
+      "SORT": "6"
+    },
+    {
+      "EDITION_ID": "paramount-2022",
+      "ARTIST_ID": "hidai",
+      "ACT_LABEL": "HIDAI",
+      "SET_TYPE": "dj",
+      "SORT": "7"
+    },
+    {
+      "EDITION_ID": "paramount-2022",
+      "ARTIST_ID": "mimu",
+      "ACT_LABEL": "Mimu",
+      "SET_TYPE": "dj",
+      "SORT": "8"
+    },
+    {
+      "EDITION_ID": "paramount-2022",
+      "ARTIST_ID": "noco",
+      "ACT_LABEL": "NOCO",
+      "SET_TYPE": "dj",
+      "SORT": "9"
+    },
+    {
+      "EDITION_ID": "paramount-2022",
+      "ACT_LABEL": "TAAAHHH",
+      "SET_TYPE": "dj",
+      "SORT": "10"
+    },
+    {
+      "EDITION_ID": "paramount-2023",
+      "ACT_LABEL": "Planetary Assault Systems",
+      "SET_TYPE": "live",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "paramount-2023",
+      "ACT_LABEL": "Ciel",
+      "SET_TYPE": "dj",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "paramount-2023",
+      "ACT_LABEL": "Manfredas",
+      "SET_TYPE": "dj",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "paramount-2023",
+      "ACT_LABEL": "Primal Code",
+      "SET_TYPE": "dj",
+      "SORT": "4"
+    },
+    {
+      "EDITION_ID": "paramount-2023",
+      "ACT_LABEL": "Rhadoo",
+      "SET_TYPE": "dj",
+      "SORT": "5"
+    },
+    {
+      "EDITION_ID": "paramount-2023",
+      "ARTIST_ID": "sunju-hargun",
+      "SET_TYPE": "dj",
+      "SORT": "6"
+    },
+    {
+      "EDITION_ID": "paramount-2023",
+      "ACT_LABEL": "The Lady Machine",
+      "SET_TYPE": "dj",
+      "SORT": "7"
+    },
+    {
+      "EDITION_ID": "paramount-2023",
+      "ARTIST_ID": "hidai",
+      "SET_TYPE": "dj",
+      "SORT": "8"
+    },
+    {
+      "EDITION_ID": "paramount-2023",
+      "ARTIST_ID": "mimu",
+      "SET_TYPE": "dj",
+      "SORT": "9"
+    },
+    {
+      "EDITION_ID": "paramount-2023",
+      "ARTIST_ID": "noco",
+      "SET_TYPE": "dj",
+      "SORT": "10"
+    },
+    {
+      "EDITION_ID": "paramount-2023",
+      "ACT_LABEL": "TAAAHHH",
+      "SET_TYPE": "dj",
+      "SORT": "11"
+    },
+    {
+      "EDITION_ID": "paramount-2024",
+      "ARTIST_ID": "anthony-linell",
+      "ACT_LABEL": "Anthony Linell",
+      "SET_TYPE": "dj",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "paramount-2024",
+      "ACT_LABEL": "Danielle",
+      "SET_TYPE": "dj",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "paramount-2024",
+      "ACT_LABEL": "Dresden",
+      "SET_TYPE": "dj",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "paramount-2024",
+      "ACT_LABEL": "Woody92",
+      "SET_TYPE": "dj",
+      "SORT": "4"
+    },
+    {
+      "EDITION_ID": "paramount-2024",
+      "ARTIST_ID": "hidai",
+      "SET_TYPE": "dj",
+      "SORT": "5"
+    },
+    {
+      "EDITION_ID": "paramount-2024",
+      "ARTIST_ID": "mimu",
+      "SET_TYPE": "dj",
+      "SORT": "6"
+    },
+    {
+      "EDITION_ID": "paramount-2024",
+      "ARTIST_ID": "noco",
+      "SET_TYPE": "dj",
+      "SORT": "7"
+    },
+    {
+      "EDITION_ID": "paramount-2024",
+      "ACT_LABEL": "Shuuma",
+      "SET_TYPE": "dj",
+      "SORT": "8"
+    },
+    {
+      "EDITION_ID": "paramount-2024",
+      "ACT_LABEL": "TAAAHHH",
+      "SET_TYPE": "dj",
+      "SORT": "9"
+    },
+    {
+      "EDITION_ID": "paramount-2025",
+      "ARTIST_ID": "azu-tiwaline",
+      "ACT_LABEL": "Azu Tiwaline",
+      "SET_TYPE": "live",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "paramount-2025",
+      "ACT_LABEL": "Newa",
+      "SET_TYPE": "dj",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "paramount-2025",
+      "ACT_LABEL": "OK EG",
+      "SET_TYPE": "live",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "paramount-2025",
+      "ACT_LABEL": "Priori",
+      "SET_TYPE": "dj",
+      "SORT": "4"
+    },
+    {
+      "EDITION_ID": "paramount-2025",
+      "ACT_LABEL": "Temudo",
+      "SET_TYPE": "dj",
+      "SORT": "5"
+    },
+    {
+      "EDITION_ID": "paramount-2025",
+      "ACT_LABEL": "Dawn Ever",
+      "SET_TYPE": "dj",
+      "SORT": "6"
+    },
+    {
+      "EDITION_ID": "paramount-2025",
+      "ARTIST_ID": "hidai",
+      "SET_TYPE": "dj",
+      "SORT": "7"
+    },
+    {
+      "EDITION_ID": "paramount-2025",
+      "ARTIST_ID": "mimu",
+      "SET_TYPE": "dj",
+      "SORT": "8"
+    },
+    {
+      "EDITION_ID": "paramount-2025",
+      "ARTIST_ID": "noco",
+      "SET_TYPE": "dj",
+      "SORT": "9"
+    },
+    {
+      "EDITION_ID": "paramount-2025",
+      "ACT_LABEL": "Shuuma",
+      "SET_TYPE": "dj",
+      "SORT": "10"
+    },
+    {
+      "EDITION_ID": "paramount-2025",
+      "ACT_LABEL": "TAAAHHH",
+      "SET_TYPE": "dj",
+      "SORT": "11"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2022",
+      "ACT_LABEL": "digda",
+      "SET_TYPE": "dj",
+      "STAGE": "AUTUMN STAGE",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2022",
+      "ACT_LABEL": "DRUNKEN KONG",
+      "SET_TYPE": "dj",
+      "STAGE": "AUTUMN STAGE",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2022",
+      "ACT_LABEL": "Mixmaster Morris",
+      "SET_TYPE": "dj",
+      "STAGE": "AUTUMN STAGE",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2022",
+      "ACT_LABEL": "Shuno Kaidan's",
+      "SET_TYPE": "dj",
+      "STAGE": "AUTUMN STAGE",
+      "SORT": "4"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2022",
+      "ACT_LABEL": "Tonbo × miffrino",
+      "ACT_PARTS": [
+        {
+          "name": "Tonbo",
+          "id": "tonbo"
+        },
+        {
+          "name": "miffrino",
+          "id": ""
+        }
+      ],
+      "ACT_JOINS": [
+        "×"
+      ],
+      "SET_TYPE": "dj",
+      "STAGE": "AUTUMN STAGE",
+      "SORT": "5"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2022",
+      "ACT_LABEL": "PANIC MONDAYS",
+      "SET_TYPE": "live",
+      "STAGE": "PEACE TENT",
+      "SORT": "6"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2022",
+      "ACT_LABEL": "Pink Fraud with tea",
+      "SET_TYPE": "live",
+      "STAGE": "PEACE TENT",
+      "SORT": "7"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2022",
+      "ACT_LABEL": "TEXACO LEATHERMAN",
+      "SET_TYPE": "live",
+      "STAGE": "PEACE TENT",
+      "SORT": "8"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2022",
+      "ACT_LABEL": "YUIMA ENYA",
+      "SET_TYPE": "live",
+      "STAGE": "PEACE TENT",
+      "SORT": "9"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2022",
+      "ACT_LABEL": "keitetsu",
+      "SET_TYPE": "live",
+      "STAGE": "PEACE TENT",
+      "SORT": "10"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2022",
+      "ACT_LABEL": "HOLY",
+      "SET_TYPE": "dj",
+      "STAGE": "PEACE TENT",
+      "SORT": "11"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2022",
+      "ACT_LABEL": "PEACE DISCO JOCKIES",
+      "SET_TYPE": "dj",
+      "STAGE": "PEACE TENT",
+      "SORT": "12"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2022",
+      "ACT_LABEL": "Coppe meets Hataken",
+      "SET_TYPE": "live",
+      "STAGE": "ART STAGE",
+      "SORT": "13"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2022",
+      "ACT_LABEL": "Koudai",
+      "SET_TYPE": "dj",
+      "STAGE": "ART STAGE",
+      "SORT": "14"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2022",
+      "ACT_LABEL": "Kojiro",
+      "SET_TYPE": "dj",
+      "STAGE": "ART STAGE",
+      "SORT": "15"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2022",
+      "ARTIST_ID": "reek",
+      "SET_TYPE": "dj",
+      "STAGE": "ART STAGE",
+      "SORT": "16"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2022",
+      "ARTIST_ID": "sapphire-slows",
+      "SET_TYPE": "live",
+      "STAGE": "ART STAGE",
+      "SORT": "17"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2022",
+      "ACT_LABEL": "Yoshitaka Shirakura",
+      "SET_TYPE": "dj",
+      "STAGE": "ART STAGE",
+      "SORT": "18"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2022",
+      "ACT_LABEL": "ARTMAN a.k.a. DJ K.U.D.O.",
+      "SET_TYPE": "dj",
+      "STAGE": "AUTUMN STAGE",
+      "SORT": "19"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2022",
+      "ACT_LABEL": "JANTOKOI x Jah Wmpe x Kina:suttsu",
+      "SET_TYPE": "live",
+      "STAGE": "AUTUMN STAGE",
+      "SORT": "20"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2022",
+      "ARTIST_ID": "ken-ishii",
+      "SET_TYPE": "dj",
+      "STAGE": "AUTUMN STAGE",
+      "SORT": "21"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2022",
+      "ACT_LABEL": "RABIRABI + YUKO",
+      "SET_TYPE": "live",
+      "STAGE": "AUTUMN STAGE",
+      "SORT": "22"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2022",
+      "ACT_LABEL": "THE TOKYO LOCALS",
+      "SET_TYPE": "live",
+      "STAGE": "AUTUMN STAGE",
+      "SORT": "23"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2022",
+      "ACT_LABEL": "ZEN RYDAZ",
+      "SET_TYPE": "live",
+      "STAGE": "AUTUMN STAGE",
+      "SORT": "24"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2022",
+      "ACT_LABEL": "AZS! ARATA",
+      "SET_TYPE": "live",
+      "STAGE": "PEACE TENT",
+      "SORT": "25"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2022",
+      "ACT_LABEL": "Dr.A.SEVEN & Rokugen Shijin Yoshiie",
+      "SET_TYPE": "live",
+      "STAGE": "PEACE TENT",
+      "SORT": "26"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2022",
+      "ACT_LABEL": "KIRIHITO",
+      "SET_TYPE": "live",
+      "STAGE": "PEACE TENT",
+      "SORT": "27"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2022",
+      "ACT_LABEL": "MOKU",
+      "SET_TYPE": "live",
+      "STAGE": "PEACE TENT",
+      "SORT": "28"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2022",
+      "ACT_LABEL": "SEI",
+      "SET_TYPE": "dj",
+      "STAGE": "PEACE TENT",
+      "SORT": "29"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2022",
+      "ACT_LABEL": "sugar plant",
+      "SET_TYPE": "live",
+      "STAGE": "PEACE TENT",
+      "SORT": "30"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2022",
+      "ARTIST_ID": "compuma",
+      "SET_TYPE": "dj",
+      "STAGE": "ART STAGE",
+      "SORT": "31"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2022",
+      "ACT_LABEL": "G.",
+      "SET_TYPE": "dj",
+      "STAGE": "ART STAGE",
+      "SORT": "32"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2022",
+      "ACT_LABEL": "JETLOGICO",
+      "SET_TYPE": "dj",
+      "STAGE": "ART STAGE",
+      "SORT": "33"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2022",
+      "ACT_LABEL": "THE FACTORS",
+      "SET_TYPE": "live",
+      "STAGE": "ART STAGE",
+      "SORT": "34"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2022",
+      "ACT_LABEL": "TOSHIKI",
+      "SET_TYPE": "dj",
+      "STAGE": "ART STAGE",
+      "SORT": "35"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2022",
+      "ACT_LABEL": "Yuji Katsui",
+      "SET_TYPE": "live",
+      "STAGE": "ART STAGE",
+      "SORT": "36"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2022",
+      "ACT_LABEL": "eyezen",
+      "SET_TYPE": "live",
+      "STAGE": "ART STAGE",
+      "SORT": "37"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2022",
+      "ACT_LABEL": "hina/milo",
+      "SET_TYPE": "dj",
+      "STAGE": "ART STAGE",
+      "SORT": "38"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2023",
+      "ACT_LABEL": "Dachambo",
+      "SET_TYPE": "live",
+      "STAGE": "SPRING STAGE",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2023",
+      "ACT_LABEL": "Indus&Rocks",
+      "SET_TYPE": "live",
+      "STAGE": "SPRING STAGE",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2023",
+      "ACT_LABEL": "LUNASUN",
+      "SET_TYPE": "live",
+      "STAGE": "SPRING STAGE",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2023",
+      "ACT_LABEL": "MOKU",
+      "SET_TYPE": "live",
+      "STAGE": "SPRING STAGE",
+      "SORT": "4"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2023",
+      "ARTIST_ID": "dj-yogurt",
+      "SET_TYPE": "dj",
+      "STAGE": "SPRING STAGE",
+      "SORT": "5"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2023",
+      "ARTIST_ID": "akiram-en",
+      "SET_TYPE": "dj",
+      "STAGE": "ART STAGE",
+      "SORT": "6"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2023",
+      "ACT_LABEL": "CHOKO & DAIJIRO",
+      "ACT_PARTS": [
+        {
+          "name": "CHOKO",
+          "id": "choko"
+        },
+        {
+          "name": "DAIJIRO",
+          "id": ""
+        }
+      ],
+      "ACT_JOINS": [
+        "&"
+      ],
+      "SET_TYPE": "dj",
+      "STAGE": "ART STAGE",
+      "SORT": "7"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2023",
+      "ARTIST_ID": "noco",
+      "SET_TYPE": "dj",
+      "STAGE": "ART STAGE",
+      "SORT": "8"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2023",
+      "ACT_LABEL": "Satomimagae",
+      "SET_TYPE": "live",
+      "STAGE": "ART STAGE",
+      "SORT": "9"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2023",
+      "ACT_LABEL": "SUGAI KEN",
+      "SET_TYPE": "live",
+      "STAGE": "ART STAGE",
+      "SORT": "10"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2023",
+      "ACT_LABEL": "Toner",
+      "SET_TYPE": "dj",
+      "STAGE": "ART STAGE",
+      "SORT": "11"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2023",
+      "ACT_LABEL": "ZVIZMO",
+      "SET_TYPE": "live",
+      "STAGE": "ART STAGE",
+      "SORT": "12"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2023",
+      "ACT_LABEL": "Dodoitsu",
+      "SET_TYPE": "live",
+      "STAGE": "PEACE TENT",
+      "SORT": "13"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2023",
+      "ACT_LABEL": "HEAVYMETAL RIOT GROUP",
+      "SET_TYPE": "live",
+      "STAGE": "PEACE TENT",
+      "SORT": "14"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2023",
+      "ACT_LABEL": "TEA YOUNG DAY",
+      "SET_TYPE": "live",
+      "STAGE": "PEACE TENT",
+      "SORT": "15"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2023",
+      "ACT_LABEL": "SEKI HIDEKIYO",
+      "SET_TYPE": "live",
+      "STAGE": "PEACE TENT",
+      "SORT": "16"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2023",
+      "ACT_LABEL": "ThePOPS",
+      "SET_TYPE": "live",
+      "STAGE": "PEACE TENT",
+      "SORT": "17"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2023",
+      "ACT_LABEL": "PEACE DISCO JOCKIES",
+      "SET_TYPE": "dj",
+      "STAGE": "PEACE TENT",
+      "SORT": "18"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2023",
+      "ACT_LABEL": "Kage",
+      "SET_TYPE": "dj",
+      "STAGE": "PEACE TENT",
+      "SORT": "19"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2023",
+      "ARTIST_ID": "tsutomu",
+      "SET_TYPE": "dj",
+      "STAGE": "PEACE TENT",
+      "SORT": "20"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2023",
+      "ACT_LABEL": "ZEN ◯ & DIEZONERADIO",
+      "SET_TYPE": "dj",
+      "STAGE": "PEACE TENT",
+      "SORT": "21"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2023",
+      "ACT_LABEL": "Odotte Bakari no Kuni",
+      "SET_TYPE": "live",
+      "STAGE": "SPRING STAGE",
+      "SORT": "22"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2023",
+      "ACT_LABEL": "FREAKY MACHINE",
+      "SET_TYPE": "live",
+      "STAGE": "SPRING STAGE",
+      "SORT": "23"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2023",
+      "ACT_LABEL": "Hiyoshi",
+      "SET_TYPE": "dj",
+      "STAGE": "SPRING STAGE",
+      "SORT": "24"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2023",
+      "ARTIST_ID": "reek",
+      "SET_TYPE": "dj",
+      "STAGE": "SPRING STAGE",
+      "SORT": "25"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2023",
+      "ACT_LABEL": "Takaaki Itoh",
+      "SET_TYPE": "dj",
+      "STAGE": "SPRING STAGE",
+      "SORT": "26"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2023",
+      "ACT_LABEL": "7e",
+      "SET_TYPE": "dj",
+      "STAGE": "ART STAGE",
+      "SORT": "27"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2023",
+      "ARTIST_ID": "dj-kensei",
+      "SET_TYPE": "dj",
+      "STAGE": "ART STAGE",
+      "SORT": "28"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2023",
+      "ACT_LABEL": "Minami Nakamura",
+      "SET_TYPE": "live",
+      "STAGE": "ART STAGE",
+      "SORT": "29"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2023",
+      "ACT_LABEL": "ERIMIYA",
+      "SET_TYPE": "dj",
+      "STAGE": "ART STAGE",
+      "SORT": "30"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2023",
+      "ACT_LABEL": "Haruhisa Tanaka + Momose Yasunaga",
+      "SET_TYPE": "live",
+      "STAGE": "ART STAGE",
+      "SORT": "31"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2023",
+      "ACT_LABEL": "Kaoru Inoue",
+      "SET_TYPE": "dj",
+      "STAGE": "ART STAGE",
+      "SORT": "32"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2023",
+      "ACT_LABEL": "Lily",
+      "SET_TYPE": "dj",
+      "STAGE": "ART STAGE",
+      "SORT": "33"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2023",
+      "ACT_LABEL": "NAKAMULLAH",
+      "SET_TYPE": "dj",
+      "STAGE": "ART STAGE",
+      "SORT": "34"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2023",
+      "ACT_LABEL": "Bancho Arayashiki",
+      "SET_TYPE": "live",
+      "STAGE": "PEACE TENT",
+      "SORT": "35"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2023",
+      "ACT_LABEL": "Babylon Panic",
+      "SET_TYPE": "live",
+      "STAGE": "PEACE TENT",
+      "SORT": "36"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2023",
+      "ACT_LABEL": "CAT BOYS feat. Yuima Enya & Shun Shun",
+      "SET_TYPE": "live",
+      "STAGE": "PEACE TENT",
+      "SORT": "37"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2023",
+      "ACT_LABEL": "GROUP",
+      "SET_TYPE": "live",
+      "STAGE": "PEACE TENT",
+      "SORT": "38"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2023",
+      "ACT_LABEL": "John Nakayama Trio",
+      "SET_TYPE": "live",
+      "STAGE": "PEACE TENT",
+      "SORT": "39"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2023",
+      "ACT_LABEL": "wack wack rhythm band x AHH! FOLLY JET",
+      "SET_TYPE": "live",
+      "STAGE": "PEACE TENT",
+      "SORT": "40"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2023",
+      "ACT_LABEL": "Josko",
+      "SET_TYPE": "dj",
+      "STAGE": "PEACE TENT",
+      "SORT": "41"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2023",
+      "ARTIST_ID": "dj-maria",
+      "SET_TYPE": "dj",
+      "STAGE": "PEACE TENT",
+      "SORT": "42"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2023",
+      "ACT_LABEL": "Shirakra",
+      "SET_TYPE": "dj",
+      "STAGE": "PEACE TENT",
+      "SORT": "43"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2023",
+      "ARTIST_ID": "yuta",
+      "SET_TYPE": "dj",
+      "STAGE": "PEACE TENT",
+      "SORT": "44"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2023",
+      "ACT_LABEL": "Courtney",
+      "SET_TYPE": "dj",
+      "STAGE": "夜春風 (OR TOKYO)",
+      "SORT": "45"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2023",
+      "ACT_LABEL": "DJ MAS aka SENJU-FRESH!",
+      "SET_TYPE": "dj",
+      "STAGE": "夜春風 (OR TOKYO)",
+      "SORT": "46"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2023",
+      "ACT_LABEL": "DJ G.",
+      "SET_TYPE": "dj",
+      "STAGE": "夜春風 (OR TOKYO)",
+      "SORT": "47"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2023",
+      "ACT_LABEL": "DJ WADA",
+      "SET_TYPE": "dj",
+      "STAGE": "夜春風 (OR TOKYO)",
+      "SORT": "48"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2023",
+      "ACT_LABEL": "HISA",
+      "SET_TYPE": "dj",
+      "STAGE": "夜春風 (OR TOKYO)",
+      "SORT": "49"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2023",
+      "ACT_LABEL": "KANA",
+      "SET_TYPE": "dj",
+      "STAGE": "夜春風 (OR TOKYO)",
+      "SORT": "50"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2023",
+      "ACT_LABEL": "Kojiro",
+      "SET_TYPE": "dj",
+      "STAGE": "夜春風 (OR TOKYO)",
+      "SORT": "51"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2023",
+      "ACT_LABEL": "SAMULIVE aka DISC JUNKEY",
+      "SET_TYPE": "dj",
+      "STAGE": "夜春風 (OR TOKYO)",
+      "SORT": "52"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2023",
+      "ARTIST_ID": "taichi-kawahira",
+      "SET_TYPE": "dj",
+      "STAGE": "夜春風 (OR TOKYO)",
+      "SORT": "53"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2023",
+      "ACT_LABEL": "TSUYOSHI SUZUKI",
+      "SET_TYPE": "dj",
+      "STAGE": "夜春風 (OR TOKYO)",
+      "SORT": "54"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2024",
+      "ACT_LABEL": "Kay Nakayama",
+      "SET_TYPE": "dj",
+      "STAGE": "SPRING STAGE",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2024",
+      "ACT_LABEL": "Reiji Okamoto",
+      "SET_TYPE": "dj",
+      "STAGE": "SPRING STAGE",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2024",
+      "ACT_LABEL": "MATSUMOTO ZOKU BAND",
+      "SET_TYPE": "live",
+      "STAGE": "SPRING STAGE",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2024",
+      "ACT_LABEL": "G®W",
+      "SET_TYPE": "live",
+      "STAGE": "PEACE TENT",
+      "SORT": "4"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2024",
+      "ACT_LABEL": "Marter and Yohei Takada",
+      "SET_TYPE": "live",
+      "STAGE": "PEACE TENT",
+      "SORT": "5"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2024",
+      "ACT_LABEL": "Rajicase Kyouki",
+      "SET_TYPE": "live",
+      "STAGE": "PEACE TENT",
+      "SORT": "6"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2024",
+      "ACT_LABEL": "ammonite2000",
+      "SET_TYPE": "live",
+      "STAGE": "PEACE TENT",
+      "SORT": "7"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2024",
+      "ACT_LABEL": "Keiichi Sokabe",
+      "SET_TYPE": "live",
+      "STAGE": "PEACE TENT",
+      "SORT": "8"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2024",
+      "ACT_LABEL": "MARU",
+      "SET_TYPE": "dj",
+      "STAGE": "PEACE TENT",
+      "SORT": "9"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2024",
+      "ACT_LABEL": "★J",
+      "SET_TYPE": "dj",
+      "STAGE": "PEACE TENT",
+      "SORT": "10"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2024",
+      "ACT_LABEL": "MC ARATA",
+      "SET_TYPE": "live",
+      "STAGE": "PEACE TENT",
+      "SORT": "11"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2024",
+      "ACT_LABEL": "Tuck",
+      "SET_TYPE": "live",
+      "STAGE": "ART STAGE",
+      "SORT": "12"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2024",
+      "ACT_LABEL": "Ayami Suzuki",
+      "SET_TYPE": "live",
+      "STAGE": "ART STAGE",
+      "SORT": "13"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2024",
+      "ACT_LABEL": "Komainu",
+      "SET_TYPE": "live",
+      "STAGE": "ART STAGE",
+      "SORT": "14"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2024",
+      "ARTIST_ID": "suimin",
+      "SET_TYPE": "dj",
+      "STAGE": "ART STAGE",
+      "SORT": "15"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2024",
+      "ACT_LABEL": "KURUSU",
+      "SET_TYPE": "dj",
+      "STAGE": "ART STAGE",
+      "SORT": "16"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2024",
+      "ACT_LABEL": "DJ G.",
+      "SET_TYPE": "dj",
+      "STAGE": "ART STAGE",
+      "SORT": "17"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2024",
+      "ACT_LABEL": "Kojiro",
+      "SET_TYPE": "dj",
+      "STAGE": "ART STAGE",
+      "SORT": "18"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2024",
+      "ACT_LABEL": "Koudai",
+      "SET_TYPE": "dj",
+      "STAGE": "ART STAGE",
+      "SORT": "19"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2024",
+      "ARTIST_ID": "tsutomu",
+      "SET_TYPE": "dj",
+      "STAGE": "ART STAGE",
+      "SORT": "20"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2024",
+      "ACT_LABEL": "Yoshitaka Shirakura",
+      "SET_TYPE": "dj",
+      "STAGE": "ART STAGE",
+      "SORT": "21"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2024",
+      "ACT_LABEL": "Tomomi Ukumori",
+      "SET_TYPE": "live",
+      "STAGE": "SPRING STAGE",
+      "SORT": "22"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2024",
+      "ACT_LABEL": "Dr.SEVEN & ECSTASY TWINS with Bianca",
+      "SET_TYPE": "live",
+      "STAGE": "SPRING STAGE",
+      "SORT": "23"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2024",
+      "ACT_LABEL": "HENTAICAMERAMAN + YOUTHEROCK★",
+      "SET_TYPE": "dj",
+      "STAGE": "SPRING STAGE",
+      "SORT": "24"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2024",
+      "ACT_LABEL": "ZAKINO",
+      "SET_TYPE": "live",
+      "STAGE": "SPRING STAGE",
+      "SORT": "25"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2024",
+      "ACT_LABEL": "TAKERU ANBASSA",
+      "SET_TYPE": "live",
+      "STAGE": "PEACE TENT",
+      "SORT": "26"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2024",
+      "ACT_LABEL": "SUPER CATS",
+      "SET_TYPE": "live",
+      "STAGE": "PEACE TENT",
+      "SORT": "27"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2024",
+      "ACT_LABEL": "HAHAOYA BUNKAMURA",
+      "SET_TYPE": "live",
+      "STAGE": "PEACE TENT",
+      "SORT": "28"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2024",
+      "ACT_LABEL": "sugar plant",
+      "SET_TYPE": "live",
+      "STAGE": "PEACE TENT",
+      "SORT": "29"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2024",
+      "ACT_LABEL": "HAPPY",
+      "SET_TYPE": "live",
+      "STAGE": "PEACE TENT",
+      "SORT": "30"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2024",
+      "ACT_LABEL": "Risa to Kaya",
+      "SET_TYPE": "live",
+      "STAGE": "ART STAGE",
+      "SORT": "31"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2024",
+      "ACT_LABEL": "imus",
+      "SET_TYPE": "dj",
+      "STAGE": "ART STAGE",
+      "SORT": "32"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2024",
+      "ACT_LABEL": "Kazuya Matsumoto",
+      "SET_TYPE": "live",
+      "STAGE": "ART STAGE",
+      "SORT": "33"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2024",
+      "ARTIST_ID": "dj-sodeyama",
+      "SET_TYPE": "dj",
+      "STAGE": "ART STAGE",
+      "SORT": "34"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2024",
+      "ACT_LABEL": "J.A.K.A.M.",
+      "SET_TYPE": "dj",
+      "STAGE": "ART STAGE",
+      "SORT": "35"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2024",
+      "ACT_LABEL": "SUNGA x CALPISS",
+      "ACT_PARTS": [
+        {
+          "name": "SUNGA",
+          "id": "sunga"
+        },
+        {
+          "name": "CALPISS",
+          "id": "calpiss"
+        }
+      ],
+      "ACT_JOINS": [
+        "x"
+      ],
+      "SET_TYPE": "b2b",
+      "STAGE": "ART STAGE",
+      "SORT": "36"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2024",
+      "ACT_LABEL": "KENTA HAYASHI",
+      "SET_TYPE": "live",
+      "STAGE": "ART STAGE",
+      "SORT": "37"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2024",
+      "ACT_LABEL": "Tokimasa Minamisawa",
+      "SET_TYPE": "dj",
+      "STAGE": "春風のんべえ横丁",
+      "SORT": "38"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2025",
+      "ACT_LABEL": "7e",
+      "SET_TYPE": "dj",
+      "STAGE": "SPRING STAGE",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2025",
+      "ACT_LABEL": "CHITAA",
+      "SET_TYPE": "live",
+      "STAGE": "SPRING STAGE",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2025",
+      "ACT_LABEL": "DJ SayakaStar",
+      "SET_TYPE": "dj",
+      "STAGE": "SPRING STAGE",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2025",
+      "ACT_LABEL": "ermhoi",
+      "SET_TYPE": "live",
+      "STAGE": "SPRING STAGE",
+      "SORT": "4"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2025",
+      "ACT_LABEL": "head shop boys",
+      "SET_TYPE": "live",
+      "STAGE": "SPRING STAGE",
+      "SORT": "5"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2025",
+      "ARTIST_ID": "kyomi",
+      "SET_TYPE": "dj",
+      "STAGE": "SPRING STAGE",
+      "SORT": "6"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2025",
+      "ACT_LABEL": "SEI",
+      "SET_TYPE": "dj",
+      "STAGE": "SPRING STAGE",
+      "SORT": "7"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2025",
+      "ACT_LABEL": "hYouU€a",
+      "SET_TYPE": "live",
+      "STAGE": "PEACE TENT",
+      "SORT": "8"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2025",
+      "ACT_LABEL": "Youtarou Ishikawa",
+      "SET_TYPE": "live",
+      "STAGE": "PEACE TENT",
+      "SORT": "9"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2025",
+      "ACT_LABEL": "★J",
+      "SET_TYPE": "dj",
+      "STAGE": "PEACE TENT",
+      "SORT": "10"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2025",
+      "ACT_LABEL": "KING-K",
+      "SET_TYPE": "dj",
+      "STAGE": "PEACE TENT",
+      "SORT": "11"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2025",
+      "ACT_LABEL": "MARU",
+      "SET_TYPE": "dj",
+      "STAGE": "PEACE TENT",
+      "SORT": "12"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2025",
+      "ACT_LABEL": "startambourine",
+      "SET_TYPE": "dj",
+      "STAGE": "PEACE TENT",
+      "SORT": "13"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2025",
+      "ACT_LABEL": "SUPER JET KINOKO",
+      "SET_TYPE": "live",
+      "STAGE": "PEACE TENT",
+      "SORT": "14"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2025",
+      "ACT_LABEL": "TEXACO LEATHERMAN",
+      "SET_TYPE": "live",
+      "STAGE": "PEACE TENT",
+      "SORT": "15"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2025",
+      "ACT_LABEL": "Akey & Qmico",
+      "ACT_PARTS": [
+        {
+          "name": "Akey",
+          "id": ""
+        },
+        {
+          "name": "Qmico",
+          "id": "qmico"
+        }
+      ],
+      "ACT_JOINS": [
+        "&"
+      ],
+      "SET_TYPE": "b2b",
+      "STAGE": "ART STAGE",
+      "SORT": "16"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2025",
+      "ACT_LABEL": "eskm",
+      "SET_TYPE": "dj",
+      "STAGE": "ART STAGE",
+      "SORT": "17"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2025",
+      "ACT_LABEL": "Keiji Haino",
+      "SET_TYPE": "live",
+      "STAGE": "ART STAGE",
+      "SORT": "18"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2025",
+      "ARTIST_ID": "dj-kuri",
+      "SET_TYPE": "dj",
+      "STAGE": "ART STAGE",
+      "SORT": "19"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2025",
+      "ACT_LABEL": "Kojiro x Yoshitaka Shirakura",
+      "SET_TYPE": "b2b",
+      "STAGE": "ART STAGE",
+      "SORT": "20"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2025",
+      "ACT_LABEL": "Sabatoj",
+      "SET_TYPE": "live",
+      "STAGE": "ART STAGE",
+      "SORT": "21"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2025",
+      "ACT_LABEL": "Doro",
+      "SET_TYPE": "b2b",
+      "STAGE": "ケヤキ並木",
+      "SORT": "22"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2025",
+      "ACT_LABEL": "Kahili Koze",
+      "SET_TYPE": "dj",
+      "STAGE": "ケヤキ並木",
+      "SORT": "23"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2025",
+      "ACT_LABEL": "PUSTER",
+      "SET_TYPE": "dj",
+      "STAGE": "ケヤキ並木",
+      "SORT": "24"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2025",
+      "ACT_LABEL": "Yumi Kobayashi",
+      "SET_TYPE": "dj",
+      "STAGE": "ケヤキ並木",
+      "SORT": "25"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2025",
+      "ACT_LABEL": "Daikichi Yoshida×Opitope",
+      "SET_TYPE": "live",
+      "STAGE": "SPRING STAGE",
+      "SORT": "26"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2025",
+      "ACT_LABEL": "HIMI",
+      "SET_TYPE": "live",
+      "STAGE": "SPRING STAGE",
+      "SORT": "27"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2025",
+      "ACT_LABEL": "naotsun",
+      "SET_TYPE": "dj",
+      "STAGE": "SPRING STAGE",
+      "SORT": "28"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2025",
+      "ACT_LABEL": "The Factors",
+      "SET_TYPE": "live",
+      "STAGE": "SPRING STAGE",
+      "SORT": "29"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2025",
+      "ACT_LABEL": "YU SODA",
+      "SET_TYPE": "live",
+      "STAGE": "SPRING STAGE",
+      "SORT": "30"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2025",
+      "ACT_LABEL": "AJATE",
+      "SET_TYPE": "live",
+      "STAGE": "PEACE TENT",
+      "SORT": "31"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2025",
+      "ACT_LABEL": "DRAMATICBOYS",
+      "SET_TYPE": "live",
+      "STAGE": "PEACE TENT",
+      "SORT": "32"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2025",
+      "ACT_LABEL": "KITOKA",
+      "SET_TYPE": "live",
+      "STAGE": "PEACE TENT",
+      "SORT": "33"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2025",
+      "ACT_LABEL": "MEITEIMAHI",
+      "SET_TYPE": "live",
+      "STAGE": "PEACE TENT",
+      "SORT": "34"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2025",
+      "ACT_LABEL": "MOKU",
+      "SET_TYPE": "live",
+      "STAGE": "PEACE TENT",
+      "SORT": "35"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2025",
+      "ACT_LABEL": "SLOW ROLLERS",
+      "SET_TYPE": "live",
+      "STAGE": "PEACE TENT",
+      "SORT": "36"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2025",
+      "ACT_LABEL": "calm",
+      "SET_TYPE": "dj",
+      "STAGE": "ART STAGE",
+      "SORT": "37"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2025",
+      "ACT_LABEL": "Mamazu",
+      "SET_TYPE": "dj",
+      "STAGE": "ART STAGE",
+      "SORT": "38"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2025",
+      "ARTIST_ID": "herbalistek",
+      "SET_TYPE": "dj",
+      "STAGE": "ART STAGE",
+      "SORT": "39"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2025",
+      "ACT_LABEL": "TAIHEI",
+      "SET_TYPE": "dj",
+      "STAGE": "ART STAGE",
+      "SORT": "40"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2025",
+      "ACT_LABEL": "TSUTOMU x KOUDAI",
+      "ACT_PARTS": [
+        {
+          "name": "TSUTOMU",
+          "id": "tsutomu"
+        },
+        {
+          "name": "KOUDAI",
+          "id": ""
+        }
+      ],
+      "ACT_JOINS": [
+        "x"
+      ],
+      "SET_TYPE": "b2b",
+      "STAGE": "ART STAGE",
+      "SORT": "41"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2025",
+      "ACT_LABEL": "Ryooky",
+      "SET_TYPE": "dj",
+      "STAGE": "ART STAGE",
+      "SORT": "42"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2025",
+      "ARTIST_ID": "yellowuhuru",
+      "SET_TYPE": "dj",
+      "STAGE": "ART STAGE",
+      "SORT": "43"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2025",
+      "ARTIST_ID": "dj-yogurt",
+      "SET_TYPE": "dj",
+      "STAGE": "ART STAGE",
+      "SORT": "44"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2025",
+      "ACT_LABEL": "MASTERKEY",
+      "SET_TYPE": "dj",
+      "STAGE": "PARK ATTACK",
+      "SORT": "45"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2025",
+      "ACT_LABEL": "WATARAI",
+      "SET_TYPE": "dj",
+      "STAGE": "PARK ATTACK",
+      "SORT": "46"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2025",
+      "ACT_LABEL": "DABO",
+      "SET_TYPE": "dj",
+      "STAGE": "PARK ATTACK",
+      "SORT": "47"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2025",
+      "ACT_LABEL": "ALISA",
+      "SET_TYPE": "dj",
+      "STAGE": "PARK ATTACK",
+      "SORT": "48"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2025",
+      "ACT_LABEL": "DAYZ",
+      "SET_TYPE": "dj",
+      "STAGE": "PARK ATTACK",
+      "SORT": "49"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2025",
+      "ACT_LABEL": "NOGU",
+      "SET_TYPE": "dj",
+      "STAGE": "PARK ATTACK",
+      "SORT": "50"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2025",
+      "ACT_LABEL": "SAAT",
+      "SET_TYPE": "dj",
+      "STAGE": "PARK ATTACK",
+      "SORT": "51"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2025",
+      "ACT_LABEL": "comm",
+      "SET_TYPE": "dj",
+      "STAGE": "夜春風 (Spotify O-EAST)",
+      "SORT": "52"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2025",
+      "ACT_LABEL": "DISC JUNKEY",
+      "SET_TYPE": "dj",
+      "STAGE": "夜春風 (Spotify O-EAST)",
+      "SORT": "53"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2025",
+      "ACT_LABEL": "DJ Nure Tengu",
+      "SET_TYPE": "dj",
+      "STAGE": "夜春風 (Spotify O-EAST)",
+      "SORT": "54"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2025",
+      "ACT_LABEL": "EMIRI TSUKUI & TAICHI KAWAHIRA",
+      "ACT_PARTS": [
+        {
+          "name": "EMIRI TSUKUI",
+          "id": ""
+        },
+        {
+          "name": "TAICHI KAWAHIRA",
+          "id": "taichi-kawahira"
+        }
+      ],
+      "ACT_JOINS": [
+        "&"
+      ],
+      "SET_TYPE": "b2b",
+      "STAGE": "夜春風 (Spotify O-EAST)",
+      "SORT": "55"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2025",
+      "ACT_LABEL": "EVE & LØST",
+      "ACT_PARTS": [
+        {
+          "name": "EVE",
+          "id": "eve"
+        },
+        {
+          "name": "LØST",
+          "id": ""
+        }
+      ],
+      "ACT_JOINS": [
+        "&"
+      ],
+      "SET_TYPE": "b2b",
+      "STAGE": "夜春風 (Spotify O-EAST)",
+      "SORT": "56"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2025",
+      "ACT_LABEL": "eyezen",
+      "SET_TYPE": "live",
+      "STAGE": "夜春風 (Spotify O-EAST)",
+      "SORT": "57"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2025",
+      "ACT_LABEL": "Juno Reactor",
+      "SET_TYPE": "live",
+      "STAGE": "夜春風 (Spotify O-EAST)",
+      "SORT": "58"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2025",
+      "ACT_LABEL": "KANKEEY & DJ LAZZZY",
+      "SET_TYPE": "b2b",
+      "STAGE": "夜春風 (Spotify O-EAST)",
+      "SORT": "59"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2025",
+      "ACT_LABEL": "Kojiro",
+      "SET_TYPE": "dj",
+      "STAGE": "夜春風 (Spotify O-EAST)",
+      "SORT": "60"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2025",
+      "ACT_LABEL": "MAYURI",
+      "SET_TYPE": "dj",
+      "STAGE": "夜春風 (Spotify O-EAST)",
+      "SORT": "61"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2025",
+      "ARTIST_ID": "reek",
+      "SET_TYPE": "dj",
+      "STAGE": "夜春風 (Spotify O-EAST)",
+      "SORT": "62"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2025",
+      "ACT_LABEL": "RON",
+      "SET_TYPE": "dj",
+      "STAGE": "夜春風 (Spotify O-EAST)",
+      "SORT": "63"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2025",
+      "ACT_LABEL": "SHOVE & ABSTRACT MACHINE",
+      "SET_TYPE": "dj",
+      "STAGE": "夜春風 (Spotify O-EAST)",
+      "SORT": "64"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2025",
+      "ACT_LABEL": "SUPER JET KINOKO",
+      "SET_TYPE": "live",
+      "STAGE": "夜春風 (Spotify O-EAST)",
+      "SORT": "65"
+    },
+    {
+      "EDITION_ID": "spring-love-harukaze-2025",
+      "ACT_LABEL": "Yurufuwa Gang",
+      "SET_TYPE": "live",
+      "STAGE": "夜春風 (Spotify O-EAST)",
+      "SORT": "66"
     }
   ]
 }
