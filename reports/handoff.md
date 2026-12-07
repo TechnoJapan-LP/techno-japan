@@ -17558,3 +17558,16 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 
 ### 次の担当への注意・判断待ち
 - push 後: ARTISTS シートに列 `venueIds` を追加（V1、ヘッダー行の既存セルは触らない）→ 3人のセルに値 → Publish pipeline → 本番確認。
+
+### 本番確認（2026-12-07、ユーザーの Publish Now → `7ca5fc4c2 cms: publish data.js` → Publish pipeline 47798215505 success）
+- 先に私が流した Publish pipeline（47794126447）では反映されなかった。**data.js は CMS の Publish Now が作る**ため、ARTISTS の新列や ARTICLES の修正は Publish Now まで data.js に入らない（pipeline は data/*.json と詳細ページを作り直すだけ）。本番 CMS（v237）で `buildArtistsJs` が venueIds を出すことを保存なしで確認してから、ユーザーに Publish Now を依頼した。
+- data.js 差分: venueIds 3人（mitsuki / womb / mitsuki）＋ resonance 記事の venueIds forestlimit、rural-2027-lineup の artistIds が occa,sunju-hargun に。
+- curl（UA TJAudit）: `venues/womb.html` RESIDENTS → risa-taniguchi、`venues/mitsuki.html`・`en/venues/mitsuki.html` RESIDENTS → levolant / yamarchy（EN は /en/artists/）。`artists/risa-taniguchi.html` HOME VENUE → /venues/womb.html、`artists/yamarchy.html` → /venues/mitsuki.html、`en/artists/levolant.html` → /en/venues/mitsuki.html。`venues/forestlimit.html` に resonance 記事。`articles/rural-2027-lineup.html` から /artists/occa.html・/artists/sunju-hargun.html。
+- rural-2027-lineup はカテゴリ NEWS のため、アーティスト詳細の Stories には出ない（f61a41beb の仕様どおり。djrum / jane-fitz も同じ）。
+- 本番 CMS（Chrome・`cms.html?cb=…`）で Yamarchy の編集画面を開き、ホームの会場に「MITSUKI」チップが出ることを確認（保存なし）。
+
+### 計測の基準（2026-12-07、GSC 28日・`reports/analytics/2026-12-07/`）
+- サイト全体 クリック 655 / 表示 2.91万。会場（JA+EN）表示 13,684（全体の45%）・クリック77（0.6%）・平均順位 8〜9。アーティスト（JA+EN）表示 3,889・クリック69（1.8%）。記事 表示 5,570・クリック283（5.1%）。
+- 会場の検索語は「mitsuki tokyo」「circus tokyo」「渋谷womb」などクラブ名＋地名で順位 7〜11。2〜4週間後に同じ `audit_analytics.mjs --range=28d` で会場ページの順位・クリックを比べる（相互リンクの効果測定）。
+- 「代官山unit キャパ」640表示・0クリックはライブ施設のキャパを調べる人で本来のターゲット外のため、対策しない（ユーザー判断）。
+- GSC query 表は1回目の取得で失敗し、`--gsc` の再実行で取れた（1000行）。
