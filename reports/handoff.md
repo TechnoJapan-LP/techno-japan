@@ -17627,3 +17627,9 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 
 ### 次の担当への注意・判断待ち
 - 本番反映後、ユーザーに Cmd+Shift+R を案内。
+
+### 本番確認（2026-12-07、Instagram 画像 20ff893e3）
+- push 時の preflight: 1回目は新検査の起動ミス（--samples-dir 無しで node 本体のパスへ mkdir）で失敗 → 5660fac5b で修正。2回目は全102件成功したが、同時に自動の sitemap 再生成が入り ref 競合 → rebase して3回目で全102件成功・push。
+- deploy-pages success、`gh workflow run "Publish pipeline"` success（run 47827494051）。
+- 本番 `cms.html?cb=<乱数>` が `cms.js?v=238`、`/vendor/budoux/parser.js` 200。headless Chrome で本番 CMS を開き（認証と GAS 通信はスタブ、本番データへの書き込みなし）、rdc-2027-lineup で「画像を作る」→ フィード・ストーリー・キャプション生成、例外なし。
+- 未確認: iPhone 実機の「共有…」→ Instagram アプリ送信。ユーザーに Cmd+Shift+R のうえで試してもらう。
