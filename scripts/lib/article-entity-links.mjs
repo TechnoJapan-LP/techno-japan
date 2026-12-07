@@ -17,10 +17,10 @@ export function articleEntityRefWarnings(articlesBlock, entityBlock, fieldName) 
   return [...new Set(refs.filter((id) => !known.has(id)))];
 }
 
-export function prioritizeEntityArticles(articles, entityId, field, automaticMatch, max = 3) {
+export function prioritizeEntityArticles(articles, entityId, field, automaticMatch, max = 3, { includeNews = false } = {}) {
   const id = String(entityId || '').trim().toLowerCase();
   const published = (articles || []).filter((article) => article && isArticleLive(article)
-    && String(article.category || '').toUpperCase() !== 'NEWS');
+    && (includeNews || String(article.category || '').toUpperCase() !== 'NEWS'));
   const explicit = published.filter((article) => articleRefIds(article, field).includes(id));
   const automatic = published.filter((article) => !explicit.includes(article) && automaticMatch(article));
   return [...explicit, ...automatic].slice(0, max);

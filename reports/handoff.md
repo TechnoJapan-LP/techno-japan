@@ -17571,3 +17571,25 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 - 会場の検索語は「mitsuki tokyo」「circus tokyo」「渋谷womb」などクラブ名＋地名で順位 7〜11。2〜4週間後に同じ `audit_analytics.mjs --range=28d` で会場ページの順位・クリックを比べる（相互リンクの効果測定）。
 - 「代官山unit キャパ」640表示・0クリックはライブ施設のキャパを調べる人で本来のターゲット外のため、対策しない（ユーザー判断）。
 - GSC query 表は1回目の取得で失敗し、`--gsc` の再実行で取れた（1000行）。
+
+## 2026-12-07 速報（NEWS）をフェス・アーティスト・会場の詳細ページにも出す
+
+### 実施
+- ユーザーの質問「NEWS の記事で紹介したフェスやアーティストはリンクされない仕様？」を受けて調査。記事→フェス・アーティストのリンクは出ているが、フェス・アーティスト・会場の詳細ページの Stories から NEWS が外れていた（f61a41beb）。設計書 NEWS_FLASH.md の決定は「他記事の関連記事に出さない」だけで、詳細ページからの除外は決定に無かった。
+- ユーザー決定: 詳細ページ（フェス・アーティスト・会場）には NEWS も出す。記事どうしの関連記事・ライター欄からは外したまま。実装は Codex（`prioritizeEntityArticles` に `includeNews` オプション、festivalPage の related から除外条件を削除）。NEWS_FLASH.md に改訂を追記。`check_news_flash.mjs` を新仕様に更新。
+
+### コミット
+- このエントリを含むコミット
+
+### 検証
+- ローカル build 後: `festivals/rural.html`・`en/festivals/rural.html`・`artists/occa.html`・`artists/djrum.html`・`en/artists/djrum.html`・`artists/sunju-hargun.html` に `rural-2027-lineup` へのリンク。記事ページの関連記事に NEWS 記事（rural-2027-lineup / asia-music-event-2026-news）へのリンクは0件。生成物は戻した。
+- `node scripts/check_news_flash.mjs`（fixture＋モバイル 390px）成功。
+
+### 変更したパターン
+- 詳細ページ（festival / artist / venue）の記事欄の候補。
+
+### 未確認の類似パターン
+- ライター詳細の記事一覧は NEWS 除外のまま（今回の決定の対象外、確認済み・変更なし）。
+
+### 次の担当への注意・判断待ち
+- 本番反映は push 時の deploy で生成される。本番の rural・occa ページで確認する。

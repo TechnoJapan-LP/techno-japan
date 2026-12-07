@@ -10,6 +10,7 @@
 - TOP の Stories（記事一覧）と Future 枠には NEWS を出さない。
 - NEWS ページ（news.html）: 「ALL」には NEWS を出さない。「NEWS」タブにだけ全件残る。
 - 記事ページ自体は残す（検索・Google ニュース）。他記事の「関連記事」にも NEWS は出さない。
+- **2026-12-07 改訂:** フェス・アーティスト・会場の詳細ページの記事欄には NEWS も出す。記事どうしの関連記事からは外したまま。
 - TOP 画像は、DB に既にあるフェスの素材（FESTIVALS.image / flyer、最新回の EDITIONS.FLYER）を背景にして、
   Techno Japan の文字組みを CMS の中で重ねて作る（外部の画像を新たに取り込まない）。
 - 英語版（title_en / excerpt_en / body_en）も同時に作る。
@@ -24,6 +25,7 @@
 | TOP NEWS 枠（新設） | LP/index.html ＋ top-phase2.js | Stories の前に `#top2-news`。最新 NEWS 5 本: 日付・見出し・フェス名。0 本なら枠ごと非表示 |
 | NEWS ハブ | LP/news-phase3.js | category=ALL のとき NEWS を除外。NEWS タブでは全件 |
 | 関連記事 | scripts/build-detail-pages.mjs | 他記事の関連記事候補から NEWS を除外 |
+| フェス・アーティスト・会場の詳細ページの Stories | scripts/build-detail-pages.mjs | 2026-12-07 改訂: NEWS も表示。記事どうしの関連記事からは引き続き除外 |
 
 EN ハブは `enHubFromJa` が生成する（JA と同じ JS）。生成後に JA/EN の行数を比較する（AGENTS.md）。
 

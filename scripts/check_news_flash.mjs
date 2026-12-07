@@ -37,9 +37,12 @@ assert.match(top, /newsArticles = articles\.filter\(isNews\)\.slice\(0, 5\)/);
 assert.match(news, /state\.category === 'ALL'[\s\S]*String\(article\.category \|\| ''\)\.toUpperCase\(\) !== 'NEWS'/);
 assert.match(index, /id="top2-news" hidden[\s\S]*id="top2-stories"/);
 assert.match(enIndex, /href="\/en\/news\.html\?category=NEWS"/);
-assert.match(detail, /!isNewsArticle\(item\)/);
-assert.match(detail, /!isNewsArticle\(a\)/);
+assert.match(detail, /\.filter\(\(item\) => item && isArticleLive\(item\) && !isNewsArticle\(item\) && item\.id/);
+assert.match(detail, /const related = \(articles \|\| \[\]\)\.filter\(\(a\) => a\.festivalId === f\.id && isArticleLive\(a\)\);/);
+assert.match(detail, /const artistArticles = prioritizeEntityArticles\(articles, a\.id, 'artistIds', \(article\) => articleMatchesArtist\(article, a, \{[\s\S]*?\}\), 3, \{ includeNews: true \}\);/);
+assert.match(detail, /const venueArticles = prioritizeEntityArticles\(articles, v\.id, 'venueIds', \(article\) => \{\n    if \(!article \|\| !venueNameForMatch\)[\s\S]*?\}, 3, \{ includeNews: true \}\);/);
 assert.match(entityLinks, /String\(article\.category \|\| ''\)\.toUpperCase\(\) !== 'NEWS'/);
+assert.match(entityLinks, /includeNews \|\| String\(article\.category \|\| ''\)\.toUpperCase\(\) !== 'NEWS'/);
 
 function chromePath() {
   for (const p of [

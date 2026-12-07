@@ -2822,7 +2822,7 @@ function festivalPage(f, festivalEditions, lineupsByEdition, artistsById, allArt
   const image = absUrl(f.image || f.flyer);
 
   // このフェスに紐づく記事（ARTICLES.festivalId で関連付け）
-  const related = (articles || []).filter((a) => a.festivalId === f.id && isArticleLive(a) && !isNewsArticle(a));
+  const related = (articles || []).filter((a) => a.festivalId === f.id && isArticleLive(a));
   const relatedHtml = related.length
     ? relatedStoryCardsHtml(related, lang, { forceEnglishPath: true, compactDate: true, wide: true, heading: 'Stories', clauseBreakSub: true })
     : '';
@@ -3258,12 +3258,12 @@ function artistPage(a, artistsById, lang = 'ja', artistAppearances = new Map(), 
   const faqLd = faqJsonLd(faqItems);
   const artistFestivalIds = appearances.map(({ festival }) => festival.id);
   const artistEditionIds = appearances.map(({ edition }) => edition.EDITION_ID).filter(Boolean);
-  const artistArticles = prioritizeEntityArticles(articles, a.id, 'artistIds', (article) => !isNewsArticle(article) && articleMatchesArtist(article, a, {
+  const artistArticles = prioritizeEntityArticles(articles, a.id, 'artistIds', (article) => articleMatchesArtist(article, a, {
     artistFestivalIds,
     artistEditionIds,
     festivals: XLINK.fests,
     editionsByFestival,
-  }));
+  }), 3, { includeNews: true });
   const articlesHtml = artistArticles.length
     ? `<section class="artist-stories">
       <div class="festival-section-heading"><h2 class="disp">Stories</h2><a class="mono" href="${prefix}/news.html">All stories →</a></div>
@@ -3568,11 +3568,10 @@ function venuePage(v, lang = 'ja', allFestivals = [], editionsByFestival = new M
   if (modified) jsonLd.dateModified = modified;
   if (eventRefs.length) jsonLd.event = eventRefs;
   const venueArticles = prioritizeEntityArticles(articles, v.id, 'venueIds', (article) => {
-    if (isNewsArticle(article)) return false;
     if (!article || !venueNameForMatch) return false;
     return [article.title, article.title_en, article.body, article.body_en]
       .some((value) => stripTags(value || '').toLocaleLowerCase().includes(venueNameForMatch));
-  });
+  }, 3, { includeNews: true });
   const gallery = venueGallerySources(v.gallery || v.GALLERY);
   const galleryImage = (source, sizes, loading = 'lazy') => {
     const sourcePath = String(source || '').trim().replace(/^\/+/, '');
