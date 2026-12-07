@@ -17516,8 +17516,12 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 
 ### 未確認の類似パターン
 - 記事本文のアーティスト名自動リンク（`artistNameMatches`）は別規則のまま。今回は対象外（未確認）。
-- 本番 CMS の Lineup リンク確認表示での実機確認は push 後に行う。
+- 本番 CMS の実機確認: 済み（下記）。
 
 ### 次の担当への注意・判断待ち
 - 非公開のまま出演の多い64人は画像が無いことが公開の障害。RA の画像は転載しない方針（memory: artist-research-sources）。プレスキット等の掲載許可つき入手が必要。
 - 公開アーティストの CITY 空16人・Instagram 空6人は未着手（ユーザー判断待ち）。
+
+### 本番確認（2026-12-07、ded7b04e3 ＋ Publish pipeline 47748439238 success）
+- https://techno-japan.media の静的ページを curl（UA に TJAudit）で確認: `festivals/rural.html` に `/artists/occa.html`・`/artists/sunju-hargun.html` のリンク、両アーティストページに rural。`artists/kuniyuki.html` に big-fun / mutek / each-story / rainbow-disco-club。`artists/you-forgot.html` に colors-presents-soundcamp / otsukimi / moment。`artists/yama.html` に 99flags。`artists/space-drum-meditation.html` に paramount、`festivals/paramount.html` から space-drum-meditation へリンク。
+- 本番 CMS（Chrome・ログイン済み・`cms.html?cb=…`、`cms.js?v=236` を確認）で ARTIST_DB 224件を読み込み、関数を直接呼んで確認（保存なし）: YOUFORGOT / YouForgot → you-forgot、yama' → yama、`YOUFORGOT b2b Yama` → 2人に分割、Yuta USHIMADO / Haruka Hirata / Haruka Katagata は未リンク、`lineupArtistByLabel('7e')`（下書き）は従来どおり 7e。例外なし。
