@@ -5646,4 +5646,56 @@ const ARTICLES = [
     tags: ["fukushima","festival","open-air","techno","lineup"],
     status: "published",
   },
+  {
+    id: "the-vault-denki-bodhisattva-2026-info",
+    title: "THE VAULT × DENKI BODHISATTVA | 台中の銀行地下金庫で、7.5時間のクリスマス・ホラー",
+    title_en: "THE VAULT × DENKI BODHISATTVA | A 7.5-hour Christmas horror rave in a sealed bank vault in Taichung",
+    excerpt: "12月25日、台湾のTHE VAULTが東京の電気菩薩を迎え、台中の銀行地下金庫で7.5時間のクリスマス・レイブを開催。約30年封鎖されてきた地下空間を食虫植物が包み、DJ TEI TEIら7名が出演する。",
+    excerpt_en: "On 25 December, Taiwan's THE VAULT hosts Tokyo collective DENKI BODHISATTVA for a 7.5-hour Christmas Horror rave in a Taichung bank vault sealed for nearly 30 years, with DJ TEI TEI and six more DJs.",
+    body: `<p>12月25日（金）、台湾・台中の銀行地下金庫で、7.5時間のクリスマス・レイブが開かれる。台湾のパーティー「THE VAULT」が、東京のアンダーグラウンド・パーティー・コレクティブ「電気菩薩（DENKI BODHISATTVA）」を迎える一夜。テーマは「クリスマス・ホラー」だ。</p><p>[[event|THE VAULT × DENKI BODHISATTVA|2026-12-25|Taichung, Taiwan]]</p><p><img src="https://lh3.googleusercontent.com/d/18RAIoHcHQAlEEXMg9HPvQnCJaa09XHH9=w2000" data-layout="contained" data-zoom="1" data-x="50" data-y="50" alt="会場となる台中の銀行地下金庫"></p><h2>廃墟でレイブを仕掛ける、THE VAULT</h2><p>THE VAULTは、台湾で廃墟や非公開の空間を舞台にレイブを開いてきたパーティーだ。2025年8月、桃園にある敷地約1万4,000㎡の廃ビルで「URBAN LEGEND 1.0」を開催。3つのステージで14時間、テクノやベースからハードコア、実験音楽までを鳴らした。</p><p>2026年2月の「URBAN LEGEND 2.0」では、旧正月の3日間に60組以上が出演し、約46時間のレイブを繰り広げた。今回の台中は、THE VAULTにとって2026年最後のパーティーであり、年内の最終章となる。</p><p class=""><img src="https://lh3.googleusercontent.com/d/1x-DUiZ3HKOmqK2a6lMAqtSeIEXcXjk2A=w2000" data-layout="contained" data-pair-id="pair-1796666742582" data-zoom="1" data-x="50" data-y="50" alt="桃園にある敷地約1万4,000㎡の廃ビル"></p><p class=""><img src="https://lh3.googleusercontent.com/d/1qsd6rpIEptgZ9r6anT885Ad3JRn_aSVq=w2000" data-layout="contained" data-pair-id="pair-1796666742582" data-zoom="1" data-x="50" data-y="50" alt="桃園にある敷地約1万4,000㎡の廃ビル"></p><h2>東京発のコレクティブ、電気菩薩</h2><p>電気菩薩は、2021年に東京で始まったアンダーグラウンド・パーティー・コレクティブ。東洋神秘主義とカオス美学を世界観の核に、音楽、ビジュアルアート、空間インスタレーションを融合させ、音と光と空間が一体となる没入型のレイブを手がけてきた。</p><p>掲げるのは、国籍や文化、年齢の境界を越えて、誰もが日常から解き放たれ、自分を表現できる場。Techno、Industrial、Darkpsy、Psycore、Bass、Experimental Electronicと、扱うジャンルも幅広い。今回は約10ヶ月ぶりの台湾となる。</p><p><img src="https://lh3.googleusercontent.com/d/1zie6A8lOjWZoETUotvOXb9-zNLSHocPB=w2000" data-layout="contained" data-zoom="1" data-x="50" data-y="50" alt="電気菩薩のパーティー"></p><h2>約30年封鎖されてきた銀行の地下</h2><p>会場は台中市内、築約30年の建物にある銀行の地下。建物の完成以来封鎖され、一度も一般公開されてこなかった空間だ。広さは約161坪（約532㎡）、天井高は7m。正確な場所は当日まで明かされない。</p><p>[[pullquote|建物の完成以来封鎖され、一度も一般公開されてこなかった空間だ。]]</p><p>この地下を、食虫植物が包み込む。ビジュアルはLuca Bonaccorsi、アニメーションデザインはL1。サウンドシステムは、URBAN LEGEND 2.0にも参加したMeimen Soundsystemが担う。音楽、アート、空間デザインを重ね、ダークで幻想的な非日常の空間をつくる。</p><p><img src="https://lh3.googleusercontent.com/d/1ly8Y2JsaA2pWDtL8YK97rx2fKJBpN1ru=w2000" data-layout="contained"></p><h2>DJ TEI TEIと台湾の現地DJ</h2><p>日本から招かれるのは、電気菩薩の創設者DJ TEI TEI。北京出身で東京を拠点に活動し、2026年2月にはTHE VAULTの「URBAN LEGEND 2.0」にも出演した。</p><p>台湾からは、FTK、JLSDD、KITrust、Liyo、MEMU JIANGの現地DJ5名が出演。さらにシークレットゲスト1名が加わり、計7名で22時から翌朝5時半までの7.5時間をつなぐ。</p><p>いつものクリスマスとは違う、ダークな儀式の一夜になる。</p><h4>開催情報</h4><ul><li>名称: THE VAULT × DENKI BODHISATTVA</li><li>日程: 2026年12月25日（金）22:00〜12月26日（土）5:30</li><li>会場: 台中市内の非公開スポット（正確な場所は当日公開）</li><li>出演: DJ TEI TEI / FTK / JLSDD / KITrust / Liyo / MEMU JIANG / Secret Guest</li><li>サウンドシステム: Meimen Soundsystem</li><li>ビジュアル: Luca Bonaccorsi / アニメーションデザイン: L1</li><li>入場料: 700 NT$（当日）</li></ul><p>[[details|注意事項]]</p><ul><li>未成年の入場は不可</li><li>外部からの飲食物の持ち込みは禁止</li><li>喫煙・薬物は禁止</li><li>スプレーや危険物の持ち込みは禁止</li><li>ハラスメントは一切禁止。発覚した場合は即時退場</li><li>体調に気をつけ、水分補給を忘れずに</li></ul><p>[[/details]]</p>`,
+    body_en: `<p>On Friday 25 December, a 7.5-hour Christmas rave takes over a bank vault in Taichung, Taiwan. Taiwanese party THE VAULT hosts Tokyo underground collective DENKI BODHISATTVA for the night, under the theme Christmas Horror.</p>
+<p>[[event|THE VAULT × DENKI BODHISATTVA|2026-12-25|Taichung, Taiwan]]</p>
+<h2>THE VAULT, raves in ruins</h2>
+<p>THE VAULT is a Taiwanese rave crew that takes over abandoned and off-limits spaces. In August 2025 it launched URBAN LEGEND 1.0 inside a derelict complex of around 13,900 m² in Taoyuan, running three stages for 14 hours, from techno and bass to hardcore and experimental music.</p>
+<p>URBAN LEGEND 2.0, held over Lunar New Year in February 2026, stretched to roughly 46 hours across three days with more than 60 artists. The Taichung night is THE VAULT's final party of 2026, the last chapter of its year.</p>
+<h2>DENKI BODHISATTVA, from Tokyo</h2>
+<p>DENKI BODHISATTVA is an underground party collective founded in Tokyo in 2021. Rooted in Eastern mysticism and chaotic aesthetics, it merges music, visual art and spatial installation into immersive rave rituals where sound, light and space become one.</p>
+<p>The collective sets out to create spaces beyond nationality, culture and age, where people can shed everyday restraints and express themselves freely. Its music spans techno, industrial, darkpsy, psycore, bass and experimental electronics. This is its first time back in Taiwan in ten months.</p>
+<h2>A bank basement sealed for 30 years</h2>
+<p>The venue lies beneath a bank in a Taichung building with nearly 30 years of history. Sealed since the building was completed, the space has never been opened to the public. It covers around 532 m² (161 ping, the Taiwanese unit of floor area) under a 7-metre ceiling. The exact location stays hidden until the day.</p>
+<p>[[pullquote|Sealed since the building was completed, the space has never been opened to the public.]]</p>
+<p>For one night, the basement is overgrown with carnivorous plants. Visuals are by Luca Bonaccorsi and animation design by L1, with sound from Meimen Soundsystem, who also powered URBAN LEGEND 2.0. Music, art and spatial design combine into a dark, surreal space far from the everyday.</p>
+<h2>DJ TEI TEI and Taiwan's locals</h2>
+<p>Flying in from Japan is DJ TEI TEI, founder of DENKI BODHISATTVA. Born in Beijing and based in Tokyo, TEI TEI also played THE VAULT's URBAN LEGEND 2.0 in February 2026.</p>
+<p>From Taiwan come five local DJs: FTK, JLSDD, KITrust, Liyo and MEMU JIANG. With a secret guest, seven DJs carry the night from 10pm to 5:30am.</p>
+<p>A different kind of Christmas: a dark ritual, deep underground.</p>
+<h4>Event information</h4>
+<ul>
+<li>Name: THE VAULT × DENKI BODHISATTVA</li>
+<li>Date: Friday 25 December 2026, 22:00 to Saturday 26 December, 05:30</li>
+<li>Venue: Undisclosed location in Taichung, Taiwan (revealed on the day)</li>
+<li>Lineup: DJ TEI TEI / FTK / JLSDD / KITrust / Liyo / MEMU JIANG / Secret Guest</li>
+<li>Sound system: Meimen Soundsystem</li>
+<li>Visuals: Luca Bonaccorsi / Animation design: L1</li>
+<li>Door: 700 NT$</li>
+</ul>
+<p>[[details|House rules]]</p>
+<ul>
+<li>18+ only</li>
+<li>No outside food or drink</li>
+<li>No smoking or drugs</li>
+<li>No spray cans or dangerous items</li>
+<li>Zero tolerance for harassment. Offenders will be removed immediately</li>
+<li>Look after yourself and stay hydrated</li>
+</ul>
+<p>[[/details]]</p>`,
+    category: "FESTIVAL&RAVE",
+    date: "2026-12-07",
+    publishAt: "2026-12-08T12:00:00+09:00",
+    author: "TECHNO JAPAN 編集部",
+    image: "images/articles/the-vault-denki-bodhisattva-2026-info.webp",
+    readTime: 2,
+    tags: ["taiwan","taichung","rave","christmas","preview"],
+    status: "scheduled",
+  },
 ];
