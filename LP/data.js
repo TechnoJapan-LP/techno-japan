@@ -548,6 +548,7 @@ const ARTISTS = [
     bio: "東京を拠点とするDJ。2019年に渋谷・道玄坂のMitsukiが開店して以来、レジデントDJ兼ディレクターとしてブッキングを担う。コズミックやバレアリックを軸に、アンダーグラウンドの埋もれたレコードを掘り起こす。江ノ島OPPA-LA、青山ZERO、八王子SHeLTeRで自身のパーティーを主宰。ベルリンのPanorama Bar、ニューヨークのNowadays、札幌PRECIOUS HALL、タイのWonderfruitにも出演している。",
     bio_en: "Tokyo DJ Yamarchy has been resident, director and booker at Mitsuki, the basement club in Shibuya's Dogenzaka, since it opened in 2019. The records lean cosmic and Balearic, dug from the obscure end of the underground. Yamarchy runs parties at OPPA-LA in Enoshima, ZERO in Aoyama and SHeLTeR in Hachioji, and has played Panorama Bar in Berlin, Nowadays in New York and Precious Hall in Sapporo, as well as Wonderfruit in Thailand.",
     name_en: "Yamarchy",
+    venueIds: ["mitsuki"],
     links: {
       instagram: "https://www.instagram.com/yamarchy/",
       soundcloud: "https://soundcloud.com/yamarchy-ymd",
@@ -1704,6 +1705,7 @@ const ARTISTS = [
     bio: "東京を拠点とするDJ／プロデューサー。歪んだシンセとアシッドなベース、加工した自身のボイスサンプルを軸にテクノを作る。Chris Liebing主宰のCLRから「Break It EP」を発表し、Second Stateにも作品を残す。「So Loud EP」はBeatportのTechno (Raw/Deep/Hypnotic) チャートで1位を記録。東京のWOMB、ソウルのUndercityでレジデントを務める。",
     bio_en: "Tokyo-based DJ and producer making techno out of distorted synths, acid bass and processed vocal samples of RISA TANIGUCHI's own voice. Chris Liebing's CLR put out the Break It EP, and there are releases on Second State too. The So Loud EP went to No. 1 on Beatport's Techno (Raw/Deep/Hypnotic) chart. Residencies include WOMB in Tokyo and Undercity in Seoul.",
     name_en: "RISA TANIGUCHI",
+    venueIds: ["womb"],
     links: {
       instagram: "https://www.instagram.com/risa_taniguchi_rs/",
       soundcloud: "https://soundcloud.com/risataniguchi",
@@ -1851,6 +1853,7 @@ const ARTISTS = [
     bio: "2001年生まれ、東京を拠点とするDJ。東京・Mitsukiのレジデントを務める。DJバーから野外フェスティバルまで場数を重ね、電子音楽を土台にハウス、テクノ、エレクトロミニマルを行き来するセットを組む。近年はアジアにも活動の場を広げている。",
     bio_en: "Tokyo DJ, born in 2001, and a resident at Mitsuki in Tokyo. LEVOLANT has put in the hours everywhere from small DJ bars to open-air festivals, building sets that move between house, techno and electro-minimal on an electronic foundation, and lately has been taking that out across Asia.",
     name_en: "LEVOLANT",
+    venueIds: ["mitsuki"],
     links: {
       instagram: "https://www.instagram.com/_levolant/",
       soundcloud: "https://soundcloud.com/levolant",
@@ -5524,6 +5527,7 @@ const ARTICLES = [
     image: "images/articles/resonance-2026-info.webp",
     festivalId: "resonance",
     artistIds: ["lisa-mizuno","yuta","zundoko-disco"],
+    venueIds: ["forestlimit"],
     readTime: 2,
     tags: ["saitama","kawaguchi","techno","wellness","festival"],
     status: "published",
@@ -5637,7 +5641,7 @@ const ARTICLES = [
     author: "TECHNO JAPAN 編集部",
     image: "images/articles/rural-2027-lineup.webp",
     festivalId: "rural",
-    artistIds: ["djrum","hue-ray","jane-fitz","kugel","melina-serser","occa-b2b-sunju-hargun","philipp-otterbach","stanislav-tolkachev","teppei","yellowuhuru","akuma-no-numa"],
+    artistIds: ["djrum","hue-ray","jane-fitz","kugel","melina-serser","occa","sunju-hargun","philipp-otterbach","stanislav-tolkachev","teppei","yellowuhuru","akuma-no-numa"],
     readTime: 2,
     tags: ["fukushima","festival","open-air","techno","lineup"],
     status: "published",
