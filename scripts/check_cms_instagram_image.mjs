@@ -11,7 +11,8 @@ import { Parser } from '../LP/vendor/budoux/parser.js';
 import { model as budouxModel } from '../LP/vendor/budoux/model-ja.js';
 
 const root = process.cwd(), lp = path.join(root, 'LP');
-const sampleDir = process.argv[process.argv.indexOf('--samples-dir') + 1] || '';
+const sampleDirArgIndex = process.argv.indexOf('--samples-dir');
+const sampleDir = sampleDirArgIndex >= 0 ? process.argv[sampleDirArgIndex + 1] || '' : '';
 const source = fs.readFileSync(path.join(lp, 'cms.js'), 'utf8');
 const dataSource = fs.readFileSync(path.join(lp, 'data.js'), 'utf8');
 function article(id) {
