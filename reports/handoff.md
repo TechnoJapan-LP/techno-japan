@@ -17489,3 +17489,35 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 
 ### 次の担当への注意・判断待ち
 - Publish 経路（fetch-data.mjs）の変更のため、push 後に Publish pipeline を流して本番で rural のリンクを確認する。
+
+## 2026-12-07 アーティスト登録の点検と、LINEUP 名前照合の表記ゆれ対応
+
+### 実施
+- 点検（ユーザー依頼）: 未登録の頻出出演者・非公開のまま出演の多い人・欠け・ID 規約を読み取りで集計。ID 規約違反0・名前重複0。
+- データ修正（ユーザー指示）:
+  - LINEUPS の `Kuniyuki Takahashi` 8行（286 / 1296 / 2525 / 2526 / 2531 / 2541 / 2546 / 2903）の ARTIST_ID に `kuniyuki`（ユーザー確認: 同一人物）。同じ開催回に kuniyuki の別行が無いことを確認してから。
+  - ARTISTS 4行目 kotsu / 5行目 ken-ishii の STATUS（空）を `published`。
+  - LINEUPS 97行目（paramount-2026 `Space Drum Meditation - Live` / dj）を ARTIST_ID `space-drum-meditation`・ACT_LABEL `Space Drum Meditation`・SET_TYPE `live` に（ユーザー確認: Paramount 2026 に出演）。
+  - すべて Sheets API でセル単位に更新し、読み直して前後行が変わっていないことを確認。
+- 別人と確認済みでリンクしないもの: `Yuta USHIMADO`（≠ yuta）、`Haruka Katagata` / `Haruka Hirata`（≠ haruka）。
+- コード（実装は Codex）: LINEUP の名前照合で、完全一致で見つからないときだけ「小文字化し文字・数字以外を除いたキー」で公開アーティストと照合。2人以上当たる・キーが空ならリンクしない。前方一致・部分一致はしない。
+  - `scripts/lineup-label-resolution.mjs`（`resolveActLabel` と `splitCompositeActLabel` の各パート・全体一致判定）
+  - `LP/cms.js` の Lineup リンク確認と `lineupArtistByLabel`（完全一致は従来どおり全件、ゆるい一致は公開分のみ）。`cms.js?v=236`。
+
+### コミット
+- このエントリを含むコミット
+
+### 検証
+- `npm run fetch`（最新シート）で lineups.json のリンク数 818 → 835、増えた17・消えた0。増えたのは kuniyuki 8 / you-forgot 5（YOUFORGOT・YouForgot）/ yama 1（`yama'`）/ space-drum-meditation 1 / rural-2027 の occa・sunju-hargun（前回修正分）。
+- `check_lineup_label_resolution.mjs`（26件）・`check_cms_lineup_link_preview.mjs` 成功。
+
+### 変更したパターン
+- LINEUP の ACT_LABEL → アーティストの名前照合（サイト生成側と CMS の2箇所、同じ規則）。
+
+### 未確認の類似パターン
+- 記事本文のアーティスト名自動リンク（`artistNameMatches`）は別規則のまま。今回は対象外（未確認）。
+- 本番 CMS の Lineup リンク確認表示での実機確認は push 後に行う。
+
+### 次の担当への注意・判断待ち
+- 非公開のまま出演の多い64人は画像が無いことが公開の障害。RA の画像は転載しない方針（memory: artist-research-sources）。プレスキット等の掲載許可つき入手が必要。
+- 公開アーティストの CITY 空16人・Instagram 空6人は未着手（ユーザー判断待ち）。

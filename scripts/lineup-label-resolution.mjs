@@ -6,7 +6,33 @@
 export const ID_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 const normName = (value) => String(value || '').toLowerCase().replace(/\s+/g, ' ').trim();
+const looseName = (value) => String(value || '').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
+const looseIndexCache = new WeakMap();
 const LIVE_COMPOSITE_RE = /&|b2b| x |×|\/|\+|,/i;
+
+function looseNameIndex(nameToArtist) {
+  let index = looseIndexCache.get(nameToArtist);
+  if (index) return index;
+  index = new Map();
+  for (const [name, id] of nameToArtist) {
+    const key = looseName(name);
+    if (!key || !id) continue;
+    const previous = index.get(key);
+    if (previous === undefined) index.set(key, id);
+    else if (previous !== id) index.set(key, '');
+  }
+  looseIndexCache.set(nameToArtist, index);
+  return index;
+}
+
+function resolveNameToArtist(name, nameToArtist, publishedArtistIds) {
+  const exact = nameToArtist.get(normName(name)) || '';
+  if (exact && publishedArtistIds.has(exact)) return exact;
+  const loose = looseName(name);
+  if (!loose) return '';
+  const candidate = looseNameIndex(nameToArtist).get(loose) || '';
+  return candidate && publishedArtistIds.has(candidate) ? candidate : '';
+}
 
 /**
  * ACT_LABEL を安全側の規則で共演パートへ分解する。
@@ -20,7 +46,7 @@ const LIVE_COMPOSITE_RE = /&|b2b| x |×|\/|\+|,/i;
  */
 export function splitCompositeActLabel(actLabel, nameToArtist, publishedArtistIds) {
   const label = String(actLabel || '').trim();
-  if (!label || /[()（）]/.test(label) || nameToArtist.has(normName(label))) return null;
+  if (!label || /[()（）]/.test(label) || resolveNameToArtist(label, nameToArtist, publishedArtistIds)) return null;
 
   const separator = /(\s+b2b\s+|×|\s+x\s+|\s+&\s+)/ig;
   const parts = [];
@@ -37,8 +63,7 @@ export function splitCompositeActLabel(actLabel, nameToArtist, publishedArtistId
   if (parts.some((part) => !part)) return null;
 
   const resolved = parts.map((name) => {
-    const key = normName(name);
-    const byName = nameToArtist.get(key) || '';
+    const byName = resolveNameToArtist(name, nameToArtist, publishedArtistIds);
     const byId = ID_RE.test(name) && publishedArtistIds.has(name) ? name : '';
     const id = byName || byId;
     return { name, id: id && publishedArtistIds.has(id) ? id : '' };
@@ -75,7 +100,7 @@ export function resolveActLabel({ actLabel, setType, nameToArtist, publishedArti
     return { artistId: '', actLabel: label };
   }
 
-  const byName = nameToArtist.get(normName(label)) || '';
+  const byName = resolveNameToArtist(label, nameToArtist, publishedArtistIds);
   const byId = ID_RE.test(label) && publishedArtistIds.has(label) ? label : '';
   const artistId = byName || byId;
   if (!artistId || !ID_RE.test(artistId) || !publishedArtistIds.has(artistId)) {

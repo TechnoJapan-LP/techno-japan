@@ -38,6 +38,14 @@ const artists=[
   {id:'ouissam',name:'Ouissam',status:'draft'},
   {id:'qmico',name:'Qmico',status:'archived'},
   {id:'foo-bar',name:'Foo & Bar',status:'published'},
+  {id:'you-forgot',name:'You Forgot',status:'published'},
+  {id:'yama',name:'Yama',status:'published'},
+  {id:'yuta',name:'Yuta',status:'published'},
+  {id:'yuta-ushimado',name:'Yuta USHIMADO',status:'published'},
+  {id:'haruka',name:'Haruka',status:'published'},
+  {id:'haruka-hirata',name:'Haruka Hirata',status:'published'},
+  {id:'a-b',name:'A-B',status:'published'},
+  {id:'ab',name:'AB',status:'published'},
 ];
 const maps=cms.lineupPreviewMaps_(artists);
 const siteMap=new Map();
@@ -67,6 +75,23 @@ for(const label of cases){
   const siteResult=splitCompositeActLabel(label,siteMap,siteIds);
   assert.equal(JSON.stringify(cmsResult),JSON.stringify(siteResult),`split mismatch: ${label}`);
 }
+
+const looseCases=[
+  'YOUFORGOT', "yama'", 'Yuta USHIMADO', 'yuta', 'Haruka Hirata', 'haruka',
+  'YOUFORGOT b2b Yama', 'A B',
+];
+const looseSiteMap=new Map();
+artists.filter(a=>a.status==='published').forEach(a=>{
+  looseSiteMap.set(a.name.toLowerCase().replace(/\s+/g,' ').trim(),a.id);
+  looseSiteMap.set(a.id,a.id);
+});
+for(const label of looseCases){
+  const cmsResult=cms.lineupPreviewSplit_(label,maps.published,maps.publishedIds);
+  const siteResult=splitCompositeActLabel(label,looseSiteMap,siteIds);
+  assert.equal(JSON.stringify(cmsResult),JSON.stringify(siteResult),`loose split mismatch: ${label}`);
+}
+assert.match(cms.lineupPreviewPanelHtml_(looseCases.join('\n'),artists),/リンク You Forgot/,'ゆるい一致のCMS表示');
+assert.match(cms.lineupPreviewPanelHtml_(looseCases.join('\n'),artists),/未登録（A B）/,'曖昧なゆるい一致はCMSでも未登録');
 
 const html=cms.lineupPreviewPanelHtml_(cases.join('\n'),artists);
 assert.equal((html.match(/lineup-preview-linked/g)||[]).length,13,'公開リンクの表示数');

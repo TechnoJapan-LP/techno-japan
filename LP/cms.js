@@ -4250,12 +4250,22 @@ function parseEditionLineupText(value){
 function lineupPreviewNorm_(value){
   return String(value||'').toLowerCase().replace(/\s+/g,' ').trim();
 }
+function lineupPreviewLoose_(value){
+  return String(value||'').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
+}
 function lineupPreviewIsPublished_(status){
   const s=String(status==null?'':status).trim().toLowerCase();
   return s!=='draft'&&s!=='archived';
 }
 function lineupPreviewMaps_(artistDB){
-  const all=new Map(), published=new Map(), publishedIds=new Set();
+  const all=new Map(), published=new Map(), publishedLoose=new Map(), publishedIds=new Set();
+  const addLoose=(value,id)=>{
+    const key=lineupPreviewLoose_(value);
+    if(!key) return;
+    const previous=publishedLoose.get(key);
+    if(previous===undefined) publishedLoose.set(key,id);
+    else if(previous!==id) publishedLoose.set(key,'');
+  };
   (Array.isArray(artistDB)?artistDB:[]).forEach(a=>{
     const id=String(a&&a.id||'').trim(), name=String(a&&a.name||'').trim();
     if(!id) return;
@@ -4264,14 +4274,29 @@ function lineupPreviewMaps_(artistDB){
       const key=lineupPreviewNorm_(value);
       if(key&&!all.has(key)) all.set(key,item);
       if(lineupPreviewIsPublished_(item.status)&&key&&!published.has(key)) published.set(key,id);
+      if(lineupPreviewIsPublished_(item.status)) addLoose(value,id);
     });
     if(lineupPreviewIsPublished_(item.status)) publishedIds.add(id);
   });
-  return {all,published,publishedIds};
+  return {all,published,publishedLoose,publishedIds};
+}
+function lineupPreviewPublishedId_(value,maps){
+  const exact=maps.published.get(lineupPreviewNorm_(value))||'';
+  if(exact) return exact;
+  const loose=lineupPreviewLoose_(value);
+  return loose ? (maps.publishedLoose.get(loose)||'') : '';
 }
 function lineupPreviewSplit_(actLabel,nameToArtist,publishedArtistIds){
   const label=String(actLabel||'').trim();
-  if(!label||/[()（）]/.test(label)||nameToArtist.has(lineupPreviewNorm_(label))) return null;
+  const maps={published:nameToArtist,publishedLoose:new Map(),publishedIds:publishedArtistIds};
+  for(const [name,id] of nameToArtist){
+    const key=lineupPreviewLoose_(name);
+    if(!key||!id) continue;
+    const previous=maps.publishedLoose.get(key);
+    if(previous===undefined) maps.publishedLoose.set(key,id);
+    else if(previous!==id) maps.publishedLoose.set(key,'');
+  }
+  if(!label||/[()（）]/.test(label)||lineupPreviewPublishedId_(label,maps)) return null;
   const separator=/(\s+b2b\s+|×|\s+x\s+|\s+&\s+)/ig;
   const parts=[],joins=[]; let last=0,match;
   while((match=separator.exec(label))!==null){
@@ -4281,7 +4306,7 @@ function lineupPreviewSplit_(actLabel,nameToArtist,publishedArtistIds){
   parts.push(label.slice(last).trim());
   if(parts.some(part=>!part)) return null;
   const resolved=parts.map(name=>{
-    const byName=nameToArtist.get(lineupPreviewNorm_(name))||'';
+    const byName=lineupPreviewPublishedId_(name,maps);
     const byId=/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(name)&&publishedArtistIds.has(name)?name:'';
     const id=byName||byId;
     return {name,id:id&&publishedArtistIds.has(id)?id:''};
@@ -4291,7 +4316,7 @@ function lineupPreviewSplit_(actLabel,nameToArtist,publishedArtistIds){
 function lineupPreviewResolve_(name,maps){
   const key=lineupPreviewNorm_(name);
   if(!key) return {kind:'unmatched',name:String(name||'').trim(),artist:null};
-  const publishedId=maps.published.get(key)||'';
+  const publishedId=lineupPreviewPublishedId_(name,maps);
   if(publishedId){
     const artist=maps.all.get(lineupPreviewNorm_(publishedId))||maps.all.get(key);
     return {kind:'linked',name:artist&&artist.name||String(name).trim(),id:publishedId,artist};
@@ -4784,6 +4809,9 @@ if (typeof window !== 'undefined') {
 function lineupArtistKey(value){
   return String(value||'').toLowerCase().replace(/\s+/g,' ').trim();
 }
+function lineupArtistLooseKey(value){
+  return String(value||'').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
+}
 function lineupArtistById(id){
   const key=lineupArtistKey(id);
   return key ? (ARTIST_DB||[]).find(a=>lineupArtistKey(a.id)===key) || null : null;
@@ -4791,7 +4819,14 @@ function lineupArtistById(id){
 function lineupArtistByLabel(label){
   const key=lineupArtistKey(label);
   if(!key) return null;
-  return (ARTIST_DB||[]).find(a=>lineupArtistKey(a.id)===key || lineupArtistKey(a.name)===key) || null;
+  const artists=ARTIST_DB||[];
+  const exact=artists.find(a=>lineupArtistKey(a.id)===key || lineupArtistKey(a.name)===key);
+  if(exact) return exact;
+  const loose=lineupArtistLooseKey(label);
+  if(!loose) return null;
+  const matches=artists.filter(a=>lineupPreviewIsPublished_(a.status)
+    && (lineupArtistLooseKey(a.id)===loose || lineupArtistLooseKey(a.name)===loose));
+  return matches.length===1 ? matches[0] : null;
 }
 function lineupDisplayLabel(row){
   const raw=String(row?.ACT_LABEL||'').trim();
