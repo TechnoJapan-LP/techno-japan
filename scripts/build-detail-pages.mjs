@@ -2962,6 +2962,33 @@ function festivalPage(f, festivalEditions, lineupsByEdition, artistsById, allArt
     .map((value) => String(value || '').trim()).find(Boolean) || '';
   const parentOfficialUrl = safeUrl(f.url);
 
+  const subEvents = editions.map((ed) => ({
+    edition: ed,
+    event: editionEventLd({
+      festival: f,
+      edition: ed,
+      editions,
+      lang,
+      idSuffix: `#edition-${encodeURIComponent(ed.EDITION_ID)}`,
+      includeUrl: false,
+    }),
+  })).filter(({ event }) => event).map(({ edition: ed, event }) => ({
+    ...event,
+    ...((lineupsByEdition.get(ed.EDITION_ID) || []).map((row) => lineupPerformerLd(row, artistsById, allArtistsById, lang)).filter(Boolean).length
+      ? { performer: (lineupsByEdition.get(ed.EDITION_ID) || []).flatMap((row) => lineupPerformerLd(row, artistsById, allArtistsById, lang)).filter(Boolean) }
+      : {}),
+    /* image / description は SC で「任意項目なし」警告が各11件出ていた（2026-08-27）。
+       開催回に固有の画像・説明は無いので、フェス本体のものを渡す。 */
+    image: [image],
+    ...(desc ? { description: desc } : {}),
+    /* 現地開催であることを明示する。Google / AI 検索が「配信のみ」と
+       誤解しないための項目で、無いと Event のリッチリザルトで警告になる。
+       このサイトが扱うのは屋外フェスとクラブ公演だけなので、
+       全件 Offline で事実として正しい。2026-08-15 追加（AUDIT §9-90）。 */
+    eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+    ...(ed.TICKETURL ? { offers: { '@type': 'Offer', url: ed.TICKETURL } } : {}),
+  }));
+
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Festival',
@@ -2982,29 +3009,7 @@ function festivalPage(f, festivalEditions, lineupsByEdition, artistsById, allArt
     ...(parentOfficialUrl ? { organizer: { '@type': 'Organization', name, url: parentOfficialUrl } } : {}),
     ...(sameAs.length ? { sameAs } : {}),
     ...(performers.length ? { performer: performers } : {}),
-    ...(editions.length ? { subEvent: editions.map((ed) => ({
-      ...editionEventLd({
-        festival: f,
-        edition: ed,
-        editions,
-        lang,
-        idSuffix: `#edition-${encodeURIComponent(ed.EDITION_ID)}`,
-        includeUrl: false,
-      }),
-      ...((lineupsByEdition.get(ed.EDITION_ID) || []).map((row) => lineupPerformerLd(row, artistsById, allArtistsById, lang)).filter(Boolean).length
-        ? { performer: (lineupsByEdition.get(ed.EDITION_ID) || []).flatMap((row) => lineupPerformerLd(row, artistsById, allArtistsById, lang)).filter(Boolean) }
-        : {}),
-      /* image / description は SC で「任意項目なし」警告が各11件出ていた（2026-08-27）。
-         開催回に固有の画像・説明は無いので、フェス本体のものを渡す。 */
-      image: [image],
-      ...(desc ? { description: desc } : {}),
-      /* 現地開催であることを明示する。Google / AI 検索が「配信のみ」と
-         誤解しないための項目で、無いと Event のリッチリザルトで警告になる。
-         このサイトが扱うのは屋外フェスとクラブ公演だけなので、
-         全件 Offline で事実として正しい。2026-08-15 追加（AUDIT §9-90）。 */
-      eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
-      ...(ed.TICKETURL ? { offers: { '@type': 'Offer', url: ed.TICKETURL } } : {}),
-    })) } : {}),
+    ...(subEvents.length ? { subEvent: subEvents } : {}),
   };
 
   const endedNotice = ended ? (lang === 'en' ? "The next edition hasn't been announced yet. We'll update this page." : '次回の開催は未発表です。決まり次第このページで更新します。') : '';

@@ -327,6 +327,7 @@ check('チケットURLがない公開フェスの親 Festival に offers がな�
 
 /* --- 5) 開催回に eventStatus --- */
 const noStatus = [];
+const malformedSubEvents = [];
 for (const fid of [...withLineup].slice(0, 200)) {
   const f = path.join(LP, 'festivals', `${fid}.html`);
   if (!fs.existsSync(f)) continue;
@@ -335,12 +336,15 @@ for (const fid of [...withLineup].slice(0, 200)) {
     for (const x of Array.isArray(d) ? d : [d]) {
       for (const ev of x.subEvent || []) {
         if (!ev.eventStatus) noStatus.push(fid);
+        if (ev['@type'] == null || !ev.startDate) malformedSubEvents.push(fid);
       }
     }
   }
 }
 check('開催回（subEvent）すべてに eventStatus が出る', noStatus.length === 0,
   [...new Set(noStatus)].slice(0, 5).join(', '));
+check('開催回（subEvent）すべてに @type と startDate が出る', malformedSubEvents.length === 0,
+  [...new Set(malformedSubEvents)].slice(0, 5).join(', '));
 
 /* --- 5b) GEO detail pages: visible FAQ, freshness, and entity relations --- */
 const publishedArtists = loadPublishedEntities('ARTISTS');

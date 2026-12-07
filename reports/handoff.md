@@ -17415,3 +17415,28 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 ### 次の担当への注意・判断待ち
 - 本番 CMS は Cmd+Shift+R で強制リロードしてから使う。
 - 実際に会場へ写真を入れて保存→Publish したときの詳細ページ表示（2枚そろうと3枚並び）は、ユーザー保存後に確認する。
+
+## 2026-12-07 Publish 停止の修正: 日付の無い開催回を subEvent から外す
+
+### 実施
+- Publish pipeline（run 47681144256）が `check_jsonld.mjs`「開催回（subEvent）すべてに eventStatus が出る — paramount」で失敗。原因は EDITIONS `paramount-2020`（cancelled）の DATE_START/DATE_END 空欄。`editionEventLd` が null を返し、spread が空になって @type / startDate / eventStatus の無い subEvent が出ていた。
+- `scripts/build-detail-pages.mjs`: `editionEventLd` が null の開催回を subEvent から除外。0件なら subEvent キーを出さない。画面の開催ヒストリーは不変。
+- `scripts/check_jsonld.mjs`: 「subEvent すべてに @type と startDate」を追加。実装は Codex。
+- データ（paramount-2020 の日付空欄）は直していない。**ユーザー判断待ち**。
+
+### コミット
+- このエントリを含むコミット
+
+### 検証
+- `npm run fetch`（最新シート）→ `build-detail-pages.mjs` → `check_jsonld.mjs` 全件成功。paramount の subEvent は 2026/2025/2024/2023/2022/2019 の6件、2020 のみ除外。生成物は検証後に破棄。
+- `bash scripts/preflight.sh` 全100件成功。
+
+### 変更したパターン
+- フェス詳細 JSON-LD の subEvent 生成（null 開催回の除外）。
+
+### 未確認の類似パターン
+- `editionEventLd(` を spread する他箇所: Codex が確認、変更なし（eventLdShared は edition 単体の Event で null 時は別経路）。確認済み・0件。
+- 会場詳細のメタ説明が data.js より古い状態（Publish 停止中に CMS で説明文を更新したため）。次の Publish pipeline で再生成される。
+
+### 次の担当への注意・判断待ち
+- paramount-2020 の開催日を入れるかはユーザー判断。入れなくても Publish は通る。
