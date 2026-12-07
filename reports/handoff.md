@@ -17440,3 +17440,25 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 
 ### 次の担当への注意・判断待ち
 - paramount-2020 の開催日を入れるかはユーザー判断。入れなくても Publish は通る。
+
+## 2026-12-07 GALLERY / subEvent 修正の実機確認（追記）
+
+### 実施
+- Publish pipeline（run 47736522124）を手動実行 → success。`chore: regenerate detail pages` 714eee77e がコミットされ、Publish 停止中に溜まっていた会場説明文の更新（WOMB 等）も本番に反映された。
+- 本番 CMS（https://techno-japan.media/cms.html?cb=…、cms.js?v=235、ユーザーがログインした Chrome）で WOMB の編集画面を開いた。GALLERY 値なし（get_sheet にキー無し）でも PHOTO 2/3 のパス・URL・アップロードがすべて有効、案内文は有効時の文。保存はしていない。
+
+### コミット
+- このエントリを含むコミット
+
+### 検証
+- 本番 `festivals/paramount.html` の subEvent は 2019/2022/2023/2024/2025/2026（2020 なし）。
+- 本番 `venues/womb.html` のメタ説明が新しい説明文になっている。
+
+### 変更したパターン
+- なし（確認のみ）。
+
+### 未確認の類似パターン
+- 本番 CMS で GALLERY に実際に画像を入れて保存→Publish→詳細ページ3枚並び: ユーザーの初回保存待ち。
+
+### 次の担当への注意・判断待ち
+- paramount-2020 の開催日空欄はユーザー判断待ち（入れなくても Publish は通る）。
