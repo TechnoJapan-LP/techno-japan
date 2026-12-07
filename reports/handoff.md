@@ -17633,3 +17633,17 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 - deploy-pages success、`gh workflow run "Publish pipeline"` success（run 47827494051）。
 - 本番 `cms.html?cb=<乱数>` が `cms.js?v=238`、`/vendor/budoux/parser.js` 200。headless Chrome で本番 CMS を開き（認証と GAS 通信はスタブ、本番データへの書き込みなし）、rdc-2027-lineup で「画像を作る」→ フィード・ストーリー・キャプション生成、例外なし。
 - 未確認: iPhone 実機の「共有…」→ Instagram アプリ送信。ユーザーに Cmd+Shift+R のうえで試してもらう。
+
+## 2026-12-08 CMS「Instagram 用」欄を記事フォームの一番下へ移動
+### 実施
+- ユーザー指摘「普段よく使う位置で場所をとる」。`#instagram-tools` を Image Path の直後から、記事フォームの全入力欄（後から JS で差し込まれる PUBLISHING & SEO・ENGLISH VERSION を含む）の後、ボタン行 `#article-btn-new` の直前へ移動。cms.html で位置を移し、`injectPublishingSections()` の後に `btnRow.before(ig)` で最終位置を確定。`cms.js?v=239`。中身・id は変更なし。
+### コミット
+- このエントリを含むコミット
+### 検証
+- ローカル http.server＋headless Chrome（1280px、認証と GAS はスタブ）: `#instagram-tools` の直前が「📤 PUBLISHING & SEO」、直後が `#article-btn-new`。「画像を作る」でエラーなし・キャプション生成。
+### 変更したパターン
+- 記事フォーム内の1ブロックの並び順のみ。
+### 未確認の類似パターン
+- 編集モード（Edit から開いた時）のボタン行は同じ `#article-btn-new` を使う前提。本番で Edit から開いた時の位置は本番確認で見る。
+### 次の担当への注意・判断待ち
+- 画像デザインの改訂案（A カード型 / B ポスター型 / C 分割型）と、記事ページからのシェア画像機能はユーザー判断待ち。

@@ -375,6 +375,8 @@ function injectPublishingSections(){
     const btnRow = document.getElementById(section+'-btn-new');
     if(btnRow){
       btnRow.insertAdjacentHTML('beforebegin', buildPublishingSection(section));
+      const ig = document.getElementById('instagram-tools');
+      if(section === 'article' && ig) btnRow.before(ig);
     }
   });
 }
