@@ -1,32 +1,32 @@
 {
-  "generatedAt": "2026-12-06T00:18:36.893Z",
+  "generatedAt": "2026-12-07T00:25:37.105Z",
   "propertyId": "535755449",
   "periods": {
     "current": {
-      "startDate": "2026-11-09",
-      "endDate": "2026-12-06",
+      "startDate": "2026-11-10",
+      "endDate": "2026-12-07",
       "label": "直近28日"
     },
     "previous": {
-      "startDate": "2026-10-12",
-      "endDate": "2026-11-08",
+      "startDate": "2026-10-13",
+      "endDate": "2026-11-09",
       "label": "前の28日"
     }
   },
   "current": {
-    "sessions": 114,
-    "totalUsers": 111,
-    "share": 0.04264870931537598,
+    "sessions": 118,
+    "totalUsers": 115,
+    "share": 0.044764795144157814,
     "bySource": [
       {
         "source": "chatgpt.com",
-        "sessions": 106,
-        "totalUsers": 103
+        "sessions": 109,
+        "totalUsers": 106
       },
       {
         "source": "gemini.google.com",
-        "sessions": 8,
-        "totalUsers": 8
+        "sessions": 9,
+        "totalUsers": 9
       }
     ],
     "topLandingPages": [
@@ -66,6 +66,11 @@
         "totalUsers": 4
       },
       {
+        "landingPage": "(not set)",
+        "sessions": 3,
+        "totalUsers": 3
+      },
+      {
         "landingPage": "/articles/feature-yuta.html",
         "sessions": 3,
         "totalUsers": 3
@@ -94,11 +99,6 @@
         "landingPage": "/index.html",
         "sessions": 3,
         "totalUsers": 3
-      },
-      {
-        "landingPage": "(not set)",
-        "sessions": 2,
-        "totalUsers": 2
       },
       {
         "landingPage": "/articles/dei-fest-2026-info.html",
@@ -131,8 +131,8 @@
         "totalUsers": 2
       }
     ],
-    "allSessions": 2673,
-    "allTotalUsers": 2056
+    "allSessions": 2636,
+    "allTotalUsers": 2022
   },
   "previous": {
     "sessions": 0,

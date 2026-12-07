@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T00:18:35.302Z",
+  "generatedAt": "2026-12-07T00:25:34.655Z",
   "days": 30,
   "source": "ga4",
   "items": [
@@ -9,15 +9,15 @@
     },
     {
       "id": "japan-festival-2026-november",
-      "views": 101
-    },
-    {
-      "id": "mutek-jp-2026-info",
-      "views": 89
+      "views": 102
     },
     {
       "id": "dei-fest-2026-info",
-      "views": 87
+      "views": 88
+    },
+    {
+      "id": "mutek-jp-2026-info",
+      "views": 86
     },
     {
       "id": "resonance-2026-info",
@@ -28,12 +28,16 @@
       "views": 61
     },
     {
-      "id": "denki-bodhisattva-2026-info",
-      "views": 39
+      "id": "rdc-2027-lineup",
+      "views": 55
     },
     {
-      "id": "rdc-2027-lineup",
-      "views": 33
+      "id": "denki-bodhisattva-2026-info",
+      "views": 46
+    },
+    {
+      "id": "rural-2027-lineup",
+      "views": 38
     },
     {
       "id": "topia-2026-info",
@@ -45,39 +49,35 @@
     },
     {
       "id": "asia-festival-2026-second",
-      "views": 25
+      "views": 24
     },
     {
       "id": "feature-yuta",
       "views": 23
     },
     {
-      "id": "rural-2027-lineup",
-      "views": 22
+      "id": "otsukimi-2026-info",
+      "views": 21
     },
     {
-      "id": "otsukimi-2026-info",
-      "views": 20
+      "id": "nippachi-2026-info",
+      "views": 18
     },
     {
       "id": "forest-sound-camp-info",
       "views": 17
     },
     {
-      "id": "intergalactic-2026-info",
-      "views": 15
-    },
-    {
       "id": "sawagi-festival-2026-info",
       "views": 15
     },
     {
-      "id": "nippachi-2026-info",
-      "views": 13
+      "id": "intergalactic-2026-info",
+      "views": 12
     },
     {
       "id": "snow-mashine-2027-info",
-      "views": 11
+      "views": 12
     },
     {
       "id": "japan-festival-2026-september",
@@ -89,7 +89,11 @@
     },
     {
       "id": "odyssey-2026-info",
-      "views": 7
+      "views": 6
+    },
+    {
+      "id": "rebirth-2026-info",
+      "views": 5
     },
     {
       "id": "loa-lost-paradise-2026-info",
@@ -101,10 +105,6 @@
     },
     {
       "id": "ondoland1012-2026-info",
-      "views": 3
-    },
-    {
-      "id": "rebirth-2026-info",
       "views": 3
     },
     {
