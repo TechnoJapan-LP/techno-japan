@@ -17593,3 +17593,7 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 
 ### 次の担当への注意・判断待ち
 - 本番反映は push 時の deploy で生成される。本番の rural・occa ページで確認する。
+
+### 本番確認（2026-12-07、f02751012 deploy success）
+- curl（UA TJAudit）: `festivals/rural.html`・`en/festivals/rural.html`・`artists/occa.html`・`artists/sunju-hargun.html`・`artists/djrum.html`・`en/artists/jane-fitz.html` に `rural-2027-lineup` へのリンク。記事ページ（dei-fest-2026-info）の関連記事に NEWS 記事は0件。
+- headless Chrome（CDP 390px・dpr2・touch）で本番 `festivals/rural.html` の Stories タブと `artists/occa.html` の Stories を撮影: 「NEWS · 2026.12.04 / RURAL 2027」カードが表示され、横はみ出しなし（scrollWidth 390）。
