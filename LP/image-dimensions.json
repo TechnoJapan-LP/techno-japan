@@ -15879,6 +15879,102 @@
     180,
     240
   ],
+  "images/derivatives/card/venues/debris-daikanyama--1413fa5f-lg.webp": [
+    960,
+    960
+  ],
+  "images/derivatives/card/venues/debris-daikanyama--1413fa5f-md.webp": [
+    720,
+    720
+  ],
+  "images/derivatives/card/venues/debris-daikanyama--1413fa5f-sm.webp": [
+    480,
+    480
+  ],
+  "images/derivatives/card/venues/debris-daikanyama--1413fa5f-xs.webp": [
+    240,
+    240
+  ],
+  "images/derivatives/card/venues/debris-daikanyama-2--0d90aa8b-lg.webp": [
+    960,
+    960
+  ],
+  "images/derivatives/card/venues/debris-daikanyama-2--0d90aa8b-md.webp": [
+    720,
+    720
+  ],
+  "images/derivatives/card/venues/debris-daikanyama-2--0d90aa8b-sm.webp": [
+    480,
+    480
+  ],
+  "images/derivatives/card/venues/debris-daikanyama-2--0d90aa8b-xs.webp": [
+    240,
+    240
+  ],
+  "images/derivatives/card/venues/debris-daikanyama-3--0a4b21af-lg.webp": [
+    960,
+    720
+  ],
+  "images/derivatives/card/venues/debris-daikanyama-3--0a4b21af-md.webp": [
+    720,
+    540
+  ],
+  "images/derivatives/card/venues/debris-daikanyama-3--0a4b21af-sm.webp": [
+    480,
+    360
+  ],
+  "images/derivatives/card/venues/debris-daikanyama-3--0a4b21af-xs.webp": [
+    240,
+    180
+  ],
+  "images/derivatives/card/venues/dj-bar-steam--497d6d61-lg.webp": [
+    960,
+    640
+  ],
+  "images/derivatives/card/venues/dj-bar-steam--497d6d61-md.webp": [
+    720,
+    480
+  ],
+  "images/derivatives/card/venues/dj-bar-steam--497d6d61-sm.webp": [
+    480,
+    320
+  ],
+  "images/derivatives/card/venues/dj-bar-steam--497d6d61-xs.webp": [
+    240,
+    160
+  ],
+  "images/derivatives/card/venues/dj-bar-steam-2--ead1195a-lg.webp": [
+    960,
+    960
+  ],
+  "images/derivatives/card/venues/dj-bar-steam-2--ead1195a-md.webp": [
+    720,
+    720
+  ],
+  "images/derivatives/card/venues/dj-bar-steam-2--ead1195a-sm.webp": [
+    480,
+    480
+  ],
+  "images/derivatives/card/venues/dj-bar-steam-2--ead1195a-xs.webp": [
+    240,
+    240
+  ],
+  "images/derivatives/card/venues/dj-bar-steam-3--2ae18524-lg.webp": [
+    960,
+    960
+  ],
+  "images/derivatives/card/venues/dj-bar-steam-3--2ae18524-md.webp": [
+    720,
+    720
+  ],
+  "images/derivatives/card/venues/dj-bar-steam-3--2ae18524-sm.webp": [
+    480,
+    480
+  ],
+  "images/derivatives/card/venues/dj-bar-steam-3--2ae18524-xs.webp": [
+    240,
+    240
+  ],
   "images/derivatives/card/venues/forestlimit--6ec5ea7b-lg.webp": [
     960,
     540
@@ -16986,6 +17082,30 @@
   "images/venues/daphnia.webp": [
     1920,
     2400
+  ],
+  "images/venues/debris-daikanyama-2.webp": [
+    1920,
+    1920
+  ],
+  "images/venues/debris-daikanyama-3.webp": [
+    1920,
+    1440
+  ],
+  "images/venues/debris-daikanyama.webp": [
+    1920,
+    1920
+  ],
+  "images/venues/dj-bar-steam-2.webp": [
+    1920,
+    1920
+  ],
+  "images/venues/dj-bar-steam-3.webp": [
+    1920,
+    1920
+  ],
+  "images/venues/dj-bar-steam.webp": [
+    1920,
+    1280
   ],
   "images/venues/forestlimit.webp": [
     980,
