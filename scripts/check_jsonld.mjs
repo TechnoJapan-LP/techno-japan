@@ -32,6 +32,7 @@ import { buildNow, isArticleLive } from './article-visibility.mjs';
 import path from 'node:path';
 import vm from 'node:vm';
 import { contentHash, contentRow } from './lib/content-dates.mjs';
+import { normalizeLineupMarkersInData } from './lineup-label-resolution.mjs';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
@@ -289,7 +290,9 @@ for (const id of jaArticles.keys()) {
 }
 
 /* --- 3) 出演データのあるフェスに performer が出ているか --- */
-const lineups = JSON.parse(fs.readFileSync(path.join(LP, 'data', 'lineups.json'), 'utf8')).items;
+const rawLineups = JSON.parse(fs.readFileSync(path.join(LP, 'data', 'lineups.json'), 'utf8')).items;
+const normalizedData = normalizeLineupMarkersInData(loadData(), rawLineups);
+const lineups = normalizedData.LINEUPS;
 const withLineup = new Set(
   lineups.filter((l) => String(l.ACT_LABEL || l.ARTIST_ID || '').trim())
     .map((l) => String(l.EDITION_ID || '').replace(/-\d{4}$/, ''))
@@ -307,7 +310,8 @@ check(`出演データのあるフェス ${checkedFests}件すべてに performe
   missingPerformer.length === 0, missingPerformer.slice(0, 5).join(', '));
 
 /* --- 4) 親 Festival の offers --- */
-const publishedFestivals = loadPublishedFestivals();
+const publishedFestivals = (normalizedData.FESTIVALS || [])
+  .filter((f) => f && f.id && String(f.status || '').toLowerCase() !== 'draft');
 const editions = JSON.parse(fs.readFileSync(path.join(LP, 'data', 'editions.json'), 'utf8')).items;
 const missingFestivalOffers = [];
 const unexpectedFestivalOffers = [];

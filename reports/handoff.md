@@ -17799,3 +17799,31 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 
 ### 次の担当への注意・判断待ち
 - push 後に Publish pipeline を流し、本番 nippachi の LINEUP を確認する。CMS は Cmd+Shift+R が必要（v244）。
+
+## 2026-12-08 preflight 2件修正（構造化データ・記事見出し）
+
+### 実施
+- `normalizeLineupMarkersInData` を `scripts/lineup-label-resolution.mjs` に追加し、build と `check_jsonld` が data.js / lineups.json を同じ正規化関数で処理するよう統一。
+- `tj-event-name` の h3 が本文中の h2 出現前にある場合、`h2 data-hl="3"` へ変換し、後続 h4 を h3 に繰り上げる処理と単体テストを追加。
+- 詳細ページを再生成。JA/EN の `the-vault-denki-bodhisattva-2026-info.html` の2ページが更新された。
+
+### コミット
+- 未コミット（ユーザー指示によりgit操作なし）。
+
+### 検証
+- `node scripts/check_jsonld.mjs`: 成功（festival:nippachi hash mismatch 解消）。
+- `python3 scripts/check_article_heading_order.py`: 成功（63ページ）。
+- `node scripts/test_article_heading_levels.mjs`: 成功。
+- 対象ページのイベントカードは JA/EN とも `h2.tj-event-name[data-hl="3"]`。CSSは既存の `[data-hl="3"]` 規則が適用されるため変更なし。
+- `content-dates.json` の変更キー: 0件。見出しタグだけによる最終更新変更: 0件。
+- `bash scripts/preflight.sh`: 詳細ページ生成中、外部画像223件の取得待ちで停止。対象2検査と構文検査は完了済み。
+
+### 変更したパターン
+- lineup marker 正規化の共通化、記事本文先頭の `tj-event-name` h3→h2(data-hl=3)、該当JA/EN生成HTML、見出し単体テスト。
+
+### 未確認の類似パターン
+- `tj-event-name` を含む他14記事（JA/EN）の生成HTMLは変更なし。実ブラウザ確認は未実施（localhost bind不可の指示）。
+- 総合preflightの「詳細ページを生成できる」以降は未完了（外部画像ネットワーク待ち）。
+
+### 次の担当への注意・判断待ち
+- 外部画像取得可能な環境で `bash scripts/preflight.sh` を再実行すること。pushはその全件成功後に行う。

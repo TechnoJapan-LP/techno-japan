@@ -72,6 +72,36 @@ export function normalizeLineupRows(rows) {
   return normalized;
 }
 
+/** data.js と lineups.json の公開用ラインナップマーカーを同じ規則で正規化する。 */
+export function normalizeLineupMarkersInData(data, lineups) {
+  const normalizedData = data && typeof data === 'object' ? data : data;
+  if (normalizedData && Array.isArray(normalizedData.FESTIVALS)) {
+    let festivals = normalizedData.FESTIVALS;
+    for (let i = 0; i < normalizedData.FESTIVALS.length; i += 1) {
+      const festival = normalizedData.FESTIVALS[i];
+      const lineup = normalizeLineupArray(festival?.lineup);
+      let editions = festival?.editions;
+      if (Array.isArray(festival?.editions)) {
+        editions = festival.editions;
+        for (let j = 0; j < festival.editions.length; j += 1) {
+          const edition = festival.editions[j];
+          const normalizedLineup = normalizeLineupArray(edition?.lineup);
+          if (normalizedLineup !== edition?.lineup) {
+            if (editions === festival.editions) editions = festival.editions.slice();
+            editions[j] = { ...edition, lineup: normalizedLineup };
+          }
+        }
+      }
+      if (lineup !== festival?.lineup || editions !== festival?.editions) {
+        if (festivals === normalizedData.FESTIVALS) festivals = normalizedData.FESTIVALS.slice();
+        festivals[i] = { ...festival, lineup, editions };
+      }
+    }
+    if (festivals !== normalizedData.FESTIVALS) return { ...normalizedData, FESTIVALS: festivals, LINEUPS: normalizeLineupRows(lineups) };
+  }
+  return { ...normalizedData, LINEUPS: normalizeLineupRows(lineups) };
+}
+
 function looseNameIndex(nameToArtist) {
   let index = looseIndexCache.get(nameToArtist);
   if (index) return index;

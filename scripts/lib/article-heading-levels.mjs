@@ -31,17 +31,21 @@ export function normalizeArticleHeadingLevels(html, report = null) {
   headings.sort((a, b) => a.open.index - b.open.index);
 
   let previous = 1;
+  let hasH2 = false;
   const edits = [];
   for (const heading of headings) {
     const originalLevel = heading.level;
-    const normalizedLevel = Math.max(2, Math.min(originalLevel, previous + 1));
-    previous = normalizedLevel;
-    if (normalizedLevel === originalLevel) continue;
     const openTag = heading.open[0];
+    const isEventName = originalLevel === 3 && /\bclass\s*=\s*["'][^"']*\btj-event-name\b/i.test(openTag);
+    const eventAtTop = isEventName && !hasH2;
+    const normalizedLevel = eventAtTop ? 2 : Math.max(2, Math.min(originalLevel, previous + 1));
+    previous = normalizedLevel;
+    if (normalizedLevel === 2) hasH2 = true;
+    if (normalizedLevel === originalLevel) continue;
     const hasClass = /\bclass\s*=/i.test(openTag);
     const text = source.slice(heading.open.index + openTag.length, heading.close.index)
       .replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim();
-    if (hasClass) {
+    if (hasClass && !eventAtTop) {
       report?.classSkips?.push({ originalLevel, normalizedLevel, text });
       continue;
     }
