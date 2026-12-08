@@ -56,6 +56,7 @@ const BRIDGE = `
   duplicateEditionRows,
   editionKeyParts,
   editionLabel,
+  festivalEditionsForSave,
   editionDraft,
   get lineups(){return lineups},
   nextEditionYear,
@@ -293,6 +294,12 @@ for (const section of ['venue', 'artist', 'article', 'festival']) {
     source[0]._sheetRow?.EDITION_ID === 'same-fest-2026'
       && source[0]._lineupRows?.[0]?._row === 401,
     JSON.stringify(source));
+  const marked = [{year:'2026', lineup:['?Maywa Denki', 'Maywa Denki']}];
+  const cleaned = c.__T.festivalEditionsForSave(marked);
+  check('開催回JSON保存では先頭 ? だけを除去する',
+    JSON.stringify(cleaned[0].lineup) === JSON.stringify(['Maywa Denki', 'Maywa Denki'])
+      && JSON.stringify(marked[0].lineup) === JSON.stringify(['?Maywa Denki', 'Maywa Denki']),
+    JSON.stringify({cleaned, marked}));
 }
 
 // ---- 0b) 同年複数開催の識別子・表示規則 ------------------------------

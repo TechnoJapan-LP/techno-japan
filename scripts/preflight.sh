@@ -141,6 +141,7 @@ run "記事見出しの順序"                    python3 scripts/check_article_
 run "回帰のしきい値"                    python3 scripts/check_regressions.py
 run "詳細ページの内容がSPA廃止前から減っていない" python3 scripts/audit_spa_vs_static.py --after
 run "LINEUPの表示数がソースと一致"      node scripts/check_festival_lineup_render.mjs
+run "LINEUP先頭 ? の除去"               node scripts/check_lineup_question_marks.mjs
 run "記事データの整合性"                node scripts/check_article_data_integrity.mjs
 run "記事公開条件（Node/Python/CMS）"      node scripts/test_article_visibility.mjs
 run "予約公開起動判定"                    node scripts/test_scheduled_publish.mjs

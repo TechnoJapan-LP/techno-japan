@@ -17772,3 +17772,30 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 
 ### 次の担当への注意・判断待ち
 - CMS を開くときは Cmd+Shift+R が必要（cms.js v243）。
+
+## 2026-12-08 LINEUP の出演者名に「?」が付く不具合（ニッパチ祭）
+
+### 実施
+- 原因: CMS は ARTISTS 未登録の出演者を `?名前` のタグで持つ。フェス本体の lineup 保存は `cleanLineup` で ? を外すが、開催回の保存経路（`syncLineupRowsForEdition` → LINEUPS.ACT_LABEL、`festivalEditionsForSave` → FESTIVALS.EDITIONS 控え）は外していなかった。nippachi-2026 の16組が `?Maywa Denki` 等で保存され、本番 LINEUP に「?MAYWA DENKI」と出ていた。
+- CMS: 開催回の両経路で `cleanLineup`（先頭 ? 除去）を通す。画面上の未登録タグ表示はそのまま。cms.js v244。
+- 生成側の救済: `scripts/lineup-label-resolution.mjs` に `stripLeadingLineupMarkers` / `normalizeLineupArray` / `normalizeLineupRowMarkers`（? がある文字列だけ書き換え、他は同一参照のまま）。`fetch-data.mjs`（LINEUPS 行・FESTIVALS.LINEUP）と `build-detail-pages.mjs`（data.js / lineups.json）で使用。fetch-data は外したとき警告を出す。外した後の名前で既存の名前解決を通す。
+- 検査 `scripts/check_lineup_question_marks.mjs` を新設し preflight に登録（単体 + 全フェス JA/EN の LINEUP に先頭 ? が無いこと）。`check_cms_editions.mjs` に保存経路のテストを追加。
+
+### コミット
+- 本エントリと同じコミット（fix(lineup): …）。
+
+### 検証
+- 生成後 `LP/festivals/nippachi.html` / `LP/en/festivals/nippachi.html` の先頭 ? 付き出演者 0件。他フェスも 0件（新検査）。
+- 初版の正規化が `ACT_LABEL` の無い行に `''` を足し、約40フェスの「最終更新」が今日に変わることをレビューで発見 → 参照保持型に修正。`content-dates.json` の変更は `festival:nippachi` のみ。
+- レビューで、fetch-data の b2b 分割に渡す元ラベルが名前解決後の値に変わっていた点、警告が出ない点を発見し修正。
+- preflight: push 時の pre-push で全件実行。
+
+### 変更したパターン
+- LINEUPS.ACT_LABEL / ACT_PARTS[].name / FESTIVALS.lineup / editions[].lineup / FESTIVALS.LINEUP 列の先頭 ? 除去。
+
+### 未確認の類似パターン
+- スプレッドシート LINEUPS の nippachi-2026 16行は、まだ `?名前` のまま（表示は生成側で直る）。CMS でニッパチ祭を開いて保存すれば、新しい保存経路で ? の無い値に上書きされる。本番データへの直接書き込みはしていない。
+- `?` で始まる正式表記のアーティスト（例 ?uestlove）が今後入ると、先頭の ? が外れる。現データでは 0件。
+
+### 次の担当への注意・判断待ち
+- push 後に Publish pipeline を流し、本番 nippachi の LINEUP を確認する。CMS は Cmd+Shift+R が必要（v244）。

@@ -10,6 +10,68 @@ const looseName = (value) => String(value || '').toLowerCase().replace(/[^\p{L}\
 const looseIndexCache = new WeakMap();
 const LIVE_COMPOSITE_RE = /&|b2b| x |×|\/|\+|,/i;
 
+/** CMS が未登録アクトに付ける表示用マーカーを保存前に除去する。 */
+export function stripLeadingLineupMarkers(value) {
+  return typeof value === 'string' ? value.replace(/^\?+/, '') : value;
+}
+
+/** 文字列配列を、先頭マーカーがある要素だけコピーして正規化する。 */
+export function normalizeLineupArray(values) {
+  if (!Array.isArray(values)) return values;
+  let normalized = values;
+  for (let i = 0; i < values.length; i += 1) {
+    const next = stripLeadingLineupMarkers(values[i]);
+    if (next !== values[i]) {
+      if (normalized === values) normalized = values.slice();
+      normalized[i] = next;
+    }
+  }
+  return normalized;
+}
+
+/** LINEUPS の行を、変更が必要な値だけ遅延コピーして正規化する。 */
+export function normalizeLineupRowMarkers(row) {
+  if (!row || typeof row !== 'object' || Array.isArray(row)) return row;
+  let normalized = row;
+  const set = (key, value) => {
+    if (value === row[key]) return;
+    if (normalized === row) normalized = { ...row };
+    normalized[key] = value;
+  };
+
+  set('ACT_LABEL', stripLeadingLineupMarkers(row.ACT_LABEL));
+
+  if (Array.isArray(row.ACT_PARTS)) {
+    const parts = row.ACT_PARTS;
+    let normalizedParts = parts;
+    for (let i = 0; i < parts.length; i += 1) {
+      const part = parts[i];
+      if (!part || typeof part !== 'object' || Array.isArray(part)) continue;
+      const name = stripLeadingLineupMarkers(part.name);
+      if (name === part.name) continue;
+      if (normalizedParts === parts) normalizedParts = parts.slice();
+      normalizedParts[i] = { ...part, name };
+    }
+    set('ACT_PARTS', normalizedParts);
+  }
+
+  return normalized;
+}
+
+/** LINEUPS の行配列を、変更が必要な行だけ遅延コピーして正規化する。 */
+export function normalizeLineupRows(rows) {
+  if (!Array.isArray(rows)) return rows;
+  let normalized = rows;
+  for (let i = 0; i < rows.length; i += 1) {
+    const next = normalizeLineupRowMarkers(rows[i]);
+    if (next !== rows[i]) {
+      if (normalized === rows) normalized = rows.slice();
+      normalized[i] = next;
+    }
+  }
+  return normalized;
+}
+
 function looseNameIndex(nameToArtist) {
   let index = looseIndexCache.get(nameToArtist);
   if (index) return index;

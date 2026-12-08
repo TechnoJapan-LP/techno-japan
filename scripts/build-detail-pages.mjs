@@ -35,6 +35,7 @@ import { resolveLineupArtist } from './lib/lineup-artist.mjs';
 import { normalizeArticleHeadingLevels } from './lib/article-heading-levels.mjs';
 import { buildNow, isArticleLive, parsePublishAt } from './article-visibility.mjs';
 import { pickFlyer as selectFlyer } from './pick-flyer.mjs';
+import { normalizeLineupArray, normalizeLineupRows } from './lineup-label-resolution.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const LP_DIR = path.join(__dirname, '..', 'LP');
@@ -4416,6 +4417,24 @@ function main() {
   IMAGE_DIMENSIONS = loadImageDimensions();
   CARD_DERIVATIVES = loadCardDerivatives();
   const data = loadData();
+  data.FESTIVALS = (data.FESTIVALS || []).map((festival) => {
+    const lineup = normalizeLineupArray(festival.lineup);
+    let editions = festival.editions;
+    if (Array.isArray(festival.editions)) {
+      editions = festival.editions;
+      for (let i = 0; i < festival.editions.length; i += 1) {
+        const edition = festival.editions[i];
+        const normalizedLineup = normalizeLineupArray(edition?.lineup);
+        if (normalizedLineup !== edition?.lineup) {
+          if (editions === festival.editions) editions = festival.editions.slice();
+          editions[i] = { ...edition, lineup: normalizedLineup };
+        }
+      }
+    }
+    return lineup === festival.lineup && editions === festival.editions
+      ? festival
+      : { ...festival, lineup, editions };
+  });
   const AUTHORS = loadOptionalItems(AUTHORS_PATH, 'authors.json');
   data.AUTHORS = AUTHORS;
   const now = buildNow();
@@ -4436,7 +4455,7 @@ function main() {
   const { ARTISTS = [], FESTIVALS = [], VENUES = [], ARTICLES = [] } = data;
   console.log(`Hub data: ${writeHubDataJs(data) ? 'updated' : 'unchanged'}`);
   const EDITIONS = loadItems(EDITIONS_PATH, 'editions.json');
-  const LINEUPS = loadItems(LINEUPS_PATH, 'lineups.json');
+  const LINEUPS = normalizeLineupRows(loadItems(LINEUPS_PATH, 'lineups.json'));
   const ALL_ARTISTS = loadItems(ARTISTS_PATH, 'artists.json');
 
   // 安全弁: data.js の主要配列が空なのに既存ページが大量にある場合、

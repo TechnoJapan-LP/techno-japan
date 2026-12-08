@@ -6620,6 +6620,7 @@ async function runGasWrites(requests){
 function festivalEditionsForSave(sourceEditions=editions){
   return (sourceEditions||[]).filter(e=>e&&e.year).map(e=>{
     const copy={...e};
+    copy.lineup=cleanLineup(e.lineup||[]);
     delete copy._sheetRow;
     delete copy._lineupRows;
     return copy;
@@ -6647,7 +6648,7 @@ function syncLineupRowsForEdition(eid, labels, existingRows, requests){
   const rows=[...(existingRows||[])]
     .filter(lr=>Number.isInteger(Number(lr._row))&&Number(lr._row)>=2)
     .sort((a,b)=>Number(a._row)-Number(b._row));
-  const clean=(labels||[]).map(s=>String(s||'').trim()).filter(Boolean);
+  const clean=cleanLineup((labels||[]).map(s=>String(s||'').trim()).filter(Boolean));
   const used=new Set();
   const written=[];
   const count=Math.max(rows.length, clean.length);
@@ -9871,6 +9872,7 @@ function cmsSafeUrl(value){
   return new Set(['http:', 'https:']).has(protocol) ? v : '';
 }
 function escDesc(s){return(s||'').replace(/"/g,'\\"').replace(/\n/g,' ')}
-function cleanLineup(arr){return arr.map(a=>a.startsWith('?')?a.substring(1):a)}
+function stripLeadingLineupMarkers(value){return String(value??'').replace(/^\?+/, '')}
+function cleanLineup(arr){return (arr||[]).map(stripLeadingLineupMarkers)}
 function toast(msg,type){const t=document.getElementById('toast');t.textContent=msg;t.className='toast '+type+' show';clearTimeout(t._timer);t._timer=setTimeout(()=>t.classList.remove('show'),3000)}
 document.addEventListener('click',e=>{if(!e.target.closest('.lineup-input-wrap'))document.querySelectorAll('.autocomplete-list').forEach(l=>l.classList.remove('show'))});

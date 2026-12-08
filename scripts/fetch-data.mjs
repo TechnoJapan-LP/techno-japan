@@ -23,7 +23,7 @@ import { writeFile, mkdir, readFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { ID_RE, resolveActLabel, splitCompositeActLabel, splitLineupComposite } from './lineup-label-resolution.mjs';
+import { ID_RE, normalizeLineupRowMarkers, resolveActLabel, splitCompositeActLabel, splitLineupComposite, stripLeadingLineupMarkers } from './lineup-label-resolution.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -353,6 +353,7 @@ async function main() {
     if (d0 && !ISO_DATE.test(d0)) warnings.push(`FESTIVALS ${r.ID}: DATE形式 "${r.DATE}"`);
     if (!pub) continue;
     festivals.push(stripMeta({ ...r,
+      ...(r.LINEUP ? { LINEUP: String(r.LINEUP).split(',').map((act) => stripLeadingLineupMarkers(act.trim())).filter(Boolean).join(', ') } : {}),
       LAT: normalizeCoordinate('FESTIVALS', r.ID, 'LAT', r.LAT),
       LNG: normalizeCoordinate('FESTIVALS', r.ID, 'LNG', r.LNG),
     }));
@@ -455,9 +456,13 @@ async function main() {
          それ以外は draft にする」以上、draft のアクトは
          ACT_LABEL として名前だけ残るのが正しい。リンクは張らずに出す。
          ここで捨てると出演者そのものが消えるので、名前は必ず残す。 */
-      const rawArtistId = String(r.ARTIST_ID || '').trim();
+      const normalizedRow = normalizeLineupRowMarkers(r);
+      const rawArtistId = String(normalizedRow.ARTIST_ID || '').trim();
       let artistId = rawArtistId;
-      let actLabel = r.ACT_LABEL || '';
+      const rawActLabel = String(normalizedRow.ACT_LABEL || '');
+      const hadMarker = /^\?+/.test(String(r.ACT_LABEL || '').trim());
+      let actLabel = stripLeadingLineupMarkers(rawActLabel).trim();
+      if (hadMarker) warnings.push(`LINEUPS ${editionId}: 先頭の「?」（CMS の未登録印）を外しました "${actLabel}"`);
 
       /* ARTIST_ID が空でも、ACT_LABEL が公開アーティストの名前と一致すれば繋ぐ。
 
@@ -488,14 +493,14 @@ async function main() {
           : `LINEUPS ${editionId}: ARTIST_ID参照切れ "${rawArtistId}" — ARTISTS に存在しません（名前だけ出します）`);
       }
       const composite = splitLineupComposite({
-        artistId, rawActLabel: r.ACT_LABEL, actLabel,
+        artistId, rawActLabel, actLabel,
         nameToArtist, publishedArtistIds,
       });
       lineups.push(stripMeta({
         EDITION_ID:editionId, ARTIST_ID:artistId, ACT_LABEL:actLabel,
         ...(composite ? { ACT_PARTS: composite.parts, ACT_JOINS: composite.joins } : {}),
-        SET_TYPE:r.SET_TYPE || 'dj', STAGE:r.STAGE || '', DAY:r.DAY || '',
-        START:r.START || '', END:r.END || '', SORT:r.SORT || '',
+        SET_TYPE:normalizedRow.SET_TYPE || 'dj', STAGE:normalizedRow.STAGE || '', DAY:normalizedRow.DAY || '',
+        START:normalizedRow.START || '', END:normalizedRow.END || '', SORT:normalizedRow.SORT || '',
       }));
     }
   } else {
@@ -511,8 +516,9 @@ async function main() {
       editions.push(stripMeta({EDITION_ID:editionId,FESTIVAL_ID:fid,EDITION:year,DATE_START:dStart,DATE_END:dEnd,LOCATION:r.LOCATION||'',LOCATION_JA:r.location_ja||r.LOCATION_JA||'',PREF:r.CITY||'',ADDRESS:r.ADDRESS||'',LAT:r.LAT||'',LNG:r.LNG||'',TICKETURL:r.TICKETURL||r[' TICKETURL']||'',FLYER:r.FLYER||'',STATUS:r.STATUS||''}));
       (r.LINEUP || '').split(',').map(s => s.trim()).filter(Boolean).forEach((act, i) => {
         const setType = /-live-/i.test(act) ? 'live' : (/\bb2b\b/i.test(act) ? 'b2b' : 'dj');
-        const resolved = resolveActLabel({ actLabel: act, setType, nameToArtist, publishedArtistIds });
-        const composite = !resolved.artistId ? splitCompositeActLabel(act, nameToArtist, publishedArtistIds) : null;
+        const cleanAct = stripLeadingLineupMarkers(act);
+        const resolved = resolveActLabel({ actLabel: cleanAct, setType, nameToArtist, publishedArtistIds });
+        const composite = !resolved.artistId ? splitCompositeActLabel(cleanAct, nameToArtist, publishedArtistIds) : null;
         lineups.push(stripMeta({EDITION_ID:editionId,ARTIST_ID:resolved.artistId,ACT_LABEL:resolved.actLabel, ...(composite ? { ACT_PARTS: composite.parts, ACT_JOINS: composite.joins } : {}),SET_TYPE:setType,SORT:String(i+1)}));
       });
     }
@@ -556,7 +562,7 @@ async function main() {
       const fid = String(r.ID || '').trim();
       if (!fid || !isPublished(r)) continue;
       if (festivalsWithLineup.has(fid)) continue;
-      const acts = String(r.LINEUP || '').split(',').map(x => x.trim()).filter(Boolean);
+      const acts = String(r.LINEUP || '').split(',').map(x => stripLeadingLineupMarkers(x.trim())).filter(Boolean);
       if (!acts.length) continue;
 
       const year = yearOf(normalizeDate('EDITIONS', fid, (r.DATE || '').split('/')[0].trim()));
@@ -572,8 +578,8 @@ async function main() {
       }
       acts.forEach((act, i) => {
         const setType = /-live-/i.test(act) ? 'live' : (/\bb2b\b/i.test(act) ? 'b2b' : 'dj');
-        const resolved = resolveActLabel({ actLabel: act, setType, nameToArtist, publishedArtistIds });
-        const composite = !resolved.artistId ? splitCompositeActLabel(act, nameToArtist, publishedArtistIds) : null;
+        const resolved = resolveActLabel({ actLabel: stripLeadingLineupMarkers(act), setType, nameToArtist, publishedArtistIds });
+        const composite = !resolved.artistId ? splitCompositeActLabel(stripLeadingLineupMarkers(act), nameToArtist, publishedArtistIds) : null;
         lineups.push(stripMeta({
           EDITION_ID: target.EDITION_ID,
           ARTIST_ID: resolved.artistId,
