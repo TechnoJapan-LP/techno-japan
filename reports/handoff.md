@@ -17905,3 +17905,52 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
   - 修正前の実測: DRAFT「about」は WOMB を借り、WOMB の RESIDENTS（Risa Taniguchi）と最終更新日が表示されていた。修正後は除去され、注記が出る。
   - about＋追加写真2枚（URL欄に仮入力）＋Features 3件: 3枚並び、title→kana→description→links の順、JA/EN 切替、Features と GOOD TO KNOW を確認。スマホ幅表示も目視。仮入力は保存せず破棄。
 - 未確認: チップ（ジャンル・Features）クリックでの自動再描画は、本番 CMS に新 cms.js が載っていないため実画面では未確認（ソースの検査のみ）。公開後に CMS で確認する。Publish pipeline の実行は未実施（今回は Publish 経路のコードは触っていないが、AGENTS.md の規定上 cms.js 変更のため公開時に実施）。
+
+## 2026-12-09 / Codex / CMS FESTIVAL プレビューを開催回ベースへ同期（未コミット）
+
+### 実施
+- `renderFestivalTemplatePreview_()` を、本番の開催回選択規則（JSTの今日以降の終了日を持つ回、なければ最新回）に合わせ、日時・会場・都道府県・地図URL・開催回チケット・開催回フライヤー・UPCOMING/ARCHIVE・edition label を反映。
+- ヒーロー画像の未設定時を `detail-hero-image detail-hero-gradient` / `aria-hidden` に統一し、Actions に Official site / Tickets / Save / Instagram を再生成。ジャンルは保存済み配列の順を維持して選択中の値を追加。
+- 開催回の追加・削除・選択・フィールド変更時に詳細プレビューを再描画。
+- 会場プレビューの `editState.venue.desc_en` フォールバックを撤回し、`v-descEn` のみを使用。前回エントリの記述は改変せず、今回の変更で撤回を記録。
+- `scripts/check_cms_detail_preview.mjs` に開催回参照、Save / Instagram、gradient、会場英語フォールバック不使用の検査を追加。`LP/cms.html` の `cms.js?v=246` を `v=247` に更新。
+
+### コミット
+- 未コミット・未 push（ユーザー指定どおり）。
+
+### 検証
+- `node --check LP/cms.js`: 成功。
+- `node scripts/check_cms_detail_preview.mjs`: 成功。
+- `python3 scripts/check_asset_versions.py --no-diff`: 成功。
+- `git diff --check`: 成功。
+- 実ブラウザ確認・`bash scripts/preflight.sh`: 未実施（Claude 実施待ち）。
+
+### 変更したパターン
+- FESTIVAL プレビューの開催回依存値、ヒーローの画像なし状態、Facts 4項目、Actions 4要素、Overview フライヤー、開催回変更時の再描画。
+- VENUE 英語説明の `editState` フォールバック撤回と検査。
+
+### 未確認の類似パターン
+- 実ブラウザでの FESTIVAL 同一フェス／借用テンプレート、PC／モバイル、開催回編集・追加・削除後の表示、Save / Instagram / Map リンク、画像なし gradient: 未確認。
+- 確認済み・0件: `new Function` / `eval` の追加、会場側のその他ロジック変更。
+
+### 次の担当への注意・判断待ち
+- CMS は `?cb=<乱数>` 付きで開き、必要なら Cmd+Shift+R で `cms.js?v=247` を強制再読込すること。
+- 実ブラウザ確認と省略なしの `bash scripts/preflight.sh` が完了するまで、公開済みとして扱わないこと。Publish 経路を触ったため、公開時は AGENTS.md の Publish pipeline 確認も必要。
+
+### 追加修正（本番 CMS 85件比較後）
+- 現在の開催回が存在する場合、Location / Date / Tickets は開催回の値だけを使い、FESTIVAL 共通フォーム値へのフォールバックを開催回なしの場合に限定。
+- `editRow()` の festival / venue / artist / article 分岐で、前の行の画像プレビューが残らないよう対象プレビューを先に非表示・空化。
+- ブランドフライヤーの「他開催回所有」判定を `f-flyer` の生パス基準に変更し、`pick-flyer.mjs` と同じ拡張子除外・大文字小文字無視・URL origin 除去の比較へ修正。
+- 検査に上記の開催回フォールバック、フライヤー比較、4セクションの画像プレビューリセットを追加。
+- 追加検証は次の担当で実施: `node --check LP/cms.js`、`node scripts/check_cms_detail_preview.mjs`、`python3 scripts/check_asset_versions.py --no-diff`、`git diff --check`。
+- 追加修正: PREF が空の開催回ではフェス本体の city にフォールバックし、Facts の Prefecture と地図リンク地域を本番規則へ一致。
+
+### Claude による検証（フェス、2026-12-09）
+- 実ブラウザ: 本番 CMS（`https://techno-japan.media/cms.html?cb=40419`、PC 幅 1255px、ログイン済み）に新しいフェスプレビュー関数をメモリ上だけで読み込み、公開済みフェス85件すべてで、フォームに読み込んだ値＋開催回から作ったプレビューを本番ページと比較（保存・Publish・本番データ書き込みなし）。
+  - 修正前（本番の現行コード）: Facts の Prefecture 84件・Location 20件・Date 2件・Genre 3件、ボタン欄85件、概要欄37件、ヒーロー18件で不一致。
+  - 修正後: ヒーロー（画像の有無・状態表示）、Date、Location、Genre、ボタン（Official site / Tickets / Save / Instagram）、フライヤー、説明文が85件すべて一致。Prefecture は最終修正（`current?.pref || f-city`）後に別途85件を照合し一致（照合用の地名表が短かった2件を除き、cms.js の表では一致）。
+  - 一覧から Cancel せずに別の項目を開くと、前の項目の画像がプレビューに残る不具合を実測で発見（HALOLA CAMP に moment の画像）。editRow 冒頭で画像プレビューを空にして解消。
+  - mutek をプレビューボタン経由で表示し、PC 幅の見た目を目視。
+- 訂正: 前回エントリの「CMS に英語説明欄が無い」は Claude の調査ミス（`v-descEn` / `f-descEn` は cms.js:5097 付近で実行時に生成）。会場の `editState.venue.desc_en` フォールバックは撤回済み。
+- 未確認: チップ・開催回の欄を操作したときの自動再描画（本番 CMS に新しい cms.js が載ってから確認）。借用テンプレートでのフェス表示（DRAFT フェス）の目視。
+- 開催回操作・チップ操作の付随プレビュー再描画を `refreshDetailPreviewSafely_()` 経由にし、簡易 DOM での例外が編集処理を止めないよう修正。

@@ -58,7 +58,32 @@ if (!cms.includes("venue-gallery venue-gallery-single") || !cms.includes("venue-
 if (!cms.includes("const charge=detailPreviewValue_('v-charge')") || !cms.includes('const factsHtml=')) failures.push('Charge 行を含む Facts の再生成がない');
 for (const token of ['venue-gallery-spread','venue-gallery-small','venue-fact-link','venue-good-to-know','venue-feature-list','venue-title-long']) if (!cms.includes(token)) failures.push(`CMS プレビューに ${token} の生成がない`);
 if (!cms.includes('let anchor=titleNode;') || !cms.includes('anchor=kanaNode;')) failures.push('venue の kana → description → links 挿入順が明示されていない');
-if (!cms.includes("const venueEditState=editState?.venue") || !cms.includes("String(venueEditState.id||'')===detailPreviewValue_('v-id')") || !cms.includes("detailPreviewValue_('v-descEn')||storedDescEn")) failures.push('venue の一致する editState から desc_en を使うフォールバックがない');
+if (/renderVenueTemplatePreview_[\s\S]*editState\.venue\.desc_en/.test(cms)) failures.push('venue プレビューが editState.venue.desc_en を参照している');
+for (const token of ['editions','festival-save','festival-social-link','detail-hero-gradient']) if (!cms.includes(token)) failures.push(`フェスプレビューに ${token} の生成・参照がない`);
+if (!cms.includes('function refreshDetailPreviewSafely_(){') || !cms.includes("console.warn('詳細プレビューの更新に失敗しました'")) failures.push('詳細プレビューの安全な再描画ラッパーがない');
+for (const name of ['addEdition','createNextEdition','addSameYearEdition','removeEdition','selectEdition','updateEditionField']) {
+  const body=cms.match(new RegExp(`function ${name}\\([\\s\\S]*?(?=\\nfunction |\\n/\\*|$)`))?.[0]||'';
+  if (!body.includes('refreshDetailPreviewSafely_()') || body.includes('updateDetailPreviewIfOpen_()')) failures.push(`${name} が安全な再描画ラッパーを経由していない`);
+}
+if ((cms.match(/setTimeout\(refreshDetailPreviewSafely_,0\)/g)||[]).length<2) failures.push('genre / feature チップの安全な再描画がない');
+for (const token of [
+  "const location=current?String(current.location_ja||current.location||'').trim():detailPreviewValue_('f-location_ja')||detailPreviewValue_('f-location')",
+  "const prefecture=cmsPlaceJa_(current?.pref||detailPreviewValue_('f-city'))",
+  "const start=current?edDate.start:detailPreviewValue_('f-dateStart')",
+  "detailPreviewSafeLink_(current?current.ticketUrl:detailPreviewValue_('f-ticketUrl')",
+  "const commonRaw=detailPreviewValue_('f-flyer')",
+  'replace(/^https?:\\/\\/[^/]+/i',
+]) if (!cms.includes(token)) failures.push(`フェス開催回フォールバック／フライヤー比較の検査対象がない: ${token}`);
+const editRow = cms.match(/function editRow\(section, rowNum\)\{[\s\S]*?\n\}/)?.[0] || '';
+for (const [section, previews] of [
+  ['festival', ['preview-f-image', 'preview-f-flyer']],
+  ['venue', ['preview-v-image', 'preview-v-gallery-2', 'preview-v-gallery-3']],
+  ['artist', ['preview-a-image']],
+  ['article', ['preview-ar-image']],
+]) {
+  const branch = editRow.match(new RegExp(`(?:if|else if)\\(section==='${section}'\\)\\{([\\s\\S]*?)(?=\\n  (?:else )?if\\(section===|\\n  \\})`))?.[1] || '';
+  for (const preview of previews) if (!branch.includes(`#${preview}`) || !branch.includes('style.display=\'none\'') || !branch.includes('innerHTML=\'\'')) failures.push(`${section} editRow の ${preview} リセットがない`);
+}
 compareTables('PLACE_JA', 'CMS_PLACE_JA', 'VENUE 地名表');
 compareTables('VENUE_PRACTICAL_FEATURES', 'CMS_VENUE_PRACTICAL_FEATURES', 'VENUE practical feature 表');
 compareTables('VENUE_FEATURE_LABELS', 'CMS_VENUE_FEATURE_LABELS', 'VENUE feature label 表');
