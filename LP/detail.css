@@ -1784,12 +1784,12 @@ a.lineup-item:hover { border-color: var(--accent); color: var(--accent); opacity
 }
 .festival-design-v2 .festival-stories-panel .related-story-card:hover .related-story-title { color: var(--accent); }
 .festival-design-v2 .festival-lower-content { padding-top: 104px; }
-.festival-design-v2 .festival-share-section { padding: 18px 0 44px; border-top: 1px solid var(--text-a12); }
-.festival-design-v2 .share-buttons { display: flex; gap: 8px; align-items: center; }
-.festival-design-v2 .share-buttons-label { margin-right: 8px; color: var(--text-a62); font-family: var(--font-mono); font-size: 9px; letter-spacing: .2em; }
-.festival-design-v2 .share-btn { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; min-width: 44px; padding: 0; border: 1px solid var(--text-a12); background: transparent; color: var(--text); cursor: pointer; }
-.festival-design-v2 .share-btn svg { width: 14px; height: 14px; fill: currentColor; }
-.festival-design-v2 .share-copy-btn svg { fill: none; stroke: currentColor; stroke-width: 1.5; }
+.festival-design-v2 .festival-share-section, .detail-share-section { padding: 18px 0 44px; border-top: 1px solid var(--text-a12); }
+.festival-design-v2 .share-buttons, .detail-share-section .share-buttons { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.festival-design-v2 .share-buttons-label, .detail-share-section .share-buttons-label { margin-right: 8px; color: var(--text-a62); font-family: var(--font-mono); font-size: 9px; letter-spacing: .2em; }
+.festival-design-v2 .share-btn, .detail-share-section .share-btn { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; min-width: 44px; padding: 0; border: 1px solid var(--text-a12); background: transparent; color: var(--text); cursor: pointer; }
+.festival-design-v2 .share-btn svg, .detail-share-section .share-btn svg { width: 14px; height: 14px; fill: currentColor; }
+.festival-design-v2 .share-copy-btn svg, .detail-share-section .share-copy-btn svg, .festival-design-v2 .share-image-btn svg, .detail-share-section .share-image-btn svg { fill: none; stroke: currentColor; stroke-width: 1.5; }
 .festival-design-v2 .festival-more-festivals { padding-top: 0; }
 .festival-design-v2 .festival-section-heading,
 .artist-detail-v2 .festival-section-heading {

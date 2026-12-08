@@ -1,4 +1,4 @@
-import { renderStoryCard } from './share-card.js?v=2';
+import { renderStoryCard } from './share-card.js?v=3';
 
 function blobFromCanvas(canvas) { return new Promise((resolve, reject) => canvas.toBlob((blob) => blob ? resolve(blob) : reject(new Error('JPEG変換に失敗しました')), 'image/jpeg', .92)); }
 function esc(value) { return String(value || '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
@@ -24,7 +24,7 @@ export function openShareSheet(data) {
   dialog.addEventListener('close', () => { dialog.remove(); previous?.focus?.(); });
   dialog.querySelectorAll('.tj-share-bg').forEach((button) => button.addEventListener('click', () => { if (!busy) void prepare(button.dataset.bg); }));
   dialog.querySelector('.tj-share-copy').addEventListener('click', copy);
-  primary.addEventListener('click', () => { if (busy) return; busy = true; const blob = blobs.get(active); if (!blob) { busy = false; return; } const file = new File([blob], `${id}-story.jpg`, {type:'image/jpeg'}); copyForPrimary(); if (canShare && navigator.canShare({files:[file]})) { navigator.share({files:[file]}).then(() => window.tjTrack?.('share', {method:'story_image', content_type:'article', item_id:location.pathname})).catch((error) => { if (error.name !== 'AbortError') note.textContent = error.message; }).finally(() => { busy = false; }); } else { const url = URL.createObjectURL(blob), link = document.createElement('a'); link.href = url; link.download = `${id}-story.jpg`; link.click(); setTimeout(() => URL.revokeObjectURL(url), 1000); window.tjTrack?.('share', {method:'story_image_download', content_type:'article', item_id:location.pathname}); busy = false; } });
+  primary.addEventListener('click', () => { if (busy) return; busy = true; const blob = blobs.get(active); if (!blob) { busy = false; return; } const file = new File([blob], `${id}-story.jpg`, {type:'image/jpeg'}); copyForPrimary(); const contentType = data.kind || 'article'; if (canShare && navigator.canShare({files:[file]})) { navigator.share({files:[file]}).then(() => window.tjTrack?.('share', {method:'story_image', content_type:contentType, item_id:location.pathname})).catch((error) => { if (error.name !== 'AbortError') note.textContent = error.message; }).finally(() => { busy = false; }); } else { const url = URL.createObjectURL(blob), link = document.createElement('a'); link.href = url; link.download = `${id}-story.jpg`; link.click(); setTimeout(() => URL.revokeObjectURL(url), 1000); window.tjTrack?.('share', {method:'story_image_download', content_type:contentType, item_id:location.pathname}); busy = false; } });
   void prepare('hp');
   return dialog;
 }

@@ -13,6 +13,16 @@ export function formatStoryDate(value) {
   return match ? `${match[1]}.${match[2]}.${match[3]}` : String(value || '').trim().replace(/\//g, '.');
 }
 
+export function formatStoryLabel(category, date, maxWidth = Infinity, measure = null) {
+  const prefix = String(category || 'NEWS').toUpperCase();
+  const formattedDate = formatStoryDate(date);
+  const full = formattedDate ? `${prefix} · ${formattedDate}` : prefix;
+  if (!measure || !Number.isFinite(maxWidth) || measure(full) <= maxWidth) return full;
+  let value = full;
+  while (value && measure(`${value}…`) > maxWidth) value = Array.from(value).slice(0, -1).join('');
+  return `${value}…`;
+}
+
 export function joinStoryPhrases(current, phrase, budoux = false) {
   const next = String(phrase || '');
   if (!current) return next.trimStart();
@@ -154,7 +164,8 @@ export async function renderStoryCard(canvas, data, { background = 'hp', lang = 
 
   let textY = y + imageHeight + 56 + 26;
   ctx.fillStyle = RED; ctx.font = '700 28px "Space Mono", monospace';
-  ctx.fillText(`${String(data?.category || 'NEWS').toUpperCase()} · ${formatStoryDate(data?.date)}`, x + 56, textY);
+  const label = formatStoryLabel(data?.category, data?.date, cardWidth - 112, (value) => ctx.measureText(value).width);
+  ctx.fillText(label, x + 56, textY);
   textY += 28 + titleSize * .85;
   ctx.fillStyle = '#fff'; ctx.font = `${titleSize}px "Bebas Neue", sans-serif`; ctx.fillText(title.main.toUpperCase(), x + 56, textY);
   textY += 24 + 40 * 1.1;
@@ -163,7 +174,10 @@ export async function renderStoryCard(canvas, data, { background = 'hp', lang = 
   textY += subtitleLines.length * 40 * 1.55 + 10;
   if (logo) { const logoHeight = 34, logoWidth = logoHeight * logo.naturalWidth / logo.naturalHeight; ctx.drawImage(logo, x + 56, textY, logoWidth, logoHeight); }
   ctx.fillStyle = 'rgba(255,255,255,.75)'; ctx.font = '700 28px "Space Mono", monospace'; ctx.textAlign = 'center';
-  ctx.fillText(lang === 'en' ? '↓ Read via the link' : '↓ 記事はリンクから', width / 2, y + cardHeight + 80); ctx.textAlign = 'left';
+  const viaLabel = data?.kind && data.kind !== 'article'
+    ? (lang === 'en' ? '↓ More via the link' : '↓ 詳しくはリンクから')
+    : (lang === 'en' ? '↓ Read via the link' : '↓ 記事はリンクから');
+  ctx.fillText(viaLabel, width / 2, y + cardHeight + 80); ctx.textAlign = 'left';
   return { canvas, imageLoaded: hasImage };
 }
 

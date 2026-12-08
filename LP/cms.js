@@ -2384,7 +2384,7 @@ function previewRenderBody_(body){
 function writeArticleSimplePreview_(win, title, body){
   const safeBody = String(body || '').replace(/<script/gi, '&lt;script');
   win.document.open();
-      win.document.write(`<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title><link rel="stylesheet" href="/common.css?v=62"><link rel="stylesheet" href="/detail.css?v=102"><link rel="stylesheet" href="/article-fx.css?v=25"><style>/* フォールバックでは common.js を読まないためネイティブカーソルに戻す */*{cursor:auto !important}a,button,[role="button"],summary{cursor:pointer !important}</style></head><body><main class="article-detail"><div class="article-detail-inner"><div class="article-meta-top"><span class="cat-pill">ARTICLE PREVIEW</span></div><h1>${esc(title)}</h1><div class="article-body">${safeBody}</div></div></main><script src="/article-fx.js?v=20"><\/script></body></html>`);
+      win.document.write(`<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title><link rel="stylesheet" href="/common.css?v=62"><link rel="stylesheet" href="/detail.css?v=103"><link rel="stylesheet" href="/article-fx.css?v=25"><style>/* フォールバックでは common.js を読まないためネイティブカーソルに戻す */*{cursor:auto !important}a,button,[role="button"],summary{cursor:pointer !important}</style></head><body><main class="article-detail"><div class="article-detail-inner"><div class="article-meta-top"><span class="cat-pill">ARTICLE PREVIEW</span></div><h1>${esc(title)}</h1><div class="article-body">${safeBody}</div></div></main><script src="/article-fx.js?v=20"><\/script></body></html>`);
   win.document.close();
 }
 async function openArticleGeneratedPreview(){
@@ -4845,7 +4845,7 @@ function instagramJoinPhrases_(current, phrase, budoux){
 async function instagramDraw_(kind, article, lang){
   const canvas = document.getElementById(`ig-${kind}-canvas`), error = document.getElementById('instagram-image-error');
   if (!canvas) throw new Error(`${kind} canvas が見つかりません`);
-  const renderer = await import('/share-card.js?v=2');
+  const renderer = await import('/share-card.js?v=3');
   const payload = {title:(lang === 'en' ? article.title_en : article.title) || article.title || article.title_en, excerpt:(lang === 'en' ? article.excerpt_en : article.excerpt) || article.excerpt || article.excerpt_en || '', category:article.category || 'NEWS', date:article.date, image:instagramImagePath_(article.image), lang};
   try {
     if (kind === 'feed') await renderer.renderFeedCard(canvas, payload, {lang});

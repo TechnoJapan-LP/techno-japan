@@ -17691,7 +17691,7 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 - ユーザー依頼。`LP/cms.html` で VENUE の GALLERY（追加写真）フォームグループを Image Position の直後、Description（`v-desc`）の直前へ移動。中身の変更はなし。
 
 ### コミット
-- 未実施・未 push（ユーザー指定どおり）。
+- 本エントリと同じコミット（feat(share): フェス・アーティスト・会場にもシェア画像）。
 
 ### 検証
 - Claude がローカル headless Chrome で確認（追記予定）。
@@ -17718,3 +17718,35 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 - 本番を headless Chrome・CDP iPhone 相当（390×844・dpr3・touch・iPhone UA）で `articles/rural-2027-lineup.html` と `en/articles/rdc-2027-lineup.html`: ボタンをタップ → シート表示、既定 TJ、「画像をシェア」/"Share image" 有効、RED・PHOTO 切替、Esc で閉じる、例外・console error（CSP 含む）なし。
 - 本番 CMS（認証と GAS 通信はスタブ・書き込みなし）: 記事フォーム最下部の「Instagram 用」でフィード D2・ストーリー A2・キャプション生成。VENUE フォームの並び Image from URL → 手動アップロード → Image Position → GALLERY → Description。
 - 未確認: iPhone 実機の共有シート → Instagram ストーリーズ送信、実機でのリンクのクリップボードコピー（ユーザーに依頼）。
+
+## 2026-12-08 詳細ページ（フェス・アーティスト・会場）のストーリー共有画像
+
+### 実施
+- `festivalShareButtons` に `data-share-kind` を追加し、フェス・アーティスト・会場の JA/EN 詳細ページへサイト内画像がある場合のストーリー共有ボタンを追加。
+- `renderStoryCard` の kind 別ラベル・案内文・長いラベルの省略、GA `content_type`、CSS/JS の版更新、CMS参照版更新を実施。
+- 生成ページを再生成。JA/EN の生成件数は各種類で一致。
+
+### コミット
+- 本エントリと同じコミット（feat(share): フェス・アーティスト・会場にもシェア画像）。
+
+### 検証
+- `node --check`（変更 JS 6ファイル）: 成功。
+- `node scripts/check_article_share_card.mjs --helpers-only`: 成功。
+- 生成物の機械検査: festival 67/67、artist 160/160、venue 22/22（JA/ENともに同数）、kind/画像/必須属性の不一致0件。
+- `python3 scripts/check_asset_versions.py`: 成功。
+- `python3 scripts/audit_spa_vs_static.py --after`: 成功。
+- （Codex 環境）`bash scripts/preflight.sh` は localhost bind の EPERM で失敗 → Claude 側で再実行（push 時の pre-push で全件成功を確認）。
+- Claude 側の実ブラウザ確認（headless Chrome、390×844 / dpr3 / タッチ模擬 / iPhone UA）: `/festivals/99flags.html`・`/artists/acid-pauli.html`・`/en/venues/bonobo.html` で SHARE の画像ボタンをタップ → シートが開く・背景3種の切替・「画像をシェア / Share image」が有効・Esc で閉じる・エラー0。初期表示で share-card.js / share-sheet.js を読まない。
+- `check_article_share_card.mjs` にフェス・アーティスト・会場の実ブラウザ検査を追加（JA 各1件、ボタン→1080×1920 canvas）。成功。
+- 見本画像で確認: フェス「FESTIVAL · 2026.05.09 – 05.10 / 会場 · 地域」、アーティスト「ARTIST · 拠点 / ジャンル or NEXT」、会場「BAR · 地域 / 紹介文3行」、案内文「↓ 詳しくはリンクから」。
+- 見つけて直した不具合: フェス・アーティスト・会場の SHARE 欄で画像アイコンが塗りつぶし（白い四角）になっていた → share-image-btn の svg を線描きに。
+
+### 変更したパターン
+- `scripts/build-detail-pages.mjs` の記事・フェス・アーティスト・会場 share data、`LP/share-card.js` の story label/kind、`LP/share-sheet.js` の GA 種別、`LP/detail.js` の kind 受け渡し、CSS の共有欄、CMS参照版、生成詳細HTML。
+
+### 未確認の類似パターン
+- EN のフェス・アーティスト: 生成物の検査のみ（ブラウザ操作は EN 会場1件）。
+- iPhone実機での共有シートからの送信: 未確認。
+
+### 次の担当への注意・判断待ち
+- cms.js は import 先の版（share-card.js?v=3）と記事プレビューの detail.css?v=103 だけの変更。push 後に Publish pipeline を流し、CMS の Instagram 画像作成が動くことを本番で確認する。

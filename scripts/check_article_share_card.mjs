@@ -6,7 +6,7 @@ import http from 'node:http';
 import os from 'node:os';
 import path from 'node:path';
 import { spawn, spawnSync } from 'node:child_process';
-import { formatStoryDate, joinStoryPhrases, splitStoryTitle } from '../LP/share-card.js';
+import { formatStoryDate, formatStoryLabel, joinStoryPhrases, splitStoryTitle } from '../LP/share-card.js';
 import { Parser } from '../LP/vendor/budoux/parser.js';
 import { model as budouxModel } from '../LP/vendor/budoux/model-ja.js';
 
@@ -16,6 +16,8 @@ const sampleDir = samplesIndex >= 0 ? process.argv[samplesIndex + 1] || '' : '';
 assert.deepEqual(splitStoryTitle('Main｜Subtitle'), {main:'Main', sub:'Subtitle'});
 assert.deepEqual(splitStoryTitle('Main | Full lineup of 22 acts'), {main:'Main', sub:'Full lineup of 22 acts'});
 assert.equal(formatStoryDate('2026-12-04'), '2026.12.04');
+assert.equal(formatStoryLabel('artist', ''), 'ARTIST');
+assert.equal(formatStoryLabel('festival', '2026.05.03 – 05.05'), 'FESTIVAL · 2026.05.03 – 05.05');
 assert.equal(['Carl Craig、', 'Mad Professor', 'ら11組'].reduce((a, p) => joinStoryPhrases(a, p, true), ''), 'Carl Craig、Mad Professorら11組');
 assert.equal('Full lineup of 22 acts'.split(/\s+/).reduce((a, p) => joinStoryPhrases(a, p, false), ''), 'Full lineup of 22 acts');
 const budoux = new Parser(budouxModel);
@@ -32,8 +34,37 @@ for (const [lang, name] of articleFiles) {
   assert(match, `${lang || 'ja'} ${name} has no share-image-btn`);
   for (const attr of ['data-share-title','data-share-excerpt','data-share-category','data-share-date','data-share-image','data-share-url']) assert(/="[^"]+"/.test(match[0].match(new RegExp(`${attr}="[^"]*"`))?.[0] || ''), `${file}: empty ${attr}`);
 }
-for (const file of fs.readdirSync(path.join(lp, 'festivals')).filter((name) => name.endsWith('.html'))) assert(!fs.readFileSync(path.join(lp, 'festivals', file), 'utf8').includes('share-image-btn'), `${file}: story button leaked to festival page`);
-console.log('✅ generated article/festival markup');
+const entityKinds = [['festivals', 'festival'], ['artists', 'artist'], ['venues', 'venue']];
+const entityCounts = {};
+const entitySmokeFiles = {};
+for (const [directory, kind] of entityKinds) {
+  for (const lang of ['', 'en/']) {
+    const dir = path.join(lp, lang, directory);
+    let withImage = 0, withButton = 0;
+    for (const name of fs.readdirSync(dir).filter((file) => file.endsWith('.html')).sort()) {
+      const file = path.join(dir, name), html = fs.readFileSync(file, 'utf8');
+      const localImage = /<meta property="og:image" content="https:\/\/techno-japan\.media\/(?!images\/og-default\.png)[^"]+"/.test(html);
+      const match = html.match(/<button class="share-btn share-image-btn"[^>]*>/);
+      if (localImage) withImage++;
+      if (match) {
+        withButton++;
+        assert(localImage, `${file}: share button has no site-local image`);
+        assert.equal(match[0].match(/data-share-kind="([^"]+)"/)?.[1], kind, `${file}: wrong share kind`);
+        for (const attr of ['data-share-title','data-share-image','data-share-url','data-share-category']) assert(/="[^"]+"/.test(match[0].match(new RegExp(`${attr}="[^"]*"`))?.[0] || ''), `${file}: empty ${attr}`);
+        if (kind === 'festival') {
+          const date = match[0].match(/data-share-date="([^"]*)"/)?.[1] || '';
+          assert(!/^\d{4}-\d{2}-\d{2}$/.test(date), `${file}: festival share date is still ISO`);
+        }
+      }
+      if (!lang && match && !entitySmokeFiles[kind]) entitySmokeFiles[kind] = name;
+      assert.equal(Boolean(match), localImage, `${file}: image/button mismatch`);
+    }
+    entityCounts[`${kind}-${lang || 'ja'}`] = withButton;
+    console.log(`✅ ${lang || 'ja'} ${kind}: ${withButton}/${withImage} share buttons`);
+  }
+}
+console.log('✅ generated article/entity markup', entityCounts);
+for (const [, kind] of entityKinds) assert(entitySmokeFiles[kind], `no ${kind} share-image-btn found for browser smoke`);
 
 const mime = {'.html':'text/html;charset=utf-8','.js':'text/javascript;charset=utf-8','.css':'text/css;charset=utf-8','.webp':'image/webp','.png':'image/png','.woff2':'font/woff2'};
 let server, chrome, profile, ws, sequence = 0; const pending = new Map();
@@ -50,16 +81,24 @@ async function browserCheck() {
   if (!target) throw new Error('Chrome DevTools のページを取得できませんでした');
   ws = new WebSocket(target.webSocketDebuggerUrl); await new Promise((resolve, reject) => { ws.onopen = resolve; ws.onerror = reject; }); ws.onmessage = (event) => { const msg = JSON.parse(event.data); if (msg.id && pending.has(msg.id)) { pending.get(msg.id)(msg); pending.delete(msg.id); } };
   await send('Page.enable');
-  for (const lang of ['', 'en/']) {
-    await send('Page.navigate', {url:`http://127.0.0.1:${server.address().port}/${lang}articles/rural-2027-lineup.html`}); await sleep(1800);
-    const initial = await evaluate(`performance.getEntriesByType('resource').map(e=>e.name).filter(n=>n.includes('share-card.js')||n.includes('share-sheet.js'))`); assert.deepEqual(initial, [], `${lang || 'ja'} share modules loaded during initial display`);
+  async function smokePage(url, label, expectedKind, sampleName = '', keepOpen = false) {
+    await send('Page.navigate', {url}); await sleep(1800);
+    const initial = await evaluate(`performance.getEntriesByType('resource').map(e=>e.name).filter(n=>n.includes('share-card.js')||n.includes('share-sheet.js'))`); assert.deepEqual(initial, [], `${label} share modules loaded during initial display`);
     await evaluate(`document.querySelector('.share-image-btn').click()`); await sleep(1200);
-    const state = await evaluate(`({open:document.querySelector('dialog')?.open,width:document.querySelector('.tj-share-preview')?.width,height:document.querySelector('.tj-share-preview')?.height, dark:(()=>{const c=document.querySelector('.tj-share-preview'),x=c.getContext('2d').getImageData(540,960,1,1).data;return x[0]+x[1]+x[2]})()})`);
-    assert.equal(state.open, true); assert.deepEqual([state.width,state.height],[1080,1920]); assert(state.dark > 0, 'preview center is black');
-    assert.deepEqual(await evaluate(`Array.from(document.querySelectorAll('.tj-share-bg')).map(button => [button.dataset.bg, button.getAttribute('aria-label')])`), [['hp', lang ? 'Background: Website texture' : '背景: サイトの質感'], ['hpglow', lang ? 'Background: Red glow' : '背景: 赤い光'], ['blur', lang ? 'Background: Photo' : '背景: 写真']]);
-    for (const bg of ['hp','hpglow','blur']) { await evaluate(`document.querySelector('[data-bg="${bg}"]').click()`); await sleep(500); if (sampleDir) { const image = await evaluate(`document.querySelector('.tj-share-preview').toDataURL('image/jpeg',.92)`); fs.mkdirSync(sampleDir,{recursive:true}); fs.writeFileSync(path.join(sampleDir,`rural-2027-lineup-${lang ? 'en' : 'ja'}-story-${bg}.jpg`),Buffer.from(image.split(',')[1],'base64')); } }
+    const state = await evaluate(`({open:document.querySelector('dialog')?.open,width:document.querySelector('.tj-share-preview')?.width,height:document.querySelector('.tj-share-preview')?.height,datasetKind:document.querySelector('.share-image-btn')?.dataset.shareKind,dark:(()=>{const c=document.querySelector('.tj-share-preview'),x=c.getContext('2d').getImageData(540,960,1,1).data;return x[0]+x[1]+x[2]})()})`);
+    assert.equal(state.open, true); assert.deepEqual([state.width,state.height],[1080,1920]); assert(state.dark > 0, 'preview center is black'); assert.equal(state.datasetKind, expectedKind);
+    if (sampleName && sampleDir) { await evaluate(`document.querySelector('[data-bg="hp"]').click()`); await sleep(1500); const image = await evaluate(`document.querySelector('.tj-share-preview').toDataURL('image/jpeg',.92)`); fs.mkdirSync(sampleDir,{recursive:true}); fs.writeFileSync(path.join(sampleDir, sampleName),Buffer.from(image.split(',')[1],'base64')); }
+    if (keepOpen) return;
     assert.equal(await evaluate(`document.querySelector('dialog')?.open`), true); await send('Input.dispatchKeyEvent',{type:'keyDown',key:'Escape',code:'Escape',windowsVirtualKeyCode:27,nativeVirtualKeyCode:27}); await send('Input.dispatchKeyEvent',{type:'keyUp',key:'Escape',code:'Escape',windowsVirtualKeyCode:27,nativeVirtualKeyCode:27}); await sleep(300); assert.equal(await evaluate(`document.querySelector('dialog')?.open || false`), false);
   }
+  for (const lang of ['', 'en/']) {
+    await smokePage(`http://127.0.0.1:${server.address().port}/${lang}articles/rural-2027-lineup.html`, `${lang || 'ja'} article`, 'article', '', true);
+    assert.deepEqual(await evaluate(`Array.from(document.querySelectorAll('.tj-share-bg')).map(button => [button.dataset.bg, button.getAttribute('aria-label')])`), [['hp', lang ? 'Background: Website texture' : '背景: サイトの質感'], ['hpglow', lang ? 'Background: Red glow' : '背景: 赤い光'], ['blur', lang ? 'Background: Photo' : '背景: 写真']]);
+    for (const bg of ['hp','hpglow','blur']) { await evaluate(`document.querySelector('[data-bg="${bg}"]').click()`); await sleep(500); if (sampleDir) { const image = await evaluate(`document.querySelector('.tj-share-preview').toDataURL('image/jpeg',.92)`); fs.mkdirSync(sampleDir,{recursive:true}); fs.writeFileSync(path.join(sampleDir,`rural-2027-lineup-${lang ? 'en' : 'ja'}-story-${bg}.jpg`),Buffer.from(image.split(',')[1],'base64')); } }
+    await evaluate(`document.querySelector('dialog')?.close()`);
+  }
+  for (const [, kind] of entityKinds) { const file = entitySmokeFiles[kind]; const id = path.basename(file, '.html'); await smokePage(`http://127.0.0.1:${server.address().port}/${kind === 'festival' ? 'festivals' : `${kind}s`}/${file}`, `${kind} ${file}`, kind, `${kind}-${id}-ja-story-hp.jpg`); }
+  console.log('✅ entity story-card browser smoke (festival/artist/venue)');
   console.log('✅ article story-card browser smoke (JA/EN)');
 }
 try { await browserCheck(); } finally { try { ws?.close(); } catch {} try { chrome?.kill(); } catch {} try { server?.close(); } catch {} try { if (profile) fs.rmSync(profile, {recursive:true, force:true}); } catch {} }

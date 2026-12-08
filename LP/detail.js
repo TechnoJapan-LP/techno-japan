@@ -38,8 +38,8 @@
           if (!document.querySelector('link[data-share-sheet-css]')) {
             var css = document.createElement('link'); css.rel = 'stylesheet'; css.href = '/share-sheet.css?v=2'; css.dataset.shareSheetCss = 'true'; document.head.appendChild(css);
           }
-          var module = await import('/share-sheet.js?v=3');
-          module.openShareSheet({ title: button.dataset.shareTitle, excerpt: button.dataset.shareExcerpt, category: button.dataset.shareCategory, date: button.dataset.shareDate, image: button.dataset.shareImage, url: button.dataset.shareUrl, lang: document.documentElement.lang === 'en' ? 'en' : 'ja' });
+          var module = await import('/share-sheet.js?v=4');
+          module.openShareSheet({ title: button.dataset.shareTitle, excerpt: button.dataset.shareExcerpt, category: button.dataset.shareCategory, date: button.dataset.shareDate, image: button.dataset.shareImage, url: button.dataset.shareUrl, kind: button.dataset.shareKind || 'article', lang: document.documentElement.lang === 'en' ? 'en' : 'ja' });
         } catch (error) { console.error('share image failed', error); } finally { button.disabled = false; }
       });
     });

@@ -63,7 +63,7 @@ const DATA_PATH = path.join(LP_DIR, 'data.js');
    次に共通ルールを触ったときは 226ページに新CSSが届かない。
    呼び出し側で上書きできる引数にしておくと同じことが起きるので定数にする。
    CSS を変更したら、ここを上げて全詳細ページを再生成する。AUDIT §9-44。 */
-const DETAIL_CSS_VERSION = 102;
+const DETAIL_CSS_VERSION = 103;
 
 /* 記事ページの演出アセット。**べた書きしないこと。**
 
@@ -82,7 +82,7 @@ const ARTICLE_FX_CSS_VERSION = 25;
    （変更しても次のビルドで戻り、直したつもりが直らない）。 */
 const COMMON_JS_VERSION = 24;   // 2026-12-08 story image loader
 const COMMON_CSS_VERSION = 62;   // 2026-11-19 move shared font faces to common.css
-const DETAIL_JS_VERSION = 3;     // 2026-12-08 story image loader
+const DETAIL_JS_VERSION = 4;     // 2026-12-08 entity story images
 const DATA_HUB_VERSION = 11;
 const SEARCH_JS_VERSION = 11;
 const LANG_TOGGLE_VERSION = 4;
@@ -2605,7 +2605,7 @@ function festivalShareButtons(name, canonical, lang, storyData = null) {
   const label = lang === 'en' ? 'Share' : '共有';
   const localImage = storyData?.image && !/^https?:\/\//i.test(String(storyData.image)) ? `/${String(storyData.image).replace(/^\/+/, '')}` : '';
   const storyButton = storyData && localImage
-    ? `<button class="share-btn share-image-btn" type="button" data-share-title="${esc(name)}" data-share-excerpt="${esc(storyData.excerpt || '')}" data-share-category="${esc(storyData.category || 'NEWS')}" data-share-date="${esc(storyData.date || '')}" data-share-image="${esc(localImage)}" data-share-url="${esc(canonical)}" aria-label="${lang === 'en' ? 'Create share image' : 'シェア画像を作る'}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"></rect><circle cx="9" cy="9" r="1.5"></circle><path d="m6 17 4-4 3 3 2-2 3 3"></path></svg></button>` : '';
+    ? `<button class="share-btn share-image-btn" type="button" data-share-title="${esc(name)}" data-share-excerpt="${esc(storyData.excerpt || '')}" data-share-category="${esc(storyData.category || 'NEWS')}" data-share-date="${esc(storyData.date || '')}" data-share-kind="${esc(storyData.kind || 'article')}" data-share-image="${esc(localImage)}" data-share-url="${esc(canonical)}" aria-label="${lang === 'en' ? 'Create share image' : 'シェア画像を作る'}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"></rect><circle cx="9" cy="9" r="1.5"></circle><path d="m6 17 4-4 3 3 2-2 3 3"></path></svg></button>` : '';
   return `<div class="share-buttons">
       <span class="share-buttons-label">SHARE</span>
       <a class="share-btn" href="https://twitter.com/intent/tweet?text=${title}&url=${url}" target="_blank" rel="noopener" aria-label="${label}: X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg></a>
@@ -2655,6 +2655,16 @@ function festivalShortDateText(edition, lang = 'ja') {
   const [, endMonth, endDay] = end.split('-').map(Number);
   if (startMonth === endMonth) return `${formatMonth(startMonth)}.${startDay}–${endDay}`;
   return `${formatMonth(startMonth)}.${startDay}–${formatMonth(endMonth)}.${endDay}`;
+}
+
+function storyEditionDateText(edition) {
+  const start = String(edition?.DATE_START || '');
+  const end = String(edition?.DATE_END || '');
+  if (!ISO_DATE.test(start)) return '';
+  const [sy, sm, sd] = start.split('-');
+  if (!ISO_DATE.test(end) || end === start) return `${sy}.${sm}.${sd}`;
+  const [ey, em, ed] = end.split('-');
+  return sy === ey ? `${sy}.${sm}.${sd} – ${em}.${ed}` : `${sy}.${sm}.${sd} – ${ey}.${em}.${ed}`;
 }
 
 function festivalPageV2Body({ f, editions, lineupsByEdition, artistsById, allArtistsById, lang, name, canonical, summary, faqItems, relatedHtml, relatedArticles, lineupEdition, ended, endedNotice, allFestivals, editionsByFestival, modified }) {
@@ -2710,7 +2720,8 @@ function festivalPageV2Body({ f, editions, lineupsByEdition, artistsById, allArt
   const pastLineupGroups = festivalLineupGroupsHtml(pastEditions, lineupsByEdition, artistsById, allArtistsById, lang);
   const historyHtml = festivalEditionsTimelineHtml(editions, lang);
   const faqDetailsHtml = festivalFaqDetailsHtml(faqItems, lang);
-  const shareHtml = `<section class="festival-share-section">${festivalShareButtons(name, canonical, lang)}</section>`;
+  const shareExcerpt = location || truncate(stripTags(lang === 'en' ? (f.desc_en || f.desc) : (f.desc || f.desc_en)), 80);
+  const shareHtml = `<section class="festival-share-section">${festivalShareButtons(name, canonical, lang, { kind: 'festival', category: 'FESTIVAL', date: storyEditionDateText(currentEdition), excerpt: shareExcerpt, image: f.image || f.flyer })}</section>`;
   const hasDescription = !!String(f.desc || f.desc_en || '').trim();
   const description = hasDescription ? bilingualBody(f.desc, f.desc_en, lang, 'festival-description-inline') : '';
   const overviewDescription = description || (summary ? `<p class="festival-summary">${esc(summary)}</p>` : '');
@@ -3285,6 +3296,12 @@ function artistPage(a, artistsById, lang = 'ja', artistAppearances = new Map(), 
   const sectionsHtml = appearancesHtml || homeVenuesHtml || relatedHtml || articlesHtml || faqHtml
     ? `\n    ${appearancesHtml}${homeVenuesHtml}${relatedHtml}${articlesHtml}${faqHtml}`
     : '';
+  const artistShareDate = [localizedCity, localizedCountry].filter(Boolean).join(', ');
+  const artistNextDate = nearest ? storyEditionDateText(nearest.edition) : '';
+  const artistShareExcerpt = nearest
+    ? `NEXT: ${nearestName}${artistNextDate ? (lang === 'en' ? ` (${artistNextDate})` : `（${artistNextDate}）`) : ''}`
+    : genreLine;
+  const artistShareHtml = `<section class="detail-share-section">${festivalShareButtons(name, canonical, lang, { kind: 'artist', category: 'ARTIST', date: artistShareDate, excerpt: artistShareExcerpt, image: a.image })}</section>`;
 
   const body = `<article class="detail-page artist-detail artist-detail-v2">
   <div class="wrap artist-detail-wrap">
@@ -3297,6 +3314,7 @@ function artistPage(a, artistsById, lang = 'ja', artistAppearances = new Map(), 
         ${factsHtml}
       </div>
     </section>${sectionsHtml}
+    ${artistShareHtml}
     ${updatedLabel(modified, lang)}
     <div class="article-footer artist-footer"><a class="article-back" href="${hubHref}" data-artist-hub-back="${hubHref}"><span class="arrow"></span> ALL ARTISTS</a></div>
   </div>
@@ -3708,6 +3726,7 @@ function venuePage(v, lang = 'ja', allFestivals = [], editionsByFestival = new M
     ${venueArtistsHtml}
     ${storiesHtml}
     ${faqItems.length ? `\n    <section class="venue-faq">${festivalFaqDetailsHtml(faqItems, lang, true)}</section>` : ''}
+    <section class="detail-share-section">${festivalShareButtons(name, canonical, lang, { kind: 'venue', category: typeUpper || 'VENUE', date: areaCity === '—' ? '' : areaCity, excerpt: truncate(stripTags(bodyDesc), 90), image: v.image })}</section>
     ${updatedLabel(modified, lang)}
     <div class="article-footer venue-footer"><a class="article-back" href="${hubHref}" data-venue-hub-back="${hubHref}" style="margin:0"><span class="arrow"></span> ALL VENUES</a></div>
   </div>
