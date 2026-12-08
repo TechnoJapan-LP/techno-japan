@@ -1011,9 +1011,45 @@
     "hash": "1bc528c80b9f4c082b141b6fcf044ab5bfc67f15e31102d7875d672ab1137c83",
     "date": "2026-10-29"
   },
+  "venue:88block": {
+    "hash": "6e6b03f66276c9957c1e4225c92750061c26b20ff8e7dc7d110430ec355d31fa",
+    "date": "2026-12-09"
+  },
+  "venue:about": {
+    "hash": "98387877fc21fcddc5db1ad1277121268a5edd6ad18eb00812ea8c7bdf52bb30",
+    "date": "2026-12-09"
+  },
+  "venue:aoyama-hachi": {
+    "hash": "4bbec9c0acc0dc7cdeb78e5b9436b121c0ffd72c8a6b2ab0f735b67dc213e19c",
+    "date": "2026-12-09"
+  },
+  "venue:aoyama-tunnel": {
+    "hash": "c6328da193c73012602ffaf4d2dcb0281fddd19304dd06e3a8ecd62ac2ec9523",
+    "date": "2026-12-09"
+  },
+  "venue:area51-osaka": {
+    "hash": "4ece0394ba4b383fa9ac2cd436f331375f7f66da499c1a2f0950065ca11af081",
+    "date": "2026-12-09"
+  },
+  "venue:bar-boson": {
+    "hash": "0a98287cdaaacceb206088e7d15fd383ad4166d46806c152186121068141ee04",
+    "date": "2026-12-09"
+  },
+  "venue:bar-inc": {
+    "hash": "d9550c37417cedc529e34f2495abc63ccfa437c9a61aba3d1ed8862fbbfa096c",
+    "date": "2026-12-09"
+  },
   "venue:bonobo": {
     "hash": "3c562a126c89fca3c19fb4eb51346f8bfd272062826701145d4572ea7d3ffca2",
     "date": "2026-12-07"
+  },
+  "venue:buddha": {
+    "hash": "c99e793b823a8635b2eee9a2bd33389b2a684fec6ae0661745fb8e5277ac0d11",
+    "date": "2026-12-09"
+  },
+  "venue:cavalier": {
+    "hash": "3532af16d95aaedef1ca3f27f074688abc2f3ce5017e8f40efb22dcafdbae12a",
+    "date": "2026-12-09"
   },
   "venue:circus-osaka": {
     "hash": "0ad24a06789bb3397e1d140b581a77029d2d71c1f814b3c0a48d0d3acaee3d8c",
@@ -1031,6 +1067,14 @@
     "hash": "862143451c98a220db2746260ffbafd7db763a4b506cafe97ff4617dd59d09d0",
     "date": "2026-12-07"
   },
+  "venue:club-o-utopos": {
+    "hash": "1871740a7f5d5b12a9c88e42522f7c4dc4991c2b0ec61c30d55ac27fe801d62a",
+    "date": "2026-12-09"
+  },
+  "venue:club-red": {
+    "hash": "7c5066f12bf8bbec2f9364388b736929b402fbe85766bc0921947780035f870c",
+    "date": "2026-12-09"
+  },
   "venue:clubasia": {
     "hash": "9b05eb9086a2935b40a3af521b950f186ff475ad1fb6e07e23b84ccc61cdf6b2",
     "date": "2026-12-07"
@@ -1038,6 +1082,26 @@
   "venue:compufunk": {
     "hash": "e44b93caa5bcc299b930e38efa8ffe9c3210f0d8efd478f447bcdaf08981fe16",
     "date": "2026-12-07"
+  },
+  "venue:counter-club": {
+    "hash": "fb9d906d91673f951d816a0bb7f7dc6209a6c8b71fde3a6ba7199f3e8f7be636",
+    "date": "2026-12-09"
+  },
+  "venue:cube": {
+    "hash": "1d3ddb569f7432e920c7eae66d14b3ef1421c5c1109b7f4ccc7f4fa34d62273a",
+    "date": "2026-12-09"
+  },
+  "venue:daphnia": {
+    "hash": "0b6ca44101ca4fef7068748052a36ad879e95be89b11c65b17027e000c601380",
+    "date": "2026-12-09"
+  },
+  "venue:debris-daikanyama": {
+    "hash": "193b137f0d1237c9624a99e78d9cf09034c15449bab12e6a2fde62368ab681bc",
+    "date": "2026-12-09"
+  },
+  "venue:dj-bar-steam": {
+    "hash": "b76e2b8fe6c3cbecde9fd8db61923503fb32a4d49e30dd8d134385f50e3d1c60",
+    "date": "2026-12-09"
   },
   "venue:forestlimit": {
     "hash": "b5d2223e853c5ac95b603979714baf793bfc179254984aedaf6c085902ffca4f",
