@@ -17858,3 +17858,50 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 ### 次の担当への注意・判断待ち
 - localhost bind可能な環境で `node scripts/check_article_share_card.mjs` を実行すること。CMS変更を含むため、公開前は `bash scripts/preflight.sh` を全件成功させ、実ブラウザ確認結果を追記すること。
 - 追記（Claude）: 2026-12-08 ユーザーが iPhone 実機で「シェア画像 → Instagram ストーリーズ → リンクスタンプ」まで成功を確認。指摘は「リンクコピーの合図が無い」のみ → 本変更で対応。headless（390×844/dpr3）で、会場ページの SHARE コピー: チェックマーク＋赤枠＋「コピーしました」、シートのコピー: 「✓ コピーしました」赤枠を目視。`check_article_share_card.mjs` 全件成功（記事 JA/EN の SHARE 欄コピー・シートのコピー・画像をシェア時の「✓ リンクはコピー済み」持続を含む）。実機での見え方は未確認。
+
+## 2026-12-09 / Codex / CMS VENUE プレビューを最新会場ページ構造へ同期（未コミット）
+
+### 実施
+- `LP/cms.js` の `renderVenueTemplatePreview_()` を更新し、JA の地名変換、gallery の single / spread 再生成、長い会場名クラス、かな・説明・リンク行の生成、Google Maps の座標優先リンク、Facts / Features / GOOD TO KNOW の再生成、借用テンプレートの residents / 最終更新日除去を本番生成規則へ同期。
+- `PLACE_JA`、`VENUE_PRACTICAL_FEATURES`、`VENUE_FEATURE_LABELS` の CMS 側コピーと一致検査を追加。ジャンル / Features チップ操作後のプレビュー再描画も追加。
+- `LP/cms.html` の `cms.js` 版数を `v=246` に更新。
+
+### コミット
+- 未コミット・未 push（ユーザー指定どおり）。
+
+### 検証
+- `node --check LP/cms.js`: 成功。
+- `node scripts/check_cms_detail_preview.mjs`: 成功。
+- `python3 scripts/check_asset_versions.py --no-diff`: 成功。
+- `git diff --check`: 成功。
+- 実ブラウザ確認: Claude が実施予定。
+- `bash scripts/preflight.sh`: 未実施（ユーザー指定どおり）。
+
+### 変更したパターン
+- 借用 venue の除去対象: `.venue-artists` / `.detail-last-updated` を追加。
+- 会場プレビューの地名、gallery、タイトルクラス、かな・説明・リンク、Facts / Features / GOOD TO KNOW、Instagram 表示、Google Maps リンク。
+- `v-genre` / `v-features` / `f-genre` チップクリック後の再描画。
+
+### 未確認の類似パターン
+- 実ブラウザでの CMS 入力→プレビュー→再表示、PC / モバイル表示、DRAFT 借用テンプレートと同一会場テンプレートの操作: Claude が実施予定。
+- `v-gallery-2/3` のパス・URL入力、画像表示、リンク遷移: Claude が実施予定。
+- 確認済み・0件（今回の対象外の FESTIVAL プレビュー変更）。
+
+### 次の担当への注意・判断待ち
+- CMS は `?cb=<乱数>` 付きで開き、必要なら Cmd+Shift+R で `cms.js?v=246` を強制再読込すること。
+- 実ブラウザ確認と full preflight が完了するまで公開済みとして扱わないこと。今回、commit / push / Publish / 本番データ書き込みは行っていない。
+
+### 追加修正（レビュー対応）
+- kana を挿入したノードから description / links を順番に挿入するよう修正し、本番と同じ `title → kana → description → links` を保証。
+- CMS に英語欄がない venue では、現在の `v-id` と一致する `editState.venue.desc_en` のみを説明文の英語フォールバックに使用。別会場・新規作成の値は混ぜない。
+- 回帰検査に挿入順と `editState.venue.desc_en` フォールバックのソース検査を追加。
+- 追加検証: `node --check LP/cms.js`、`node scripts/check_cms_detail_preview.mjs`、`git diff --check` は修正後に成功。
+- 未確認の類似パターン: フェスの `f-descEn` も CMS 入力欄がない場合の英語プレビュー反映は今回変更対象外。
+
+### Claude による検証（2026-12-09）
+- `bash scripts/preflight.sh`（省略なし）: ✅ 全104件 成功。
+- 実ブラウザ: 本番 CMS `https://techno-japan.media/cms.html?cb=73914`（PC 幅 1255px、ログイン済み）に、新しい `renderVenueTemplatePreview_` 一式をメモリ上だけで読み込んで確認（保存・Publish・本番データ書き込みなし）。
+  - 公開済み会場22件すべてで、フォームに読み込んだ値から作ったプレビューの パンくず／ギャラリー／meta／タイトル／かな／説明／リンク／Facts が、本番の会場ページと HTML 一致（画像の srcset 等の属性は除外して比較）。都市を書き換えると差が出ることも確認（検査が差を検出できる）。
+  - 修正前の実測: DRAFT「about」は WOMB を借り、WOMB の RESIDENTS（Risa Taniguchi）と最終更新日が表示されていた。修正後は除去され、注記が出る。
+  - about＋追加写真2枚（URL欄に仮入力）＋Features 3件: 3枚並び、title→kana→description→links の順、JA/EN 切替、Features と GOOD TO KNOW を確認。スマホ幅表示も目視。仮入力は保存せず破棄。
+- 未確認: チップ（ジャンル・Features）クリックでの自動再描画は、本番 CMS に新 cms.js が載っていないため実画面では未確認（ソースの検査のみ）。公開後に CMS で確認する。Publish pipeline の実行は未実施（今回は Publish 経路のコードは触っていないが、AGENTS.md の規定上 cms.js 変更のため公開時に実施）。

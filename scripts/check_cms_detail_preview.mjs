@@ -9,6 +9,20 @@ const festival = fs.readFileSync('LP/festivals/rainbow-disco-club.html', 'utf8')
 const venue = fs.readFileSync('LP/venues/womb.html', 'utf8');
 const failures = [];
 const need = (text, needle, label) => { if (!text.includes(needle)) failures.push(`${label}: ${needle}`); };
+function objectPairs(source, name) {
+  const match = source.match(new RegExp(`(?:const|let)\\s+${name}\\s*=\\s*\\{([\\s\\S]*?)\\s*\\};`));
+  if (!match) return null;
+  const pairs = new Map();
+  const pairRe = /(?:'([^']+)'|([A-Za-z][\w-]*))\s*:\s*'([^']*)'/g;
+  for (const item of match[1].matchAll(pairRe)) pairs.set(item[1] || item[2], item[3]);
+  return pairs;
+}
+function compareTables(buildName, cmsName, label) {
+  const expected = objectPairs(build, buildName), actual = objectPairs(cms, cmsName);
+  if (!expected || !actual || expected.size !== actual.size || [...expected].some(([key, value]) => actual.get(key) !== value)) {
+    failures.push(`${label} が build-detail-pages.mjs と一致しない`);
+  }
+}
 
 for (const [label, needle] of [
   ['FESTIVAL の no-store 取得', "fetch(`/${prefix}/${encodeURIComponent(id)}.html`,{cache:'no-store'})"],
@@ -39,9 +53,15 @@ for (const token of ['venue-gallery','venue-head-meta','venue-title','venue-desc
 }
 if (!/festival-tab-panel:not\(\.festival-overview-panel\)/.test(cms)) failures.push('借用 festival の動的セクション除去がない');
 if (!cms.includes("label==='Lineup' || label==='Editions'")) failures.push('借用 festival の Lineup / Editions fact 除去がない');
-if (!/\.venue-events,\.venue-nearby,\.venue-stories,\.venue-faq/.test(cms)) failures.push('借用 venue の関連セクション除去がない');
-if (!cms.includes("gallery.classList.contains('venue-gallery-single')")) failures.push('venue-gallery 自身の single 判定がない');
-if (!cms.includes('const chargeValue=detailPreviewValue_(\'v-charge\')') || !cms.includes('chargeFact.className=\'fact venue-fact\'')) failures.push('Charge 行の生成・再描画がない');
+if (!/\.venue-events,\.venue-nearby,\.venue-artists,\.venue-stories,\.venue-faq,\.detail-last-updated/.test(cms)) failures.push('借用 venue の関連セクション除去がない');
+if (!cms.includes("venue-gallery venue-gallery-single") || !cms.includes("venue-gallery venue-gallery-spread")) failures.push('venue-gallery の single / spread 再生成がない');
+if (!cms.includes("const charge=detailPreviewValue_('v-charge')") || !cms.includes('const factsHtml=')) failures.push('Charge 行を含む Facts の再生成がない');
+for (const token of ['venue-gallery-spread','venue-gallery-small','venue-fact-link','venue-good-to-know','venue-feature-list','venue-title-long']) if (!cms.includes(token)) failures.push(`CMS プレビューに ${token} の生成がない`);
+if (!cms.includes('let anchor=titleNode;') || !cms.includes('anchor=kanaNode;')) failures.push('venue の kana → description → links 挿入順が明示されていない');
+if (!cms.includes("const venueEditState=editState?.venue") || !cms.includes("String(venueEditState.id||'')===detailPreviewValue_('v-id')") || !cms.includes("detailPreviewValue_('v-descEn')||storedDescEn")) failures.push('venue の一致する editState から desc_en を使うフォールバックがない');
+compareTables('PLACE_JA', 'CMS_PLACE_JA', 'VENUE 地名表');
+compareTables('VENUE_PRACTICAL_FEATURES', 'CMS_VENUE_PRACTICAL_FEATURES', 'VENUE practical feature 表');
+compareTables('VENUE_FEATURE_LABELS', 'CMS_VENUE_FEATURE_LABELS', 'VENUE feature label 表');
 if (!cms.includes("kind==='artist'?'ARTIST PREVIEW'")) failures.push('ARTIST PREVIEW への toolbar 復帰がない');
 if (!cms.includes('festival-preview-template-note') || !cms.includes('venue-preview-template-note')) failures.push('借用テンプレートの注記がない');
 if (/gtag|googletagmanager|serviceWorker|navigator\.serviceWorker/.test(cms.match(/function prepareDetailPreviewDocument_\([\s\S]*?\n}/)?.[0] || '')) failures.push('プレビュー用 document に計測または Service Worker が残っている');
