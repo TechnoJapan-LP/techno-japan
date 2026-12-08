@@ -5,8 +5,8 @@
     <link>https://techno-japan.media</link>
     <description>Japan&apos;s underground techno and house music media platform.</description>
     <language>ja-JP</language>
-    <lastBuildDate>Sun, 06 Dec 2026 13:32:43 +0900</lastBuildDate>
-    <!-- items-hash: 9a9fef53a8fb05638572dfbf64cf8b877ae64172f71692d3b44a70238ad5fd6c -->
+    <lastBuildDate>Tue, 08 Dec 2026 12:25:26 +0900</lastBuildDate>
+    <!-- items-hash: 2824ecf7aeb77af85f73c6774017eedeb3113dca3244debc3442f63152f68af3 -->
     <atom:link href="https://techno-japan.media/rss.xml" rel="self" type="application/rss+xml"/>
     <item>
       <title>TAKARAJIMA</title>
@@ -414,6 +414,14 @@
       <guid isPermaLink="true">https://techno-japan.media/articles/rural-2027-lineup.html</guid>
       <pubDate>Sat, 05 Dec 2026 12:00:00 +0900</pubDate>
       <category>NEWS</category>
+      <description></description>
+    </item>
+    <item>
+      <title>THE VAULT × DENKI BODHISATTVA | 台中の銀行地下金庫で、7.5時間のクリスマス・ホラー</title>
+      <link>https://techno-japan.media/articles/the-vault-denki-bodhisattva-2026-info.html</link>
+      <guid isPermaLink="true">https://techno-japan.media/articles/the-vault-denki-bodhisattva-2026-info.html</guid>
+      <pubDate>Tue, 08 Dec 2026 12:00:00 +0900</pubDate>
+      <category>FESTIVAL&amp;RAVE</category>
       <description></description>
     </item>
   </channel>
