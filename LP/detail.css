@@ -591,10 +591,32 @@ a.lineup-item:hover { border-color: var(--accent); color: var(--accent); opacity
   stroke-width: 1.5;
 }
 .article-share .share-image-btn svg { stroke: currentColor; stroke-width: 1.5; fill: none; }
-.article-share .share-btn.copied {
-  background: var(--white-a08);
+.article-share .share-copy-btn.copied,
+.festival-design-v2 .share-copy-btn.copied,
+.detail-share-section .share-copy-btn.copied {
+  border-color: var(--accent, #f04b45);
+  color: var(--accent, #f04b45);
+  background: transparent;
   opacity: 1;
 }
+.article-share .share-copy-btn,
+.festival-design-v2 .share-copy-btn,
+.detail-share-section .share-copy-btn { position: relative; overflow: visible; }
+.share-copy-status {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 5px);
+  max-width: min(120px, calc(100vw - 24px));
+  padding: 3px 6px;
+  color: var(--text, #f0ede8);
+  font-family: var(--font-mono, monospace);
+  font-size: 9px;
+  line-height: 1.2;
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translateX(-50%);
+}
+.share-copy-status:empty { display: none; }
 .article-share {
   margin: 40px 0 0;
 }

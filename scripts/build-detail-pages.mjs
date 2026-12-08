@@ -64,7 +64,7 @@ const DATA_PATH = path.join(LP_DIR, 'data.js');
    次に共通ルールを触ったときは 226ページに新CSSが届かない。
    呼び出し側で上書きできる引数にしておくと同じことが起きるので定数にする。
    CSS を変更したら、ここを上げて全詳細ページを再生成する。AUDIT §9-44。 */
-const DETAIL_CSS_VERSION = 103;
+const DETAIL_CSS_VERSION = 104;
 
 /* 記事ページの演出アセット。**べた書きしないこと。**
 
@@ -83,7 +83,7 @@ const ARTICLE_FX_CSS_VERSION = 25;
    （変更しても次のビルドで戻り、直したつもりが直らない）。 */
 const COMMON_JS_VERSION = 24;   // 2026-12-08 story image loader
 const COMMON_CSS_VERSION = 62;   // 2026-11-19 move shared font faces to common.css
-const DETAIL_JS_VERSION = 4;     // 2026-12-08 entity story images
+const DETAIL_JS_VERSION = 5;     // 2026-12-08 copy feedback
 const DATA_HUB_VERSION = 11;
 const SEARCH_JS_VERSION = 11;
 const LANG_TOGGLE_VERSION = 4;

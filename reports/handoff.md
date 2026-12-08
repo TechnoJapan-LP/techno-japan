@@ -17827,3 +17827,34 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 
 ### 次の担当への注意・判断待ち
 - 外部画像取得可能な環境で `bash scripts/preflight.sh` を再実行すること。pushはその全件成功後に行う。
+
+## 2026-12-08 リンクコピー完了表示
+
+### 実施
+- シェア画像シートの通常コピー／自動コピー成功表示、失敗時の再試行表示、`aria-live` を実装。
+- 記事・フェス・アーティスト・会場の詳細ページ共通コピーアイコンに、チェックアイコン、赤い成功状態、言語別ラベル、失敗ラベルを実装。
+- `scripts/check_article_share_card.mjs` にシートと記事／フェスを含む詳細ページの成功状態検査を追加。
+- detail.js/detail.css/share-sheet.js/share-sheet.css の版数を更新し、詳細ページを再生成。
+
+### コミット
+- 未コミット（ユーザー指示によりgit操作なし）。
+
+### 検証
+- `node --check LP/detail.js`、`node --check LP/share-sheet.js`、`node --check LP/cms.js`、`node --check scripts/check_article_share_card.mjs`: 成功。
+- `node scripts/check_article_share_card.mjs --helpers-only`: 成功。
+- `python3 scripts/check_asset_versions.py --no-diff`: 成功。
+- 詳細ページ生成: 633ページ対象、614ページ更新。detail.css/detail.js はともに v104/v5 で整合。
+- 実ブラウザ検査は未実施（localhost bind不可のため、追加したブラウザ検査はユーザー実行待ち）。
+
+### 変更したパターン
+- `.tj-share-copy` の通常コピー成功（2秒）／画像シェア自動コピー成功（シートを閉じるまで）／失敗時再試行。
+- `.share-copy-btn` の成功チェックアイコン、1.8秒復元、成功・失敗ラベル、3種類の詳細ページレイアウトへの共通CSS。
+- `DETAIL_JS_VERSION=5`、`DETAIL_CSS_VERSION=104`、share-sheet CSS/JS v3/v5、cms.js v245。
+
+### 未確認の類似パターン
+- 実機または実ブラウザでの390px幅端部表示、iOS共有シートから戻った後の永続表示、コピー拒否時の表示: 未確認。
+- `scripts/check_article_share_card.mjs` のブラウザ部（シートの成功表示、記事／フェスの `.copied` とラベル）: 未実行。
+
+### 次の担当への注意・判断待ち
+- localhost bind可能な環境で `node scripts/check_article_share_card.mjs` を実行すること。CMS変更を含むため、公開前は `bash scripts/preflight.sh` を全件成功させ、実ブラウザ確認結果を追記すること。
+- 追記（Claude）: 2026-12-08 ユーザーが iPhone 実機で「シェア画像 → Instagram ストーリーズ → リンクスタンプ」まで成功を確認。指摘は「リンクコピーの合図が無い」のみ → 本変更で対応。headless（390×844/dpr3）で、会場ページの SHARE コピー: チェックマーク＋赤枠＋「コピーしました」、シートのコピー: 「✓ コピーしました」赤枠を目視。`check_article_share_card.mjs` 全件成功（記事 JA/EN の SHARE 欄コピー・シートのコピー・画像をシェア時の「✓ リンクはコピー済み」持続を含む）。実機での見え方は未確認。

@@ -21,10 +21,53 @@
 
   function bindShareCopy() {
     document.querySelectorAll('.share-copy-btn').forEach(function (button) {
+      var icon = button.querySelector('svg');
+      var originalIcon = icon ? icon.cloneNode(true) : null;
+      var status = document.createElement('span');
+      var isEnglish = document.documentElement.lang === 'en';
+      status.className = 'share-copy-status';
+      status.setAttribute('aria-live', 'polite');
+      status.setAttribute('aria-atomic', 'true');
+      button.appendChild(status);
+      function showStatus(message, copied) {
+        status.textContent = message;
+        button.classList.toggle('copied', copied);
+      }
+      function restore() {
+        button.classList.remove('copied');
+        status.textContent = '';
+        var currentIcon = button.querySelector('svg');
+        if (originalIcon && currentIcon) currentIcon.replaceWith(originalIcon.cloneNode(true));
+      }
       button.addEventListener('click', function () {
-        navigator.clipboard.writeText(button.dataset.copyUrl).then(function () {
-          button.classList.add('copied');
-          window.setTimeout(function () { button.classList.remove('copied'); }, 1500);
+        var promise;
+        try {
+          promise = navigator.clipboard?.writeText(button.dataset.copyUrl);
+        } catch (_) {
+          promise = null;
+        }
+        if (!promise) {
+          showStatus(isEnglish ? "Couldn't copy" : 'コピーできませんでした', false);
+          return;
+        }
+        promise.then(function () {
+          if (button._copyTimer) window.clearTimeout(button._copyTimer);
+          var currentIcon = button.querySelector('svg');
+          if (currentIcon) {
+            var checkIcon = currentIcon.cloneNode(false);
+            checkIcon.setAttribute('aria-hidden', 'true');
+            var path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+            path.setAttribute('d', 'M5 12.5l4.5 4.5L19 7');
+            checkIcon.appendChild(path);
+            currentIcon.replaceWith(checkIcon);
+          }
+          showStatus(isEnglish ? 'Copied' : 'コピーしました', true);
+          button._copyTimer = window.setTimeout(function () {
+            button._copyTimer = null;
+            restore();
+          }, 1800);
+        }).catch(function () {
+          showStatus(isEnglish ? "Couldn't copy" : 'コピーできませんでした', false);
         });
       });
     });
@@ -36,9 +79,9 @@
         button.disabled = true;
         try {
           if (!document.querySelector('link[data-share-sheet-css]')) {
-            var css = document.createElement('link'); css.rel = 'stylesheet'; css.href = '/share-sheet.css?v=2'; css.dataset.shareSheetCss = 'true'; document.head.appendChild(css);
+            var css = document.createElement('link'); css.rel = 'stylesheet'; css.href = '/share-sheet.css?v=3'; css.dataset.shareSheetCss = 'true'; document.head.appendChild(css);
           }
-          var module = await import('/share-sheet.js?v=4');
+          var module = await import('/share-sheet.js?v=5');
           module.openShareSheet({ title: button.dataset.shareTitle, excerpt: button.dataset.shareExcerpt, category: button.dataset.shareCategory, date: button.dataset.shareDate, image: button.dataset.shareImage, url: button.dataset.shareUrl, kind: button.dataset.shareKind || 'article', lang: document.documentElement.lang === 'en' ? 'en' : 'ja' });
         } catch (error) { console.error('share image failed', error); } finally { button.disabled = false; }
       });
