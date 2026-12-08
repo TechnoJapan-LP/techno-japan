@@ -17750,3 +17750,25 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 
 ### 次の担当への注意・判断待ち
 - cms.js は import 先の版（share-card.js?v=3）と記事プレビューの detail.css?v=103 だけの変更。push 後に Publish pipeline を流し、CMS の Instagram 画像作成が動くことを本番で確認する。
+
+## 2026-12-08 フェス・アーティスト・会場シェア画像の本番確認
+
+### 実施
+- 08d7c0fb8 の本番反映を確認。Deploy 成功、`gh workflow run "Publish pipeline"`（run 47976825104）成功。
+
+### コミット
+- 本エントリのコミット（docs(handoff)）。
+
+### 検証
+- 本番 `?cb=` で `/festivals/99flags.html`・`/artists/acid-pauli.html`・`/en/venues/bonobo.html` が `data-share-kind`（festival/artist/venue）と `detail.js?v=4` を配信。`share-card.js` は新しい案内文入り。
+- 本番を headless Chrome（390×844 / dpr3 / タッチ / iPhone UA+TJAudit）で操作: 3ページとも画像ボタン→シートが開く・背景3種・Esc で閉じる・エラー0。初期表示で share-card.js / share-sheet.js を読まない。
+- 本番 CMS（cms.js?v=243、認証・GAS はスタブ）で Instagram 画像作成: フィード D2・ストーリー A2 が描画され、例外なし。
+
+### 変更したパターン
+- なし（確認のみ）。
+
+### 未確認の類似パターン
+- iPhone 実機での Instagram ストーリーズへの共有とリンクスタンプへの貼り付け: 未確認（ユーザー確認待ち）。
+
+### 次の担当への注意・判断待ち
+- CMS を開くときは Cmd+Shift+R が必要（cms.js v243）。
