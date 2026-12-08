@@ -1,27 +1,27 @@
 {
-  "generatedAt": "2026-12-07T00:25:37.105Z",
+  "generatedAt": "2026-12-08T06:09:29.967Z",
   "propertyId": "535755449",
   "periods": {
     "current": {
-      "startDate": "2026-11-10",
-      "endDate": "2026-12-07",
+      "startDate": "2026-11-11",
+      "endDate": "2026-12-08",
       "label": "直近28日"
     },
     "previous": {
-      "startDate": "2026-10-13",
-      "endDate": "2026-11-09",
+      "startDate": "2026-10-14",
+      "endDate": "2026-11-10",
       "label": "前の28日"
     }
   },
   "current": {
-    "sessions": 118,
-    "totalUsers": 115,
-    "share": 0.044764795144157814,
+    "sessions": 121,
+    "totalUsers": 118,
+    "share": 0.0466820987654321,
     "bySource": [
       {
         "source": "chatgpt.com",
-        "sessions": 109,
-        "totalUsers": 106
+        "sessions": 112,
+        "totalUsers": 109
       },
       {
         "source": "gemini.google.com",
@@ -61,14 +61,14 @@
         "totalUsers": 5
       },
       {
-        "landingPage": "/en/articles/japan-festival-2026-november.html",
+        "landingPage": "(not set)",
         "sessions": 4,
         "totalUsers": 4
       },
       {
-        "landingPage": "(not set)",
-        "sessions": 3,
-        "totalUsers": 3
+        "landingPage": "/en/articles/japan-festival-2026-november.html",
+        "sessions": 4,
+        "totalUsers": 4
       },
       {
         "landingPage": "/articles/feature-yuta.html",
@@ -131,8 +131,8 @@
         "totalUsers": 2
       }
     ],
-    "allSessions": 2636,
-    "allTotalUsers": 2022
+    "allSessions": 2592,
+    "allTotalUsers": 1980
   },
   "previous": {
     "sessions": 0,

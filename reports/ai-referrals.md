@@ -1,17 +1,17 @@
 # AI経由の流入
 
-取得日時: 2026-12-07T00:25:37.105Z
+取得日時: 2026-12-08T06:09:29.967Z
 
 | 期間 | AIセッション | 全体セッション | AI割合 |
 |---|---:|---:|---:|
-| 直近28日（2026-11-10〜2026-12-07） | 118 | 2636 | 4.48% |
-| 前の28日（2026-10-13〜2026-11-09） | 0 | 0 | 0.00% |
+| 直近28日（2026-11-11〜2026-12-08） | 121 | 2592 | 4.67% |
+| 前の28日（2026-10-14〜2026-11-10） | 0 | 0 | 0.00% |
 
 ## 直近28日：参照元別
 
 | 参照元 | セッション | ユーザー |
 |---|---:|---:|
-| chatgpt.com | 109 | 106 |
+| chatgpt.com | 112 | 109 |
 | gemini.google.com | 9 | 9 |
 
 ### 直近28日：ランディングページ上位20
@@ -24,8 +24,8 @@
 | /en/index.html | 7 | 6 |
 | /festivals/raptvana.html | 6 | 6 |
 | /en/articles/denki-bodhisattva-2026-info.html | 5 | 5 |
+| (not set) | 4 | 4 |
 | /en/articles/japan-festival-2026-november.html | 4 | 4 |
-| (not set) | 3 | 3 |
 | /articles/feature-yuta.html | 3 | 3 |
 | /en/articles/asia-festival-2026-second.html | 3 | 3 |
 | /en/articles/intergalactic-2026-info.html | 3 | 3 |
