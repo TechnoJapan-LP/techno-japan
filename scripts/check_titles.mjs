@@ -38,17 +38,9 @@ const splitArticleTitle = (title) => {
 const expectedJapaneseArticleTitle = (title) => {
   const { short, sub } = splitArticleTitle(title);
   const suffix = ' — TECHNO JAPAN';
-  const shortOnly = () => {
-    const value = `${short}${suffix}`;
-    return value.length > 60 ? value.slice(0, 59) + '…' : value;
-  };
-  if (!sub) return shortOnly();
+  if (!sub) return `${short}${suffix}`;
   const joiner = /[】」』]$/.test(short) ? '' : '｜';
-  const subRoom = 60 - suffix.length - short.length - joiner.length;
-  if (sub.length <= subRoom) return `${short}${joiner}${sub}${suffix}`;
-  const kept = sub.slice(0, Math.max(0, subRoom - 1)).replace(/[、・，\s]+$/, '');
-  if (kept.length < 8) return shortOnly();
-  return `${short}${joiner}${kept}…${suffix}`;
+  return `${short}${joiner}${sub}${suffix}`;
 };
 const jaArticleById = new Map((context.__data.ARTICLES || []).map((a) => [String(a.id), a]));
 const checkDir = (dir, max, lang) => {
@@ -58,7 +50,8 @@ const checkDir = (dir, max, lang) => {
     const html = fs.readFileSync(path.join(dir, file), 'utf8');
     const title = (html.match(/<title>([\s\S]*?)<\/title>/i)?.[1] || '')
       .replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>');
-    if (title.length > max) offenders.push(`${rel}: ${title.length} > ${max} — ${title}`);
+    const isArticle = rel.includes('articles/');
+    if (!isArticle && title.length > max) offenders.push(`${rel}: ${title.length} > ${max} — ${title}`);
     if (lang === 'ja' && rel.startsWith('articles/')) {
       const article = jaArticleById.get(file.slice(0, -5));
       const expected = article ? expectedJapaneseArticleTitle(article.title) : '';
@@ -89,4 +82,4 @@ if (offenders.length) {
   offenders.forEach((x) => console.error(`  ${x}`));
   process.exit(1);
 }
-console.log('✅ all indexable JA titles <= 60 and EN titles <= 65');
+console.log('✅ non-article titles <= 60 (JA) / 65 (EN); article titles are not truncated');

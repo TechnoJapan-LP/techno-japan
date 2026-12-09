@@ -17859,6 +17859,204 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 - localhost bind可能な環境で `node scripts/check_article_share_card.mjs` を実行すること。CMS変更を含むため、公開前は `bash scripts/preflight.sh` を全件成功させ、実ブラウザ確認結果を追記すること。
 - 追記（Claude）: 2026-12-08 ユーザーが iPhone 実機で「シェア画像 → Instagram ストーリーズ → リンクスタンプ」まで成功を確認。指摘は「リンクコピーの合図が無い」のみ → 本変更で対応。headless（390×844/dpr3）で、会場ページの SHARE コピー: チェックマーク＋赤枠＋「コピーしました」、シートのコピー: 「✓ コピーしました」赤枠を目視。`check_article_share_card.mjs` 全件成功（記事 JA/EN の SHARE 欄コピー・シートのコピー・画像をシェア時の「✓ リンクはコピー済み」持続を含む）。実機での見え方は未確認。
 
+## 2026-12-09 SEO phase2 タスク1（記事タイトルの省略停止）
+
+### 実施
+- `scripts/build-detail-pages.mjs` の記事SEOタイトル生成を修正し、JA/ENとも入力タイトルの短題・副題を省略せず出力するようにした。
+- 記事の `<title>` / `og:title` / `twitter:title` は共通の生成タイトルを使うため、3箇所すべてに同じ全文を反映した。
+- `scripts/check_titles.mjs` は記事だけ旧来の文字数上限を適用せず、非記事ページの上限検査とJA副題反映検査を維持した。
+- `node scripts/build-detail-pages.mjs` で生成物を更新した。`codex-seo-phase2.md` は変更していない。
+
+### コミット
+- 未コミット（ユーザー指示により git commit / push / branch 操作なし）。
+
+### 検証
+- `node scripts/build-detail-pages.mjs`: 成功（633ページ、41ページ更新）。
+- `node --check scripts/build-detail-pages.mjs`: 成功。
+- `node --check scripts/check_titles.mjs`: 成功。
+- `node scripts/check_titles.mjs`: 成功。
+- `git diff --check`: 成功。
+- `bash scripts/preflight.sh`: 未実施（ユーザー実行予定）。
+- 実ブラウザ確認: 未実施（今回の変更は詳細ページのSEOメタデータ生成）。
+
+### 変更したパターン
+- 記事JAの副題末尾を `…` で切る処理を廃止。
+- 記事ENの副題末尾を `…` で切る処理と、長い場合に別のフェス名・年文言へ置換する処理を廃止。
+- JA/EN記事の `<title>`、`og:title`、`twitter:title` の全文出力。
+- 記事タイトルの非切り詰め仕様に合わせた `check_titles.mjs` の回帰検査。
+
+### 未確認の類似パターン
+- 非記事ページ（フェス・アーティスト・会場）のタイトル生成は変更していない。確認済み・0件。
+- 記事の JSON-LD `headline` は今回変更していない。確認済み・0件。
+
+### 次の担当への注意・判断待ち
+- `bash scripts/preflight.sh` を実行し、全件成功を確認してからユーザー側で commit / push すること。
+
+## 2026-12-09 SEO phase2 タスク2（会場 title / meta description）
+
+### 実施
+- `scripts/build-detail-pages.mjs` の会場生成を修正し、DESC / DESC_EN はシートの値をそのまま本文・JSON-LD description・シェア画像抜粋に使う形へ戻した。`stripVenueCapacityClaims` は削除し、meta description の直接値も加工しない。
+- 英語会場 title を `名前 エリア — Access, Hours, Cover Charge | TECHNO JAPAN` 形式に変更し、65文字以内になるよう属性を後ろから減らすようにした。エリア名の重複は名前に含まれる場合だけ省略する。
+- 会場 JSON-LD の `maximumAttendeeCapacity` は出力しない変更を維持した。本文データの容量記述は変更していない。
+
+### コミット
+- 未コミット（ユーザー指示により git commit / push / branch 操作なし）。
+
+### 検証
+- `node --check scripts/build-detail-pages.mjs`: 成功。
+- `node scripts/build-detail-pages.mjs`: 成功。会場JA/EN各22ページを更新。
+- `node scripts/check_titles.mjs`: 成功（JA 60文字以内 / EN 65文字以内）。
+- `node scripts/check_jsonld.mjs`: 成功。`maximumAttendeeCapacity` を会場 JSON-LD に出していないことを含め、構造化データ検査は全件成功。
+- DESC / DESC_EN の容量記述はデータ側に残したまま、下記の4会場・日英を確認して報告対象にした。
+- `bash scripts/preflight.sh`: 未実施（ユーザー指示の範囲外）。実ブラウザ確認: 未実施。
+
+### 変更したパターン
+- 会場JA/ENの `<title>` と、元データを加工しない `meta description` / `og:description` / `twitter:description` の生成。
+- 英語 title の属性候補（Access / Hours / Cover Charge）の後方削減とエリア重複回避。
+- 会場 JSON-LD の `maximumAttendeeCapacity` 非出力を維持。
+- 生成済み会場ページ44件（JA/EN各22件）。
+
+### 未確認の類似パターン
+- `metaDescription` 相当の項目を持つ会場は現データに0件のため、実データでの優先分岐は未確認（コード上は元データを無加工で優先）。
+- 容量記述のデータ側修正は未実施。判断待ちの一覧は下記の4会場・日英8文。
+- 実ブラウザ確認は未実施（生成HTMLと検査スクリプトのみ確認）。
+
+容量記述の確認一覧（ID / 言語 / 該当文）:
+- `unit` / JA / 「Za HOUSEビルの地下2階にスタンディング約500人のメインフロアを構え、地下3階には小規模なSALOONを併設する。」
+- `unit` / EN / “Its main floor on the second basement level of the Za HOUSE building holds about 500 standing, and the smaller SALOON sits one level below.”
+- `o-east` / JA / 「スタンディングで1,300人、着席で565席に対応し、2階がメインフロア、3階がバルコニー。」
+- `o-east` / EN / “It holds 1,300 standing or 565 seated, with the main floor on the second level and a balcony above, and a permanent LED screen behind the stage since a 2021 refit.”
+- `sunhall` / JA / 「スタンディングと着席の両方の公演に対応し、ロッカーは150個。」
+- `sunhall` / EN / “Opened in 1987 and fully renovated in 2014, it handles both standing and seated shows and has 150 lockers.”
+- `club-metro` / JA / 「京阪神宮丸太町駅の2番出口と直結する地下にあり、公称約300人のフロアを持つ。」
+- `club-metro` / EN / “METRO opened in April 1990 in Kyoto, in a basement connected directly to Exit 2 of Keihan Jingu-Marutamachi Station, with a floor for about 300.”
+
+### 次の担当への注意・判断待ち
+- `bash scripts/preflight.sh` を実行し、全件成功を確認してからユーザー側で commit / push すること。
+- `codex-seo-phase2.md` は変更していない。タスク3以降は未実装。
+
+## 2026-12-09 SEO phase2 タスク3 表の実ブラウザ指摘対応
+
+### 実施
+- `LP/detail.css` に、`.detail-page .venue-facts-heading` / `.festival-design-v2 .venue-facts-heading` の小型 mono・赤見出し、`.venue-facts dl` / `dt` / `dd` の既定マージン解除を追加。
+- `.festival-design-v2 .festival-specs .venue-fact` を venue-fact の 120px + 値グリッドへ限定上書きし、モバイルでは同表の先頭行だけ上罫線を外す指定を追加。既存の `.festival-design-v2 .fact` は他箇所で維持。
+- `scripts/build-detail-pages.mjs` の詳細 CSS 版を 104→105 に更新し、フェス表の URL 表示を JA「チケット ↗」「公式サイト ↗」、EN「Tickets ↗」「Official site ↗」へ短縮。href は `safeUrl()` のまま。
+- `codex-seo-phase2.md` は変更していない。
+
+### コミット
+- 未コミット（ユーザー指示により git commit / push / branch 操作なし）。
+
+### 検証
+- 詳細ページ再生成: 成功。外部画像223件は既存寸法へフォールバック。
+- `node scripts/check_jsonld.mjs`: 成功。
+- `python3 scripts/check_asset_versions.py`: 内部の git 履歴走査が長時間終了せず停止。クエリ無し参照は0件、生成 HTML の `detail.css?v=105` は確認済み。成功扱いにはしていない。
+- 実ブラウザ確認: 未確認。URL は `http://localhost:8123/venues/unit.html`、`/festivals/nippachi.html`、`/en/venues/unit.html`、`/en/festivals/nippachi.html`、幅 1280 / 390。ブラウザホスト unavailable かつ Chrome 操作未許可のため、getComputedStyle・リンク操作・横幅実測は未実施。
+
+### 変更したパターン
+- 基本スペック見出し: `h2.venue-facts-heading` の共通 h2 上書き回避。
+- 基本スペック表: `dl` / `dt` / `dd` の margin reset、`venue-fact` の 120px + 値グリッド。
+- フェス表: `.festival-design-v2 .festival-specs .venue-fact` で既存の `.festival-design-v2 .fact` の縦積みを限定上書き。
+- フェスのチケット・公式サイトの表示ラベル短縮と detail.css v105。
+
+### 未確認の類似パターン
+- 実ブラウザでの PC / 390px の computed style、横はみ出し、JA / EN のリンク操作: 未確認。
+- 他の会場・フェス詳細の表: 生成 HTML は同じクラス構造だが、実ブラウザ確認は未確認。
+
+### 次の担当への注意・判断待ち
+- ブラウザで上記4 URLを幅1280と390で確認し、`h2` が小型 mono 赤、表が120px + 値、横スクロールなし、リンク文字列が短縮表示になることを実測すること。
+- `bash scripts/preflight.sh` を実行し、全件成功を確認してからユーザー側で commit / push すること。
+
+## 2026-12-09 SEO phase2 タスク3（会場・フェスページの基本スペック表）
+
+### 実施
+- `scripts/build-detail-pages.mjs` の既存 `venue-facts` / `festival-facts` ブロックを、既存の `venue-fact` CSS クラスを再利用する見出し付き `<dl>` の基本スペック表へ整理した。
+- 会場はエリア、住所、アクセス、営業時間、料金、タイプを日英で出力し、既存のジャンル・設備も同じ表に保持した。値は既存データのみを使用し、空欄行は出力しない。キャパシティは出力していない。
+- フェスは現在の `lineupEdition` 選択ロジックをそのまま使い、開催日、会場、所在地、開催回のチケットURL、FESTIVALSの公式サイトを日英で出力した。既存のジャンル・出演者数・開催回数も同じ表に保持した。
+- 生成物は `node scripts/build-detail-pages.mjs` で更新し、`codex-seo-phase2.md` は変更していない。
+
+### コミット
+- 未コミット（ユーザー指示により git commit / push / branch 操作なし）。
+
+### 検証
+- `node scripts/build-detail-pages.mjs`: 成功（会場JA/EN各22ページ、フェスJA/EN各94ページを生成。今回の表変更で230ページを更新）。
+- `node scripts/check_jsonld.mjs`: 成功。
+- `git diff --check`: 成功。
+- 生成済み230ページの表を追加検査: 空の`<dd>` 0件、`capacity` 混入0件。
+- `bash scripts/preflight.sh`: 未実施（ユーザー実行予定）。
+- 実ブラウザ確認: 未実施。使用URL・画面幅・操作・実測結果は未確認。
+
+### 変更したパターン
+- 会場の既存Facts（Type / Area / Address / Access / Genre / Hours / Charge）をJA/ENの「基本スペック / Basic information」`<dl>`へ整理。
+- フェスの既存factsカード（Date / Location / Prefecture / Genre / Lineup / Editions）を、開催回由来の開催日・会場・所在地・チケットURL・公式サイトを含むJA/ENの`<dl>`へ整理。
+- 空値の行をフィルタし、既存CSS（`venue-facts`, `venue-fact`）を再利用。CSSとアセット版数は変更なし。
+
+### 未確認の類似パターン
+- 実ブラウザでのPC／モバイル表示、日英切替、チケットURL・公式サイトリンク操作: 未確認。
+- 開催回が複数あるフェス、次回開催未定で過去回だけのフェスの表示: コード上は既存の`lineupEdition`選択を維持したが、実ブラウザでの確認は未実施。
+- 会場・フェス以外の詳細ページ（アーティスト／記事）のfacts表示: 確認済み・0件（今回変更対象外）。
+
+### 次の担当への注意・判断待ち
+- `bash scripts/preflight.sh` を実行し、全件成功を確認してからユーザー側で commit / push すること。
+- 公開前に実ブラウザで少なくとも `venues/unit.html`、`en/venues/unit.html`、`festivals/nippachi.html`、`en/festivals/nippachi.html` を確認し、画面幅・操作・リンク結果をこのhandoffへ追記すること。
+- タスク4以降は未実装。`codex-seo-phase2.md` は編集していない。
+
+## 2026-12-09 / Codex / SEO Phase 2 タスク4 sitemap lastmod（未コミット）
+
+### 実施
+- `scripts/generate-sitemap.py` が生成HTMLを正規化してSHA-256ハッシュを作り、URLごとに前回値と比較するよう変更。
+- ハッシュから `dateModified`、ページ上の `.detail-last-updated`、`?v=NNN`、ISO形式のビルド時刻を除外。CSSのバージョンだけの変更では更新扱いにしない。
+- `LP/data/sitemap-dates.json` に `{URL: {hash, date}}` を保存。詳細のフェス・アーティスト・会場は既存 `LP/data/content-dates.json` の日付を sitemap と共有し、記事は `updatedAt` → `date` を共有。
+- 日付決定を「hash一致 → source_date → hash不一致の既存記録は today → 初回かつ日付なしは省略」の順に修正。JSON-LD `dateModified` と同じ日付を優先する。
+- 日付の無い初回URLは `lastmod` を省略。`changefreq` と `priority` は sitemap から削除。
+- 記事の JSON-LD は信頼できる日付がある場合だけ `datePublished` / `dateModified` を出すよう修正。
+
+### コミット
+- 未コミット・未 push（ユーザー指定どおり）。`codex-seo-phase2.md` は未編集。git操作は未実施。
+
+### 検証
+- `python3 scripts/generate-sitemap.py`: 2回実行。2回目に `LP/sitemap.xml` と `LP/data/sitemap-dates.json` の差分なし。
+- sitemap: 630 URL、`lastmod` 612件、日付省略18件を確認。
+- `node scripts/check_jsonld.mjs`: 既存のタスク4検証結果として成功（対象631ページ、648ブロック）。
+- 実ブラウザ確認: 未確認（sitemap・静的生成ロジックのみの変更）。
+
+### 変更したパターン
+- `scripts/generate-sitemap.py` の lastmod 決定分岐を、hash一致時の既存日付／source_date、source_date、hash不一致の既存記録の today、初回日付なしの省略の順へ変更。
+- 詳細ページの JSON-LD `dateModified`: 記事の無日付出力を廃止。
+- sitemap XML: `changefreq` / `priority` を削除し、日付なしURLの `<lastmod>` を省略。
+
+### 未確認の類似パターン
+- 確認済み・0件: 同一内容の2回生成で差分なし。日付省略18件を維持。
+- 実ブラウザでの公開サイト取得結果、Google Search Consoleでの解釈は未確認。
+
+### 次の担当への注意・判断待ち
+- `LP/data/sitemap-dates.json` を削除して初期化しないこと。再初期化すると日付の無いページは当日で埋めず省略されるが、既存の信頼できる日付以外は復元できない。
+- 公開前は AGENTS.md の規定どおり `bash scripts/preflight.sh` を省略なしで実行すること。commit / push / branch操作は未実施。
+
+## 2026-12-09 / Claude / SEO Phase 2 タスク3を差し戻し（seo/phase2-tech）
+
+### 実施
+- タスク3（基本スペック表、65c4e2a08）を `git revert` で差し戻した。実装はローカルブランチ `seo/phase2-task3-draft` に残してある。
+- 理由: 全体 preflight で4件失敗（check_cms_detail_preview / check_venue_details / EN画面の可視日本語 / ARTICLE本番表示プレビューの detail.css 版不一致）。CMS の会場・フェスプレビュー（LP/cms.js 740〜800行）が旧 Facts の英語ラベル（Type / Area / Hours / Charge）と `.festival-facts .fact` の span 構造に依存しており、表の構造・ラベルを変えると cms.js の変更が必須になる。cms.js の変更は AGENTS.md の Publish 経路ルール（自分で Publish pipeline を流し、CMS 実機で確認）の対象で、今回は Publish 実行を禁止されているため。
+- 差し戻し後に build-detail-pages.mjs と generate-sitemap.py を再実行（sitemap.xml の日付は変化なし、sitemap-dates.json のハッシュのみ更新）。
+
+### コミット
+- 本エントリを含む revert コミット（seo/phase2-tech）。
+
+### 検証
+- 実ブラウザ（http://localhost:8123、幅1280・375）で draft 版の表を確認済み: venues/unit・en/venues/unit・festivals/nippachi・en/festivals/nippachi。見出し小型mono赤、120px＋値のグリッド、横スクロールなし（scrollWidth=375）。ただし en/festivals の所在地に日本語住所が出ていた（EDITIONS に英語住所の列が無い）。
+- 差し戻し後の preflight は下の報告を参照。
+
+### 変更したパターン
+- 会場・フェス詳細の Facts ブロック: 変更なし（差し戻し）。
+
+### 未確認の類似パターン
+- アーティスト詳細の facts は対象外・未変更。確認済み・0件。
+
+### 次の担当への注意・判断待ち
+- タスク3を進めるには cms.js のプレビュー（会場・フェス）も新しい表に合わせる必要があり、Publish 経路の実機確認（Publish pipeline 実行＋CMS 実機）が要る。進め方は Perkey の判断待ち。
+- フェスページは既存 Facts に 開催日・会場・都道府県・ジャンル、アクションボタンに公式サイト・チケットがすでにあるため、「重複させない」方針なら新しい表は不要という見方もある。
+- 追記（2026-12-09）: pre-push の check_asset_versions.py が「detail.css が ?v=104 導入後に変更されている」と失敗した（タスク3で変更→revert で内容は main と同一だが履歴で検出）。cms.js に触れずに済ませるため、origin/main からタスク1・2・4のコミットだけを積み直したブランチで push した（旧履歴はローカルの seo/phase2-tech-old）。
+
 ## 2026-12-09 / Codex / CMS VENUE プレビューを最新会場ページ構造へ同期（未コミット）
 
 ### 実施
@@ -17961,3 +18159,67 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 - 本番 CMS（`?cb=91736`、PC 幅）で確認（保存なし）: 会場 bonobo のプレビューで Features「cash-only」チップを押すと Facts に「現金のみ」が即時反映・押し直しで元に戻る。フェス mutek で Prefecture 東京・Location MoN Takanawa・ボタン Official site / Save / Instagram、ジャンルチップで即時反映・復元。formDirty=false。
 - 同日の別件: ユーザーの Publish Now 後に Deploy が broken_image_refs=6 で失敗。原因は debris-daikanyama / dj-bar-steam の画像6枚が Drive 同期（3:41 JST 定期実行）の直後にアップロードされ未取り込みだったこと。`Sync Drive Images` を手動実行→取り込み→Deploy 成功、本番で両ページ 200 を確認。
 - 未確認: スマホ実機での CMS プレビュー表示。DRAFT フェス（借用テンプレート）の目視。
+
+## 2026-12-09 / Codex / PR 35 SEO venue title・英語 meta description 修正（未コミット）
+
+### 実施
+- `scripts/build-detail-pages.mjs` の `venueEnglishTitle()` を追加し、英語会場 title にエリア・`venueTypeLabels(v.type).en`・都市を残したまま、Access / Hours / Cover Charge を 65 字以内で優先順に詰めるよう修正。会場名に含まれるエリアは括弧内で重複させない。
+- `venueMetaDescription()` の EN 分岐を `metaDescription_en` / `meta_description_en` のみに変更し、英語値が無い場合は従来の fallback 組み立て文を使うよう修正。JA 分岐は変更なし。
+- 英語会場 38 件を再生成し、main title → 今回の title の一覧を `/private/tmp/claude-501/s/745097309174/scratchpad/en-venue-titles.md` に出力。
+
+### コミット
+- 未コミット・未 push（ユーザー指定どおり）。commit / push / branch 操作なし。
+
+### 検証
+- `node scripts/build-detail-pages.mjs`: 成功。EN venue 38 ページを生成。
+- `node scripts/check_titles.mjs`: 成功（EN 65 字以内）。
+- `node scripts/check_jsonld.mjs`: 成功。
+- main の `— 種別 in 都市` の語が今回 title に含まれるかを EN venue 全38件で検査: 消失 0件。
+- 会場名に都市名を含む場合は都市句を省略する修正後も、main title の種別・都市（会場名内を含む）の消失は全38件で0件。circus-tokyo は `CIRCUS TOKYO (Shibuya) — Club in Tokyo: Access | TECHNO JAPAN` → `CIRCUS TOKYO (Shibuya) — Club: Access, Hours | TECHNO JAPAN`、circus-osaka は `CIRCUS OSAKA (Shinsaibashi) — Club in Osaka | TECHNO JAPAN` → `CIRCUS OSAKA (Shinsaibashi) — Club: Access, Hours | TECHNO JAPAN`。
+- 属性を 65 字に収めるため落とした会場: 37件。詳細は `en-venue-titles.md`。
+- `LP/data.js` および取得データは編集していない。
+
+### 変更したパターン
+- EN venue title の都市・種別保持、エリア重複回避、属性の長さ制御。
+- EN venue meta description の英語専用選択と fallback。
+
+### 未確認の類似パターン
+- 確認済み・0件: EN venue 38件の title 都市・種別消失。
+- 未確認: 省略なし `bash scripts/preflight.sh`、Publish pipeline、公開済みページの実ブラウザ確認（ユーザー側で実施予定）。
+
+### 次の担当への注意・判断待ち
+- `reports/handoff.md` を含めて commit すること。preflight が通るまで push しないこと。
+- 生成 title の実例: `WOMB (Shibuya) — Club in Tokyo: Access, Hours | TECHNO JAPAN`、`CIRCUS TOKYO (Shibuya) — Club in Tokyo: Access | TECHNO JAPAN`、`UNIT (Daikanyama) — Live House in Tokyo: Access | TECHNO JAPAN`。
+- 実ブラウザ確認と Publish pipeline の要否は AGENTS.md の公開前手順に従うこと。
+
+## 2026-12-09 / Codex / PR 35 レビュー指摘3点（未コミット）
+
+### 実施
+- `scripts/build-detail-pages.mjs` の `venuePage()` で、言語選択後に `?? ''` 相当で空文字化して trim する `pick` を導入し、Access / Hours / Cover Charge の有無と表示値を統一。英語側で両キーが無い値が `undefined` として真になる問題を修正。
+- `venueMetaDescription()` の直接値を trim し、空白だけの値は fallback を使うよう修正。
+- `scripts/generate-sitemap.py` のハッシュ一致時に、既存日付と source_date の新しい方を採用するよう修正。片方だけの場合は存在する日付を採用し、テンプレート変更だけでは lastmod を動かす設計は維持。
+- `LP/data.js`、CMS、生成HTML、サイトマップの内容は変更なし。
+
+### コミット
+- 未コミット・未 push（ユーザー指定どおり）。commit / push / branch 操作なし。
+
+### 検証
+- `node scripts/build-detail-pages.mjs`: 成功。`LP/` 以下の生成HTML差分は0件。差分ページなし。`LP/en/venues/cavalier.html` の英語titleは `CAVALIER (Nakagyo) — Bar in Kyoto: Access, Hours | TECHNO JAPAN` で、存在しない Cover Charge は出ていない。
+- 追加確認（2026-12-10）: `charge` を指定のフォールバック式へ復帰し、CMS会場検査・会場詳細検査・再生成・title検査が成功。cavalier英語ページは title に Cover Charge なし、Facts に Charge 行なし。
+- `python3 scripts/generate-sitemap.py`: 2回実行とも成功。`LP/sitemap.xml` と `LP/data/sitemap-dates.json` は実行前後および1回目/2回目で差分なし。変更URL・日付なし。
+- `node scripts/check_titles.mjs`: 成功（JA 60字以内 / EN 65字以内）。
+- `node scripts/check_jsonld.mjs`: 成功（構造化データとAI向けファイルは健全）。
+- `bash scripts/preflight.sh`: 実行・完走。78件成功、26件失敗。詳細ページ生成/冪等性は外部画像取得失敗による240秒timeout、記事シェア画像・NEWS速報および多数の実ブラウザ検査は sandbox の localhost bind `EPERM`、`VENUES追加4列の保持と生成` は既存の `check_cms_venue_access.mjs` が旧式の `charge` 式を要求するため失敗。権限付き再実行は承認されず未確認。
+
+### 変更したパターン
+- 会場の英日 Access / Hours / Cover Charge の存在判定・表示値選択。
+- 会場の直接meta description の空白値判定。
+- ハッシュ一致時の sitemap lastmod 日付選択。
+
+### 未確認の類似パターン
+- 確認済み・0件: 生成HTML差分、サイトマップ差分、title検査、JSON-LD検査。
+- 未確認: preflight 全件成功、実ブラウザ操作、Publish pipeline（本変更はデータ/CMS/Publish経路を変更していない）。
+
+### 次の担当への注意・判断待ち
+- preflight は環境制約と旧式検査のため全件成功していない。commit / push は行わない。
+- 生成HTML・サイトマップに差分が出ていないため、公開データの更新やCMS操作は不要。
