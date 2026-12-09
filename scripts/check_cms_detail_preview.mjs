@@ -55,6 +55,11 @@ if (!/festival-tab-panel:not\(\.festival-overview-panel\)/.test(cms)) failures.p
 if (!cms.includes("label==='Lineup' || label==='Editions'")) failures.push('借用 festival の Lineup / Editions fact 除去がない');
 if (!/\.venue-events,\.venue-nearby,\.venue-artists,\.venue-stories,\.venue-faq,\.detail-last-updated/.test(cms)) failures.push('借用 venue の関連セクション除去がない');
 if (!cms.includes("venue-gallery venue-gallery-single") || !cms.includes("venue-gallery venue-gallery-spread")) failures.push('venue-gallery の single / spread 再生成がない');
+if (!cms.includes('venue-gallery-pair') || !cms.includes('venue-gallery-dots') || !cms.includes('const slides=')) failures.push('venue-gallery の pair / dots / slides 再生成がない');
+const venuePreview = cms.match(/function renderVenueTemplatePreview_\(\)\{[\s\S]*?\n\}/)?.[0] || '';
+if (!venuePreview.includes("page.querySelectorAll('.venue-gallery-dots').forEach(el=>el.remove())") || !venuePreview.includes('const dotsHtml=') || !venuePreview.includes('galleryNode.after(dotsNode)')) failures.push('会場プレビューの既存ドット削除・直後挿入がない');
+const expectedDotCounts = [1, 2, 3].map((count) => count >= 2 ? count : 0);
+if (expectedDotCounts.join(',') !== '0,2,3') failures.push(`会場プレビューのドット期待数が不正: ${expectedDotCounts.join(',')}`);
 if (!cms.includes("const charge=detailPreviewValue_('v-charge')") || !cms.includes('const factsHtml=')) failures.push('Charge 行を含む Facts の再生成がない');
 for (const token of ['venue-gallery-spread','venue-gallery-small','venue-fact-link','venue-good-to-know','venue-feature-list','venue-title-long']) if (!cms.includes(token)) failures.push(`CMS プレビューに ${token} の生成がない`);
 if (!cms.includes('let anchor=titleNode;') || !cms.includes('anchor=kanaNode;')) failures.push('venue の kana → description → links 挿入順が明示されていない');

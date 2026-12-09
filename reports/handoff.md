@@ -18255,3 +18255,38 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 ### 次の担当への注意・判断待ち
 - `reports/handoff.md` を含めて commit すること。`bash scripts/preflight.sh` が通るまで push しないこと。
 - CMS・データへの書き込みはしていない。Publish pipeline と実ブラウザ確認は公開前手順に従うこと。
+
+
+## 2026-12-10 / Codex / 会場一覧ランダム順・会場ギャラリー（未コミット）
+
+### 実施
+- `LP/venues-phase3.js` にページ単位の Fisher–Yates 順位表、sessionStorage の order 保存・復元、CITY_ORDER（TOKYO / OSAKA / AICHI / HAKUBA / KYOTO）を実装。フィルタ切替では相対順を維持。
+- JA/EN 会場一覧の表示を `Sort · Random` に変更。
+- `scripts/build-detail-pages.mjs` と `LP/detail.css` で、表紙を含む写真枚数に応じた single / pair / spread、スマホ横スクロール・ドット・ARIA・ドット同期スクリプトを実装。`detail.css` は v105。
+- `LP/cms.js` の会場テンプレートプレビューを本番マークアップ（single / pair / spread / dots）に一致させ、`LP/cms.html` を `cms.js?v=248` に更新。
+- `check_venue_type_filters.mjs` を A–Z 検査から ALL と bar の相対順検査へ変更し、CMS pair 検査を追加。会場以外の生成差分は戻した。
+
+### コミット
+- 未コミット・未 push（ユーザー指定どおり）。コミット作成・git push・preflight は実行していない。
+
+### 検証
+- `node scripts/build-detail-pages.mjs`: 成功。会場ページ JA/EN 各38ページを再生成。
+- JA/EN ともに pair 6件、3枚 spread 9件、single 23件を確認。
+- 成功: `check_cms_detail_preview.mjs`、`check_image_position.mjs`、`check_cms_sound_gallery.mjs`、`check_asset_versions.py --no-diff`（detail.css の104/105混在は警告のみ）。
+- 追加修正: CMSプレビューの既存ドットを全削除してから、2/3枚時だけギャラリー直後へ1つ挿入するよう修正。検査で1/2/3枚のドット数 0/2/3 を確認。
+- 実ブラウザ指摘対応: ドット非選択色を未定義の `--text-a24` から定義済みの `--text-a25` へ修正。`LP/detail.css` の `--text-aNN` 参照を `LP/common.css` の定義と機械照合し、未定義参照 0件を確認。DETAIL_CSS_VERSION は105のまま。
+- `check_venue_type_filters.mjs` / `check_venue_maps.mjs`: sandbox の localhost bind (`EPERM`) で起動できず未確認。権限付き再実行の承認も得られなかった。
+- CITY_ORDER を使う同種の会場都市順実装は確認済み・0件（`LP/venues-phase3.js` の1箇所のみ）。
+
+### 変更したパターン
+- 会場一覧の順位表、フィルタ相対順、Featured、戻る際の状態復元。
+- 会場詳細の写真1/2/3枚レイアウト、スマホカルーセル、ドット、ARIA属性、CSP安全なインライン同期処理。
+- CMS会場プレビューの同一マークアップ、detail.css / cms.js のキャッシュバージョン。
+
+### 未確認の類似パターン
+- 確認済み・0件: JA/EN の会場ページ枚数分類、生成済み pair/spread/single のクラス、他生成物の差分混入。
+- 未確認: localhost を必要とする会場一覧フィルタ検査・会場地図検査、`bash scripts/preflight.sh`、実機ブラウザでのスマホ横スワイプと一覧から詳細へ戻る操作。
+
+### 次の担当への注意・判断待ち
+- `detail.css` v105 のため、非会場詳細ページは生成物を戻して旧 v104 のまま。アセット検査は混在を警告するが成功扱い。全詳細ページを v105 に揃える場合は、生成差分を確認してから判断すること。
+- 公開前に必須の preflight と実ブラウザ確認を Claude が実施し、未確認の2検査とスマホ操作を確認すること。

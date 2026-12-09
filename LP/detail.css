@@ -975,6 +975,12 @@ a.lineup-item:hover { border-color: var(--accent); color: var(--accent); opacity
 .venue-detail-v2 .venue-gallery-small {
   grid-column: span 4;
 }
+.venue-detail-v2 .venue-gallery-pair .venue-gallery-small {
+  grid-row: span 2;
+}
+.venue-detail-v2 .venue-gallery-dots {
+  display: none;
+}
 .venue-detail-v2 .venue-gallery .img {
   min-width: 0;
   overflow: hidden;
@@ -1245,10 +1251,13 @@ a.lineup-item:hover { border-color: var(--accent); color: var(--accent); opacity
   .artist-detail-v2 .festival-section-heading a { flex: 0 0 auto; white-space: nowrap; }
   .venue-detail-v2 .venue-detail-wrap { padding-top: 24px; }
   .venue-detail-v2 .venue-gallery-single { aspect-ratio: 3 / 2; }
-  .venue-detail-v2 .venue-gallery-spread { grid-template-columns: 1fr; grid-auto-rows: 220px; gap: 12px; }
+  .venue-detail-v2 .venue-gallery-spread { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 0; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .venue-detail-v2 .venue-gallery-spread::-webkit-scrollbar { display: none; }
   .venue-detail-v2 .venue-gallery-main,
-  .venue-detail-v2 .venue-gallery-small { grid-column: span 1; grid-row: span 1; aspect-ratio: 3 / 2; }
-  .venue-detail-v2 .venue-gallery-spread { grid-auto-rows: auto; }
+  .venue-detail-v2 .venue-gallery-small { flex: 0 0 100%; grid-column: auto; grid-row: auto; aspect-ratio: 3 / 2; scroll-snap-align: start; }
+  .venue-detail-v2 .venue-gallery-dots { display: flex; justify-content: center; gap: 5px; margin: 10px 0 0; }
+  .venue-detail-v2 .venue-gallery-dots span { display: block; width: 16px; height: 2px; background: var(--text-a25); }
+  .venue-detail-v2 .venue-gallery-dots span.on { background: var(--accent); }
   .venue-head { margin-top: 24px; }
   .venue-head { grid-template-columns: minmax(0, 1fr); gap: 32px; }
   .venue-title { font-size: clamp(48px, 14cqw, 96px); }

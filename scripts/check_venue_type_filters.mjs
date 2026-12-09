@@ -60,12 +60,12 @@ const failures = [];
 if (result.typeButtons.join(',') !== 'ALL,club,bar,livehouse') failures.push(`種別ボタン: ${result.typeButtons.join(',')}`);
 if (result.barHash !== '') failures.push(`barのURLクエリ: ${result.barHash}`);
 if (!result.barVisibleCount || result.barVisibleTypes.some(t => t !== 'bar')) failures.push('bar選択時にbar以外が表示');
-if (result.barNames.some((name, i, names) => i && String(name).localeCompare(String(names[i - 1])) < 0)) failures.push('bar選択時の名前順が崩れている');
+const barIds = result.barNames.map((name) => result.allOrder.indexOf(name));
+if (barIds.some((rank, i) => rank < 0 || (i && rank < barIds[i - 1]))) failures.push('ALL時とbar選択時で相対順が変わっている');
 if (result.allHash !== '') failures.push(`ALLのURLハッシュが残る: ${result.allHash}`);
-if (result.allOrder.some((name, i, names) => i && String(name).localeCompare(String(names[i - 1])) < 0)) failures.push('ALL時の名前順がA–Zではない');
 if (result.barLabels.some(label => /cash-only|cashless-only|id-required|no-photo|smoking|no-reentry/.test(label))) failures.push('実用メモがカードに表示されている');
 if (failures.length) { console.log('VENUES種別フィルタに問題があります:'); failures.forEach(f => console.log('  ✗ ' + f)); console.log(JSON.stringify(result, null, 2)); process.exit(1); }
 console.log(`  ✅ 種別ボタン ${result.typeButtons.join(' / ')}`);
 console.log(`  ✅ bar選択で ${result.barVisibleCount}件、URL ?type=bar`);
-console.log(`  ✅ ALL時の名前順 A–Z`);
+console.log(`  ✅ ALL時の順位表を維持した相対順`);
 console.log('  ✅ 実用メモはカードに表示されない');

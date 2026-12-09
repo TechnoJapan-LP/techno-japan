@@ -64,7 +64,7 @@ const DATA_PATH = path.join(LP_DIR, 'data.js');
    次に共通ルールを触ったときは 226ページに新CSSが届かない。
    呼び出し側で上書きできる引数にしておくと同じことが起きるので定数にする。
    CSS を変更したら、ここを上げて全詳細ページを再生成する。AUDIT §9-44。 */
-const DETAIL_CSS_VERSION = 104;
+const DETAIL_CSS_VERSION = 105;
 
 /* 記事ページの演出アセット。**べた書きしないこと。**
 
@@ -1235,6 +1235,24 @@ const GA = `<script>
   gtag('js', new Date());
   gtag('config', 'G-4MHCNR7D26');
 })();
+</script>`;
+
+const VENUE_GALLERY_SCRIPT = `
+<script>
+(function() {
+  'use strict';
+  var gallery = document.querySelector('.venue-gallery-spread');
+  var dots = document.querySelectorAll('.venue-gallery-dots span');
+  if (!gallery || !dots.length) return;
+  function update() {
+    var width = gallery.clientWidth;
+    if (!width) return;
+    var index = Math.max(0, Math.min(dots.length - 1, Math.round(gallery.scrollLeft / width)));
+    dots.forEach(function(dot, i) { dot.classList.toggle('on', i === index); });
+  }
+  gallery.addEventListener('scroll', update, { passive: true });
+  update();
+}());
 </script>`;
 
 const STATIC_GA = `<!-- Google Analytics 4 -->
@@ -3674,14 +3692,16 @@ function venuePage(v, lang = 'ja', allFestivals = [], editionsByFestival = new M
     const srcset = loading === 'high' ? heroSrcsetAttr(source, sizes) : largeSrcsetAttr(source, sizes);
     return `<img ${dimensionAttrs(sourcePath)} src="${esc(src)}"${srcset} alt="${esc(name)}" ${loading === 'high' ? 'fetchpriority="high"' : `loading="${loading}"`} decoding="async"${imagePositionStyle(v)}>`;
   };
-  const hasGallery = gallery.length >= 2;
-  const galleryHtml = hasGallery
-    ? `<div class="venue-gallery venue-gallery-spread">
-        <div class="venue-gallery-main img">${v.image ? galleryImage(v.image, '(max-width: 900px) calc(100vw - 32px), calc((min(100vw, 1360px) - 80px - 132px) * 2 / 3 + 84px)', 'high') : ''}</div>
-        <div class="venue-gallery-small img">${galleryImage(gallery[0], '(max-width: 900px) calc(100vw - 32px), calc((min(100vw, 1360px) - 80px - 132px) / 3 + 36px)')}</div>
-        <div class="venue-gallery-small img">${galleryImage(gallery[1], '(max-width: 900px) calc(100vw - 32px), calc((min(100vw, 1360px) - 80px - 132px) / 3 + 36px)')}</div>
-      </div>`
-    : `<div class="venue-gallery venue-gallery-single img">${v.image ? galleryImage(v.image, '(max-width: 900px) calc(100vw - 32px), calc(min(100vw, 1360px) - 80px)', 'high') : ''}</div>`;
+  const slides = [v.image, ...gallery].filter(Boolean);
+  const mainSizes = '(max-width: 900px) calc(100vw - 32px), calc((min(100vw, 1360px) - 80px - 132px) * 2 / 3 + 84px)';
+  const smallSizes = '(max-width: 900px) calc(100vw - 32px), calc((min(100vw, 1360px) - 80px - 132px) / 3 + 36px)';
+  const galleryLabel = lang === 'en' ? `${esc(name)} photos` : `${esc(name)} の写真`;
+  const galleryHtml = slides.length >= 2
+    ? `<div class="venue-gallery venue-gallery-spread${slides.length === 2 ? ' venue-gallery-pair' : ''}" aria-label="${galleryLabel}" tabindex="0">
+        <div class="venue-gallery-main img">${galleryImage(slides[0], mainSizes, 'high')}</div>
+        ${slides.slice(1).map((source) => `<div class="venue-gallery-small img">${galleryImage(source, smallSizes)}</div>`).join('')}
+      </div><div class="venue-gallery-dots" aria-hidden="true">${slides.map((_, index) => `<span${index === 0 ? ' class="on"' : ''}></span>`).join('')}</div>`
+    : `<div class="venue-gallery venue-gallery-single img">${slides[0] ? galleryImage(slides[0], '(max-width: 900px) calc(100vw - 32px), calc(min(100vw, 1360px) - 80px)', 'high') : ''}</div>`;
   const buttonLink = (label, url) => url
     ? `<a class="btn2" href="${esc(safeUrl(url))}" target="_blank" rel="noopener">${label} ↗</a>`
     : '';
@@ -3805,7 +3825,7 @@ function venuePage(v, lang = 'ja', allFestivals = [], editionsByFestival = new M
   </div>
 </article>`;
 
-  const html = page({ title, desc, canonical, image, ogType: 'website', jsonLd: [jsonLd, breadcrumbLd('VENUES', '/venues.html', name, canonical), ...(faqLd ? [faqLd] : [])], body, lang, altHref, currentKey: 'venues', extraScripts: LANG_TOGGLE_SCRIPT + (eventsHtml ? VENUE_EVENTS_SCRIPT : ''), backgroundLayer: true })
+  const html = page({ title, desc, canonical, image, ogType: 'website', jsonLd: [jsonLd, breadcrumbLd('VENUES', '/venues.html', name, canonical), ...(faqLd ? [faqLd] : [])], body, lang, altHref, currentKey: 'venues', extraScripts: LANG_TOGGLE_SCRIPT + (slides.length >= 2 ? VENUE_GALLERY_SCRIPT : '') + (eventsHtml ? VENUE_EVENTS_SCRIPT : ''), backgroundLayer: true })
     .replace(/[ \t]+$/gm, '');
   return { file: path.join(LP_DIR, ...(lang === 'en' ? ['en', 'venues'] : ['venues']), `${v.id}.html`), html };
 }

@@ -8,6 +8,7 @@
   var esc = window.tjEscapeHtml || function (value) { return String(value == null ? '' : value); };
   var loc = window.tjLocalized || function (primary, ja, en) { return isEn ? (en || primary || ja || '') : (primary || ja || en || ''); };
   var venues = (typeof VENUES !== 'undefined' ? VENUES : []).filter(function (venue) { return venue && venue.id; });
+  var orderRank = {};
   var state = { city: 'ALL', subarea: 'ALL', type: 'ALL', featuredId: '', restored: false };
   var stateKey = 'tj:venue-hub-state:v1';
   var mapWrap = document.getElementById('venue-map');
@@ -165,7 +166,12 @@
     return order.filter(function (type) { return venues.some(function (venue) { return venue.type === type; }); });
   }
   function cityValues() {
-    return Array.from(new Set(venues.map(function (venue) { return String(venue.city || '').trim(); }).filter(Boolean))).sort(function (a, b) { return a.localeCompare(b, 'en'); });
+    var CITY_ORDER = ['TOKYO', 'OSAKA', 'AICHI', 'HAKUBA', 'KYOTO'];
+    return Array.from(new Set(venues.map(function (venue) { return String(venue.city || '').trim(); }).filter(Boolean))).sort(function (a, b) {
+      var ai = CITY_ORDER.indexOf(a), bi = CITY_ORDER.indexOf(b);
+      if (ai >= 0 || bi >= 0) return (ai >= 0 ? ai : CITY_ORDER.length) - (bi >= 0 ? bi : CITY_ORDER.length);
+      return a.localeCompare(b, 'en');
+    });
   }
   function subareaValues(city) {
     if (!city || city === 'ALL') return [];
@@ -226,7 +232,7 @@
       return (state.city === 'ALL' || venue.city === state.city)
         && matchesSubarea(venue)
         && (state.type === 'ALL' || venue.type === state.type);
-    }).sort(function (a, b) { return String(a.name || '').localeCompare(String(b.name || ''), 'en'); });
+    }).sort(function (a, b) { return orderRank[a.id] - orderRank[b.id]; });
   }
   function genreLine(venue) {
     var values = Array.isArray(venue.genre) ? venue.genre : String(venue.genre || '').split(/[\s,\/]+/);
@@ -367,13 +373,41 @@
     leafletMap.invalidateSize({ pan: false });
   }
   function saveState() {
-    try { sessionStorage.setItem(stateKey, JSON.stringify({ url: location.pathname + location.search, scrollY: scrollY, savedAt: Date.now() })); } catch (_) {}
+    try {
+      sessionStorage.setItem(stateKey, JSON.stringify({ url: location.pathname + location.search, scrollY: scrollY, savedAt: Date.now(), order: venues.slice().sort(function (a, b) { return orderRank[a.id] - orderRank[b.id]; }).map(function (venue) { return venue.id; }) }));
+    } catch (_) {}
+  }
+  function savedState(event) {
+    if (event && event.persisted) return null;
+    try {
+      var saved = JSON.parse(sessionStorage.getItem(stateKey) || 'null');
+      if (!saved || saved.url !== location.pathname + location.search || Date.now() - saved.savedAt > 1800000) return null;
+      return saved;
+    } catch (_) { return null; }
+  }
+  function setOrder(order) {
+    var seen = {};
+    var ids = [];
+    (order || []).forEach(function (id) {
+      if (!seen[id] && venues.some(function (venue) { return venue.id === id; })) { seen[id] = true; ids.push(id); }
+    });
+    venues.forEach(function (venue) { if (!seen[venue.id]) { seen[venue.id] = true; ids.push(venue.id); } });
+    orderRank = {};
+    ids.forEach(function (id, index) { orderRank[id] = index; });
+  }
+  function shuffleOrder() {
+    var ids = venues.map(function (venue) { return venue.id; });
+    for (var i = ids.length - 1; i > 0; i -= 1) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = ids[i]; ids[i] = ids[j]; ids[j] = tmp;
+    }
+    setOrder(ids);
   }
   function restoreState(event) {
     if (event && event.persisted) return;
     try {
-      var saved = JSON.parse(sessionStorage.getItem(stateKey) || 'null');
-      if (!saved || saved.url !== location.pathname + location.search || Date.now() - saved.savedAt > 1800000) return;
+      var saved = savedState(event);
+      if (!saved) return;
       sessionStorage.removeItem(stateKey);
       requestAnimationFrame(function () { requestAnimationFrame(function () { scrollTo(0, saved.scrollY); }); });
     } catch (_) {}
@@ -426,6 +460,8 @@
     if (pin && mapSurface.contains(pin)) choose(pin.dataset.id);
   });
   readUrl();
+  var saved = savedState();
+  if (saved && Array.isArray(saved.order)) setOrder(saved.order); else shuffleOrder();
   if (typeof ResizeObserver === 'function') {
     new ResizeObserver(scheduleMapTopAlignment).observe(mapWrap);
   }

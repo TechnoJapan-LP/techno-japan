@@ -43,7 +43,7 @@
 <link rel="preload" as="font" type="font/woff2" href="/fonts/bebas-neue-v16-latin.woff2" crossorigin>
 
 <link rel="stylesheet" href="/common.css?v=62">
-<link rel="stylesheet" href="/detail.css?v=104">
+<link rel="stylesheet" href="/detail.css?v=105">
 <script type="application/ld+json">[{"@context":"https://schema.org","@type":["NightClub","MusicVenue"],"@id":"https://techno-japan.media/venues/about.html#venue","name":"about","alternateName":"アバウト","inLanguage":"en","description":"about is a club in the basement of the Takahashi Building in Sakae, Nagoya, open since 2009. A mid-sized room for about 150 people, it focuses on four-on-the-floor nights across techno, house and psychedelic styles. It has close ties to Germany's underground scene, and many German artists have played here. Hours and entry vary by party.","image":["https://techno-japan.media/images/venues/about.webp"],"url":"https://techno-japan.media/en/venues/about.html","sameAs":["https://www.club-about.com/","https://www.instagram.com/about.kiyo/"],"address":{"@type":"PostalAddress","addressLocality":"AICHI","addressCountry":"JP","streetAddress":"B1F, Takahashi Bldg., 4-13-3 Sakae, Naka-ku, Nagoya, Aichi"},"geo":{"@type":"GeoCoordinates","latitude":35.1678,"longitude":136.9118},"dateModified":"2026-12-09"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"TECHNO JAPAN","item":"https://techno-japan.media/"},{"@type":"ListItem","position":2,"name":"VENUES","item":"https://techno-japan.media/venues.html"},{"@type":"ListItem","position":3,"name":"about","item":"https://techno-japan.media/en/venues/about.html"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I get to about?","acceptedAnswer":{"@type":"Answer","text":"3 min walk from Sakae Station Exit 12 (Nagoya Subway)"}},{"@type":"Question","name":"What are the hours at about?","acceptedAnswer":{"@type":"Answer","text":"Varies by event"}},{"@type":"Question","name":"What genres are played at about?","acceptedAnswer":{"@type":"Answer","text":"TECHNO / HOUSE / OTHERS"}},{"@type":"Question","name":"What is the address of about?","acceptedAnswer":{"@type":"Answer","text":"B1F, Takahashi Bldg., 4-13-3 Sakae, Naka-ku, Nagoya, Aichi"}}]}]</script>
 </head>
 <body>
@@ -82,7 +82,10 @@
 <article class="detail-page venue-detail venue-detail-v2">
   <div class="wrap venue-detail-wrap">
     <nav class="venue-breadcrumb mono" aria-label="Breadcrumb"><a href="/en/venues.html">Venues</a><span>/</span><a href="/en/venues.html?area=AICHI">Aichi</a><span>/</span><span>about</span></nav>
-    <div class="venue-gallery venue-gallery-single img"><img width="1920" height="1920" src="/images/venues/about.webp" srcset="/images/derivatives/card/venues/about--77eaaf73-xs.webp 240w, /images/derivatives/card/venues/about--77eaaf73-sm.webp 480w, /images/derivatives/card/venues/about--77eaaf73-md.webp 720w, /images/derivatives/card/venues/about--77eaaf73-lg.webp 960w, /images/venues/about.webp 1920w" sizes="(max-width: 900px) calc(100vw - 32px), calc(min(100vw, 1360px) - 80px)" alt="about" fetchpriority="high" decoding="async" style="object-position:center"></div>
+    <div class="venue-gallery venue-gallery-spread venue-gallery-pair" aria-label="about photos" tabindex="0">
+        <div class="venue-gallery-main img"><img width="1920" height="1920" src="/images/venues/about.webp" srcset="/images/derivatives/card/venues/about--77eaaf73-xs.webp 240w, /images/derivatives/card/venues/about--77eaaf73-sm.webp 480w, /images/derivatives/card/venues/about--77eaaf73-md.webp 720w, /images/derivatives/card/venues/about--77eaaf73-lg.webp 960w, /images/venues/about.webp 1920w" sizes="(max-width: 900px) calc(100vw - 32px), calc((min(100vw, 1360px) - 80px - 132px) * 2 / 3 + 84px)" alt="about" fetchpriority="high" decoding="async" style="object-position:center"></div>
+        <div class="venue-gallery-small img"><img width="1920" height="1441" src="/images/venues/about-2.webp" srcset="/images/derivatives/card/venues/about-2--70df84a7-xs.webp 240w, /images/derivatives/card/venues/about-2--70df84a7-sm.webp 480w, /images/derivatives/card/venues/about-2--70df84a7-md.webp 720w, /images/derivatives/card/venues/about-2--70df84a7-lg.webp 960w, /images/venues/about-2.webp 1920w" sizes="(max-width: 900px) calc(100vw - 32px), calc((min(100vw, 1360px) - 80px - 132px) / 3 + 36px)" alt="about" loading="lazy" decoding="async" style="object-position:center"></div>
+      </div><div class="venue-gallery-dots" aria-hidden="true"><span class="on"></span><span></span></div>
     <section class="venue-head">
       <div class="venue-head-copy">
         <div class="venue-head-meta"><span class="pill">CLUB</span><span class="mono">Sakae · Aichi</span></div>
@@ -222,6 +225,22 @@
 <script src="/common.js?v=24" defer></script>
 <script src="/search.js?v=11" defer data-hub-src="/data-hub.js?v=11"></script>
 <script src="/lang-toggle.js?v=4" defer></script>
+<script>
+(function() {
+  'use strict';
+  var gallery = document.querySelector('.venue-gallery-spread');
+  var dots = document.querySelectorAll('.venue-gallery-dots span');
+  if (!gallery || !dots.length) return;
+  function update() {
+    var width = gallery.clientWidth;
+    if (!width) return;
+    var index = Math.max(0, Math.min(dots.length - 1, Math.round(gallery.scrollLeft / width)));
+    dots.forEach(function(dot, i) { dot.classList.toggle('on', i === index); });
+  }
+  gallery.addEventListener('scroll', update, { passive: true });
+  update();
+}());
+</script>
 <script src="/detail.js?v=5" defer></script>
 </body>
 </html>
