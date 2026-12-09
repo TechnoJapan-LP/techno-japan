@@ -18291,3 +18291,15 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 ### 次の担当への注意・判断待ち
 - `detail.css` v105 のため、非会場詳細ページは生成物を戻して旧 v104 のまま。アセット検査は混在を警告するが成功扱い。全詳細ページを v105 に揃える場合は、生成差分を確認してから判断すること。
 - 公開前に必須の preflight と実ブラウザ確認を Claude が実施し、未確認の2検査とスマホ操作を確認すること。
+
+### 会場一覧ランダム順・エリア順・会場写真2枚／スマホカルーセル — Claude の検証と公開（2026-12-10）
+- 実施: Codex 実装のレビュー、指摘3件を Codex に修正させた（CMS プレビューの印が消える／重複、印の色 `--text-a24` が未定義で透明、`?v` 上げ忘れ3件は preflight が検出）。
+- コミット: `bc0574a56`（本体）`64aa5e8d8`（詳細ページ detail.css v105 揃え、差分は版番号のみ570枚）`094428b0a` `94812b5ae`（?v）。preflight 全104件成功で main へ。Deploy 成功、`gh workflow run "Publish pipeline"` 成功（run 48382269014）。
+- 検証（本番 https://techno-japan.media、headless Chrome、UA 末尾 TJAudit）:
+  - venues.html PC 1440×900: 2回の読み込みで Featured が MITSUKI → LIQUIDROOM と変化、エリア順 ALL,TOKYO,OSAKA,AICHI,HAKUBA,KYOTO、TOKYO 絞り込みで相対順維持、カードを開いて戻ると同じ順・scrollY 900 に復元、表示「Sort · Random」。
+  - 会場ページ PC: club-red（2枚）849×472＋419×472、dj-bar-steam（3枚）849×472＋419×230×2、womb（1枚）single。
+  - スマホ 390×844 dpr3 mobile+touch: 2枚/3枚とも 358×239 の横スクロール、印が ●○ → ○● / ●○○ → ○●○ → ○○● と移動、ページの横はみ出しなし、最後の写真も読込済み、印の色は赤と rgba(240,237,232,.25)。
+  - CMS `?cb=40417`（cms.js?v=249）: club-red=pair 2枚・印2、dj-bar-steam=spread 3枚・印3、womb=single・印0（印付きテンプレートからの切替で重複なし）。保存なし、formDirty=false。
+- 変更したパターン: ハブ一覧のソート（venues-phase3.js のみ）、CITY チップ順、会場ギャラリーのマークアップ（build／cms.js の2箇所）。
+- 未確認の類似パターン: 実機 iPhone Safari でのスワイプ（headless のタッチ模擬のみ）。EN の会場ページは生成物の構造一致のみ確認、画面は未確認。フェス・アーティスト一覧の並び順は今回対象外（変更なし）。
+- 次の担当への注意: 会場ギャラリーの印は `.venue-gallery-dots`（ギャラリーの直後の兄弟要素）。CMS プレビューは差し替え前に既存の印を消す作り。
