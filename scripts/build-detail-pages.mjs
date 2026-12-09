@@ -376,35 +376,19 @@ function truncateAtWord(value, max) {
   return `${cut || text.slice(0, max - 1).trim()}…`;
 }
 
-function articleSeoTitle(title, festivalName = '', year = '') {
-  const parts = splitArticleTitle(title);
-  const short = parts.short;
-  const sub = parts.sub;
+function articleSeoTitle(title) {
+  const { short, sub } = splitArticleTitle(title);
   const suffix = ' | TECHNO JAPAN';
-  const subRoom = 65 - suffix.length - short.length - 3; // short + " — " + sub
-  if (sub && subRoom >= 12) {
-    return `${short} — ${truncateAtWord(sub, subRoom)}${suffix}`;
-  }
-  if (festivalName && year) {
-    const festivalTitle = `${short} ${year}: Lineup, Dates & Tickets${suffix}`;
-    if (festivalTitle.length <= 65) return festivalTitle;
-  }
-  return `${truncateAtWord(short, 65 - suffix.length)}${suffix}`;
+  return sub ? `${short} — ${sub}${suffix}` : `${short}${suffix}`;
 }
 
 function japaneseArticleSeoTitle(title) {
   const { short, sub } = splitArticleTitle(title);
   const suffix = ' — TECHNO JAPAN';
-  const shortOnly = () => truncate(`${short}${suffix}`, 60);
-  if (!sub) return shortOnly();
+  if (!sub) return `${short}${suffix}`;
 
   const joiner = /[】」』]$/.test(short) ? '' : '｜';
-  const subRoom = 60 - suffix.length - short.length - joiner.length;
-  if (sub.length <= subRoom) return `${short}${joiner}${sub}${suffix}`;
-
-  const kept = sub.slice(0, Math.max(0, subRoom - 1)).replace(/[、・，\s]+$/, '');
-  if (kept.length < 8) return shortOnly();
-  return `${short}${joiner}${kept}…${suffix}`;
+  return `${short}${joiner}${sub}${suffix}`;
 }
 
 // primary は既存互換の値。言語別値が未入力なら primary、さらに反対言語へ
@@ -1703,11 +1687,8 @@ function articlePage(a, resolveEntities, lang = 'ja', festivals = [], editionsBy
   const hasIdYear = /(?:^|[^0-9])20\d{2}(?![0-9])/.test(String(a.id || ''));
   const hasArticleDate = Boolean(String(a.date || '').trim() || String(a.publishAt || '').trim());
   const relatedEdition = relatedFestival && (selectedEdition || (!hasIdYear && !hasArticleDate ? latestEdition(editionsByFestival.get(festivalId) || []) : null));
-  const relatedYear = relatedEdition?.EDITION?.match(/^\d{4}/)?.[0]
-    || relatedEdition?.DATE_START?.match(/^\d{4}/)?.[0]
-    || '';
   const title = lang === 'en'
-    ? articleSeoTitle(L.title, relatedFestival ? (relatedFestival.name_en || relatedFestival.name) : '', relatedYear)
+    ? articleSeoTitle(L.title)
     : japaneseArticleSeoTitle(L.title);
   const relatedFestivalPath = relatedFestival
     ? path.join(LP_DIR, 'festivals', `${relatedFestival.id}.html`)

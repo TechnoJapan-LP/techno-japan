@@ -17858,3 +17858,36 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 ### 次の担当への注意・判断待ち
 - localhost bind可能な環境で `node scripts/check_article_share_card.mjs` を実行すること。CMS変更を含むため、公開前は `bash scripts/preflight.sh` を全件成功させ、実ブラウザ確認結果を追記すること。
 - 追記（Claude）: 2026-12-08 ユーザーが iPhone 実機で「シェア画像 → Instagram ストーリーズ → リンクスタンプ」まで成功を確認。指摘は「リンクコピーの合図が無い」のみ → 本変更で対応。headless（390×844/dpr3）で、会場ページの SHARE コピー: チェックマーク＋赤枠＋「コピーしました」、シートのコピー: 「✓ コピーしました」赤枠を目視。`check_article_share_card.mjs` 全件成功（記事 JA/EN の SHARE 欄コピー・シートのコピー・画像をシェア時の「✓ リンクはコピー済み」持続を含む）。実機での見え方は未確認。
+
+## 2026-12-09 SEO phase2 タスク1（記事タイトルの省略停止）
+
+### 実施
+- `scripts/build-detail-pages.mjs` の記事SEOタイトル生成を修正し、JA/ENとも入力タイトルの短題・副題を省略せず出力するようにした。
+- 記事の `<title>` / `og:title` / `twitter:title` は共通の生成タイトルを使うため、3箇所すべてに同じ全文を反映した。
+- `scripts/check_titles.mjs` は記事だけ旧来の文字数上限を適用せず、非記事ページの上限検査とJA副題反映検査を維持した。
+- `node scripts/build-detail-pages.mjs` で生成物を更新した。`codex-seo-phase2.md` は変更していない。
+
+### コミット
+- 未コミット（ユーザー指示により git commit / push / branch 操作なし）。
+
+### 検証
+- `node scripts/build-detail-pages.mjs`: 成功（633ページ、41ページ更新）。
+- `node --check scripts/build-detail-pages.mjs`: 成功。
+- `node --check scripts/check_titles.mjs`: 成功。
+- `node scripts/check_titles.mjs`: 成功。
+- `git diff --check`: 成功。
+- `bash scripts/preflight.sh`: 未実施（ユーザー実行予定）。
+- 実ブラウザ確認: 未実施（今回の変更は詳細ページのSEOメタデータ生成）。
+
+### 変更したパターン
+- 記事JAの副題末尾を `…` で切る処理を廃止。
+- 記事ENの副題末尾を `…` で切る処理と、長い場合に別のフェス名・年文言へ置換する処理を廃止。
+- JA/EN記事の `<title>`、`og:title`、`twitter:title` の全文出力。
+- 記事タイトルの非切り詰め仕様に合わせた `check_titles.mjs` の回帰検査。
+
+### 未確認の類似パターン
+- 非記事ページ（フェス・アーティスト・会場）のタイトル生成は変更していない。確認済み・0件。
+- 記事の JSON-LD `headline` は今回変更していない。確認済み・0件。
+
+### 次の担当への注意・判断待ち
+- `bash scripts/preflight.sh` を実行し、全件成功を確認してからユーザー側で commit / push すること。
