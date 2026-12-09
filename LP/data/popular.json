@@ -1,15 +1,15 @@
 {
-  "generatedAt": "2026-12-08T06:09:28.572Z",
+  "generatedAt": "2026-12-09T03:49:58.681Z",
   "days": 30,
   "source": "ga4",
   "items": [
     {
       "id": "japan-festival-2026-october",
-      "views": 230
+      "views": 203
     },
     {
       "id": "japan-festival-2026-november",
-      "views": 101
+      "views": 97
     },
     {
       "id": "dei-fest-2026-info",
@@ -17,27 +17,27 @@
     },
     {
       "id": "mutek-jp-2026-info",
-      "views": 87
+      "views": 84
     },
     {
       "id": "resonance-2026-info",
       "views": 62
     },
     {
-      "id": "labyrinth-2026-info",
-      "views": 61
+      "id": "rdc-2027-lineup",
+      "views": 57
     },
     {
-      "id": "rdc-2027-lineup",
+      "id": "labyrinth-2026-info",
       "views": 56
     },
     {
-      "id": "denki-bodhisattva-2026-info",
-      "views": 44
+      "id": "rural-2027-lineup",
+      "views": 47
     },
     {
-      "id": "rural-2027-lineup",
-      "views": 43
+      "id": "denki-bodhisattva-2026-info",
+      "views": 42
     },
     {
       "id": "topia-2026-info",
@@ -46,6 +46,10 @@
     {
       "id": "asia-music-event-2026-news",
       "views": 28
+    },
+    {
+      "id": "nippachi-2026-info",
+      "views": 25
     },
     {
       "id": "asia-festival-2026-second",
@@ -57,38 +61,38 @@
     },
     {
       "id": "otsukimi-2026-info",
-      "views": 21
-    },
-    {
-      "id": "nippachi-2026-info",
-      "views": 19
+      "views": 18
     },
     {
       "id": "forest-sound-camp-info",
-      "views": 16
+      "views": 17
     },
     {
       "id": "sawagi-festival-2026-info",
       "views": 14
     },
     {
+      "id": "snow-mashine-2027-info",
+      "views": 13
+    },
+    {
       "id": "intergalactic-2026-info",
       "views": 12
     },
     {
-      "id": "snow-mashine-2027-info",
-      "views": 12
+      "id": "treak-2026-info",
+      "views": 10
     },
     {
       "id": "japan-festival-2026-september",
       "views": 8
     },
     {
-      "id": "treak-2026-info",
-      "views": 8
+      "id": "odyssey-2026-info",
+      "views": 6
     },
     {
-      "id": "odyssey-2026-info",
+      "id": "the-vault-denki-bodhisattva-2026-info",
       "views": 6
     },
     {

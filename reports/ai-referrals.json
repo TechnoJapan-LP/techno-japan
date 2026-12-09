@@ -1,27 +1,27 @@
 {
-  "generatedAt": "2026-12-08T06:09:29.967Z",
+  "generatedAt": "2026-12-09T03:50:01.710Z",
   "propertyId": "535755449",
   "periods": {
     "current": {
-      "startDate": "2026-11-11",
-      "endDate": "2026-12-08",
+      "startDate": "2026-11-12",
+      "endDate": "2026-12-09",
       "label": "直近28日"
     },
     "previous": {
-      "startDate": "2026-10-14",
-      "endDate": "2026-11-10",
+      "startDate": "2026-10-15",
+      "endDate": "2026-11-11",
       "label": "前の28日"
     }
   },
   "current": {
-    "sessions": 121,
-    "totalUsers": 118,
-    "share": 0.0466820987654321,
+    "sessions": 122,
+    "totalUsers": 119,
+    "share": 0.04789948959560267,
     "bySource": [
       {
         "source": "chatgpt.com",
-        "sessions": 112,
-        "totalUsers": 109
+        "sessions": 113,
+        "totalUsers": 110
       },
       {
         "source": "gemini.google.com",
@@ -131,8 +131,8 @@
         "totalUsers": 2
       }
     ],
-    "allSessions": 2592,
-    "allTotalUsers": 1980
+    "allSessions": 2547,
+    "allTotalUsers": 1944
   },
   "previous": {
     "sessions": 0,
