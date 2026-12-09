@@ -3503,7 +3503,7 @@ function venuePage(v, lang = 'ja', allFestivals = [], editionsByFestival = new M
   const pick = (en, ja) => String((lang === 'en' ? (en || ja) : ja) ?? '').trim();
   const accessText = pick(v.access_en, v.access);
   const hoursText = pick(v.hours_en, v.hours);
-  const charge = pick(v.charge_en, v.charge);
+  const charge = String((lang === 'en' ? (v.charge_en || v.charge) : v.charge) || '').trim();
   const hasAccess = Boolean(accessText);
   const hasHours = Boolean(hoursText);
   const hasCharge = Boolean(charge);

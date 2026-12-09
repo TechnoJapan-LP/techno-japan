@@ -18205,6 +18205,7 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 
 ### 検証
 - `node scripts/build-detail-pages.mjs`: 成功。`LP/` 以下の生成HTML差分は0件。差分ページなし。`LP/en/venues/cavalier.html` の英語titleは `CAVALIER (Nakagyo) — Bar in Kyoto: Access, Hours | TECHNO JAPAN` で、存在しない Cover Charge は出ていない。
+- 追加確認（2026-12-10）: `charge` を指定のフォールバック式へ復帰し、CMS会場検査・会場詳細検査・再生成・title検査が成功。cavalier英語ページは title に Cover Charge なし、Facts に Charge 行なし。
 - `python3 scripts/generate-sitemap.py`: 2回実行とも成功。`LP/sitemap.xml` と `LP/data/sitemap-dates.json` は実行前後および1回目/2回目で差分なし。変更URL・日付なし。
 - `node scripts/check_titles.mjs`: 成功（JA 60字以内 / EN 65字以内）。
 - `node scripts/check_jsonld.mjs`: 成功（構造化データとAI向けファイルは健全）。
