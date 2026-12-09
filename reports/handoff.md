@@ -18056,3 +18056,99 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 - タスク3を進めるには cms.js のプレビュー（会場・フェス）も新しい表に合わせる必要があり、Publish 経路の実機確認（Publish pipeline 実行＋CMS 実機）が要る。進め方は Perkey の判断待ち。
 - フェスページは既存 Facts に 開催日・会場・都道府県・ジャンル、アクションボタンに公式サイト・チケットがすでにあるため、「重複させない」方針なら新しい表は不要という見方もある。
 - 追記（2026-12-09）: pre-push の check_asset_versions.py が「detail.css が ?v=104 導入後に変更されている」と失敗した（タスク3で変更→revert で内容は main と同一だが履歴で検出）。cms.js に触れずに済ませるため、origin/main からタスク1・2・4のコミットだけを積み直したブランチで push した（旧履歴はローカルの seo/phase2-tech-old）。
+
+## 2026-12-09 / Codex / CMS VENUE プレビューを最新会場ページ構造へ同期（未コミット）
+
+### 実施
+- `LP/cms.js` の `renderVenueTemplatePreview_()` を更新し、JA の地名変換、gallery の single / spread 再生成、長い会場名クラス、かな・説明・リンク行の生成、Google Maps の座標優先リンク、Facts / Features / GOOD TO KNOW の再生成、借用テンプレートの residents / 最終更新日除去を本番生成規則へ同期。
+- `PLACE_JA`、`VENUE_PRACTICAL_FEATURES`、`VENUE_FEATURE_LABELS` の CMS 側コピーと一致検査を追加。ジャンル / Features チップ操作後のプレビュー再描画も追加。
+- `LP/cms.html` の `cms.js` 版数を `v=246` に更新。
+
+### コミット
+- 未コミット・未 push（ユーザー指定どおり）。
+
+### 検証
+- `node --check LP/cms.js`: 成功。
+- `node scripts/check_cms_detail_preview.mjs`: 成功。
+- `python3 scripts/check_asset_versions.py --no-diff`: 成功。
+- `git diff --check`: 成功。
+- 実ブラウザ確認: Claude が実施予定。
+- `bash scripts/preflight.sh`: 未実施（ユーザー指定どおり）。
+
+### 変更したパターン
+- 借用 venue の除去対象: `.venue-artists` / `.detail-last-updated` を追加。
+- 会場プレビューの地名、gallery、タイトルクラス、かな・説明・リンク、Facts / Features / GOOD TO KNOW、Instagram 表示、Google Maps リンク。
+- `v-genre` / `v-features` / `f-genre` チップクリック後の再描画。
+
+### 未確認の類似パターン
+- 実ブラウザでの CMS 入力→プレビュー→再表示、PC / モバイル表示、DRAFT 借用テンプレートと同一会場テンプレートの操作: Claude が実施予定。
+- `v-gallery-2/3` のパス・URL入力、画像表示、リンク遷移: Claude が実施予定。
+- 確認済み・0件（今回の対象外の FESTIVAL プレビュー変更）。
+
+### 次の担当への注意・判断待ち
+- CMS は `?cb=<乱数>` 付きで開き、必要なら Cmd+Shift+R で `cms.js?v=246` を強制再読込すること。
+- 実ブラウザ確認と full preflight が完了するまで公開済みとして扱わないこと。今回、commit / push / Publish / 本番データ書き込みは行っていない。
+
+### 追加修正（レビュー対応）
+- kana を挿入したノードから description / links を順番に挿入するよう修正し、本番と同じ `title → kana → description → links` を保証。
+- CMS に英語欄がない venue では、現在の `v-id` と一致する `editState.venue.desc_en` のみを説明文の英語フォールバックに使用。別会場・新規作成の値は混ぜない。
+- 回帰検査に挿入順と `editState.venue.desc_en` フォールバックのソース検査を追加。
+- 追加検証: `node --check LP/cms.js`、`node scripts/check_cms_detail_preview.mjs`、`git diff --check` は修正後に成功。
+- 未確認の類似パターン: フェスの `f-descEn` も CMS 入力欄がない場合の英語プレビュー反映は今回変更対象外。
+
+### Claude による検証（2026-12-09）
+- `bash scripts/preflight.sh`（省略なし）: ✅ 全104件 成功。
+- 実ブラウザ: 本番 CMS `https://techno-japan.media/cms.html?cb=73914`（PC 幅 1255px、ログイン済み）に、新しい `renderVenueTemplatePreview_` 一式をメモリ上だけで読み込んで確認（保存・Publish・本番データ書き込みなし）。
+  - 公開済み会場22件すべてで、フォームに読み込んだ値から作ったプレビューの パンくず／ギャラリー／meta／タイトル／かな／説明／リンク／Facts が、本番の会場ページと HTML 一致（画像の srcset 等の属性は除外して比較）。都市を書き換えると差が出ることも確認（検査が差を検出できる）。
+  - 修正前の実測: DRAFT「about」は WOMB を借り、WOMB の RESIDENTS（Risa Taniguchi）と最終更新日が表示されていた。修正後は除去され、注記が出る。
+  - about＋追加写真2枚（URL欄に仮入力）＋Features 3件: 3枚並び、title→kana→description→links の順、JA/EN 切替、Features と GOOD TO KNOW を確認。スマホ幅表示も目視。仮入力は保存せず破棄。
+- 未確認: チップ（ジャンル・Features）クリックでの自動再描画は、本番 CMS に新 cms.js が載っていないため実画面では未確認（ソースの検査のみ）。公開後に CMS で確認する。Publish pipeline の実行は未実施（今回は Publish 経路のコードは触っていないが、AGENTS.md の規定上 cms.js 変更のため公開時に実施）。
+
+## 2026-12-09 / Codex / CMS FESTIVAL プレビューを開催回ベースへ同期（未コミット）
+
+### 実施
+- `renderFestivalTemplatePreview_()` を、本番の開催回選択規則（JSTの今日以降の終了日を持つ回、なければ最新回）に合わせ、日時・会場・都道府県・地図URL・開催回チケット・開催回フライヤー・UPCOMING/ARCHIVE・edition label を反映。
+- ヒーロー画像の未設定時を `detail-hero-image detail-hero-gradient` / `aria-hidden` に統一し、Actions に Official site / Tickets / Save / Instagram を再生成。ジャンルは保存済み配列の順を維持して選択中の値を追加。
+- 開催回の追加・削除・選択・フィールド変更時に詳細プレビューを再描画。
+- 会場プレビューの `editState.venue.desc_en` フォールバックを撤回し、`v-descEn` のみを使用。前回エントリの記述は改変せず、今回の変更で撤回を記録。
+- `scripts/check_cms_detail_preview.mjs` に開催回参照、Save / Instagram、gradient、会場英語フォールバック不使用の検査を追加。`LP/cms.html` の `cms.js?v=246` を `v=247` に更新。
+
+### コミット
+- 未コミット・未 push（ユーザー指定どおり）。
+
+### 検証
+- `node --check LP/cms.js`: 成功。
+- `node scripts/check_cms_detail_preview.mjs`: 成功。
+- `python3 scripts/check_asset_versions.py --no-diff`: 成功。
+- `git diff --check`: 成功。
+- 実ブラウザ確認・`bash scripts/preflight.sh`: 未実施（Claude 実施待ち）。
+
+### 変更したパターン
+- FESTIVAL プレビューの開催回依存値、ヒーローの画像なし状態、Facts 4項目、Actions 4要素、Overview フライヤー、開催回変更時の再描画。
+- VENUE 英語説明の `editState` フォールバック撤回と検査。
+
+### 未確認の類似パターン
+- 実ブラウザでの FESTIVAL 同一フェス／借用テンプレート、PC／モバイル、開催回編集・追加・削除後の表示、Save / Instagram / Map リンク、画像なし gradient: 未確認。
+- 確認済み・0件: `new Function` / `eval` の追加、会場側のその他ロジック変更。
+
+### 次の担当への注意・判断待ち
+- CMS は `?cb=<乱数>` 付きで開き、必要なら Cmd+Shift+R で `cms.js?v=247` を強制再読込すること。
+- 実ブラウザ確認と省略なしの `bash scripts/preflight.sh` が完了するまで、公開済みとして扱わないこと。Publish 経路を触ったため、公開時は AGENTS.md の Publish pipeline 確認も必要。
+
+### 追加修正（本番 CMS 85件比較後）
+- 現在の開催回が存在する場合、Location / Date / Tickets は開催回の値だけを使い、FESTIVAL 共通フォーム値へのフォールバックを開催回なしの場合に限定。
+- `editRow()` の festival / venue / artist / article 分岐で、前の行の画像プレビューが残らないよう対象プレビューを先に非表示・空化。
+- ブランドフライヤーの「他開催回所有」判定を `f-flyer` の生パス基準に変更し、`pick-flyer.mjs` と同じ拡張子除外・大文字小文字無視・URL origin 除去の比較へ修正。
+- 検査に上記の開催回フォールバック、フライヤー比較、4セクションの画像プレビューリセットを追加。
+- 追加検証は次の担当で実施: `node --check LP/cms.js`、`node scripts/check_cms_detail_preview.mjs`、`python3 scripts/check_asset_versions.py --no-diff`、`git diff --check`。
+- 追加修正: PREF が空の開催回ではフェス本体の city にフォールバックし、Facts の Prefecture と地図リンク地域を本番規則へ一致。
+
+### Claude による検証（フェス、2026-12-09）
+- 実ブラウザ: 本番 CMS（`https://techno-japan.media/cms.html?cb=40419`、PC 幅 1255px、ログイン済み）に新しいフェスプレビュー関数をメモリ上だけで読み込み、公開済みフェス85件すべてで、フォームに読み込んだ値＋開催回から作ったプレビューを本番ページと比較（保存・Publish・本番データ書き込みなし）。
+  - 修正前（本番の現行コード）: Facts の Prefecture 84件・Location 20件・Date 2件・Genre 3件、ボタン欄85件、概要欄37件、ヒーロー18件で不一致。
+  - 修正後: ヒーロー（画像の有無・状態表示）、Date、Location、Genre、ボタン（Official site / Tickets / Save / Instagram）、フライヤー、説明文が85件すべて一致。Prefecture は最終修正（`current?.pref || f-city`）後に別途85件を照合し一致（照合用の地名表が短かった2件を除き、cms.js の表では一致）。
+  - 一覧から Cancel せずに別の項目を開くと、前の項目の画像がプレビューに残る不具合を実測で発見（HALOLA CAMP に moment の画像）。editRow 冒頭で画像プレビューを空にして解消。
+  - mutek をプレビューボタン経由で表示し、PC 幅の見た目を目視。
+- 訂正: 前回エントリの「CMS に英語説明欄が無い」は Claude の調査ミス（`v-descEn` / `f-descEn` は cms.js:5097 付近で実行時に生成）。会場の `editState.venue.desc_en` フォールバックは撤回済み。
+- 未確認: チップ・開催回の欄を操作したときの自動再描画（本番 CMS に新しい cms.js が載ってから確認）。借用テンプレートでのフェス表示（DRAFT フェス）の目視。
+- 開催回操作・チップ操作の付随プレビュー再描画を `refreshDetailPreviewSafely_()` 経由にし、簡易 DOM での例外が編集処理を止めないよう修正。
