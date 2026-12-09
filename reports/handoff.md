@@ -18223,3 +18223,35 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 ### 次の担当への注意・判断待ち
 - preflight は環境制約と旧式検査のため全件成功していない。commit / push は行わない。
 - 生成HTML・サイトマップに差分が出ていないため、公開データの更新やCMS操作は不要。
+## 2026-12-10 / Codex / 段階1: venue meta description 修正（未コミット）
+
+### 実施
+- `scripts/build-detail-pages.mjs` の Facts 用英語値を `access_en || access` / `hours_en || hours` に戻し、meta description 用は英語 `access_en` / `hours_en` のみ、日本語 `access` / `hours` のみを使う変数へ分離。
+- 候補順を `I→A→H / I→A / A→H / A / I→H / I / H / fallback` に修正。I は紹介文の最初の1文、容量表現を含む紹介文は除外。アクセス・営業時間は短縮・翻訳せず、文境界の句読点のみ補う。
+- 全38会場・日英76ページを再生成し、`/private/tmp/claude-501/s/745097309174/scratchpad/venue-desc.md` を作り直した。採用件数は JA: 1=29, 2=8, 3=1, 4〜8=0 / EN: 1=6, 2=12, 3=15, 4=3, 5=2, 6〜8=0。
+
+### コミット
+- 未コミット・未 push（ユーザー指定どおり）。git の書き込み操作、データ・CMS変更なし。
+
+### 検証
+- `node scripts/build-detail-pages.mjs`: 成功（外部画像223件は取得失敗のため既存寸法へフォールバック）。
+- `node scripts/check_jsonld.mjs`: 成功。
+- `node scripts/check_titles.mjs`: 成功。
+- JA/EN 76ページの上限内を確認。fallback 採用は日英とも0件。
+- `womb` は JA 候補1・100字、EN 候補2・148字。`unit` は JA/EN とも候補1・70/149字。`circus-tokyo` は JA 候補2・72字、EN 候補3・116字。`o-east` は JA 候補2・99字、EN 候補5・77字。
+- データ・CMSには触れていない。Facts表示の生成経路も変更なし。
+- `compactAccess` とアクセス文の短縮処理が生成コードに残っていないことを確認。CMSテストfixtureの `.replace()` は入力欄を空にする処理で、アクセス文の加工ではない。
+- 実ブラウザ確認・`bash scripts/preflight.sh`: 未実施。Publish / 本番確認も未実施（今回の依頼範囲は生成・検査まで）。
+
+### 変更したパターン
+- 会場 meta description の候補順を紹介文優先へ変更。
+- 紹介文の容量表現除外、日英上限、文途中切断なし、データ文の短縮・翻訳なしを維持。
+- `venue-desc.md` の再生成と Facts 比較記録。
+
+### 未確認の類似パターン
+- 確認済み・0件: 日英76ページの上限超過、fallback 採用、指定4会場の候補番号・字数不一致。
+- 未確認: `metaDescription` / `metaDescription_en` の直接入力値がある将来データでの表示、実ブラウザでの検索結果・SNSカード表示。
+
+### 次の担当への注意・判断待ち
+- `reports/handoff.md` を含めて commit すること。`bash scripts/preflight.sh` が通るまで push しないこと。
+- CMS・データへの書き込みはしていない。Publish pipeline と実ブラウザ確認は公開前手順に従うこと。

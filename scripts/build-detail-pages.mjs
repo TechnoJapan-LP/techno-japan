@@ -3458,6 +3458,54 @@ function venueMetaDescription(v, lang, fallback) {
   return trimmed || fallback;
 }
 
+function firstSentence(text, lang) {
+  const value = String(text || '').trim();
+  if (!value) return '';
+  const match = lang === 'en'
+    ? value.match(/^.*?[.!?](?=\s|$)/)
+    : value.match(/^.*?[。！？]/);
+  return (match ? match[0] : value).trim();
+}
+
+function venueIntroHasCapacity(text, lang) {
+  return lang === 'en'
+    ? /\b(?:capacity|seats?|people|persons|standing)\b|\b\d[\d,]*\s*(?:seats?|people|persons)\b/i.test(text)
+    : /(?:キャパ|収容|\d[\d,]*\s*(?:人|名|席))/.test(text);
+}
+
+function venueGeneratedDescription({ intro, access, hours, lang, fallback, max }) {
+  // Keep source wording intact. Only trim the field boundary and add a
+  // sentence boundary when a source field omitted terminal punctuation.
+  const normalize = (text) => String(text || '').trim();
+  const introSentence = normalize(firstSentence(intro, lang));
+  const stop = lang === 'en' ? '.' : '。';
+  const sentence = (text) => {
+    const value = normalize(text);
+    if (!value) return '';
+    if (lang === 'en' && /[.!?]$/.test(value)) return value;
+    if (lang === 'ja' && /[。！？]$/.test(value)) return value;
+    return `${value}${stop}`;
+  };
+  const accessSentence = sentence(access);
+  const hoursSentence = hours
+    ? `${lang === 'en' ? 'Hours' : '営業時間'}: ${sentence(hours)}`
+    : '';
+  const join = (parts) => parts.filter(Boolean).join(lang === 'en' ? ' ' : '');
+  const introAllowed = introSentence && !venueIntroHasCapacity(introSentence, lang)
+    ? introSentence
+    : '';
+  const candidates = [
+    join([introAllowed, accessSentence, hoursSentence]), // 1. I → A → H
+    join([introAllowed, accessSentence]),                 // 2. I → A
+    join([accessSentence, hoursSentence]),                // 3. A → H
+    accessSentence,                                       // 4. A
+    join([introAllowed, hoursSentence]),                  // 5. I → H
+    introAllowed,                                         // 6. I
+    hoursSentence,                                        // 7. H
+  ];
+  return candidates.find((candidate) => candidate && candidate.length <= max) || fallback;
+}
+
 function venueEnglishTitle(v, name, area, city, attributes) {
   const lowerName = String(name || '').toLocaleLowerCase();
   const includesPlace = (place) => place && lowerName.includes(String(place).toLocaleLowerCase());
@@ -3530,21 +3578,21 @@ function venuePage(v, lang = 'ja', allFestivals = [], editionsByFestival = new M
   const jsonLdDesc = bodyDesc || (lang === 'en'
     ? `${name}${place ? ' (' + place + ')' : ''} — club / venue guide. Japan's underground dance music.`
     : `${name}${place ? '（' + place + '）' : ''}の基本情報。日本のアンダーグラウンド・ダンスミュージックのクラブ／ヴェニュー。`);
+  const metaAccessText = lang === 'en' ? v.access_en : v.access;
+  const metaHoursText = lang === 'en' ? v.hours_en : v.hours;
   const addressText = String((lang === 'en' ? (v.address_en || v.address) : v.address) || '').trim();
-  const stop = lang === 'en' ? '. ' : '。';
-  const sentence = (text) => {
-    const value = String(text || '').trim();
-    if (!value) return '';
-    if (lang === 'en' && /[.!?]$/.test(value)) return `${value} `;
-    if (lang === 'ja' && /[。！？]$/.test(value)) return value;
-    return `${value}${stop}`;
-  };
-  const descLead = accessText
-    ? `${sentence(accessText)}${hoursText ? `${lang === 'en' ? 'Hours' : '営業時間'}: ${sentence(hoursText)}` : ''}`
-    : `${hoursText ? `${lang === 'en' ? 'Hours' : '営業時間'}: ${sentence(hoursText)}` : ''}`;
-  const desc = truncate(venueMetaDescription(v, lang, `${descLead}${bodyDesc || (lang === 'en'
+  const metaFallback = lang === 'en'
     ? `${name} — club / venue guide. Japan's underground dance music.`
-    : `${name}の基本情報。日本のアンダーグラウンド・ダンスミュージックの会場。`)}`), 160);
+    : `${name}の基本情報。日本のアンダーグラウンド・ダンスミュージックの会場。`;
+  const generatedDesc = venueGeneratedDescription({
+    intro: lang === 'en' ? v.desc_en : v.desc,
+    access: metaAccessText,
+    hours: metaHoursText,
+    lang,
+    fallback: metaFallback,
+    max: lang === 'en' ? 155 : 110,
+  });
+  const desc = venueMetaDescription(v, lang, generatedDesc);
   const image = absUrl(v.image);
   const venueLdType = v.type === 'bar'
     ? ['BarOrPub', 'MusicVenue']
