@@ -796,22 +796,26 @@ function renderFestivalTemplatePreview_(){
   const meta=hero.querySelector('.festival-hero-meta'); if(meta){ const status=meta.querySelector('.mono'); if(status){ status.className='mono'+(ended?'':' red'); status.textContent=(ended?'ARCHIVE':'UPCOMING')+(editionId?` · ${editionLabel(editionId)}`:''); } }
   const breadcrumb=doc.querySelector('.festival-breadcrumb'); if(breadcrumb) breadcrumb.lastElementChild.textContent=name;
   const festivalAddress=current?.address||detailPreviewValue_('f-address');
-  const festivalLocation=[festivalAddress,prefecture].filter(Boolean).join('、');
   const festivalRows=[
-    [DETAIL_SPEC_LABELS_JA.festivalDate,current?detailPreviewDate_(start,end):date],
-    [DETAIL_SPEC_LABELS_JA.festivalVenue,location],
-    [DETAIL_SPEC_LABELS_JA.festivalLocation,festivalLocation],
+    [DETAIL_SPEC_LABELS_JA.festivalLocation,festivalAddress],
     [DETAIL_SPEC_LABELS_JA.festivalTickets,current?current.ticketUrl:detailPreviewValue_('f-ticketUrl'),true],
     [DETAIL_SPEC_LABELS_JA.festivalOfficial,detailPreviewValue_('f-url'),true]
   ].filter(([,value])=>String(value||'').trim());
   const festivalFactsHtml=`<section class="festival-facts facts basic-specs festival-specs" aria-label="${DETAIL_SPEC_LABELS_JA.heading}"><h2 class="mono red venue-facts-heading">${DETAIL_SPEC_LABELS_JA.heading}</h2><dl>${festivalRows.map(([label,value,isUrl],i)=>`<div class="fact venue-fact${i===0?' venue-fact-first':''}"><dt class="mono">${label}</dt><dd>${isUrl?detailPreviewSafeLink_(value,label,'mono red').replace(' ↗</a>',' ↗</a>'):esc(value)}</dd></div>`).join('')}</dl></section>`;
-  page.querySelector('.festival-facts')?.replaceWith(cmsVenuePreviewNode_(doc,festivalFactsHtml));
+  page.querySelector('.festival-specs')?.replaceWith(cmsVenuePreviewNode_(doc,festivalFactsHtml));
+  const factValues=[date,location,prefecture,genres];
+  page.querySelectorAll('.festival-facts:not(.festival-specs) .fact').forEach((fact,i)=>{
+    const spans=fact.querySelectorAll(':scope > span, :scope > b, :scope > a');
+    if(i===0){ if(spans[1]) spans[1].textContent=factValues[i]||'—'; if(spans[2]) spans[2].textContent=year; }
+    else if(spans[1]) spans[1].textContent=factValues[i]||'—';
+    if(i===1){ const map=spans[2]; if(map?.tagName==='A'){ map.href=cmsSafeUrl(mapUrl); map.hidden=!mapUrl; } }
+  });
   const actions=page.querySelector('.festival-actions .festival-action-buttons'); if(actions) actions.innerHTML=[detailPreviewSafeLink_(detailPreviewValue_('f-url'),'Official site','btn festival-official-link'),detailPreviewSafeLink_(current?current.ticketUrl:detailPreviewValue_('f-ticketUrl'),'Tickets','btn2 festival-ticket-link').replace(' ↗</a>','</a>'),`<button class="btn2 festival-save" type="button" data-festival-save="${esc(detailPreviewValue_('f-id'))}" aria-pressed="false">Save</button>`,detailPreviewSafeLink_(detailPreviewValue_('f-instagram'),'Instagram','btn2 festival-social-link','Instagram').replace(' ↗</a>','</a>')].filter(Boolean).join('');
   const overview=page.querySelector('.festival-overview-copy');
   if(overview){ overview.innerHTML=detailPreviewBilingualBody_(detailPreviewValue_('f-desc'),detailPreviewValue_('f-descEn'),'festival-description-inline')+(flyer?`<div class="festival-flyer-wrap"><div class="detail-flyer-col"><div class="mono red festival-overview-label">Flyer</div><div class="detail-flyer-image"><img src="${esc(flyer)}" alt="${esc(name)}${flyerPick.edition?` ${esc(editionLabel(flyerPick.edition))}`:''} Flyer" loading="lazy"></div></div></div>`:''); }
   doc.querySelectorAll('.festival-preview-template-note').forEach(el=>el.remove());
   if(!detailPreviewTemplateSameItem){
-    page.querySelectorAll('.festival-facts .fact').forEach(fact=>{
+    page.querySelectorAll('.festival-facts:not(.festival-specs) .fact').forEach(fact=>{
       const label=fact.querySelector(':scope > .mono')?.textContent?.trim();
       if(label==='Lineup' || label==='Editions') fact.remove();
     });
@@ -862,8 +866,9 @@ function renderVenueTemplatePreview_(){
   const featureChips=features.map(f=>`<span class="pill">${esc(cmsVenueFeatureLabel_(f))}</span>`).join('');
   const goodToKnow=practical.map(cmsVenueFeatureLabel_);
   const goodToKnowHtml=goodToKnow.length?`<div class="venue-good-to-know"><span class="mono red">GOOD TO KNOW</span><div class="venue-good-to-know-items">${goodToKnow.map(v=>`<span>${esc(v)}</span>`).join(' · ')}</div><p>最新の情報は公式サイトでご確認ください。</p></div>`:'';
-  const venueRows=[[DETAIL_SPEC_LABELS_JA.venueArea,areaCity],[DETAIL_SPEC_LABELS_JA.venueAddress,address],[DETAIL_SPEC_LABELS_JA.venueAccess,access],[DETAIL_SPEC_LABELS_JA.venueHours,hours],[DETAIL_SPEC_LABELS_JA.venueCharge,charge],[DETAIL_SPEC_LABELS_JA.venueType,type]].filter(([,value])=>String(value||'').trim());
-  const factsHtml=`<section class="venue-facts basic-specs" aria-label="${DETAIL_SPEC_LABELS_JA.heading}"><h2 class="mono red venue-facts-heading">${DETAIL_SPEC_LABELS_JA.heading}</h2><dl>${venueRows.map(([label,value],i)=>`<div class="fact venue-fact${i===0?' venue-fact-first':''}"><dt class="mono">${label}</dt><dd>${esc(value)}</dd></div>`).join('')}</dl>${goodToKnowHtml}</section>`;
+  const addressValue=address?`${esc(address)}${mapUrl?` <a class="mono venue-fact-link" href="${esc(cmsSafeUrl(mapUrl))}" target="_blank" rel="noopener">Google Maps ↗</a>`:''}`:'—';
+  const venueRows=[[DETAIL_SPEC_LABELS_JA.venueArea,areaCity],[DETAIL_SPEC_LABELS_JA.venueAddress,addressValue,true],[DETAIL_SPEC_LABELS_JA.venueAccess,access],[DETAIL_SPEC_LABELS_JA.venueHours,hours],[DETAIL_SPEC_LABELS_JA.venueCharge,charge],[DETAIL_SPEC_LABELS_JA.venueType,type],["ジャンル",genres],...(features.length?[["特徴",`<span class="venue-feature-list">${featureChips}</span>`,true]]:[])].filter(([,value])=>String(value||'').trim());
+  const factsHtml=`<section class="venue-facts basic-specs" aria-label="${DETAIL_SPEC_LABELS_JA.heading}"><h2 class="mono red venue-facts-heading">${DETAIL_SPEC_LABELS_JA.heading}</h2><dl>${venueRows.map(([label,value,isHtml],i)=>`<div class="fact venue-fact${i===0?' venue-fact-first':''}"><dt class="mono">${label}</dt><dd>${isHtml?value:esc(value)}</dd></div>`).join('')}</dl>${goodToKnowHtml}</section>`;
   page.querySelector('.venue-facts')?.replaceWith(cmsVenuePreviewNode_(doc,factsHtml));
   doc.querySelectorAll('.venue-preview-template-note').forEach(el=>el.remove());
   if(!detailPreviewTemplateSameItem){ page.querySelectorAll('.venue-events,.venue-nearby,.venue-artists,.venue-stories,.venue-faq,.detail-last-updated').forEach(el=>el.remove()); const note=doc.createElement('p'); note.className='venue-preview-template-note'; note.style.cssText='font:10px/1.5 monospace;color:#999;text-align:center;margin:32px 0 8px'; note.textContent='イベント・周辺の会場・レジデント・関連記事・FAQ は公開時に自動で表示されます'; (page.querySelector('.venue-detail-wrap')||page).appendChild(note); }

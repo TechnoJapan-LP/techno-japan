@@ -2697,6 +2697,7 @@ function festivalPageV2Body({ f, editions, lineupsByEdition, artistsById, allArt
     : '';
   const lineupRows = currentEdition ? (lineupsByEdition.get(currentEdition.EDITION_ID) || []) : [];
   const lineupCount = lineupRows.length;
+  const firstYear = editions.map((edition) => editionKeyParts(editionIdentifier(edition)).year).filter(Boolean).sort((a, b) => a - b)[0] || '';
   const flyerPick = pickFlyer(f, currentEdition, editions);
   const flyerAlt = flyerPick.edition ? `${name} ${flyerPick.edition} Flyer` : `${name} Flyer`;
   const flyer = flyerPick.src ? `<div class="detail-flyer-col">
@@ -2727,12 +2728,16 @@ function festivalPageV2Body({ f, editions, lineupsByEdition, artistsById, allArt
   const statusLabel = ended ? 'ARCHIVE' : 'UPCOMING';
   const statusClass = ended ? '' : 'red';
   const typeLabel = f.type === 'rave' ? 'RAVE' : 'FESTIVAL';
+  const festivalFactsHtml = `<section class="festival-facts facts" aria-label="Festival facts">
+        <div class="fact"><span class="mono">Date</span><span class="disp fact-big fact-date">${esc(shortDate)}</span><span class="mono">${esc(String(currentEdition?.DATE_START || '').slice(0, 4))}</span></div>
+        <div class="fact"><span class="mono">Location</span><b>${locationName ? clauseBreaks(locationName) : '—'}</b>${mapUrl ? `<a class="mono red" href="${esc(safeUrl(mapUrl))}" target="_blank" rel="noopener">Map ↗</a>` : ''}</div>
+        <div class="fact"><span class="mono">Prefecture</span><b>${esc(locationRegion || '—')}</b><span class="mono">Japan</span></div>
+        <div class="fact"><span class="mono">Genre</span><b>${esc(genres.join(' / ') || '—')}</b></div>
+        <div class="fact"><span class="mono">Lineup</span><span class="disp fact-big">${lineupCount}</span><span class="mono">artists</span></div>
+        <div class="fact"><span class="mono">Editions</span><span class="disp fact-big">${editions.length}</span><span class="mono">since ${esc(String(firstYear || '—'))}</span></div>
+      </section>`;
   const festivalSpecRows = [
-    [lang === 'en' ? 'Date' : DETAIL_SPEC_LABELS_JA.festivalDate, festivalDateText(currentEdition, lang) || shortDate],
-    [lang === 'en' ? 'Venue' : DETAIL_SPEC_LABELS_JA.festivalVenue, locationName],
-    [lang === 'en' ? 'Location' : DETAIL_SPEC_LABELS_JA.festivalLocation, lang === 'en'
-      ? [currentEdition?.ADDRESS_EN, locationRegion].filter(Boolean).join(', ')
-      : [currentEdition?.ADDRESS, locationRegion].filter(Boolean).join('、')],
+    [lang === 'en' ? 'Location' : DETAIL_SPEC_LABELS_JA.festivalLocation, lang === 'en' ? currentEdition?.ADDRESS_EN : currentEdition?.ADDRESS],
     [lang === 'en' ? 'Tickets' : DETAIL_SPEC_LABELS_JA.festivalTickets, currentEdition?.TICKETURL, true],
     [lang === 'en' ? 'Official site' : DETAIL_SPEC_LABELS_JA.festivalOfficial, f.url, true],
   ].filter(([, value]) => String(value || '').trim());
@@ -2783,6 +2788,7 @@ function festivalPageV2Body({ f, editions, lineupsByEdition, artistsById, allArt
     </header>
 
     <div class="wrap festival-content">
+      ${festivalFactsHtml}
       ${festivalSpecsHtml}
 
       ${endedNotice ? `<p class="festival-ended-notice mono">${esc(endedNotice)}</p>` : ''}
@@ -3716,15 +3722,17 @@ function venuePage(v, lang = 'ja', allFestivals = [], editionsByFestival = new M
     : '—';
   const venueSpecRows = [
     [lang === 'en' ? 'Area' : DETAIL_SPEC_LABELS_JA.venueArea, areaCity],
-    [lang === 'en' ? 'Address' : DETAIL_SPEC_LABELS_JA.venueAddress, lang === 'en' ? v.address_en : v.address],
+    [lang === 'en' ? 'Address' : DETAIL_SPEC_LABELS_JA.venueAddress, addressValue, true],
     [lang === 'en' ? 'Access' : DETAIL_SPEC_LABELS_JA.venueAccess, lang === 'en' ? v.access_en : v.access],
     [lang === 'en' ? 'Hours' : DETAIL_SPEC_LABELS_JA.venueHours, lang === 'en' ? v.hours_en : v.hours],
     [lang === 'en' ? 'Cover charge' : DETAIL_SPEC_LABELS_JA.venueCharge, lang === 'en' ? v.charge_en : v.charge],
     [lang === 'en' ? 'Type' : DETAIL_SPEC_LABELS_JA.venueType, venueTypeLabels(v.type)[lang]],
+    [lang === 'en' ? 'Genre' : 'ジャンル', genreLine],
+    ...(features.length ? [[lang === 'en' ? 'Features' : '特徴', `<span class="venue-feature-list">${featureChips}</span>`, true]] : []),
   ].filter(([, value]) => String(value || '').trim());
   const factsHtml = `<section class="venue-facts basic-specs" aria-label="${lang === 'en' ? 'Basic information' : DETAIL_SPEC_LABELS_JA.heading}">
       <h2 class="mono red venue-facts-heading">${lang === 'en' ? 'Basic information' : DETAIL_SPEC_LABELS_JA.heading}</h2>
-      <dl>${venueSpecRows.map(([label, value], index) => `<div class="fact venue-fact${index === 0 ? ' venue-fact-first' : ''}"><dt class="mono">${label}</dt><dd>${esc(value)}</dd></div>`).join('')}</dl>
+      <dl>${venueSpecRows.map(([label, value, isHtml], index) => `<div class="fact venue-fact${index === 0 ? ' venue-fact-first' : ''}"><dt class="mono">${label}</dt><dd>${isHtml ? value : esc(value)}</dd></div>`).join('')}</dl>
       ${goodToKnowHtml}
     </section>`;
 

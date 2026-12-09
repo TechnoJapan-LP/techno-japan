@@ -11,9 +11,17 @@ const esc = (s) => String(s ?? '')
 const dataSource = fs.readFileSync(path.join(root, 'data.js'), 'utf8');
 const context = {};
 vm.createContext(context);
-new vm.Script(`${dataSource}\n;globalThis.__out={VENUES};`).runInContext(context);
+new vm.Script(`${dataSource}\n;globalThis.__out={VENUES,FESTIVALS};`).runInContext(context);
 const venues = context.__out.VENUES.filter(v => v.name && v.city && v.city !== 'undefined');
+const festivals = context.__out.FESTIVALS.filter(f => f.name && f.id);
 const practical = new Set(['cash-only','cashless-only','id-required','no-photo','smoking','no-reentry']);
+const practicalLabels = {
+  'cash-only': ['現金のみ', 'CASH ONLY'], 'cashless-only': ['キャッシュレスのみ', 'CASHLESS ONLY'],
+  'id-required': ['要ID', 'ID REQUIRED'], 'no-photo': ['撮影禁止', 'NO PHOTOS'],
+  smoking: ['喫煙可', 'SMOKING'], 'no-reentry': ['再入場不可', 'NO RE-ENTRY'],
+};
+const featureLabels = { 'after-hours': 'After-hours', daytime: 'Daytime', vinyl: 'Vinyl', outdoor: 'Outdoor', rooftop: 'Rooftop', listening: 'Listening', 'no-cover': 'No cover' };
+const featureLabel = (feature, lang) => practicalLabels[feature]?.[lang === 'en' ? 1 : 0] || featureLabels[feature] || feature;
 const failures = [];
 let nearbyCount = 0;
 const localizedVenueText = (venue, field, lang) => String((lang === 'en'
@@ -58,7 +66,18 @@ for (const lang of ['ja', 'en']) {
       && (html.includes('undefined') || chargeFact)) {
       failures.push(`${lang}/${venue.id}: charge/charge_enが無いのにundefinedまたはCHARGE行がある`);
     }
-    const features = (Array.isArray(venue.features) ? venue.features : String(venue.features || '').split(/[;,]/)).map(x => String(x).trim());
+    const features = (Array.isArray(venue.features) ? venue.features : String(venue.features || '').split(/[;,]/)).map(x => String(x).trim()).filter(Boolean);
+    const genres = (Array.isArray(venue.genre) ? venue.genre : String(venue.genre || '').split('/')).map(x => String(x).trim()).filter(Boolean);
+    const genreLabel = lang === 'en' ? 'Genre' : 'ジャンル';
+    if (genres.length && !new RegExp(`<dt[^>]*>\\s*${genreLabel}\\s*<\\/dt>[\\s\\S]*?${esc(genres[0])}`).test(html)) failures.push(`${lang}/${venue.id}: GENREが基本スペック表に無い`);
+    const featureLabelText = lang === 'en' ? 'Features' : '特徴';
+    const featureFact = factFor(featureLabelText);
+    if (features.length) {
+      if (!featureFact.includes('venue-feature-list')) failures.push(`${lang}/${venue.id}: Featuresが基本スペック表に無い`);
+      for (const feature of features) if (!featureFact.includes(`>${esc(featureLabel(feature, lang))}<`)) failures.push(`${lang}/${venue.id}: Featuresの${feature}がpillに無い`);
+    } else if (featureFact) failures.push(`${lang}/${venue.id}: featuresが空なのにFeatures行がある`);
+    const mapQuery = venue.lat && venue.lng ? `${venue.lat},${venue.lng}` : (venue.address || '');
+    if (mapQuery && !html.includes('>Google Maps ↗</a>')) failures.push(`${lang}/${venue.id}: Google Mapsリンクが無い`);
     const hasPractical = features.some(x => practical.has(x));
     if (hasPractical && !html.includes('GOOD TO KNOW')) failures.push(`${lang}/${venue.id}: GOOD TO KNOWが無い`);
     if (html.includes('<span class="mono">Capacity</span>') || html.includes('>Capacity<') || html.includes('>キャパシティ<')) failures.push(`${lang}/${venue.id}: Capacityが表示されている`);
@@ -70,6 +89,25 @@ for (const lang of ['ja', 'en']) {
     const faqJson = faqLd?.mainEntity?.length || 0;
     if (faqVisible !== faqJson) failures.push(`${lang}/${venue.id}: FAQの表示数(${faqVisible})とJSON-LD(${faqJson})が不一致`);
     if (lang === 'ja') nearbyCount += count;
+  }
+}
+for (const lang of ['ja', 'en']) {
+  for (const festival of festivals) {
+    const file = path.join(root, lang === 'en' ? 'en' : '', 'festivals', `${festival.id}.html`);
+    if (!fs.existsSync(file)) continue;
+    const html = fs.readFileSync(file, 'utf8');
+    const editions = Array.isArray(festival.editions) ? festival.editions : [];
+    const hasDate = String(festival.date || '').trim() || editions.some((edition) => String(edition.date || '').trim());
+    const hasLocation = String(festival.location || festival.location_ja || festival.city || '').trim();
+    const hasGenre = (Array.isArray(festival.genre) ? festival.genre : String(festival.genre || '').split('/')).some((value) => String(value).trim());
+    const hasLineup = (Array.isArray(festival.lineup) && festival.lineup.length) || editions.some((edition) => Array.isArray(edition.lineup) && edition.lineup.length);
+    if (hasDate && !html.includes('>Date</span>')) failures.push(`${lang}/${festival.id}: DateがFactsに無い`);
+    if (hasLocation && !html.includes('>Location</span>')) failures.push(`${lang}/${festival.id}: LocationがFactsに無い`);
+    if (hasLocation && !html.includes('>Map ↗</a>')) failures.push(`${lang}/${festival.id}: Mapリンクが無い`);
+    if (String(festival.city || '').trim() && !html.includes('>Prefecture</span>')) failures.push(`${lang}/${festival.id}: PrefectureがFactsに無い`);
+    if (hasGenre && !html.includes('>Genre</span>')) failures.push(`${lang}/${festival.id}: GenreがFactsに無い`);
+    if (hasLineup && !html.includes('>Lineup</span>')) failures.push(`${lang}/${festival.id}: LineupがFactsに無い`);
+    if (editions.length && !html.includes('>Editions</span>')) failures.push(`${lang}/${festival.id}: EditionsがFactsに無い`);
   }
 }
 if (!nearbyCount) failures.push('近隣会場ブロックが1件も生成されていない');

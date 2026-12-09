@@ -18347,3 +18347,70 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 - ネットワークが利用できる環境で `node scripts/build-detail-pages.mjs` を完走させ、LPの差分が増えていないことを確認すること。続けて `python3 scripts/check_asset_versions.py` を完走させ、v249を確認すること。
 - 公開前は実ブラウザで会場・フェスの入力値を入れ、プレビュー表が日本語ページと一致することを確認する。`cms.html`変更のため Cmd+Shift+R を伝えること。
 - `bash scripts/preflight.sh` が全件成功するまでpushしないこと。
+
+## 2026-12-10 / Codex / SEO phase2 venue data Facts復元（未コミット）
+
+### 実施
+- フェス詳細のFacts帯をmain相当へ復元し、Date / Location + Map / Prefecture / Genre / Lineup / Editionsを保持した。
+- フェスの基本スペック表は帯の下へ追加し、帯と重複しない所在地（住所全文）・チケット・公式サイトだけを値がある場合に表示した。ENはADDRESS_ENのみを使用し、日本語住所をフォールバックしない。
+- 会場の基本スペック表は現行形を維持し、エリア / 住所 + Google Maps / アクセス / 営業時間 / 料金 / タイプ / ジャンルの順へ戻した。
+- CMSフェスプレビューはFacts帯と追加表を別々に更新し、CMS会場プレビューはGenre行と住所Google Mapsリンクをビルド側と同期した。
+- `scripts/check_venue_details.mjs` に会場Genre / Google MapsとフェスFactsの回帰検査を追加し、`scripts/check_cms_detail_preview.mjs` に新しいプレビュー構造の検査を追加した。
+- 比較結果: 全フェス・全会場のJA/EN生成HTMLについて `compare-facts.mjs` を実行し、origin/mainのFactsラベル・Map/Google Mapsリンクの消失は0件。
+- データ・GAS・Publishには触れていない。比較スクリプトと結果はリポジトリ外の `/private/tmp/claude-501/s/745097309174/scratchpad/` に保存した。
+
+### コミット
+- 未コミット・未push（ユーザー指定どおり）。
+
+### 検証
+- 成功: `node scripts/build-detail-pages.mjs`、`python3 scripts/generate-sitemap.py`、`node scripts/check_titles.mjs`、`node scripts/check_jsonld.mjs`、`node scripts/check_cms_detail_preview.mjs`、`node scripts/check_venue_details.mjs`、`node scripts/check_cms_venue_access.mjs`、`node scripts/check_venue_meta_description.mjs`、`node scripts/check_data_hub.mjs`、`python3 scripts/check_asset_versions.py`。
+- 比較結果ファイル: `/private/tmp/claude-501/s/745097309174/scratchpad/compare-facts.txt`（missing: 0）。
+- 99flags（日英）とunit（日英）のFacts帯・基本スペック表を生成HTMLで確認。変更前はフェスが表のみ（ジャンル/Map/Lineup/Editions欠落）、会場はGenre行と住所Google Mapsが欠落。変更後はフェス帯に6項目+Map、表に所在地/チケット/公式サイト、会場表に指定7行と住所Google Mapsがある。
+- 実ブラウザ確認: 未確認。接続済みブラウザがなく、ローカルサイトを開くブラウザ面に接続できなかった。よって公開済みとは報告しない。
+- `bash scripts/preflight.sh` は未実施。Publish pipeline / Publish Now / commit / pushも未実施。
+
+### 変更したパターン
+- `scripts/build-detail-pages.mjs` のフェスFacts帯復元、フェス追加表の重複除去、会場表のGenre行・住所リンク復元。
+- `LP/cms.js` のフェスFacts帯/追加表の分離更新、会場Genre行・住所リンク復元。
+- `scripts/check_cms_detail_preview.mjs` と `scripts/check_venue_details.mjs` の回帰検査。
+- 生成されたJA/ENフェス94ページ・会場38ページの詳細HTML。
+
+### 未確認の類似パターン
+- 確認済み・0件: 全JA/ENフェス・会場のorigin/main FactsラベルおよびMap/Google Mapsリンク欠落。
+- 未確認: 実ブラウザでの99flags/unitのJA/EN表示・リンク操作、CMS入力→プレビュー→再表示→保存の実画面確認、モバイル表示。
+
+### 次の担当への注意・判断待ち
+- 公開前に接続済みブラウザで `LP/festivals/99flags.html`、`LP/en/festivals/99flags.html`、`LP/venues/unit.html`、`LP/en/venues/unit.html` を確認し、Facts帯・表のテキストとMap/Google Maps遷移を記録すること。
+- CMSを開く場合は `cms.html?cb=<乱数>` とCmd+Shift+Rを使い、会場・フェスの入力→プレビュー→閉じる→再表示→保存を確認すること。
+- `bash scripts/preflight.sh` が全件成功するまでpushしないこと。データ/GAS/Publishは変更しないこと。
+
+## 2026-12-10 / Codex / SEO phase2 venue Features 行追補（未コミット）
+
+### 実施
+- 会場の基本スペック表で、ジャンル直後に Features 行を復元した。JA は「特徴」、EN は「Features」、値は main と同じ `venue-feature-list` 内の pill 表示。
+- features が空の会場は行を出さず、cash-only 等の実用 FEATURES は従来どおり pill と GOOD TO KNOW の両方へ表示する。
+- CMS 会場プレビューにも同じ Features 行を追加し、`check_cms_detail_preview.mjs` と `check_venue_details.mjs` に行・pill・空値の回帰検査を追加した。
+- データ・GAS・Publish は変更していない。commit / push は未実施。
+
+### コミット
+- 未コミット・未push（ユーザー指定どおり）。
+
+### 検証
+- 成功: `node scripts/build-detail-pages.mjs`、`python3 scripts/generate-sitemap.py`、`node scripts/check_titles.mjs`、`node scripts/check_jsonld.mjs`、`node scripts/check_cms_detail_preview.mjs`、`node scripts/check_venue_details.mjs`、`node scripts/check_cms_venue_access.mjs`、`node scripts/check_venue_meta_description.mjs`、`node scripts/check_data_hub.mjs`、`python3 scripts/check_asset_versions.py`。
+- `/private/tmp/claude-501/s/745097309174/scratchpad/compare2.py`: `pill: 0`、`Features/特徴: 0`。残る差分は `Facts` 見出し名とジャンル値の配置（ddへ移動）のみ。
+- 生成確認: `bonobo` の JA/EN に Features/特徴 と After-hours pill、実用FEATURES会場に GOOD TO KNOW、features空会場にFeatures行なし。
+- 実ブラウザ確認: 未確認。CMS入力→プレビュー→再表示→保存、JA/EN・PC/モバイルの実画面操作は未実施。公開済みとして報告しない。
+
+### 変更したパターン
+- `scripts/build-detail-pages.mjs` の会場基本スペック表末尾への Features 行追加。
+- `LP/cms.js` の会場プレビュー基本スペック表末尾への Features 行追加。
+- `scripts/check_cms_detail_preview.mjs` の Features 行生成検査、`scripts/check_venue_details.mjs` の Features/pill/空値検査。
+- Features を持つ15会場の日英生成HTML。
+
+### 未確認の類似パターン
+- 未確認: 実ブラウザでの全会場 Features 表示、CMS の入力→プレビュー→閉じる→再表示→保存、モバイル表示。
+- 確認済み・0件: compare2 の pill 欠落、Features/特徴の欠落。
+
+### 次の担当への注意・判断待ち
+- 公開前に接続済みブラウザで JA/EN の会場ページと `cms.html?cb=<乱数>` を確認し、Features pill と GOOD TO KNOW の表示・保持を記録すること。
+- `bash scripts/preflight.sh` が全件成功するまで push しないこと。データ/GAS/Publish には触れないこと。

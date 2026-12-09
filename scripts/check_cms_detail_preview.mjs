@@ -54,9 +54,12 @@ for (const token of ['venue-gallery','venue-head-meta','venue-title','venue-desc
 }
 if (!/festival-tab-panel:not\(\.festival-overview-panel\)/.test(cms)) failures.push('借用 festival の動的セクション除去がない');
 if (!cms.includes("label==='Lineup' || label==='Editions'")) failures.push('借用 festival の Lineup / Editions fact 除去がない');
+if (!cms.includes("page.querySelector('.festival-specs')") || !cms.includes("festival-facts:not(.festival-specs)")) failures.push('フェスのFacts帯と追加スペック表を別々に更新していない');
+if (!cms.includes('const factValues=[date,location,prefecture,genres]')) failures.push('フェスFacts帯のDate/Location/Prefecture/Genre差し替えがない');
 if (!/\.venue-events,\.venue-nearby,\.venue-artists,\.venue-stories,\.venue-faq,\.detail-last-updated/.test(cms)) failures.push('借用 venue の関連セクション除去がない');
 if (!cms.includes("venue-gallery venue-gallery-single") || !cms.includes("venue-gallery venue-gallery-spread")) failures.push('venue-gallery の single / spread 再生成がない');
 if (!cms.includes("const charge=detailPreviewValue_('v-charge')") || !cms.includes('const factsHtml=') || !cms.includes('venueRows')) failures.push('会場基本スペック表の再生成がない');
+if (!cms.includes('const addressValue=address?') || !cms.includes('Google Maps ↗') || !cms.includes('["ジャンル",genres]') || !cms.includes('["特徴",`<span class="venue-feature-list">${featureChips}</span>`,true]')) failures.push('会場のGoogle Mapsリンク／ジャンル／Features行の再生成がない');
 if (!cms.includes('festivalRows') || !cms.includes('festival-specs')) failures.push('フェス基本スペック表の再生成がない');
 for (const token of ['venue-gallery-spread','venue-gallery-small','venue-good-to-know','venue-title-long']) if (!cms.includes(token)) failures.push(`CMS プレビューに ${token} の生成がない`);
 if (!cms.includes('let anchor=titleNode;') || !cms.includes('anchor=kanaNode;')) failures.push('venue の kana → description → links 挿入順が明示されていない');
