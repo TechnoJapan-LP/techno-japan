@@ -18263,7 +18263,7 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 - `LP/venues-phase3.js` にページ単位の Fisher–Yates 順位表、sessionStorage の order 保存・復元、CITY_ORDER（TOKYO / OSAKA / AICHI / HAKUBA / KYOTO）を実装。フィルタ切替では相対順を維持。
 - JA/EN 会場一覧の表示を `Sort · Random` に変更。
 - `scripts/build-detail-pages.mjs` と `LP/detail.css` で、表紙を含む写真枚数に応じた single / pair / spread、スマホ横スクロール・ドット・ARIA・ドット同期スクリプトを実装。`detail.css` は v105。
-- `LP/cms.js` の会場テンプレートプレビューを本番マークアップ（single / pair / spread / dots）に一致させ、`LP/cms.html` を `cms.js?v=248` に更新。
+- `LP/cms.js` の会場テンプレートプレビューを本番マークアップ（single / pair / spread / dots）に一致させ、`LP/cms.html` を `cms.js?v=249` に更新。
 - `check_venue_type_filters.mjs` を A–Z 検査から ALL と bar の相対順検査へ変更し、CMS pair 検査を追加。会場以外の生成差分は戻した。
 
 ### コミット
