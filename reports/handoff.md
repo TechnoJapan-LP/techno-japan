@@ -18414,3 +18414,4 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 ### 次の担当への注意・判断待ち
 - 公開前に接続済みブラウザで JA/EN の会場ページと `cms.html?cb=<乱数>` を確認し、Features pill と GOOD TO KNOW の表示・保持を記録すること。
 - `bash scripts/preflight.sh` が全件成功するまで push しないこと。データ/GAS/Publish には触れないこと。
+- `LP/cms.html` の `cms.js?v=249` を `v=250` に更新し、`python3 scripts/check_asset_versions.py` は作業ツリーの未コミット変更を含めて成功した。
