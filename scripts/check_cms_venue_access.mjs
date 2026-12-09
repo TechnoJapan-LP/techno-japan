@@ -5,13 +5,20 @@ import fs from 'node:fs';
 const cms = fs.readFileSync('LP/cms.js', 'utf8');
 const html = fs.readFileSync('LP/cms.html', 'utf8');
 const build = fs.readFileSync('scripts/build-detail-pages.mjs', 'utf8');
-const fields = ['name_kana', 'access', 'access_en', 'hours_en', 'address_en', 'charge_en'];
+const fields = ['name_kana', 'access', 'access_en', 'hours_en', 'address_en', 'charge_en', 'metaDescription', 'metaDescription_en'];
 const failures = [];
 const check = (ok, message) => { if (!ok) failures.push(message); };
 
 for (const field of fields) {
-  check(html.includes(`id="v-${field}"`), `フォームに v-${field} がない`);
-  check(new RegExp(`setVal\\('v-${field}',row\\.${field}\\)`).test(cms), `編集読込が ${field} を保持しない`);
+  const formField = field === 'metaDescription' || field === 'metaDescription_en'
+    ? cms.includes(field === 'metaDescription' ? "id=\"${p}-metaDescription\"" : 'id="v-metaDescription_en"')
+    : html.includes(`id="v-${field}"`);
+  check(formField || (field === 'metaDescription' && cms.includes('id="${p}-metaDescription"')),
+    `フォームに v-${field} がない`);
+  const readOk = field === 'metaDescription'
+    ? cms.includes("setVal(p+'-metaDescription', row.metaDescription || '')")
+    : new RegExp(`setVal\\('v-${field}',row\\.${field}\\)`).test(cms);
+  check(readOk, `編集読込が ${field} を保持しない`);
   check(cms.includes(`'${field}'`), `SHEET_FIELD_NAMES に ${field} がない`);
   check(new RegExp(`${field}:g\\('v-${field}'\\)`).test(cms), `${field} の保存読込がない`);
   check(new RegExp(`if\\(r\\.${field}\\) l\\.push`).test(cms), `buildVenuesJs が ${field} を出力しない`);
@@ -43,4 +50,4 @@ if (failures.length) {
   failures.forEach((message) => console.error(`  - ${message}`));
   process.exit(1);
 }
-console.log('✅ CMS VENUES追加6列: フォーム読込・両保存payload・export・SHEET_FIELD_NAMES・生成・EN表示を確認');
+console.log('✅ CMS VENUES追加8列: フォーム読込・両保存payload・export・SHEET_FIELD_NAMES・生成・EN表示を確認');

@@ -39,6 +39,7 @@ for (const token of [
   'festival-detail-hero', 'detail-hero-image', 'festival-hero-title', 'festival-facts',
   'festival-actions', 'festival-overview-copy', 'festival-flyer-wrap', 'festival-access',
   'venue-gallery', 'venue-head-meta', 'venue-title', 'venue-kana', 'venue-links', 'venue-facts',
+  'basic-specs', 'festival-specs', '<dl>', '<dt', '<dd',
 ]) {
   if (!build.includes(token)) failures.push(`build-detail-pages.mjs にクラス ${token} がない`);
   if (!cms.includes(token)) failures.push(`CMS プレビューにクラス ${token} がない`);
@@ -55,8 +56,9 @@ if (!/festival-tab-panel:not\(\.festival-overview-panel\)/.test(cms)) failures.p
 if (!cms.includes("label==='Lineup' || label==='Editions'")) failures.push('借用 festival の Lineup / Editions fact 除去がない');
 if (!/\.venue-events,\.venue-nearby,\.venue-artists,\.venue-stories,\.venue-faq,\.detail-last-updated/.test(cms)) failures.push('借用 venue の関連セクション除去がない');
 if (!cms.includes("venue-gallery venue-gallery-single") || !cms.includes("venue-gallery venue-gallery-spread")) failures.push('venue-gallery の single / spread 再生成がない');
-if (!cms.includes("const charge=detailPreviewValue_('v-charge')") || !cms.includes('const factsHtml=')) failures.push('Charge 行を含む Facts の再生成がない');
-for (const token of ['venue-gallery-spread','venue-gallery-small','venue-fact-link','venue-good-to-know','venue-feature-list','venue-title-long']) if (!cms.includes(token)) failures.push(`CMS プレビューに ${token} の生成がない`);
+if (!cms.includes("const charge=detailPreviewValue_('v-charge')") || !cms.includes('const factsHtml=') || !cms.includes('venueRows')) failures.push('会場基本スペック表の再生成がない');
+if (!cms.includes('festivalRows') || !cms.includes('festival-specs')) failures.push('フェス基本スペック表の再生成がない');
+for (const token of ['venue-gallery-spread','venue-gallery-small','venue-good-to-know','venue-title-long']) if (!cms.includes(token)) failures.push(`CMS プレビューに ${token} の生成がない`);
 if (!cms.includes('let anchor=titleNode;') || !cms.includes('anchor=kanaNode;')) failures.push('venue の kana → description → links 挿入順が明示されていない');
 if (/renderVenueTemplatePreview_[\s\S]*editState\.venue\.desc_en/.test(cms)) failures.push('venue プレビューが editState.venue.desc_en を参照している');
 for (const token of ['editions','festival-save','festival-social-link','detail-hero-gradient']) if (!cms.includes(token)) failures.push(`フェスプレビューに ${token} の生成・参照がない`);
@@ -87,6 +89,10 @@ for (const [section, previews] of [
 compareTables('PLACE_JA', 'CMS_PLACE_JA', 'VENUE 地名表');
 compareTables('VENUE_PRACTICAL_FEATURES', 'CMS_VENUE_PRACTICAL_FEATURES', 'VENUE practical feature 表');
 compareTables('VENUE_FEATURE_LABELS', 'CMS_VENUE_FEATURE_LABELS', 'VENUE feature label 表');
+compareTables('DETAIL_SPEC_LABELS_JA', 'DETAIL_SPEC_LABELS_JA', '詳細基本スペックの日本語ラベル表');
+compareTables('VENUE_TYPE_LABELS_JA', 'VENUE_TYPE_LABELS_JA', 'VENUE タイプ表記表');
+if (cms.includes("const type=detailPreviewValue_('v-type').toUpperCase()")) failures.push('VENUE プレビューがタイプの内部値を表示している');
+if (cms.includes("hours=detailPreviewValue_('v-hours')||'イベントにより異なります。公式サイトでご確認ください。'")) failures.push('VENUE プレビューがビルドにない営業時間フォールバックを表示している');
 if (!cms.includes("kind==='artist'?'ARTIST PREVIEW'")) failures.push('ARTIST PREVIEW への toolbar 復帰がない');
 if (!cms.includes('festival-preview-template-note') || !cms.includes('venue-preview-template-note')) failures.push('借用テンプレートの注記がない');
 if (/gtag|googletagmanager|serviceWorker|navigator\.serviceWorker/.test(cms.match(/function prepareDetailPreviewDocument_\([\s\S]*?\n}/)?.[0] || '')) failures.push('プレビュー用 document に計測または Service Worker が残っている');

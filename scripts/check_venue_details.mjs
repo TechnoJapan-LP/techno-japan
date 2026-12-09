@@ -42,18 +42,16 @@ for (const lang of ['ja', 'en']) {
     const ld = json.find(item => item['@type']);
     const expected = venue.type === 'bar' ? ['BarOrPub','MusicVenue'] : venue.type === 'club' ? ['NightClub','MusicVenue'] : 'MusicVenue';
     if (JSON.stringify(ld?.['@type']) !== JSON.stringify(expected)) failures.push(`${lang}/${venue.id}: JSON-LD typeが不一致`);
-    const hours = lang === 'en'
-      ? String(venue.hours_en || venue.hours || '').trim()
-      : String(venue.hours || venue.hours_en || '').trim();
-    const charge = localizedVenueText(venue, 'charge', lang);
-    const hoursLabel = 'Hours';
-    const hoursFallback = lang === 'ja' ? 'イベントにより異なります。公式サイトでご確認ください。' : 'Hours vary by event. Check the official site for details.';
-    const escapedHours = esc(hours || hoursFallback);
+    const hours = String((lang === 'en' ? venue.hours_en : venue.hours) || '').trim();
+    const charge = String((lang === 'en' ? venue.charge_en : venue.charge) || '').trim();
     const facts = html.match(/<div class="fact venue-fact[\s\S]*?<\/div>/g) || [];
-    const factFor = (label) => facts.find((fact) => fact.includes(`>${label}</span>`)) || '';
-    const hoursFact = factFor(hoursLabel);
-    if (!hoursFact || !hoursFact.includes(escapedHours)) failures.push(`${lang}/${venue.id}: HOURSの実値またはフォールバックが無い`);
-    const chargeFact = factFor('Charge');
+    const factFor = (label) => {
+      const labelRe = new RegExp(`<dt[^>]*>\\s*${label.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\$&')}\\s*<\\/dt>([\\s\\S]*?)<\\/div>`);
+      return html.match(labelRe)?.[0] || '';
+    };
+    const hoursFact = factFor(lang === 'en' ? 'Hours' : '営業時間');
+    if (hours && (!hoursFact || !hoursFact.includes(esc(hours)))) failures.push(`${lang}/${venue.id}: HOURSの実値が基本スペック表に無い`);
+    const chargeFact = factFor(lang === 'en' ? 'Cover charge' : '料金');
     if (charge && (!chargeFact || !chargeFact.includes(esc(charge)))) failures.push(`${lang}/${venue.id}: CHARGEがFactsに無い`);
     if (!charge && chargeFact) failures.push(`${lang}/${venue.id}: 空のCHARGE行がある`);
     if (lang === 'en' && !venue.charge && !venue.charge_en
@@ -63,7 +61,7 @@ for (const lang of ['ja', 'en']) {
     const features = (Array.isArray(venue.features) ? venue.features : String(venue.features || '').split(/[;,]/)).map(x => String(x).trim());
     const hasPractical = features.some(x => practical.has(x));
     if (hasPractical && !html.includes('GOOD TO KNOW')) failures.push(`${lang}/${venue.id}: GOOD TO KNOWが無い`);
-    if (html.includes('<span class="mono">Capacity</span>') || html.includes('>Capacity<')) failures.push(`${lang}/${venue.id}: Capacityが表示されている`);
+    if (html.includes('<span class="mono">Capacity</span>') || html.includes('>Capacity<') || html.includes('>キャパシティ<')) failures.push(`${lang}/${venue.id}: Capacityが表示されている`);
     const nearby = html.match(/<section class="venue-nearby">([\s\S]*?)<\/section>/);
     const count = nearby ? (nearby[1].match(/class="venue-nearby-card card"/g) || []).length : 0;
     if (count > 4) failures.push(`${lang}/${venue.id}: 近隣会場が${count}件`);

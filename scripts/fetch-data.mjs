@@ -337,7 +337,11 @@ async function main() {
     validateId('VENUES', r.ID, seenV, pub, r._row);
     checkGenre('VENUES', r.ID, r.GENRE);
     if (!pub) continue;
-    venues.push(stripMeta(r));
+    const venue = stripMeta(r);
+    // CAPACITY is retained in the sheet/CMS editing path, but is not public data.
+    delete venue.CAPACITY;
+    delete venue.capacity;
+    venues.push(venue);
   }
 
   // --- FESTIVALS（ブランド情報）---

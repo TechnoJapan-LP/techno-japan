@@ -18223,6 +18223,40 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 ### 次の担当への注意・判断待ち
 - preflight は環境制約と旧式検査のため全件成功していない。commit / push は行わない。
 - 生成HTML・サイトマップに差分が出ていないため、公開データの更新やCMS操作は不要。
+
+## 2026-12-10 / Codex / SEO phase2 venue data・基本スペック表・capacity非公開化（未コミット）
+
+### 実施
+- `scripts/fetch-data.mjs` は VENUES の `metaDescription` / 将来の `metaDescription_en` を保持し、公開JSON経路では `capacity` / `CAPACITY` だけを除外するよう修正した。`LP/cms.js` の `buildVenuesJs()` / `buildFullDataJs()` / `buildHubDataJs()` へ metaDescription 2列を追加し、capacity は公開出力から除外した。CMSのcapacity読込・保存・AI補助は残している。
+- `LP/cms.js` の会場編集フォーム、読込、追加・更新payload、export、`SHEET_FIELD_NAMES`、生成器を `metaDescription` / `metaDescription_en` 対応にした。`scripts/check_cms_venue_access.mjs` も追加8列の検査へ更新した。
+- `venueMetaDescriptionHasCapacity()` を切り出し、直接入力のmeta descriptionに容量表現があれば自動生成文へ戻す。`scripts/check_venue_meta_description.mjs` を追加した。
+- 会場の基本スペック表をエリア・住所・アクセス・営業時間・料金・タイプ、フェスを開催日・会場・所在地・チケット・公式サイトの `<dl>` に統一した。空値は行ごと出さず、ENはEN値が無い行を出さない。CMSプレビューも同じ行構成へ合わせ、キャパシティ・ジャンル・出演者数・開催回数は表に出さない。
+- `LP/detail.css` を v105 に更新し、`LP/cms.html` の `cms.js` を v248 へ更新した。`LP/data.js` / `LP/data-hub.js` のVENUESからcapacity行だけを除去した。
+- `scripts/gas-update/venue-columns.patch.gs` / README に、将来 `metaDescription_en` 列を本番GASへ追加する手貼り手順を追記した。GAS本番・シート・Publishは未操作。
+
+### コミット
+- 未コミット・未push（ユーザー指示どおり、git操作なし）。
+
+### 検証
+- 成功: `node scripts/build-detail-pages.mjs`、`node scripts/check_titles.mjs`、`node scripts/check_jsonld.mjs`、`node scripts/check_venue_details.mjs`、`node scripts/check_data_hub.mjs`、`node scripts/check_cms_detail_preview.mjs`、`node scripts/check_cms_venue_access.mjs`、`node scripts/check_cms_publish_guard.mjs`、`node scripts/check_venue_meta_description.mjs`、`python3 scripts/check_asset_versions.py`、`git diff --check`。
+- `LP/data.js` のVENUES差分はcapacity 30行の削除のみ。`LP/data-hub.js` はVENUES JSONからcapacityキーを除去した差分のみ。
+- 実ブラウザ確認: 未確認。CMSの入力→プレビュー→再表示→保存、PC/モバイル、JA/ENの操作確認は未確認。Publish pipelineと本番CMS Publishも未実施。
+- `bash scripts/preflight.sh`: 未実施（ユーザー指定どおりClaudeが実施）。
+
+### 変更したパターン
+- VENUESのmetaDescription / metaDescription_en の取得・正規化・CMS編集・payload・export・data.js生成。
+- 会場・フェス詳細の基本スペック `<dl>` とCMSテンプレートプレビュー。
+- 公開VENUESデータと生成器からのcapacityキー除外（CMS編集用capacityは保持）。
+- 直接meta descriptionの容量表現ガード、detail.css v105、cms.js v248。
+
+### 未確認の類似パターン
+- 確認済み・0件: `new Function` / `eval` の追加、VENUES公開データのcapacityキー、指定検査の静的経路。
+- 未確認: 実ブラウザのCMS保存保持、将来シートへ追加する `metaDescription_en` の本番GAS経由、Publish pipeline、localhostを必要とするpreflight検査。
+
+### 次の担当への注意・判断待ち
+- `metaDescription` は既存Q列の72件が次回Publishで反映されるため、データは変更していない。容量表現を含む値はページmetaでは自動文へ落ちるが、シート上の値は残る。
+- `metaDescription_en` 列をシートへ追加する際は、`scripts/gas-update/venue-columns.patch.gs` の列追加、GAS貼り替え・再デプロイ、`snapshot.js` 指紋更新が必要。今回GAS本番には触れていない。
+- 公開前に `bash scripts/preflight.sh` 全件成功、CMS `?cb=<乱数>` の強制再読込（`cms.js?v=248`）、実ブラウザでの入力→プレビュー→再表示→保存確認を行うこと。Publish pipeline / Publish Now はその後に実施する。
 ## 2026-12-10 / Codex / 段階1: venue meta description 修正（未コミット）
 
 ### 実施
@@ -18255,3 +18289,61 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 ### 次の担当への注意・判断待ち
 - `reports/handoff.md` を含めて commit すること。`bash scripts/preflight.sh` が通るまで push しないこと。
 - CMS・データへの書き込みはしていない。Publish pipeline と実ブラウザ確認は公開前手順に従うこと。
+
+## 2026-12-10 / Codex / フェス基本スペック表の幅修正（未コミット）
+
+### 実施
+- `LP/detail.css` の `.basic-specs.festival-specs` に限定して、旧 `.festival-facts` の6列／スマホ2列グリッドを打ち消した。section は block、直下 `dl` は全幅、各行は会場と同じ `120px minmax(0, 1fr)`。モバイルでも値列が狭くならず、横スクロールを出さない指定にした。
+- CMS のフェスプレビューは既に同じ `festival-facts facts basic-specs festival-specs` と `<dl>`／`venue-fact` 構造を出しているため、CSSの限定指定がそのまま適用されることを確認した。`LP/cms.js` は今回変更していない。
+- データ・GAS・Publish には触れていない。git操作・commit・pushもしていない。
+
+### コミット
+- 未コミット・未push（ユーザー指定どおり）。
+
+### 検証
+- 成功: `node scripts/build-detail-pages.mjs`（外部画像223件は取得できず既存寸法へフォールバック、詳細HTML665ページは更新0）、`node scripts/check_cms_detail_preview.mjs`、`node scripts/check_venue_details.mjs`、`python3 scripts/check_asset_versions.py`。
+- `check_asset_versions.py`: `detail.css?v=105` は正常、現在の ?v 導入後に変更されたアセットなし、同一アセットの版数混在なし。
+- 実ブラウザ測定: 未確認。既存CDP方式のlocalhost起動が sandbox の `listen EPERM` で失敗し、権限付き再実行の承認も得られなかった。1280px／375px、JA／EN の実測値は未取得。
+
+### 変更したパターン
+- フェス詳細の `.basic-specs.festival-specs` section／`dl`／`venue-fact` 行のレイアウト限定上書き。
+- モバイルのフェス基本スペック表で先頭行以外の上罫線を復元。
+
+### 未確認の類似パターン
+- 確認済み・0件: 会場詳細の `.venue-facts` への変更、旧 `.festival-facts` の他用途、CMSプレビューの同一クラス構造。
+- 未確認: 実ブラウザでの festivals/nippachi.html と en/festivals/nippachi.html の1280px／375px描画、CMSを開いた実表示。
+
+### 次の担当への注意・判断待ち
+- 公開前にlocalhostが利用できる環境で、JA／ENのフェス詳細とCMSプレビューを実ブラウザ確認すること。確認時は section／dl幅、`grid-template-columns`、横スクロールなしを記録する。
+- CMS変更ではないため今回のPublish pipeline／Publish Nowは未実施。`bash scripts/preflight.sh` 全件成功までは公開扱いにしないこと。
+
+## 2026-12-10 / Codex / CMS 詳細プレビューの日本語基本スペック同期（未コミット）
+
+### 実施
+- `LP/cms.js` の会場・フェス詳細プレビューを、ビルド側の日本語基本スペック表と同じ見出し、ラベル、行順、値の整形に変更した。
+- 会場タイプを `バー`／`ライブハウス`／`クラブ` に変更し、空の営業時間へ CMS 独自のフォールバックを足さないようにした。
+- `DETAIL_SPEC_LABELS_JA` と `VENUE_TYPE_LABELS_JA` を `scripts/build-detail-pages.mjs` と `LP/cms.js` に同値で置き、`scripts/check_cms_detail_preview.mjs` で一致を検査するようにした。`LP/cms.html` の `cms.js?v` は 248 → 249 に更新した。
+- データ、GAS、Publish、git操作は行っていない。
+
+### コミット
+- 未コミット・未push（ユーザー指定どおり）。
+
+### 検証
+- 成功: `node scripts/check_cms_detail_preview.mjs`、`node scripts/check_venue_details.mjs`、`node scripts/check_cms_venue_access.mjs`、`node --check LP/cms.js`。
+- `node scripts/build-detail-pages.mjs` は実行したが、外部画像223件の寸法取得がネットワーク失敗で長時間リトライしたため中断。完走・LP差分不増の確認は未完了。
+- `python3 scripts/check_asset_versions.py` は外部JavaScript／クエリ無し参照／差分側の cms.js 更新（248表記）までは確認したが、履歴検査が長時間化したため中断。v249変更後の完走結果は未確認。
+- 実ブラウザ確認、CMS入力→プレビュー→再表示→保存、Publish pipeline／Publish Nowは未実施。
+
+### 変更したパターン
+- CMS会場プレビューの基本スペック表（日本語ラベル、タイプ表記、空値の扱い）。
+- CMSフェスプレビューの基本スペック表（開催日、会場、所在地、チケット、公式サイト）。
+- ビルド／CMS間の日本語ラベル表・会場タイプ表の一致検査と `cms.js?v` 更新。
+
+### 未確認の類似パターン
+- 確認済み・0件: ビルド側のJA/EN詳細生成コード、CMSの会場・フェスプレビュー表構造、会場詳細検査対象。
+- 未確認: 実ブラウザでの `/venues/unit.html`／`/festivals/nippachi.html` を雛形にした CMS プレビュー、JA/ENの描画差、モバイル表示。
+
+### 次の担当への注意・判断待ち
+- ネットワークが利用できる環境で `node scripts/build-detail-pages.mjs` を完走させ、LPの差分が増えていないことを確認すること。続けて `python3 scripts/check_asset_versions.py` を完走させ、v249を確認すること。
+- 公開前は実ブラウザで会場・フェスの入力値を入れ、プレビュー表が日本語ページと一致することを確認する。`cms.html`変更のため Cmd+Shift+R を伝えること。
+- `bash scripts/preflight.sh` が全件成功するまでpushしないこと。

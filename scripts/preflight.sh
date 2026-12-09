@@ -189,7 +189,8 @@ echo
 echo "▸ CMS"
 run "開催回（EDITIONS）"                node scripts/check_cms_editions.mjs
 run "FESTIVALS name_ja の保持と生成"     node scripts/check_cms_name_ja.mjs
-run "VENUES追加4列の保持と生成"          node scripts/check_cms_venue_access.mjs
+run "VENUES追加8列の保持と生成"          node scripts/check_cms_venue_access.mjs
+run "VENUES meta description容量ガード"    node scripts/check_venue_meta_description.mjs
 run "CMS SOUND / GALLERY"                node scripts/check_cms_sound_gallery.mjs
 run "CMS の日付が時間帯でずれない"          node scripts/check_cms_date_timezone.mjs
 run "CMSの削除の連鎖"                    node scripts/check_cms_delete.mjs

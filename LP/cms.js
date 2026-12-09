@@ -758,6 +758,9 @@ const CMS_VENUE_PRACTICAL_FEATURES={
   smoking:['喫煙可','SMOKING'],'no-reentry':['再入場不可','NO RE-ENTRY']
 };
 const CMS_VENUE_FEATURE_LABELS={'after-hours':'After-hours',daytime:'Daytime',vinyl:'Vinyl',outdoor:'Outdoor',rooftop:'Rooftop',listening:'Listening','no-cover':'No cover'};
+const DETAIL_SPEC_LABELS_JA={heading:'基本スペック',venueArea:'エリア',venueAddress:'住所',venueAccess:'アクセス',venueHours:'営業時間',venueCharge:'料金',venueType:'タイプ',festivalDate:'開催日',festivalVenue:'会場',festivalLocation:'所在地',festivalTickets:'チケット',festivalOfficial:'公式サイト'};
+const VENUE_TYPE_LABELS_JA={bar:'バー',livehouse:'ライブハウス',club:'クラブ'};
+function cmsVenueTypeLabel_(type){ return VENUE_TYPE_LABELS_JA[String(type||'').trim().toLowerCase()]||VENUE_TYPE_LABELS_JA.club; }
 function cmsPlaceJa_(value){ const raw=String(value||'').trim(); return CMS_PLACE_JA[raw.toLowerCase()]||raw; }
 function cmsVenueFeatures_(value){ return (Array.isArray(value)?value:String(value||'').split(/[;,]/)).map(v=>String(v).trim()).filter(Boolean); }
 function cmsVenueFeatureLabel_(feature){ const key=String(feature||'').trim(); return CMS_VENUE_PRACTICAL_FEATURES[key]?.[0]||CMS_VENUE_FEATURE_LABELS[key]||key; }
@@ -792,10 +795,17 @@ function renderFestivalTemplatePreview_(){
   const title=hero.querySelector('.festival-hero-title'); if(title) title.textContent=name;
   const meta=hero.querySelector('.festival-hero-meta'); if(meta){ const status=meta.querySelector('.mono'); if(status){ status.className='mono'+(ended?'':' red'); status.textContent=(ended?'ARCHIVE':'UPCOMING')+(editionId?` · ${editionLabel(editionId)}`:''); } }
   const breadcrumb=doc.querySelector('.festival-breadcrumb'); if(breadcrumb) breadcrumb.lastElementChild.textContent=name;
-  const facts=page.querySelector('.festival-facts');
-  if(facts){
-    const values=[date,location,prefecture,genres]; facts.querySelectorAll('.fact').forEach((fact,i)=>{ if(i<4){ const spans=fact.querySelectorAll(':scope > span, :scope > b, :scope > a'); if(i===0){ if(spans[1]) spans[1].textContent=values[i]||'—'; if(spans[2]) spans[2].textContent=year; } else if(spans[1]) spans[1].textContent=values[i]||'—'; if(i===1){ const map=spans[2]; if(map?.tagName==='A'){ map.href=cmsSafeUrl(mapUrl); map.hidden=!mapUrl; } } } });
-  }
+  const festivalAddress=current?.address||detailPreviewValue_('f-address');
+  const festivalLocation=[festivalAddress,prefecture].filter(Boolean).join('、');
+  const festivalRows=[
+    [DETAIL_SPEC_LABELS_JA.festivalDate,current?detailPreviewDate_(start,end):date],
+    [DETAIL_SPEC_LABELS_JA.festivalVenue,location],
+    [DETAIL_SPEC_LABELS_JA.festivalLocation,festivalLocation],
+    [DETAIL_SPEC_LABELS_JA.festivalTickets,current?current.ticketUrl:detailPreviewValue_('f-ticketUrl'),true],
+    [DETAIL_SPEC_LABELS_JA.festivalOfficial,detailPreviewValue_('f-url'),true]
+  ].filter(([,value])=>String(value||'').trim());
+  const festivalFactsHtml=`<section class="festival-facts facts basic-specs festival-specs" aria-label="${DETAIL_SPEC_LABELS_JA.heading}"><h2 class="mono red venue-facts-heading">${DETAIL_SPEC_LABELS_JA.heading}</h2><dl>${festivalRows.map(([label,value,isUrl],i)=>`<div class="fact venue-fact${i===0?' venue-fact-first':''}"><dt class="mono">${label}</dt><dd>${isUrl?detailPreviewSafeLink_(value,label,'mono red').replace(' ↗</a>',' ↗</a>'):esc(value)}</dd></div>`).join('')}</dl></section>`;
+  page.querySelector('.festival-facts')?.replaceWith(cmsVenuePreviewNode_(doc,festivalFactsHtml));
   const actions=page.querySelector('.festival-actions .festival-action-buttons'); if(actions) actions.innerHTML=[detailPreviewSafeLink_(detailPreviewValue_('f-url'),'Official site','btn festival-official-link'),detailPreviewSafeLink_(current?current.ticketUrl:detailPreviewValue_('f-ticketUrl'),'Tickets','btn2 festival-ticket-link').replace(' ↗</a>','</a>'),`<button class="btn2 festival-save" type="button" data-festival-save="${esc(detailPreviewValue_('f-id'))}" aria-pressed="false">Save</button>`,detailPreviewSafeLink_(detailPreviewValue_('f-instagram'),'Instagram','btn2 festival-social-link','Instagram').replace(' ↗</a>','</a>')].filter(Boolean).join('');
   const overview=page.querySelector('.festival-overview-copy');
   if(overview){ overview.innerHTML=detailPreviewBilingualBody_(detailPreviewValue_('f-desc'),detailPreviewValue_('f-descEn'),'festival-description-inline')+(flyer?`<div class="festival-flyer-wrap"><div class="detail-flyer-col"><div class="mono red festival-overview-label">Flyer</div><div class="detail-flyer-image"><img src="${esc(flyer)}" alt="${esc(name)}${flyerPick.edition?` ${esc(editionLabel(flyerPick.edition))}`:''} Flyer" loading="lazy"></div></div></div>`:''); }
@@ -818,7 +828,7 @@ function renderVenueTemplatePreview_(){
   const cityRaw=detailPreviewValue_('v-city'), areaRaw=detailPreviewValue_('v-area');
   const city=cmsPlaceJa_(cityRaw), areaLabel=areaRaw&&areaRaw.toLowerCase()!==cityRaw.toLowerCase()?cmsPlaceJa_(areaRaw):'';
   const areaCity=[areaLabel,city].filter(Boolean).join(' · ')||'—';
-  const type=detailPreviewValue_('v-type').toUpperCase()||'VENUE', genres=detailPreviewGenreValues_('v-genre').join(' / ');
+  const type=cmsVenueTypeLabel_(detailPreviewValue_('v-type')), genres=detailPreviewGenreValues_('v-genre').join(' / ');
   const galleryPaths=getGalleryPaths(), galleryImages=[2,3].map((slot,index)=>resolveImgSrc(galleryPaths[index]||'',detailPreviewValue_(`v-gallery-${slot}-url`),document.querySelector(`#preview-v-gallery-${slot} img`))).filter(Boolean);
   const position=detailPreviewValue_('v-imagePosition')||'center';
   const img=(src,loading='lazy',priority=false)=>src?`<img src="${esc(src)}" alt="${esc(name)}"${priority?' fetchpriority="high"':''}${loading==='lazy'?' loading="lazy"':''} decoding="async" style="object-position:${esc(position)}">`:'';
@@ -847,13 +857,13 @@ function renderVenueTemplatePreview_(){
     const nodes=[description,links?`<div class="venue-links">${links}</div>`:''];
     nodes.filter(Boolean).forEach(html=>{ const node=cmsVenuePreviewNode_(doc,html); (anchor||titleNode)?.after(node); anchor=node; });
   }
-  const charge=detailPreviewValue_('v-charge'), address=detailPreviewValue_('v-address'), access=detailPreviewValue_('v-access'), hours=detailPreviewValue_('v-hours')||'イベントにより異なります。公式サイトでご確認ください。', mapUrl=cmsVenueMapUrl_();
+  const charge=detailPreviewValue_('v-charge'), address=detailPreviewValue_('v-address'), access=detailPreviewValue_('v-access'), hours=detailPreviewValue_('v-hours'), mapUrl=cmsVenueMapUrl_();
   const features=cmsVenueFeatures_(getSelectedFeatures('v-features')), practical=features.filter(f=>Object.prototype.hasOwnProperty.call(CMS_VENUE_PRACTICAL_FEATURES,f));
   const featureChips=features.map(f=>`<span class="pill">${esc(cmsVenueFeatureLabel_(f))}</span>`).join('');
   const goodToKnow=practical.map(cmsVenueFeatureLabel_);
   const goodToKnowHtml=goodToKnow.length?`<div class="venue-good-to-know"><span class="mono red">GOOD TO KNOW</span><div class="venue-good-to-know-items">${goodToKnow.map(v=>`<span>${esc(v)}</span>`).join(' · ')}</div><p>最新の情報は公式サイトでご確認ください。</p></div>`:'';
-  const addressValue=address?`${esc(address)}${mapUrl?` <a class="mono venue-fact-link" href="${esc(cmsSafeUrl(mapUrl))}" target="_blank" rel="noopener">Google Maps ↗</a>`:''}`:'—';
-  const factsHtml=`<div class="venue-facts"><span class="mono red venue-facts-heading">Facts</span><div class="fact venue-fact venue-fact-first"><span class="mono">Type</span><span>${esc(type||'—')}</span></div><div class="fact venue-fact"><span class="mono">Area</span><span>${esc(areaCity)}</span></div><div class="fact venue-fact"><span class="mono">Address</span><span>${addressValue}</span></div><div class="fact venue-fact"><span class="mono">Access</span><span>${esc(access||'—')}</span></div><div class="fact venue-fact"><span class="mono">Genre</span><span class="mono venue-fact-value">${esc(genres||'—')}</span></div><div class="fact venue-fact"><span class="mono">Hours</span><span>${esc(hours)}</span></div>${charge?`<div class="fact venue-fact"><span class="mono">Charge</span><span>${esc(charge)}</span></div>`:''}${features.length?`<div class="fact venue-fact"><span class="mono">Features</span><span class="venue-feature-list">${featureChips}</span></div>`:''}${goodToKnowHtml}</div>`;
+  const venueRows=[[DETAIL_SPEC_LABELS_JA.venueArea,areaCity],[DETAIL_SPEC_LABELS_JA.venueAddress,address],[DETAIL_SPEC_LABELS_JA.venueAccess,access],[DETAIL_SPEC_LABELS_JA.venueHours,hours],[DETAIL_SPEC_LABELS_JA.venueCharge,charge],[DETAIL_SPEC_LABELS_JA.venueType,type]].filter(([,value])=>String(value||'').trim());
+  const factsHtml=`<section class="venue-facts basic-specs" aria-label="${DETAIL_SPEC_LABELS_JA.heading}"><h2 class="mono red venue-facts-heading">${DETAIL_SPEC_LABELS_JA.heading}</h2><dl>${venueRows.map(([label,value],i)=>`<div class="fact venue-fact${i===0?' venue-fact-first':''}"><dt class="mono">${label}</dt><dd>${esc(value)}</dd></div>`).join('')}</dl>${goodToKnowHtml}</section>`;
   page.querySelector('.venue-facts')?.replaceWith(cmsVenuePreviewNode_(doc,factsHtml));
   doc.querySelectorAll('.venue-preview-template-note').forEach(el=>el.remove());
   if(!detailPreviewTemplateSameItem){ page.querySelectorAll('.venue-events,.venue-nearby,.venue-artists,.venue-stories,.venue-faq,.detail-last-updated').forEach(el=>el.remove()); const note=doc.createElement('p'); note.className='venue-preview-template-note'; note.style.cssText='font:10px/1.5 monospace;color:#999;text-align:center;margin:32px 0 8px'; note.textContent='イベント・周辺の会場・レジデント・関連記事・FAQ は公開時に自動で表示されます'; (page.querySelector('.venue-detail-wrap')||page).appendChild(note); }
@@ -2444,7 +2454,7 @@ function previewRenderBody_(body){
 function writeArticleSimplePreview_(win, title, body){
   const safeBody = String(body || '').replace(/<script/gi, '&lt;script');
   win.document.open();
-      win.document.write(`<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title><link rel="stylesheet" href="/common.css?v=62"><link rel="stylesheet" href="/detail.css?v=104"><link rel="stylesheet" href="/article-fx.css?v=25"><style>/* フォールバックでは common.js を読まないためネイティブカーソルに戻す */*{cursor:auto !important}a,button,[role="button"],summary{cursor:pointer !important}</style></head><body><main class="article-detail"><div class="article-detail-inner"><div class="article-meta-top"><span class="cat-pill">ARTICLE PREVIEW</span></div><h1>${esc(title)}</h1><div class="article-body">${safeBody}</div></div></main><script src="/article-fx.js?v=20"><\/script></body></html>`);
+      win.document.write(`<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title><link rel="stylesheet" href="/common.css?v=62"><link rel="stylesheet" href="/detail.css?v=105"><link rel="stylesheet" href="/article-fx.css?v=25"><style>/* フォールバックでは common.js を読まないためネイティブカーソルに戻す */*{cursor:auto !important}a,button,[role="button"],summary{cursor:pointer !important}</style></head><body><main class="article-detail"><div class="article-detail-inner"><div class="article-meta-top"><span class="cat-pill">ARTICLE PREVIEW</span></div><h1>${esc(title)}</h1><div class="article-body">${safeBody}</div></div></main><script src="/article-fx.js?v=20"><\/script></body></html>`);
   win.document.close();
 }
 async function openArticleGeneratedPreview(){
@@ -5132,6 +5142,11 @@ function buildPublishingSection(section){
           <textarea id="${p}-${descField}En" rows="8" placeholder="English ${descLabel.toLowerCase()}..." style="width:100%"></textarea>
           <button class="btn btn-green btn-sm" style="margin-top:4px" onclick="autoTranslateField('${p}-${descField}','${p}-${descField}En','jp-to-en')">✨ 日本語から翻訳</button>
         </div>
+        ${section === 'venue' ? `<div class="form-group">
+          <label>Meta Description (EN)</label>
+          <textarea id="v-metaDescription_en" rows="2" placeholder="English meta description..." style="width:100%" oninput="updateCharCount('v-metaDescription_en',160)"></textarea>
+          <div class="char-count" id="v-metaDescription_en-count">0 / 160</div>
+        </div>` : ''}
       </div>`;
   return `
     <div class="form-group full">${enSection}
@@ -5243,6 +5258,7 @@ function getPubFields(section){
     lastEditedAt: new Date().toISOString(),
     lastEditedBy: 'editor'  // future: multi-user支援時に拡張
   };
+  if(section === 'venue') fields.metaDescription_en = g('v-metaDescription_en');
   if(section !== 'article'){
     fields.status = g(p+'-status') || 'draft';
     fields.tags = g(p+'-tags');
@@ -5264,6 +5280,7 @@ function setPubFields(section, row){
   if(!p) return;
   setVal(p+'-ogImage', row.ogImage || '');
   setVal(p+'-metaDescription', row.metaDescription || '');
+  if(section === 'venue') setVal('v-metaDescription_en', row.metaDescription_en || row.meta_description_en || '');
   setVal(p+'-editorNotes', row.editorNotes || '');
   if(section !== 'article'){
     setVal(p+'-status', row.status || 'published');
@@ -5280,6 +5297,7 @@ function setPubFields(section, row){
     setVal(p+'-authorId', row.authorId || '');
   }
   updateCharCount(p+'-metaDescription', 160);
+  if(section === 'venue') updateCharCount('v-metaDescription_en', 160);
   // 編集履歴表示
   const hist = document.getElementById(p+'-edit-history');
   if(hist){
@@ -5297,6 +5315,7 @@ function clearPubFields(section){
   // 編集時は setPubFields() が既存の値を読むので、既存行の STATUS は変わらない。
   setVal(p+'-ogImage', '');
   setVal(p+'-metaDescription', '');
+  if(section === 'venue') setVal('v-metaDescription_en', '');
   setVal(p+'-editorNotes', '');
   if(section !== 'article'){
     setVal(p+'-status', 'draft');
@@ -6106,7 +6125,7 @@ const SHEET_FIELD_NAMES = [
   'metaDescription','publishAt','ogImage','editorNotes','authorId',
   // FESTIVALS / VENUES / ARTISTS
   'name_en','desc_en','bio_en','location_ja','name_ja','ticketUrl','venueId','venueIds','instagramUrl',
-  'subtype','hours','hours_en','charge','charge_en','features','name_kana','access','access_en','address_en','sound','gallery',
+  'subtype','hours','hours_en','charge','charge_en','features','name_kana','access','access_en','address_en','sound','gallery','metaDescription_en',
   // EDITIONS / LINEUPS（camelCase 消費箇所向け）
   'editionId','festivalId','artistId','actLabel','setType',
   /* EDITIONS / LINEUPS の**大文字名**。ここに無かったことが LINEUPS 増殖
@@ -6523,7 +6542,7 @@ function editRow(section, rowNum){
     setVal('v-access_en',row.access_en); setVal('v-hours_en',row.hours_en);
     setVal('v-image',row.image); setVal('v-capacity',row.capacity);
     setVal('v-url',row.url); setVal('v-address',row.address); setVal('v-address_en',row.address_en);
-    setVal('v-lat',row.lat); setVal('v-lng',row.lng);
+    setVal('v-lat',row.lat); setVal('v-lng',row.lng); setVal('v-metaDescription_en',row.metaDescription_en);
     setVal('v-instagram',row.instagram); setVal('v-desc',row.desc);
     setGalleryValue(row.gallery ?? row.GALLERY ?? '');
     setSoundGalleryAvailability('venue', true);
@@ -6953,7 +6972,7 @@ function saveEdit(section){
     Object.assign(payload,{id:g('v-id'),name:g('v-name'),city:g('v-city'),area:g('v-area'),
       type:g('v-type'),subtype:g('v-subtype'),hours:g('v-hours'),hours_en:g('v-hours_en'),name_kana:g('v-name_kana'),access:g('v-access'),access_en:g('v-access_en'),charge:g('v-charge'),charge_en:g('v-charge_en'),features:getSelectedFeatures('v-features').join('; '),image:g('v-image'),imagePosition:g('v-imagePosition'),genre:getSelectedGenres('v-genre').join(', '),
       capacity:g('v-capacity'),address:g('v-address'),address_en:g('v-address_en'),lat:g('v-lat'),lng:g('v-lng'),
-      url:g('v-url'),instagram:g('v-instagram'),desc:g('v-desc')});
+      url:g('v-url'),instagram:g('v-instagram'),desc:g('v-desc'),metaDescription:g('v-metaDescription'),metaDescription_en:g('v-metaDescription_en')});
     payload.gallery=g('v-gallery');
   }
   else if(section==='festival'){
@@ -8200,7 +8219,7 @@ function submitToSheet(section){
     payload={action:'addVenue',id:g('v-id'),name:g('v-name'),city:g('v-city'),area:g('v-area'),
       type:g('v-type'),subtype:g('v-subtype'),hours:g('v-hours'),hours_en:g('v-hours_en'),name_kana:g('v-name_kana'),access:g('v-access'),access_en:g('v-access_en'),charge:g('v-charge'),charge_en:g('v-charge_en'),features:getSelectedFeatures('v-features').join('; '),image:g('v-image'),imagePosition:g('v-imagePosition'),genre:getSelectedGenres('v-genre').join(', '),
       capacity:g('v-capacity'),address:g('v-address'),address_en:g('v-address_en'),lat:g('v-lat'),lng:g('v-lng'),
-      url:g('v-url'),instagram:g('v-instagram'),desc:g('v-desc')};
+      url:g('v-url'),instagram:g('v-instagram'),desc:g('v-desc'),metaDescription:g('v-metaDescription'),metaDescription_en:g('v-metaDescription_en')};
     if(!payload.id||!payload.name)return toast('ID and Name required','error');
   }
   else if(section==='festival'){
@@ -9664,13 +9683,14 @@ function buildVenuesJs(rows){
       const arr=String(r.features).split(/[;,]/).map(s=>'"'+q(s.trim())+'"').filter(s=>s!=='""');
       if(arr.length) l.push('    features: ['+arr.join(', ')+'],');
     }
-    const cap=parseInt(r.capacity); if(!isNaN(cap)) l.push('    capacity: '+cap+',');
     if(r.address) l.push('    address: "'+q(r.address)+'",');
     if(r.address_en) l.push('    address_en: "'+q(r.address_en)+'",');
     const lat=parseFloat(r.lat); if(!isNaN(lat)) l.push('    lat: '+lat+',');
     const lng=parseFloat(r.lng); if(!isNaN(lng)) l.push('    lng: '+lng+',');
     if(r.url) l.push('    url: "'+q(r.url)+'",');
     if(r.instagram) l.push('    instagram: "'+q(r.instagram)+'",');
+    if(r.metaDescription) l.push('    metaDescription: "'+q(r.metaDescription)+'",');
+    if(r.metaDescription_en) l.push('    metaDescription_en: "'+q(r.metaDescription_en)+'",');
     if(r.desc_en) l.push('    desc_en: "'+q(r.desc_en)+'",');
     if(r.name_en) l.push('    name_en: "'+q(r.name_en)+'",');
     if(r.desc) l.push('    desc: "'+q(r.desc)+'"');
@@ -9760,12 +9780,12 @@ function downloadFile(filename,content){
    GENERATE CODE — VENUE
    ============================================================== */
 function submitVenue(){
-  const d={id:g('v-id'),name:g('v-name'),city:g('v-city'),area:g('v-area'),type:g('v-type'),subtype:g('v-subtype'),name_kana:g('v-name_kana'),access:g('v-access'),access_en:g('v-access_en'),hours:g('v-hours'),hours_en:g('v-hours_en'),charge:g('v-charge'),charge_en:g('v-charge_en'),features:getSelectedFeatures('v-features'),image:g('v-image'),imagePosition:g('v-imagePosition'),gallery:getGalleryPaths(),genre:getSelectedGenres('v-genre'),capacity:g('v-capacity'),address:g('v-address'),address_en:g('v-address_en'),lat:g('v-lat'),lng:g('v-lng'),url:g('v-url'),instagram:g('v-instagram'),desc:g('v-desc')};
+  const d={id:g('v-id'),name:g('v-name'),city:g('v-city'),area:g('v-area'),type:g('v-type'),subtype:g('v-subtype'),name_kana:g('v-name_kana'),access:g('v-access'),access_en:g('v-access_en'),hours:g('v-hours'),hours_en:g('v-hours_en'),charge:g('v-charge'),charge_en:g('v-charge_en'),features:getSelectedFeatures('v-features'),image:g('v-image'),imagePosition:g('v-imagePosition'),gallery:getGalleryPaths(),genre:getSelectedGenres('v-genre'),capacity:g('v-capacity'),address:g('v-address'),address_en:g('v-address_en'),lat:g('v-lat'),lng:g('v-lng'),url:g('v-url'),instagram:g('v-instagram'),desc:g('v-desc'),metaDescription:g('v-metaDescription'),metaDescription_en:g('v-metaDescription_en')};
   if(!d.id||!d.name)return toast('ID and Name required','error');
   const genreStr=d.genre.map(g=>`"${g}"`).join(', ');
   const lines=[`  {`,`    id: "${d.id}",`,`    name: "${d.name}",`,`    city: "${d.city}",`,`    area: "${d.area}",`,`    type: "${d.type}",`,`    image: "${d.image}",`];
   if(d.imagePosition)lines.push(`    imagePosition: "${d.imagePosition}",`);
-  lines.push(`    genre: [${genreStr}],`,`    capacity: ${d.capacity||0},`);
+  lines.push(`    genre: [${genreStr}],`);
   if(d.subtype)lines.push(`    subtype: "${d.subtype}",`);
   if(d.name_kana)lines.push(`    name_kana: "${d.name_kana}",`);
   if(d.access)lines.push(`    access: "${d.access}",`);
@@ -9780,6 +9800,8 @@ function submitVenue(){
   if(d.address_en)lines.push(`    address_en: "${d.address_en}",`);
   if(d.lat)lines.push(`    lat: ${d.lat},`);if(d.lng)lines.push(`    lng: ${d.lng},`);
   if(d.url)lines.push(`    url: "${d.url}",`);if(d.instagram)lines.push(`    instagram: "${d.instagram}",`);
+  if(d.metaDescription)lines.push(`    metaDescription: "${d.metaDescription}",`);
+  if(d.metaDescription_en)lines.push(`    metaDescription_en: "${d.metaDescription_en}",`);
   lines.push(`    desc: "${escDesc(d.desc)}"`);lines.push(`  },`);
   showOutput('venue',lines.join('\n'));toast('Code generated','success');
 }
