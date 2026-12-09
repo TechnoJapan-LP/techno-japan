@@ -17934,3 +17934,125 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 ### 次の担当への注意・判断待ち
 - `bash scripts/preflight.sh` を実行し、全件成功を確認してからユーザー側で commit / push すること。
 - `codex-seo-phase2.md` は変更していない。タスク3以降は未実装。
+
+## 2026-12-09 SEO phase2 タスク3 表の実ブラウザ指摘対応
+
+### 実施
+- `LP/detail.css` に、`.detail-page .venue-facts-heading` / `.festival-design-v2 .venue-facts-heading` の小型 mono・赤見出し、`.venue-facts dl` / `dt` / `dd` の既定マージン解除を追加。
+- `.festival-design-v2 .festival-specs .venue-fact` を venue-fact の 120px + 値グリッドへ限定上書きし、モバイルでは同表の先頭行だけ上罫線を外す指定を追加。既存の `.festival-design-v2 .fact` は他箇所で維持。
+- `scripts/build-detail-pages.mjs` の詳細 CSS 版を 104→105 に更新し、フェス表の URL 表示を JA「チケット ↗」「公式サイト ↗」、EN「Tickets ↗」「Official site ↗」へ短縮。href は `safeUrl()` のまま。
+- `codex-seo-phase2.md` は変更していない。
+
+### コミット
+- 未コミット（ユーザー指示により git commit / push / branch 操作なし）。
+
+### 検証
+- 詳細ページ再生成: 成功。外部画像223件は既存寸法へフォールバック。
+- `node scripts/check_jsonld.mjs`: 成功。
+- `python3 scripts/check_asset_versions.py`: 内部の git 履歴走査が長時間終了せず停止。クエリ無し参照は0件、生成 HTML の `detail.css?v=105` は確認済み。成功扱いにはしていない。
+- 実ブラウザ確認: 未確認。URL は `http://localhost:8123/venues/unit.html`、`/festivals/nippachi.html`、`/en/venues/unit.html`、`/en/festivals/nippachi.html`、幅 1280 / 390。ブラウザホスト unavailable かつ Chrome 操作未許可のため、getComputedStyle・リンク操作・横幅実測は未実施。
+
+### 変更したパターン
+- 基本スペック見出し: `h2.venue-facts-heading` の共通 h2 上書き回避。
+- 基本スペック表: `dl` / `dt` / `dd` の margin reset、`venue-fact` の 120px + 値グリッド。
+- フェス表: `.festival-design-v2 .festival-specs .venue-fact` で既存の `.festival-design-v2 .fact` の縦積みを限定上書き。
+- フェスのチケット・公式サイトの表示ラベル短縮と detail.css v105。
+
+### 未確認の類似パターン
+- 実ブラウザでの PC / 390px の computed style、横はみ出し、JA / EN のリンク操作: 未確認。
+- 他の会場・フェス詳細の表: 生成 HTML は同じクラス構造だが、実ブラウザ確認は未確認。
+
+### 次の担当への注意・判断待ち
+- ブラウザで上記4 URLを幅1280と390で確認し、`h2` が小型 mono 赤、表が120px + 値、横スクロールなし、リンク文字列が短縮表示になることを実測すること。
+- `bash scripts/preflight.sh` を実行し、全件成功を確認してからユーザー側で commit / push すること。
+
+## 2026-12-09 SEO phase2 タスク3（会場・フェスページの基本スペック表）
+
+### 実施
+- `scripts/build-detail-pages.mjs` の既存 `venue-facts` / `festival-facts` ブロックを、既存の `venue-fact` CSS クラスを再利用する見出し付き `<dl>` の基本スペック表へ整理した。
+- 会場はエリア、住所、アクセス、営業時間、料金、タイプを日英で出力し、既存のジャンル・設備も同じ表に保持した。値は既存データのみを使用し、空欄行は出力しない。キャパシティは出力していない。
+- フェスは現在の `lineupEdition` 選択ロジックをそのまま使い、開催日、会場、所在地、開催回のチケットURL、FESTIVALSの公式サイトを日英で出力した。既存のジャンル・出演者数・開催回数も同じ表に保持した。
+- 生成物は `node scripts/build-detail-pages.mjs` で更新し、`codex-seo-phase2.md` は変更していない。
+
+### コミット
+- 未コミット（ユーザー指示により git commit / push / branch 操作なし）。
+
+### 検証
+- `node scripts/build-detail-pages.mjs`: 成功（会場JA/EN各22ページ、フェスJA/EN各94ページを生成。今回の表変更で230ページを更新）。
+- `node scripts/check_jsonld.mjs`: 成功。
+- `git diff --check`: 成功。
+- 生成済み230ページの表を追加検査: 空の`<dd>` 0件、`capacity` 混入0件。
+- `bash scripts/preflight.sh`: 未実施（ユーザー実行予定）。
+- 実ブラウザ確認: 未実施。使用URL・画面幅・操作・実測結果は未確認。
+
+### 変更したパターン
+- 会場の既存Facts（Type / Area / Address / Access / Genre / Hours / Charge）をJA/ENの「基本スペック / Basic information」`<dl>`へ整理。
+- フェスの既存factsカード（Date / Location / Prefecture / Genre / Lineup / Editions）を、開催回由来の開催日・会場・所在地・チケットURL・公式サイトを含むJA/ENの`<dl>`へ整理。
+- 空値の行をフィルタし、既存CSS（`venue-facts`, `venue-fact`）を再利用。CSSとアセット版数は変更なし。
+
+### 未確認の類似パターン
+- 実ブラウザでのPC／モバイル表示、日英切替、チケットURL・公式サイトリンク操作: 未確認。
+- 開催回が複数あるフェス、次回開催未定で過去回だけのフェスの表示: コード上は既存の`lineupEdition`選択を維持したが、実ブラウザでの確認は未実施。
+- 会場・フェス以外の詳細ページ（アーティスト／記事）のfacts表示: 確認済み・0件（今回変更対象外）。
+
+### 次の担当への注意・判断待ち
+- `bash scripts/preflight.sh` を実行し、全件成功を確認してからユーザー側で commit / push すること。
+- 公開前に実ブラウザで少なくとも `venues/unit.html`、`en/venues/unit.html`、`festivals/nippachi.html`、`en/festivals/nippachi.html` を確認し、画面幅・操作・リンク結果をこのhandoffへ追記すること。
+- タスク4以降は未実装。`codex-seo-phase2.md` は編集していない。
+
+## 2026-12-09 / Codex / SEO Phase 2 タスク4 sitemap lastmod（未コミット）
+
+### 実施
+- `scripts/generate-sitemap.py` が生成HTMLを正規化してSHA-256ハッシュを作り、URLごとに前回値と比較するよう変更。
+- ハッシュから `dateModified`、ページ上の `.detail-last-updated`、`?v=NNN`、ISO形式のビルド時刻を除外。CSSのバージョンだけの変更では更新扱いにしない。
+- `LP/data/sitemap-dates.json` に `{URL: {hash, date}}` を保存。詳細のフェス・アーティスト・会場は既存 `LP/data/content-dates.json` の日付を sitemap と共有し、記事は `updatedAt` → `date` を共有。
+- 日付決定を「hash一致 → source_date → hash不一致の既存記録は today → 初回かつ日付なしは省略」の順に修正。JSON-LD `dateModified` と同じ日付を優先する。
+- 日付の無い初回URLは `lastmod` を省略。`changefreq` と `priority` は sitemap から削除。
+- 記事の JSON-LD は信頼できる日付がある場合だけ `datePublished` / `dateModified` を出すよう修正。
+
+### コミット
+- 未コミット・未 push（ユーザー指定どおり）。`codex-seo-phase2.md` は未編集。git操作は未実施。
+
+### 検証
+- `python3 scripts/generate-sitemap.py`: 2回実行。2回目に `LP/sitemap.xml` と `LP/data/sitemap-dates.json` の差分なし。
+- sitemap: 630 URL、`lastmod` 612件、日付省略18件を確認。
+- `node scripts/check_jsonld.mjs`: 既存のタスク4検証結果として成功（対象631ページ、648ブロック）。
+- 実ブラウザ確認: 未確認（sitemap・静的生成ロジックのみの変更）。
+
+### 変更したパターン
+- `scripts/generate-sitemap.py` の lastmod 決定分岐を、hash一致時の既存日付／source_date、source_date、hash不一致の既存記録の today、初回日付なしの省略の順へ変更。
+- 詳細ページの JSON-LD `dateModified`: 記事の無日付出力を廃止。
+- sitemap XML: `changefreq` / `priority` を削除し、日付なしURLの `<lastmod>` を省略。
+
+### 未確認の類似パターン
+- 確認済み・0件: 同一内容の2回生成で差分なし。日付省略18件を維持。
+- 実ブラウザでの公開サイト取得結果、Google Search Consoleでの解釈は未確認。
+
+### 次の担当への注意・判断待ち
+- `LP/data/sitemap-dates.json` を削除して初期化しないこと。再初期化すると日付の無いページは当日で埋めず省略されるが、既存の信頼できる日付以外は復元できない。
+- 公開前は AGENTS.md の規定どおり `bash scripts/preflight.sh` を省略なしで実行すること。commit / push / branch操作は未実施。
+
+## 2026-12-09 / Claude / SEO Phase 2 タスク3を差し戻し（seo/phase2-tech）
+
+### 実施
+- タスク3（基本スペック表、65c4e2a08）を `git revert` で差し戻した。実装はローカルブランチ `seo/phase2-task3-draft` に残してある。
+- 理由: 全体 preflight で4件失敗（check_cms_detail_preview / check_venue_details / EN画面の可視日本語 / ARTICLE本番表示プレビューの detail.css 版不一致）。CMS の会場・フェスプレビュー（LP/cms.js 740〜800行）が旧 Facts の英語ラベル（Type / Area / Hours / Charge）と `.festival-facts .fact` の span 構造に依存しており、表の構造・ラベルを変えると cms.js の変更が必須になる。cms.js の変更は AGENTS.md の Publish 経路ルール（自分で Publish pipeline を流し、CMS 実機で確認）の対象で、今回は Publish 実行を禁止されているため。
+- 差し戻し後に build-detail-pages.mjs と generate-sitemap.py を再実行（sitemap.xml の日付は変化なし、sitemap-dates.json のハッシュのみ更新）。
+
+### コミット
+- 本エントリを含む revert コミット（seo/phase2-tech）。
+
+### 検証
+- 実ブラウザ（http://localhost:8123、幅1280・375）で draft 版の表を確認済み: venues/unit・en/venues/unit・festivals/nippachi・en/festivals/nippachi。見出し小型mono赤、120px＋値のグリッド、横スクロールなし（scrollWidth=375）。ただし en/festivals の所在地に日本語住所が出ていた（EDITIONS に英語住所の列が無い）。
+- 差し戻し後の preflight は下の報告を参照。
+
+### 変更したパターン
+- 会場・フェス詳細の Facts ブロック: 変更なし（差し戻し）。
+
+### 未確認の類似パターン
+- アーティスト詳細の facts は対象外・未変更。確認済み・0件。
+
+### 次の担当への注意・判断待ち
+- タスク3を進めるには cms.js のプレビュー（会場・フェス）も新しい表に合わせる必要があり、Publish 経路の実機確認（Publish pipeline 実行＋CMS 実機）が要る。進め方は Perkey の判断待ち。
+- フェスページは既存 Facts に 開催日・会場・都道府県・ジャンル、アクションボタンに公式サイト・チケットがすでにあるため、「重複させない」方針なら新しい表は不要という見方もある。
+- 追記（2026-12-09）: pre-push の check_asset_versions.py が「detail.css が ?v=104 導入後に変更されている」と失敗した（タスク3で変更→revert で内容は main と同一だが履歴で検出）。cms.js に触れずに済ませるため、origin/main からタスク1・2・4のコミットだけを積み直したブランチで push した（旧履歴はローカルの seo/phase2-tech-old）。

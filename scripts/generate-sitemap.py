@@ -11,10 +11,11 @@ import os
 import re
 import sys
 import json
+import hashlib
 import subprocess
 import xml.etree.ElementTree as ET
 from datetime import date, datetime, timedelta, timezone
-from urllib.parse import quote
+from urllib.parse import quote, unquote, urlparse
 from xml.sax.saxutils import escape
 
 sys.path.insert(0, os.path.dirname(__file__))
@@ -24,6 +25,8 @@ BASE_URL = "https://techno-japan.media"
 LP_DIR = os.path.join(os.path.dirname(__file__), "..", "LP")
 OUT_PATH = os.path.join(LP_DIR, "sitemap.xml")
 DATA_PATH = os.path.join(LP_DIR, "data.js")
+SITEMAP_DATES_PATH = os.path.join(LP_DIR, "data", "sitemap-dates.json")
+CONTENT_DATES_PATH = os.path.join(LP_DIR, "data", "content-dates.json")
 
 STATIC_PAGES = [
     {"path": "/", "priority": "1.0", "changefreq": "daily"},
@@ -162,6 +165,57 @@ def load_previous_lastmods(path):
     }
 
 
+def load_json(path):
+    try:
+        with open(path, encoding="utf-8") as source:
+            value = json.load(source)
+        return value if isinstance(value, dict) else {}
+    except (OSError, ValueError):
+        return {}
+
+
+def page_path_from_loc(loc):
+    rel = unquote(urlparse(loc).path).lstrip("/")
+    return rel or "index.html"
+
+
+def hashable_html(html):
+    """Remove generated-only values before hashing the page contents.
+
+    dateModified and the visible updated label are derived from this hash, so
+    they must not participate in it. Asset cache versions are deployment
+    metadata, not page content. The build currently has no other clock output,
+    but the timestamp-shaped replacement protects this ledger if one is added.
+    """
+    html = re.sub(r'<p class="detail-last-updated">[\s\S]*?</p>', '', html)
+    html = re.sub(r'(["\']dateModified["\']\s*:\s*)["\'][^"\']+["\']\s*,?', r'\1"__DATE_MODIFIED__",', html)
+    html = re.sub(r'([?&]v=)\d+', r'\1__ASSET_VERSION__', html)
+    html = re.sub(r'\b20\d{2}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?Z\b', '__BUILD_TIMESTAMP__', html)
+    return re.sub(r'\s+', ' ', html).strip()
+
+
+def page_hash(path):
+    try:
+        with open(path, encoding="utf-8", errors="replace") as source:
+            html = source.read()
+    except OSError:
+        return None
+    return hashlib.sha256(hashable_html(html).encode("utf-8")).hexdigest()
+
+
+def detail_content_date(content_dates, rel):
+    parts = rel.split("/")
+    if parts and parts[0] == "en":
+        parts = parts[1:]
+    if len(parts) != 2 or not parts[1].endswith(".html"):
+        return None
+    kind = {"festivals": "festival", "artists": "artist", "venues": "venue"}.get(parts[0])
+    if not kind:
+        return None
+    entry = content_dates.get(f"{kind}:{parts[1][:-5]}")
+    return entry.get("date") if isinstance(entry, dict) else None
+
+
 def git_file_date(path, loc, today, shallow, previous_lastmods):
     if shallow:
         return previous_lastmods.get(loc, today)
@@ -208,6 +262,8 @@ def main():
     repo = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     shallow = is_shallow_repository(repo)
     previous_lastmods = load_previous_lastmods(OUT_PATH) if shallow else {}
+    sitemap_dates = load_json(SITEMAP_DATES_PATH)
+    content_dates = load_json(CONTENT_DATES_PATH)
     today_date = date.today()
     editions = load_data_file("editions.json")
     lineups = load_data_file("lineups.json")
@@ -353,6 +409,44 @@ def main():
             "priority": "0.7",
         })
 
+    # The ledger is based on the generated page, not on the local request or
+    # git checkout timestamp. Detail pages reuse the date ledger that also
+    # drives JSON-LD and the visible updated label.
+    next_sitemap_dates = {}
+    for u in urls:
+        rel = page_path_from_loc(u["loc"])
+        path = os.path.join(LP_DIR, rel)
+        current_hash = page_hash(path)
+        if not current_hash:
+            continue
+        old = sitemap_dates.get(u["loc"])
+        source_date = detail_content_date(content_dates, rel)
+        article_rel = rel[3:] if rel.startswith("en/") else rel
+        if article_rel.startswith("articles/"):
+            aid = os.path.splitext(os.path.basename(article_rel))[0]
+            source_date = record_date(article_data.get(aid, {}), "updatedAt", "date")
+            source_date = source_date.isoformat() if source_date else None
+        if isinstance(old, dict) and old.get("hash") == current_hash:
+            lastmod = old.get("date") or source_date
+        elif source_date:
+            # A trusted data date is preferable to the date on which this
+            # generator happened to run on a first-seen URL.
+            lastmod = source_date
+        elif isinstance(old, dict):
+            lastmod = today
+        else:
+            # First initialization must not invent a date for undated pages.
+            lastmod = None
+        next_sitemap_dates[u["loc"]] = {"hash": current_hash}
+        if lastmod:
+            next_sitemap_dates[u["loc"]]["date"] = lastmod
+        u["lastmod"] = lastmod
+
+    ledger_text = json.dumps(dict(sorted(next_sitemap_dates.items())), ensure_ascii=False, indent=2) + "\n"
+    if not os.path.exists(SITEMAP_DATES_PATH) or open(SITEMAP_DATES_PATH, encoding="utf-8").read() != ledger_text:
+        with open(SITEMAP_DATES_PATH, "w", encoding="utf-8") as ledger:
+            ledger.write(ledger_text)
+
     # Build XML
     lines = ['<?xml version="1.0" encoding="UTF-8"?>',
              '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
@@ -361,9 +455,8 @@ def main():
         # URLとして非ASCII・空白等をpercent-encodeし、XML予約文字もescapeする。
         loc = escape(quote(u["loc"], safe=":/%"))
         lines.append(f"    <loc>{loc}</loc>")
-        lines.append(f"    <lastmod>{u['lastmod']}</lastmod>")
-        lines.append(f"    <changefreq>{u['changefreq']}</changefreq>")
-        lines.append(f"    <priority>{u['priority']}</priority>")
+        if u.get("lastmod"):
+            lines.append(f"    <lastmod>{u['lastmod']}</lastmod>")
         lines.append("  </url>")
     lines.append("</urlset>")
 

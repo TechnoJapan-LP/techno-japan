@@ -1737,6 +1737,7 @@ function articlePage(a, resolveEntities, lang = 'ja', festivals = [], editionsBy
   const articleImages = articleImageVariants(a.image, a.imagePosition);
   const isOrganizationAuthor = authorView.isOrganization;
   const articleOverview = articleOverviewHtml(relatedFestival, relatedEdition, lineupsByEdition, artists, allArtists, lang);
+  const articleModified = a.updatedAt || a.date;
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -1757,8 +1758,8 @@ function articlePage(a, resolveEntities, lang = 'ja', festivals = [], editionsBy
     ...(about.length ? { about } : {}),
     ...(linkedVenues.length ? { mentions: linkedVenues.map((venue) => { const url = `${BASE}${L.prefix}/venues/${encodeURIComponent(venue.id)}.html`; return { '@type': 'Place', name: venue.name, url, sameAs: url }; }) } : {}),
     inLanguage: lang,
-    datePublished: isoDateTime(a.date),
-    dateModified: isoDateTime(a.updatedAt || a.date),
+    ...(a.date ? { datePublished: isoDateTime(a.date) } : {}),
+    ...(articleModified ? { dateModified: isoDateTime(articleModified) } : {}),
     author: isOrganizationAuthor
       ? { '@type': 'Organization', name: 'TECHNO JAPAN', url: `${BASE}/` }
       : author
