@@ -3452,7 +3452,7 @@ function venueTitleTypeJa(type) {
 
 function venueMetaDescription(v, lang, fallback) {
   const direct = lang === 'en'
-    ? (v.metaDescription_en || v.meta_description_en || v.metaDescription || v.meta_description)
+    ? (v.metaDescription_en || v.meta_description_en)
     : (v.metaDescription || v.meta_description);
   return direct || fallback;
 }
