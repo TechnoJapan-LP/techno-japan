@@ -18275,6 +18275,7 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 - 成功: `check_cms_detail_preview.mjs`、`check_image_position.mjs`、`check_cms_sound_gallery.mjs`、`check_asset_versions.py --no-diff`（detail.css の104/105混在は警告のみ）。
 - 追加修正: CMSプレビューの既存ドットを全削除してから、2/3枚時だけギャラリー直後へ1つ挿入するよう修正。検査で1/2/3枚のドット数 0/2/3 を確認。
 - 実ブラウザ指摘対応: ドット非選択色を未定義の `--text-a24` から定義済みの `--text-a25` へ修正。`LP/detail.css` の `--text-aNN` 参照を `LP/common.css` の定義と機械照合し、未定義参照 0件を確認。DETAIL_CSS_VERSION は105のまま。
+- preflight失敗2件対応: `venues-phase3.js?v=12`（JA/EN）と CMS の記事プレビュー用 `detail.css?v=105` に更新。`check_asset_versions.py` と `check_cms_article_generated_preview.mjs` は成功。
 - `check_venue_type_filters.mjs` / `check_venue_maps.mjs`: sandbox の localhost bind (`EPERM`) で起動できず未確認。権限付き再実行の承認も得られなかった。
 - CITY_ORDER を使う同種の会場都市順実装は確認済み・0件（`LP/venues-phase3.js` の1箇所のみ）。
 
