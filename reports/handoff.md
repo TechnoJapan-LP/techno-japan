@@ -17954,3 +17954,10 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 - 訂正: 前回エントリの「CMS に英語説明欄が無い」は Claude の調査ミス（`v-descEn` / `f-descEn` は cms.js:5097 付近で実行時に生成）。会場の `editState.venue.desc_en` フォールバックは撤回済み。
 - 未確認: チップ・開催回の欄を操作したときの自動再描画（本番 CMS に新しい cms.js が載ってから確認）。借用テンプレートでのフェス表示（DRAFT フェス）の目視。
 - 開催回操作・チップ操作の付随プレビュー再描画を `refreshDetailPreviewSafely_()` 経由にし、簡易 DOM での例外が編集処理を止めないよう修正。
+
+### 公開と本番確認（Claude、2026-12-09）
+- コミット: `c708923eb`（会場）→ rebase 後 `2a08f1451` まで main に push。pre-push の省略なし preflight 全104件成功（1〜3回目は別セッションの preflight と重なった／マシン高負荷で時間切れ。コード起因の失敗は0件）。
+- Deploy LP 成功、本番 `cms.html` が `cms.js?v=247` を配信。`gh workflow run "Publish pipeline"` 成功（run 48212199859）、`chore: regenerate detail pages` コミットを確認。
+- 本番 CMS（`?cb=91736`、PC 幅）で確認（保存なし）: 会場 bonobo のプレビューで Features「cash-only」チップを押すと Facts に「現金のみ」が即時反映・押し直しで元に戻る。フェス mutek で Prefecture 東京・Location MoN Takanawa・ボタン Official site / Save / Instagram、ジャンルチップで即時反映・復元。formDirty=false。
+- 同日の別件: ユーザーの Publish Now 後に Deploy が broken_image_refs=6 で失敗。原因は debris-daikanyama / dj-bar-steam の画像6枚が Drive 同期（3:41 JST 定期実行）の直後にアップロードされ未取り込みだったこと。`Sync Drive Images` を手動実行→取り込み→Deploy 成功、本番で両ページ 200 を確認。
+- 未確認: スマホ実機での CMS プレビュー表示。DRAFT フェス（借用テンプレート）の目視。
