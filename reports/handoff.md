@@ -17891,3 +17891,46 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 
 ### 次の担当への注意・判断待ち
 - `bash scripts/preflight.sh` を実行し、全件成功を確認してからユーザー側で commit / push すること。
+
+## 2026-12-09 SEO phase2 タスク2（会場 title / meta description）
+
+### 実施
+- `scripts/build-detail-pages.mjs` の会場生成を修正し、DESC / DESC_EN はシートの値をそのまま本文・JSON-LD description・シェア画像抜粋に使う形へ戻した。`stripVenueCapacityClaims` は削除し、meta description の直接値も加工しない。
+- 英語会場 title を `名前 エリア — Access, Hours, Cover Charge | TECHNO JAPAN` 形式に変更し、65文字以内になるよう属性を後ろから減らすようにした。エリア名の重複は名前に含まれる場合だけ省略する。
+- 会場 JSON-LD の `maximumAttendeeCapacity` は出力しない変更を維持した。本文データの容量記述は変更していない。
+
+### コミット
+- 未コミット（ユーザー指示により git commit / push / branch 操作なし）。
+
+### 検証
+- `node --check scripts/build-detail-pages.mjs`: 成功。
+- `node scripts/build-detail-pages.mjs`: 成功。会場JA/EN各22ページを更新。
+- `node scripts/check_titles.mjs`: 成功（JA 60文字以内 / EN 65文字以内）。
+- `node scripts/check_jsonld.mjs`: 成功。`maximumAttendeeCapacity` を会場 JSON-LD に出していないことを含め、構造化データ検査は全件成功。
+- DESC / DESC_EN の容量記述はデータ側に残したまま、下記の4会場・日英を確認して報告対象にした。
+- `bash scripts/preflight.sh`: 未実施（ユーザー指示の範囲外）。実ブラウザ確認: 未実施。
+
+### 変更したパターン
+- 会場JA/ENの `<title>` と、元データを加工しない `meta description` / `og:description` / `twitter:description` の生成。
+- 英語 title の属性候補（Access / Hours / Cover Charge）の後方削減とエリア重複回避。
+- 会場 JSON-LD の `maximumAttendeeCapacity` 非出力を維持。
+- 生成済み会場ページ44件（JA/EN各22件）。
+
+### 未確認の類似パターン
+- `metaDescription` 相当の項目を持つ会場は現データに0件のため、実データでの優先分岐は未確認（コード上は元データを無加工で優先）。
+- 容量記述のデータ側修正は未実施。判断待ちの一覧は下記の4会場・日英8文。
+- 実ブラウザ確認は未実施（生成HTMLと検査スクリプトのみ確認）。
+
+容量記述の確認一覧（ID / 言語 / 該当文）:
+- `unit` / JA / 「Za HOUSEビルの地下2階にスタンディング約500人のメインフロアを構え、地下3階には小規模なSALOONを併設する。」
+- `unit` / EN / “Its main floor on the second basement level of the Za HOUSE building holds about 500 standing, and the smaller SALOON sits one level below.”
+- `o-east` / JA / 「スタンディングで1,300人、着席で565席に対応し、2階がメインフロア、3階がバルコニー。」
+- `o-east` / EN / “It holds 1,300 standing or 565 seated, with the main floor on the second level and a balcony above, and a permanent LED screen behind the stage since a 2021 refit.”
+- `sunhall` / JA / 「スタンディングと着席の両方の公演に対応し、ロッカーは150個。」
+- `sunhall` / EN / “Opened in 1987 and fully renovated in 2014, it handles both standing and seated shows and has 150 lockers.”
+- `club-metro` / JA / 「京阪神宮丸太町駅の2番出口と直結する地下にあり、公称約300人のフロアを持つ。」
+- `club-metro` / EN / “METRO opened in April 1990 in Kyoto, in a basement connected directly to Exit 2 of Keihan Jingu-Marutamachi Station, with a floor for about 300.”
+
+### 次の担当への注意・判断待ち
+- `bash scripts/preflight.sh` を実行し、全件成功を確認してからユーザー側で commit / push すること。
+- `codex-seo-phase2.md` は変更していない。タスク3以降は未実装。
