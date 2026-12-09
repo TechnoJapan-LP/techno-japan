@@ -18191,3 +18191,34 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 - `reports/handoff.md` を含めて commit すること。preflight が通るまで push しないこと。
 - 生成 title の実例: `WOMB (Shibuya) — Club in Tokyo: Access, Hours | TECHNO JAPAN`、`CIRCUS TOKYO (Shibuya) — Club in Tokyo: Access | TECHNO JAPAN`、`UNIT (Daikanyama) — Live House in Tokyo: Access | TECHNO JAPAN`。
 - 実ブラウザ確認と Publish pipeline の要否は AGENTS.md の公開前手順に従うこと。
+
+## 2026-12-09 / Codex / PR 35 レビュー指摘3点（未コミット）
+
+### 実施
+- `scripts/build-detail-pages.mjs` の `venuePage()` で、言語選択後に `?? ''` 相当で空文字化して trim する `pick` を導入し、Access / Hours / Cover Charge の有無と表示値を統一。英語側で両キーが無い値が `undefined` として真になる問題を修正。
+- `venueMetaDescription()` の直接値を trim し、空白だけの値は fallback を使うよう修正。
+- `scripts/generate-sitemap.py` のハッシュ一致時に、既存日付と source_date の新しい方を採用するよう修正。片方だけの場合は存在する日付を採用し、テンプレート変更だけでは lastmod を動かす設計は維持。
+- `LP/data.js`、CMS、生成HTML、サイトマップの内容は変更なし。
+
+### コミット
+- 未コミット・未 push（ユーザー指定どおり）。commit / push / branch 操作なし。
+
+### 検証
+- `node scripts/build-detail-pages.mjs`: 成功。`LP/` 以下の生成HTML差分は0件。差分ページなし。`LP/en/venues/cavalier.html` の英語titleは `CAVALIER (Nakagyo) — Bar in Kyoto: Access, Hours | TECHNO JAPAN` で、存在しない Cover Charge は出ていない。
+- `python3 scripts/generate-sitemap.py`: 2回実行とも成功。`LP/sitemap.xml` と `LP/data/sitemap-dates.json` は実行前後および1回目/2回目で差分なし。変更URL・日付なし。
+- `node scripts/check_titles.mjs`: 成功（JA 60字以内 / EN 65字以内）。
+- `node scripts/check_jsonld.mjs`: 成功（構造化データとAI向けファイルは健全）。
+- `bash scripts/preflight.sh`: 実行・完走。78件成功、26件失敗。詳細ページ生成/冪等性は外部画像取得失敗による240秒timeout、記事シェア画像・NEWS速報および多数の実ブラウザ検査は sandbox の localhost bind `EPERM`、`VENUES追加4列の保持と生成` は既存の `check_cms_venue_access.mjs` が旧式の `charge` 式を要求するため失敗。権限付き再実行は承認されず未確認。
+
+### 変更したパターン
+- 会場の英日 Access / Hours / Cover Charge の存在判定・表示値選択。
+- 会場の直接meta description の空白値判定。
+- ハッシュ一致時の sitemap lastmod 日付選択。
+
+### 未確認の類似パターン
+- 確認済み・0件: 生成HTML差分、サイトマップ差分、title検査、JSON-LD検査。
+- 未確認: preflight 全件成功、実ブラウザ操作、Publish pipeline（本変更はデータ/CMS/Publish経路を変更していない）。
+
+### 次の担当への注意・判断待ち
+- preflight は環境制約と旧式検査のため全件成功していない。commit / push は行わない。
+- 生成HTML・サイトマップに差分が出ていないため、公開データの更新やCMS操作は不要。

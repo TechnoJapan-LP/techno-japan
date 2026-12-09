@@ -3454,7 +3454,8 @@ function venueMetaDescription(v, lang, fallback) {
   const direct = lang === 'en'
     ? (v.metaDescription_en || v.meta_description_en)
     : (v.metaDescription || v.meta_description);
-  return direct || fallback;
+  const trimmed = String(direct ?? '').trim();
+  return trimmed || fallback;
 }
 
 function venueEnglishTitle(v, name, area, city, attributes) {
@@ -3499,9 +3500,13 @@ function venuePage(v, lang = 'ja', allFestivals = [], editionsByFestival = new M
       ? `${name}（${areaTitle}）`
       : name;
   const titleNameWithoutArea = nameKana ? `${name}（${nameKana}）` : name;
-  const hasAccess = Boolean(String(lang === 'en' ? (v.access_en || v.access) : v.access || '').trim());
-  const hasHours = Boolean(String(lang === 'en' ? (v.hours_en || v.hours) : v.hours || '').trim());
-  const hasCharge = Boolean(String(lang === 'en' ? (v.charge_en || v.charge) : v.charge || '').trim());
+  const pick = (en, ja) => String((lang === 'en' ? (en || ja) : ja) ?? '').trim();
+  const accessText = pick(v.access_en, v.access);
+  const hoursText = pick(v.hours_en, v.hours);
+  const charge = pick(v.charge_en, v.charge);
+  const hasAccess = Boolean(accessText);
+  const hasHours = Boolean(hoursText);
+  const hasCharge = Boolean(charge);
   const jaAttributes = [
     hasAccess && 'アクセス',
     hasHours && '営業時間',
@@ -3525,9 +3530,6 @@ function venuePage(v, lang = 'ja', allFestivals = [], editionsByFestival = new M
   const jsonLdDesc = bodyDesc || (lang === 'en'
     ? `${name}${place ? ' (' + place + ')' : ''} — club / venue guide. Japan's underground dance music.`
     : `${name}${place ? '（' + place + '）' : ''}の基本情報。日本のアンダーグラウンド・ダンスミュージックのクラブ／ヴェニュー。`);
-  const accessText = lang === 'en' ? (v.access_en || v.access) : v.access;
-  const hoursText = lang === 'en' ? (v.hours_en || v.hours) : v.hours;
-  const charge = String((lang === 'en' ? (v.charge_en || v.charge) : v.charge) || '').trim();
   const addressText = String((lang === 'en' ? (v.address_en || v.address) : v.address) || '').trim();
   const stop = lang === 'en' ? '. ' : '。';
   const sentence = (text) => {

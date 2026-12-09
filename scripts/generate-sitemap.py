@@ -427,7 +427,8 @@ def main():
             source_date = record_date(article_data.get(aid, {}), "updatedAt", "date")
             source_date = source_date.isoformat() if source_date else None
         if isinstance(old, dict) and old.get("hash") == current_hash:
-            lastmod = old.get("date") or source_date
+            dates = [date for date in (old.get("date"), source_date) if date]
+            lastmod = max(dates) if dates else None
         elif source_date:
             # A trusted data date is preferable to the date on which this
             # generator happened to run on a first-seen URL.
