@@ -18159,3 +18159,35 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 - 本番 CMS（`?cb=91736`、PC 幅）で確認（保存なし）: 会場 bonobo のプレビューで Features「cash-only」チップを押すと Facts に「現金のみ」が即時反映・押し直しで元に戻る。フェス mutek で Prefecture 東京・Location MoN Takanawa・ボタン Official site / Save / Instagram、ジャンルチップで即時反映・復元。formDirty=false。
 - 同日の別件: ユーザーの Publish Now 後に Deploy が broken_image_refs=6 で失敗。原因は debris-daikanyama / dj-bar-steam の画像6枚が Drive 同期（3:41 JST 定期実行）の直後にアップロードされ未取り込みだったこと。`Sync Drive Images` を手動実行→取り込み→Deploy 成功、本番で両ページ 200 を確認。
 - 未確認: スマホ実機での CMS プレビュー表示。DRAFT フェス（借用テンプレート）の目視。
+
+## 2026-12-09 / Codex / PR 35 SEO venue title・英語 meta description 修正（未コミット）
+
+### 実施
+- `scripts/build-detail-pages.mjs` の `venueEnglishTitle()` を追加し、英語会場 title にエリア・`venueTypeLabels(v.type).en`・都市を残したまま、Access / Hours / Cover Charge を 65 字以内で優先順に詰めるよう修正。会場名に含まれるエリアは括弧内で重複させない。
+- `venueMetaDescription()` の EN 分岐を `metaDescription_en` / `meta_description_en` のみに変更し、英語値が無い場合は従来の fallback 組み立て文を使うよう修正。JA 分岐は変更なし。
+- 英語会場 38 件を再生成し、main title → 今回の title の一覧を `/private/tmp/claude-501/s/745097309174/scratchpad/en-venue-titles.md` に出力。
+
+### コミット
+- 未コミット・未 push（ユーザー指定どおり）。commit / push / branch 操作なし。
+
+### 検証
+- `node scripts/build-detail-pages.mjs`: 成功。EN venue 38 ページを生成。
+- `node scripts/check_titles.mjs`: 成功（EN 65 字以内）。
+- `node scripts/check_jsonld.mjs`: 成功。
+- main の `— 種別 in 都市` の語が今回 title に含まれるかを EN venue 全38件で検査: 消失 0件。
+- 会場名に都市名を含む場合は都市句を省略する修正後も、main title の種別・都市（会場名内を含む）の消失は全38件で0件。circus-tokyo は `CIRCUS TOKYO (Shibuya) — Club in Tokyo: Access | TECHNO JAPAN` → `CIRCUS TOKYO (Shibuya) — Club: Access, Hours | TECHNO JAPAN`、circus-osaka は `CIRCUS OSAKA (Shinsaibashi) — Club in Osaka | TECHNO JAPAN` → `CIRCUS OSAKA (Shinsaibashi) — Club: Access, Hours | TECHNO JAPAN`。
+- 属性を 65 字に収めるため落とした会場: 37件。詳細は `en-venue-titles.md`。
+- `LP/data.js` および取得データは編集していない。
+
+### 変更したパターン
+- EN venue title の都市・種別保持、エリア重複回避、属性の長さ制御。
+- EN venue meta description の英語専用選択と fallback。
+
+### 未確認の類似パターン
+- 確認済み・0件: EN venue 38件の title 都市・種別消失。
+- 未確認: 省略なし `bash scripts/preflight.sh`、Publish pipeline、公開済みページの実ブラウザ確認（ユーザー側で実施予定）。
+
+### 次の担当への注意・判断待ち
+- `reports/handoff.md` を含めて commit すること。preflight が通るまで push しないこと。
+- 生成 title の実例: `WOMB (Shibuya) — Club in Tokyo: Access, Hours | TECHNO JAPAN`、`CIRCUS TOKYO (Shibuya) — Club in Tokyo: Access | TECHNO JAPAN`、`UNIT (Daikanyama) — Live House in Tokyo: Access | TECHNO JAPAN`。
+- 実ブラウザ確認と Publish pipeline の要否は AGENTS.md の公開前手順に従うこと。

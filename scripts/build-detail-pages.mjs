@@ -3457,6 +3457,25 @@ function venueMetaDescription(v, lang, fallback) {
   return direct || fallback;
 }
 
+function venueEnglishTitle(v, name, area, city, attributes) {
+  const lowerName = String(name || '').toLocaleLowerCase();
+  const includesPlace = (place) => place && lowerName.includes(String(place).toLocaleLowerCase());
+  const location = [
+    area && !includesPlace(area) ? area : '',
+  ].filter(Boolean);
+  const nameWithLocation = location.length ? `${name} (${location.join(', ')})` : name;
+  const type = venueTypeLabels(v.type).en;
+  const typeAndCity = city && !includesPlace(city) ? `${type} in ${city}` : type;
+  const suffix = ' | TECHNO JAPAN';
+  const candidates = [];
+  for (let count = attributes.length; count >= 0; count -= 1) {
+    const attrs = attributes.slice(0, count);
+    const core = `${nameWithLocation} — ${typeAndCity}`;
+    candidates.push(`${core}${attrs.length ? `: ${attrs.join(', ')}` : ''}${suffix}`);
+  }
+  return candidates.find((candidate) => candidate.length <= 65) || `${name} | TECHNO JAPAN`;
+}
+
 function venuePage(v, lang = 'ja', allFestivals = [], editionsByFestival = new Map(), articles = [], lineupsByEdition = new Map(), artistsById = new Map(), allArtistsById = new Map()) {
   const prefix = lang === 'en' ? '/en' : '';
   const hubHref = `${prefix}/venues.html`;
@@ -3501,15 +3520,7 @@ function venuePage(v, lang = 'ja', allFestivals = [], editionsByFestival = new M
     `${titleNameWithoutArea}｜${titleTypeJa} — TECHNO JAPAN`,
   ];
   const title = lang === 'en'
-    ? (() => {
-      const areaForTitle = areaLabel || city || 'Japan';
-      const nameArea = String(name).toLocaleLowerCase().includes(String(areaForTitle).toLocaleLowerCase())
-        ? name
-        : `${name} ${areaForTitle}`;
-      const candidates = [enAttributes, enAttributes.slice(0, 2), enAttributes.slice(0, 1), []]
-        .map((attributes) => `${nameArea}${attributes.length ? ` — ${attributes.join(', ')}` : ''} | TECHNO JAPAN`);
-      return candidates.find((candidate) => candidate.length <= 65) || `${name} | TECHNO JAPAN`;
-    })()
+    ? venueEnglishTitle(v, name, areaLabel, city, enAttributes)
     : jaTitleCandidates.find((candidate) => candidate.length <= 60) || truncate(jaTitleCandidates[jaTitleCandidates.length - 1], 60);
   const jsonLdDesc = bodyDesc || (lang === 'en'
     ? `${name}${place ? ' (' + place + ')' : ''} — club / venue guide. Japan's underground dance music.`
