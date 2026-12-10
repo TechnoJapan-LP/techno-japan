@@ -4614,9 +4614,9 @@ const VENUES = [
     lng: 139.7023,
     url: "https://www.unit-tokyo.com/",
     instagram: "https://www.instagram.com/unit_tokyo/",
-    desc_en: "UNIT opened in July 2004 in Daikanyama as a live venue and club. Its main floor on the second basement level of the Za HOUSE building holds about 500 standing, and the smaller SALOON sits one level below. Band and singer shows run in the day and evening, while late nights bring techno, house and bass music events with artists from Japan and abroad.",
+    desc_en: "UNIT opened in July 2004 in Daikanyama as a live venue and club. Its main floor is on the second basement level of the Za HOUSE building, and the smaller SALOON sits one level below. Band and singer shows run in the day and evening, while late nights bring techno, house and bass music events with artists from Japan and abroad.",
     name_en: "UNIT",
-    desc: "UNITは、2004年7月に代官山で開業したライブスペース兼クラブ。Za HOUSEビルの地下2階にスタンディング約500人のメインフロアを構え、地下3階には小規模なSALOONを併設する。バンドやシンガーのライブを昼夜に行う一方、深夜はテクノやハウス、ベースミュージックのクラブイベントが開かれ、国内外のアーティストが出演している。"
+    desc: "UNITは、2004年7月に代官山で開業したライブスペース兼クラブ。Za HOUSEビルの地下2階にメインフロアを構え、地下3階には小規模なSALOONを併設する。バンドやシンガーのライブを昼夜に行う一方、深夜はテクノやハウス、ベースミュージックのクラブイベントが開かれ、国内外のアーティストが出演している。"
   },
   {
     id: "liquidroom",
@@ -4765,9 +4765,9 @@ const VENUES = [
     lng: 139.6956,
     url: "https://shibuya-o.com/east/",
     instagram: "https://www.instagram.com/midnight_east/",
-    desc_en: "Spotify O-EAST is a live venue on Dogenzaka, Shibuya. It traces back to ON AIR EAST, reopened in its current building in 2003 and has run under the Spotify O-EAST name since 2021. It holds 1,300 standing or 565 seated, with the main floor on the second level and a balcony above, and a permanent LED screen behind the stage since a 2021 refit. Rock and pop shows fill the evenings, and late nights run as MIDNIGHT EAST club events.",
+    desc_en: "Spotify O-EAST is a live venue on Dogenzaka, Shibuya. It traces back to ON AIR EAST, reopened in its current building in 2003 and has run under the Spotify O-EAST name since 2021. The main floor is on the second level with a balcony above, and there has been a permanent LED screen behind the stage since a 2021 refit. Rock and pop shows fill the evenings, and late nights run as MIDNIGHT EAST club events.",
     name_en: "Spotify O-EAST",
-    desc: "Spotify O-EASTは、渋谷・道玄坂にあるライブハウス。前身のON AIR EASTから続き、2003年に現在のビルで再オープンし、2021年からSpotify O-EASTの名で営業している。スタンディングで1,300人、着席で565席に対応し、2階がメインフロア、3階がバルコニー。ステージ背面には2021年の改装でLEDビジョンが常設された。ロックやポップスの公演に加え、深夜はMIDNIGHT EASTとしてクラブイベントも行う。"
+    desc: "Spotify O-EASTは、渋谷・道玄坂にあるライブハウス。前身のON AIR EASTから続き、2003年に現在のビルで再オープンし、2021年からSpotify O-EASTの名で営業している。2階がメインフロア、3階がバルコニー。ステージ背面には2021年の改装でLEDビジョンが常設された。ロックやポップスの公演に加え、深夜はMIDNIGHT EASTとしてクラブイベントも行う。"
   },
   {
     id: "bonobo",
@@ -4982,9 +4982,9 @@ const VENUES = [
     lng: 135.7727,
     url: "https://www.metro.ne.jp/",
     instagram: "https://www.instagram.com/metro_kyoto/",
-    desc_en: "METRO opened in April 1990 in Kyoto, in a basement connected directly to Exit 2 of Keihan Jingu-Marutamachi Station, with a floor for about 300. Its calendar has never been limited to techno and house, taking in live shows, hip-hop, reggae and 80s nights, and touring artists from Japan and abroad regularly play here.",
+    desc_en: "METRO opened in April 1990 in Kyoto, in a basement connected directly to Exit 2 of Keihan Jingu-Marutamachi Station. Its calendar has never been limited to techno and house, taking in live shows, hip-hop, reggae and 80s nights, and touring artists from Japan and abroad regularly play here.",
     name_en: "CLUB METRO",
-    desc: "METROは、1990年4月に開業した京都のクラブ。京阪神宮丸太町駅の2番出口と直結する地下にあり、公称約300人のフロアを持つ。テクノやハウスに限らず、ライブ、ヒップホップ、レゲエ、80年代ナイトまで多彩なパーティーを重ね、国内外のツアー中のアーティストも出演している。"
+    desc: "METROは、1990年4月に開業した京都のクラブ。京阪神宮丸太町駅の2番出口と直結する地下にある。テクノやハウスに限らず、ライブ、ヒップホップ、レゲエ、80年代ナイトまで多彩なパーティーを重ね、国内外のツアー中のアーティストも出演している。"
   },
   {
     id: "club-red",
@@ -5027,9 +5027,9 @@ const VENUES = [
     lng: 136.9118,
     url: "https://www.club-about.com/",
     instagram: "https://www.instagram.com/about.kiyo/",
-    desc_en: "about is a club in the basement of the Takahashi Building in Sakae, Nagoya, open since 2009. A mid-sized room for about 150 people, it focuses on four-on-the-floor nights across techno, house and psychedelic styles. It has close ties to Germany's underground scene, and many German artists have played here. Hours and entry vary by party.",
+    desc_en: "about is a club in the basement of the Takahashi Building in Sakae, Nagoya, open since 2009. It focuses on four-on-the-floor nights across techno, house and psychedelic styles. It has close ties to Germany's underground scene, and many German artists have played here. Hours and entry vary by party.",
     name_en: "about",
-    desc: "aboutは、名古屋・栄の高橋ビル地下1階にある2009年開業のクラブ。キャパシティ約150人の中箱で、テクノ、ハウス、サイケなど4つ打ちのパーティーが中心。ドイツのアンダーグラウンドシーンとのつながりが深く、多くのドイツのアーティストが出演してきた。パーティーごとに営業時間と料金を設定している。"
+    desc: "aboutは、名古屋・栄の高橋ビル地下1階にある2009年開業のクラブ。テクノ、ハウス、サイケなど4つ打ちのパーティーが中心。ドイツのアンダーグラウンドシーンとのつながりが深く、多くのドイツのアーティストが出演してきた。パーティーごとに営業時間と料金を設定している。"
   },
   {
     id: "buddha",
@@ -5070,9 +5070,9 @@ const VENUES = [
     lng: 136.9248,
     url: "https://club-outopos.jp/",
     instagram: "https://www.instagram.com/cluboutopos/",
-    desc_en: "club(O)Utopos opened in April 2026 under the JR tracks in Shinsakae, Nagoya, as a club and live venue. Its system is built around Adamson speakers, with LAB.GRUPPEN amplifiers and a DiGiCo console. It holds 200 for club nights and 150 for live shows. The name comes from the Greek for a place that exists nowhere.",
+    desc_en: "club(O)Utopos opened in April 2026 under the JR tracks in Shinsakae, Nagoya, as a club and live venue. Its system is built around Adamson speakers, with LAB.GRUPPEN amplifiers and a DiGiCo console. The name comes from the Greek for a place that exists nowhere.",
     name_en: "club(O)Utopos",
-    desc: "club(O)Utoposは、名古屋・新栄のJR高架下に2026年4月にグランドオープンしたクラブ兼ライブハウス。Adamsonのスピーカーを核に、LAB.GRUPPENのアンプやDiGiCoのコンソールをそろえる。収容はクラブ形式で200人、ライブ形式で150人。店名は「どこにも存在しない場所」を意味するギリシャ語に由来する。"
+    desc: "club(O)Utoposは、名古屋・新栄のJR高架下に2026年4月にグランドオープンしたクラブ兼ライブハウス。Adamsonのスピーカーを核に、LAB.GRUPPENのアンプやDiGiCoのコンソールをそろえる。店名は「どこにも存在しない場所」を意味するギリシャ語に由来する。"
   },
   {
     id: "dj-bar-steam",
@@ -5141,9 +5141,9 @@ const VENUES = [
     lng: 135.5006,
     url: "https://www.bar-inc.co.jp/",
     instagram: "https://www.instagram.com/bar_inc_osaka/",
-    desc_en: "BAR Inc opened in February 2024 on Midosuji in Minamisenba, Osaka, the third venue from the INC group after INC & SONS and INC COCKTAILS. The basement of concrete and steel has a five-metre ceiling and a d&b audiotechnik system, holding about 100 standing. Satoshi Tomiie and Daniel Bell were among the opening DJs.",
+    desc_en: "BAR Inc opened in February 2024 on Midosuji in Minamisenba, Osaka, the third venue from the INC group after INC & SONS and INC COCKTAILS. The basement of concrete and steel has a five-metre ceiling and a d&b audiotechnik system. Satoshi Tomiie and Daniel Bell were among the opening DJs.",
     name_en: "BAR Inc",
-    desc: "BAR Incは、2024年2月に大阪・南船場の御堂筋沿いにオープンしたDJバー。INC & SONS、INC COCKTAILSに続くINCグループの3店舗目で、天井高5mのコンクリートと鉄の地下空間にd&b audiotechnikのシステムを導入する。収容は立席で約100人。オープニングにはSatoshi TomiieやDaniel Bellらが出演した。"
+    desc: "BAR Incは、2024年2月に大阪・南船場の御堂筋沿いにオープンしたDJバー。INC & SONS、INC COCKTAILSに続くINCグループの3店舗目で、天井高5mのコンクリートと鉄の地下空間にd&b audiotechnikのシステムを導入する。オープニングにはSatoshi TomiieやDaniel Bellらが出演した。"
   },
   {
     id: "area51-osaka",
@@ -5185,9 +5185,9 @@ const VENUES = [
     lng: 135.4731,
     url: "https://club-daphnia.com/",
     instagram: "https://www.instagram.com/club_daphnia/",
-    desc_en: "daphnia is a club in Kitakagaya, Osaka, an area of factories and warehouses. Its two owners stripped out the previous premises and installed the sound and lighting themselves, combining Meyer Sound, Turbosound and Martin Audio. It holds about 120. Moritz von Oswald and YPY have played here, and the party Diagram has run for 30 hours, from Friday night to Sunday morning.",
+    desc_en: "daphnia is a club in Kitakagaya, Osaka, an area of factories and warehouses. Its two owners stripped out the previous premises and installed the sound and lighting themselves, combining Meyer Sound, Turbosound and Martin Audio. Moritz von Oswald and YPY have played here, and the party Diagram has run for 30 hours, from Friday night to Sunday morning.",
     name_en: "daphnia",
-    desc: "daphniaは、工場や倉庫が並ぶ大阪・北加賀屋にあるクラブ。2人のオーナーが前の店舗の解体から音響・照明の設置までを自ら手がけ、Meyer SoundやTurbosound、Martin Audioを組み合わせたシステムを備える。収容は約120人。Moritz von OswaldやYPYらが出演し、金曜夜から日曜朝まで30時間続くパーティー「Diagram」も開かれた。"
+    desc: "daphniaは、工場や倉庫が並ぶ大阪・北加賀屋にあるクラブ。2人のオーナーが前の店舗の解体から音響・照明の設置までを自ら手がけ、Meyer SoundやTurbosound、Martin Audioを組み合わせたシステムを備える。Moritz von OswaldやYPYらが出演し、金曜夜から日曜朝まで30時間続くパーティー「Diagram」も開かれた。"
   },
   {
     id: "counter-club",
@@ -5208,9 +5208,9 @@ const VENUES = [
     lng: 139.6675,
     url: "https://counter-club.com",
     instagram: "https://www.instagram.com/counterclub_shimokitazawa/",
-    desc_en: "COUNTER CLUB is a music bar that opened in November 2019 in Daizawa, Shimokitazawa. It runs speakers from Taguchi Acoustic Laboratory and puts sound quality first, holding about 70 standing. Veteran Japanese DJs play here, and the adjoining multi-purpose space Fill hosts catering and exhibitions.",
+    desc_en: "COUNTER CLUB is a music bar that opened in November 2019 in Daizawa, Shimokitazawa. It runs speakers from Taguchi Acoustic Laboratory and puts sound quality first. Veteran Japanese DJs play here, and the adjoining multi-purpose space Fill hosts catering and exhibitions.",
     name_en: "COUNTER CLUB",
-    desc: "COUNTER CLUBは、2019年11月に下北沢・代沢にオープンしたミュージックバー。田口音響研究所のスピーカーを据え、音質に重きを置く。立席で約70人を収容する。国内のベテランDJを迎えるほか、併設の多目的スペース「Fill」ではケータリングや展示も行う。"
+    desc: "COUNTER CLUBは、2019年11月に下北沢・代沢にオープンしたミュージックバー。田口音響研究所のスピーカーを据え、音質に重きを置く。国内のベテランDJを迎えるほか、併設の多目的スペース「Fill」ではケータリングや展示も行う。"
   },
   {
     id: "debris-daikanyama",
@@ -5321,9 +5321,9 @@ const VENUES = [
     lng: 139.7107,
     url: "https://aoyama-hachi.net/",
     instagram: "https://www.instagram.com/aoyama_hachi/",
-    desc_en: "Aoyama Hachi has been running on the border of Shibuya and Aoyama since the mid-1990s. It uses the second to fourth floors of a four-storey building: a DJ bar on the second, the main floor on the third and a lounge on the fourth, holding about 200 in total, with sound by KAWAMOTO AUDIO. After a 2018 police raid it changed its format, now opening from early evening until the last train, plus early-morning after-hours sessions.",
+    desc_en: "Aoyama Hachi has been running on the border of Shibuya and Aoyama since the mid-1990s. It uses the second to fourth floors of a four-storey building: a DJ bar on the second, the main floor on the third and a lounge on the fourth, with sound by KAWAMOTO AUDIO. After a 2018 police raid it changed its format, now opening from early evening until the last train, plus early-morning after-hours sessions.",
     name_en: "Aoyama Hachi",
-    desc: "青山蜂は、1990年代半ばから渋谷と青山の境で営業を続けるクラブ。4階建てのビルの2〜4階を使い、2階のDJバー、3階のメインフロア、4階のラウンジとフロアごとに表情が異なる。全館の収容は約200人で、音響はKAWAMOTO AUDIOが手がける。2018年の摘発を経て営業形態を改め、夕方から終電までの営業と、早朝からのアフターアワーズを行う。"
+    desc: "青山蜂は、1990年代半ばから渋谷と青山の境で営業を続けるクラブ。4階建てのビルの2〜4階を使い、2階のDJバー、3階のメインフロア、4階のラウンジとフロアごとに表情が異なる。音響はKAWAMOTO AUDIOが手がける。2018年の摘発を経て営業形態を改め、夕方から終電までの営業と、早朝からのアフターアワーズを行う。"
   },
   {
     id: "aoyama-tunnel",
@@ -5703,7 +5703,7 @@ const ARTICLES = [
   {
     id: "japan-festival-2026-november",
     title: "【2026年11月】 | 日本の音楽フェスティバル&レイヴまとめ",
-    title_en: "Japan Festival & Rave Guide | November 2026 CATEGORY: GUIDE DATE: 2026-10-30",
+    title_en: "Japan Festival & Rave Guide | November 2026",
     excerpt: "野外シーズンが終盤に差しかかる11月。森のキャンプ場、駅前の路上、工場、橋の下、沖縄のビーチまで、場所の幅はむしろ広がる。東京から愛知、長野、宮古島、石垣島まで、秋から冬へ移る月に体験すべき9の現場をピックアップ。",
     excerpt_en: "November, as the outdoor season heads into its final stretch. If anything, the range of locations only widens: forest campgrounds, streets outside train stations, factories, the underside of bridges, even beaches in Okinawa. From Tokyo to Aichi, Nagano, Miyakojima and Ishigaki — nine parties to experience in the month where autumn turns to winter.",
     body: `<p>[<span style="color: rgba(240, 237, 232, 0.85);">[calendar]]</span></p><p><br></p><h2>GROW THE CULTURE OPEN AIR</h2><p>2021年に東京で始まったレーベル兼コレクティブ、GROW THE CULTUREが開く野外の4章目。「東京で唯一のベースミュージック・フェスティバル」を掲げ、UKのサウンドシステム文化を軸に、ジャンルを横断する20時間のロウエンドが日の出町のおおばキャンプ村に鳴る。音響はGTCのために調整されたVOID Acoustics。今年はUKからFractureとNeffa-Tを迎え、akii、Dayzero、Dx、okadada、Stones Taro、Submerse、Velocityら17組が並ぶ。バンガローとキャンプサイトで朝まで過ごせる。夜は冷えるので、入口でカイロが配られる。</p><p><br></p><p>[[event|GROW THE CULTURE OPEN AIR|2026-11-07〜2026-11-08|Ohba Camping Village, Tokyo|https://growtheculture.jp/|||grow-the-culture-open-air]]</p><h2>SANGENJAYA ART MUSIC FESTIVAL</h2><p>「三軒茶屋の街が音楽でつながる」を掲げ、昼から翌朝まで街そのものを回遊する都市型フェスティバル。昼はNTT東日本世田谷ビル駐車場をメインに4つの公式会場でライブとDJ、フード、マーケットが並び、18時からは街の飲食店を自由に巡る「OPEN TOWN TIME」へ。20時以降はFRIENDS bar&amp;loungeや天狗食堂など4つのナイト会場で、ヒップホップ、ハウス、ディスコ、ソウル、ジャズ、ファンクが朝まで続く。JESSE、DABO、山嵐、RUEED、BARK、OSAMU Mら約70組。入場無料で、公式ドリンク「三茶HIGH」を頼むと各店でステッカーがもらえる。</p><p>[[event|SANGENJAYA ART MUSIC FESTIVAL|2026-11-07|Sangen-jaya Station, Tokyo|https://sangenjaya-mf.com/|||sangenjaya-art-music-festival]]</p><h2>PROX</h2><p>神奈川・大磯のDAN OISOで初開催となる、音楽とキャンプのフェスティバル。掲げる言葉は「昼はライブ、夜はレイヴ。」。15時から23時までのデイにはHUGEN、リベラルa.k.a岩間俊樹、Fried Banana Shop、夢(BOY)らのライブが並び、23時から翌朝5時のナイトはSUNGAHOUSE、Dazzle Drums、カワムラユキ、Hiroki Uzawaらが受け持つ。渋谷・新宿から湘南新宿ラインで約1時間。日帰りでも、テントを張って朝まででも選べる設計で、通し券¥8,000に1テント¥3,000のキャンプ券を足す。アートは小原壮太と須崎陽。</p><p>[[event|PROX|2026-11-07|DAN OISO, Kanagawa|https://prox-fest.jp/|||prox]]</p><h2>MUTEK.JP</h2><p>モントリオール発、電子音楽とデジタルクリエイティビティの国際フェスティバルの日本版が、11回目を迎える。今年はJR東日本との共催で高輪ゲートウェイシティのMoN Takanawaへ会場を移し、テーマは「New Cycle!」。Max Cooperの新作を携えた3Dオーディオビジュアルライブ、Robert LippokとLucas GutierrezらによるNEUROSCANの日本初公演に、黒川良一、真鍋大度×ELEVENPLAY、Hania Raniら国内外20組以上。スタンディングと着席を組み合わせた4日間で、日中はカンファレンス、同時開催で展示「ETERNAL Art Space」。4日通しのパスポートは¥25,000。</p><p>[[event|Mutek|2026-11-20〜2026-11-22|MoN Takanawa, Tokyo|https://tokyo.mutek.org/|||mutek]]</p><h2>SOUL BEAT ASIA</h2><p>愛知・豊田、豊田大橋の下に広がる千石公園を舞台に続く「橋の下世界音楽祭」。入場券は「橋の下自治区入域証」と呼ばれ、祭りへの参加協力費として位置づけられる。ボランティアとともに手で作り上げる祭りで、今年の第一弾にはTURTLE ISLAND、OKI DUB AINU BAND、折坂悠太ばんど、DEATH SIDE、SAICOBAB、T字路s、neco眠る、鬼の右腕、韓国農楽のノリパン、阿波踊りの太閤連、民謡の芳泉会ら17組が名を連ねる。市街地のため、太鼓や大音量の演奏は21時以降は控える。前売は1日¥3,000、3日通し¥7,500。中学生以下と65歳以上は当日無料。</p><p>[[event|橋の下世界音楽祭|2026-11-20〜2026-11-22|Toyota Obridge, AICHI|https://2026.soulbeatasia.com/|||soul-beat-asia]]</p><h2>RAPTVANA</h2><p>RAPTVANAは、おおぐて湖キャンプ場内のモンゴル式ゲル「COSMOS」で開催する1回目の野外パーティ。湖畔のキャンプ場に、11月下旬の信州の冷え込みのなかでテクノの音が鳴る一夜になる。</p><p>[[event|RAPTVANA|2026-11-21〜2026-11-22|Oguteko Campsite, NAGANO||||raptvana]]<br></p><h2>Resonance</h2><p>DJ／アーティストのLisa Mizunoが主催する、電子音楽とアート、ウェルネスが交差するイベント。外からの刺激が内側で共鳴し、新しい感覚を生む過程を名前に据える。都内で5回を重ねたのち、昨年から埼玉・川口の大泉工場へ。約3,000坪の敷地に、インダストリアルな屋内のWAREHOUSEと、音が環境に溶けるGARDENの2つのフロア。メルボルンのLOIF、ベルリン拠点のPERYL、「African Acid is the Future」主宰のMaryama Luiccioni、Fried Banana Shop、SAKURA TSURUTAが並び、ヨガ、茶道、瞑想、ランニングのワークショップが続く。カップと食器は持参が呼びかけられる。</p><p>[[event|Resonance|2026-11-22〜2026-11-23|OKS KAWAGUCHI CAMPUS, Saitama|https://oizumi-2026.resonance-lab.jp/|||resonance]]</p><h2>Cabaret Recordings</h2><p>So Inagawaとdj masdaが2013年に設立したレーベル、Cabaret Recordingsのパーティが宮古島へ。会場は与那覇前浜に面したMipama Es Su Casa。ミニマルを軸にリリースを重ねてきたレーベルの音が、11月下旬の宮古島のビーチで一夜鳴る。</p><p><img src="https://lh3.googleusercontent.com/d/1i58-mVglmU0X3nUg1MHMYmTL79Ej1Wm_=w2000" alt="会場となるMipama Es Su Casa" data-layout="compact" data-zoom="1" data-x="50" data-y="50"></p><h2>TAKARAJIMA</h2><p>石垣島のどこかで開かれるビーチクリーニング・パーティ。会場は公開されず、「Somewhere In Ishigaki」とだけ告げられる。ビーチを掃除し、同じ砂浜で踊る。11月末の八重山の海を舞台に、2日間続く。</p><p>[[event|TAKARAJIMA|2026-11-28〜2026-11-29|Secret Location, Okinawa||||takarajima-beach-cleaning-party]]</p><p>駅前の路上を回遊する街フェスから、橋の下の世界音楽祭、宮古島と石垣島のビーチまで、11月は会場の幅がいちばん広がる月だ。野外は夜の冷え込みが本格化する。防寒の準備と、各詳細ページでチケットの動きを早めに確認しておきたい。</p>`,
