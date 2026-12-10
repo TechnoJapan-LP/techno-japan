@@ -58,7 +58,8 @@ if (!cms.includes("page.querySelector('.festival-specs')") || !cms.includes("fes
 if (!cms.includes('const factValues=[date,location,prefecture,genres]')) failures.push('フェスFacts帯のDate/Location/Prefecture/Genre差し替えがない');
 if (!/\.venue-events,\.venue-nearby,\.venue-artists,\.venue-stories,\.venue-faq,\.detail-last-updated/.test(cms)) failures.push('借用 venue の関連セクション除去がない');
 if (!cms.includes("venue-gallery venue-gallery-single") || !cms.includes("venue-gallery venue-gallery-spread")) failures.push('venue-gallery の single / spread 再生成がない');
-if (!cms.includes("const charge=detailPreviewValue_('v-charge')") || !cms.includes('const factsHtml=') || !cms.includes('venueRows')) failures.push('会場基本スペック表の再生成がない');
+if (!cms.includes('const factsHtml=') || !cms.includes('venueRows')) failures.push('会場基本スペック表の再生成がない');
+if (/const\s+venueRows=\[[\s\S]*?venueHours|const\s+venueRows=\[[\s\S]*?venueCharge/.test(cms)) failures.push('会場プレビューに営業時間・料金行がある');
 if (!cms.includes('const addressValue=address?') || !cms.includes('Google Maps ↗') || !cms.includes('["ジャンル",genres]') || !cms.includes('["特徴",`<span class="venue-feature-list">${featureChips}</span>`,true]')) failures.push('会場のGoogle Mapsリンク／ジャンル／Features行の再生成がない');
 if (!cms.includes('festivalRows') || !cms.includes('festival-specs')) failures.push('フェス基本スペック表の再生成がない');
 for (const token of ['venue-gallery-spread','venue-gallery-small','venue-good-to-know','venue-title-long']) if (!cms.includes(token)) failures.push(`CMS プレビューに ${token} の生成がない`);

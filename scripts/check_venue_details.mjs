@@ -28,15 +28,7 @@ const localizedVenueText = (venue, field, lang) => String((lang === 'en'
   ? (venue[`${field}_en`] || venue[field])
   : venue[field]) || '').trim();
 
-// 回帰確認: 英語値も日本語値も無い場合、String(undefined) をHTMLへ出さない。
-const emptyCharge = localizedVenueText({ charge: undefined, charge_en: undefined }, 'charge', 'en');
-if (emptyCharge !== '') failures.push('EN料金フォールバック: charge/charge_enが無い場合は空文字になる');
-const emptyChargeFact = emptyCharge
-  ? `<div class="fact venue-fact"><span class="mono">Charge</span><span>${esc(emptyCharge)}</span></div>`
-  : '';
-if (emptyChargeFact.includes('undefined') || emptyChargeFact.includes('>Charge<')) {
-  failures.push('EN料金表示: charge/charge_enが無い場合はundefinedもCHARGE行も出ない');
-}
+// hours / charge は入力データとして保持するが、公開詳細には表示しない。
 
 for (const lang of ['ja', 'en']) {
   for (const venue of venues) {
@@ -50,22 +42,14 @@ for (const lang of ['ja', 'en']) {
     const ld = json.find(item => item['@type']);
     const expected = venue.type === 'bar' ? ['BarOrPub','MusicVenue'] : venue.type === 'club' ? ['NightClub','MusicVenue'] : 'MusicVenue';
     if (JSON.stringify(ld?.['@type']) !== JSON.stringify(expected)) failures.push(`${lang}/${venue.id}: JSON-LD typeが不一致`);
-    const hours = String((lang === 'en' ? venue.hours_en : venue.hours) || '').trim();
-    const charge = String((lang === 'en' ? venue.charge_en : venue.charge) || '').trim();
     const facts = html.match(/<div class="fact venue-fact[\s\S]*?<\/div>/g) || [];
     const factFor = (label) => {
       const labelRe = new RegExp(`<dt[^>]*>\\s*${label.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\$&')}\\s*<\\/dt>([\\s\\S]*?)<\\/div>`);
       return html.match(labelRe)?.[0] || '';
     };
     const hoursFact = factFor(lang === 'en' ? 'Hours' : '営業時間');
-    if (hours && (!hoursFact || !hoursFact.includes(esc(hours)))) failures.push(`${lang}/${venue.id}: HOURSの実値が基本スペック表に無い`);
     const chargeFact = factFor(lang === 'en' ? 'Cover charge' : '料金');
-    if (charge && (!chargeFact || !chargeFact.includes(esc(charge)))) failures.push(`${lang}/${venue.id}: CHARGEがFactsに無い`);
-    if (!charge && chargeFact) failures.push(`${lang}/${venue.id}: 空のCHARGE行がある`);
-    if (lang === 'en' && !venue.charge && !venue.charge_en
-      && (html.includes('undefined') || chargeFact)) {
-      failures.push(`${lang}/${venue.id}: charge/charge_enが無いのにundefinedまたはCHARGE行がある`);
-    }
+    if (hoursFact || chargeFact) failures.push(`${lang}/${venue.id}: 営業時間または料金のFacts行がある`);
     const features = (Array.isArray(venue.features) ? venue.features : String(venue.features || '').split(/[;,]/)).map(x => String(x).trim()).filter(Boolean);
     const genres = (Array.isArray(venue.genre) ? venue.genre : String(venue.genre || '').split('/')).map(x => String(x).trim()).filter(Boolean);
     const genreLabel = lang === 'en' ? 'Genre' : 'ジャンル';

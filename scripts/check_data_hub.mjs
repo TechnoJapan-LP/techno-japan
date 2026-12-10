@@ -14,7 +14,7 @@ const REQUIRED = {
     'location', 'location_ja', 'name_ja', 'type', 'venue', 'venue_en', 'lineup', 'status', 'featured', 'area', 'country'],
   ARTISTS: ['id', 'name', 'name_en', 'city', 'country', 'genre', 'image', 'imagePosition'],
   VENUES: ['id', 'name', 'name_en', 'city', 'area', 'genre', 'image', 'imagePosition', 'type',
-    'subtype', 'hours', 'hours_en', 'name_kana', 'access', 'access_en', 'charge', 'features', 'lat', 'lng', 'desc', 'desc_en', 'status'],
+    'subtype', 'name_kana', 'access', 'access_en', 'features', 'lat', 'lng', 'desc', 'desc_en', 'status'],
   ARTICLES: ['id', 'title', 'title_en', 'excerpt', 'excerpt_en', 'image', 'imagePosition',
     'date', 'category', 'readTime', 'tags', 'views', 'status', 'featured', 'festivalId'],
 };
@@ -57,7 +57,7 @@ for (const name of DATASETS) {
     expectedHub[name] = sourceRows.map((row) => Object.fromEntries(Object.entries(row).filter(([key]) => {
     if (name === 'ARTICLES') return key !== 'body' && key !== 'body_en';
     if (name === 'FESTIVALS') return key !== 'desc' && key !== 'desc_en' && key !== 'editions' && key !== 'sound';
-    if (name === 'VENUES') return key !== 'gallery';
+    if (name === 'VENUES') return !['gallery', 'hours', 'hours_en', 'charge', 'charge_en'].includes(key);
     return true;
   })));
 }
@@ -106,7 +106,7 @@ for (const [name, fields] of Object.entries(EXCLUDED)) {
   }));
 }
 if (excludedFound.length) fail(`除外項目が data-hub.js に残っています:\n${excludedFound.join('\n')}`);
-console.log('✅ 詳細専用7項目: data-hub.js に含まれていません');
+console.log('✅ 詳細専用11項目: data-hub.js に含まれていません');
 
 const dataSize = fs.statSync(dataPath).size;
 const hubSize = fs.statSync(hubPath).size;

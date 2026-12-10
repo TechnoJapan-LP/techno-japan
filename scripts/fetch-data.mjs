@@ -338,9 +338,18 @@ async function main() {
     checkGenre('VENUES', r.ID, r.GENRE);
     if (!pub) continue;
     const venue = stripMeta(r);
-    // CAPACITY is retained in the sheet/CMS editing path, but is not public data.
+    // Capacity and hours/charge are retained in the sheet/CMS editing path,
+    // but are not public data.
     delete venue.CAPACITY;
     delete venue.capacity;
+    delete venue.HOURS;
+    delete venue.hours;
+    delete venue.HOURS_EN;
+    delete venue.hours_en;
+    delete venue.CHARGE;
+    delete venue.charge;
+    delete venue.CHARGE_EN;
+    delete venue.charge_en;
     venues.push(venue);
   }
 

@@ -235,12 +235,12 @@ function loadData() {
 
 /* CMS の Publish でも data-hub.js を送っているが、GAS 側が複数ファイルに
    対応していない場合に備えてビルドでも生成する（2026-09-15）。
-   除外する7項目は cms.js の buildHubDataJs と同じ。片方だけ変えないこと。 */
+   除外する11項目は cms.js の buildHubDataJs と同じ。片方だけ変えないこと。 */
 function buildHubDataJs(data) {
   const strip = (name, row) => Object.fromEntries(Object.entries(row).filter(([key]) => {
     if (name === 'ARTICLES') return key !== 'body' && key !== 'body_en';
     if (name === 'FESTIVALS') return key !== 'desc' && key !== 'desc_en' && key !== 'editions' && key !== 'sound';
-    if (name === 'VENUES') return key !== 'gallery';
+    if (name === 'VENUES') return !['gallery', 'hours', 'hours_en', 'charge', 'charge_en'].includes(key);
     return true;
   }));
   const rows = (name) => (data[name] || []).map((row) => strip(name, row));
@@ -2400,7 +2400,6 @@ function faqJsonLd(items) {
 
 function venueFaqItems(v, venueName, venueFestivals, lang) {
   const access = lang === 'en' ? (v.access_en || v.access) : v.access;
-  const hours = lang === 'en' ? (v.hours_en || v.hours) : v.hours;
   const address = String((lang === 'en' ? (v.address_en || v.address) : v.address) || '').trim();
   const genres = (Array.isArray(v.genre) ? v.genre : String(v.genre || '').split('/'))
     .map((x) => String(x).trim()).filter(Boolean);
@@ -2408,9 +2407,6 @@ function venueFaqItems(v, venueName, venueFestivals, lang) {
   if (access) items.push(lang === 'en'
     ? { question: `How do I get to ${venueName}?`, answer: access }
     : { question: `${venueName}へのアクセスは？`, answer: access });
-  if (hours) items.push(lang === 'en'
-    ? { question: `What are the hours at ${venueName}?`, answer: hours }
-    : { question: `${venueName}の営業時間は？`, answer: hours });
   if (genres.length) items.push(lang === 'en'
     ? { question: `What genres are played at ${venueName}?`, answer: genres.join(' / ') }
     : { question: `${venueName}ではどんなジャンルが流れる？`, answer: genres.join('／') });
@@ -3594,13 +3590,15 @@ function venueEnglishTitle(v, name, area, city, attributes) {
   ].filter(Boolean);
   const nameWithLocation = location.length ? `${name} (${location.join(', ')})` : name;
   const type = venueTypeLabels(v.type).en;
-  const typeAndCity = city && !includesPlace(city) ? `${type} in ${city}` : type;
+  // City is useful context even when it is already part of the venue name
+  // (e.g. CIRCUS TOKYO — Club in Tokyo). Keep it whenever the full title fits.
   const suffix = ' | TECHNO JAPAN';
   const candidates = [];
   for (let count = attributes.length; count >= 0; count -= 1) {
     const attrs = attributes.slice(0, count);
-    const core = `${nameWithLocation} — ${typeAndCity}`;
-    candidates.push(`${core}${attrs.length ? `: ${attrs.join(', ')}` : ''}${suffix}`);
+    const attrText = attrs.length ? `: ${attrs.join(', ')}` : '';
+    if (city) candidates.push(`${nameWithLocation} — ${type} in ${city}${attrText}${suffix}`);
+    candidates.push(`${nameWithLocation} — ${type}${attrText}${suffix}`);
   }
   return candidates.find((candidate) => candidate.length <= 65) || `${name} | TECHNO JAPAN`;
 }
@@ -3630,20 +3628,12 @@ function venuePage(v, lang = 'ja', allFestivals = [], editionsByFestival = new M
   const titleNameWithoutArea = nameKana ? `${name}（${nameKana}）` : name;
   const pick = (en, ja) => String((lang === 'en' ? (en || ja) : ja) ?? '').trim();
   const accessText = pick(v.access_en, v.access);
-  const hoursText = pick(v.hours_en, v.hours);
-  const charge = String((lang === 'en' ? (v.charge_en || v.charge) : v.charge) || '').trim();
   const hasAccess = Boolean(accessText);
-  const hasHours = Boolean(hoursText);
-  const hasCharge = Boolean(charge);
   const jaAttributes = [
     hasAccess && 'アクセス',
-    hasHours && '営業時間',
-    hasCharge && '料金',
   ].filter(Boolean);
   const enAttributes = [
     hasAccess && 'Access',
-    hasHours && 'Hours',
-    hasCharge && 'Cover Charge',
   ].filter(Boolean);
   const jaTitleCandidates = [
     `${titleName}｜${titleTypeJa}${jaAttributes.length ? `の${jaAttributes.join('・')}` : ''} — TECHNO JAPAN`,
@@ -3710,7 +3700,6 @@ function venuePage(v, lang = 'ja', allFestivals = [], editionsByFestival = new M
   const goodToKnow = practical.map((feature) => venueFeatureLabel(feature, lang));
   const mapQuery = v.lat && v.lng ? `${v.lat},${v.lng}` : (v.address || '');
   const mapUrl = mapQuery ? `https://maps.google.com/?q=${encodeURIComponent(mapQuery)}` : '';
-  const hoursFallback = lang === 'en' ? 'Hours vary by event. Check the official site for details.' : 'イベントにより異なります。公式サイトでご確認ください。';
   const typeUpper = String(v.type || '').trim().toUpperCase();
   const areaCity = [areaLabel, city].filter(Boolean).join(' · ') || '—';
   const featureChips = features.map((feature) => `<span class="pill">${esc(venueFeatureLabel(feature, lang))}</span>`).join('');
@@ -3784,8 +3773,6 @@ function venuePage(v, lang = 'ja', allFestivals = [], editionsByFestival = new M
     [lang === 'en' ? 'Area' : DETAIL_SPEC_LABELS_JA.venueArea, areaCity],
     [lang === 'en' ? 'Address' : DETAIL_SPEC_LABELS_JA.venueAddress, addressValue, true],
     [lang === 'en' ? 'Access' : DETAIL_SPEC_LABELS_JA.venueAccess, lang === 'en' ? v.access_en : v.access],
-    [lang === 'en' ? 'Hours' : DETAIL_SPEC_LABELS_JA.venueHours, lang === 'en' ? v.hours_en : v.hours],
-    [lang === 'en' ? 'Cover charge' : DETAIL_SPEC_LABELS_JA.venueCharge, lang === 'en' ? v.charge_en : v.charge],
     [lang === 'en' ? 'Type' : DETAIL_SPEC_LABELS_JA.venueType, venueTypeLabels(v.type)[lang]],
     [lang === 'en' ? 'Genre' : 'ジャンル', genreLine],
     ...(features.length ? [[lang === 'en' ? 'Features' : '特徴', `<span class="venue-feature-list">${featureChips}</span>`, true]] : []),

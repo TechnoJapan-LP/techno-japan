@@ -241,6 +241,7 @@ else
   run "CMS 記事画像レイアウト"           node scripts/check_cms_image_layouts.mjs
   run "VENUES 種別フィルタ"              node scripts/check_venue_type_filters.mjs
 run "VENUES 詳細ページ"                 node scripts/check_venue_details.mjs
+run "VENUES 公開出力の営業時間・料金除外" node scripts/check_venue_public_hours_charge.mjs
 run "NEWS速報の検証ヘルパー"            node scripts/check_news_flash_helpers.mjs
 run "CMS Instagram画像"                 node scripts/check_cms_instagram_image.mjs
 run "CMS Lineupリンク確認"              node scripts/check_cms_lineup_link_preview.mjs

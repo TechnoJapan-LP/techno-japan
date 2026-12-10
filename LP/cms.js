@@ -869,13 +869,13 @@ function renderVenueTemplatePreview_(){
     const nodes=[description,links?`<div class="venue-links">${links}</div>`:''];
     nodes.filter(Boolean).forEach(html=>{ const node=cmsVenuePreviewNode_(doc,html); (anchor||titleNode)?.after(node); anchor=node; });
   }
-  const charge=detailPreviewValue_('v-charge'), address=detailPreviewValue_('v-address'), access=detailPreviewValue_('v-access'), hours=detailPreviewValue_('v-hours'), mapUrl=cmsVenueMapUrl_();
+  const address=detailPreviewValue_('v-address'), access=detailPreviewValue_('v-access'), mapUrl=cmsVenueMapUrl_();
   const features=cmsVenueFeatures_(getSelectedFeatures('v-features')), practical=features.filter(f=>Object.prototype.hasOwnProperty.call(CMS_VENUE_PRACTICAL_FEATURES,f));
   const featureChips=features.map(f=>`<span class="pill">${esc(cmsVenueFeatureLabel_(f))}</span>`).join('');
   const goodToKnow=practical.map(cmsVenueFeatureLabel_);
   const goodToKnowHtml=goodToKnow.length?`<div class="venue-good-to-know"><span class="mono red">GOOD TO KNOW</span><div class="venue-good-to-know-items">${goodToKnow.map(v=>`<span>${esc(v)}</span>`).join(' · ')}</div><p>最新の情報は公式サイトでご確認ください。</p></div>`:'';
   const addressValue=address?`${esc(address)}${mapUrl?` <a class="mono venue-fact-link" href="${esc(cmsSafeUrl(mapUrl))}" target="_blank" rel="noopener">Google Maps ↗</a>`:''}`:'—';
-  const venueRows=[[DETAIL_SPEC_LABELS_JA.venueArea,areaCity],[DETAIL_SPEC_LABELS_JA.venueAddress,addressValue,true],[DETAIL_SPEC_LABELS_JA.venueAccess,access],[DETAIL_SPEC_LABELS_JA.venueHours,hours],[DETAIL_SPEC_LABELS_JA.venueCharge,charge],[DETAIL_SPEC_LABELS_JA.venueType,type],["ジャンル",genres],...(features.length?[["特徴",`<span class="venue-feature-list">${featureChips}</span>`,true]]:[])].filter(([,value])=>String(value||'').trim());
+  const venueRows=[[DETAIL_SPEC_LABELS_JA.venueArea,areaCity],[DETAIL_SPEC_LABELS_JA.venueAddress,addressValue,true],[DETAIL_SPEC_LABELS_JA.venueAccess,access],[DETAIL_SPEC_LABELS_JA.venueType,type],["ジャンル",genres],...(features.length?[["特徴",`<span class="venue-feature-list">${featureChips}</span>`,true]]:[])].filter(([,value])=>String(value||'').trim());
   const factsHtml=`<section class="venue-facts basic-specs" aria-label="${DETAIL_SPEC_LABELS_JA.heading}"><h2 class="mono red venue-facts-heading">${DETAIL_SPEC_LABELS_JA.heading}</h2><dl>${venueRows.map(([label,value,isHtml],i)=>`<div class="fact venue-fact${i===0?' venue-fact-first':''}"><dt class="mono">${label}</dt><dd>${isHtml?value:esc(value)}</dd></div>`).join('')}</dl>${goodToKnowHtml}</section>`;
   page.querySelector('.venue-facts')?.replaceWith(cmsVenuePreviewNode_(doc,factsHtml));
   doc.querySelectorAll('.venue-preview-template-note').forEach(el=>el.remove());
@@ -8968,7 +8968,7 @@ function buildFullDataJs(d){
 
 /* ハブは詳細ページで使う本文・開催履歴を読まない。
    まず既存の buildFullDataJs で data.js と同じ正規化を行い、そこから
-   ハブで不要な7項目だけを落とす。buildFullDataJs 自体は変更しない。 */
+   ハブで不要な11項目だけを落とす。buildFullDataJs 自体は変更しない。 */
 function buildHubDataJs(d){
   /* ⚠ new Function / eval は使わないこと。CMS の CSP は
      script-src 'self' 'unsafe-inline' で unsafe-eval を許していないため、
@@ -8982,7 +8982,7 @@ function buildHubDataJs(d){
   });
   const lite = Object.assign({}, d, {
     FESTIVALS: omit(d.FESTIVALS, ['desc', 'desc_en', 'editions', 'sound']),
-    VENUES: omit(d.VENUES, ['gallery']),
+    VENUES: omit(d.VENUES, ['gallery','hours','hours_en','charge','charge_en']),
     ARTICLES: omit((d.ARTICLES || []).filter((article) => isArticleLiveCms(article)), ['body', 'body_en']),
   });
   const hubHeader = `/* ==========================================================
@@ -9677,13 +9677,9 @@ function buildVenuesJs(rows){
     if(r.area) l.push('    area: "'+q(r.area)+'",');
     if(r.type) l.push('    type: "'+q(r.type)+'",');
     if(r.subtype) l.push('    subtype: "'+q(r.subtype)+'",');
-    if(r.hours) l.push('    hours: "'+q(r.hours)+'",');
-    if(r.hours_en) l.push('    hours_en: "'+q(r.hours_en)+'",');
     if(r.name_kana) l.push('    name_kana: "'+q(r.name_kana)+'",');
     if(r.access) l.push('    access: "'+q(r.access)+'",');
     if(r.access_en) l.push('    access_en: "'+q(r.access_en)+'",');
-    if(r.charge) l.push('    charge: "'+q(r.charge)+'",');
-    if(r.charge_en) l.push('    charge_en: "'+q(r.charge_en)+'",');
     if(r.image) l.push('    image: "'+q(webp(r.image))+'",');
     if(r.imagePosition) l.push('    imagePosition: "'+q(r.imagePosition)+'",');
     const gallery = parseGalleryValue(r.gallery ?? r.GALLERY).map(webp).slice(0,2);

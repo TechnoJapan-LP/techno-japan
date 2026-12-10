@@ -7,6 +7,37 @@
 
 - `DETAIL_CSS_VERSION` と CMS プレビューを `detail.css?v=106`、`LP/cms.html` を `cms.js?v=252` に更新して詳細ページを再生成。`check_asset_versions.py`、`check_cms_detail_preview.mjs`、`LP` 配下の `detail.css?v=105` 残存チェックは成功。git 操作・データ・GAS・Publish は未実施。
 
+## 2026-12-10 / Codex / venue SEO・公開データ列整理（未コミット）
+
+### 実施
+- 英語会場 title の都市名重複回避を、65字以内なら `in City` を残す規則へ変更。`CIRCUS TOKYO` と `area51 Osaka` に反映し、`CIRCUS OSAKA` は66字になるため従来どおり省略。
+- `LP/cms.html` の `cms.js?v` を252→253へ更新。`detail.css` は今回変更していないため `DETAIL_CSS_VERSION=106` のまま。
+- `hours` / `hours_en` / `charge` / `charge_en` はシート取得・CMSフォーム読込・保存・AI補助・プレビュー入力には残し、公開 `LP/data.js` と `LP/data-hub.js` の生成出力から除外。会場詳細のFacts・FAQ・title候補にも出さない。
+- `LP/sitemap-news.xml` は生成日に依存する差分を origin/main 相当の内容へ戻した。
+
+### コミット
+- 未コミット（ユーザー指示により git 操作・Publish は未実施）。
+
+### 検証
+- 成功: `check_titles`、`check_venue_details`、`check_cms_detail_preview`、`check_cms_venue_access`、`check_venue_meta_description`、`check_venue_public_hours_charge`、`check_data_hub`、`check_cms_publish_guard`、`check_asset_versions.py`、`node --check LP/cms.js`。
+- `python3 scripts/generate-sitemap.py` は実行後、`sitemap-news.xml` の日付依存差分を復元。
+- `node scripts/build-detail-pages.mjs` は外部 Google Drive 画像の取得失敗フォールバックが大量に続いたため中断。したがって完全な再生成完走は未確認。
+- `check_jsonld` は会場5件（womb / circus-tokyo / saloon / solfa / unit）の `content-dates.json` hash mismatch が残り失敗。これは上記の再生成未完了に伴う未解消項目。
+
+### 変更したパターン
+- 英語 venue title の `name に city が含まれる場合の in City 省略` を、65字以内判定後に復元するパターン。
+- VENUES 公開生成の hours / hours_en / charge / charge_en 除外（data.js・data-hub.js・fetch-data.mjs・CMS生成）。
+- CMSキャッシュ版番号 `cms.js?v=252→253`。
+
+### 未確認の類似パターン
+- 完走した `build-detail-pages.mjs` による全詳細ページ再生成: 未確認（外部画像取得待ちで中断）。
+- 完走後の `check_jsonld` hash 更新結果: 未確認。
+- 実ブラウザで CMS の会場フォーム読込→プレビュー→保存、および本番 Publish: 未確認（ユーザー指示によりデータ/GAS/Publishは未実施）。
+
+### 次の担当への注意・判断待ち
+- 外部画像取得可能な環境で `node scripts/build-detail-pages.mjs` を完走させ、`content-dates.json` を生成規則どおり更新してから `check_jsonld` を再実行すること。
+- `CIRCUS OSAKA` の `in Osaka` 版は66字のため、65字制限を緩めない限り追加しない。
+
 ## 2026-10-21 / Codex / CMS アーティスト英語欄の重複修正（未コミット）
 
 ### 実施
@@ -18605,3 +18636,39 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 
 ### 次の担当への注意・判断待ち
 - 公開前は `bash scripts/preflight.sh` と必要な実ブラウザ確認を完走すること。データ・GAS・Publishには触れないこと。
+
+## 2026-12-10 / Codex / 会場の営業時間・料金を公開出力から除外（未コミット）
+
+### 実施
+- `scripts/build-detail-pages.mjs` の会場 title から `営業時間` / `料金` / `Hours` / `Cover Charge` を除外。アクセスが無い会場は属性部分を付けない既存の title 候補へ落ちるようにした。
+- 同ファイルの会場基本スペック表から営業時間・料金行を除外し、会場FAQの営業時間質問と `hoursFallback` を除外。JSON-LD に FAQPage の営業時間質問・営業時間/料金フィールドを生成する経路は無いことを回帰検査で固定した。
+- `LP/cms.js` の会場プレビュー基本スペック表から営業時間・料金行だけを除外。CMSフォームの `hours / hours_en / charge / charge_en` の読込・保存・export・data.js生成経路は変更していない。
+- `scripts/check_venue_details.mjs`、`scripts/check_cms_detail_preview.mjs`、`scripts/check_cms_venue_access.mjs` の旧「料金行があること」検査を「営業時間・料金行が無いこと」へ反転した。
+- `scripts/check_venue_public_hours_charge.mjs` を追加し、生成済み会場38件×日英76枚の title・基本スペック表・FAQ・JSON-LD・meta について、hours/charge のラベル・データ値・JSON-LDキーの漏れを検査。`After-hours` と紹介文内の自然な語は除外し、紹介文内の語の残存数を報告する。
+- `scripts/preflight.sh` に新しい検査を登録。会場一覧ハブ（JA/EN）、ハブJS、llms.txt を grep で確認し、営業時間・料金の公開出力は確認済み・0件（新検査の対象外経路）だった。
+- データ・GAS・Publish・git操作は行っていない。CSS変更なし。既存の `detail.css?v=106` / `cms.js?v=252` は変更不要と判定。
+
+### コミット
+- 未コミット・未push（git操作なし。ユーザー指定どおり）。
+
+### 検証
+- 成功: `node scripts/build-detail-pages.mjs`（会場日英76枚更新）、`python3 scripts/generate-sitemap.py`、`node scripts/check_titles.mjs`、`node scripts/check_jsonld.mjs`、`node scripts/check_venue_details.mjs`、`node scripts/check_cms_detail_preview.mjs`、`node scripts/check_cms_venue_access.mjs`、`node scripts/check_venue_meta_description.mjs`、`node scripts/check_venue_public_hours_charge.mjs`、`python3 scripts/check_asset_versions.py`（結果は完走後追記）。
+- 新検査: `✅ 会場38件 × JA/ENのtitle・本文・FAQ・JSON-LD・metaにhours/charge漏れなし`。紹介文内に営業時間・料金の語が残る会場は3件（6言語別、`about` / `dj-bar-steam` / `daphnia`）。`After-hours` は許容対象。
+- 指定3会場の title / 基本スペック（変更前 → 変更後）:
+  - `unit` JA: `UNIT（ユニット）代官山｜ライブハウスのアクセス・営業時間・料金 — TECHNO JAPAN` → `UNIT（ユニット）代官山｜ライブハウスのアクセス — TECHNO JAPAN`。Facts: `営業時間 公演・イベントにより異なる / 料金 公演により異なる（別途ドリンク代）` → `（両行なし）`。
+  - `unit` EN: `UNIT (Daikanyama) — Live House in Tokyo: Access | TECHNO JAPAN` → 同じ。Facts: `Hours Varies by show/event / Cover charge Varies by show (plus drink charge)` → `（両行なし）`。
+  - `womb` JA: `WOMB（ウーム）渋谷｜クラブのアクセス・営業時間・料金 — TECHNO JAPAN` → `WOMB（ウーム）渋谷｜クラブのアクセス — TECHNO JAPAN`。Facts: `営業時間 イベントにより異なる（主に木金土・祝前日 23:00–04:30） / 料金 イベントにより異なる（例：前売¥3,000／当日¥4,000）` → `（両行なし）`。
+  - `womb` EN: `WOMB (Shibuya) — Club in Tokyo: Access, Hours | TECHNO JAPAN` → `WOMB (Shibuya) — Club in Tokyo: Access | TECHNO JAPAN`。Facts: `Hours Varies by event (mainly Thu–Sat and nights before holidays, 23:00–04:30) / Cover charge Varies by event (e.g. ¥3,000 advance / ¥4,000 door)` → `（両行なし）`。
+  - `oath` JA: `OATH（オース）渋谷｜ヴェニューのアクセス・営業時間・料金 — TECHNO JAPAN` → `OATH（オース）渋谷｜ヴェニューのアクセス — TECHNO JAPAN`。Facts: `営業時間 毎日 20:00〜翌5:00（イベントにより異なる、週末は朝まで延長あり） / 料金 イベントにより異なる（概ね ¥1,000〜1,500）` → `（両行なし）`。
+  - `oath` EN: `OATH (Shibuya) — Bar in Tokyo: Access, Hours | TECHNO JAPAN` → `OATH (Shibuya) — Bar in Tokyo: Access | TECHNO JAPAN`。Facts: `Hours Daily 20:00–05:00 (varies by event; later on some weekends) / Cover charge Varies by event (roughly ¥1,000–1,500)` → `（両行なし）`。
+- `bash scripts/preflight.sh`: 81件成功 / 25件失敗。今回の変更に関係する `VENUES 詳細ページ` と `VENUES 公開出力の営業時間・料金除外` は成功。失敗は外部画像取得を含む詳細ページ生成2件の240秒timeoutと、sandboxのlocalhost bind `EPERM` による実ブラウザ系23件（既存環境制約）。`check_asset_versions.py` は `cms.js → ?v=252`、`detail.css → ?v=106` を確認して成功。実ブラウザ確認、Publish pipeline / Publish Now は未実施。公開していない。
+
+### 変更したパターン
+- 会場日英titleの属性列、会場日英基本スペック表、会場日英FAQ、CMS会場プレビュー基本スペック表、会場公開出力回帰検査、preflight登録。
+
+### 未確認の類似パターン
+- 確認済み・0件: `LP/venues.html` / `LP/en/venues.html`、`LP/app.js`、`llms.txt` の営業時間・料金公開表示。JSON-LDの `openingHours` / `priceRange` 等のキー。全76枚のtitle・Facts・FAQ・JSON-LD・metaのhours/charge値。
+- 未確認: 実ブラウザでのCMS入力→プレビュー→閉じる→再表示→保存、実機スマホ表示、Publish pipeline / Publish Now。
+
+### 次の担当への注意・判断待ち
+- ユーザー指定どおり、hours / hours_en / charge / charge_en のデータとCMS入力欄は残している。公開前は `bash scripts/preflight.sh` の全件成功と実ブラウザ確認を完走すること。CMS/Publish経路を変更していないため、Publishは実施しない。
