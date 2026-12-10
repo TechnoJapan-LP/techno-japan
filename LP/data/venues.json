@@ -1,5 +1,5 @@
 {
-  "_generatedAt": "2026-12-10T12:21:56.518Z",
+  "_generatedAt": "2026-12-10T14:14:16.607Z",
   "count": 38,
   "items": [
     {
@@ -721,6 +721,7 @@
       "access_en": "3 min walk from Shinsaibashi Station (Osaka Metro)",
       "GALLERY": "images/venues/bar-inc-2.webp, images/venues/bar-inc-3.webp",
       "address_en": "B1F, 3-10-19 Minamisenba, Chuo-ku, Osaka 542-0081",
+      "GALLERY_POSITION": "center bottom | center bottom",
       "metaDescription_en": "BAR Inc is a DJ bar on Midosuji in Minamisenba, Osaka, 3 min walk from Shinsaibashi Station. Opened in 2024 in a basement with a d&b audiotechnik system."
     },
     {
