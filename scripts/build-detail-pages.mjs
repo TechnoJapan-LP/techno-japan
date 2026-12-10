@@ -240,7 +240,7 @@ function buildHubDataJs(data) {
   const strip = (name, row) => Object.fromEntries(Object.entries(row).filter(([key]) => {
     if (name === 'ARTICLES') return key !== 'body' && key !== 'body_en';
     if (name === 'FESTIVALS') return key !== 'desc' && key !== 'desc_en' && key !== 'editions' && key !== 'sound';
-    if (name === 'VENUES') return !['gallery', 'hours', 'hours_en', 'charge', 'charge_en'].includes(key);
+    if (name === 'VENUES') return !['gallery', 'hours', 'hours_en', 'charge', 'charge_en', 'galleryPosition'].includes(key);
     return true;
   }));
   const rows = (name) => (data[name] || []).map((row) => strip(name, row));

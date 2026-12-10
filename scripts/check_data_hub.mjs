@@ -20,7 +20,7 @@ const REQUIRED = {
 };
 const EXCLUDED = {
   FESTIVALS: ['desc', 'desc_en', 'editions', 'sound'],
-  VENUES: ['gallery', 'galleryPosition'],
+  VENUES: ['gallery', 'hours', 'hours_en', 'charge', 'charge_en', 'galleryPosition'],
   ARTICLES: ['body', 'body_en'],
 };
 const DATASETS = ['FESTIVALS', 'ARTISTS', 'VENUES', 'ARTICLES', 'EVENTS'];
@@ -68,6 +68,28 @@ const buildSource = read(path.join(root, 'scripts', 'build-detail-pages.mjs'));
 if (!buildSource.includes('function buildHubDataJs(data)') || !buildSource.includes('writeHubDataJs(data)')) {
   fail('build-detail-pages.mjs に data-hub.js の保険生成経路がありません');
 }
+const cmsSource = read(path.join(root, 'LP', 'cms.js'));
+const extractQuotedKeys = (source, pattern, label) => {
+  const match = source.match(pattern);
+  if (!match) fail(`${label} の VENUES 除外リストを取得できません`);
+  return [...match[1].matchAll(/'([^']+)'/g)].map(([, key]) => key);
+};
+const checkVenueOmit = EXCLUDED.VENUES;
+const buildVenueOmit = extractQuotedKeys(
+  buildSource,
+  /if \(name === 'VENUES'\) return !\[([^\]]+)\]\.includes\(key\)/,
+  'build-detail-pages.mjs',
+);
+const cmsVenueOmit = extractQuotedKeys(
+  cmsSource,
+  /VENUES: omit\(d\.VENUES, \[([^\]]+)\]\)/,
+  'cms.js',
+);
+if (JSON.stringify(checkVenueOmit) !== JSON.stringify(buildVenueOmit)
+  || JSON.stringify(checkVenueOmit) !== JSON.stringify(cmsVenueOmit)) {
+  fail(`VENUES の data-hub 除外リストが不一致です\n  check_data_hub: ${JSON.stringify(checkVenueOmit)}\n  build-detail-pages: ${JSON.stringify(buildVenueOmit)}\n  cms.js: ${JSON.stringify(cmsVenueOmit)}`);
+}
+console.log(`✅ VENUES の data-hub 除外リスト3箇所が一致: ${checkVenueOmit.join(', ')}`);
 console.log('✅ data.js から保険生成した data-hub.js と一致');
 
 for (const name of DATASETS) {

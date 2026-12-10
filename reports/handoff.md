@@ -18760,6 +18760,7 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 ### 追加修正のCMS検査結果
 - 成功: `check_cms_ai_body`、`check_cms_article_generated_preview`、`check_cms_artist_bulk`、`check_cms_artist_preview`、`check_cms_auth_retry`、`check_cms_authors`、`check_cms_date_timezone`、`check_cms_delete`、`check_cms_detail_preview`、`check_cms_editions`、`check_cms_fetch_path`、`check_cms_genre_roundtrip`、`check_cms_geocode`、`check_cms_lineup`、`check_cms_lineup_link_preview`、`check_cms_name_ja`、`check_cms_preview_frame`、`check_cms_publish_guard`、`check_cms_sound_gallery`、`check_cms_venue_access`、`check_cms_venue_form_layout`、`check_cms_article_state.py`。
 - 実ブラウザ系は sandbox の localhost bind `EPERM`: `check_cms_focus_mode`、`check_cms_image_layouts`、`check_cms_layout`。`check_cms_instagram_image` は helper 検査自体は成功した後、同じlocalhost bindで終了。今回のコード検査の失敗ではない。
+- `build-detail-pages.mjs` / `cms.js` / `check_data_hub.mjs` のVENUES data-hub除外リストを6項目（gallery, hours, hours_en, charge, charge_en, galleryPosition）で一致させ、保険生成を実行。差分は `LP/data-hub.js` のみ、`check_data_hub.mjs` 成功。git操作・preflightは未実施。
 
 ## 2026-12-10 / Codex / 会場フォームの1440px表示順固定（未コミット）
 
