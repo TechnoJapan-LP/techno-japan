@@ -2,6 +2,7 @@
 /* 会場フォームの表示順・区切り・差し込み先を、field id を変えずに守る回帰検査。 */
 import fs from 'node:fs';
 import vm from 'node:vm';
+import {runCmsFormLayoutBrowser} from './check_cms_form_layout_browser.mjs';
 
 const html=fs.readFileSync('LP/cms.html','utf8');
 const js=fs.readFileSync('LP/cms.js','utf8');
@@ -25,7 +26,7 @@ subtype.type.value='bar';
 vm.runInNewContext(`${subtypeSource}\nupdateVenueSubtypeVisibility();`,subtypeContext);
 check(subtype.wrap.hidden===false,'種別 bar で v-subtype-wrap が表示されません');
 
-const sectionSource=js.match(/const sections=\[([\s\S]*?)\n  \];/)?.[1]||'';
+const sectionSource=js.match(/const VENUE_FORM_SPEC=\{[\s\S]*?sections:\[([\s\S]*?)\n  \],/)?.[1]||'';
 const sectionIds=[...sectionSource.matchAll(/\{id:'([^']+)',title:'([^']+)',en:'([^']+)',open:(true|false)[\s\S]*?ids:\[([^\]]*)\]/g)]
   .map(m=>({id:m[1],title:m[2],en:m[3],open:m[4]==='true',ids:[...m[5].matchAll(/'([^']+)'/g)].map(x=>x[1])}));
 const expectedSections=[
@@ -69,15 +70,25 @@ check(venueMarkup.includes('venue-publishing-block') && venueMarkup.includes('da
 check(build.includes("section === 'venue' ? '<div class=\"venue-dynamic-description\">'"),'desc_en の DESCRIPTION 差し込み先マーカーがありません');
 check(build.includes('id="v-metaDescription_en"') && build.includes('id="${p}-metaDescription"'),'SEO 差し込み部品が失われています');
 check(js.includes('const originalChildren=[...form.children]'),'会場フォーム直下の全子要素を走査していません');
-check(js.includes("child.classList.contains('upload-fallback')") && js.includes("targetId='venue-photos'"),'upload-fallback の PHOTOS 割り当てがありません');
-check(js.includes("const childIds=[...child.querySelectorAll('[id]')]") && js.includes('childIds.find(id=>sectionForId.has(id))'),'子要素内の既知idを探して割り当てていません');
-check(js.includes("console.warn('[CMS venue layout] 未割当の直下要素'"),'未割当の直下要素を警告していません');
-check(js.includes("const descGroup=document.getElementById('v-desc')?.closest('.form-group')") && js.includes('if(descEn) descGroup?.after(descEn)'),'英語紹介文を DESCRIPTION の直後へ移す処理がありません');
+check(js.includes("spec.movePlainClass") && js.includes("targetId=spec.movePlainTo"),'upload-fallback の PHOTOS 割り当てがありません');
+check(js.includes("const childIds=[child.id,...[...child.querySelectorAll('[id]')].map(el=>el.id)]") && js.includes('childIds.find(id=>sectionForId.has(id))'),'子要素内の既知idをid文字列で割り当てていません');
+check(js.includes("console.warn(`[CMS ${section} layout] 未割当の直下要素`"),'未割当の直下要素を警告していません');
+check(js.includes("const descGroup=document.getElementById(prefix+'-desc')?.closest('.form-group')") && js.includes('if(descEn) descGroup?.after(descEn)'),'英語紹介文を DESCRIPTION の直後へ移す処理がありません');
 check(js.includes('seoGroups.forEach(group=>seo.appendChild(group))'),'SEO項目を SEO へ移す処理がありません');
-check(js.includes("id==='venue-seo'?'<span class=\"venue-status-summary\""),'SEO summary に公開状態表示がありません');
-check(js.includes("status?.addEventListener('change',updateVenueStatusSummary)"),'公開状態変更時のsummary更新がありません');
+check(js.includes('spec.statusSummaryId') && js.includes('updateFormStatusSummary(spec)'),'SEO summary に公開状態表示と更新処理がありません');
 check(js.includes("if(descEn) descEn.classList.add('full')"),'英語紹介文が全幅になっていません');
 check(!js.includes("form.querySelector(':scope > .form-group.full')"),'曖昧な full グループ選択が残っています');
 
+const browser=await runCmsFormLayoutBrowser('venue');
+if(browser.skipped){failures.push(`実描画検査を実行できません: ${browser.reason}`);}
+else{
+  const allowed=['venue-basics','venue-location','venue-photos','venue-description','venue-links','venue-hours','venue-seo','venue-btn-new'];
+  check(JSON.stringify(browser.directChildren)===JSON.stringify(allowed),'実描画後のform直下に区切り・ボタン行以外が残っています');
+  for(const [id,result] of Object.entries(browser.sections||{})) check(result.present&&result.missing.length===0,`実描画で${id}の所属idが不足: ${result.missing.join(',')}`);
+  for(const [pair,ok] of Object.entries(browser.pairs||{})) check(ok,`実描画でペア順が不正: ${pair}`);
+  check((browser.warnings||[]).length===0,`実描画で未割当warnが${browser.warnings.length}件あります`);
+  check(browser.clubHidden===true&&browser.clubDisplay==='none','実描画でClub時のv-subtype-wrapが非表示になりません');
+  check(browser.status.includes('Published'),'実描画で公開設定summaryに公開状態が出ていません');
+}
 if(failures.length){console.error('❌ CMS 会場フォームレイアウト検査'); failures.forEach(x=>console.error('  - '+x)); process.exit(1)}
-console.log('✅ CMS 会場フォーム: field id 集合・7区切り・ペア隣接・動的差し込み先を確認');
+console.log('✅ CMS 会場フォーム: 文字列検査＋実描画DOM検査を確認');

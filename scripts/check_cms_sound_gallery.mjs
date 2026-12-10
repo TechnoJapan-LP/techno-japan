@@ -24,6 +24,7 @@ check(/setSoundGalleryAvailability\('venue', true\)/.test(cms), '既存会場編
 check(/payload\.sound=g\('f-sound'\)/.test(cms), '既存フェス編集の SOUND payload がない');
 check(/payload\.gallery=g\('v-gallery'\)/.test(cms), '既存会場編集の GALLERY payload がない');
 check(/payload\.GALLERY_POSITION=g\('v-gallery-position'\)/.test(cms), '既存会場編集の GALLERY_POSITION payload がない');
+check(/positions\.length && positions\.some\(Boolean\) \? positions\.join\(' \| '\) : ''/.test(cms), 'GALLERY_POSITION の全空を空文字に正規化していない');
 check(!/payload\.galleryPosition\s*=/.test(cms), '既存会場編集が未知の galleryPosition キーを送っている');
 check(/setGalleryValue\(row\.gallery.*row\.galleryPosition/.test(cms), '編集読み込みで GALLERY_POSITION を対応付けていない');
 check(/'sound','gallery'/.test(cms), 'SHEET_FIELD_NAMES に SOUND/GALLERY がない');

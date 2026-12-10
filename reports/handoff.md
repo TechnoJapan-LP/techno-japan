@@ -3,6 +3,39 @@
 セッション間の短期的な引き継ぎ専用ログです。
 長い背景説明・事故の経緯・設計判断は [AUDIT_TECHNO_JAPAN.md](../AUDIT_TECHNO_JAPAN.md) に記録し、ここからリンクしてください。
 
+## 2026-12-11 / Codex / CMS フェスフォーム整理 第2弾（未コミット）
+
+### 実施
+- `organizeVenueForm` の処理を `organizeForm(section, spec)` へ共通化し、会場の既存クラス・区切り・表示順を維持したまま、FESTIVALS を BASICS / DATES & PLACE / EDITIONS / LINEUP / PHOTOS & FLYER / DESCRIPTION / LINKS / PUBLISHING & SEO の8区切りへ整理。
+- フェスの英語名・英語紹介文・公開設定／SEOの動的差し込み、公開状態summary、閉じた区切りのエラー時開閉、末尾ボタンを共通処理へ移行。
+- `syncGalleryValue` で GALLERY_POSITION が全空なら空文字に正規化し、既存の位置順は維持。
+- `scripts/check_cms_festival_form_layout.mjs` を追加して preflight の CMS 検査へ登録。`cms.js?v=256`、`cms.css?v=70` へ更新。
+- `organizeForm` の子要素ID抽出を Element ではなく `.id` 文字列へ修正。`injectFormSectionLabels` も `cms-form-section` を除外。
+- 会場・フェス専用検査に、ローカルHTTPサーバー＋headless Chromeによる実描画DOM検査を追加。
+
+### コミット
+- 未実施（ユーザー指示により git 操作禁止）。本番 Publish、GAS 書き込みも未実施。
+
+### 検証
+- 成功: `node --check LP/cms.js`、`check_cms_festival_form_layout.mjs`、`check_cms_venue_form_layout.mjs`、`check_cms_sound_gallery.mjs`、`python3 scripts/check_asset_versions.py --no-diff`、`git diff --check`。
+- 既存 `scripts/check_cms_*.mjs` と `check_cms_article_state.py` は個別実行。26本のMJS検査中22本は成功。4本（focus_mode / image_layouts / instagram_image / layout）は sandbox の `127.0.0.1` bind EPERM で未完了。権限付き再実行は承認されず。Python検査は成功。
+- 新しい会場・フェス実描画検査は、sandbox の localhost bind EPERM により exit 1。スキップを成功扱いにしないよう修正済み。Claude側で実描画検査を実行すること。本番データ・Publish・preflight はユーザー指示どおり未実施。
+
+### 変更したパターン
+- 会場専用のフォーム整理を仕様駆動の共通整理へ変更し、フェスの8区切り・日英ペア順・動的公開欄の配置を追加。
+- `child.id` と子孫要素の `.id` を文字列配列にして区切り割り当てを実動作化。
+- GALLERY_POSITION の `|` だけ保存される経路を全空時の空文字保存へ変更。
+- 新規フェスの ID / 名前未入力時に BASIC 区切りを開く処理を追加。
+
+### 未確認の類似パターン
+- 実ブラウザで CMS のフェス／会場表示、区切り内への実配置、区切り開閉、編集→プレビュー→再表示→保存の値保持: 未確認（headless Chromeはlocalhost bind EPERM、専用検査はexit 1）。
+- EDITIONS の追加・次回作成・同年追加・削除・選択の実ブラウザ操作: 既存 `check_cms_editions.mjs` の模擬検査は成功、実ブラウザは未確認。
+- sandbox bind EPERM で停止した4本の検査: 未確認。
+
+### 次の担当への注意・判断待ち
+- 公開前に `bash scripts/preflight.sh` を省略なしで実行し、実ブラウザで CMS のフェス／会場の表示・操作・値保持を確認すること。CMS変更のため `Cmd+Shift+R` を案内すること。
+- `reports/handoff.md` のこの未確認項目を解消するまで、本番公開済みとして報告しないこと。
+
 ## 2026-12-10 / Codex / detail.css キャッシュバスター更新（未コミット）
 
 - `DETAIL_CSS_VERSION` と CMS プレビューを `detail.css?v=106`、`LP/cms.html` を `cms.js?v=252` に更新して詳細ページを再生成。`check_asset_versions.py`、`check_cms_detail_preview.mjs`、`LP` 配下の `detail.css?v=105` 残存チェックは成功。git 操作・データ・GAS・Publish は未実施。

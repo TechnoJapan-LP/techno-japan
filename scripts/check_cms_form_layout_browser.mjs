@@ -1,0 +1,102 @@
+import http from 'node:http';
+import fs from 'node:fs';
+import path from 'node:path';
+import {spawn, spawnSync} from 'node:child_process';
+
+const ROOT=path.join(process.cwd(),'LP');
+const MIME={'.html':'text/html;charset=utf-8','.js':'text/javascript;charset=utf-8','.css':'text/css;charset=utf-8','.json':'application/json','.svg':'image/svg+xml'};
+
+function findChrome(){
+  for(const candidate of ['/Applications/Google Chrome.app/Contents/MacOS/Google Chrome','google-chrome','google-chrome-stable','chromium','chromium-browser']){
+    if(candidate.includes('/')){if(fs.existsSync(candidate)) return candidate; continue;}
+    const found=spawnSync('which',[candidate]); if(found.status===0) return String(found.stdout).trim();
+  }
+  return '';
+}
+
+export async function runCmsFormLayoutBrowser(kind){
+  const formId=kind==='venue'?'form-venue':'form-festival';
+  const sectionId=kind==='venue'?'venue':'festival';
+  const expected=kind==='venue' ? {
+    'venue-basics':['v-id','v-name','v-name_kana','v-type','v-subtype','v-capacity','v-genre','v-features'],
+    'venue-location':['v-city','v-area','v-address','v-address_en','v-access','v-access_en','v-lat','v-lng','v-map'],
+    'venue-photos':['v-image','v-imageUrl','v-imagePosition','v-gallery','v-gallery-2-path','v-gallery-2-url','v-gallery-2-position','v-gallery-3-path','v-gallery-3-url','v-gallery-3-position'],
+    'venue-description':['v-desc','v-descEn'], 'venue-links':['v-url','v-instagram'],
+    'venue-hours':['v-hours','v-hours_en','v-charge','v-charge_en'], 'venue-seo':[]
+  } : {
+    'festival-basics':['f-id','f-name','f-nameEn','f-name_ja','f-type','f-sound','f-genre'],
+    'festival-dates-place':['f-dateStart','f-dateEnd','festival-date-edit-note','f-city','f-country','f-location','f-location_ja','f-address','f-lat','f-lng','f-map'],
+    'festival-editions':['f-editions','f-add-edition-btn'],
+    'festival-lineup':['f-lineupInput','f-autocomplete','btn-fetch-lineup','bulk-lineup-wrap','bulk-lineup-text','lineup-fetch-status','f-lineupTags'],
+    'festival-photos':['f-image','f-flyer','f-imageUrl','f-flyerUrl','f-imagePosition','f-heroGradient'],
+    'festival-description':['f-desc','f-descEn'], 'festival-links':['f-url','f-ticketUrl','f-instagram'], 'festival-seo':[]
+  };
+  const warnings=[];
+  const server=http.createServer((req,res)=>{
+    const u=new URL(req.url,'http://x'); let p=decodeURIComponent(u.pathname); if(p==='/') p='/cms.html';
+    if(p==='/__cms_form_probe.html'){
+      const probe=buildProbe(kind,formId,sectionId,expected);
+      res.writeHead(200,{'Content-Type':MIME['.html']});
+      return res.end(fs.readFileSync(path.join(ROOT,'cms.html'),'utf8').replace('</body>',probe+'</body>'));
+    }
+    const file=path.join(ROOT,p);
+    if(!file.startsWith(ROOT)||!fs.existsSync(file)){res.writeHead(404);return res.end();}
+    let body=fs.readFileSync(file);
+    if(p==='/cms.js'){
+      let text=body.toString('utf8');
+      text=text.replace('async function checkAuth(){','async function checkAuth(){ AUTH_TOKEN="layout-test"; return true;');
+      text='window.__origFetch=window.fetch;window.fetch=async(u,o)=>String(u).includes("script.google.com")?{ok:true,status:200,clone(){return this},json:async()=>({status:"ok",rows:[],sheets:{}})}:window.__origFetch(u,o);window.prompt=()=>"layout-test";\n'+text;
+      body=Buffer.from(text,'utf8');
+    }
+    res.writeHead(200,{'Content-Type':MIME[path.extname(file)]||'application/octet-stream'}); res.end(body);
+  });
+  try{
+    await new Promise((resolve,reject)=>{server.once('error',reject);server.listen(0,'127.0.0.1',resolve);});
+  }catch(error){
+    if(error?.code==='EPERM' || error?.code==='EACCES') return {skipped:true,reason:`localhost bind不可 (${error.code})`};
+    throw error;
+  }
+  const chrome=findChrome();
+  if(!chrome){server.close();return {skipped:true,reason:'headless Chromeが見つからない'};}
+  const base=`http://127.0.0.1:${server.address().port}`;
+  const dom=await new Promise(resolve=>{
+    const child=spawn(chrome,['--headless=new','--disable-gpu','--no-sandbox','--window-size=1440,2400','--virtual-time-budget=10000','--no-first-run','--dump-dom',`${base}/__cms_form_probe.html`],{stdio:['ignore','pipe','ignore']});
+    let output=''; child.stdout.on('data',chunk=>output+=chunk); child.on('close',()=>resolve(output));
+  });
+  server.close();
+  const match=dom.match(/data-cms-form-check="([^"]*)"/);
+  if(!match) return {skipped:true,reason:'実描画probeの結果を取得できない'};
+  const json=match[1].replaceAll('&quot;','"').replaceAll('&#39;',"'").replaceAll('&amp;','&');
+  return JSON.parse(json);
+}
+
+function buildProbe(kind,formId,sectionId,expected){
+  return `<script>
+window.addEventListener('load',()=>setTimeout(()=>{
+  const out={kind:${JSON.stringify(kind)},sections:{},directChildren:[],pairs:{},warnings:window.__layoutWarnings||[],status:'',clubHidden:null,clubDisplay:null};
+  const form=document.getElementById(${JSON.stringify(formId)});
+  document.querySelectorAll('.section').forEach(e=>e.classList.remove('active'));
+  document.getElementById('sec-'+${JSON.stringify(sectionId)})?.classList.add('active');
+  document.querySelectorAll('#${sectionId}-tab-form, #${sectionId}-tab-list').forEach(e=>e.classList.remove('active'));
+  document.getElementById('${sectionId}-tab-form')?.classList.add('active');
+  const expected=${JSON.stringify(expected)};
+  for(const [id,ids] of Object.entries(expected)){
+    const node=document.getElementById(id);
+    out.sections[id]={present:!!node,ids:ids.filter(fieldId=>{const field=document.getElementById(fieldId);return !!field&&!!node&&node.contains(field);}),missing:ids.filter(fieldId=>{const field=document.getElementById(fieldId);return !field||!node||!node.contains(field);})};
+  }
+  if(form) out.directChildren=[...form.children].map(e=>e.id||e.className||e.tagName);
+  const order=ids=>ids.map(id=>document.getElementById(id)).filter(Boolean);
+  const before=(a,b)=>!!(a.compareDocumentPosition(b)&Node.DOCUMENT_POSITION_FOLLOWING);
+  const pairs=${JSON.stringify(kind==='venue'?[['v-name','v-nameEn'],['v-desc','v-descEn']]:[['f-name','f-nameEn','f-id','f-name_ja'],['f-location','f-location_ja']])};
+  pairs.forEach(pair=>{const nodes=order(pair);out.pairs[pair.join('→')]=nodes.length===pair.length&&nodes.every((el,i)=>i===nodes.length-1||before(el,nodes[i+1]));});
+  const summary=document.getElementById(${JSON.stringify(kind==='venue'?'venue-status-summary':'festival-status-summary')}); out.status=summary?.textContent||'';
+  if(${JSON.stringify(kind)}==='venue'){
+    const type=document.getElementById('v-type'), wrap=document.getElementById('v-subtype-wrap');
+    if(type&&wrap){type.value='club';type.dispatchEvent(new Event('change'));out.clubHidden=wrap.hidden;out.clubDisplay=getComputedStyle(wrap).display;}
+  }
+  window.__layoutWarnings=[];
+  document.body.setAttribute('data-cms-form-check',JSON.stringify(out));
+},1500));
+const __oldWarn=console.warn;window.__layoutWarnings=[];console.warn=(...args)=>{if(String(args[0]||'').includes('未割当の直下要素'))window.__layoutWarnings.push(String(args[0]));__oldWarn(...args)};
+</script>`;
+}
