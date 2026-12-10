@@ -97,6 +97,7 @@
 | DESC_JA / DESC_EN | | 現DESCは英語 → DESC_ENへ移動 |
 | imagePosition | `center top` | 表示用 |
 | GALLERY | `images/venues/womb-2.webp, images/venues/womb-3.webp` | 追加写真の画像パスをカンマ区切りで最大2つ。列は追加済み（2026-12-07）。新規作成時は入力できず、既存行の編集でのみ保存する |
+| GALLERY_POSITION | `center top \| center` | GALLERY と同じ順番の表示位置を `\|` 区切りで最大2つ。キーワードまたは `0〜100%` の1〜2語のみ。不正値は空として扱い、空欄は表紙の位置へフォールバック。保存時のキーは見出しと同じ `GALLERY_POSITION`。新規作成時は入力できず、既存行の編集でのみ保存する。列記号は AJ |
 | (共通メタ §1.6) | | |
 
 ### 2.2 ARTISTS

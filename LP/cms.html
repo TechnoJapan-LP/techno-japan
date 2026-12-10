@@ -172,11 +172,19 @@ if (window.self === window.top) {
       <div class="form-group full"><label>GALLERY（追加写真・最大2枚） <span class="label-hint">メイン写真とは別名（&lt;id&gt;-2 / &lt;id&gt;-3）で保存</span></label>
         <div id="v-gallery-note" class="label-hint" style="margin-bottom:8px">新規作成では入力できません。保存したあと、編集画面で入力できます。</div>
         <input type="hidden" id="v-gallery">
+        <input type="hidden" id="v-gallery-position">
         <div class="gallery-slot" style="display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap;margin-bottom:8px">
           <div style="min-width:54px;font-family:var(--font-mono);font-size:.7rem;padding-top:8px">PHOTO 2</div>
           <div style="flex:1;min-width:220px"><input type="text" id="v-gallery-2-path" placeholder="images/venues/&lt;id&gt;-2.webp" readonly style="width:100%">
             <div class="input-row" style="margin-top:5px"><input type="url" id="v-gallery-2-url" placeholder="画像の直接URL"><button type="button" class="btn btn-sm btn-accent" data-gallery-control onclick="uploadFromUrl('v','venue-gallery-2','v-gallery-2-path','v-gallery-2-url','preview-v-gallery-2')">UPLOAD</button></div>
             <div class="img-preview" id="preview-v-gallery-2"></div>
+            <div class="gallery-position-control" style="margin-top:10px"><label>表示位置（空欄なら表紙と同じ）</label><input type="text" id="v-gallery-2-position" placeholder="center / top / 50% 25% など" oninput="syncGalleryPosition(2)">
+              <div class="img-pos-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:4px;max-width:140px;margin-top:8px">
+                <button type="button" class="img-pos-btn" data-pos="left top" onclick="setGalleryPosition(2,'left top')">↖</button><button type="button" class="img-pos-btn" data-pos="center top" onclick="setGalleryPosition(2,'center top')">↑</button><button type="button" class="img-pos-btn" data-pos="right top" onclick="setGalleryPosition(2,'right top')">↗</button>
+                <button type="button" class="img-pos-btn" data-pos="left center" onclick="setGalleryPosition(2,'left center')">←</button><button type="button" class="img-pos-btn" data-pos="center" onclick="setGalleryPosition(2,'center')">●</button><button type="button" class="img-pos-btn" data-pos="right center" onclick="setGalleryPosition(2,'right center')">→</button>
+                <button type="button" class="img-pos-btn" data-pos="left bottom" onclick="setGalleryPosition(2,'left bottom')">↙</button><button type="button" class="img-pos-btn" data-pos="center bottom" onclick="setGalleryPosition(2,'center bottom')">↓</button><button type="button" class="img-pos-btn" data-pos="right bottom" onclick="setGalleryPosition(2,'right bottom')">↘</button>
+              </div>
+            </div>
             <div class="upload-area" data-gallery-control style="margin-top:5px" onclick="this.querySelector('input').click()"><span class="icon">&#8679;</span><span>Upload Image</span><input type="file" data-gallery-control accept="image/*" onchange="uploadImage(this,'venue-gallery-2','v')"></div>
           </div><button type="button" class="btn btn-sm" data-gallery-control onclick="clearGallerySlot(2)">✕ 消す</button>
         </div>
@@ -185,6 +193,13 @@ if (window.self === window.top) {
           <div style="flex:1;min-width:220px"><input type="text" id="v-gallery-3-path" placeholder="images/venues/&lt;id&gt;-3.webp" readonly style="width:100%">
             <div class="input-row" style="margin-top:5px"><input type="url" id="v-gallery-3-url" placeholder="画像の直接URL"><button type="button" class="btn btn-sm btn-accent" data-gallery-control onclick="uploadFromUrl('v','venue-gallery-3','v-gallery-3-path','v-gallery-3-url','preview-v-gallery-3')">UPLOAD</button></div>
             <div class="img-preview" id="preview-v-gallery-3"></div>
+            <div class="gallery-position-control" style="margin-top:10px"><label>表示位置（空欄なら表紙と同じ）</label><input type="text" id="v-gallery-3-position" placeholder="center / top / 50% 25% など" oninput="syncGalleryPosition(3)">
+              <div class="img-pos-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:4px;max-width:140px;margin-top:8px">
+                <button type="button" class="img-pos-btn" data-pos="left top" onclick="setGalleryPosition(3,'left top')">↖</button><button type="button" class="img-pos-btn" data-pos="center top" onclick="setGalleryPosition(3,'center top')">↑</button><button type="button" class="img-pos-btn" data-pos="right top" onclick="setGalleryPosition(3,'right top')">↗</button>
+                <button type="button" class="img-pos-btn" data-pos="left center" onclick="setGalleryPosition(3,'left center')">←</button><button type="button" class="img-pos-btn" data-pos="center" onclick="setGalleryPosition(3,'center')">●</button><button type="button" class="img-pos-btn" data-pos="right center" onclick="setGalleryPosition(3,'right center')">→</button>
+                <button type="button" class="img-pos-btn" data-pos="left bottom" onclick="setGalleryPosition(3,'left bottom')">↙</button><button type="button" class="img-pos-btn" data-pos="center bottom" onclick="setGalleryPosition(3,'center bottom')">↓</button><button type="button" class="img-pos-btn" data-pos="right bottom" onclick="setGalleryPosition(3,'right bottom')">↘</button>
+              </div>
+            </div>
             <div class="upload-area" data-gallery-control style="margin-top:5px" onclick="this.querySelector('input').click()"><span class="icon">&#8679;</span><span>Upload Image</span><input type="file" data-gallery-control accept="image/*" onchange="uploadImage(this,'venue-gallery-3','v')"></div>
           </div><button type="button" class="btn btn-sm" data-gallery-control onclick="clearGallerySlot(3)">✕ 消す</button>
         </div>
@@ -686,6 +701,6 @@ if (window.self === window.top) {
 </div>
 
 <script type="module" src="article-shortcodes.js?v=12"></script>
-<script src="cms.js?v=253" defer></script>
+<script src="cms.js?v=254" defer></script>
 </body>
 </html>

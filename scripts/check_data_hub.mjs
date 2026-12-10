@@ -20,7 +20,7 @@ const REQUIRED = {
 };
 const EXCLUDED = {
   FESTIVALS: ['desc', 'desc_en', 'editions', 'sound'],
-  VENUES: ['gallery'],
+  VENUES: ['gallery', 'galleryPosition'],
   ARTICLES: ['body', 'body_en'],
 };
 const DATASETS = ['FESTIVALS', 'ARTISTS', 'VENUES', 'ARTICLES', 'EVENTS'];
@@ -57,7 +57,7 @@ for (const name of DATASETS) {
     expectedHub[name] = sourceRows.map((row) => Object.fromEntries(Object.entries(row).filter(([key]) => {
     if (name === 'ARTICLES') return key !== 'body' && key !== 'body_en';
     if (name === 'FESTIVALS') return key !== 'desc' && key !== 'desc_en' && key !== 'editions' && key !== 'sound';
-    if (name === 'VENUES') return !['gallery', 'hours', 'hours_en', 'charge', 'charge_en'].includes(key);
+    if (name === 'VENUES') return !['gallery', 'hours', 'hours_en', 'charge', 'charge_en', 'galleryPosition'].includes(key);
     return true;
   })));
 }
@@ -106,7 +106,7 @@ for (const [name, fields] of Object.entries(EXCLUDED)) {
   }));
 }
 if (excludedFound.length) fail(`除外項目が data-hub.js に残っています:\n${excludedFound.join('\n')}`);
-console.log('✅ 詳細専用11項目: data-hub.js に含まれていません');
+console.log('✅ 詳細専用項目: data-hub.js に含まれていません');
 
 const dataSize = fs.statSync(dataPath).size;
 const hubSize = fs.statSync(hubPath).size;

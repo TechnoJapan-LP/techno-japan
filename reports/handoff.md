@@ -18672,3 +18672,32 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 
 ### 次の担当への注意・判断待ち
 - ユーザー指定どおり、hours / hours_en / charge / charge_en のデータとCMS入力欄は残している。公開前は `bash scripts/preflight.sh` の全件成功と実ブラウザ確認を完走すること。CMS/Publish経路を変更していないため、Publishは実施しない。
+
+## 2026-12-10 / Codex / 会場追加写真ごとの表示位置（未コミット）
+
+### 実施
+- `LP/cms.html` / `LP/cms.js` に PHOTO 2・3 各欄の表示位置入力と3×3ボタンを追加。空欄は表紙位置へフォールバックし、削除・スロット詰め・プレビュー再描画・formDirtyに対応。
+- GALLERY と同じ読み込み・既存行編集保存経路に `GALLERY_POSITION` / `galleryPosition` を追加。新規作成 payload には送らず、data.js は GALLERY と同じ長さの配列を出し、全空は省略。data-hub から除外。
+- CMS生成側と `scripts/build-detail-pages.mjs` に object-position の共通サニタイズを追加。キーワードまたは0〜100%の1〜2語だけを許可し、`url(x)`・CSS混入などは空にして表紙位置へフォールバック。
+- `docs/DATA_SCHEMA.md` に GALLERY_POSITION（AJ、`|`区切り、既存行編集のみ保存）を追記。`cms.js?v=250` に更新。
+
+### コミット
+- 未コミット・未 push（ユーザー指定どおり）。git 操作、GASへの書き込み、Publish操作、`bash scripts/preflight.sh` は実行していない。
+
+### 検証
+- `node --check LP/cms.js` / `node --check scripts/build-detail-pages.mjs`: 成功。
+- `node scripts/build-detail-pages.mjs`: 成功。会場ページ38件は `updated 0`、追加写真が全行空のため生成物差分0件。
+- 成功: `check_cms_sound_gallery.mjs`（位置値の許可・不正値除去・配列長・全空省略・ハブ除外を追加検査）、`check_cms_detail_preview.mjs`、`check_image_position.mjs`、`check_data_hub.mjs`、`check_asset_versions.py`。
+- 実ブラウザ確認: 未確認。Cua のブラウザ接続が利用できず、CMSの入力→ボタン→プレビュー操作は実施できなかった。ユーザー指定どおり本番データへの書き込み・Publishも未実施。
+
+### 変更したパターン
+- VENUES の GALLERY 読み込み／編集保存／data.js生成／data-hub除外、CMSのPHOTO 2・3表示位置UIと詳細プレビュー、静的会場ページのPC・スマホ共通画像、検査スクリプト、データスキーマ。
+
+### 未確認の類似パターン
+- 確認済み・0件: GALLERY_POSITION以外の画像・フェス・アーティスト経路への列混入、GALLERY全空時のdata.js出力、会場ページ生成差分。
+- 未確認: 実ブラウザでのCMS操作、実機タッチでの会場カルーセル、実データにGALLERY_POSITIONが入った状態の本番Publish。
+
+### 次の担当への注意・判断待ち
+- CMSを変更したため、公開前に `?cb=<乱数>` で開き、実ブラウザ確認後に `Cmd+Shift+R` を案内すること。Publish経路を流す場合はユーザーのルールに従い、GASへ書き込まず読み取り確認だけで行うこと。
+
+- 追加修正: `saveEdit` の保存キーを `payload.GALLERY_POSITION`（見出しと同じ綴り）へ変更し、未知の `payload.galleryPosition` を送らない検査を追加。

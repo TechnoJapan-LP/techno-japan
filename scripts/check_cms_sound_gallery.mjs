@@ -14,6 +14,8 @@ const check = (ok, message) => { if (!ok) failures.push(message); };
 check(/id="f-sound"/.test(html), 'FESTIVALS に f-sound がない');
 check(/placeholder="Funktion-One"/.test(html), 'SOUND の例がない');
 check(/id="v-gallery"/.test(html) && /id="v-gallery-2-path"/.test(html) && /id="v-gallery-3-path"/.test(html), 'GALLERY の2枠がない');
+check(/id="v-gallery-2-position"/.test(html) && /id="v-gallery-3-position"/.test(html), 'GALLERY_POSITION の2枠がない');
+check((html.match(/表示位置（空欄なら表紙と同じ）/g) || []).length === 2, 'GALLERY_POSITION のラベルが2枠ない');
 check((html.match(/data-gallery-control/g) || []).length >= 6, 'GALLERY の操作部品が不足している');
 check(/setSoundGalleryAvailability\('festival', false\)/.test(cms), '新規フェスで SOUND を無効化していない');
 check(/setSoundGalleryAvailability\('venue', false\)/.test(cms), '新規会場で GALLERY を無効化していない');
@@ -21,12 +23,16 @@ check(/setSoundGalleryAvailability\('festival', true\)/.test(cms), '既存フェ
 check(/setSoundGalleryAvailability\('venue', true\)/.test(cms), '既存会場編集の GALLERY を有効化していない');
 check(/payload\.sound=g\('f-sound'\)/.test(cms), '既存フェス編集の SOUND payload がない');
 check(/payload\.gallery=g\('v-gallery'\)/.test(cms), '既存会場編集の GALLERY payload がない');
+check(/payload\.GALLERY_POSITION=g\('v-gallery-position'\)/.test(cms), '既存会場編集の GALLERY_POSITION payload がない');
+check(!/payload\.galleryPosition\s*=/.test(cms), '既存会場編集が未知の galleryPosition キーを送っている');
+check(/setGalleryValue\(row\.gallery.*row\.galleryPosition/.test(cms), '編集読み込みで GALLERY_POSITION を対応付けていない');
 check(/'sound','gallery'/.test(cms), 'SHEET_FIELD_NAMES に SOUND/GALLERY がない');
 check(/get_sheet.*latest|最新の行を取得/s.test(cms), '一括保存の直前再取得がない');
 const addStart = cms.indexOf('function submitToSheet');
 const addEnd = cms.indexOf('\nfunction ', addStart + 10);
 const addBlock = cms.slice(addStart, addEnd);
 check(!/sound\s*:\s*g\('f-sound'\)|gallery\s*:\s*g\('v-gallery'\)/.test(addBlock), '新規作成 payload に SOUND/GALLERY が入っている');
+check(!/galleryPosition\s*:\s*g\('v-gallery-position'\)/.test(addBlock), '新規作成 payload に GALLERY_POSITION が入っている');
 
 const el = () => ({ value:'', disabled:false, style:{}, addEventListener(){}, querySelectorAll:()=>[],
   classList:{add(){},remove(){},toggle(){},contains(){return false;}} });
@@ -46,7 +52,13 @@ const ctx = {
 };
 ctx.window = ctx; ctx.globalThis = ctx;
 vm.createContext(ctx);
-vm.runInContext(`${cms}\n;globalThis.__T={buildFestivalsJs,buildVenuesJs,buildHubDataJs,bulkSaveRow,imageUploadTarget,uploadFromUrlBody,assertImageUploadPath};`, ctx, {filename:'cms.js'});
+vm.runInContext(`${cms}\n;globalThis.__T={buildFestivalsJs,buildVenuesJs,buildHubDataJs,bulkSaveRow,imageUploadTarget,uploadFromUrlBody,assertImageUploadPath,cmsSafeObjectPosition};`, ctx, {filename:'cms.js'});
+
+check(ctx.__T.cmsSafeObjectPosition('center top') === 'center top', '安全な object-position を受理しない');
+check(ctx.__T.cmsSafeObjectPosition('0% 100%') === '0% 100%', '0〜100% の object-position を受理しない');
+for (const value of ['url(x)', ';color:red', '101%', 'center top left']) {
+  check(ctx.__T.cmsSafeObjectPosition(value) === '', `不正な object-position ${value} を落としていない`);
+}
 
 const galleryTarget = (slot, ext = 'webp') => ctx.__T.imageUploadTarget('venue-gallery-'+slot, 'womb', ext);
 [2, 3].forEach(slot => {
@@ -92,11 +104,14 @@ const festivalEmpty = ctx.__T.buildFestivalsJs([{id:'f2',name:'F2',status:'publi
 check(/sound: "Funktion-One"/.test(festival), 'buildFestivalsJs が SOUND を出さない');
 check(!/sound:/.test(festivalEmpty), '空の SOUND を出している');
 
-const venue = ctx.__T.buildVenuesJs([{id:'v1',name:'V1',status:'published',image:'images/venues/v1.jpg',gallery:'images/venues/v1-2.jpg, images/venues/v1-3.png, images/venues/v1-4.jpg'}]);
+const venue = ctx.__T.buildVenuesJs([{id:'v1',name:'V1',status:'published',image:'images/venues/v1.jpg',gallery:'images/venues/v1-2.jpg, images/venues/v1-3.png, images/venues/v1-4.jpg',galleryPosition:'center top | url(x) | right'}]);
 check(/gallery: \["images\/venues\/v1-2\.webp", "images\/venues\/v1-3\.webp"\]/.test(venue), 'GALLERY が webp 配列・最大2で出ない');
 check(!venue.includes('v1-4.webp'), 'GALLERY が3枚以上出ている');
+check(/galleryPosition: \["center top",""\]/.test(venue), 'GALLERY_POSITION が GALLERY と同じ長さで不正値を空にして出ない');
+const emptyPositionVenue = ctx.__T.buildVenuesJs([{id:'v2',name:'V2',status:'published',gallery:'images/venues/v2-2.jpg',galleryPosition:'url(x)'}]);
+check(!emptyPositionVenue.includes('galleryPosition'), 'GALLERY_POSITION が全部空なのに出ている');
 const hub = ctx.__T.buildHubDataJs({FESTIVALS:[{id:'f1',name:'F1',sound:'Funktion-One'}],VENUES:[{id:'v1',name:'V1',gallery:['images/venues/v1-2.webp']}],ARTISTS:[],EVENTS:[],ARTICLES:[]});
-check(!/sound:|gallery:/.test(hub), 'data-hub.js に SOUND/GALLERY が残る');
+check(!/sound:|gallery:|galleryPosition:/.test(hub), 'data-hub.js に SOUND/GALLERY が残る');
 
 const sent = [];
 let latestRows = [{

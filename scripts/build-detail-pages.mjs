@@ -444,7 +444,13 @@ function dimensionAttrs(source) {
 
    同じ式を3箇所に書くと必ず片方だけ古くなるので、ここに1本化する。 */
 function imagePositionStyle(item) {
-  return ` style="object-position:${esc(String(item && item.imagePosition || 'center').trim() || 'center')}"`;
+  return ` style="object-position:${esc(safeObjectPosition(item && item.imagePosition) || 'center')}"`;
+}
+function safeObjectPosition(value) {
+  const tokens = String(value || '').trim().toLowerCase().split(/\s+/).filter(Boolean);
+  if (!tokens.length || tokens.length > 2) return '';
+  const keywords = new Set(['left', 'center', 'right', 'top', 'bottom']);
+  return tokens.every((token) => keywords.has(token) || (/^\d+(?:\.\d+)?%$/.test(token) && Number.parseFloat(token) <= 100)) ? tokens.join(' ') : '';
 }
 /* カード用の縮小版画像を使う。
 
@@ -3395,6 +3401,9 @@ function venueGallerySources(value) {
   return (Array.isArray(value) ? value : String(value || '').split(','))
     .map((item) => String(item || '').trim()).filter(Boolean).slice(0, 2);
 }
+function venueGalleryPositions(value) {
+  return (Array.isArray(value) ? value : String(value || '').split('|')).map((item) => safeObjectPosition(item));
+}
 
 const VENUE_EVENTS_SCRIPT = `
 <script>
@@ -3739,22 +3748,24 @@ function venuePage(v, lang = 'ja', allFestivals = [], editionsByFestival = new M
       .some((value) => stripTags(value || '').toLocaleLowerCase().includes(venueNameForMatch));
   }, 3, { includeNews: true });
   const gallery = venueGallerySources(v.gallery || v.GALLERY);
-  const galleryImage = (source, sizes, loading = 'lazy') => {
+  const galleryPositions = venueGalleryPositions(v.galleryPosition || v.GALLERY_POSITION);
+  const coverPosition = safeObjectPosition(v.imagePosition) || 'center';
+  const galleryImage = (source, sizes, loading = 'lazy', position = coverPosition) => {
     const sourcePath = String(source || '').trim().replace(/^\/+/, '');
     const src = /^https?:/i.test(sourcePath) ? sourcePath : `/${sourcePath}`;
     const srcset = loading === 'high' ? heroSrcsetAttr(source, sizes) : largeSrcsetAttr(source, sizes);
-    return `<img ${dimensionAttrs(sourcePath)} src="${esc(src)}"${srcset} alt="${esc(name)}" ${loading === 'high' ? 'fetchpriority="high"' : `loading="${loading}"`} decoding="async"${imagePositionStyle(v)}>`;
+    return `<img ${dimensionAttrs(sourcePath)} src="${esc(src)}"${srcset} alt="${esc(name)}" ${loading === 'high' ? 'fetchpriority="high"' : `loading="${loading}"`} decoding="async" style="object-position:${esc(safeObjectPosition(position) || coverPosition)}">`;
   };
-  const slides = [v.image, ...gallery].filter(Boolean);
+  const slides = [{source:v.image, position:coverPosition}, ...gallery.map((source, index) => ({source, position:safeObjectPosition(galleryPositions[index]) || coverPosition}))].filter((slide) => slide.source);
   const mainSizes = '(max-width: 900px) calc(100vw - 32px), calc((min(100vw, 1360px) - 80px - 132px) * 2 / 3 + 84px)';
   const smallSizes = '(max-width: 900px) calc(100vw - 32px), calc((min(100vw, 1360px) - 80px - 132px) / 3 + 36px)';
   const galleryLabel = lang === 'en' ? `${esc(name)} photos` : `${esc(name)} の写真`;
   const galleryHtml = slides.length >= 2
     ? `<div class="venue-gallery venue-gallery-spread${slides.length === 2 ? ' venue-gallery-pair' : ''}" aria-label="${galleryLabel}" tabindex="0">
-        <div class="venue-gallery-main img">${galleryImage(slides[0], mainSizes, 'high')}</div>
-        ${slides.slice(1).map((source) => `<div class="venue-gallery-small img">${galleryImage(source, smallSizes)}</div>`).join('')}
+        <div class="venue-gallery-main img">${galleryImage(slides[0].source, mainSizes, 'high', slides[0].position)}</div>
+        ${slides.slice(1).map((slide) => `<div class="venue-gallery-small img">${galleryImage(slide.source, smallSizes, 'lazy', slide.position)}</div>`).join('')}
       </div><div class="venue-gallery-dots" aria-hidden="true">${slides.map((_, index) => `<span${index === 0 ? ' class="on"' : ''}></span>`).join('')}</div>`
-    : `<div class="venue-gallery venue-gallery-single img">${slides[0] ? galleryImage(slides[0], '(max-width: 900px) calc(100vw - 32px), calc(min(100vw, 1360px) - 80px)', 'high') : ''}</div>`;
+    : `<div class="venue-gallery venue-gallery-single img">${slides[0] ? galleryImage(slides[0].source, '(max-width: 900px) calc(100vw - 32px), calc(min(100vw, 1360px) - 80px)', 'high', slides[0].position) : ''}</div>`;
   const buttonLink = (label, url) => url
     ? `<a class="btn2" href="${esc(safeUrl(url))}" target="_blank" rel="noopener">${label} ↗</a>`
     : '';

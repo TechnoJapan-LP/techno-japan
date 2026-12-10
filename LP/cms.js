@@ -833,13 +833,14 @@ function renderVenueTemplatePreview_(){
   const city=cmsPlaceJa_(cityRaw), areaLabel=areaRaw&&areaRaw.toLowerCase()!==cityRaw.toLowerCase()?cmsPlaceJa_(areaRaw):'';
   const areaCity=[areaLabel,city].filter(Boolean).join(' · ')||'—';
   const type=cmsVenueTypeLabel_(detailPreviewValue_('v-type')), genres=detailPreviewGenreValues_('v-genre').join(' / ');
-  const galleryPaths=getGalleryPaths(), galleryImages=[2,3].map((slot,index)=>resolveImgSrc(galleryPaths[index]||'',detailPreviewValue_(`v-gallery-${slot}-url`),document.querySelector(`#preview-v-gallery-${slot} img`))).filter(Boolean);
-  const position=detailPreviewValue_('v-imagePosition')||'center';
-  const img=(src,loading='lazy',priority=false)=>src?`<img src="${esc(src)}" alt="${esc(name)}"${priority?' fetchpriority="high"':''}${loading==='lazy'?' loading="lazy"':''} decoding="async" style="object-position:${esc(position)}">`:'';
-  const slides=[image,...galleryImages].filter(Boolean);
+  const galleryPaths=getGalleryPaths(), galleryPositions=getGalleryPositions();
+  const position=cmsSafeObjectPosition(detailPreviewValue_('v-imagePosition'))||'center';
+  const galleryImages=[2,3].map((slot,index)=>({src:resolveImgSrc(galleryPaths[index]||'',detailPreviewValue_(`v-gallery-${slot}-url`),document.querySelector(`#preview-v-gallery-${slot} img`)),position:cmsSafeObjectPosition(galleryPositions[index])||position})).filter(entry=>entry.src);
+  const img=(src,loading='lazy',priority=false,imgPosition=position)=>src?`<img src="${esc(src)}" alt="${esc(name)}"${priority?' fetchpriority="high"':''}${loading==='lazy'?' loading="lazy"':''} decoding="async" style="object-position:${esc(imgPosition)}">`:'';
+  const slides=[{src:image,position},...galleryImages].filter(entry=>entry.src);
   const galleryHtml=slides.length>=2
-    ? `<div class="venue-gallery venue-gallery-spread${slides.length===2?' venue-gallery-pair':''}" aria-label="${esc(name)} の写真" tabindex="0"><div class="venue-gallery-main img">${img(slides[0],'high',true)}</div>${slides.slice(1).map(src=>`<div class="venue-gallery-small img">${img(src)}</div>`).join('')}</div>`
-    : `<div class="venue-gallery venue-gallery-single img">${slides[0]?img(slides[0],'high',true):''}</div>`;
+    ? `<div class="venue-gallery venue-gallery-spread${slides.length===2?' venue-gallery-pair':''}" aria-label="${esc(name)} の写真" tabindex="0"><div class="venue-gallery-main img">${img(slides[0].src,'high',true,slides[0].position)}</div>${slides.slice(1).map(entry=>`<div class="venue-gallery-small img">${img(entry.src,'lazy',false,entry.position)}</div>`).join('')}</div>`
+    : `<div class="venue-gallery venue-gallery-single img">${slides[0]?img(slides[0].src,'high',true,slides[0].position):''}</div>`;
   const dotsHtml=`<div class="venue-gallery-dots" aria-hidden="true">${slides.map((_,i)=>`<span${i===0?' class="on"':''}></span>`).join('')}</div>`;
   page.querySelectorAll('.venue-gallery-dots').forEach(el=>el.remove());
   const gallery=page.querySelector('.venue-gallery');
@@ -1157,26 +1158,49 @@ function parseGalleryValue(value){
   if(Array.isArray(value)) return value.map(v=>String(v||'').trim()).filter(Boolean).slice(0,2);
   return String(value||'').split(',').map(v=>v.trim()).filter(Boolean).slice(0,2);
 }
-function getGalleryPaths(){
-  return GALLERY_SLOTS.map(slot=>String(document.getElementById('v-gallery-'+slot+'-path')?.value||'').trim()).filter(Boolean).slice(0,2);
+function cmsSafeObjectPosition(value){
+  const tokens=String(value||'').trim().toLowerCase().split(/\s+/).filter(Boolean);
+  if(!tokens.length || tokens.length>2) return '';
+  const keywords=new Set(['left','center','right','top','bottom']);
+  return tokens.every(token=>keywords.has(token)||(/^\d+(?:\.\d+)?%$/.test(token)&&Number.parseFloat(token)<=100))?tokens.join(' '):'';
 }
+function parseGalleryPositionValue(value){ return (Array.isArray(value)?value:String(value||'').split('|')).map(v=>cmsSafeObjectPosition(v)); }
+function getGalleryEntries(){
+  return GALLERY_SLOTS.map(slot=>({path:String(document.getElementById('v-gallery-'+slot+'-path')?.value||'').trim(),position:cmsSafeObjectPosition(document.getElementById('v-gallery-'+slot+'-position')?.value||'')})).filter(entry=>entry.path).slice(0,2);
+}
+function getGalleryPaths(){
+  return getGalleryEntries().map(entry=>entry.path);
+}
+function getGalleryPositions(){ return getGalleryEntries().map(entry=>entry.position); }
+function syncGalleryPosition(slot){
+  const input=document.getElementById('v-gallery-'+slot+'-position'), value=cmsSafeObjectPosition(input?.value||'');
+  syncGalleryPositionPreview_(slot,document.getElementById('v-imagePosition')?.value||'center');
+  syncGalleryValue(); refreshDetailPreviewSafely_();
+}
+function setGalleryPosition(slot,value){ const input=document.getElementById('v-gallery-'+slot+'-position'); if(input) input.value=cmsSafeObjectPosition(value); markFormDirty(); syncGalleryPosition(slot); }
 function syncGalleryValue(){
   const hidden=document.getElementById('v-gallery');
   if(hidden) hidden.value=getGalleryPaths().join(', ');
+  const positionHidden=document.getElementById('v-gallery-position');
+  if(positionHidden) positionHidden.value=getGalleryPositions().join(' | ');
 }
-function setGalleryValue(value){
+function setGalleryValue(value,positionValue=''){
   const paths=parseGalleryValue(value);
+  const positions=parseGalleryPositionValue(positionValue);
   GALLERY_SLOTS.forEach((slot,index)=>{
     const path=paths[index]||'';
     const pathEl=document.getElementById('v-gallery-'+slot+'-path');
     if(pathEl) pathEl.value=path;
     const urlEl=document.getElementById('v-gallery-'+slot+'-url');
     if(urlEl) urlEl.value='';
+    const positionEl=document.getElementById('v-gallery-'+slot+'-position');
+    if(positionEl) positionEl.value=paths[index]?positions[index]||'':'';
     const previewId='preview-v-gallery-'+slot;
     const preview=document.getElementById(previewId);
     if(preview){preview.style.display='none';preview.innerHTML='';}
     if(path) showCurrentImage(previewId,path,'clearGallerySlot('+slot+')');
   });
+  GALLERY_SLOTS.forEach(slot=>syncGalleryPosition(slot));
   syncGalleryValue();
 }
 function clearGallerySlot(slot){
@@ -1186,12 +1210,15 @@ function clearGallerySlot(slot){
   if(pathEl) pathEl.value='';
   const urlEl=document.getElementById('v-gallery-'+slot+'-url');
   if(urlEl) urlEl.value='';
+  const positionEl=document.getElementById('v-gallery-'+slot+'-position');
+  if(positionEl) positionEl.value='';
   const preview=document.getElementById('preview-v-gallery-'+slot);
   if(preview){preview.style.display='none';preview.innerHTML='';}
   const files=document.querySelectorAll('#form-venue .gallery-slot input[type=file]');
   const file=files[slot-2];
   if(file) file.value='';
   syncGalleryValue();
+  syncGalleryPosition(slot);
   toast('追加写真をクリアしました（保存で反映）','info');
 }
 /* 画面上の venue-gallery-2/3 と、GASへ送る契約を分離する。
@@ -3889,6 +3916,15 @@ function syncImagePos(prefix){
   } else if (prev) {
     prev.style.display = 'none';
   }
+  if(prefix==='v') GALLERY_SLOTS.forEach(slot=>syncGalleryPositionPreview_(slot,val));
+  refreshDetailPreviewSafely_();
+}
+function syncGalleryPositionPreview_(slot, coverPosition){
+  const input=document.getElementById('v-gallery-'+slot+'-position');
+  const value=cmsSafeObjectPosition(input?.value||'');
+  input?.parentElement?.querySelectorAll('.img-pos-btn').forEach(button=>button.classList.toggle('active',button.dataset.pos===value));
+  const preview=document.querySelector(`#preview-v-gallery-${slot} img`);
+  if(preview) preview.style.objectPosition=value||cmsSafeObjectPosition(coverPosition)||'center';
 }
 /* 「👁 Preview」の hero に Image Position を効かせる。
 
@@ -6138,7 +6174,7 @@ const SHEET_FIELD_NAMES = [
   'metaDescription','publishAt','ogImage','editorNotes','authorId',
   // FESTIVALS / VENUES / ARTISTS
   'name_en','desc_en','bio_en','location_ja','name_ja','ticketUrl','venueId','venueIds','instagramUrl',
-  'subtype','hours','hours_en','charge','charge_en','features','name_kana','access','access_en','address_en','sound','gallery','metaDescription_en',
+  'subtype','hours','hours_en','charge','charge_en','features','name_kana','access','access_en','address_en','sound','gallery','metaDescription_en','galleryPosition','GALLERY_POSITION',
   // EDITIONS / LINEUPS（camelCase 消費箇所向け）
   'editionId','festivalId','artistId','actLabel','setType',
   /* EDITIONS / LINEUPS の**大文字名**。ここに無かったことが LINEUPS 増殖
@@ -6557,7 +6593,7 @@ function editRow(section, rowNum){
     setVal('v-url',row.url); setVal('v-address',row.address); setVal('v-address_en',row.address_en);
     setVal('v-lat',row.lat); setVal('v-lng',row.lng); setVal('v-metaDescription_en',row.metaDescription_en);
     setVal('v-instagram',row.instagram); setVal('v-desc',row.desc);
-    setGalleryValue(row.gallery ?? row.GALLERY ?? '');
+    setGalleryValue(row.gallery ?? row.GALLERY ?? '', row.galleryPosition ?? row.GALLERY_POSITION ?? '');
     setSoundGalleryAvailability('venue', true);
     setVal('v-imagePosition',row.imagePosition || '');
     setSelectedGenres('v-genre',parseGenreValues(row.genre));
@@ -6565,6 +6601,7 @@ function editRow(section, rowNum){
     updateVenueSubtypeVisibility();
     updateLocationMap('v');
     syncImagePos('v');
+    GALLERY_SLOTS.forEach(slot=>syncGalleryPosition(slot));
     if(row.image) showCurrentImage('preview-v-image',row.image,"clearImageField('v',{section:'venue'})");
   }
   else if(section==='festival'){
@@ -6983,10 +7020,11 @@ function saveEdit(section){
 
   if(section==='venue'){
     Object.assign(payload,{id:g('v-id'),name:g('v-name'),city:g('v-city'),area:g('v-area'),
-      type:g('v-type'),subtype:g('v-subtype'),hours:g('v-hours'),hours_en:g('v-hours_en'),name_kana:g('v-name_kana'),access:g('v-access'),access_en:g('v-access_en'),charge:g('v-charge'),charge_en:g('v-charge_en'),features:getSelectedFeatures('v-features').join('; '),image:g('v-image'),imagePosition:g('v-imagePosition'),genre:getSelectedGenres('v-genre').join(', '),
+      type:g('v-type'),subtype:g('v-subtype'),hours:g('v-hours'),hours_en:g('v-hours_en'),name_kana:g('v-name_kana'),access:g('v-access'),access_en:g('v-access_en'),charge:g('v-charge'),charge_en:g('v-charge_en'),features:getSelectedFeatures('v-features').join('; '),image:g('v-image'),imagePosition:cmsSafeObjectPosition(g('v-imagePosition')),genre:getSelectedGenres('v-genre').join(', '),
       capacity:g('v-capacity'),address:g('v-address'),address_en:g('v-address_en'),lat:g('v-lat'),lng:g('v-lng'),
       url:g('v-url'),instagram:g('v-instagram'),desc:g('v-desc'),metaDescription:g('v-metaDescription'),metaDescription_en:g('v-metaDescription_en')});
     payload.gallery=g('v-gallery');
+    payload.GALLERY_POSITION=g('v-gallery-position');
   }
   else if(section==='festival'){
     const ds=g('f-dateStart'),de=g('f-dateEnd');
@@ -8982,7 +9020,7 @@ function buildHubDataJs(d){
   });
   const lite = Object.assign({}, d, {
     FESTIVALS: omit(d.FESTIVALS, ['desc', 'desc_en', 'editions', 'sound']),
-    VENUES: omit(d.VENUES, ['gallery','hours','hours_en','charge','charge_en']),
+    VENUES: omit(d.VENUES, ['gallery','hours','hours_en','charge','charge_en','galleryPosition']),
     ARTICLES: omit((d.ARTICLES || []).filter((article) => isArticleLiveCms(article)), ['body', 'body_en']),
   });
   const hubHeader = `/* ==========================================================
@@ -9565,7 +9603,7 @@ function buildArtistsJs(rows){
     if(r.country) l.push('    country: "'+q(r.country)+'",');
     if(r.genre) l.push('    genre: "'+q(r.genre)+'",');
     if(r.image) l.push('    image: "'+q(webp(r.image))+'",');
-    if(r.imagePosition) l.push('    imagePosition: "'+q(r.imagePosition)+'",');
+    if(cmsSafeObjectPosition(r.imagePosition)) l.push('    imagePosition: "'+q(cmsSafeObjectPosition(r.imagePosition))+'",');
     if(r.bio) l.push('    bio: "'+q(r.bio)+'",');
     if(r.bio_en) l.push('    bio_en: "'+q(r.bio_en)+'",');
     if(r.name_en) l.push('    name_en: "'+q(r.name_en)+'",');
@@ -9630,7 +9668,7 @@ function buildFestivalsJs(rows){
     const lat=parseFloat(r.lat); if(!isNaN(lat)) l.push('    lat: '+lat+',');
     const lng=parseFloat(r.lng); if(!isNaN(lng)) l.push('    lng: '+lng+',');
     if(r.image) l.push('    image: "'+q(webp(r.image))+'",');
-    if(r.imagePosition) l.push('    imagePosition: "'+q(r.imagePosition)+'",');
+    if(cmsSafeObjectPosition(r.imagePosition)) l.push('    imagePosition: "'+q(cmsSafeObjectPosition(r.imagePosition))+'",');
     if(r.flyer) l.push('    flyer: "'+q(webp(r.flyer))+'",');
     if(r.heroGradient) l.push('    heroGradient: "'+q(r.heroGradient)+'",');
     if(r.genre){
@@ -9681,9 +9719,11 @@ function buildVenuesJs(rows){
     if(r.access) l.push('    access: "'+q(r.access)+'",');
     if(r.access_en) l.push('    access_en: "'+q(r.access_en)+'",');
     if(r.image) l.push('    image: "'+q(webp(r.image))+'",');
-    if(r.imagePosition) l.push('    imagePosition: "'+q(r.imagePosition)+'",');
+    if(cmsSafeObjectPosition(r.imagePosition)) l.push('    imagePosition: "'+q(cmsSafeObjectPosition(r.imagePosition))+'",');
     const gallery = parseGalleryValue(r.gallery ?? r.GALLERY).map(webp).slice(0,2);
     if(gallery.length) l.push('    gallery: ['+gallery.map(path=>`"${q(path)}"`).join(', ')+'],');
+    const galleryPosition = gallery.map((_,index)=>cmsSafeObjectPosition(parseGalleryPositionValue(r.galleryPosition ?? r.GALLERY_POSITION)[index]||''));
+    if(galleryPosition.some(Boolean)) l.push('    galleryPosition: '+JSON.stringify(galleryPosition)+',');
     if(r.genre){
       const arr=String(r.genre).split(/[,·]/).map(s=>'"'+q(s.trim())+'"').filter(s=>s!=='""');
       if(arr.length) l.push('    genre: ['+arr.join(', ')+'],');
@@ -9789,7 +9829,7 @@ function downloadFile(filename,content){
    GENERATE CODE — VENUE
    ============================================================== */
 function submitVenue(){
-  const d={id:g('v-id'),name:g('v-name'),city:g('v-city'),area:g('v-area'),type:g('v-type'),subtype:g('v-subtype'),name_kana:g('v-name_kana'),access:g('v-access'),access_en:g('v-access_en'),hours:g('v-hours'),hours_en:g('v-hours_en'),charge:g('v-charge'),charge_en:g('v-charge_en'),features:getSelectedFeatures('v-features'),image:g('v-image'),imagePosition:g('v-imagePosition'),gallery:getGalleryPaths(),genre:getSelectedGenres('v-genre'),capacity:g('v-capacity'),address:g('v-address'),address_en:g('v-address_en'),lat:g('v-lat'),lng:g('v-lng'),url:g('v-url'),instagram:g('v-instagram'),desc:g('v-desc'),metaDescription:g('v-metaDescription'),metaDescription_en:g('v-metaDescription_en')};
+  const d={id:g('v-id'),name:g('v-name'),city:g('v-city'),area:g('v-area'),type:g('v-type'),subtype:g('v-subtype'),name_kana:g('v-name_kana'),access:g('v-access'),access_en:g('v-access_en'),hours:g('v-hours'),hours_en:g('v-hours_en'),charge:g('v-charge'),charge_en:g('v-charge_en'),features:getSelectedFeatures('v-features'),image:g('v-image'),imagePosition:g('v-imagePosition'),gallery:getGalleryPaths(),galleryPosition:getGalleryPositions(),genre:getSelectedGenres('v-genre'),capacity:g('v-capacity'),address:g('v-address'),address_en:g('v-address_en'),lat:g('v-lat'),lng:g('v-lng'),url:g('v-url'),instagram:g('v-instagram'),desc:g('v-desc'),metaDescription:g('v-metaDescription'),metaDescription_en:g('v-metaDescription_en')};
   if(!d.id||!d.name)return toast('ID and Name required','error');
   const genreStr=d.genre.map(g=>`"${g}"`).join(', ');
   const lines=[`  {`,`    id: "${d.id}",`,`    name: "${d.name}",`,`    city: "${d.city}",`,`    area: "${d.area}",`,`    type: "${d.type}",`,`    image: "${d.image}",`];
@@ -9805,6 +9845,7 @@ function submitVenue(){
   if(d.charge_en)lines.push(`    charge_en: "${d.charge_en}",`);
   if(d.features.length)lines.push(`    features: ${JSON.stringify(d.features)},`);
   if(d.gallery.length)lines.push(`    gallery: ${JSON.stringify(d.gallery.map(webp))},`);
+  if(d.galleryPosition.some(Boolean))lines.push(`    galleryPosition: ${JSON.stringify(d.galleryPosition.map(cmsSafeObjectPosition))},`);
   if(d.address)lines.push(`    address: "${d.address}",`);
   if(d.address_en)lines.push(`    address_en: "${d.address_en}",`);
   if(d.lat)lines.push(`    lat: ${d.lat},`);if(d.lng)lines.push(`    lng: ${d.lng},`);
@@ -9932,7 +9973,7 @@ function copyOutput(section){navigator.clipboard.writeText(document.getElementBy
    ============================================================== */
 function resetForm(section){
   const fields={
-    venue:['v-id','v-name','v-city','v-area','v-subtype','v-name_kana','v-access','v-access_en','v-hours','v-hours_en','v-charge','v-charge_en','v-image','v-imagePosition','v-gallery','v-gallery-2-path','v-gallery-3-path','v-capacity','v-address','v-address_en','v-lat','v-lng','v-url','v-instagram','v-desc','v-imageUrl','v-gallery-2-url','v-gallery-3-url'],
+    venue:['v-id','v-name','v-city','v-area','v-subtype','v-name_kana','v-access','v-access_en','v-hours','v-hours_en','v-charge','v-charge_en','v-image','v-imagePosition','v-gallery','v-gallery-position','v-gallery-2-path','v-gallery-3-path','v-gallery-2-position','v-gallery-3-position','v-capacity','v-address','v-address_en','v-lat','v-lng','v-url','v-instagram','v-desc','v-imageUrl','v-gallery-2-url','v-gallery-3-url'],
     festival:['f-id','f-name','f-name_ja','f-city','f-sound','f-location','f-location_ja','f-url','f-ticketUrl','f-instagram','f-address','f-lat','f-lng','f-dateStart','f-dateEnd','f-image','f-imagePosition','f-flyer','f-heroGradient','f-desc','f-imageUrl','f-flyerUrl'],
     artist:['a-id','a-name','a-city','a-country','a-genre','a-image','a-imagePosition','a-bio','a-venueIds','a-instagram','a-soundcloud','a-bandcamp','a-website','a-imageUrl'],
     event:['e-name','e-date','e-venue','e-city','e-time','e-desc','e-link'],
