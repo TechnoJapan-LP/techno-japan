@@ -1,32 +1,32 @@
 {
-  "generatedAt": "2026-12-09T03:50:01.710Z",
+  "generatedAt": "2026-12-10T07:44:07.131Z",
   "propertyId": "535755449",
   "periods": {
     "current": {
-      "startDate": "2026-11-12",
-      "endDate": "2026-12-09",
+      "startDate": "2026-11-13",
+      "endDate": "2026-12-10",
       "label": "直近28日"
     },
     "previous": {
-      "startDate": "2026-10-15",
-      "endDate": "2026-11-11",
+      "startDate": "2026-10-16",
+      "endDate": "2026-11-12",
       "label": "前の28日"
     }
   },
   "current": {
-    "sessions": 122,
-    "totalUsers": 119,
-    "share": 0.04789948959560267,
+    "sessions": 123,
+    "totalUsers": 120,
+    "share": 0.049717057396928055,
     "bySource": [
       {
         "source": "chatgpt.com",
-        "sessions": 113,
-        "totalUsers": 110
+        "sessions": 115,
+        "totalUsers": 112
       },
       {
         "source": "gemini.google.com",
-        "sessions": 9,
-        "totalUsers": 9
+        "sessions": 8,
+        "totalUsers": 8
       }
     ],
     "topLandingPages": [
@@ -81,7 +81,7 @@
         "totalUsers": 3
       },
       {
-        "landingPage": "/en/articles/intergalactic-2026-info.html",
+        "landingPage": "/en/artists/eve.html",
         "sessions": 3,
         "totalUsers": 3
       },
@@ -116,6 +116,11 @@
         "totalUsers": 2
       },
       {
+        "landingPage": "/en/articles/intergalactic-2026-info.html",
+        "sessions": 2,
+        "totalUsers": 2
+      },
+      {
         "landingPage": "/en/articles/rebirth-2026-info.html",
         "sessions": 2,
         "totalUsers": 2
@@ -124,15 +129,10 @@
         "landingPage": "/en/articles/sawagi-festival-2026-info.html",
         "sessions": 2,
         "totalUsers": 2
-      },
-      {
-        "landingPage": "/en/articles/transcendence-2025-report.html",
-        "sessions": 2,
-        "totalUsers": 2
       }
     ],
-    "allSessions": 2547,
-    "allTotalUsers": 1944
+    "allSessions": 2474,
+    "allTotalUsers": 1885
   },
   "previous": {
     "sessions": 0,
@@ -217,11 +217,6 @@
         "totalUsers": 0
       },
       {
-        "landingPage": "/artists/powder.html",
-        "sessions": 0,
-        "totalUsers": 0
-      },
-      {
         "landingPage": "/en/",
         "sessions": 0,
         "totalUsers": 0
@@ -248,6 +243,11 @@
       },
       {
         "landingPage": "/en/articles/forest-sound-camp-info.html",
+        "sessions": 0,
+        "totalUsers": 0
+      },
+      {
+        "landingPage": "/en/articles/intergalactic-2026-info.html",
         "sessions": 0,
         "totalUsers": 0
       }

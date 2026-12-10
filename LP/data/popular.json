@@ -1,27 +1,27 @@
 {
-  "generatedAt": "2026-12-09T03:49:58.681Z",
+  "generatedAt": "2026-12-10T07:44:05.306Z",
   "days": 30,
   "source": "ga4",
   "items": [
     {
       "id": "japan-festival-2026-october",
-      "views": 203
+      "views": 196
     },
     {
       "id": "japan-festival-2026-november",
-      "views": 97
+      "views": 93
     },
     {
       "id": "dei-fest-2026-info",
-      "views": 88
+      "views": 90
     },
     {
       "id": "mutek-jp-2026-info",
-      "views": 84
+      "views": 83
     },
     {
       "id": "resonance-2026-info",
-      "views": 62
+      "views": 64
     },
     {
       "id": "rdc-2027-lineup",
@@ -33,35 +33,35 @@
     },
     {
       "id": "rural-2027-lineup",
-      "views": 47
+      "views": 48
     },
     {
       "id": "denki-bodhisattva-2026-info",
-      "views": 42
+      "views": 41
     },
     {
       "id": "topia-2026-info",
       "views": 30
     },
     {
+      "id": "nippachi-2026-info",
+      "views": 29
+    },
+    {
       "id": "asia-music-event-2026-news",
       "views": 28
     },
     {
-      "id": "nippachi-2026-info",
+      "id": "asia-festival-2026-second",
       "views": 25
     },
     {
-      "id": "asia-festival-2026-second",
-      "views": 24
-    },
-    {
       "id": "feature-yuta",
-      "views": 23
+      "views": 25
     },
     {
       "id": "otsukimi-2026-info",
-      "views": 18
+      "views": 20
     },
     {
       "id": "forest-sound-camp-info",
@@ -73,11 +73,15 @@
     },
     {
       "id": "snow-mashine-2027-info",
-      "views": 13
+      "views": 14
     },
     {
       "id": "intergalactic-2026-info",
       "views": 12
+    },
+    {
+      "id": "the-vault-denki-bodhisattva-2026-info",
+      "views": 10
     },
     {
       "id": "treak-2026-info",
@@ -89,18 +93,18 @@
     },
     {
       "id": "odyssey-2026-info",
-      "views": 6
+      "views": 7
     },
     {
-      "id": "the-vault-denki-bodhisattva-2026-info",
-      "views": 6
+      "id": "loa-lost-paradise-2026-info",
+      "views": 5
     },
     {
       "id": "rebirth-2026-info",
       "views": 5
     },
     {
-      "id": "loa-lost-paradise-2026-info",
+      "id": "bondisco-2026-info",
       "views": 4
     },
     {
@@ -114,10 +118,6 @@
     {
       "id": "synapse-2026-info",
       "views": 3
-    },
-    {
-      "id": "bondisco-2026-info",
-      "views": 2
     },
     {
       "id": "post-20251120",
