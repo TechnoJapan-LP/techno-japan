@@ -3515,7 +3515,7 @@ function venueIntroHasCapacity(text, lang) {
     : /(?:キャパ|収容|\d[\d,]*\s*(?:人|名|席))/.test(text);
 }
 
-function venueGeneratedDescription({ intro, access, hours, lang, fallback, max }) {
+function venueGeneratedDescription({ intro, access, lang, fallback, max }) {
   // Keep source wording intact. Only trim the field boundary and add a
   // sentence boundary when a source field omitted terminal punctuation.
   const normalize = (text) => String(text || '').trim();
@@ -3529,21 +3529,15 @@ function venueGeneratedDescription({ intro, access, hours, lang, fallback, max }
     return `${value}${stop}`;
   };
   const accessSentence = sentence(access);
-  const hoursSentence = hours
-    ? `${lang === 'en' ? 'Hours' : '営業時間'}: ${sentence(hours)}`
-    : '';
   const join = (parts) => parts.filter(Boolean).join(lang === 'en' ? ' ' : '');
   const introAllowed = introSentence && !venueIntroHasCapacity(introSentence, lang)
     ? introSentence
     : '';
   const candidates = [
-    join([introAllowed, accessSentence, hoursSentence]), // 1. I → A → H
-    join([introAllowed, accessSentence]),                 // 2. I → A
-    join([accessSentence, hoursSentence]),                // 3. A → H
-    accessSentence,                                       // 4. A
-    join([introAllowed, hoursSentence]),                  // 5. I → H
-    introAllowed,                                         // 6. I
-    hoursSentence,                                        // 7. H
+    join([introAllowed, accessSentence]), // 1. I → A
+    accessSentence,                        // 2. A
+    introAllowed,                          // 3. I
+    fallback,                              // 4. fallback
   ];
   return candidates.find((candidate) => candidate && candidate.length <= max) || fallback;
 }
@@ -3621,7 +3615,6 @@ function venuePage(v, lang = 'ja', allFestivals = [], editionsByFestival = new M
     ? `${name}${place ? ' (' + place + ')' : ''} — club / venue guide. Japan's underground dance music.`
     : `${name}${place ? '（' + place + '）' : ''}の基本情報。日本のアンダーグラウンド・ダンスミュージックのクラブ／ヴェニュー。`);
   const metaAccessText = lang === 'en' ? v.access_en : v.access;
-  const metaHoursText = lang === 'en' ? v.hours_en : v.hours;
   const addressText = String((lang === 'en' ? (v.address_en || v.address) : v.address) || '').trim();
   const metaFallback = lang === 'en'
     ? `${name} — club / venue guide. Japan's underground dance music.`
@@ -3629,7 +3622,6 @@ function venuePage(v, lang = 'ja', allFestivals = [], editionsByFestival = new M
   const generatedDesc = venueGeneratedDescription({
     intro: lang === 'en' ? v.desc_en : v.desc,
     access: metaAccessText,
-    hours: metaHoursText,
     lang,
     fallback: metaFallback,
     max: lang === 'en' ? 155 : 110,

@@ -18466,3 +18466,39 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 - 変更したパターン: ハブ一覧のソート（venues-phase3.js のみ）、CITY チップ順、会場ギャラリーのマークアップ（build／cms.js の2箇所）。
 - 未確認の類似パターン: 実機 iPhone Safari でのスワイプ（headless のタッチ模擬のみ）。EN の会場ページは生成物の構造一致のみ確認、画面は未確認。フェス・アーティスト一覧の並び順は今回対象外（変更なし）。
 - 次の担当への注意: 会場ギャラリーの印は `.venue-gallery-dots`（ギャラリーの直後の兄弟要素）。CMS プレビューは差し替え前に既存の印を消す作り。
+
+## 2026-12-10 / Codex / 会場自動 meta description から営業時間を除外（未コミット）
+
+### 実施
+- `scripts/build-detail-pages.mjs` の `venueGeneratedDescription()` から営業時間（`H`）候補と呼び出し側の `metaHoursText` を削除した。自動生成候補は、上限内の最初のものを 1. 紹介文の最初の1文＋アクセス、2. アクセス、3. 紹介文の最初の1文、4. 既存 fallback の順で採用する。
+- キャパシティを含む紹介文の除外、文途中での切断なし、`…` なし、英語で日本語へ落とさない、データ文を実質加工しない動きは維持した。料金は自動生成候補に元々使われておらず、変更不要だった。
+- 手書き `metaDescription` / `metaDescription_en` の容量ガード付き優先分岐は変更していない。
+- `scripts/check_venue_meta_description.mjs` に、生成済み日英38枚ずつの description / og:description / twitter:description の一致と、自動生成文への `営業時間` / `Hours:` 混入禁止を追加した。容量ガードを通る手書き文がある場合は営業時間検査の対象外と明記し、現データでは手書き対象0件だった。
+- データ・GAS・Publish・CMSプレビュー・title・基本スペック表・FAQ・JSON-LDは変更していない。
+
+### コミット
+- 未コミット・未push（git操作なし。ユーザー指定どおり）。
+
+### 検証
+- 成功: `node scripts/build-detail-pages.mjs`、`python3 scripts/generate-sitemap.py`、`node scripts/check_titles.mjs`、`node scripts/check_jsonld.mjs`、`node scripts/check_venue_details.mjs`、`node scripts/check_venue_meta_description.mjs`、`node scripts/check_cms_detail_preview.mjs`。
+- `check_venue_meta_description.mjs`: 候補採用数は JA 1番37件 / 2番1件 / 3番0件 / 4番0件、EN 1番17件 / 2番19件 / 3番2件 / 4番0件。手書きmeta description除外は0件。日英76枚の自動生成 description に `営業時間` / `Hours:` は0件。
+- 指定4会場の自動生成 description（変更前 → 変更後）:
+  - `womb`: JA「WOMBは、2000年に渋谷・円山町で開業したクラブ。JR渋谷駅ハチ公口から徒歩10分、京王井の頭線神泉駅から徒歩3分。営業時間: イベントにより異なる（主に木金土・祝前日 23:00–04:30）。」→「WOMBは、2000年に渋谷・円山町で開業したクラブ。JR渋谷駅ハチ公口から徒歩10分、京王井の頭線神泉駅から徒歩3分。」、EN「WOMB opened in 2000 in Maruyamacho, Shibuya. 10 min walk from Shibuya Station (JR, Hachiko Exit); 3 min from Shinsen Station (Keio Inokashira Line).」→同じ。
+  - `unit`: JA「UNITは、2004年7月に代官山で開業したライブスペース兼クラブ。東急東横線代官山駅から徒歩2分。営業時間: 公演・イベントにより異なる。」→「UNITは、2004年7月に代官山で開業したライブスペース兼クラブ。東急東横線代官山駅から徒歩2分。」、EN「UNIT opened in July 2004 in Daikanyama as a live venue and club. 2 min walk from Daikanyama Station (Tokyu Toyoko Line). Hours: Varies by show/event.」→「UNIT opened in July 2004 in Daikanyama as a live venue and club. 2 min walk from Daikanyama Station (Tokyu Toyoko Line).」。
+  - `circus-tokyo`: JA「CIRCUS TOKYOは、大阪・アメリカ村のCIRCUSの東京店として2015年10月に渋谷で開業したクラブ。JR渋谷駅新南口から徒歩約5分。」→同じ、EN「About 5 min walk from Shibuya Station (JR New South Exit). Hours: Varies by event (club nights usually 23:00–05:00).」→「About 5 min walk from Shibuya Station (JR New South Exit).」。
+  - `o-east`: JA「Spotify O-EASTは、渋谷・道玄坂にあるライブハウス。JR・東京メトロ銀座線・副都心線・東急東横線渋谷駅から徒歩10分、京王井の頭線・東急田園都市線・東京メトロ半蔵門線渋谷駅から徒歩8分。」→同じ、EN「Spotify O-EAST is a live venue on Dogenzaka, Shibuya. Hours: Varies by event.」→「Spotify O-EAST is a live venue on Dogenzaka, Shibuya.」。
+- 実ブラウザ操作、Publish pipeline / Publish Now、preflight は未実施。今回の対象は自動 meta description の生成・検査で、公開はしていない。
+
+### 変更したパターン
+- `venueGeneratedDescription()` の営業時間候補削除と4候補への再整理。
+- venue page 生成呼び出しから `metaHoursText` を削除。
+- 自動生成会場 meta description 76枚の日英検査（手書き文は除外条件を明記）。
+- 生成済み会場ページの日英 meta description。
+
+### 未確認の類似パターン
+- 確認済み・0件: 料金を自動 meta description に使う別経路、`og:description` / `twitter:description` の自動生成経路、手書きmeta descriptionの現データ、候補4 fallback 採用。
+- 未確認: 将来データに手書き `metaDescription` / `metaDescription_en` が入り、容量ガードを通る場合の実ブラウザ表示、検索結果・SNSカード表示。
+
+### 次の担当への注意・判断待ち
+- 今回はユーザー指定どおり、営業時間／料金の title・基本スペック表・FAQ・JSON-LD・CMSプレビューは判断待ちとして触れていない。
+- 公開前は `bash scripts/preflight.sh` を完走させ、公開経路を動かす場合は別途実ブラウザ確認とhandoff記録を行うこと。データ・GAS・Publishには触れないこと。
