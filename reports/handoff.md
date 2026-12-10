@@ -18821,3 +18821,18 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 ### 次の担当への注意・判断待ち
 - Claudeの実画面で、基本情報・場所/アクセスの行順、住所の日本語左配置、紹介文英語の全幅、翻訳ボタン位置を確認すること。公開前にpreflightを実施すること。
 - `LP/cms.css` に `.form-group[hidden]{display:none}` を追加。hidden付きの `.form-group` は `#v-subtype-wrap`（VENUE）1件のみで、他に該当なし。専用検査で club=非表示 / bar=表示を確認。
+
+## 2026-12-11 Claude 検証記録: CMS 入力画面の整理（会場・フェス）と写真の表示位置
+
+- 実施: 会場（7区切り, 14c3fbdf2 / 25d777982）とフェス（8区切り, 1a29f553a）の入力画面整理を本番公開。Publish pipeline を各回 Claude が起動し success。本番 cms.html が cms.js?v=256 / cms.css?v=70 を参照することを ?cb 付きで確認。
+- コミット: 14c3fbdf2（会場）, 25d777982（data-hub の galleryPosition 除外）, 1a29f553a（フェス＋共通 organizeForm＋実描画検査）, 本エントリ。
+- 検証:
+  - 会場: ユーザーが本番 CMS で 88block を無変更保存 → VENUES 59行×36列を保存前後で全セル比較。変化は 88block の lastEditedAt と GALLERY_POSITION ''→'|' のみ（'|' は 1a29f553a で「全部空なら空文字」に修正済み。既存の '|' は次回保存で空に戻る。読み取り側は位置なし扱いで表示影響なし）。
+  - フェス: ユーザーが本番 CMS で ultra-japan を無変更保存 → FESTIVALS 94行×33列を全セル比較。変化は ultra-japan の lastEditedAt と EDITIONS 列（JSON キャッシュ）のみ。EDITIONS 列は EDITIONS シートの現状（2026 finished / 2027 announced の2件）に揃い直った内容で、内部キー以外の値の欠落なし。EDITIONS シートの ultra-japan 2行は保存前後で同一。
+  - 写真の表示位置（gallery-position）: bar-inc に 'center bottom | center bottom' を保存→Publish→本番詳細ページで2・3枚目が object-position 50% 100% を確認（前回セッション）。
+  - headless Chrome 実描画で会場/フェスとも全項目が所定の区切りに入り、form 直下の取り残し0件（PC 1440 / スマホ 390）。
+- 変更したパターン: CMS フォームを表示時に区切り（details）へ移す organizeForm(section, spec)。会場 VENUE_FORM_SPEC、フェス FESTIVAL_FORM_SPEC。保存の id・送信内容は不変。
+- 未確認の類似パターン: アーティスト・記事・著者・イベントの入力画面は未整理（次に同じ型で行う）。フェス「＋同じ年にもう1回」「次回開催を作成」を本番実機で押す確認は未実施（check_cms_editions.mjs は通過）。
+- 次の担当への注意・判断待ち:
+  - ★レイアウト検査は文字列検査だけだと素通りする（共通化時に id でなく要素を集める誤りがあり、区切りが空のまま文字列検査は緑だった）。check_cms_*_form_layout.mjs の実描画部分を外さないこと。描けない環境では失敗にしてある。
+  - preflight 中に main が動くと（Drive 画像同期・Publish）派生画像検査等が一時的に落ちることがある。main 側で再生成済みか確認してから流し直す。
