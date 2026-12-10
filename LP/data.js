@@ -5189,6 +5189,7 @@ const VENUES = [
     access_en: "3 min walk from Shinsaibashi Station (Osaka Metro)",
     image: "images/venues/bar-inc.webp",
     gallery: ["images/venues/bar-inc-2.webp", "images/venues/bar-inc-3.webp"],
+    galleryPosition: ["center bottom","center bottom"],
     genre: ["TECHNO", "HOUSE"],
     features: ["after-hours", "vinyl"],
     address: "大阪府大阪市中央区南船場3-10-19 B1F",
