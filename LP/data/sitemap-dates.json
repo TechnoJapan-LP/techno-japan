@@ -1927,34 +1927,35 @@
     "hash": "dc6641c7adb774b2ccfe81ecd3fe841455edde0e0bb6ff80c3f986cf3a28c340"
   },
   "https://techno-japan.media/en/venues.html": {
-    "hash": "79c0dbbae9585eb852f4d1affb1827e709941b88e405c3d181e5b14cda1ec185"
+    "hash": "3bf3d46a9771846fa08833243a2e580b17735fc4c97d3772bf7abfbdab55086c",
+    "date": "2026-12-09"
   },
   "https://techno-japan.media/en/venues/88block.html": {
-    "hash": "ba45bf650a2b75927cc416a3c63f4aa06977d2a1003908b3833901e68da097c4",
+    "hash": "1d6e5b06ecbf4569343d26e9a525fc78c51e539d6a66b79451b96fa69f82560a",
     "date": "2026-12-09"
   },
   "https://techno-japan.media/en/venues/about.html": {
-    "hash": "359d8573eaef93412d7229ba71ff7413e952c10df93768fabce7d08c77839319",
+    "hash": "54a1ac7207ef99548f726a3fb80384a9aebcc139a780dae29608a13d4a01bd81",
     "date": "2026-12-10"
   },
   "https://techno-japan.media/en/venues/aoyama-hachi.html": {
-    "hash": "bef9cd584752b51f5f33b0d018f65657308ee256af6be56dd9a3a2de722a8418",
+    "hash": "b29670eb1eb36fc7e328442bbbcf9e53ae3abadce5e46b8c377b76da53d96fb8",
     "date": "2026-12-10"
   },
   "https://techno-japan.media/en/venues/aoyama-tunnel.html": {
-    "hash": "557d72d643a8ac4f1b5ac3d3b740fa3e49446d9da56971288edbedd48a0adc9a",
+    "hash": "2df9c0fd08b2082d43f20c797448b4877e5444bc8b79d6fe4585242a0ffc1a41",
     "date": "2026-12-09"
   },
   "https://techno-japan.media/en/venues/area51-osaka.html": {
-    "hash": "8c8f3c941427f209bdfa949d9a81d7f158b0f28341573a794a01c8aaef6f444d",
+    "hash": "904a62a3c17b18882b4eb0475fcbc85c2c7dccc1ea6bcacbdfc6da7feee2ae6b",
     "date": "2026-12-09"
   },
   "https://techno-japan.media/en/venues/bar-boson.html": {
-    "hash": "17d6eae65459110817af72035dc855becf96a25bc6f63bf0abb892e31be3e0b1",
+    "hash": "224094ca888eee59cc59859468823cade7bb4577b4d91685a9630c339af292ad",
     "date": "2026-12-09"
   },
   "https://techno-japan.media/en/venues/bar-inc.html": {
-    "hash": "422276daf6de5479268a2c848651e5d398c610e496366053595566587a65bff2",
+    "hash": "1fb1282bddee0d9c81296ad31847fdd16b7ffa9fbdff577822d690af95d4ade7",
     "date": "2026-12-10"
   },
   "https://techno-japan.media/en/venues/bonobo.html": {
@@ -1966,7 +1967,7 @@
     "date": "2026-12-09"
   },
   "https://techno-japan.media/en/venues/cavalier.html": {
-    "hash": "ab29980e6039998399e2c48b1e4ef291f017bbd837e2bd3e09465efa797d3f9e",
+    "hash": "fb650f1dc230a550e41e25b33765fa1bcc02f4ef3ea65e5b9403bf72f3de4437",
     "date": "2026-12-10"
   },
   "https://techno-japan.media/en/venues/circus-osaka.html": {
@@ -1986,11 +1987,11 @@
     "date": "2026-12-10"
   },
   "https://techno-japan.media/en/venues/club-o-utopos.html": {
-    "hash": "ba292746b44d221e2d9ea611b0b326201a32b8a590e7fb1c8e8a239f22d7c8f9",
+    "hash": "a8b74656a4bf25075ccbeac35cc6c9cf3843730d01c83b28affa81d6ee6705c5",
     "date": "2026-12-10"
   },
   "https://techno-japan.media/en/venues/club-red.html": {
-    "hash": "8547a94f2c0580ca04460c7121a383b2d96cec8a6b1790ac9d35393ae303f347",
+    "hash": "4d00c780558430d9b65789b949cf58a69aa705195862c69cdc19f88be73241b3",
     "date": "2026-12-10"
   },
   "https://techno-japan.media/en/venues/clubasia.html": {
@@ -2002,23 +2003,23 @@
     "date": "2026-12-10"
   },
   "https://techno-japan.media/en/venues/counter-club.html": {
-    "hash": "6d2e5093f4b3265691ec60c2548476a5dfa6e3cfc6166b02cedfdef9a58e23ad",
+    "hash": "13fedff202da0f2af48f02c4cacfd933333a9b8f82ba898e2d4210acf5f9838d",
     "date": "2026-12-10"
   },
   "https://techno-japan.media/en/venues/cube.html": {
-    "hash": "daed8487f92605c78af0efe51ce20c3b9c277148b3624176f369dda766a39514",
+    "hash": "c5f426d005607bef05066a0328ada739182cd1098c24ff40576012e5e46a6849",
     "date": "2026-12-09"
   },
   "https://techno-japan.media/en/venues/daphnia.html": {
-    "hash": "d65e0d60297e5bc64c08037448cb8aaf6f7bfab8681bbf872c30d278aea7f4c6",
+    "hash": "d3b079782505c7aa0e070a3d2c3d5a6342b844c2c9d0f219aa793384a3f81239",
     "date": "2026-12-10"
   },
   "https://techno-japan.media/en/venues/debris-daikanyama.html": {
-    "hash": "45a4f2957d92700cabfc9fd0968c0c361fae4e7afc4d825117680a130b644a68",
+    "hash": "21a5e78d51e218cd92e4ccdf83e1b41e7c6855613983bdb0d8595a360acec48a",
     "date": "2026-12-09"
   },
   "https://techno-japan.media/en/venues/dj-bar-steam.html": {
-    "hash": "6cbbe5a13fe28140ba51129da7dbf0a30588cbc3dce658ae487aada9b4e50142",
+    "hash": "e3fc5e9e1ca7b605b1efe7dd7d40baa15ed422b39c6218adf11aafeaaf0656e3",
     "date": "2026-12-09"
   },
   "https://techno-japan.media/en/venues/forestlimit.html": {
@@ -2469,34 +2470,35 @@
     "hash": "8b392ebb9e717b12e2702b0cf6e8134dc4728f3122cecceb87baf773a874f733"
   },
   "https://techno-japan.media/venues.html": {
-    "hash": "41931e5199e024a2c93990b87666328cde1b08f2d0573e4ecf2274b6fa01ab91"
+    "hash": "74ee2fc56e8ed01f2cb7e06d453a2b1fcbc0f8406c5edbcc0a5290a8d5e75168",
+    "date": "2026-12-09"
   },
   "https://techno-japan.media/venues/88block.html": {
-    "hash": "01ef80e8b9b7193f99bac4b91e7a0e3bdde38466f049637745aefea170d810c3",
+    "hash": "87aee762aa4dfedd7c1ee20aeedd5fa9b0887a1c9786dc4b6858c063ee3874ae",
     "date": "2026-12-09"
   },
   "https://techno-japan.media/venues/about.html": {
-    "hash": "142de8141ffd3172ca9303efc54af3d7e039942588e11632186733640f7dd1c7",
+    "hash": "e7b223ed03c4bd67ccbf40e73bcea7be4f713053144734f7d8d9805ea72d6166",
     "date": "2026-12-10"
   },
   "https://techno-japan.media/venues/aoyama-hachi.html": {
-    "hash": "2b2e56b8165eaaacc4a5197f3a623340e33f29e760949984b00405c098554da4",
+    "hash": "ea743ec5775821516eb51c6427db01b3ae5e00e76c9d1ba23de8b246d651df6d",
     "date": "2026-12-10"
   },
   "https://techno-japan.media/venues/aoyama-tunnel.html": {
-    "hash": "f02262c08d7848d9dc9b5b447f8c767955c2095f4c75a6117e677f39c57884df",
+    "hash": "7d71e347fd6a97f0df62770dd05d1facc540cd8847414439e0e03905b6fa8ab3",
     "date": "2026-12-09"
   },
   "https://techno-japan.media/venues/area51-osaka.html": {
-    "hash": "fb97ff55eeef7dfe0330970ad85db515fa41e98aa1e5aab2746e7db63020992b",
+    "hash": "d9a15bdea356127cef23b3d9e57dc9ee9af8bd8913bef9bd8a2dfc63f1134621",
     "date": "2026-12-09"
   },
   "https://techno-japan.media/venues/bar-boson.html": {
-    "hash": "d9eb5c67dabc9457fa0d49a74d98ea25f5920fc6e407ac939613b9863bb93f8d",
+    "hash": "3eaa40ecb03ebad30e5e260bf32d562d3232d9f41f9fbeab9ce9e03f935db60d",
     "date": "2026-12-09"
   },
   "https://techno-japan.media/venues/bar-inc.html": {
-    "hash": "b7928e9da8ae62a7963a712e2950e7409f4e5a21ebc55449623b90d05ec3a719",
+    "hash": "a2642756670c59d617188ff23bd201748913f42f5cb1459e3812c90303688bb0",
     "date": "2026-12-10"
   },
   "https://techno-japan.media/venues/bonobo.html": {
@@ -2508,7 +2510,7 @@
     "date": "2026-12-09"
   },
   "https://techno-japan.media/venues/cavalier.html": {
-    "hash": "0a2c41f087fcd632900accb00edc62edaa9bbc4603be5c29f61ca7a7acfe1e2e",
+    "hash": "c573a9b55a96355ebca19f62c21e445bed6dee9544f03fc0ece8c107078526f4",
     "date": "2026-12-10"
   },
   "https://techno-japan.media/venues/circus-osaka.html": {
@@ -2528,11 +2530,11 @@
     "date": "2026-12-10"
   },
   "https://techno-japan.media/venues/club-o-utopos.html": {
-    "hash": "38e85965450a83260c515634c068c1531f2c7f8718c888d432773faef87bee45",
+    "hash": "0f2eb194d9a2669a88d681d2425d3bc1211c2d0f872ce6e63e9be159206a19df",
     "date": "2026-12-10"
   },
   "https://techno-japan.media/venues/club-red.html": {
-    "hash": "1d378407727c1bf4b78535cb28b8ae42ad5743ae7d6e409b59b9d232d97bd63b",
+    "hash": "d2e16358356a43147a9e3164ff3d94492cd14021d71503e07054dd4b90bf6d65",
     "date": "2026-12-10"
   },
   "https://techno-japan.media/venues/clubasia.html": {
@@ -2544,23 +2546,23 @@
     "date": "2026-12-10"
   },
   "https://techno-japan.media/venues/counter-club.html": {
-    "hash": "8c3f62811e52837696a120ea5c6a7b928c8200ddf28f311b053250387c5cb209",
+    "hash": "3695a70a0502f70a927da1b3fbf82b0781b5d02e1f3276e209750741ce98052c",
     "date": "2026-12-10"
   },
   "https://techno-japan.media/venues/cube.html": {
-    "hash": "a37661003ecde5afbe18d38a8f405341a7c7928a7fe7490997377d2662045b91",
+    "hash": "9ddde9a449b37f9ac088e52b9a94ca67ceb130ba97816a3108fccb507c7c8a2f",
     "date": "2026-12-09"
   },
   "https://techno-japan.media/venues/daphnia.html": {
-    "hash": "c4dd28173c9f9db98395377b8d7d41e46449524fec8c36b056957eb6225465c3",
+    "hash": "06fa82cde6405429c4764d75e51efae5e4ea51f5a2dc4592f2d4824802ba18fc",
     "date": "2026-12-10"
   },
   "https://techno-japan.media/venues/debris-daikanyama.html": {
-    "hash": "7733d0e7b9589ac90fcbf5b4b9051f7d3868b7f7c99175e0909b6d6ad9878d33",
+    "hash": "456d42357e7a6739ec3684bf532b70f420be51af42182a785bb99c0af6533631",
     "date": "2026-12-09"
   },
   "https://techno-japan.media/venues/dj-bar-steam.html": {
-    "hash": "4c5924db7eb372f4ebeae8088becf9dc612fb5307b1cf3a824ef0ff52fa5aa71",
+    "hash": "29fb2900623eacffba359766641607ae288e96c9809f5efd9d421d400f711c68",
     "date": "2026-12-09"
   },
   "https://techno-japan.media/venues/forestlimit.html": {

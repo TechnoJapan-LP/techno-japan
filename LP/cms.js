@@ -836,10 +836,18 @@ function renderVenueTemplatePreview_(){
   const galleryPaths=getGalleryPaths(), galleryImages=[2,3].map((slot,index)=>resolveImgSrc(galleryPaths[index]||'',detailPreviewValue_(`v-gallery-${slot}-url`),document.querySelector(`#preview-v-gallery-${slot} img`))).filter(Boolean);
   const position=detailPreviewValue_('v-imagePosition')||'center';
   const img=(src,loading='lazy',priority=false)=>src?`<img src="${esc(src)}" alt="${esc(name)}"${priority?' fetchpriority="high"':''}${loading==='lazy'?' loading="lazy"':''} decoding="async" style="object-position:${esc(position)}">`:'';
-  const galleryHtml=galleryImages.length>=2
-    ? `<div class="venue-gallery venue-gallery-spread"><div class="venue-gallery-main img">${img(image,'high',true)}</div><div class="venue-gallery-small img">${img(galleryImages[0])}</div><div class="venue-gallery-small img">${img(galleryImages[1])}</div></div>`
-    : `<div class="venue-gallery venue-gallery-single img">${img(image,'high',true)}</div>`;
-  page.querySelector('.venue-gallery')?.replaceWith(cmsVenuePreviewNode_(doc,galleryHtml));
+  const slides=[image,...galleryImages].filter(Boolean);
+  const galleryHtml=slides.length>=2
+    ? `<div class="venue-gallery venue-gallery-spread${slides.length===2?' venue-gallery-pair':''}" aria-label="${esc(name)} の写真" tabindex="0"><div class="venue-gallery-main img">${img(slides[0],'high',true)}</div>${slides.slice(1).map(src=>`<div class="venue-gallery-small img">${img(src)}</div>`).join('')}</div>`
+    : `<div class="venue-gallery venue-gallery-single img">${slides[0]?img(slides[0],'high',true):''}</div>`;
+  const dotsHtml=`<div class="venue-gallery-dots" aria-hidden="true">${slides.map((_,i)=>`<span${i===0?' class="on"':''}></span>`).join('')}</div>`;
+  page.querySelectorAll('.venue-gallery-dots').forEach(el=>el.remove());
+  const gallery=page.querySelector('.venue-gallery');
+  if(gallery){
+    const galleryNode=cmsVenuePreviewNode_(doc,galleryHtml);
+    gallery.replaceWith(galleryNode);
+    if(slides.length>=2){ const dotsNode=cmsVenuePreviewNode_(doc,dotsHtml); galleryNode.after(dotsNode); }
+  }
   const crumb=page.querySelector('.venue-breadcrumb'); if(crumb){
     const links=crumb.querySelectorAll(':scope > a');
     const cityLink=links[1];
@@ -2459,7 +2467,7 @@ function previewRenderBody_(body){
 function writeArticleSimplePreview_(win, title, body){
   const safeBody = String(body || '').replace(/<script/gi, '&lt;script');
   win.document.open();
-      win.document.write(`<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title><link rel="stylesheet" href="/common.css?v=62"><link rel="stylesheet" href="/detail.css?v=105"><link rel="stylesheet" href="/article-fx.css?v=25"><style>/* フォールバックでは common.js を読まないためネイティブカーソルに戻す */*{cursor:auto !important}a,button,[role="button"],summary{cursor:pointer !important}</style></head><body><main class="article-detail"><div class="article-detail-inner"><div class="article-meta-top"><span class="cat-pill">ARTICLE PREVIEW</span></div><h1>${esc(title)}</h1><div class="article-body">${safeBody}</div></div></main><script src="/article-fx.js?v=20"><\/script></body></html>`);
+      win.document.write(`<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title><link rel="stylesheet" href="/common.css?v=62"><link rel="stylesheet" href="/detail.css?v=106"><link rel="stylesheet" href="/article-fx.css?v=25"><style>/* フォールバックでは common.js を読まないためネイティブカーソルに戻す */*{cursor:auto !important}a,button,[role="button"],summary{cursor:pointer !important}</style></head><body><main class="article-detail"><div class="article-detail-inner"><div class="article-meta-top"><span class="cat-pill">ARTICLE PREVIEW</span></div><h1>${esc(title)}</h1><div class="article-body">${safeBody}</div></div></main><script src="/article-fx.js?v=20"><\/script></body></html>`);
   win.document.close();
 }
 async function openArticleGeneratedPreview(){

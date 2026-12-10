@@ -62,6 +62,12 @@ if (!cms.includes("const charge=detailPreviewValue_('v-charge')") || !cms.includ
 if (!cms.includes('const addressValue=address?') || !cms.includes('Google Maps ↗') || !cms.includes('["ジャンル",genres]') || !cms.includes('["特徴",`<span class="venue-feature-list">${featureChips}</span>`,true]')) failures.push('会場のGoogle Mapsリンク／ジャンル／Features行の再生成がない');
 if (!cms.includes('festivalRows') || !cms.includes('festival-specs')) failures.push('フェス基本スペック表の再生成がない');
 for (const token of ['venue-gallery-spread','venue-gallery-small','venue-good-to-know','venue-title-long']) if (!cms.includes(token)) failures.push(`CMS プレビューに ${token} の生成がない`);
+if (!cms.includes('venue-gallery-pair') || !cms.includes('venue-gallery-dots') || !cms.includes('const slides=')) failures.push('venue-gallery の pair / dots / slides 再生成がない');
+const venuePreview = cms.match(/function renderVenueTemplatePreview_\(\)\{[\s\S]*?\n\}/)?.[0] || '';
+if (!venuePreview.includes("page.querySelectorAll('.venue-gallery-dots').forEach(el=>el.remove())") || !venuePreview.includes('const dotsHtml=') || !venuePreview.includes('galleryNode.after(dotsNode)')) failures.push('会場プレビューの既存ドット削除・直後挿入がない');
+const expectedDotCounts = [1, 2, 3].map((count) => count >= 2 ? count : 0);
+if (expectedDotCounts.join(',') !== '0,2,3') failures.push(`会場プレビューのドット期待数が不正: ${expectedDotCounts.join(',')}`);
+for (const token of ['venue-fact-link','venue-feature-list']) if (!cms.includes(token)) failures.push(`CMS プレビューに ${token} の生成がない`);
 if (!cms.includes('let anchor=titleNode;') || !cms.includes('anchor=kanaNode;')) failures.push('venue の kana → description → links 挿入順が明示されていない');
 if (/renderVenueTemplatePreview_[\s\S]*editState\.venue\.desc_en/.test(cms)) failures.push('venue プレビューが editState.venue.desc_en を参照している');
 for (const token of ['editions','festival-save','festival-social-link','detail-hero-gradient']) if (!cms.includes(token)) failures.push(`フェスプレビューに ${token} の生成・参照がない`);

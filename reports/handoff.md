@@ -3,6 +3,10 @@
 セッション間の短期的な引き継ぎ専用ログです。
 長い背景説明・事故の経緯・設計判断は [AUDIT_TECHNO_JAPAN.md](../AUDIT_TECHNO_JAPAN.md) に記録し、ここからリンクしてください。
 
+## 2026-12-10 / Codex / detail.css キャッシュバスター更新（未コミット）
+
+- `DETAIL_CSS_VERSION` と CMS プレビューを `detail.css?v=106`、`LP/cms.html` を `cms.js?v=252` に更新して詳細ページを再生成。`check_asset_versions.py`、`check_cms_detail_preview.mjs`、`LP` 配下の `detail.css?v=105` 残存チェックは成功。git 操作・データ・GAS・Publish は未実施。
+
 ## 2026-10-21 / Codex / CMS アーティスト英語欄の重複修正（未コミット）
 
 ### 実施
@@ -18415,3 +18419,50 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 - 公開前に接続済みブラウザで JA/EN の会場ページと `cms.html?cb=<乱数>` を確認し、Features pill と GOOD TO KNOW の表示・保持を記録すること。
 - `bash scripts/preflight.sh` が全件成功するまで push しないこと。データ/GAS/Publish には触れないこと。
 - `LP/cms.html` の `cms.js?v=249` を `v=250` に更新し、`python3 scripts/check_asset_versions.py` は作業ツリーの未コミット変更を含めて成功した。
+
+## 2026-12-10 / Codex / 会場一覧ランダム順・会場ギャラリー（未コミット）
+
+### 実施
+- `LP/venues-phase3.js` にページ単位の Fisher–Yates 順位表、sessionStorage の order 保存・復元、CITY_ORDER（TOKYO / OSAKA / AICHI / HAKUBA / KYOTO）を実装。フィルタ切替では相対順を維持。
+- JA/EN 会場一覧の表示を `Sort · Random` に変更。
+- `scripts/build-detail-pages.mjs` と `LP/detail.css` で、表紙を含む写真枚数に応じた single / pair / spread、スマホ横スクロール・ドット・ARIA・ドット同期スクリプトを実装。`detail.css` は v105。
+- `LP/cms.js` の会場テンプレートプレビューを本番マークアップ（single / pair / spread / dots）に一致させ、`LP/cms.html` を `cms.js?v=249` に更新。
+- `check_venue_type_filters.mjs` を A–Z 検査から ALL と bar の相対順検査へ変更し、CMS pair 検査を追加。会場以外の生成差分は戻した。
+
+### コミット
+- 未コミット・未 push（ユーザー指定どおり）。コミット作成・git push・preflight は実行していない。
+
+### 検証
+- `node scripts/build-detail-pages.mjs`: 成功。会場ページ JA/EN 各38ページを再生成。
+- JA/EN ともに pair 6件、3枚 spread 9件、single 23件を確認。
+- 成功: `check_cms_detail_preview.mjs`、`check_image_position.mjs`、`check_cms_sound_gallery.mjs`、`check_asset_versions.py --no-diff`（detail.css の104/105混在は警告のみ）。
+- 追加修正: CMSプレビューの既存ドットを全削除してから、2/3枚時だけギャラリー直後へ1つ挿入するよう修正。検査で1/2/3枚のドット数 0/2/3 を確認。
+- 実ブラウザ指摘対応: ドット非選択色を未定義の `--text-a24` から定義済みの `--text-a25` へ修正。`LP/detail.css` の `--text-aNN` 参照を `LP/common.css` の定義と機械照合し、未定義参照 0件を確認。DETAIL_CSS_VERSION は105のまま。
+- preflight失敗2件対応: `venues-phase3.js?v=12`（JA/EN）と CMS の記事プレビュー用 `detail.css?v=105` に更新。`check_asset_versions.py` と `check_cms_article_generated_preview.mjs` は成功。
+- `check_venue_type_filters.mjs` / `check_venue_maps.mjs`: sandbox の localhost bind (`EPERM`) で起動できず未確認。権限付き再実行の承認も得られなかった。
+- CITY_ORDER を使う同種の会場都市順実装は確認済み・0件（`LP/venues-phase3.js` の1箇所のみ）。
+
+### 変更したパターン
+- 会場一覧の順位表、フィルタ相対順、Featured、戻る際の状態復元。
+- 会場詳細の写真1/2/3枚レイアウト、スマホカルーセル、ドット、ARIA属性、CSP安全なインライン同期処理。
+- CMS会場プレビューの同一マークアップ、detail.css / cms.js のキャッシュバージョン。
+
+### 未確認の類似パターン
+- 確認済み・0件: JA/EN の会場ページ枚数分類、生成済み pair/spread/single のクラス、他生成物の差分混入。
+- 未確認: localhost を必要とする会場一覧フィルタ検査・会場地図検査、`bash scripts/preflight.sh`、実機ブラウザでのスマホ横スワイプと一覧から詳細へ戻る操作。
+
+### 次の担当への注意・判断待ち
+- `detail.css` v105 のため、非会場詳細ページは生成物を戻して旧 v104 のまま。アセット検査は混在を警告するが成功扱い。全詳細ページを v105 に揃える場合は、生成差分を確認してから判断すること。
+- 公開前に必須の preflight と実ブラウザ確認を Claude が実施し、未確認の2検査とスマホ操作を確認すること。
+
+### 会場一覧ランダム順・エリア順・会場写真2枚／スマホカルーセル — Claude の検証と公開（2026-12-10）
+- 実施: Codex 実装のレビュー、指摘3件を Codex に修正させた（CMS プレビューの印が消える／重複、印の色 `--text-a24` が未定義で透明、`?v` 上げ忘れ3件は preflight が検出）。
+- コミット: `bc0574a56`（本体）`64aa5e8d8`（詳細ページ detail.css v105 揃え、差分は版番号のみ570枚）`094428b0a` `94812b5ae`（?v）。preflight 全104件成功で main へ。Deploy 成功、`gh workflow run "Publish pipeline"` 成功（run 48382269014）。
+- 検証（本番 https://techno-japan.media、headless Chrome、UA 末尾 TJAudit）:
+  - venues.html PC 1440×900: 2回の読み込みで Featured が MITSUKI → LIQUIDROOM と変化、エリア順 ALL,TOKYO,OSAKA,AICHI,HAKUBA,KYOTO、TOKYO 絞り込みで相対順維持、カードを開いて戻ると同じ順・scrollY 900 に復元、表示「Sort · Random」。
+  - 会場ページ PC: club-red（2枚）849×472＋419×472、dj-bar-steam（3枚）849×472＋419×230×2、womb（1枚）single。
+  - スマホ 390×844 dpr3 mobile+touch: 2枚/3枚とも 358×239 の横スクロール、印が ●○ → ○● / ●○○ → ○●○ → ○○● と移動、ページの横はみ出しなし、最後の写真も読込済み、印の色は赤と rgba(240,237,232,.25)。
+  - CMS `?cb=40417`（cms.js?v=249）: club-red=pair 2枚・印2、dj-bar-steam=spread 3枚・印3、womb=single・印0（印付きテンプレートからの切替で重複なし）。保存なし、formDirty=false。
+- 変更したパターン: ハブ一覧のソート（venues-phase3.js のみ）、CITY チップ順、会場ギャラリーのマークアップ（build／cms.js の2箇所）。
+- 未確認の類似パターン: 実機 iPhone Safari でのスワイプ（headless のタッチ模擬のみ）。EN の会場ページは生成物の構造一致のみ確認、画面は未確認。フェス・アーティスト一覧の並び順は今回対象外（変更なし）。
+- 次の担当への注意: 会場ギャラリーの印は `.venue-gallery-dots`（ギャラリーの直後の兄弟要素）。CMS プレビューは差し替え前に既存の印を消す作り。
