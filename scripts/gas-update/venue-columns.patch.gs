@@ -11,7 +11,7 @@
  *   本番GASとVENUESシートにまだ適用されていない。次の手順をすべて実施すること。
  *   1. Apps Script「Techno Japan」コード.gs の `const COLUMNS = [...]` の
  *      VENUES 用の並びの末尾に 'name_kana','access','access_en','hours_en',
- *      'address_en','charge_en' を
+ *      'address_en','charge_en','metaDescription_en' を
  *      小文字で追記して保存する。
  *   2. デプロイ → デプロイを管理 → 鉛筆 → バージョン「新バージョン」→ デプロイ
  *      （URL は変えない）。
@@ -45,11 +45,12 @@ const VENUE_COLUMNS_REQUIRED = Object.freeze([
   'hours_en',
   'address_en',
   'charge_en',
+  'metaDescription_en',
 ]);
 
 /* オーナー向け手貼り手順（既存列は絶対に並べ替えない）。
  * Apps Script の VENUES セクションにある `const COLUMNS = [...]` の末尾へ
- * 'name_kana', 'access', 'access_en', 'hours_en', 'address_en', 'charge_en' を追加し、保存する。
+ * 'name_kana', 'access', 'access_en', 'hours_en', 'address_en', 'charge_en', 'metaDescription_en' を追加し、保存する。
  * デプロイ → デプロイを管理 → 編集 → 新バージョン → デプロイを実行する。
  * その後、VENUES シート row 1 の末尾へ同じ6つの小文字ヘッダーを追加する。
  * 既存ヘッダーは絶対に並べ替えない。

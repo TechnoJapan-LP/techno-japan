@@ -51,7 +51,7 @@ ARTISTS は既に name_en / bio_en / ogImage / metaDescription / editorNotes / t
 
 `desc_en` / `subtype` / `hours` / `charge` / `features` は 2026-08-24 に
 適用・デプロイ済み（バージョン62）。`name_kana` / `access` / `access_en` /
-`hours_en` / `address_en` / `charge_en` はまだ本番GASとVENUESシートに適用されていない。
+`hours_en` / `address_en` / `charge_en` / `metaDescription_en` はまだ本番GASとVENUESシートに適用されていない。
 
 以下の6列はオーナーによる手貼り・再デプロイが必要である。
 

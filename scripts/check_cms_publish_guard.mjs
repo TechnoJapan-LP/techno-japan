@@ -509,16 +509,14 @@ const c = makeCtx();
     name_kana: 'テストバー', access: '渋谷駅から徒歩8分', access_en: '8 min from Shibuya', address_en: '2-16 Maruyama-cho',
     charge: 'no-cover', charge_en: '¥2,000–4,000', features: 'after-hours;vinyl, no-cover',
   }]);
-  check('VENUESの追加列をdata.jsへ出力する',
+  check('VENUESの編集列はdata.jsへ出さず、公開列は出力する',
     /subtype: "dj-bar"/.test(venueJs)
-      && /hours: "20:00–03:00"/.test(venueJs)
-      && /hours_en: "8:00 PM–3:00 AM"/.test(venueJs)
+      && !/hours(?:_en)?:/.test(venueJs)
       && /name_kana: "テストバー"/.test(venueJs)
       && /access: "渋谷駅から徒歩8分"/.test(venueJs)
       && /access_en: "8 min from Shibuya"/.test(venueJs)
       && /address_en: "2-16 Maruyama-cho"/.test(venueJs)
-      && /charge: "no-cover"/.test(venueJs)
-      && /charge_en: "¥2,000–4,000"/.test(venueJs)
+      && !/charge(?:_en)?:/.test(venueJs)
       && /features: \["after-hours", "vinyl", "no-cover"\]/.test(venueJs), venueJs);
   check('ファイルの大きさを出す', /ファイルの大きさ \d+KB/.test(sum), sum);
 

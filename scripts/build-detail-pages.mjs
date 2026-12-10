@@ -64,7 +64,7 @@ const DATA_PATH = path.join(LP_DIR, 'data.js');
    次に共通ルールを触ったときは 226ページに新CSSが届かない。
    呼び出し側で上書きできる引数にしておくと同じことが起きるので定数にする。
    CSS を変更したら、ここを上げて全詳細ページを再生成する。AUDIT §9-44。 */
-const DETAIL_CSS_VERSION = 105;
+const DETAIL_CSS_VERSION = 106;
 
 /* 記事ページの演出アセット。**べた書きしないこと。**
 
@@ -235,12 +235,12 @@ function loadData() {
 
 /* CMS の Publish でも data-hub.js を送っているが、GAS 側が複数ファイルに
    対応していない場合に備えてビルドでも生成する（2026-09-15）。
-   除外する7項目は cms.js の buildHubDataJs と同じ。片方だけ変えないこと。 */
+   除外する11項目は cms.js の buildHubDataJs と同じ。片方だけ変えないこと。 */
 function buildHubDataJs(data) {
   const strip = (name, row) => Object.fromEntries(Object.entries(row).filter(([key]) => {
     if (name === 'ARTICLES') return key !== 'body' && key !== 'body_en';
     if (name === 'FESTIVALS') return key !== 'desc' && key !== 'desc_en' && key !== 'editions' && key !== 'sound';
-    if (name === 'VENUES') return key !== 'gallery';
+    if (name === 'VENUES') return !['gallery', 'hours', 'hours_en', 'charge', 'charge_en'].includes(key);
     return true;
   }));
   const rows = (name) => (data[name] || []).map((row) => strip(name, row));
@@ -1985,6 +1985,12 @@ const PLACE_JA = {
   shibuya: '渋谷', ebisu: '恵比寿', daikanyama: '代官山', nakameguro: '中目黒', omotesando: '表参道', jingumae: '神宮前',
   hatagaya: '幡ヶ谷', shinsaibashi: '心斎橋', umeda: '梅田', kitahama: '北浜', 'jingu-marutamachi': '神宮丸太町',
 };
+const DETAIL_SPEC_LABELS_JA = {
+  heading: '基本スペック',
+  venueArea: 'エリア', venueAddress: '住所', venueAccess: 'アクセス', venueHours: '営業時間', venueCharge: '料金', venueType: 'タイプ',
+  festivalDate: '開催日', festivalVenue: '会場', festivalLocation: '所在地', festivalTickets: 'チケット', festivalOfficial: '公式サイト',
+};
+const VENUE_TYPE_LABELS_JA = { bar: 'バー', livehouse: 'ライブハウス', club: 'クラブ' };
 const placeJa = (value) => PLACE_JA[String(value || '').trim().toLowerCase()] || String(value || '').trim();
 const placeEn = (value) => String(value || '').trim().replace(/[A-Za-z]+/g, (w) => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase());
 
@@ -2394,7 +2400,6 @@ function faqJsonLd(items) {
 
 function venueFaqItems(v, venueName, venueFestivals, lang) {
   const access = lang === 'en' ? (v.access_en || v.access) : v.access;
-  const hours = lang === 'en' ? (v.hours_en || v.hours) : v.hours;
   const address = String((lang === 'en' ? (v.address_en || v.address) : v.address) || '').trim();
   const genres = (Array.isArray(v.genre) ? v.genre : String(v.genre || '').split('/'))
     .map((x) => String(x).trim()).filter(Boolean);
@@ -2402,9 +2407,6 @@ function venueFaqItems(v, venueName, venueFestivals, lang) {
   if (access) items.push(lang === 'en'
     ? { question: `How do I get to ${venueName}?`, answer: access }
     : { question: `${venueName}へのアクセスは？`, answer: access });
-  if (hours) items.push(lang === 'en'
-    ? { question: `What are the hours at ${venueName}?`, answer: hours }
-    : { question: `${venueName}の営業時間は？`, answer: hours });
   if (genres.length) items.push(lang === 'en'
     ? { question: `What genres are played at ${venueName}?`, answer: genres.join(' / ') }
     : { question: `${venueName}ではどんなジャンルが流れる？`, answer: genres.join('／') });
@@ -2740,6 +2742,23 @@ function festivalPageV2Body({ f, editions, lineupsByEdition, artistsById, allArt
   const statusLabel = ended ? 'ARCHIVE' : 'UPCOMING';
   const statusClass = ended ? '' : 'red';
   const typeLabel = f.type === 'rave' ? 'RAVE' : 'FESTIVAL';
+  const festivalFactsHtml = `<section class="festival-facts facts" aria-label="Festival facts">
+        <div class="fact"><span class="mono">Date</span><span class="disp fact-big fact-date">${esc(shortDate)}</span><span class="mono">${esc(String(currentEdition?.DATE_START || '').slice(0, 4))}</span></div>
+        <div class="fact"><span class="mono">Location</span><b>${locationName ? clauseBreaks(locationName) : '—'}</b>${mapUrl ? `<a class="mono red" href="${esc(safeUrl(mapUrl))}" target="_blank" rel="noopener">Map ↗</a>` : ''}</div>
+        <div class="fact"><span class="mono">Prefecture</span><b>${esc(locationRegion || '—')}</b><span class="mono">Japan</span></div>
+        <div class="fact"><span class="mono">Genre</span><b>${esc(genres.join(' / ') || '—')}</b></div>
+        <div class="fact"><span class="mono">Lineup</span><span class="disp fact-big">${lineupCount}</span><span class="mono">artists</span></div>
+        <div class="fact"><span class="mono">Editions</span><span class="disp fact-big">${editions.length}</span><span class="mono">since ${esc(String(firstYear || '—'))}</span></div>
+      </section>`;
+  const festivalSpecRows = [
+    [lang === 'en' ? 'Location' : DETAIL_SPEC_LABELS_JA.festivalLocation, lang === 'en' ? currentEdition?.ADDRESS_EN : currentEdition?.ADDRESS],
+    [lang === 'en' ? 'Tickets' : DETAIL_SPEC_LABELS_JA.festivalTickets, currentEdition?.TICKETURL, true],
+    [lang === 'en' ? 'Official site' : DETAIL_SPEC_LABELS_JA.festivalOfficial, f.url, true],
+  ].filter(([, value]) => String(value || '').trim());
+  const festivalSpecsHtml = `<section class="festival-facts facts basic-specs festival-specs" aria-label="${lang === 'en' ? 'Basic information' : DETAIL_SPEC_LABELS_JA.heading}">
+      <h2 class="mono red venue-facts-heading">${lang === 'en' ? 'Basic information' : DETAIL_SPEC_LABELS_JA.heading}</h2>
+      <dl>${festivalSpecRows.map(([label, value, isUrl], index) => `<div class="fact venue-fact${index === 0 ? ' venue-fact-first' : ''}"><dt class="mono">${label}</dt><dd>${isUrl ? `<a class="mono red" href="${esc(safeUrl(value))}" target="_blank" rel="noopener">${label} ↗</a>` : esc(value)}</dd></div>`).join('')}</dl>
+    </section>`;
   const locationMapHtml = hasGeo
     ? `<div class="festival-map tj-map" data-lat="${esc(String(Number(currentEdition.LAT)))}" data-lng="${esc(String(Number(currentEdition.LNG)))}" data-map-label="${esc(location || name)}" data-map-status="loading" aria-label="${esc(lang === 'en' ? 'Map for ' + (location || name) : (location || name) + ' の地図')}">
         <div class="festival-map-surface"></div>
@@ -2783,14 +2802,8 @@ function festivalPageV2Body({ f, editions, lineupsByEdition, artistsById, allArt
     </header>
 
     <div class="wrap festival-content">
-      <section class="festival-facts facts" aria-label="Festival facts">
-        <div class="fact"><span class="mono">Date</span><span class="disp fact-big fact-date">${esc(shortDate)}</span><span class="mono">${esc(String(currentEdition?.DATE_START || '').slice(0, 4))}</span></div>
-        <div class="fact"><span class="mono">Location</span><b>${locationName ? clauseBreaks(locationName) : '—'}</b>${mapUrl ? `<a class="mono red" href="${esc(safeUrl(mapUrl))}" target="_blank" rel="noopener">Map ↗</a>` : ''}</div>
-        <div class="fact"><span class="mono">Prefecture</span><b>${esc(locationRegion || '—')}</b><span class="mono">Japan</span></div>
-        <div class="fact"><span class="mono">Genre</span><b>${esc(genres.join(' / ') || '—')}</b></div>
-        <div class="fact"><span class="mono">Lineup</span><span class="disp fact-big">${lineupCount}</span><span class="mono">artists</span></div>
-        <div class="fact"><span class="mono">Editions</span><span class="disp fact-big">${editions.length}</span><span class="mono">since ${esc(String(firstYear || '—'))}</span></div>
-      </section>
+      ${festivalFactsHtml}
+      ${festivalSpecsHtml}
 
       ${endedNotice ? `<p class="festival-ended-notice mono">${esc(endedNotice)}</p>` : ''}
       <div class="festival-actions"><div class="festival-action-buttons">${actionButtons}</div>${relatedArticles.length ? `<span class="mono festival-shared">Shared by ${relatedArticles.length} ${relatedArticles.length === 1 ? 'story' : 'stories'} on Techno Japan</span>` : ''}</div>
@@ -3456,9 +3469,9 @@ function prepareContentDateSnapshots({ pubFests, pubArtists, pubVenues, editions
 /* ---------- ヴェニューページ ---------- */
 function venueTypeLabels(type) {
   const key = String(type || '').trim().toLowerCase();
-  if (key === 'bar') return { ja: 'バー', en: 'Bar' };
-  if (key === 'livehouse') return { ja: 'ライブハウス', en: 'Live House' };
-  return { ja: 'クラブ', en: 'Club' };
+  if (key === 'bar') return { ja: VENUE_TYPE_LABELS_JA.bar, en: 'Bar' };
+  if (key === 'livehouse') return { ja: VENUE_TYPE_LABELS_JA.livehouse, en: 'Live House' };
+  return { ja: VENUE_TYPE_LABELS_JA.club, en: 'Club' };
 }
 
 function venueTitleTypeJa(type) {
@@ -3473,7 +3486,14 @@ function venueMetaDescription(v, lang, fallback) {
     ? (v.metaDescription_en || v.meta_description_en)
     : (v.metaDescription || v.meta_description);
   const trimmed = String(direct ?? '').trim();
-  return trimmed || fallback;
+  return trimmed && !venueMetaDescriptionHasCapacity(trimmed, lang) ? trimmed : fallback;
+}
+
+function venueMetaDescriptionHasCapacity(text, lang = 'ja') {
+  const value = String(text || '');
+  return lang === 'en'
+    ? /(?:\bcapacity\b|\b(?:seats?|people|persons|standing)\b|\bfor(?:\s+(?:about|around|roughly|up\s+to|some))?\s+\d[\d,]*\b|\bhold(?:s|ing)?\s+(?:about|around|up\s+to)?\s*\d[\d,]*\b|\b\d[\d,]*\s+(?:guests|patrons|capacity|standing|seated)\b|\broom\s+for\s+\d[\d,]*\b)/i.test(value)
+    : /(?:キャパ(?:シティ)?|収容(?:人数)?|\d[\d,]*\s*(?:人|名|席))/.test(value);
 }
 
 function firstSentence(text, lang) {
@@ -3487,15 +3507,14 @@ function firstSentence(text, lang) {
 
 function venueIntroHasCapacity(text, lang) {
   return lang === 'en'
-    ? /\b(?:capacity|seats?|people|persons|standing)\b|\b\d[\d,]*\s*(?:seats?|people|persons)\b/i.test(text)
+    ? /(?:\bcapacity\b|\b(?:seats?|people|persons|standing)\b|\bfor(?:\s+(?:about|around|roughly|up\s+to|some))?\s+\d[\d,]*\b|\bhold(?:s|ing)?\s+(?:about|around|up\s+to)?\s*\d[\d,]*\b|\b\d[\d,]*\s+(?:guests|patrons|capacity|standing|seated)\b|\broom\s+for\s+\d[\d,]*\b)/i.test(text)
     : /(?:キャパ|収容|\d[\d,]*\s*(?:人|名|席))/.test(text);
 }
 
-function venueGeneratedDescription({ intro, access, hours, lang, fallback, max }) {
+function venueGeneratedDescription({ name, type, area, city, intro, access, lang, fallback, max }) {
   // Keep source wording intact. Only trim the field boundary and add a
   // sentence boundary when a source field omitted terminal punctuation.
   const normalize = (text) => String(text || '').trim();
-  const introSentence = normalize(firstSentence(intro, lang));
   const stop = lang === 'en' ? '.' : '。';
   const sentence = (text) => {
     const value = normalize(text);
@@ -3504,24 +3523,63 @@ function venueGeneratedDescription({ intro, access, hours, lang, fallback, max }
     if (lang === 'ja' && /[。！？]$/.test(value)) return value;
     return `${value}${stop}`;
   };
+  const introSentences = [];
+  let remainingIntro = normalize(intro);
+  while (remainingIntro && introSentences.length < 2) {
+    const current = firstSentence(remainingIntro, lang);
+    if (!current) break;
+    introSentences.push(normalize(current));
+    remainingIntro = normalize(remainingIntro.slice(current.length));
+  }
+  const introSentence = introSentences[0] || '';
+  const introSecondSentence = introSentences[1] || '';
   const accessSentence = sentence(access);
-  const hoursSentence = hours
-    ? `${lang === 'en' ? 'Hours' : '営業時間'}: ${sentence(hours)}`
-    : '';
   const join = (parts) => parts.filter(Boolean).join(lang === 'en' ? ' ' : '');
+  const maxLength = max;
   const introAllowed = introSentence && !venueIntroHasCapacity(introSentence, lang)
+    && introSentence.length <= maxLength
     ? introSentence
     : '';
-  const candidates = [
-    join([introAllowed, accessSentence, hoursSentence]), // 1. I → A → H
-    join([introAllowed, accessSentence]),                 // 2. I → A
-    join([accessSentence, hoursSentence]),                // 3. A → H
-    accessSentence,                                       // 4. A
-    join([introAllowed, hoursSentence]),                  // 5. I → H
-    introAllowed,                                         // 6. I
-    hoursSentence,                                        // 7. H
-  ];
-  return candidates.find((candidate) => candidate && candidate.length <= max) || fallback;
+  const secondAllowed = introSecondSentence && !venueIntroHasCapacity(introSecondSentence, lang)
+    ? introSecondSentence
+    : '';
+  const rawType = normalize(type).toLowerCase();
+  const hasType = Boolean(rawType);
+  const typeLabel = hasType ? venueTypeLabels(rawType)[lang] : '';
+  const areaLabel = lang === 'en' ? placeEn(area) : placeJa(area);
+  const cityLabel = lang === 'en' ? placeEn(city) : placeJa(city);
+  const areaWithoutCity = areaLabel && cityLabel
+    && areaLabel.toLocaleLowerCase() !== cityLabel.toLocaleLowerCase()
+    && !areaLabel.toLocaleLowerCase().includes(cityLabel.toLocaleLowerCase())
+    ? areaLabel
+    : '';
+  const japanesePlace = (value) => /[\u3040-\u30ff\u3400-\u9fff]/.test(value);
+  const japaneseAreaLabel = lang === 'ja' && japanesePlace(areaLabel) ? areaLabel : '';
+  const japaneseCityLabel = lang === 'ja' && japanesePlace(cityLabel) ? cityLabel : '';
+  const japaneseLeadPlace = japaneseAreaLabel || japaneseCityLabel;
+  const lead = lang === 'en'
+    ? (name && typeLabel && (areaWithoutCity || cityLabel)
+      ? `${name} is ${/^[aeiou]/i.test(typeLabel) ? 'an' : 'a'} ${typeLabel.toLocaleLowerCase()} in ${areaWithoutCity || cityLabel}${areaWithoutCity && cityLabel ? `, ${cityLabel}` : ''}.`
+      : '')
+    : (name && typeLabel && japaneseLeadPlace
+      ? `${name}は、${japaneseLeadPlace}の${typeLabel}。`
+      : '');
+  const accessWithLead = join([lead, accessSentence]);
+  const candidates = introAllowed
+    ? [
+      join([introAllowed, secondAllowed, accessSentence]), // 1. I1 → I2 → A
+      join([introAllowed, accessSentence]),                 // 2. I1 → A
+      introAllowed,                                          // 3. I1
+      fallback,                                              // 4. fallback
+    ]
+    : [
+      join([lead, secondAllowed, accessSentence]),            // 3. L → I2 → A
+      accessWithLead,                                         // 4. L → A
+      lead,                                                   // 5. L
+      accessSentence,                                         // 6. A (only without I1/L)
+      fallback,                                               // 7. fallback
+    ];
+  return candidates.find((candidate) => candidate && candidate.length <= maxLength) || fallback;
 }
 
 function venueEnglishTitle(v, name, area, city, attributes) {
@@ -3532,13 +3590,15 @@ function venueEnglishTitle(v, name, area, city, attributes) {
   ].filter(Boolean);
   const nameWithLocation = location.length ? `${name} (${location.join(', ')})` : name;
   const type = venueTypeLabels(v.type).en;
-  const typeAndCity = city && !includesPlace(city) ? `${type} in ${city}` : type;
+  // City is useful context even when it is already part of the venue name
+  // (e.g. CIRCUS TOKYO — Club in Tokyo). Keep it whenever the full title fits.
   const suffix = ' | TECHNO JAPAN';
   const candidates = [];
   for (let count = attributes.length; count >= 0; count -= 1) {
     const attrs = attributes.slice(0, count);
-    const core = `${nameWithLocation} — ${typeAndCity}`;
-    candidates.push(`${core}${attrs.length ? `: ${attrs.join(', ')}` : ''}${suffix}`);
+    const attrText = attrs.length ? `: ${attrs.join(', ')}` : '';
+    if (city) candidates.push(`${nameWithLocation} — ${type} in ${city}${attrText}${suffix}`);
+    candidates.push(`${nameWithLocation} — ${type}${attrText}${suffix}`);
   }
   return candidates.find((candidate) => candidate.length <= 65) || `${name} | TECHNO JAPAN`;
 }
@@ -3568,20 +3628,12 @@ function venuePage(v, lang = 'ja', allFestivals = [], editionsByFestival = new M
   const titleNameWithoutArea = nameKana ? `${name}（${nameKana}）` : name;
   const pick = (en, ja) => String((lang === 'en' ? (en || ja) : ja) ?? '').trim();
   const accessText = pick(v.access_en, v.access);
-  const hoursText = pick(v.hours_en, v.hours);
-  const charge = String((lang === 'en' ? (v.charge_en || v.charge) : v.charge) || '').trim();
   const hasAccess = Boolean(accessText);
-  const hasHours = Boolean(hoursText);
-  const hasCharge = Boolean(charge);
   const jaAttributes = [
     hasAccess && 'アクセス',
-    hasHours && '営業時間',
-    hasCharge && '料金',
   ].filter(Boolean);
   const enAttributes = [
     hasAccess && 'Access',
-    hasHours && 'Hours',
-    hasCharge && 'Cover Charge',
   ].filter(Boolean);
   const jaTitleCandidates = [
     `${titleName}｜${titleTypeJa}${jaAttributes.length ? `の${jaAttributes.join('・')}` : ''} — TECHNO JAPAN`,
@@ -3597,15 +3649,17 @@ function venuePage(v, lang = 'ja', allFestivals = [], editionsByFestival = new M
     ? `${name}${place ? ' (' + place + ')' : ''} — club / venue guide. Japan's underground dance music.`
     : `${name}${place ? '（' + place + '）' : ''}の基本情報。日本のアンダーグラウンド・ダンスミュージックのクラブ／ヴェニュー。`);
   const metaAccessText = lang === 'en' ? v.access_en : v.access;
-  const metaHoursText = lang === 'en' ? v.hours_en : v.hours;
   const addressText = String((lang === 'en' ? (v.address_en || v.address) : v.address) || '').trim();
   const metaFallback = lang === 'en'
     ? `${name} — club / venue guide. Japan's underground dance music.`
     : `${name}の基本情報。日本のアンダーグラウンド・ダンスミュージックの会場。`;
   const generatedDesc = venueGeneratedDescription({
+    name,
+    type: v.type,
+    area: v.area,
+    city: v.city,
     intro: lang === 'en' ? v.desc_en : v.desc,
     access: metaAccessText,
-    hours: metaHoursText,
     lang,
     fallback: metaFallback,
     max: lang === 'en' ? 155 : 110,
@@ -3646,7 +3700,6 @@ function venuePage(v, lang = 'ja', allFestivals = [], editionsByFestival = new M
   const goodToKnow = practical.map((feature) => venueFeatureLabel(feature, lang));
   const mapQuery = v.lat && v.lng ? `${v.lat},${v.lng}` : (v.address || '');
   const mapUrl = mapQuery ? `https://maps.google.com/?q=${encodeURIComponent(mapQuery)}` : '';
-  const hoursFallback = lang === 'en' ? 'Hours vary by event. Check the official site for details.' : 'イベントにより異なります。公式サイトでご確認ください。';
   const typeUpper = String(v.type || '').trim().toUpperCase();
   const areaCity = [areaLabel, city].filter(Boolean).join(' · ') || '—';
   const featureChips = features.map((feature) => `<span class="pill">${esc(venueFeatureLabel(feature, lang))}</span>`).join('');
@@ -3716,18 +3769,19 @@ function venuePage(v, lang = 'ja', allFestivals = [], editionsByFestival = new M
   const addressValue = addressText
     ? `${esc(addressText)}${mapUrl ? ` <a class="mono venue-fact-link" href="${esc(safeUrl(mapUrl))}" target="_blank" rel="noopener">Google Maps ↗</a>` : ''}`
     : '—';
-  const factsHtml = `<div class="venue-facts">
-      <span class="mono red venue-facts-heading">Facts</span>
-      <div class="fact venue-fact venue-fact-first"><span class="mono">Type</span><span>${esc(typeUpper || '—')}</span></div>
-      <div class="fact venue-fact"><span class="mono">Area</span><span>${esc(areaCity)}</span></div>
-      <div class="fact venue-fact"><span class="mono">Address</span><span>${addressValue}</span></div>
-      <div class="fact venue-fact"><span class="mono">Access</span><span>${esc(accessText || '—')}</span></div>
-      <div class="fact venue-fact"><span class="mono">Genre</span><span class="mono venue-fact-value">${esc(genreLine || '—')}</span></div>
-      <div class="fact venue-fact"><span class="mono">Hours</span><span>${esc(hoursText || hoursFallback)}</span></div>
-      ${charge ? `<div class="fact venue-fact"><span class="mono">Charge</span><span>${esc(charge)}</span></div>` : ''}
-      ${features.length ? `<div class="fact venue-fact"><span class="mono">Features</span><span class="venue-feature-list">${featureChips}</span></div>` : ''}
+  const venueSpecRows = [
+    [lang === 'en' ? 'Area' : DETAIL_SPEC_LABELS_JA.venueArea, areaCity],
+    [lang === 'en' ? 'Address' : DETAIL_SPEC_LABELS_JA.venueAddress, addressValue, true],
+    [lang === 'en' ? 'Access' : DETAIL_SPEC_LABELS_JA.venueAccess, lang === 'en' ? v.access_en : v.access],
+    [lang === 'en' ? 'Type' : DETAIL_SPEC_LABELS_JA.venueType, venueTypeLabels(v.type)[lang]],
+    [lang === 'en' ? 'Genre' : 'ジャンル', genreLine],
+    ...(features.length ? [[lang === 'en' ? 'Features' : '特徴', `<span class="venue-feature-list">${featureChips}</span>`, true]] : []),
+  ].filter(([, value]) => String(value || '').trim());
+  const factsHtml = `<section class="venue-facts basic-specs" aria-label="${lang === 'en' ? 'Basic information' : DETAIL_SPEC_LABELS_JA.heading}">
+      <h2 class="mono red venue-facts-heading">${lang === 'en' ? 'Basic information' : DETAIL_SPEC_LABELS_JA.heading}</h2>
+      <dl>${venueSpecRows.map(([label, value, isHtml], index) => `<div class="fact venue-fact${index === 0 ? ' venue-fact-first' : ''}"><dt class="mono">${label}</dt><dd>${isHtml ? value : esc(value)}</dd></div>`).join('')}</dl>
       ${goodToKnowHtml}
-    </div>`;
+    </section>`;
 
   const lineupLine = (edition) => {
     const lineupRows = [...(lineupsByEdition.get(String(edition.EDITION_ID || '')) || [])]
@@ -4850,4 +4904,6 @@ ${FAVICON_TAGS}
   }
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main();
+export { venueMetaDescriptionHasCapacity, venueMetaDescription, venueIntroHasCapacity, venueGeneratedDescription };
+
+if (path.basename(process.argv[1] || '') === 'build-detail-pages.mjs') main();

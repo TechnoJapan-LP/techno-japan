@@ -3,6 +3,41 @@
 セッション間の短期的な引き継ぎ専用ログです。
 長い背景説明・事故の経緯・設計判断は [AUDIT_TECHNO_JAPAN.md](../AUDIT_TECHNO_JAPAN.md) に記録し、ここからリンクしてください。
 
+## 2026-12-10 / Codex / detail.css キャッシュバスター更新（未コミット）
+
+- `DETAIL_CSS_VERSION` と CMS プレビューを `detail.css?v=106`、`LP/cms.html` を `cms.js?v=252` に更新して詳細ページを再生成。`check_asset_versions.py`、`check_cms_detail_preview.mjs`、`LP` 配下の `detail.css?v=105` 残存チェックは成功。git 操作・データ・GAS・Publish は未実施。
+
+## 2026-12-10 / Codex / venue SEO・公開データ列整理（未コミット）
+
+### 実施
+- 英語会場 title の都市名重複回避を、65字以内なら `in City` を残す規則へ変更。`CIRCUS TOKYO` と `area51 Osaka` に反映し、`CIRCUS OSAKA` は66字になるため従来どおり省略。
+- `LP/cms.html` の `cms.js?v` を252→253へ更新。`detail.css` は今回変更していないため `DETAIL_CSS_VERSION=106` のまま。
+- `hours` / `hours_en` / `charge` / `charge_en` はシート取得・CMSフォーム読込・保存・AI補助・プレビュー入力には残し、公開 `LP/data.js` と `LP/data-hub.js` の生成出力から除外。会場詳細のFacts・FAQ・title候補にも出さない。
+- `LP/sitemap-news.xml` は生成日に依存する差分を origin/main 相当の内容へ戻した。
+
+### コミット
+- 未コミット（ユーザー指示により git 操作・Publish は未実施）。
+
+### 検証
+- 成功: `check_titles`、`check_venue_details`、`check_cms_detail_preview`、`check_cms_venue_access`、`check_venue_meta_description`、`check_venue_public_hours_charge`、`check_data_hub`、`check_cms_publish_guard`、`check_asset_versions.py`、`node --check LP/cms.js`。
+- `python3 scripts/generate-sitemap.py` は実行後、`sitemap-news.xml` の日付依存差分を復元。
+- `node scripts/build-detail-pages.mjs` は外部 Google Drive 画像の取得失敗フォールバックが大量に続いたため中断。したがって完全な再生成完走は未確認。
+- `check_jsonld` は会場5件（womb / circus-tokyo / saloon / solfa / unit）の `content-dates.json` hash mismatch が残り失敗。これは上記の再生成未完了に伴う未解消項目。
+
+### 変更したパターン
+- 英語 venue title の `name に city が含まれる場合の in City 省略` を、65字以内判定後に復元するパターン。
+- VENUES 公開生成の hours / hours_en / charge / charge_en 除外（data.js・data-hub.js・fetch-data.mjs・CMS生成）。
+- CMSキャッシュ版番号 `cms.js?v=252→253`。
+
+### 未確認の類似パターン
+- 完走した `build-detail-pages.mjs` による全詳細ページ再生成: 未確認（外部画像取得待ちで中断）。
+- 完走後の `check_jsonld` hash 更新結果: 未確認。
+- 実ブラウザで CMS の会場フォーム読込→プレビュー→保存、および本番 Publish: 未確認（ユーザー指示によりデータ/GAS/Publishは未実施）。
+
+### 次の担当への注意・判断待ち
+- 外部画像取得可能な環境で `node scripts/build-detail-pages.mjs` を完走させ、`content-dates.json` を生成規則どおり更新してから `check_jsonld` を再実行すること。
+- `CIRCUS OSAKA` の `in Osaka` 版は66字のため、65字制限を緩めない限り追加しない。
+
 ## 2026-10-21 / Codex / CMS アーティスト英語欄の重複修正（未コミット）
 
 ### 実施
@@ -18223,6 +18258,40 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 ### 次の担当への注意・判断待ち
 - preflight は環境制約と旧式検査のため全件成功していない。commit / push は行わない。
 - 生成HTML・サイトマップに差分が出ていないため、公開データの更新やCMS操作は不要。
+
+## 2026-12-10 / Codex / SEO phase2 venue data・基本スペック表・capacity非公開化（未コミット）
+
+### 実施
+- `scripts/fetch-data.mjs` は VENUES の `metaDescription` / 将来の `metaDescription_en` を保持し、公開JSON経路では `capacity` / `CAPACITY` だけを除外するよう修正した。`LP/cms.js` の `buildVenuesJs()` / `buildFullDataJs()` / `buildHubDataJs()` へ metaDescription 2列を追加し、capacity は公開出力から除外した。CMSのcapacity読込・保存・AI補助は残している。
+- `LP/cms.js` の会場編集フォーム、読込、追加・更新payload、export、`SHEET_FIELD_NAMES`、生成器を `metaDescription` / `metaDescription_en` 対応にした。`scripts/check_cms_venue_access.mjs` も追加8列の検査へ更新した。
+- `venueMetaDescriptionHasCapacity()` を切り出し、直接入力のmeta descriptionに容量表現があれば自動生成文へ戻す。`scripts/check_venue_meta_description.mjs` を追加した。
+- 会場の基本スペック表をエリア・住所・アクセス・営業時間・料金・タイプ、フェスを開催日・会場・所在地・チケット・公式サイトの `<dl>` に統一した。空値は行ごと出さず、ENはEN値が無い行を出さない。CMSプレビューも同じ行構成へ合わせ、キャパシティ・ジャンル・出演者数・開催回数は表に出さない。
+- `LP/detail.css` を v105 に更新し、`LP/cms.html` の `cms.js` を v248 へ更新した。`LP/data.js` / `LP/data-hub.js` のVENUESからcapacity行だけを除去した。
+- `scripts/gas-update/venue-columns.patch.gs` / README に、将来 `metaDescription_en` 列を本番GASへ追加する手貼り手順を追記した。GAS本番・シート・Publishは未操作。
+
+### コミット
+- 未コミット・未push（ユーザー指示どおり、git操作なし）。
+
+### 検証
+- 成功: `node scripts/build-detail-pages.mjs`、`node scripts/check_titles.mjs`、`node scripts/check_jsonld.mjs`、`node scripts/check_venue_details.mjs`、`node scripts/check_data_hub.mjs`、`node scripts/check_cms_detail_preview.mjs`、`node scripts/check_cms_venue_access.mjs`、`node scripts/check_cms_publish_guard.mjs`、`node scripts/check_venue_meta_description.mjs`、`python3 scripts/check_asset_versions.py`、`git diff --check`。
+- `LP/data.js` のVENUES差分はcapacity 30行の削除のみ。`LP/data-hub.js` はVENUES JSONからcapacityキーを除去した差分のみ。
+- 実ブラウザ確認: 未確認。CMSの入力→プレビュー→再表示→保存、PC/モバイル、JA/ENの操作確認は未確認。Publish pipelineと本番CMS Publishも未実施。
+- `bash scripts/preflight.sh`: 未実施（ユーザー指定どおりClaudeが実施）。
+
+### 変更したパターン
+- VENUESのmetaDescription / metaDescription_en の取得・正規化・CMS編集・payload・export・data.js生成。
+- 会場・フェス詳細の基本スペック `<dl>` とCMSテンプレートプレビュー。
+- 公開VENUESデータと生成器からのcapacityキー除外（CMS編集用capacityは保持）。
+- 直接meta descriptionの容量表現ガード、detail.css v105、cms.js v248。
+
+### 未確認の類似パターン
+- 確認済み・0件: `new Function` / `eval` の追加、VENUES公開データのcapacityキー、指定検査の静的経路。
+- 未確認: 実ブラウザのCMS保存保持、将来シートへ追加する `metaDescription_en` の本番GAS経由、Publish pipeline、localhostを必要とするpreflight検査。
+
+### 次の担当への注意・判断待ち
+- `metaDescription` は既存Q列の72件が次回Publishで反映されるため、データは変更していない。容量表現を含む値はページmetaでは自動文へ落ちるが、シート上の値は残る。
+- `metaDescription_en` 列をシートへ追加する際は、`scripts/gas-update/venue-columns.patch.gs` の列追加、GAS貼り替え・再デプロイ、`snapshot.js` 指紋更新が必要。今回GAS本番には触れていない。
+- 公開前に `bash scripts/preflight.sh` 全件成功、CMS `?cb=<乱数>` の強制再読込（`cms.js?v=248`）、実ブラウザでの入力→プレビュー→再表示→保存確認を行うこと。Publish pipeline / Publish Now はその後に実施する。
 ## 2026-12-10 / Codex / 段階1: venue meta description 修正（未コミット）
 
 ### 実施
@@ -18256,6 +18325,131 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 - `reports/handoff.md` を含めて commit すること。`bash scripts/preflight.sh` が通るまで push しないこと。
 - CMS・データへの書き込みはしていない。Publish pipeline と実ブラウザ確認は公開前手順に従うこと。
 
+## 2026-12-10 / Codex / フェス基本スペック表の幅修正（未コミット）
+
+### 実施
+- `LP/detail.css` の `.basic-specs.festival-specs` に限定して、旧 `.festival-facts` の6列／スマホ2列グリッドを打ち消した。section は block、直下 `dl` は全幅、各行は会場と同じ `120px minmax(0, 1fr)`。モバイルでも値列が狭くならず、横スクロールを出さない指定にした。
+- CMS のフェスプレビューは既に同じ `festival-facts facts basic-specs festival-specs` と `<dl>`／`venue-fact` 構造を出しているため、CSSの限定指定がそのまま適用されることを確認した。`LP/cms.js` は今回変更していない。
+- データ・GAS・Publish には触れていない。git操作・commit・pushもしていない。
+
+### コミット
+- 未コミット・未push（ユーザー指定どおり）。
+
+### 検証
+- 成功: `node scripts/build-detail-pages.mjs`（外部画像223件は取得できず既存寸法へフォールバック、詳細HTML665ページは更新0）、`node scripts/check_cms_detail_preview.mjs`、`node scripts/check_venue_details.mjs`、`python3 scripts/check_asset_versions.py`。
+- `check_asset_versions.py`: `detail.css?v=105` は正常、現在の ?v 導入後に変更されたアセットなし、同一アセットの版数混在なし。
+- 実ブラウザ測定: 未確認。既存CDP方式のlocalhost起動が sandbox の `listen EPERM` で失敗し、権限付き再実行の承認も得られなかった。1280px／375px、JA／EN の実測値は未取得。
+
+### 変更したパターン
+- フェス詳細の `.basic-specs.festival-specs` section／`dl`／`venue-fact` 行のレイアウト限定上書き。
+- モバイルのフェス基本スペック表で先頭行以外の上罫線を復元。
+
+### 未確認の類似パターン
+- 確認済み・0件: 会場詳細の `.venue-facts` への変更、旧 `.festival-facts` の他用途、CMSプレビューの同一クラス構造。
+- 未確認: 実ブラウザでの festivals/nippachi.html と en/festivals/nippachi.html の1280px／375px描画、CMSを開いた実表示。
+
+### 次の担当への注意・判断待ち
+- 公開前にlocalhostが利用できる環境で、JA／ENのフェス詳細とCMSプレビューを実ブラウザ確認すること。確認時は section／dl幅、`grid-template-columns`、横スクロールなしを記録する。
+- CMS変更ではないため今回のPublish pipeline／Publish Nowは未実施。`bash scripts/preflight.sh` 全件成功までは公開扱いにしないこと。
+
+## 2026-12-10 / Codex / CMS 詳細プレビューの日本語基本スペック同期（未コミット）
+
+### 実施
+- `LP/cms.js` の会場・フェス詳細プレビューを、ビルド側の日本語基本スペック表と同じ見出し、ラベル、行順、値の整形に変更した。
+- 会場タイプを `バー`／`ライブハウス`／`クラブ` に変更し、空の営業時間へ CMS 独自のフォールバックを足さないようにした。
+- `DETAIL_SPEC_LABELS_JA` と `VENUE_TYPE_LABELS_JA` を `scripts/build-detail-pages.mjs` と `LP/cms.js` に同値で置き、`scripts/check_cms_detail_preview.mjs` で一致を検査するようにした。`LP/cms.html` の `cms.js?v` は 248 → 249 に更新した。
+- データ、GAS、Publish、git操作は行っていない。
+
+### コミット
+- 未コミット・未push（ユーザー指定どおり）。
+
+### 検証
+- 成功: `node scripts/check_cms_detail_preview.mjs`、`node scripts/check_venue_details.mjs`、`node scripts/check_cms_venue_access.mjs`、`node --check LP/cms.js`。
+- `node scripts/build-detail-pages.mjs` は実行したが、外部画像223件の寸法取得がネットワーク失敗で長時間リトライしたため中断。完走・LP差分不増の確認は未完了。
+- `python3 scripts/check_asset_versions.py` は外部JavaScript／クエリ無し参照／差分側の cms.js 更新（248表記）までは確認したが、履歴検査が長時間化したため中断。v249変更後の完走結果は未確認。
+- 実ブラウザ確認、CMS入力→プレビュー→再表示→保存、Publish pipeline／Publish Nowは未実施。
+
+### 変更したパターン
+- CMS会場プレビューの基本スペック表（日本語ラベル、タイプ表記、空値の扱い）。
+- CMSフェスプレビューの基本スペック表（開催日、会場、所在地、チケット、公式サイト）。
+- ビルド／CMS間の日本語ラベル表・会場タイプ表の一致検査と `cms.js?v` 更新。
+
+### 未確認の類似パターン
+- 確認済み・0件: ビルド側のJA/EN詳細生成コード、CMSの会場・フェスプレビュー表構造、会場詳細検査対象。
+- 未確認: 実ブラウザでの `/venues/unit.html`／`/festivals/nippachi.html` を雛形にした CMS プレビュー、JA/ENの描画差、モバイル表示。
+
+### 次の担当への注意・判断待ち
+- ネットワークが利用できる環境で `node scripts/build-detail-pages.mjs` を完走させ、LPの差分が増えていないことを確認すること。続けて `python3 scripts/check_asset_versions.py` を完走させ、v249を確認すること。
+- 公開前は実ブラウザで会場・フェスの入力値を入れ、プレビュー表が日本語ページと一致することを確認する。`cms.html`変更のため Cmd+Shift+R を伝えること。
+- `bash scripts/preflight.sh` が全件成功するまでpushしないこと。
+
+## 2026-12-10 / Codex / SEO phase2 venue data Facts復元（未コミット）
+
+### 実施
+- フェス詳細のFacts帯をmain相当へ復元し、Date / Location + Map / Prefecture / Genre / Lineup / Editionsを保持した。
+- フェスの基本スペック表は帯の下へ追加し、帯と重複しない所在地（住所全文）・チケット・公式サイトだけを値がある場合に表示した。ENはADDRESS_ENのみを使用し、日本語住所をフォールバックしない。
+- 会場の基本スペック表は現行形を維持し、エリア / 住所 + Google Maps / アクセス / 営業時間 / 料金 / タイプ / ジャンルの順へ戻した。
+- CMSフェスプレビューはFacts帯と追加表を別々に更新し、CMS会場プレビューはGenre行と住所Google Mapsリンクをビルド側と同期した。
+- `scripts/check_venue_details.mjs` に会場Genre / Google MapsとフェスFactsの回帰検査を追加し、`scripts/check_cms_detail_preview.mjs` に新しいプレビュー構造の検査を追加した。
+- 比較結果: 全フェス・全会場のJA/EN生成HTMLについて `compare-facts.mjs` を実行し、origin/mainのFactsラベル・Map/Google Mapsリンクの消失は0件。
+- データ・GAS・Publishには触れていない。比較スクリプトと結果はリポジトリ外の `/private/tmp/claude-501/s/745097309174/scratchpad/` に保存した。
+
+### コミット
+- 未コミット・未push（ユーザー指定どおり）。
+
+### 検証
+- 成功: `node scripts/build-detail-pages.mjs`、`python3 scripts/generate-sitemap.py`、`node scripts/check_titles.mjs`、`node scripts/check_jsonld.mjs`、`node scripts/check_cms_detail_preview.mjs`、`node scripts/check_venue_details.mjs`、`node scripts/check_cms_venue_access.mjs`、`node scripts/check_venue_meta_description.mjs`、`node scripts/check_data_hub.mjs`、`python3 scripts/check_asset_versions.py`。
+- 比較結果ファイル: `/private/tmp/claude-501/s/745097309174/scratchpad/compare-facts.txt`（missing: 0）。
+- 99flags（日英）とunit（日英）のFacts帯・基本スペック表を生成HTMLで確認。変更前はフェスが表のみ（ジャンル/Map/Lineup/Editions欠落）、会場はGenre行と住所Google Mapsが欠落。変更後はフェス帯に6項目+Map、表に所在地/チケット/公式サイト、会場表に指定7行と住所Google Mapsがある。
+- 実ブラウザ確認: 未確認。接続済みブラウザがなく、ローカルサイトを開くブラウザ面に接続できなかった。よって公開済みとは報告しない。
+- `bash scripts/preflight.sh` は未実施。Publish pipeline / Publish Now / commit / pushも未実施。
+
+### 変更したパターン
+- `scripts/build-detail-pages.mjs` のフェスFacts帯復元、フェス追加表の重複除去、会場表のGenre行・住所リンク復元。
+- `LP/cms.js` のフェスFacts帯/追加表の分離更新、会場Genre行・住所リンク復元。
+- `scripts/check_cms_detail_preview.mjs` と `scripts/check_venue_details.mjs` の回帰検査。
+- 生成されたJA/ENフェス94ページ・会場38ページの詳細HTML。
+
+### 未確認の類似パターン
+- 確認済み・0件: 全JA/ENフェス・会場のorigin/main FactsラベルおよびMap/Google Mapsリンク欠落。
+- 未確認: 実ブラウザでの99flags/unitのJA/EN表示・リンク操作、CMS入力→プレビュー→再表示→保存の実画面確認、モバイル表示。
+
+### 次の担当への注意・判断待ち
+- 公開前に接続済みブラウザで `LP/festivals/99flags.html`、`LP/en/festivals/99flags.html`、`LP/venues/unit.html`、`LP/en/venues/unit.html` を確認し、Facts帯・表のテキストとMap/Google Maps遷移を記録すること。
+- CMSを開く場合は `cms.html?cb=<乱数>` とCmd+Shift+Rを使い、会場・フェスの入力→プレビュー→閉じる→再表示→保存を確認すること。
+- `bash scripts/preflight.sh` が全件成功するまでpushしないこと。データ/GAS/Publishは変更しないこと。
+
+## 2026-12-10 / Codex / SEO phase2 venue Features 行追補（未コミット）
+
+### 実施
+- 会場の基本スペック表で、ジャンル直後に Features 行を復元した。JA は「特徴」、EN は「Features」、値は main と同じ `venue-feature-list` 内の pill 表示。
+- features が空の会場は行を出さず、cash-only 等の実用 FEATURES は従来どおり pill と GOOD TO KNOW の両方へ表示する。
+- CMS 会場プレビューにも同じ Features 行を追加し、`check_cms_detail_preview.mjs` と `check_venue_details.mjs` に行・pill・空値の回帰検査を追加した。
+- データ・GAS・Publish は変更していない。commit / push は未実施。
+
+### コミット
+- 未コミット・未push（ユーザー指定どおり）。
+
+### 検証
+- 成功: `node scripts/build-detail-pages.mjs`、`python3 scripts/generate-sitemap.py`、`node scripts/check_titles.mjs`、`node scripts/check_jsonld.mjs`、`node scripts/check_cms_detail_preview.mjs`、`node scripts/check_venue_details.mjs`、`node scripts/check_cms_venue_access.mjs`、`node scripts/check_venue_meta_description.mjs`、`node scripts/check_data_hub.mjs`、`python3 scripts/check_asset_versions.py`。
+- `/private/tmp/claude-501/s/745097309174/scratchpad/compare2.py`: `pill: 0`、`Features/特徴: 0`。残る差分は `Facts` 見出し名とジャンル値の配置（ddへ移動）のみ。
+- 生成確認: `bonobo` の JA/EN に Features/特徴 と After-hours pill、実用FEATURES会場に GOOD TO KNOW、features空会場にFeatures行なし。
+- 実ブラウザ確認: 未確認。CMS入力→プレビュー→再表示→保存、JA/EN・PC/モバイルの実画面操作は未実施。公開済みとして報告しない。
+
+### 変更したパターン
+- `scripts/build-detail-pages.mjs` の会場基本スペック表末尾への Features 行追加。
+- `LP/cms.js` の会場プレビュー基本スペック表末尾への Features 行追加。
+- `scripts/check_cms_detail_preview.mjs` の Features 行生成検査、`scripts/check_venue_details.mjs` の Features/pill/空値検査。
+- Features を持つ15会場の日英生成HTML。
+
+### 未確認の類似パターン
+- 未確認: 実ブラウザでの全会場 Features 表示、CMS の入力→プレビュー→閉じる→再表示→保存、モバイル表示。
+- 確認済み・0件: compare2 の pill 欠落、Features/特徴の欠落。
+
+### 次の担当への注意・判断待ち
+- 公開前に接続済みブラウザで JA/EN の会場ページと `cms.html?cb=<乱数>` を確認し、Features pill と GOOD TO KNOW の表示・保持を記録すること。
+- `bash scripts/preflight.sh` が全件成功するまで push しないこと。データ/GAS/Publish には触れないこと。
+- `LP/cms.html` の `cms.js?v=249` を `v=250` に更新し、`python3 scripts/check_asset_versions.py` は作業ツリーの未コミット変更を含めて成功した。
 
 ## 2026-12-10 / Codex / 会場一覧ランダム順・会場ギャラリー（未コミット）
 
@@ -18303,3 +18497,178 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 - 変更したパターン: ハブ一覧のソート（venues-phase3.js のみ）、CITY チップ順、会場ギャラリーのマークアップ（build／cms.js の2箇所）。
 - 未確認の類似パターン: 実機 iPhone Safari でのスワイプ（headless のタッチ模擬のみ）。EN の会場ページは生成物の構造一致のみ確認、画面は未確認。フェス・アーティスト一覧の並び順は今回対象外（変更なし）。
 - 次の担当への注意: 会場ギャラリーの印は `.venue-gallery-dots`（ギャラリーの直後の兄弟要素）。CMS プレビューは差し替え前に既存の印を消す作り。
+
+## 2026-12-10 / Codex / 会場自動 meta description から営業時間を除外（未コミット）
+
+### 実施
+- `scripts/build-detail-pages.mjs` の `venueGeneratedDescription()` から営業時間（`H`）候補と呼び出し側の `metaHoursText` を削除した。自動生成候補は、上限内の最初のものを 1. 紹介文の最初の1文＋アクセス、2. アクセス、3. 紹介文の最初の1文、4. 既存 fallback の順で採用する。
+- キャパシティを含む紹介文の除外、文途中での切断なし、`…` なし、英語で日本語へ落とさない、データ文を実質加工しない動きは維持した。料金は自動生成候補に元々使われておらず、変更不要だった。
+- 手書き `metaDescription` / `metaDescription_en` の容量ガード付き優先分岐は変更していない。
+- `scripts/check_venue_meta_description.mjs` に、生成済み日英38枚ずつの description / og:description / twitter:description の一致と、自動生成文への `営業時間` / `Hours:` 混入禁止を追加した。容量ガードを通る手書き文がある場合は営業時間検査の対象外と明記し、現データでは手書き対象0件だった。
+- データ・GAS・Publish・CMSプレビュー・title・基本スペック表・FAQ・JSON-LDは変更していない。
+
+### コミット
+- 未コミット・未push（git操作なし。ユーザー指定どおり）。
+
+### 検証
+- 成功: `node scripts/build-detail-pages.mjs`、`python3 scripts/generate-sitemap.py`、`node scripts/check_titles.mjs`、`node scripts/check_jsonld.mjs`、`node scripts/check_venue_details.mjs`、`node scripts/check_venue_meta_description.mjs`、`node scripts/check_cms_detail_preview.mjs`。
+- `check_venue_meta_description.mjs`: 候補採用数は JA 1番37件 / 2番1件 / 3番0件 / 4番0件、EN 1番17件 / 2番19件 / 3番2件 / 4番0件。手書きmeta description除外は0件。日英76枚の自動生成 description に `営業時間` / `Hours:` は0件。
+- 指定4会場の自動生成 description（変更前 → 変更後）:
+  - `womb`: JA「WOMBは、2000年に渋谷・円山町で開業したクラブ。JR渋谷駅ハチ公口から徒歩10分、京王井の頭線神泉駅から徒歩3分。営業時間: イベントにより異なる（主に木金土・祝前日 23:00–04:30）。」→「WOMBは、2000年に渋谷・円山町で開業したクラブ。JR渋谷駅ハチ公口から徒歩10分、京王井の頭線神泉駅から徒歩3分。」、EN「WOMB opened in 2000 in Maruyamacho, Shibuya. 10 min walk from Shibuya Station (JR, Hachiko Exit); 3 min from Shinsen Station (Keio Inokashira Line).」→同じ。
+  - `unit`: JA「UNITは、2004年7月に代官山で開業したライブスペース兼クラブ。東急東横線代官山駅から徒歩2分。営業時間: 公演・イベントにより異なる。」→「UNITは、2004年7月に代官山で開業したライブスペース兼クラブ。東急東横線代官山駅から徒歩2分。」、EN「UNIT opened in July 2004 in Daikanyama as a live venue and club. 2 min walk from Daikanyama Station (Tokyu Toyoko Line). Hours: Varies by show/event.」→「UNIT opened in July 2004 in Daikanyama as a live venue and club. 2 min walk from Daikanyama Station (Tokyu Toyoko Line).」。
+  - `circus-tokyo`: JA「CIRCUS TOKYOは、大阪・アメリカ村のCIRCUSの東京店として2015年10月に渋谷で開業したクラブ。JR渋谷駅新南口から徒歩約5分。」→同じ、EN「About 5 min walk from Shibuya Station (JR New South Exit). Hours: Varies by event (club nights usually 23:00–05:00).」→「About 5 min walk from Shibuya Station (JR New South Exit).」。
+  - `o-east`: JA「Spotify O-EASTは、渋谷・道玄坂にあるライブハウス。JR・東京メトロ銀座線・副都心線・東急東横線渋谷駅から徒歩10分、京王井の頭線・東急田園都市線・東京メトロ半蔵門線渋谷駅から徒歩8分。」→同じ、EN「Spotify O-EAST is a live venue on Dogenzaka, Shibuya. Hours: Varies by event.」→「Spotify O-EAST is a live venue on Dogenzaka, Shibuya.」。
+- 実ブラウザ操作、Publish pipeline / Publish Now、preflight は未実施。今回の対象は自動 meta description の生成・検査で、公開はしていない。
+
+### 変更したパターン
+- `venueGeneratedDescription()` の営業時間候補削除と4候補への再整理。
+- venue page 生成呼び出しから `metaHoursText` を削除。
+- 自動生成会場 meta description 76枚の日英検査（手書き文は除外条件を明記）。
+- 生成済み会場ページの日英 meta description。
+
+### 未確認の類似パターン
+- 確認済み・0件: 料金を自動 meta description に使う別経路、`og:description` / `twitter:description` の自動生成経路、手書きmeta descriptionの現データ、候補4 fallback 採用。
+- 未確認: 将来データに手書き `metaDescription` / `metaDescription_en` が入り、容量ガードを通る場合の実ブラウザ表示、検索結果・SNSカード表示。
+
+### 次の担当への注意・判断待ち
+- 今回はユーザー指定どおり、営業時間／料金の title・基本スペック表・FAQ・JSON-LD・CMSプレビューは判断待ちとして触れていない。
+- 公開前は `bash scripts/preflight.sh` を完走させ、公開経路を動かす場合は別途実ブラウザ確認とhandoff記録を行うこと。データ・GAS・Publishには触れないこと。
+
+## 2026-12-10 / Codex / 会場自動 meta description のリード・2文目・検査追加（未コミット）
+
+### 実施
+- `scripts/build-detail-pages.mjs` の `venueGeneratedDescription()` と呼び出し側を変更。紹介文1文目が容量ガードに掛かる、会場名で始まらない、または無い場合は、基本スペック表と同じ地域・タイプから自動リードを作り、会場名始まりにした。
+- 日本語は `area` の日本語表記を優先し、無ければ city、タイプは「クラブ／バー／ライブハウス」。英語は type の小文字化、a/an、area と city の重複回避を実装した。
+- 紹介文2文目を容量ガード付きで追加し、JA 110字 / EN 155字の候補順（a〜f）を維持した。キャパ判定条件、手書き `metaDescription` / `metaDescription_en` の優先・容量ガード、営業時間・料金を自動文へ入れない動きは維持した。
+- `scripts/check_venue_meta_description.mjs` に、自動生成文の日英 name 始まり、営業時間・料金なし、上限内を追加。手書き文は従来どおり対象外。
+- データ・GAS・Publish・title・基本スペック表・FAQは変更していない。
+
+### コミット
+- 未コミット・未push（git操作なし。ユーザー指定どおり）。
+
+### 検証
+- 成功: `node scripts/build-detail-pages.mjs`、`python3 scripts/generate-sitemap.py`、`node scripts/check_titles.mjs`、`node scripts/check_jsonld.mjs`、`node scripts/check_venue_details.mjs`、`node scripts/check_venue_meta_description.mjs`、`node scripts/check_cms_detail_preview.mjs`。
+- 候補採用数: JA a=16 / b=13 / c=9 / d=0 / e=0 / f=0、EN a=2 / b=14 / c=18 / d=0 / e=4 / f=0。手書きmeta description除外は0件。
+- 自動生成文の文字数: JA 最短37字 `club-metro`、最長110字 `club-joule`。EN 最短35字 `bonobo`、最長152字 `clubasia`。
+- 指定3会場の自動生成 description（今回変更前 → 変更後）:
+  - `cavalier`: JA「阪急京都河原町駅から徒歩約5分。」→「CAVALIERは、NAKAGYOのバー。アンティーク家具と仮面が並ぶ空間で、メニューを置かず会話から一杯を仕立てる。阪急京都河原町駅から徒歩約5分。」、EN「About 5 min walk from Kyoto-Kawaramachi Station (Hankyu).」→「CAVALIER is a bar in Nakagyo, Kyoto. About 5 min walk from Kyoto-Kawaramachi Station (Hankyu).」
+  - `unit`: JA「UNITは、2004年7月に代官山で開業したライブスペース兼クラブ。東急東横線代官山駅から徒歩2分。」→同じ、EN「UNIT opened in July 2004 in Daikanyama as a live venue and club. 2 min walk from Daikanyama Station (Tokyu Toyoko Line).」→同じ。
+  - `club-metro`: JA「METROは、1990年4月に開業した京都のクラブ。京阪神宮丸太町駅2番出口直結。」→「CLUB METROは、神宮丸太町のクラブ。京阪神宮丸太町駅2番出口直結。」、EN「Directly connected to Exit 2 of Jingu-Marutamachi Station (Keihan Line).」→「CLUB METRO is a club in Jingu-Marutamachi, Kyoto. Directly connected to Exit 2 of Jingu-Marutamachi Station (Keihan Line).」
+- 実ブラウザ操作、`bash scripts/preflight.sh`、Publish pipeline / Publish Now は未実施。公開していない。
+
+### 変更したパターン
+- 自動リード（地域・タイプ・英語冠詞・地域重複回避）、紹介文2文目、name 始まり保証、JA/EN の上限候補選択。
+- 自動生成 meta description の name / 営業時間・料金 / 上限検査。
+- 生成済み会場詳細ページの日英 meta description と sitemap。
+
+### 未確認の類似パターン
+- 確認済み・0件: 手書きmeta description の現データ、容量ガード条件、`og:description` / `twitter:description` の一致、title・基本スペック表・FAQへの混入。
+- 未確認: 将来データで area/type/city が空、英語名と紹介文の表記が異なるケースの実ブラウザ表示、検索結果・SNSカード表示。
+
+### 次の担当への注意・判断待ち
+- ユーザー指定により、title・基本スペック表・FAQの営業時間／料金は判断待ちで未変更。
+- 公開前は `bash scripts/preflight.sh` と、必要な実ブラウザ確認を完走すること。データ・GAS・Publishには触れないこと。
+
+## 2026-12-10 / Codex / 会場自動 meta description の紹介文優先・日本語地名ガード（未コミット）
+
+### 実施
+- `scripts/build-detail-pages.mjs` の `venueGeneratedDescription()` から `introStartsWithName` 条件を削除し、容量ガードに掛からず上限内の紹介文1文目を会場名に関係なくそのまま採用するよう修正した。紹介文1文目が使えない場合だけ自動リードへ進み、アクセス単独は紹介文・リードが無い場合に限って候補に残した。
+- 日本語の自動リードは `placeJa(area)` の結果が日本語でない場合に使わず、`placeJa(city)` が日本語なら都市名へフォールバックした。両方とも日本語化できない場合は自動リードを作らない。英語の自動リードと紹介文1文目の既存の容量ガードは維持した。
+- `scripts/check_venue_meta_description.mjs` を実装と同じ候補順・日本語地名規則へ更新し、紹介文採用時は紹介文1文目始まり、自動リード採用時だけ会場名始まりを検査するよう変更した。日本語自動リードの未変換大文字地名も検査する。
+- データ・GAS・Publish・title・基本スペック表・FAQは変更していない。
+
+### コミット
+- 未コミット・未push（git操作なし。ユーザー指定どおり）。
+
+### 検証
+- 成功: `node scripts/build-detail-pages.mjs`、`python3 scripts/generate-sitemap.py`、`node scripts/check_titles.mjs`、`node scripts/check_jsonld.mjs`、`node scripts/check_venue_details.mjs`、`node scripts/check_venue_meta_description.mjs`、`node scripts/check_cms_detail_preview.mjs`。
+- `check_venue_meta_description.mjs`: 日英38枚ずつ、手書きmeta description除外0件。候補採用数は JA 1番21件 / 2番16件 / 3番1件、EN 1番2件 / 2番17件 / 3番19件。JA最短41字 `club-metro`（CLUB METRO）、最長106字 `oath`（OATH）。EN最短53字 `o-east`（Spotify O-EAST）、最長152字 `clubasia`（CLUBASIA）。
+- 自動リード: JA `cavalier`（CAVALIER）の1件。EN `circus-osaka`（CIRCUS OSAKA）、`cavalier`（CAVALIER）、`bar-boson`（BAR BOSON）の3件。
+- 指定5会場の生成済み説明文（字数）:
+  - `cavalier`: JA「CAVALIERは、京都のバー。アンティーク家具と仮面が並ぶ空間で、メニューを置かず会話から一杯を仕立てる。阪急京都河原町駅から徒歩約5分。」（70字） / EN「CAVALIER is a bar in Nakagyo, Kyoto. About 5 min walk from Kyoto-Kawaramachi Station (Hankyu).」（94字）
+  - `unit`: JA「UNITは、2004年7月に代官山で開業したライブスペース兼クラブ。東急東横線代官山駅から徒歩2分。」（50字） / EN「UNIT opened in July 2004 in Daikanyama as a live venue and club. 2 min walk from Daikanyama Station (Tokyu Toyoko Line).」（120字）
+  - `club-metro`: JA「METROは、1990年4月に開業した京都のクラブ。京阪神宮丸太町駅2番出口直結。」（41字） / EN「METRO opened in April 1990 in Kyoto, in a basement connected directly to Exit 2 of Keihan Jingu-Marutamachi Station, with a floor for about 300.」（144字）
+  - `aoyama-hachi`: JA「青山蜂は、1990年代半ばから渋谷と青山の境で営業を続けるクラブ。4階建てのビルの2〜4階を使い、2階のDJバー、3階のメインフロア、4階のラウンジとフロアごとに表情が異なる。渋谷駅から徒歩9分。」（98字） / EN「Aoyama Hachi has been running on the border of Shibuya and Aoyama since the mid-1990s. 9 min walk from Shibuya Station.」（119字）
+  - `bonobo`: JA「bar bonoboは、2005年にSEIが友人たちと神宮前の古民家を改装して開いたバー。」（45字） / EN「bar bonobo was opened in 2005 by SEI and friends in a converted old house in Jingumae.」（86字）
+
+### 変更したパターン
+- `venueGeneratedDescription()` の紹介文1文目の name 始まり条件削除、自動リードの日本語地名フォールバック、アクセス単独候補の適用条件。
+- 日英76ページの meta description 検査と候補集計、指定会場5件の生成結果。
+
+### 未確認の類似パターン
+- 確認済み・0件: 日英全76会場ページ、紹介文1文目の先頭、容量ガード、自動リードの会場名始まり、日本語未変換大文字地名、og:description / twitter:description の一致。
+- 未確認: `bash scripts/preflight.sh`、実ブラウザ操作、Publish pipeline / Publish Now、実機スマホ表示。今回の依頼ではPublish・GAS・データに触れていないため実施していない。
+
+### 次の担当への注意・判断待ち
+- 公開前に必須の `bash scripts/preflight.sh` と実ブラウザ確認を別途完走すること。CMS変更ではないが、公開する場合は handoff にURL・画面幅・操作・期待結果・実測結果を追記すること。
+- ユーザー指定どおり、title・基本スペック表・FAQ・データ・GAS・Publishは変更していない。
+
+## 2026-12-10 / Codex / 英語キャパ表現ガード拡張（未コミット）
+
+### 実施
+- `scripts/build-detail-pages.mjs` の `venueIntroHasCapacity()` 英語側に、`for (about|around|roughly|up to|some)? <数字>`、`hold(s|ing)? (about|around|up to)? <数字>`、`<数字> (guests|patrons|capacity|standing|seated)`、`room for <数字>` を追加した。
+- 日本語側の「公称」「約<数字>人」「<数字>名」「<数字>席」に該当する既存ガードは維持した。
+- `scripts/check_venue_meta_description.mjs` に指定4例の検出、`opened in April 1990` / `2 min walk from Daikanyama Station` / `Exit 2` / `the second floor` の非検出を追加し、全76ページの meta description を直接検査するようにした。
+- データ・GAS・Publish・git操作は行っていない。
+
+### コミット
+- 未コミット・未push（git操作なし。ユーザー指定どおり）。
+
+### 検証
+- 成功: `node scripts/build-detail-pages.mjs`、`python3 scripts/generate-sitemap.py`、`node scripts/check_venue_meta_description.mjs`、`node scripts/check_titles.mjs`、`node scripts/check_jsonld.mjs`、`node scripts/check_venue_details.mjs`。
+- 英語38ページ＋日本語38ページ、計76ページの `description` を検査し、英語・日本語ともキャパ表現は0件。`og:description` / `twitter:description` との一致も確認済み。
+- 検出: `with a floor for about 300`、`holds about 500 standing`、`It holds 1,300 standing or 565 seated`、`room for 80`。
+- 非検出: `opened in April 1990`、`2 min walk from Daikanyama Station`、`Exit 2`、`the second floor`。
+- 指定4会場の生成済み説明文:
+  - `club-metro`: JA「METROは、1990年4月に開業した京都のクラブ。京阪神宮丸太町駅2番出口直結。」 / EN「CLUB METRO is a club in Jingu-Marutamachi, Kyoto. Directly connected to Exit 2 of Jingu-Marutamachi Station (Keihan Line).」
+  - `unit`: JA「UNITは、2004年7月に代官山で開業したライブスペース兼クラブ。東急東横線代官山駅から徒歩2分。」 / EN「UNIT opened in July 2004 in Daikanyama as a live venue and club. 2 min walk from Daikanyama Station (Tokyu Toyoko Line).」
+  - `o-east`: JA「Spotify O-EASTは、渋谷・道玄坂にあるライブハウス。JR・東京メトロ銀座線・副都心線・東急東横線渋谷駅から徒歩10分、京王井の頭線・東急田園都市線・東京メトロ半蔵門線渋谷駅から徒歩8分。」 / EN「Spotify O-EAST is a live venue on Dogenzaka, Shibuya.」
+  - `bar-inc`: JA「BAR Incは、2024年2月に大阪・南船場の御堂筋沿いにオープンしたDJバー。大阪メトロ心斎橋駅から徒歩3分。」 / EN「BAR Inc opened in February 2024 on Midosuji in Minamisenba, Osaka, the third venue from the INC group after INC &amp; SONS and INC COCKTAILS.」
+- 実ブラウザ操作、`bash scripts/preflight.sh`、Publish pipeline / Publish Now は未実施。公開していない。
+
+### 変更したパターン
+- 英語の容量表現4系統の検出、容量と無関係な年・徒歩分数・出口・階数の除外検査。
+- 生成済み会場詳細ページの日英 description の全件検査。
+
+### 未確認の類似パターン
+- 確認済み・0件: 日本語容量表現、`og:description` / `twitter:description` の不一致、指定4会場の説明文。
+- 未確認: 実ブラウザ表示、実機スマホ表示、将来データに含まれる未列挙の英語表現。
+
+### 次の担当への注意・判断待ち
+- 公開前は `bash scripts/preflight.sh` と必要な実ブラウザ確認を完走すること。データ・GAS・Publishには触れないこと。
+
+## 2026-12-10 / Codex / 会場の営業時間・料金を公開出力から除外（未コミット）
+
+### 実施
+- `scripts/build-detail-pages.mjs` の会場 title から `営業時間` / `料金` / `Hours` / `Cover Charge` を除外。アクセスが無い会場は属性部分を付けない既存の title 候補へ落ちるようにした。
+- 同ファイルの会場基本スペック表から営業時間・料金行を除外し、会場FAQの営業時間質問と `hoursFallback` を除外。JSON-LD に FAQPage の営業時間質問・営業時間/料金フィールドを生成する経路は無いことを回帰検査で固定した。
+- `LP/cms.js` の会場プレビュー基本スペック表から営業時間・料金行だけを除外。CMSフォームの `hours / hours_en / charge / charge_en` の読込・保存・export・data.js生成経路は変更していない。
+- `scripts/check_venue_details.mjs`、`scripts/check_cms_detail_preview.mjs`、`scripts/check_cms_venue_access.mjs` の旧「料金行があること」検査を「営業時間・料金行が無いこと」へ反転した。
+- `scripts/check_venue_public_hours_charge.mjs` を追加し、生成済み会場38件×日英76枚の title・基本スペック表・FAQ・JSON-LD・meta について、hours/charge のラベル・データ値・JSON-LDキーの漏れを検査。`After-hours` と紹介文内の自然な語は除外し、紹介文内の語の残存数を報告する。
+- `scripts/preflight.sh` に新しい検査を登録。会場一覧ハブ（JA/EN）、ハブJS、llms.txt を grep で確認し、営業時間・料金の公開出力は確認済み・0件（新検査の対象外経路）だった。
+- データ・GAS・Publish・git操作は行っていない。CSS変更なし。既存の `detail.css?v=106` / `cms.js?v=252` は変更不要と判定。
+
+### コミット
+- 未コミット・未push（git操作なし。ユーザー指定どおり）。
+
+### 検証
+- 成功: `node scripts/build-detail-pages.mjs`（会場日英76枚更新）、`python3 scripts/generate-sitemap.py`、`node scripts/check_titles.mjs`、`node scripts/check_jsonld.mjs`、`node scripts/check_venue_details.mjs`、`node scripts/check_cms_detail_preview.mjs`、`node scripts/check_cms_venue_access.mjs`、`node scripts/check_venue_meta_description.mjs`、`node scripts/check_venue_public_hours_charge.mjs`、`python3 scripts/check_asset_versions.py`（結果は完走後追記）。
+- 新検査: `✅ 会場38件 × JA/ENのtitle・本文・FAQ・JSON-LD・metaにhours/charge漏れなし`。紹介文内に営業時間・料金の語が残る会場は3件（6言語別、`about` / `dj-bar-steam` / `daphnia`）。`After-hours` は許容対象。
+- 指定3会場の title / 基本スペック（変更前 → 変更後）:
+  - `unit` JA: `UNIT（ユニット）代官山｜ライブハウスのアクセス・営業時間・料金 — TECHNO JAPAN` → `UNIT（ユニット）代官山｜ライブハウスのアクセス — TECHNO JAPAN`。Facts: `営業時間 公演・イベントにより異なる / 料金 公演により異なる（別途ドリンク代）` → `（両行なし）`。
+  - `unit` EN: `UNIT (Daikanyama) — Live House in Tokyo: Access | TECHNO JAPAN` → 同じ。Facts: `Hours Varies by show/event / Cover charge Varies by show (plus drink charge)` → `（両行なし）`。
+  - `womb` JA: `WOMB（ウーム）渋谷｜クラブのアクセス・営業時間・料金 — TECHNO JAPAN` → `WOMB（ウーム）渋谷｜クラブのアクセス — TECHNO JAPAN`。Facts: `営業時間 イベントにより異なる（主に木金土・祝前日 23:00–04:30） / 料金 イベントにより異なる（例：前売¥3,000／当日¥4,000）` → `（両行なし）`。
+  - `womb` EN: `WOMB (Shibuya) — Club in Tokyo: Access, Hours | TECHNO JAPAN` → `WOMB (Shibuya) — Club in Tokyo: Access | TECHNO JAPAN`。Facts: `Hours Varies by event (mainly Thu–Sat and nights before holidays, 23:00–04:30) / Cover charge Varies by event (e.g. ¥3,000 advance / ¥4,000 door)` → `（両行なし）`。
+  - `oath` JA: `OATH（オース）渋谷｜ヴェニューのアクセス・営業時間・料金 — TECHNO JAPAN` → `OATH（オース）渋谷｜ヴェニューのアクセス — TECHNO JAPAN`。Facts: `営業時間 毎日 20:00〜翌5:00（イベントにより異なる、週末は朝まで延長あり） / 料金 イベントにより異なる（概ね ¥1,000〜1,500）` → `（両行なし）`。
+  - `oath` EN: `OATH (Shibuya) — Bar in Tokyo: Access, Hours | TECHNO JAPAN` → `OATH (Shibuya) — Bar in Tokyo: Access | TECHNO JAPAN`。Facts: `Hours Daily 20:00–05:00 (varies by event; later on some weekends) / Cover charge Varies by event (roughly ¥1,000–1,500)` → `（両行なし）`。
+- `bash scripts/preflight.sh`: 81件成功 / 25件失敗。今回の変更に関係する `VENUES 詳細ページ` と `VENUES 公開出力の営業時間・料金除外` は成功。失敗は外部画像取得を含む詳細ページ生成2件の240秒timeoutと、sandboxのlocalhost bind `EPERM` による実ブラウザ系23件（既存環境制約）。`check_asset_versions.py` は `cms.js → ?v=252`、`detail.css → ?v=106` を確認して成功。実ブラウザ確認、Publish pipeline / Publish Now は未実施。公開していない。
+
+### 変更したパターン
+- 会場日英titleの属性列、会場日英基本スペック表、会場日英FAQ、CMS会場プレビュー基本スペック表、会場公開出力回帰検査、preflight登録。
+
+### 未確認の類似パターン
+- 確認済み・0件: `LP/venues.html` / `LP/en/venues.html`、`LP/app.js`、`llms.txt` の営業時間・料金公開表示。JSON-LDの `openingHours` / `priceRange` 等のキー。全76枚のtitle・Facts・FAQ・JSON-LD・metaのhours/charge値。
+- 未確認: 実ブラウザでのCMS入力→プレビュー→閉じる→再表示→保存、実機スマホ表示、Publish pipeline / Publish Now。
+
+### 次の担当への注意・判断待ち
+- ユーザー指定どおり、hours / hours_en / charge / charge_en のデータとCMS入力欄は残している。公開前は `bash scripts/preflight.sh` の全件成功と実ブラウザ確認を完走すること。CMS/Publish経路を変更していないため、Publishは実施しない。

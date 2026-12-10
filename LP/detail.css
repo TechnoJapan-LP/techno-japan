@@ -1066,6 +1066,40 @@ a.lineup-item:hover { border-color: var(--accent); color: var(--accent); opacity
   padding-bottom: 12px;
   border-bottom: 1px solid var(--text-a30);
 }
+.venue-facts dl,
+.venue-facts dt,
+.venue-facts dd { margin: 0; }
+.detail-page .venue-facts-heading,
+.festival-design-v2 .venue-facts-heading {
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: .15em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+.festival-design-v2 .festival-specs .venue-fact {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr);
+  gap: 16px;
+  align-items: baseline;
+  min-width: 0;
+  padding: 14px 0;
+  border-left: 0;
+  border-top: 1px solid var(--text-a10);
+}
+.festival-design-v2 .basic-specs.festival-specs {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+.festival-design-v2 .basic-specs.festival-specs > dl {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+}
 .venue-fact {
   display: grid;
   grid-template-columns: 120px minmax(0, 1fr);
@@ -1859,6 +1893,9 @@ a.lineup-item:hover { border-color: var(--accent); color: var(--accent); opacity
   .festival-design-v2 .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .festival-design-v2 .fact { padding: 14px 0; border-left: 0; border-top: 1px solid var(--text-a08); }
   .festival-design-v2 .fact:nth-child(-n + 2) { border-top: 0; }
+  .festival-design-v2 .festival-specs .venue-fact { padding: 14px 0; border-left: 0; }
+  .festival-design-v2 .festival-specs .venue-fact-first { border-top: 0; }
+  .festival-design-v2 .festival-specs .venue-fact:not(.venue-fact-first) { border-top: 1px solid var(--text-a10); }
   .festival-design-v2 .fact-date { font-size: clamp(28px, 8vw, 34px); }
   .festival-design-v2 .festival-actions { flex-direction: column; align-items: stretch; padding: 24px 0; }
   .festival-design-v2 .festival-action-buttons { display: grid; grid-template-columns: 1fr 1fr; }
