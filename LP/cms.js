@@ -277,6 +277,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   updateVenueSubtypeVisibility();
   initGradientPresets();
   injectPublishingSections();
+  organizeVenueForm();
   renderRecentItems();
   renderTrashCount();
   refreshImageSyncButton();
@@ -336,6 +337,7 @@ function injectFormSectionLabels(){
     const el = document.getElementById(fieldId);
     const group = el && el.closest('.form-group');
     if (!group) return;
+    if (group.closest('.venue-form-section')) return;
     const h = document.createElement('div');
     h.className = 'form-section-label';
     h.textContent = label;
@@ -347,7 +349,7 @@ function markRequiredFields(){
   ['v-id','v-name','f-id','f-name','a-id','a-name','e-name','ar-id','ar-title'].forEach(id => {
     const el = document.getElementById(id);
     const label = el && el.closest('.form-group')?.querySelector('label');
-    if (label && !label.querySelector('.req-star')) {
+    if (label && !label.querySelector('.req-star') && !label.querySelector('.required-mark')) {
       const star = document.createElement('span');
       star.className = 'req-star';
       star.textContent = '*';
@@ -379,6 +381,130 @@ function injectPublishingSections(){
       if(section === 'article' && ig) btnRow.before(ig);
     }
   });
+}
+
+/* 会場フォームは、保存用の field id / name / handler を変えずに、
+   表示時だけ「意味の近い項目をまとめる」構造へ移す。動的な公開設定欄も
+   ここで DESCRIPTION / SEO の区切りへ分配する。 */
+function organizeVenueForm(){
+  const form=document.getElementById('form-venue');
+  if(!form || form.dataset.organized==='1') return;
+  const originalChildren=[...form.children];
+  const labelMap={
+    'v-id':['ID','ID','required'], 'v-name':['会場名','Name','required'],
+    'v-name_kana':['読み（カタカナ）','Kana'], 'v-genre':['ジャンル','Genre'], 'v-features':['特徴','Features'], 'v-type':['種別','Type','required'],
+    'v-subtype':['バーの種類','Bar subtype'], 'v-capacity':['キャパ','Capacity'],
+    'v-city':['都市','City','required'], 'v-area':['エリア','Area'],
+    'v-address':['住所','Address'], 'v-address_en':['住所（英語）','Address (EN)'],
+    'v-access':['アクセス','Access'], 'v-access_en':['アクセス（英語）','Access (EN)'],
+    'v-lat':['緯度','Lat'], 'v-lng':['経度','Lng'], 'v-image':['画像パス（自動）','Image path (auto)'],
+    'v-imageUrl':['URL から取り込み','Import from URL'], 'v-imagePosition':['表示位置','Position'],
+    'v-desc':['紹介文','Description'], 'v-url':['公式サイト URL','Official website URL'],
+    'v-instagram':['Instagram','Instagram'], 'v-hours':['営業時間','Hours'],
+    'v-hours_en':['営業時間（英語）','Hours (EN)'], 'v-charge':['料金','Charge'],
+    'v-charge_en':['料金（英語）','Charge (EN)']
+  };
+  const sections=[
+    {id:'venue-basics',title:'基本情報',en:'BASICS',open:true,ids:['v-id','v-name','v-name_kana','v-type','v-subtype','v-capacity','v-genre','v-features']},
+    {id:'venue-location',title:'場所・アクセス',en:'LOCATION',open:true,ids:['v-city','v-area','v-address','v-address_en','v-access','v-access_en','v-lat','v-lng','v-map']},
+    {id:'venue-photos',title:'写真',en:'PHOTOS',open:true,ids:['v-image','v-imageUrl','v-imagePosition','v-gallery','v-gallery-2-path','v-gallery-2-url','v-gallery-2-position','v-gallery-3-path','v-gallery-3-url','v-gallery-3-position']},
+    {id:'venue-description',title:'紹介文',en:'DESCRIPTION',open:true,ids:['v-desc']},
+    {id:'venue-links',title:'リンク・SNS',en:'LINKS',open:true,ids:['v-url','v-instagram']},
+    {id:'venue-hours',title:'営業時間・料金',en:'HOURS & CHARGE',open:false,note:'サイトには表示されません（内部の記録用）',ids:['v-hours','v-hours_en','v-charge','v-charge_en']},
+    {id:'venue-seo',title:'公開設定・SEO',en:'PUBLISHING & SEO',open:false,ids:[]}
+  ];
+  const sectionNodes=new Map();
+  sections.forEach(s=>{
+    const d=document.createElement('details'); d.id=s.id; d.className='venue-form-section'; d.open=s.open;
+    const summary=document.createElement('summary');
+    summary.innerHTML=`<span>${s.title}</span><span class="venue-section-en">${s.en}</span>${s.note?`<span class="venue-section-note">${s.note}</span>`:''}${s.id==='venue-seo'?'<span class="venue-status-summary" id="venue-status-summary"></span>':''}`;
+    const body=document.createElement('div'); body.className='venue-section-grid';
+    d.append(summary,body); form.appendChild(d); sectionNodes.set(s.id,{node:d,body});
+  });
+  const sectionForId=new Map();
+  sections.forEach(s=>s.ids.forEach(id=>sectionForId.set(id,s.id)));
+  const setVenueLabel=(group,id,labelOverride)=>{
+    const text=labelOverride || labelMap[id], label=group?.querySelector(':scope > label');
+    if(text && label) label.innerHTML=`${text[0]} <span class="label-hint">${text[1]}</span>${text[2]?'<span class="required-mark">必須</span>':''}`;
+  };
+  // 元の直下要素を一度だけ割り当てる。idの無い upload-fallback も明示的に扱う。
+  originalChildren.forEach(child=>{
+    if(child.id==='venue-btn-new' || child.classList.contains('venue-publishing-block')) return;
+    let targetId='';
+    if(child.classList.contains('upload-fallback')) targetId='venue-photos';
+    else if(child.classList.contains('form-group')){
+      const childIds=[...child.querySelectorAll('[id]')].map(el=>el.id);
+      const controlId=childIds.find(id=>sectionForId.has(id));
+      targetId=sectionForId.get(controlId) || '';
+      if(targetId) setVenueLabel(child,controlId);
+    }
+    if(!targetId){
+      console.warn('[CMS venue layout] 未割当の直下要素',child);
+      return;
+    }
+    sectionNodes.get(targetId).body.appendChild(child);
+    const controlId=[...child.querySelectorAll('[id]')].map(el=>el.id).find(id=>sectionForId.has(id));
+    if(['v-address','v-address_en','v-access','v-access_en'].includes(controlId)) child.classList.remove('full');
+  });
+  // 動的ブロックは外枠を捨て、項目単位で所定の区切りへ移す。
+  const dynamic=originalChildren.find(child=>child.classList.contains('venue-publishing-block'));
+  if(dynamic){
+    const descriptionWrap=dynamic.querySelector('.venue-dynamic-description');
+    const englishSections=descriptionWrap?.querySelectorAll('.pub-section') || [];
+    const englishSection=englishSections[0];
+    const nameEn=englishSection?.querySelector('#v-nameEn')?.closest('.form-group');
+    const descEn=englishSection?.querySelector('#v-descEn')?.closest('.form-group');
+    const metaEn=englishSection?.querySelector('#v-metaDescription_en')?.closest('.form-group');
+    setVenueLabel(nameEn,'v-nameEn',['英語名','Name (EN)']);
+    setVenueLabel(descEn,'v-descEn',['紹介文（英語）','Description (EN)']);
+    setVenueLabel(metaEn,'v-metaDescription_en',['検索結果の説明文（英語）','Meta description (EN)']);
+    const nameGroup=document.getElementById('v-name')?.closest('.form-group');
+    if(nameEn) nameGroup?.after(nameEn);
+    const descGroup=document.getElementById('v-desc')?.closest('.form-group');
+    if(descEn) descGroup?.after(descEn);
+    const seo=sectionNodes.get('venue-seo').body;
+    const publishSection=dynamic.querySelectorAll('.pub-section')[1];
+    const seoGroups=publishSection ? [...publishSection.querySelectorAll('.form-group')] : [];
+    seoGroups.forEach(group=>seo.appendChild(group));
+    const metaJa=seo.querySelector('#v-metaDescription')?.closest('.form-group');
+    if(metaEn) metaJa?.after(metaEn);
+    if(descEn) descEn.classList.add('full');
+    dynamic.remove();
+  }
+  const displayOrder={
+    'venue-basics':['v-name','v-nameEn','v-id','v-name_kana','v-type','v-subtype','v-capacity','v-genre','v-features'],
+    'venue-location':['v-city','v-area','v-address','v-address_en','v-access','v-access_en','v-lat','v-lng','v-map'],
+    'venue-photos':['v-image','v-imageUrl','v-imagePosition','v-gallery','v-gallery-2-path','v-gallery-2-url','v-gallery-2-position','v-gallery-3-path','v-gallery-3-url','v-gallery-3-position'],
+    'venue-description':['v-desc','v-descEn'],
+    'venue-links':['v-url','v-instagram'],
+    'venue-hours':['v-hours','v-hours_en','v-charge','v-charge_en']
+  };
+  Object.entries(displayOrder).forEach(([sectionId,ids])=>{
+    const body=sectionNodes.get(sectionId)?.body;
+    if(!body) return;
+    ids.forEach(id=>{
+      const group=document.getElementById(id)?.closest('.form-group');
+      if(group && group.parentElement===body) body.appendChild(group);
+    });
+  });
+  const status=document.getElementById('v-status');
+  status?.addEventListener('change',updateVenueStatusSummary);
+  updateVenueStatusSummary();
+  const btnRow=document.getElementById('venue-btn-new');
+  if(btnRow) form.appendChild(btnRow);
+  form.dataset.organized='1';
+}
+
+function updateVenueStatusSummary(){
+  const status=document.getElementById('v-status');
+  const summary=document.getElementById('venue-status-summary');
+  if(summary) summary.textContent=status ? (status.selectedOptions?.[0]?.textContent || status.value || '') : '';
+}
+
+function openVenueFormSectionForField(fieldId){
+  const field=document.getElementById(fieldId);
+  const section=field?.closest('.venue-form-section');
+  if(section) section.open=true;
 }
 
 function loadAuthorsForDropdown(){
@@ -5198,7 +5324,7 @@ function buildPublishingSection(section){
         </div>` : ''}
       </div>`;
   return `
-    <div class="form-group full">${enSection}
+    <div class="form-group full${section === 'venue' ? ' venue-publishing-block' : ''}" data-cms-publishing="${section}">${section === 'venue' ? '<div class="venue-dynamic-description">' : ''}${enSection}${section === 'venue' ? '</div>' : ''}
       <div class="pub-section">
         <h3>📤 PUBLISHING & SEO</h3>
         ${isArticle ? '<div class="label-hint">公開状態（Status）とタグは、上のフォームの Status / Tags 欄で設定します。</div>' : ''}
@@ -5355,6 +5481,7 @@ function setPubFields(section, row){
       hist.textContent = '⏱ Last edited: ' + d.toLocaleString('ja-JP') + (row.lastEditedBy ? ' by '+row.lastEditedBy : '');
     } else hist.textContent = '';
   }
+  if(section === 'venue') updateVenueStatusSummary();
 }
 function clearPubFields(section){
   const p = PUB_PREFIXES[section];
@@ -5383,6 +5510,7 @@ function clearPubFields(section){
   }
   const hist = document.getElementById(p+'-edit-history');
   if(hist) hist.textContent = '';
+  if(section === 'venue') updateVenueStatusSummary();
 }
 
 /* ==============================================================
@@ -5668,6 +5796,7 @@ function validateBeforeSave(section, payload){
   const urlFields = ['url','ticketUrl','instagram','soundcloud','bandcamp','website','link','image','flyer'];
   urlFields.forEach(f => {
     if(payload[f] && !payload[f].startsWith('images/') && !isValidUrl(payload[f])){
+      if(section === 'venue') openVenueFormSectionForField('v-'+f);
       errors.push(f + ': 有効なURLではありません ('+payload[f]+')');
     }
   });
@@ -8271,7 +8400,7 @@ function submitToSheet(section){
       type:g('v-type'),subtype:g('v-subtype'),hours:g('v-hours'),hours_en:g('v-hours_en'),name_kana:g('v-name_kana'),access:g('v-access'),access_en:g('v-access_en'),charge:g('v-charge'),charge_en:g('v-charge_en'),features:getSelectedFeatures('v-features').join('; '),image:g('v-image'),imagePosition:g('v-imagePosition'),genre:getSelectedGenres('v-genre').join(', '),
       capacity:g('v-capacity'),address:g('v-address'),address_en:g('v-address_en'),lat:g('v-lat'),lng:g('v-lng'),
       url:g('v-url'),instagram:g('v-instagram'),desc:g('v-desc'),metaDescription:g('v-metaDescription'),metaDescription_en:g('v-metaDescription_en')};
-    if(!payload.id||!payload.name)return toast('ID and Name required','error');
+    if(!payload.id||!payload.name){ openVenueFormSectionForField(!payload.id?'v-id':'v-name'); return toast('ID and Name required','error'); }
   }
   else if(section==='festival'){
     promoteLatestEditionDateToFestivalForm();

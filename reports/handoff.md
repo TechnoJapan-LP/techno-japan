@@ -18702,3 +18702,88 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 
 - 追加修正: `saveEdit` の保存キーを `payload.GALLERY_POSITION`（見出しと同じ綴り）へ変更し、未知の `payload.galleryPosition` を送らない検査を追加。
 - 追加修正: `check_venue_meta_description.mjs` は自動生成0件時に最短・最長表示で落ちず「自動生成 0件（全件手書き）」と表示。
+## 2026-12-10 / Codex / CMS会場入力画面の整理 第1弾（未コミット）
+
+### 実施
+- `LP/cms.js` の `organizeVenueForm()`（DOMContentLoaded後、L279–280）で、既存の field id・保存 payload・読込・handler を変えず、VENUES を BASICS / LOCATION / PHOTOS / DESCRIPTION / LINKS / HOURS & CHARGE / SEO の7区切りへ再配置。
+- 1〜5 は開、6〜7 は閉。住所・アクセス・営業時間・料金の英日ペアを隣接配置し、狭幅では既存ブレークポイントで1列化。必須表示は ID / 会場名 / 都市 / 種別に付与。
+- `buildPublishingSection()` の既存差し込み（`injectPublishingSections()` L374–382、`venue-btn-new` 直前）を維持し、`v-nameEn` / `v-descEn` / `v-metaDescription_en` を DESCRIPTION、SEOパネルを SEO 区切りへ移動。検証エラー時の対象区切り開閉ヘルパーも追加。
+- `LP/cms.css?v=69` と区切り用CSSを追加。専用検査 `scripts/check_cms_venue_form_layout.mjs` を preflight の CMS 検査へ登録。
+
+### コミット
+- 未コミット・未push（ユーザー指定どおり、git操作なし）。
+
+### 検証
+- 成功: `node --check LP/cms.js`、`node scripts/check_cms_venue_form_layout.mjs`、`node scripts/check_cms_venue_access.mjs`、`node scripts/check_cms_sound_gallery.mjs`、`node scripts/check_cms_publish_guard.mjs`、`node scripts/check_cms_fetch_path.mjs`。
+- 専用検査は、変更前固定の input/select/textarea id集合、7区切りの順序と所属、4組の隣接、動的差し込みマーカーを確認。
+- 実ブラウザ: 未確認。`node scripts/check_cms_layout.mjs` は sandbox の localhost bind `EPERM`、権限付き再実行は承認されず、Cua の browser access host も利用不可だった。したがって入力→プレビュー→閉じる→再表示→保存、PC/モバイルの実測は未確認。
+- `bash scripts/preflight.sh`、Publish pipeline / Publish Now、GAS書き込みは未実施（ユーザー指定どおり）。
+
+### 変更したパターン
+- VENUES の表示順、見出し・日英ラベル、`details/summary` 開閉、英日ペア配置、動的英語紹介文/SEO差し込み先、CMS CSS version 参照、専用レイアウト検査とpreflight登録。
+
+### 未確認の類似パターン
+- 確認済み・0件: VENUES の既存 field id、保存 payload、読込処理、画像/GALLERY制御、Bar Subtype、地図初期化に対するコード変更。
+- 未確認: 実ブラウザでの新規作成（追加写真入力不可を含む）、既存会場編集値の保持、SEO/HOURS閉区切りのエラー時自動展開、PC/狭幅の実測、認証済みCMSでの表示。
+
+### 次の担当への注意・判断待ち
+- 公開前に `?cb=<乱数>` 付きCMSを Cmd+Shift+R で開き、PC/狭幅で会場フォームを操作確認すること。未確認経路が残るため、現時点で公開済みとして扱わないこと。`bash scripts/preflight.sh` はClaudeが実施すること。
+- 必須表示の根拠: `submitToSheet('venue')` は `LP/cms.js:8336–8340` で ID / Name の空欄を拒否し、`submitVenue()` は `LP/cms.js:9897–9899` で同じチェック。City / Type は既存保存処理で必須拒否されていないため、表示上の「必須」だけを付与し、検証ロジックは変更していない。
+- 会場フォームへの後差し込み箇所一覧: `injectPublishingSections()`（`LP/cms.js:374–382`）の `btnRow.insertAdjacentHTML('beforebegin', buildPublishingSection(section))` 1箇所。VENUEの生成部品は `buildPublishingSection()`（`LP/cms.js:5239–5309`）内の `v-nameEn`、`v-descEn`、`v-metaDescription_en`、`v-metaDescription`、`v-ogImage`、`v-status`、`v-featuredFlag`、`v-tags`、`v-editorNotes`、`v-edit-history`。`organizeVenueForm()` が英語紹介文を DESCRIPTION、その他を SEO へ移す。
+
+## 2026-12-10 / Codex / 会場フォーム差し込み配置の追加修正（未コミット）
+
+### 実施
+- 曖昧な `:scope > .form-group.full` 探索を廃止し、`venue-publishing-block` / `data-cms-publishing="venue"` で差し込みブロックを特定。
+- `originalChildren` で会場フォーム直下の全子要素を走査し、idの無い `.upload-fallback` を PHOTOS へ明示的に移動。未知の可視直下要素は `console.warn` する。
+- 差し込み項目を分配: `v-nameEn` は BASICS の会場名直後、`v-descEn` は DESCRIPTION の日本語直後、Meta EN は SEO の Meta JA 直後、その他の公開設定・SEO項目は7番目へ移動。空の動的外枠は削除。
+- 7番目の見出しを「公開設定・SEO PUBLISHING & SEO」に変更し、Statusの選択肢表示文言を summary 右側へ常時表示。ユーザー操作・既存行読込・リセット時に更新。
+- レイアウト検査を強化し、差し込み関数を実行して動的idを検査、専用マーカー・全子要素走査・upload-fallback・summary更新経路を固定。
+
+### コミット
+- 未コミット・未push（git操作なし）。
+
+### 検証
+- 成功: `node --check LP/cms.js`、`node scripts/check_cms_venue_form_layout.mjs`、`node scripts/check_cms_venue_access.mjs`、`node scripts/check_cms_sound_gallery.mjs`、`node scripts/check_cms_publish_guard.mjs`、`node scripts/check_cms_fetch_path.mjs`、`git diff --check`。
+- 実ブラウザ撮影・preflight・Publish・GAS書き込みは未実施（ユーザー指定および既存環境制約）。
+
+### 変更したパターン
+- VENUE動的差し込みブロックの専用識別、項目単位の移動、id無し写真アップロード部品の割当、SEO summary公開状態、動的id/未割当検査。
+
+### 未確認の類似パターン
+- 確認済み・0件: venue以外の差し込み処理には専用クラスを付与せず、organizeVenueFormのvenue限定処理のみ変更。
+- 未確認: 認証済み1440px画面での撮影、狭幅での実測、入力→プレビュー→閉じる→再表示→保存、Status変更を含む実ブラウザ操作。
+
+### 次の担当への注意・判断待ち
+- Claudeの実画面確認で、フォーム直下に区切り・ボタン行以外が残らないこと、Name/Description/Metaの日英並び、Status summary、upload-fallbackのPHOTOS配置を確認すること。未確認のため公開済みとして扱わないこと。
+
+### 追加修正のCMS検査結果
+- 成功: `check_cms_ai_body`、`check_cms_article_generated_preview`、`check_cms_artist_bulk`、`check_cms_artist_preview`、`check_cms_auth_retry`、`check_cms_authors`、`check_cms_date_timezone`、`check_cms_delete`、`check_cms_detail_preview`、`check_cms_editions`、`check_cms_fetch_path`、`check_cms_genre_roundtrip`、`check_cms_geocode`、`check_cms_lineup`、`check_cms_lineup_link_preview`、`check_cms_name_ja`、`check_cms_preview_frame`、`check_cms_publish_guard`、`check_cms_sound_gallery`、`check_cms_venue_access`、`check_cms_venue_form_layout`、`check_cms_article_state.py`。
+- 実ブラウザ系は sandbox の localhost bind `EPERM`: `check_cms_focus_mode`、`check_cms_image_layouts`、`check_cms_layout`。`check_cms_instagram_image` は helper 検査自体は成功した後、同じlocalhost bindで終了。今回のコード検査の失敗ではない。
+
+## 2026-12-10 / Codex / 会場フォームの1440px表示順固定（未コミット）
+
+### 実施
+- `organizeVenueForm()` に区切りごとの `displayOrder` を追加し、DOM挿入順を明示固定。
+- BASICS は「会場名｜英語名」→「ID｜読み」→「種別｜バーの種類」→「キャパ」→ジャンル→特徴。
+- LOCATION は「都市｜エリア」→「住所｜住所（英語）」→「アクセス｜アクセス（英語）」→「緯度｜経度」→地図。
+- DESCRIPTION の英語欄を日本語欄の直後かつ全幅に変更。翻訳ボタンは欄内に保持。
+- `check_cms_venue_form_layout.mjs` に上記のDOM順固定配列を検査する項目を追加。
+
+### コミット
+- 未コミット・未push（git操作なし）。
+
+### 検証
+- 成功: `node --check LP/cms.js`、`node scripts/check_cms_venue_form_layout.mjs`、`node scripts/check_cms_venue_access.mjs`、`node scripts/check_cms_sound_gallery.mjs`、`git diff --check`。
+- 実画面撮影、preflight、Publish、GAS書き込みは未実施。Claudeが1440px実画面を確認すること。
+
+### 変更したパターン
+- VENUE区切り内のDOM順、英日ペアの左右順、紹介文英語欄の全幅化、表示順回帰検査。
+
+### 未確認の類似パターン
+- 確認済み・0件: 保存payload・読込処理・field id・ハンドラ・venue以外のフォーム。
+- 未確認: Claudeによる1440px撮影結果、狭幅での縦積み、実ブラウザでの入力値保持。
+
+### 次の担当への注意・判断待ち
+- Claudeの実画面で、基本情報・場所/アクセスの行順、住所の日本語左配置、紹介文英語の全幅、翻訳ボタン位置を確認すること。公開前にpreflightを実施すること。
+- `LP/cms.css` に `.form-group[hidden]{display:none}` を追加。hidden付きの `.form-group` は `#v-subtype-wrap`（VENUE）1件のみで、他に該当なし。専用検査で club=非表示 / bar=表示を確認。
