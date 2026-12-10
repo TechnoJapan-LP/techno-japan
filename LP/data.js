@@ -4528,6 +4528,8 @@ const VENUES = [
     lng: 139.695,
     url: "https://www.womb.co.jp/",
     instagram: "https://www.instagram.com/womb_tokyo/",
+    metaDescription: "WOMB（ウーム）は、渋谷・円山町のクラブ。神泉駅から徒歩3分、JR渋谷駅ハチ公口から徒歩10分。2000年に開業し、4階まで吹き抜けのメインフロアでテクノとハウスを軸にしたパーティーを開く。",
+    metaDescription_en: "WOMB is a club in Maruyamacho, Shibuya, Tokyo, 3 min walk from Shinsen Station or 10 min from Shibuya Station. Open since 2000; four-storey atrium floor.",
     desc_en: "WOMB opened in 2000 in Maruyamacho, Shibuya. Its second-floor main room rises through a void to the fourth floor, with a large mirror ball hanging from the ceiling. There are sub-floors on the first and fourth levels, and a third-floor terrace overlooks the main room; the terrace and LED production were added in a 2016 renovation. All-night parties, mostly on weekends, centre on techno and house with local and international DJs.",
     name_en: "WOMB",
     desc: "WOMBは、2000年に渋谷・円山町で開業したクラブ。2階のメインフロアは4階まで吹き抜けになっていて、天井から大型のミラーボールが下がる。1階と4階にサブフロア、3階にはメインフロアを見下ろすテラス席があり、テラスとLEDの演出設備は2016年の改装で加わった。テクノとハウスを軸に、国内外のDJを迎えるオールナイトのパーティーを週末中心に開いている。"
@@ -4550,6 +4552,8 @@ const VENUES = [
     lng: 139.7056,
     url: "https://circus-tokyo.jp/",
     instagram: "https://www.instagram.com/circus_tokyo/",
+    metaDescription: "CIRCUS TOKYO（サーカス東京）は、渋谷のクラブ。JR渋谷駅新南口から徒歩約5分。大阪CIRCUSの東京店として2015年に開業し、1階ラウンジと地下メインフロアでテクノ、ハウス、ベースミュージックを扱う。",
+    metaDescription_en: "CIRCUS TOKYO is a club in Shibuya, Tokyo, 5 min walk from Shibuya Station's New South Exit. Sister club of CIRCUS Osaka, open since 2015; techno, house, bass.",
     desc_en: "CIRCUS TOKYO opened in Shibuya in October 2015 as the Tokyo sister of CIRCUS in Osaka's Amerikamura, taking over the former Amate-Raxi space. The ground floor is a lounge with a DJ booth and bar, and the basement holds the main floor and stage. Bookings range from techno and house to drum and bass and bass music, with Japanese and international DJs and live acts.",
     name_en: "CIRCUS TOKYO",
     desc: "CIRCUS TOKYOは、大阪・アメリカ村のCIRCUSの東京店として2015年10月に渋谷で開業したクラブ。閉店したAmate-Raxiの跡地を引き継ぎ、1階はDJブースとバーのあるラウンジ、地下1階はステージを備えたメインフロアという2層構成をとる。テクノやハウスからドラムンベース、ベースミュージックまでジャンルをまたいでブッキングし、国内外のDJやライブアクトを迎えている。"
@@ -4571,6 +4575,8 @@ const VENUES = [
     lng: 139.7023,
     url: "https://saloon-tokyo.com/",
     instagram: "https://www.instagram.com/saloon_tokyo/",
+    metaDescription: "SALOON（サルーン）は、代官山のクラブ。東急東横線代官山駅から徒歩1分。Za HOUSEビル地下3階、UNITの真下にあり、テクノ、ハウス、ブロークンビーツなどのパーティーを開く。",
+    metaDescription_en: "SALOON is a club in Daikanyama, Tokyo, 1 min walk from Daikanyama Station. On level B3 of Za HOUSE, directly below UNIT; techno, house and broken beats.",
     desc_en: "SALOON is a compact club on the third basement level of the Za HOUSE building in Daikanyama, directly below UNIT, and some nights use both floors. The room covers about 200 square metres and is equipped with two CDJ-3000s and two Technics SL-1200MK6 turntables. Alongside techno and house, it hosts broken beat, jazz and other styles, with the DJ close to the floor.",
     name_en: "SALOON",
     desc: "SALOONは、代官山のZa HOUSEビル地下3階にある小規模なクラブ。地下2階のUNITと同じビルにあり、同日に両フロアを使う企画も組まれる。フロア面積は約200㎡で、CDJ-3000とTechnics SL-1200MK6を2台ずつ備える。テクノやハウスに加え、ブロークンビーツやジャズなどジャンルを限らないパーティーが開かれ、出演者とフロアの距離が近い。"
@@ -4592,6 +4598,8 @@ const VENUES = [
     lng: 139.6981,
     url: "https://nakameguro-solfa.com/",
     instagram: "https://www.instagram.com/solfa_nakameguro/",
+    metaDescription: "SOLFA（ソルファ）は、中目黒のクラブ。中目黒駅から徒歩約3分。2008年に開業し、メインフロアとバーラウンジの2エリアでハウス、テクノを中心としたパーティーを開く。",
+    metaDescription_en: "SOLFA is a basement club in Nakameguro, Tokyo, 3 min walk from Naka-Meguro Station. Open since 2008, with a main floor and bar lounge for house and techno.",
     desc_en: "SOLFA opened in September 2008 in a basement in Nakameguro. It has two areas, a main floor and a bar lounge. The main floor runs an RCF system built on TT25A tops and a TTS18A sub, and the lounge has its own DJ setup. House and techno anchor the calendar, alongside hip-hop and other nights, with Tokyo DJs and international guests.",
     name_en: "SOLFA",
     desc: "SOLFAは、2008年9月に中目黒で開業した地下のクラブ。メインフロアとバーラウンジの2エリアに分かれ、メインにはイタリアRCFのTT25AとサブウーファーTTS18Aを組み合わせたシステムを置く。ラウンジにも独立したDJ設備がある。ハウスとテクノを軸に、ヒップホップなどの企画も並び、国内のDJから海外のゲストまでが出演する。"
@@ -4614,6 +4622,8 @@ const VENUES = [
     lng: 139.7023,
     url: "https://www.unit-tokyo.com/",
     instagram: "https://www.instagram.com/unit_tokyo/",
+    metaDescription: "UNIT（ユニット）は、代官山のライブスペース兼クラブ。東急東横線代官山駅から徒歩2分。2004年に開業し、地下3階にSALOONを併設する。深夜はテクノやハウスのクラブイベントを開く。",
+    metaDescription_en: "UNIT is a live venue and club in Daikanyama, Tokyo, 2 min walk from Daikanyama Station. Open since 2004, with SALOON downstairs; late-night techno and house.",
     desc_en: "UNIT opened in July 2004 in Daikanyama as a live venue and club. Its main floor is on the second basement level of the Za HOUSE building, and the smaller SALOON sits one level below. Band and singer shows run in the day and evening, while late nights bring techno, house and bass music events with artists from Japan and abroad.",
     name_en: "UNIT",
     desc: "UNITは、2004年7月に代官山で開業したライブスペース兼クラブ。Za HOUSEビルの地下2階にメインフロアを構え、地下3階には小規模なSALOONを併設する。バンドやシンガーのライブを昼夜に行う一方、深夜はテクノやハウス、ベースミュージックのクラブイベントが開かれ、国内外のアーティストが出演している。"
@@ -4635,6 +4645,8 @@ const VENUES = [
     lng: 139.7106,
     url: "https://www.liquidroom.net/",
     instagram: "https://www.instagram.com/liquidroom_ebisu/",
+    metaDescription: "LIQUIDROOM（リキッドルーム）は、恵比寿のライブハウス。恵比寿駅から徒歩3分。1994年に新宿・歌舞伎町で開業し、2004年に恵比寿へ移転した。ライブ公演とテクノ、ハウスのオールナイトイベントを開く。",
+    metaDescription_en: "LIQUIDROOM is a live venue in Ebisu, Tokyo, 3 min walk from Ebisu Station. Opened in 1994, in Ebisu since 2004; live shows and all-night club events.",
     desc_en: "LIQUIDROOM first opened in 1994 in Kabukicho, Shinjuku. The Shinjuku venue closed at the end of 2003 and reopened in Ebisu in July 2004, where the main hall is joined by a lounge, a cafe and a gallery. Concerts by Japanese and international bands and singers form the core, with all-night club events featuring techno and house artists on the calendar too.",
     name_en: "LIQUIDROOM",
     desc: "LIQUIDROOMは、1994年に新宿・歌舞伎町で開業したライブハウス。新宿の店は2003年末に営業を終え、2004年7月に恵比寿で再開した。恵比寿ではメインホールのほかラウンジ、カフェ、ギャラリーを併設する。国内外のバンドやシンガーの公演を軸に、テクノやハウスのアーティストが出演するオールナイトのクラブイベントも組まれている。"
@@ -4656,6 +4668,8 @@ const VENUES = [
     lng: 139.6953,
     url: "https://clubasia.jp/",
     instagram: "https://www.instagram.com/clubasia/",
+    metaDescription: "clubasia（クラブエイジア）は、渋谷・円山町のクラブ。神泉駅から徒歩5分、JR渋谷駅ハチ公口から徒歩10分。1996年に開業し、2026年2月に改装オープンした。テクノ、ハウスからヒップホップまでを扱う。",
+    metaDescription_en: "clubasia is a club in Maruyamacho, Shibuya, Tokyo, 5 min walk from Shinsen Station or 10 min from Shibuya Station's Hachiko Exit. Techno to hip-hop.",
     desc_en: "clubasia opened in 1996 in Maruyamacho, Shibuya. Spread across several floors, its main room hosts everything from techno and house to hip-hop and live shows. For its 30th anniversary it reopened in February 2026 after a renovation that redid the ground-floor bar and installed Martin Audio WPL and SXH218 in the main room. The calendar mixes regular nights by local crews with touring international artists.",
     name_en: "CLUBASIA",
     desc: "clubasiaは、1996年に渋谷・円山町で開業したクラブ。複数のフロアを持ち、メインフロアではテクノやハウスからヒップホップ、ライブ公演まで幅広いイベントが開かれる。開業30周年の2026年2月に改装オープンし、1階のバーを改め、メインフロアにMartin AudioのWPLとSXH218を導入した。国内のクルーの定例企画と、海外アーティストの来日公演の両方が組まれている。"
@@ -4678,6 +4692,8 @@ const VENUES = [
     lng: 139.6957,
     url: "https://mitsuki-tokyo.com/",
     instagram: "https://www.instagram.com/mitsuki_tokyo/",
+    metaDescription: "MITSUKI（ミツキ）は、渋谷・道玄坂の地下にあるクラブ兼DJバー。渋谷駅から徒歩9分。2019年開業、内装デザインはYOSHIROTTEN。ディスコ、ハウス、テクノからアンビエントまでのパーティーを開く。",
+    metaDescription_en: "MITSUKI is a club and DJ bar on Dogenzaka, Shibuya, Tokyo, 9 min walk from Shibuya Station. Interiors by YOSHIROTTEN; disco, house, techno, ambient.",
     desc_en: "MITSUKI is a club and DJ bar in a basement near the top of Dogenzaka, Shibuya. It opened in 2019 with art direction and interior design by YOSHIROTTEN. After closing for maintenance and renovation from June 2025, it reopened on 27 August that year. Programming runs from disco, house and techno to ambient and experimental music, with many nights led by Tokyo DJs.",
     name_en: "MITSUKI",
     desc: "MITSUKIは、渋谷・道玄坂を上りきった辺りの地下にあるクラブ兼DJバー。2019年に開業し、アートディレクションと内装デザインはYOSHIROTTENが手がけた。2025年6月から改装のため休業し、同年8月27日に営業を再開した。ディスコやハウス、テクノからアンビエント、実験音楽まで幅広く、東京のDJによる企画が多く組まれている。"
@@ -4700,6 +4716,8 @@ const VENUES = [
     lng: 139.7016,
     url: "https://theroom.jp/",
     instagram: "https://www.instagram.com/theroom_shibuya/",
+    metaDescription: "THE ROOM（ザ・ルーム）は、渋谷・桜丘町の地下にあるDJバー。JR渋谷駅南口から徒歩約3分。1992年に開業し、ジャズやソウル、ハウス、ファンクを軸に、ライブとDJの両方を組む。",
+    metaDescription_en: "THE ROOM is a basement DJ bar in Sakuragaokacho, Shibuya, Tokyo, 3 min walk from Shibuya Station's South Exit. Open since 1992; jazz, soul, house and funk.",
     desc_en: "THE ROOM opened in 1992 in a basement in Sakuragaokacho, Shibuya. It was set up by Shuya Okino of Kyoto Jazz Massive and others, and its name comes from the idea of inviting friends into your own room. Jazz, soul, house and funk anchor a programme of both live sets and DJs, including long-running regulars such as Kyoto Jazz Massive's ESPECIAL RECORDS SESSION.",
     name_en: "THE ROOM",
     desc: "THE ROOMは、1992年に渋谷・桜丘町の地下で開業した小箱。Kyoto Jazz Massiveの沖野修也らが手がけ、友人を自分の部屋に招くという構想が店名の由来になっている。ジャズやソウル、ハウス、ファンクを軸に、ライブとDJの両方を組む。Kyoto Jazz Massiveによる「ESPECIAL RECORDS SESSION」など、長く続く定例企画がある。"
@@ -4723,6 +4741,8 @@ const VENUES = [
     lng: 139.6992,
     url: "https://www.djbar-oath.com/",
     instagram: "https://www.instagram.com/shibuya_oath/",
+    metaDescription: "OATH（オース）は、東京・渋谷の道玄坂にあるDJバー。渋谷駅から徒歩2分。2005年に青山で開業し、2018年に道玄坂へ移転した。ハウスやテクノを中心にDJが入る。",
+    metaDescription_en: "OATH is a DJ bar on Dogenzaka, Shibuya, Tokyo, 2 min walk from Shibuya Station. Opened in Aoyama in 2005, it moved to Dogenzaka in 2018; house and techno.",
     desc_en: "OATH opened in Aoyama in 2005 and moved in June 2018 to Dogenzaka, Shibuya, into the former TRUMP TOKYO space. The booth has a Pioneer DJ DJM-A9 and two CDJ-3000s. It opens every night from 20:00, with some weekend nights running into the morning. The small basement keeps DJs close to the floor, mostly with house and techno and room for more experimental nights.",
     name_en: "OATH",
     desc: "OATHは、2005年に青山で開業し、2018年6月に渋谷・道玄坂の旧TRUMP TOKYOの場所へ移ったDJバー。ブースにはPioneer DJのDJM-A9とCDJ-3000を2台備える。毎晩20時から営業し、週末は朝まで続く夜もある。小さな地下の空間でDJとフロアの距離が近く、ハウスやテクノを中心に、実験的な企画も組まれている。"
@@ -4744,6 +4764,8 @@ const VENUES = [
     lng: 139.6988,
     url: "https://www-shibuya.jp/",
     instagram: "https://www.instagram.com/www_shibuya/",
+    metaDescription: "WWWは、渋谷・スペイン坂のライブハウス。渋谷駅ハチ公口から徒歩7分。2010年に開業し、元映画館の段差を生かしたフロアとFUNKTION-ONEのスピーカーを備え、バンドからエレクトロニックまでの公演を開く。",
+    metaDescription_en: "WWW is a live venue at the top of Spain-zaka, Shibuya, Tokyo, 7 min walk from Shibuya Station. In a former cinema since 2010; FUNKTION-ONE sound.",
     desc_en: "WWW opened in November 2010 in the basement of the Rise Building at the top of Spain-zaka, Shibuya. Produced by Space Shower TV, it keeps the stepped floor of the former cinema and runs a FUNKTION-ONE system. WWW X opened upstairs in the same building in September 2016. Shows range from band headliners to electronic music.",
     name_en: "WWW",
     desc: "WWWは、2010年11月にスペイン坂上のライズビル地下で開業したライブハウス。スペースシャワーTVがプロデュースし、元映画館の段差を生かした客席とFUNKTION-ONEのスピーカーを備える。2016年9月には同じビルの上階にWWW Xが加わった。バンドのワンマンからエレクトロニックミュージックまで、ジャンルを問わない公演が組まれている。"
@@ -4765,6 +4787,8 @@ const VENUES = [
     lng: 139.6956,
     url: "https://shibuya-o.com/east/",
     instagram: "https://www.instagram.com/midnight_east/",
+    metaDescription: "Spotify O-EAST（オー・イースト）は、渋谷・道玄坂のライブハウス。渋谷駅から徒歩8〜10分。ロックやポップスの公演に加え、深夜はMIDNIGHT EASTとしてクラブイベントも開く。",
+    metaDescription_en: "Spotify O-EAST is a live venue on Dogenzaka, Shibuya, Tokyo, 8–10 min walk from Shibuya Station. Rock and pop shows, plus MIDNIGHT EAST club events.",
     desc_en: "Spotify O-EAST is a live venue on Dogenzaka, Shibuya. It traces back to ON AIR EAST, reopened in its current building in 2003 and has run under the Spotify O-EAST name since 2021. The main floor is on the second level with a balcony above, and there has been a permanent LED screen behind the stage since a 2021 refit. Rock and pop shows fill the evenings, and late nights run as MIDNIGHT EAST club events.",
     name_en: "Spotify O-EAST",
     desc: "Spotify O-EASTは、渋谷・道玄坂にあるライブハウス。前身のON AIR EASTから続き、2003年に現在のビルで再オープンし、2021年からSpotify O-EASTの名で営業している。2階がメインフロア、3階がバルコニー。ステージ背面には2021年の改装でLEDビジョンが常設された。ロックやポップスの公演に加え、深夜はMIDNIGHT EASTとしてクラブイベントも行う。"
@@ -4788,6 +4812,8 @@ const VENUES = [
     lng: 139.7111,
     url: "https://www.bonobo.jp/",
     instagram: "https://www.instagram.com/jingumaebonobo/",
+    metaDescription: "bonobo（ボノボ）は、神宮前の古民家を改装したDJバー。北参道駅2番出口から徒歩10分。2005年に開業し、1階にDJブース、2階に座敷があり、エレクトロニックミュージックを中心にDJパーティーを開く。",
+    metaDescription_en: "bonobo is a DJ bar in a converted old house in Jingumae, Tokyo, 10 min walk from Kita-sando Station Exit 2. Open since 2005, with a tatami room upstairs.",
     desc_en: "bar bonobo was opened in 2005 by SEI and friends in a converted old house in Jingumae. The ground floor holds the DJ booth and bar, and upstairs is a tatami room. The sound was set up to suit the wooden building, and nights centre on electronic music, from house and techno to ambient. Some run from late night into the early morning, with the DJ a few steps from the crowd.",
     name_en: "BONOBO",
     desc: "bar bonoboは、2005年にSEIが友人たちと神宮前の古民家を改装して開いたバー。1階にDJブースとバーを置き、2階は座敷になっている。木造の家に合わせて音響を組み、エレクトロニックミュージックを中心に、ハウスやテクノ、アンビエントまでのDJパーティーを開く。深夜から早朝まで続く夜もあり、小さな空間でDJと客の距離が近い。"
@@ -4809,6 +4835,8 @@ const VENUES = [
     lng: 139.6771,
     url: "https://www.forestlimit.com/",
     instagram: "https://www.instagram.com/forestlimit_info/",
+    metaDescription: "FORESTLIMIT（フォレストリミット）は、幡ヶ谷の実験音楽スペース。京王新線幡ヶ谷駅北口から徒歩1分。2010年に開業し、ライブ、ダンスパーティー、展示まで幅広い企画を組む。",
+    metaDescription_en: "FORESTLIMIT is an experimental music space in Hatagaya, Tokyo, 1 min walk from Hatagaya Station North Exit. Open since 2010; live sets, parties, exhibitions.",
     desc_en: "FORESTLIMIT was opened in March 2010 by Napalm Kataoka in a basement next to Hatagaya Station, as a studio, bar and event space for experimental music. The programme moves between noise, improvisation and electronic live sets, dance parties and art exhibitions. Evening shows usually open at 18:00, and all-night parties also run.",
     name_en: "forestlimit",
     desc: "FORESTLIMITは、2010年3月にナパーム片岡が幡ヶ谷駅そばの地下に開いた、実験音楽のスタジオ兼バー、イベントスペース。ノイズや即興、エレクトロニックのライブからダンスパーティー、アート展示まで、ジャンルの線引きにこだわらない企画が組まれる。夜公演は18時開場が多く、オールナイトのパーティーも開かれる。"
@@ -4830,6 +4858,8 @@ const VENUES = [
     lng: 139.7129,
     url: "https://vent-tokyo.net/",
     instagram: "https://www.instagram.com/vent.tokyo/",
+    metaDescription: "VENT（ヴェント）は、表参道のクラブ。東京メトロ表参道駅A4出口すぐ、表参道交差点のビル地下にある。2016年に開業し、メインフロアとROOM 2でテクノとハウスを軸にしたパーティーを開く。",
+    metaDescription_en: "VENT is a techno and house club in Omotesando, Tokyo, right by Exit A4 of Omotesando Station. Open since 2016, with two spaces: the main floor and ROOM 2.",
     desc_en: "VENT opened in August 2016 in a basement facing the Omotesando crossing. The main room uses speakers with aluminium honeycomb planar drivers and acoustic panels. There are two rooms, ROOM 1 and ROOM 2, each with its own line-up. Weekend all-nighters centre on techno and house, with DJs from Japan and abroad.",
     name_en: "VENT",
     desc: "VENTは、2016年8月に表参道交差点に面したビルの地下に開業したクラブ。メインフロアにはアルミハニカムの平面駆動ユニットを使ったスピーカーと調音パネルを採用している。ROOM 1とROOM 2の2部屋があり、公演ごとに出演者が分かれる。テクノとハウスを軸に、国内外のDJを迎える週末のオールナイトが中心。"
@@ -4852,6 +4882,8 @@ const VENUES = [
     lng: 135.4989,
     url: "https://circus-osaka.com/",
     instagram: "https://www.instagram.com/circus_osaka/",
+    metaDescription: "CIRCUS OSAKA（サーカス大阪）は、大阪・西心斎橋のクラブ。心斎橋駅・四ツ橋駅から徒歩約5分。テクノ、ハウスからダブステップ、ドラムンベースまでを扱い、国内外のDJが出演する。",
+    metaDescription_en: "CIRCUS OSAKA is a club in Nishi-Shinsaibashi, Osaka, about 5 min walk from Shinsaibashi or Yotsubashi Station. Techno, house, dubstep and drum and bass.",
     desc_en: "CIRCUS OSAKA is a club on the second floor of the Nakanishi Building in Nishi-Shinsaibashi, run by Circus Co., with its sister venue CATS on the floor above. Techno and house sit alongside dubstep, drum and bass and other bass music, with a steady flow of Japanese and international DJs, including all-night-long sets by a single DJ.",
     name_en: "CIRCUS OSAKA",
     desc: "CIRCUS OSAKAは、西心斎橋の中西ビル2階にあるクラブ。株式会社サーカスが運営し、同じビルの3階には系列のCATSが入る。テクノやハウスを軸に、ダブステップやドラムンベースなどのベースミュージックまで扱い、国内外のDJを継続的に迎えている。一人のDJが一晩を通してプレイするオールナイトロングの企画も組まれる。"
@@ -4874,6 +4906,8 @@ const VENUES = [
     lng: 135.4979,
     url: "https://club-joule.com/ja/",
     instagram: "https://www.instagram.com/clubjoule_official/",
+    metaDescription: "clubJOULE（クラブジュール）は、大阪・西心斎橋のクラブ。四ツ橋駅から徒歩5分、心斎橋駅から徒歩6分。1999年に開業し、2009年に現在地へ移転した。吹き抜けのメインフロアを持つ。",
+    metaDescription_en: "clubJOULE is a club in Nishi-Shinsaibashi, Osaka, 5 min walk from Yotsubashi Station or 6 min from Shinsaibashi Station. Founded in 1999; atrium main floor.",
     desc_en: "clubJOULE opened in 1999 beside Triangle Park in Amerikamura and moved in 2009 to its current building in Nishi-Shinsaibashi. It occupies the second to fourth floors: a double-height main floor across the second and third, and a VIP floor and rooftop terrace on the fourth. Weekends bring DJs from Japan and abroad, Wednesdays host the weekly techno night MIDWEEK GROOVE, and house, hip-hop and reggae parties fill other nights.",
     name_en: "clubJOULE",
     desc: "clubJOULEは、1999年にアメリカ村・三角公園の横で開業し、2009年に現在の西心斎橋のビルへ移ったクラブ。2〜4階を使い、2〜3階は吹き抜けのメインフロア、4階にVIPフロアとルーフトップテラスを備える。週末は国内外のDJを迎え、毎週水曜にはテクノの定例「MIDWEEK GROOVE」を開く。ほかにハウスやヒップホップ、レゲエのパーティーも組まれる。"
@@ -4896,6 +4930,8 @@ const VENUES = [
     lng: 135.5122,
     url: "https://www.compufunk.com/",
     instagram: "https://www.instagram.com/djcompufunk/",
+    metaDescription: "COMPUFUNK RECORDS（コンピューファンク）は、大阪・北浜のレコード店兼イベントスペース。天満橋駅から徒歩約5分。1996年に創業し、2017年に北浜へ移転した。店内にバーを併設し、夜はパーティーを開く。",
+    metaDescription_en: "COMPUFUNK RECORDS is a record shop with a bar and event space in Kitahama, Osaka, about 5 min walk from Temmabashi Station. Founded in 1996; parties at night.",
     desc_en: "COMPUFUNK RECORDS is a record shop founded by NAO in Amerikamura in 1996 and moved to Kitahama in 2017. A bar and event space sit inside the shop, turning it into a party venue at night. Vinyl is at the centre, from funk, electro and early techno to house, and the same direction runs through both the stock and the bookings.",
     name_en: "COMPUFUNK RECORDS",
     desc: "COMPUFUNK RECORDSは、店主のNAOが1996年にアメリカ村で創業し、2017年に北浜へ移ったレコード店。店内にバーとイベントスペースを併設し、夜はDJパーティーの会場になる。アナログ盤を軸に、ファンクやエレクトロ、初期テクノからハウスまで扱い、品ぞろえとブッキングの両方に店の方向性が表れている。"
@@ -4918,6 +4954,8 @@ const VENUES = [
     lng: 135.5016,
     url: "https://noon-cafe.com/",
     instagram: "https://www.instagram.com/noon_cafe_nakazaki/",
+    metaDescription: "NOON + CAFE（ヌーン）は、大阪・中崎町のJR高架下にあるカフェ兼クラブ。中崎町駅から徒歩6分、梅田駅から徒歩12分。前身はClub DAWNで、風営法をめぐるNOON裁判の舞台となった。",
+    metaDescription_en: "NOON + CAFE is a cafe and club under the JR tracks in Nakazakicho, Osaka, 6 min walk from Nakazakicho Station. Formerly Club DAWN, site of the NOON trial.",
     desc_en: "NOON + CAFE is a cafe and club under the JR Kyoto Line tracks in Nakazakicho, Osaka. It began as Club DAWN before taking its current name. A 2012 police raid under the Fueiho dance law led to the NOON trial, which ended in acquittal at the Supreme Court in 2016 and fed into the debate that changed the law. It runs as a cafe by day and hosts DJ parties and live shows at night, including experimental and techno nights.",
     name_en: "NOON+CAFE",
     desc: "NOON + CAFEは、大阪・中崎町のJR京都線高架下にあるカフェ兼クラブ。前身はClub DAWNで、のちに現在の名前になった。2012年に風営法違反で摘発され、2016年に最高裁で無罪が確定した「NOON裁判」の舞台で、この裁判は風営法改正の議論につながった。昼はカフェ、夜はDJパーティーやライブを開き、実験音楽やテクノの企画も続いている。"
@@ -4939,6 +4977,8 @@ const VENUES = [
     lng: 135.4976,
     url: "https://triangleosaka.info/",
     instagram: "https://www.instagram.com/triangleosaka/",
+    metaDescription: "TRIANGLE（トライアングル）は、大阪・アメリカ村の三角公園に面したクラブ。心斎橋駅から徒歩約7分。ハードテクノ、ベースミュージック、実験的な電子音楽のパーティーを開く。",
+    metaDescription_en: "TRIANGLE is a club facing Triangle Park in Amerikamura, Osaka, 7 min walk from Shinsaibashi Station. Hard techno, bass and experimental electronic music.",
     desc_en: "TRIANGLE is a club in the Ribia building facing Triangle Park in Amerikamura, Osaka, with its main floor on the third level. Parties range from hard techno and bass music to experimental electronics, mixing local crews' regular nights with international guests. Late-night events usually run until around 06:00.",
     name_en: "TRIANGLE",
     desc: "TRIANGLEは、アメリカ村の三角公園に面したRibiaビルに入るクラブ。所在地は3階で、メインフロアに控室を備える。ハードテクノやベースミュージックから実験的な電子音楽まで、ジャンルの異なるパーティーが組まれる。地元クルーの定例パーティーと海外ゲストの公演が並び、深夜帯は朝6時ごろまで続く。"
@@ -4960,6 +5000,8 @@ const VENUES = [
     lng: 135.4984,
     url: "https://sunhall.jp/",
     instagram: "https://www.instagram.com/sunhall.info/",
+    metaDescription: "心斎橋SUNHALL（サンホール）は、大阪・アメリカ村のライブハウス。四ツ橋駅5番出口から徒歩約3分。1987年に開業し、2014年に全面改装した。バンドのライブからクラブナイトまでを受け入れる。",
+    metaDescription_en: "Shinsaibashi SUNHALL is a live venue in Amerikamura, Osaka, 3 min walk from Yotsubashi Station Exit 5. Open since 1987; live shows and club nights.",
     desc_en: "Shinsaibashi SUNHALL is a live venue two floors below ground in Amerikamura, Osaka. Opened in 1987 and fully renovated in 2014, it handles both standing and seated shows and has 150 lockers. Band shows, dance events and club nights share the calendar, at a size between a small club and a large hall, with artists from Japan and abroad.",
     name_en: "SUNHALL",
     desc: "心斎橋SUNHALLは、アメリカ村のビル地下2階にあるライブハウス。1987年に開業し、2014年に全面改装した。スタンディングと着席の両方の公演に対応し、ロッカーは150個。バンドのライブからダンスイベント、クラブナイトまで幅広く受け入れ、小さなクラブと大きなホールの中間にあたる規模で国内外のアーティストを迎えている。"
@@ -4982,6 +5024,8 @@ const VENUES = [
     lng: 135.7727,
     url: "https://www.metro.ne.jp/",
     instagram: "https://www.instagram.com/metro_kyoto/",
+    metaDescription: "京都のクラブ「CLUB METRO」は京阪神宮丸太町駅の2番出口に直結。1990年4月に開業し、テクノやハウスのパーティーに加え、ライブや80年代ナイトも開いてきた。",
+    metaDescription_en: "METRO is a club in Jingu-Marutamachi, Kyoto, directly connected to Exit 2 of Jingu-Marutamachi Station. Open since 1990; techno, house, live shows, hip-hop.",
     desc_en: "METRO opened in April 1990 in Kyoto, in a basement connected directly to Exit 2 of Keihan Jingu-Marutamachi Station. Its calendar has never been limited to techno and house, taking in live shows, hip-hop, reggae and 80s nights, and touring artists from Japan and abroad regularly play here.",
     name_en: "CLUB METRO",
     desc: "METROは、1990年4月に開業した京都のクラブ。京阪神宮丸太町駅の2番出口と直結する地下にある。テクノやハウスに限らず、ライブ、ヒップホップ、レゲエ、80年代ナイトまで多彩なパーティーを重ね、国内外のツアー中のアーティストも出演している。"
@@ -5005,6 +5049,8 @@ const VENUES = [
     lng: 136.9171,
     url: "https://clubred-radcreation.jp/",
     instagram: "https://www.instagram.com/clubred_nagoya/",
+    metaDescription: "club RED（クラブレッド）は、名古屋・新栄のクラブ。新栄町駅2番出口から徒歩13分。2026年にclub GOODWEATHERの場所を引き継いで始動し、Void Acousticsのシステムを導入した。",
+    metaDescription_en: "club RED is a club in Shinsakae, Nagoya, 13 min walk from Shinsakae-machi Station Exit 2. Opened in 2026 in the former GOODWEATHER space; Void Acoustics.",
     desc_en: "club RED is a club on the second floor of the Daisan Wako Building in Shinsakae, Nagoya. It started in July 2026, taking over the space from club GOODWEATHER, and launched its website that September. Running a Void Acoustics system from the UK, it describes itself as a sound box where music, people and expression meet. Nights bring DJ parties and live shows, and it serves lunch by day.",
     name_en: "club RED",
     desc: "club REDは、名古屋・新栄の第三和光ビル2階にあるクラブ。2026年7月、同じ場所で営業していたclub GOODWEATHERを引き継いで始動し、9月に公式サイトを公開した。英国Void Acousticsのスピーカーシステムを導入し、音楽と人、表現が交差する「音箱」を掲げる。夜はDJパーティーやライブ、昼はランチ営業を行う。"
@@ -5027,6 +5073,8 @@ const VENUES = [
     lng: 136.9118,
     url: "https://www.club-about.com/",
     instagram: "https://www.instagram.com/about.kiyo/",
+    metaDescription: "about（アバウト）は、愛知・名古屋の栄にある地下のクラブ。地下鉄栄駅12番出口から徒歩3分。2009年に開業し、テクノ、ハウス、サイケデリックのパーティーを中心に開く。",
+    metaDescription_en: "about is a basement club in Sakae, Nagoya, 3 min walk from Sakae Station Exit 12. Open since 2009, focused on techno, house and psychedelic nights.",
     desc_en: "about is a club in the basement of the Takahashi Building in Sakae, Nagoya, open since 2009. It focuses on four-on-the-floor nights across techno, house and psychedelic styles. It has close ties to Germany's underground scene, and many German artists have played here. Hours and entry vary by party.",
     name_en: "about",
     desc: "aboutは、名古屋・栄の高橋ビル地下1階にある2009年開業のクラブ。テクノ、ハウス、サイケなど4つ打ちのパーティーが中心。ドイツのアンダーグラウンドシーンとのつながりが深く、多くのドイツのアーティストが出演してきた。パーティーごとに営業時間と料金を設定している。"
@@ -5048,6 +5096,8 @@ const VENUES = [
     lng: 136.9157,
     url: "https://clubbuddha.com/",
     instagram: "https://www.instagram.com/club_buddha/",
+    metaDescription: "Buddha（ブッダ）は、名古屋・新栄のクラブ。地下鉄東山線新栄町駅から徒歩約5分。1986年に開業し、店の沿革では名古屋のクラブ第1号店。名古屋のDJを中心にしたイベントを開く。",
+    metaDescription_en: "Buddha is a club in Shinsakae, Nagoya, 5 min walk from Shinsakae-machi Station. Open since 1986, noted in its own history as Nagoya's first club.",
     desc_en: "Buddha is a club on the sixth floor of the Daini M Building in Shinsakae, Nagoya. It opened in 1986 as a place built around the DJ, and its own history calls it Nagoya's first club. It has hosted artists from Japan and abroad, and today its calendar is mostly events by Nagoya-based DJs and artists, in a small room with the booth close to the floor.",
     name_en: "Buddha",
     desc: "Buddhaは、名古屋・新栄の第2Mビル6階にあるクラブ。1986年にDJを主役にする店として開業し、店の沿革では名古屋のクラブ第1号店としている。国内外のアーティストを迎えてきたが、現在は名古屋を拠点とするDJやアーティストのイベントが中心。小箱ならではのDJとフロアの近さがある。"
@@ -5070,6 +5120,8 @@ const VENUES = [
     lng: 136.9248,
     url: "https://club-outopos.jp/",
     instagram: "https://www.instagram.com/cluboutopos/",
+    metaDescription: "club(O)Utopos（クラブウートポス）は、名古屋・新栄のJR高架下にあるクラブ兼ライブハウス。鶴舞駅から徒歩約9分。2026年4月に開業し、Adamsonのスピーカーを備える。",
+    metaDescription_en: "club(O)Utopos is a club and live venue under the JR tracks in Shinsakae, Nagoya, 9 min walk from Tsurumai Station. Opened in April 2026; Adamson speakers.",
     desc_en: "club(O)Utopos opened in April 2026 under the JR tracks in Shinsakae, Nagoya, as a club and live venue. Its system is built around Adamson speakers, with LAB.GRUPPEN amplifiers and a DiGiCo console. The name comes from the Greek for a place that exists nowhere.",
     name_en: "club(O)Utopos",
     desc: "club(O)Utoposは、名古屋・新栄のJR高架下に2026年4月にグランドオープンしたクラブ兼ライブハウス。Adamsonのスピーカーを核に、LAB.GRUPPENのアンプやDiGiCoのコンソールをそろえる。店名は「どこにも存在しない場所」を意味するギリシャ語に由来する。"
@@ -5094,6 +5146,8 @@ const VENUES = [
     lng: 137.834,
     url: "https://steamhakuba.vercel.app/",
     instagram: "https://www.instagram.com/steam.hakuba/",
+    metaDescription: "DJ Bar Steam（スチーム）は、長野・栂池高原の冬季限定DJバー。特急バス「栂池高原」停留所から徒歩約5分。旧栂池温泉の浴場をダンスフロアに転用し、テクノやハウスを流す。",
+    metaDescription_en: "DJ Bar Steam is a winter-only DJ bar in Tsugaike Kogen, Nagano, 5 min walk from Tsugaike Kogen bus stop. In a former hot-spring bathhouse; techno and house.",
     desc_en: "DJ Bar Steam is a winter-only DJ bar in the former Tsugaike Onsen building in Tsugaike Kogen, Otari village, Nagano. Opened in January 2025, it turns the old bathing hall into a dance floor, playing techno and house with VJ visuals, and co-hosts nights with parties from Tokyo and Shonan. Dates and hours are announced each season on Instagram.",
     name_en: "DJ Bar Steam",
     desc: "DJ Bar Steamは、長野県小谷村、栂池高原の旧栂池温泉の建物を使った冬季限定のDJバー。2025年1月に開業し、かつての浴場スペースをダンスフロアに転用して、VJの映像演出とともにテクノやハウスを鳴らす。東京や湘南のパーティーとの共催も行う。営業期間と時間はシーズンごとにInstagramで告知される。"
@@ -5117,6 +5171,8 @@ const VENUES = [
     lng: 135.7708,
     url: "https://cavalierkyoto.com/",
     instagram: "https://www.instagram.com/cavalier_kyoto/",
+    metaDescription: "CAVALIER（キャバリエ）は、京都・木屋町エリアのカクテル＆ミュージックバー。阪急京都河原町駅から徒歩約5分。メニューを置かず会話から一杯を仕立て、アンビエントやテクノを流す。",
+    metaDescription_en: "CAVALIER is a cocktail and music bar in Kyoto's Kiyamachi area, 5 min walk from Kyoto-Kawaramachi Station. No menu, drinks made to order; ambient and techno.",
     desc_en: "CAVALIER is an eight-seat cocktail and music bar on the fifth floor of the Hikari Building in Kyoto's Kiyamachi area. Among antique furniture and masks, there is no menu; drinks are made to order from conversation. Ambient and techno are chosen to suit the night, with DJ events mostly on weekends. It opens daily from 19:00 to 02:00.",
     name_en: "CAVALIER",
     desc: "CAVALIERは、京都・木屋町エリアの光ビル5階にあるカウンター8席のカクテル＆ミュージックバー。アンティーク家具と仮面が並ぶ空間で、メニューを置かず会話から一杯を仕立てる。その夜の空気に合わせてアンビエントやテクノを選曲し、週末を中心にDJイベントを行う。営業は毎日19時から深夜2時まで。"
@@ -5141,6 +5197,8 @@ const VENUES = [
     lng: 135.5006,
     url: "https://www.bar-inc.co.jp/",
     instagram: "https://www.instagram.com/bar_inc_osaka/",
+    metaDescription: "BAR Inc（バーインク）は、大阪・南船場の御堂筋沿いにあるDJバー。心斎橋駅から徒歩3分。2024年に開業し、天井高5mの地下空間にd&b audiotechnikのシステムを備える。",
+    metaDescription_en: "BAR Inc is a DJ bar on Midosuji in Minamisenba, Osaka, 3 min walk from Shinsaibashi Station. Opened in 2024 in a basement with a d&b audiotechnik system.",
     desc_en: "BAR Inc opened in February 2024 on Midosuji in Minamisenba, Osaka, the third venue from the INC group after INC & SONS and INC COCKTAILS. The basement of concrete and steel has a five-metre ceiling and a d&b audiotechnik system. Satoshi Tomiie and Daniel Bell were among the opening DJs.",
     name_en: "BAR Inc",
     desc: "BAR Incは、2024年2月に大阪・南船場の御堂筋沿いにオープンしたDJバー。INC & SONS、INC COCKTAILSに続くINCグループの3店舗目で、天井高5mのコンクリートと鉄の地下空間にd&b audiotechnikのシステムを導入する。オープニングにはSatoshi TomiieやDaniel Bellらが出演した。"
@@ -5163,6 +5221,8 @@ const VENUES = [
     lat: 34.6697,
     lng: 135.5023,
     instagram: "https://www.instagram.com/area51_osaka/",
+    metaDescription: "area51（エリア51）は、大阪・心斎橋筋の飲食店SEVENTEEN MAPの奥にある隠れ家のDJバー。なんば駅・心斎橋駅から徒歩8分。ハウスやテクノのDJを間近で聴ける。",
+    metaDescription_en: "area51 is a hidden DJ bar behind the restaurant SEVENTEEN MAP on Shinsaibashisuji, Osaka, 8 min walk from Namba or Shinsaibashi Station. House and techno DJs.",
     desc_en: "area51 is a hidden DJ bar behind the kitchen of SEVENTEEN MAP (17MAP), a restaurant on Shinsaibashisuji, Osaka. Staff lead you through a heavy door into a dim room that feels like a small club, with wall-mounted speakers and a DJ booth for house and techno at close range. DJs usually start around 21:00.",
     name_en: "area51 Osaka",
     desc: "area51は、心斎橋筋の飲食店SEVENTEEN MAP（17MAP）の厨房奥に隠れたシークレットルーム型のDJバー。店のスタッフに案内されて重い扉を抜けると、照明を落とした小さなクラブのような空間が現れる。壁面のスピーカーとDJブースを備え、ハウスやテクノのDJを間近で聴ける。DJは21時ごろから入る。"
@@ -5185,6 +5245,8 @@ const VENUES = [
     lng: 135.4731,
     url: "https://club-daphnia.com/",
     instagram: "https://www.instagram.com/club_daphnia/",
+    metaDescription: "daphnia（ダフニア）は、大阪・北加賀屋のクラブ。北加賀屋駅4番出口から徒歩10分。オーナー自ら音響と照明を手がけ、Meyer Soundなどを組み合わせたシステムを備える。",
+    metaDescription_en: "daphnia is a club in Kitakagaya, Osaka, 10 min walk from Kitakagaya Station Exit 4. Sound and lighting installed by the owners, built around Meyer Sound.",
     desc_en: "daphnia is a club in Kitakagaya, Osaka, an area of factories and warehouses. Its two owners stripped out the previous premises and installed the sound and lighting themselves, combining Meyer Sound, Turbosound and Martin Audio. Moritz von Oswald and YPY have played here, and the party Diagram has run for 30 hours, from Friday night to Sunday morning.",
     name_en: "daphnia",
     desc: "daphniaは、工場や倉庫が並ぶ大阪・北加賀屋にあるクラブ。2人のオーナーが前の店舗の解体から音響・照明の設置までを自ら手がけ、Meyer SoundやTurbosound、Martin Audioを組み合わせたシステムを備える。Moritz von OswaldやYPYらが出演し、金曜夜から日曜朝まで30時間続くパーティー「Diagram」も開かれた。"
@@ -5208,6 +5270,8 @@ const VENUES = [
     lng: 139.6675,
     url: "https://counter-club.com",
     instagram: "https://www.instagram.com/counterclub_shimokitazawa/",
+    metaDescription: "COUNTER CLUB（カウンタークラブ）は、下北沢・代沢のミュージックバー。下北沢駅から徒歩約5分。2019年に開業し、田口音響研究所のスピーカーを据え、ベテランDJを迎える。",
+    metaDescription_en: "COUNTER CLUB is a music bar in Daizawa, Shimokitazawa, Tokyo, 5 min walk from Shimokitazawa Station. Open since 2019, with Taguchi Acoustic Lab speakers.",
     desc_en: "COUNTER CLUB is a music bar that opened in November 2019 in Daizawa, Shimokitazawa. It runs speakers from Taguchi Acoustic Laboratory and puts sound quality first. Veteran Japanese DJs play here, and the adjoining multi-purpose space Fill hosts catering and exhibitions.",
     name_en: "COUNTER CLUB",
     desc: "COUNTER CLUBは、2019年11月に下北沢・代沢にオープンしたミュージックバー。田口音響研究所のスピーカーを据え、音質に重きを置く。国内のベテランDJを迎えるほか、併設の多目的スペース「Fill」ではケータリングや展示も行う。"
@@ -5231,6 +5295,8 @@ const VENUES = [
     lng: 139.7036,
     url: "https://debrispace.com/",
     instagram: "https://www.instagram.com/debrisdaikanyama/",
+    metaDescription: "Débris（デブリ）は、代官山の地下バー兼イベントスペース。代官山駅北口から徒歩約4分。ZIPANGの主催者が2018年に開き、隠し扉の奥でDJイベントや展示、上映を行う。",
+    metaDescription_en: "Débris is a basement bar and event space in Daikanyama, Tokyo, 4 min walk from Daikanyama Station's North Exit. Started in 2018 by the team behind ZIPANG.",
     desc_en: "Débris is a basement bar and event space in Daikanyama, started in 2018 by the team behind the open-air festival ZIPANG. Behind a hidden door modelled on a Prohibition speakeasy is a neo-Asian room of neon and daruma dolls. Equipped with Pioneer Pro Audio XPRS speakers and Martin Audio Blackline F8 monitors, it hosts DJ events, exhibitions and screenings.",
     name_en: "Débris Daikanyama",
     desc: "Débrisは、野外フェスZIPANGの主催者が2018年に代官山で始めた地下のバー兼イベントスペース。禁酒法時代のもぐり酒場に倣った隠し扉の奥に、ネオンとダルマが並ぶネオアジアンな空間が広がる。Pioneer Pro AudioのXPRSシリーズとMartin AudioのモニターBlackline F8を備え、DJイベントや展示、上映を行う。"
@@ -5255,6 +5321,8 @@ const VENUES = [
     lng: 139.7853,
     url: "https://bar-boson.studio.site/",
     instagram: "https://www.instagram.com/bar.boson/",
+    metaDescription: "BAR BOSON（バー ボソン）は、東京・浅草橋のミュージックバー。浅草橋駅から徒歩1分。2025年8月に開業し、Sabatojが店を任され、テクノやハウスを軸に幅広く流す。",
+    metaDescription_en: "BAR BOSON is a music bar in Asakusabashi, Tokyo, 1 min walk from Asakusabashi Station. Opened in 2025, run by DJ and producer Sabatoj; techno and house.",
     desc_en: "BAR BOSON is a music bar that opened on 16 August 2025 in Asakusabashi, on the fifth floor of a building a minute from the station, with a balcony over the street. It is run by Sabatoj, a DJ and producer who releases on the Tokyo deep techno label Katharsis Recordings, and the music centres on techno and house while reaching into hip-hop, jazz and R&B.",
     name_en: "BAR BOSON",
     desc: "BAR BOSONは、2025年8月16日に浅草橋で開業したミュージックバー。浅草橋駅から徒歩1分のビル5階にあり、バルコニーから街を見下ろせる。東京のディープテクノレーベルKatharsis Recordingsから作品を出すDJ／プロデューサーのSabatojが店を任され、テクノやハウスを軸にヒップホップ、ジャズ、R&Bまで幅広く流す。"
@@ -5276,6 +5344,8 @@ const VENUES = [
     lat: 35.7118,
     lng: 139.7049,
     instagram: "https://www.instagram.com/88block_tokyo/",
+    metaDescription: "88block（ハチハチブロック）は、高田馬場のクラブ。高田馬場駅から徒歩3分。Sushi Audio Workshopのサウンドシステムを備え、ヒップホップ、ダブ、ハウス、テクノのパーティーを開く。",
+    metaDescription_en: "88block is a basement club in Takadanobaba, Tokyo, 3 min walk from Takadanobaba Station. Sound system by Sushi Audio Workshop; hip-hop, dub, house and techno.",
     desc_en: "88block is a club in the basement of the Shinto Building near Takadanobaba Station, a sister venue to the restaurant Kusudama. Its sound system is by Sushi Audio Workshop, and the parties cross hip-hop, reggae, dub, house and techno.",
     name_en: "88block",
     desc: "88blockは、高田馬場駅近くの新東ビル地下にあるクラブ。飲食店「九州珠-KUSUDAMA-」の姉妹店で、Sushi Audio Workshopが手がけたサウンドシステムを備える。ヒップホップやレゲエ、ダブ、ハウス、テクノなど、ジャンルをまたいだパーティーが開かれている。"
@@ -5298,6 +5368,8 @@ const VENUES = [
     lng: 139.7397,
     url: "https://mp-cube.net/",
     instagram: "https://www.instagram.com/cube_roppongi/",
+    metaDescription: "CUBE（キューブ）は、東京・麻布台のクラブ兼イベントスペース。六本木駅から徒歩7分。Funktion-One、Martin Audio、d&bのスピーカーと壁一面の映像投影を備える。",
+    metaDescription_en: "CUBE is a club and event space in Azabudai, Tokyo, 7 min walk from Roppongi Station. Funktion-One, Martin Audio and d&b speakers, with wall-wide projection.",
     desc_en: "CUBE is a club and event space in a basement in Azabudai, a walk from Roppongi Station toward Iikura. Under the banner SOUND x VISUAL x LIGHTING, it combines Funktion-One, Martin Audio and d&b speakers with wall-wide projection. Beyond club nights it hosts dance battles and exhibitions and works as a photo studio. It is run by Bleson Works.",
     name_en: "CUBE",
     desc: "CUBEは、六本木駅から飯倉方面へ歩いた麻布台のビル地下にあるクラブ兼イベントスペース。「SOUND×VISUAL×LIGHTING」を掲げ、Funktion-OneやMartin Audio、d&bのスピーカーと壁一面の映像投影を備える。クラブイベントのほか、ダンスバトルや展示、撮影スタジオにも使われる。運営はBleson Works。"
@@ -5321,6 +5393,8 @@ const VENUES = [
     lng: 139.7107,
     url: "https://aoyama-hachi.net/",
     instagram: "https://www.instagram.com/aoyama_hachi/",
+    metaDescription: "青山蜂（アオヤマハチ）は、渋谷と青山の境にあるクラブ。渋谷駅から徒歩9分。1990年代半ばから営業を続け、ビルの2〜4階に3つのフロアを持つ。音響はKAWAMOTO AUDIOが手がける。",
+    metaDescription_en: "Aoyama Hachi is a club on the border of Shibuya and Aoyama, Tokyo, 9 min walk from Shibuya Station. Running since the mid-1990s, with sound by KAWAMOTO AUDIO.",
     desc_en: "Aoyama Hachi has been running on the border of Shibuya and Aoyama since the mid-1990s. It uses the second to fourth floors of a four-storey building: a DJ bar on the second, the main floor on the third and a lounge on the fourth, with sound by KAWAMOTO AUDIO. After a 2018 police raid it changed its format, now opening from early evening until the last train, plus early-morning after-hours sessions.",
     name_en: "Aoyama Hachi",
     desc: "青山蜂は、1990年代半ばから渋谷と青山の境で営業を続けるクラブ。4階建てのビルの2〜4階を使い、2階のDJバー、3階のメインフロア、4階のラウンジとフロアごとに表情が異なる。音響はKAWAMOTO AUDIOが手がける。2018年の摘発を経て営業形態を改め、夕方から終電までの営業と、早朝からのアフターアワーズを行う。"
@@ -5345,6 +5419,8 @@ const VENUES = [
     lng: 139.7107,
     url: "https://aoyama-tunnel.com/",
     instagram: "https://www.instagram.com/aoyamatunnel/",
+    metaDescription: "青山トンネルは、東京・渋谷の青山ビル地下1階にあるDJバー。渋谷駅から徒歩6分。2011年に開業し、ほぼ毎晩DJが入り、ディスコやハウスを中心とした選曲を流す。",
+    metaDescription_en: "Aoyama Tunnel is a DJ bar in the basement of the Aoyama Building, Shibuya, Tokyo, 6 min walk from Shibuya Station. Open since 2011, with disco and house.",
     desc_en: "Aoyama Tunnel is a DJ bar that opened in 2011 in the basement of the Aoyama Building. A relaxed, lounge-like room, it has DJs almost every night of the week, with its own bookings centred on disco and house. An internal staircase connects it to REDBAR on the ground floor.",
     name_en: "Aoyama Tunnel",
     desc: "青山トンネルは、2011年に青山ビルの地下1階に開いたDJバー。ラウンジのようにくつろげる地下空間で、平日から週末までほぼ毎晩DJが入り、ディスコやハウスを中心に独自のブッキングを組む。館内の階段で1階のREDBARとつながっている。"
