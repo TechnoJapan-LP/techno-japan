@@ -18502,3 +18502,106 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 ### 次の担当への注意・判断待ち
 - 今回はユーザー指定どおり、営業時間／料金の title・基本スペック表・FAQ・JSON-LD・CMSプレビューは判断待ちとして触れていない。
 - 公開前は `bash scripts/preflight.sh` を完走させ、公開経路を動かす場合は別途実ブラウザ確認とhandoff記録を行うこと。データ・GAS・Publishには触れないこと。
+
+## 2026-12-10 / Codex / 会場自動 meta description のリード・2文目・検査追加（未コミット）
+
+### 実施
+- `scripts/build-detail-pages.mjs` の `venueGeneratedDescription()` と呼び出し側を変更。紹介文1文目が容量ガードに掛かる、会場名で始まらない、または無い場合は、基本スペック表と同じ地域・タイプから自動リードを作り、会場名始まりにした。
+- 日本語は `area` の日本語表記を優先し、無ければ city、タイプは「クラブ／バー／ライブハウス」。英語は type の小文字化、a/an、area と city の重複回避を実装した。
+- 紹介文2文目を容量ガード付きで追加し、JA 110字 / EN 155字の候補順（a〜f）を維持した。キャパ判定条件、手書き `metaDescription` / `metaDescription_en` の優先・容量ガード、営業時間・料金を自動文へ入れない動きは維持した。
+- `scripts/check_venue_meta_description.mjs` に、自動生成文の日英 name 始まり、営業時間・料金なし、上限内を追加。手書き文は従来どおり対象外。
+- データ・GAS・Publish・title・基本スペック表・FAQは変更していない。
+
+### コミット
+- 未コミット・未push（git操作なし。ユーザー指定どおり）。
+
+### 検証
+- 成功: `node scripts/build-detail-pages.mjs`、`python3 scripts/generate-sitemap.py`、`node scripts/check_titles.mjs`、`node scripts/check_jsonld.mjs`、`node scripts/check_venue_details.mjs`、`node scripts/check_venue_meta_description.mjs`、`node scripts/check_cms_detail_preview.mjs`。
+- 候補採用数: JA a=16 / b=13 / c=9 / d=0 / e=0 / f=0、EN a=2 / b=14 / c=18 / d=0 / e=4 / f=0。手書きmeta description除外は0件。
+- 自動生成文の文字数: JA 最短37字 `club-metro`、最長110字 `club-joule`。EN 最短35字 `bonobo`、最長152字 `clubasia`。
+- 指定3会場の自動生成 description（今回変更前 → 変更後）:
+  - `cavalier`: JA「阪急京都河原町駅から徒歩約5分。」→「CAVALIERは、NAKAGYOのバー。アンティーク家具と仮面が並ぶ空間で、メニューを置かず会話から一杯を仕立てる。阪急京都河原町駅から徒歩約5分。」、EN「About 5 min walk from Kyoto-Kawaramachi Station (Hankyu).」→「CAVALIER is a bar in Nakagyo, Kyoto. About 5 min walk from Kyoto-Kawaramachi Station (Hankyu).」
+  - `unit`: JA「UNITは、2004年7月に代官山で開業したライブスペース兼クラブ。東急東横線代官山駅から徒歩2分。」→同じ、EN「UNIT opened in July 2004 in Daikanyama as a live venue and club. 2 min walk from Daikanyama Station (Tokyu Toyoko Line).」→同じ。
+  - `club-metro`: JA「METROは、1990年4月に開業した京都のクラブ。京阪神宮丸太町駅2番出口直結。」→「CLUB METROは、神宮丸太町のクラブ。京阪神宮丸太町駅2番出口直結。」、EN「Directly connected to Exit 2 of Jingu-Marutamachi Station (Keihan Line).」→「CLUB METRO is a club in Jingu-Marutamachi, Kyoto. Directly connected to Exit 2 of Jingu-Marutamachi Station (Keihan Line).」
+- 実ブラウザ操作、`bash scripts/preflight.sh`、Publish pipeline / Publish Now は未実施。公開していない。
+
+### 変更したパターン
+- 自動リード（地域・タイプ・英語冠詞・地域重複回避）、紹介文2文目、name 始まり保証、JA/EN の上限候補選択。
+- 自動生成 meta description の name / 営業時間・料金 / 上限検査。
+- 生成済み会場詳細ページの日英 meta description と sitemap。
+
+### 未確認の類似パターン
+- 確認済み・0件: 手書きmeta description の現データ、容量ガード条件、`og:description` / `twitter:description` の一致、title・基本スペック表・FAQへの混入。
+- 未確認: 将来データで area/type/city が空、英語名と紹介文の表記が異なるケースの実ブラウザ表示、検索結果・SNSカード表示。
+
+### 次の担当への注意・判断待ち
+- ユーザー指定により、title・基本スペック表・FAQの営業時間／料金は判断待ちで未変更。
+- 公開前は `bash scripts/preflight.sh` と、必要な実ブラウザ確認を完走すること。データ・GAS・Publishには触れないこと。
+
+## 2026-12-10 / Codex / 会場自動 meta description の紹介文優先・日本語地名ガード（未コミット）
+
+### 実施
+- `scripts/build-detail-pages.mjs` の `venueGeneratedDescription()` から `introStartsWithName` 条件を削除し、容量ガードに掛からず上限内の紹介文1文目を会場名に関係なくそのまま採用するよう修正した。紹介文1文目が使えない場合だけ自動リードへ進み、アクセス単独は紹介文・リードが無い場合に限って候補に残した。
+- 日本語の自動リードは `placeJa(area)` の結果が日本語でない場合に使わず、`placeJa(city)` が日本語なら都市名へフォールバックした。両方とも日本語化できない場合は自動リードを作らない。英語の自動リードと紹介文1文目の既存の容量ガードは維持した。
+- `scripts/check_venue_meta_description.mjs` を実装と同じ候補順・日本語地名規則へ更新し、紹介文採用時は紹介文1文目始まり、自動リード採用時だけ会場名始まりを検査するよう変更した。日本語自動リードの未変換大文字地名も検査する。
+- データ・GAS・Publish・title・基本スペック表・FAQは変更していない。
+
+### コミット
+- 未コミット・未push（git操作なし。ユーザー指定どおり）。
+
+### 検証
+- 成功: `node scripts/build-detail-pages.mjs`、`python3 scripts/generate-sitemap.py`、`node scripts/check_titles.mjs`、`node scripts/check_jsonld.mjs`、`node scripts/check_venue_details.mjs`、`node scripts/check_venue_meta_description.mjs`、`node scripts/check_cms_detail_preview.mjs`。
+- `check_venue_meta_description.mjs`: 日英38枚ずつ、手書きmeta description除外0件。候補採用数は JA 1番21件 / 2番16件 / 3番1件、EN 1番2件 / 2番17件 / 3番19件。JA最短41字 `club-metro`（CLUB METRO）、最長106字 `oath`（OATH）。EN最短53字 `o-east`（Spotify O-EAST）、最長152字 `clubasia`（CLUBASIA）。
+- 自動リード: JA `cavalier`（CAVALIER）の1件。EN `circus-osaka`（CIRCUS OSAKA）、`cavalier`（CAVALIER）、`bar-boson`（BAR BOSON）の3件。
+- 指定5会場の生成済み説明文（字数）:
+  - `cavalier`: JA「CAVALIERは、京都のバー。アンティーク家具と仮面が並ぶ空間で、メニューを置かず会話から一杯を仕立てる。阪急京都河原町駅から徒歩約5分。」（70字） / EN「CAVALIER is a bar in Nakagyo, Kyoto. About 5 min walk from Kyoto-Kawaramachi Station (Hankyu).」（94字）
+  - `unit`: JA「UNITは、2004年7月に代官山で開業したライブスペース兼クラブ。東急東横線代官山駅から徒歩2分。」（50字） / EN「UNIT opened in July 2004 in Daikanyama as a live venue and club. 2 min walk from Daikanyama Station (Tokyu Toyoko Line).」（120字）
+  - `club-metro`: JA「METROは、1990年4月に開業した京都のクラブ。京阪神宮丸太町駅2番出口直結。」（41字） / EN「METRO opened in April 1990 in Kyoto, in a basement connected directly to Exit 2 of Keihan Jingu-Marutamachi Station, with a floor for about 300.」（144字）
+  - `aoyama-hachi`: JA「青山蜂は、1990年代半ばから渋谷と青山の境で営業を続けるクラブ。4階建てのビルの2〜4階を使い、2階のDJバー、3階のメインフロア、4階のラウンジとフロアごとに表情が異なる。渋谷駅から徒歩9分。」（98字） / EN「Aoyama Hachi has been running on the border of Shibuya and Aoyama since the mid-1990s. 9 min walk from Shibuya Station.」（119字）
+  - `bonobo`: JA「bar bonoboは、2005年にSEIが友人たちと神宮前の古民家を改装して開いたバー。」（45字） / EN「bar bonobo was opened in 2005 by SEI and friends in a converted old house in Jingumae.」（86字）
+
+### 変更したパターン
+- `venueGeneratedDescription()` の紹介文1文目の name 始まり条件削除、自動リードの日本語地名フォールバック、アクセス単独候補の適用条件。
+- 日英76ページの meta description 検査と候補集計、指定会場5件の生成結果。
+
+### 未確認の類似パターン
+- 確認済み・0件: 日英全76会場ページ、紹介文1文目の先頭、容量ガード、自動リードの会場名始まり、日本語未変換大文字地名、og:description / twitter:description の一致。
+- 未確認: `bash scripts/preflight.sh`、実ブラウザ操作、Publish pipeline / Publish Now、実機スマホ表示。今回の依頼ではPublish・GAS・データに触れていないため実施していない。
+
+### 次の担当への注意・判断待ち
+- 公開前に必須の `bash scripts/preflight.sh` と実ブラウザ確認を別途完走すること。CMS変更ではないが、公開する場合は handoff にURL・画面幅・操作・期待結果・実測結果を追記すること。
+- ユーザー指定どおり、title・基本スペック表・FAQ・データ・GAS・Publishは変更していない。
+
+## 2026-12-10 / Codex / 英語キャパ表現ガード拡張（未コミット）
+
+### 実施
+- `scripts/build-detail-pages.mjs` の `venueIntroHasCapacity()` 英語側に、`for (about|around|roughly|up to|some)? <数字>`、`hold(s|ing)? (about|around|up to)? <数字>`、`<数字> (guests|patrons|capacity|standing|seated)`、`room for <数字>` を追加した。
+- 日本語側の「公称」「約<数字>人」「<数字>名」「<数字>席」に該当する既存ガードは維持した。
+- `scripts/check_venue_meta_description.mjs` に指定4例の検出、`opened in April 1990` / `2 min walk from Daikanyama Station` / `Exit 2` / `the second floor` の非検出を追加し、全76ページの meta description を直接検査するようにした。
+- データ・GAS・Publish・git操作は行っていない。
+
+### コミット
+- 未コミット・未push（git操作なし。ユーザー指定どおり）。
+
+### 検証
+- 成功: `node scripts/build-detail-pages.mjs`、`python3 scripts/generate-sitemap.py`、`node scripts/check_venue_meta_description.mjs`、`node scripts/check_titles.mjs`、`node scripts/check_jsonld.mjs`、`node scripts/check_venue_details.mjs`。
+- 英語38ページ＋日本語38ページ、計76ページの `description` を検査し、英語・日本語ともキャパ表現は0件。`og:description` / `twitter:description` との一致も確認済み。
+- 検出: `with a floor for about 300`、`holds about 500 standing`、`It holds 1,300 standing or 565 seated`、`room for 80`。
+- 非検出: `opened in April 1990`、`2 min walk from Daikanyama Station`、`Exit 2`、`the second floor`。
+- 指定4会場の生成済み説明文:
+  - `club-metro`: JA「METROは、1990年4月に開業した京都のクラブ。京阪神宮丸太町駅2番出口直結。」 / EN「CLUB METRO is a club in Jingu-Marutamachi, Kyoto. Directly connected to Exit 2 of Jingu-Marutamachi Station (Keihan Line).」
+  - `unit`: JA「UNITは、2004年7月に代官山で開業したライブスペース兼クラブ。東急東横線代官山駅から徒歩2分。」 / EN「UNIT opened in July 2004 in Daikanyama as a live venue and club. 2 min walk from Daikanyama Station (Tokyu Toyoko Line).」
+  - `o-east`: JA「Spotify O-EASTは、渋谷・道玄坂にあるライブハウス。JR・東京メトロ銀座線・副都心線・東急東横線渋谷駅から徒歩10分、京王井の頭線・東急田園都市線・東京メトロ半蔵門線渋谷駅から徒歩8分。」 / EN「Spotify O-EAST is a live venue on Dogenzaka, Shibuya.」
+  - `bar-inc`: JA「BAR Incは、2024年2月に大阪・南船場の御堂筋沿いにオープンしたDJバー。大阪メトロ心斎橋駅から徒歩3分。」 / EN「BAR Inc opened in February 2024 on Midosuji in Minamisenba, Osaka, the third venue from the INC group after INC &amp; SONS and INC COCKTAILS.」
+- 実ブラウザ操作、`bash scripts/preflight.sh`、Publish pipeline / Publish Now は未実施。公開していない。
+
+### 変更したパターン
+- 英語の容量表現4系統の検出、容量と無関係な年・徒歩分数・出口・階数の除外検査。
+- 生成済み会場詳細ページの日英 description の全件検査。
+
+### 未確認の類似パターン
+- 確認済み・0件: 日本語容量表現、`og:description` / `twitter:description` の不一致、指定4会場の説明文。
+- 未確認: 実ブラウザ表示、実機スマホ表示、将来データに含まれる未列挙の英語表現。
+
+### 次の担当への注意・判断待ち
+- 公開前は `bash scripts/preflight.sh` と必要な実ブラウザ確認を完走すること。データ・GAS・Publishには触れないこと。

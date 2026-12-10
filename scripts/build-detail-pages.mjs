@@ -3496,7 +3496,7 @@ function venueMetaDescription(v, lang, fallback) {
 function venueMetaDescriptionHasCapacity(text, lang = 'ja') {
   const value = String(text || '');
   return lang === 'en'
-    ? /(?:\bcapacity\b|\b\d[\d,]*\s*(?:people|persons|seats?)\b|\bstanding(?:\s+capacity)?\b|\b\d[\d,]*\s*standing\b)/i.test(value)
+    ? /(?:\bcapacity\b|\b(?:seats?|people|persons|standing)\b|\bfor(?:\s+(?:about|around|roughly|up\s+to|some))?\s+\d[\d,]*\b|\bhold(?:s|ing)?\s+(?:about|around|up\s+to)?\s*\d[\d,]*\b|\b\d[\d,]*\s+(?:guests|patrons|capacity|standing|seated)\b|\broom\s+for\s+\d[\d,]*\b)/i.test(value)
     : /(?:キャパ(?:シティ)?|収容(?:人数)?|\d[\d,]*\s*(?:人|名|席))/.test(value);
 }
 
@@ -3511,15 +3511,14 @@ function firstSentence(text, lang) {
 
 function venueIntroHasCapacity(text, lang) {
   return lang === 'en'
-    ? /\b(?:capacity|seats?|people|persons|standing)\b|\b\d[\d,]*\s*(?:seats?|people|persons)\b/i.test(text)
+    ? /(?:\bcapacity\b|\b(?:seats?|people|persons|standing)\b|\bfor(?:\s+(?:about|around|roughly|up\s+to|some))?\s+\d[\d,]*\b|\bhold(?:s|ing)?\s+(?:about|around|up\s+to)?\s*\d[\d,]*\b|\b\d[\d,]*\s+(?:guests|patrons|capacity|standing|seated)\b|\broom\s+for\s+\d[\d,]*\b)/i.test(text)
     : /(?:キャパ|収容|\d[\d,]*\s*(?:人|名|席))/.test(text);
 }
 
-function venueGeneratedDescription({ intro, access, lang, fallback, max }) {
+function venueGeneratedDescription({ name, type, area, city, intro, access, lang, fallback, max }) {
   // Keep source wording intact. Only trim the field boundary and add a
   // sentence boundary when a source field omitted terminal punctuation.
   const normalize = (text) => String(text || '').trim();
-  const introSentence = normalize(firstSentence(intro, lang));
   const stop = lang === 'en' ? '.' : '。';
   const sentence = (text) => {
     const value = normalize(text);
@@ -3528,18 +3527,63 @@ function venueGeneratedDescription({ intro, access, lang, fallback, max }) {
     if (lang === 'ja' && /[。！？]$/.test(value)) return value;
     return `${value}${stop}`;
   };
+  const introSentences = [];
+  let remainingIntro = normalize(intro);
+  while (remainingIntro && introSentences.length < 2) {
+    const current = firstSentence(remainingIntro, lang);
+    if (!current) break;
+    introSentences.push(normalize(current));
+    remainingIntro = normalize(remainingIntro.slice(current.length));
+  }
+  const introSentence = introSentences[0] || '';
+  const introSecondSentence = introSentences[1] || '';
   const accessSentence = sentence(access);
   const join = (parts) => parts.filter(Boolean).join(lang === 'en' ? ' ' : '');
+  const maxLength = max;
   const introAllowed = introSentence && !venueIntroHasCapacity(introSentence, lang)
+    && introSentence.length <= maxLength
     ? introSentence
     : '';
-  const candidates = [
-    join([introAllowed, accessSentence]), // 1. I → A
-    accessSentence,                        // 2. A
-    introAllowed,                          // 3. I
-    fallback,                              // 4. fallback
-  ];
-  return candidates.find((candidate) => candidate && candidate.length <= max) || fallback;
+  const secondAllowed = introSecondSentence && !venueIntroHasCapacity(introSecondSentence, lang)
+    ? introSecondSentence
+    : '';
+  const rawType = normalize(type).toLowerCase();
+  const hasType = Boolean(rawType);
+  const typeLabel = hasType ? venueTypeLabels(rawType)[lang] : '';
+  const areaLabel = lang === 'en' ? placeEn(area) : placeJa(area);
+  const cityLabel = lang === 'en' ? placeEn(city) : placeJa(city);
+  const areaWithoutCity = areaLabel && cityLabel
+    && areaLabel.toLocaleLowerCase() !== cityLabel.toLocaleLowerCase()
+    && !areaLabel.toLocaleLowerCase().includes(cityLabel.toLocaleLowerCase())
+    ? areaLabel
+    : '';
+  const japanesePlace = (value) => /[\u3040-\u30ff\u3400-\u9fff]/.test(value);
+  const japaneseAreaLabel = lang === 'ja' && japanesePlace(areaLabel) ? areaLabel : '';
+  const japaneseCityLabel = lang === 'ja' && japanesePlace(cityLabel) ? cityLabel : '';
+  const japaneseLeadPlace = japaneseAreaLabel || japaneseCityLabel;
+  const lead = lang === 'en'
+    ? (name && typeLabel && (areaWithoutCity || cityLabel)
+      ? `${name} is ${/^[aeiou]/i.test(typeLabel) ? 'an' : 'a'} ${typeLabel.toLocaleLowerCase()} in ${areaWithoutCity || cityLabel}${areaWithoutCity && cityLabel ? `, ${cityLabel}` : ''}.`
+      : '')
+    : (name && typeLabel && japaneseLeadPlace
+      ? `${name}は、${japaneseLeadPlace}の${typeLabel}。`
+      : '');
+  const accessWithLead = join([lead, accessSentence]);
+  const candidates = introAllowed
+    ? [
+      join([introAllowed, secondAllowed, accessSentence]), // 1. I1 → I2 → A
+      join([introAllowed, accessSentence]),                 // 2. I1 → A
+      introAllowed,                                          // 3. I1
+      fallback,                                              // 4. fallback
+    ]
+    : [
+      join([lead, secondAllowed, accessSentence]),            // 3. L → I2 → A
+      accessWithLead,                                         // 4. L → A
+      lead,                                                   // 5. L
+      accessSentence,                                         // 6. A (only without I1/L)
+      fallback,                                               // 7. fallback
+    ];
+  return candidates.find((candidate) => candidate && candidate.length <= maxLength) || fallback;
 }
 
 function venueEnglishTitle(v, name, area, city, attributes) {
@@ -3620,6 +3664,10 @@ function venuePage(v, lang = 'ja', allFestivals = [], editionsByFestival = new M
     ? `${name} — club / venue guide. Japan's underground dance music.`
     : `${name}の基本情報。日本のアンダーグラウンド・ダンスミュージックの会場。`;
   const generatedDesc = venueGeneratedDescription({
+    name,
+    type: v.type,
+    area: v.area,
+    city: v.city,
     intro: lang === 'en' ? v.desc_en : v.desc,
     access: metaAccessText,
     lang,
@@ -4869,6 +4917,6 @@ ${FAVICON_TAGS}
   }
 }
 
-export { venueMetaDescriptionHasCapacity, venueMetaDescription, venueIntroHasCapacity };
+export { venueMetaDescriptionHasCapacity, venueMetaDescription, venueIntroHasCapacity, venueGeneratedDescription };
 
 if (path.basename(process.argv[1] || '') === 'build-detail-pages.mjs') main();
