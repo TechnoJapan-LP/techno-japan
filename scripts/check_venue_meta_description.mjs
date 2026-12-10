@@ -183,6 +183,11 @@ console.log(`✅ venue meta description: 候補採用 JA=${counts.ja.map((n, i) 
 console.log(`   手書きmeta description除外: ${skippedDirect.length ? skippedDirect.join(', ') : '0件'}（手書き文には営業時間検査を適用しない）`);
 for (const lang of ['ja', 'en']) {
   const sorted = [...lengths[lang]].sort((a, b) => a.length - b.length);
+  if (!sorted.length) {
+    console.log(`   ${lang.toUpperCase()} 自動生成 0件（全件手書き）`);
+    console.log(`   ${lang.toUpperCase()} 自動リード: ${autoLeads[lang].length ? autoLeads[lang].join(', ') : '0件'}`);
+    continue;
+  }
   console.log(`   ${lang.toUpperCase()} 最短: ${sorted[0].length}字 ${sorted[0].id} (${sorted[0].name}) / 最長: ${sorted.at(-1).length}字 ${sorted.at(-1).id} (${sorted.at(-1).name})`);
   console.log(`   ${lang.toUpperCase()} 自動リード: ${autoLeads[lang].length ? autoLeads[lang].join(', ') : '0件'}`);
 }

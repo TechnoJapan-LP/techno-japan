@@ -18701,3 +18701,4 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 - CMSを変更したため、公開前に `?cb=<乱数>` で開き、実ブラウザ確認後に `Cmd+Shift+R` を案内すること。Publish経路を流す場合はユーザーのルールに従い、GASへ書き込まず読み取り確認だけで行うこと。
 
 - 追加修正: `saveEdit` の保存キーを `payload.GALLERY_POSITION`（見出しと同じ綴り）へ変更し、未知の `payload.galleryPosition` を送らない検査を追加。
+- 追加修正: `check_venue_meta_description.mjs` は自動生成0件時に最短・最長表示で落ちず「自動生成 0件（全件手書き）」と表示。
