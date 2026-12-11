@@ -1,5 +1,5 @@
 {
-  "_generatedAt": "2026-12-11T15:46:33.213Z",
+  "_generatedAt": "2026-12-11T17:09:57.724Z",
   "count": 279,
   "items": [
     {
@@ -130,6 +130,10 @@
       "LOCATION": "Kiranah Garden Toyosu",
       "LOCATION_JA": "キラナガーデン豊洲",
       "PREF": "Tokyo",
+      "ADDRESS": "キラナガーデン豊洲",
+      "LAT": "35.642592",
+      "LNG": "139.777859",
+      "TICKETURL": "http://www.bodyandsoul-japan.com/",
       "STATUS": "finished"
     },
     {
@@ -141,6 +145,7 @@
       "LOCATION": "Kiranah Garden Toyosu",
       "LOCATION_JA": "キラナガーデン豊洲",
       "PREF": "Tokyo",
+      "ADDRESS": "キラナガーデン豊洲",
       "LAT": "35.6417",
       "LNG": "139.7784",
       "TICKETURL": "http://www.bodyandsoul-japan.com/",
@@ -3026,7 +3031,11 @@
       "DATE_START": "2025-06-14",
       "DATE_END": "2025-06-14",
       "LOCATION": "Tachikawa Stage Garden",
+      "LOCATION_JA": "立川ステージガーデン",
       "PREF": "Tokyo",
+      "ADDRESS": "東京都立川市緑町3-3 N1",
+      "LAT": "35.7049",
+      "LNG": "139.4119",
       "STATUS": "finished"
     },
     {
