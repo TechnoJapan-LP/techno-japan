@@ -279,6 +279,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   injectPublishingSections();
   organizeForm('venue', VENUE_FORM_SPEC);
   organizeForm('festival', FESTIVAL_FORM_SPEC);
+  organizeForm('artist', ARTIST_FORM_SPEC);
   renderRecentItems();
   renderTrashCount();
   refreshImageSyncButton();
@@ -388,7 +389,7 @@ function injectPublishingSections(){
    表示時だけ「意味の近い項目をまとめる」構造へ移す。動的な公開設定欄も
    ここで DESCRIPTION / SEO の区切りへ分配する。 */
 const VENUE_FORM_SPEC={
-  formId:'form-venue', sectionClass:'venue-form-section', bodyClass:'venue-section-grid',
+  formId:'form-venue', prefix:'v', descField:'desc', sectionClass:'venue-form-section', bodyClass:'venue-section-grid',
   statusField:'v-status', statusSummaryId:'venue-status-summary',
   labelMap:{
     'v-id':['ID','ID','required'], 'v-name':['会場名','Name','required'],
@@ -426,7 +427,7 @@ const VENUE_FORM_SPEC={
 };
 
 const FESTIVAL_FORM_SPEC={
-  formId:'form-festival', sectionClass:'cms-form-section', bodyClass:'cms-section-grid',
+  formId:'form-festival', prefix:'f', descField:'desc', sectionClass:'cms-form-section', bodyClass:'cms-section-grid',
   statusField:'f-status', statusSummaryId:'festival-status-summary',
   labelMap:{
     'f-id':['ID','ID','required'], 'f-name':['名前','Name','required'], 'f-name_ja':['読み（カタカナ）','Kana'],
@@ -464,6 +465,36 @@ const FESTIVAL_FORM_SPEC={
   preserveChildIds:['f-add-edition-btn']
 };
 
+const ARTIST_FORM_SPEC={
+  formId:'form-artist', prefix:'a', descField:'bio', sectionClass:'cms-form-section', bodyClass:'cms-section-grid',
+  statusField:'a-status', statusSummaryId:'artist-status-summary',
+  labelMap:{
+    'a-id':['ID','ID','required'], 'a-name':['名前','Name','required'],
+    'a-city':['都市','City'], 'a-country':['国','Country'], 'a-genre':['ジャンル','Genre','','例: TECHNO · HOUSE'],
+    'a-venueIds-picker':['ホームの会場','Home venues','','クラブのレジデントのみ'], 'a-image':['画像パス（自動）','Image path'],
+    'a-imageUrl':['URL から取り込み','Import from URL'], 'a-imagePosition':['表示位置','Position'],
+    'a-instagram':['Instagram','Instagram'], 'a-soundcloud':['SoundCloud','SoundCloud'],
+    'a-bandcamp':['Bandcamp','Bandcamp'], 'a-website':['公式サイト','Website'], 'a-bio':['プロフィール','Bio']
+  },
+  sections:[
+    {id:'artist-basics',title:'基本情報',en:'BASICS',open:true,ids:['a-name','a-nameEn','a-id','a-genre']},
+    {id:'artist-base',title:'拠点',en:'BASE',open:true,ids:['a-city','a-country','a-venueIds-picker']},
+    {id:'artist-photo',title:'写真',en:'PHOTO',open:true,ids:['a-image','a-imageUrl','a-imagePosition']},
+    {id:'artist-bio',title:'プロフィール',en:'BIO',open:true,ids:['a-bio','a-bioEn']},
+    {id:'artist-links',title:'リンク・SNS',en:'LINKS',open:true,ids:['a-instagram','a-soundcloud','a-bandcamp','a-website']},
+    {id:'artist-seo',title:'公開設定・SEO',en:'PUBLISHING & SEO',open:false,ids:[]}
+  ],
+  displayOrder:{
+    'artist-basics':['a-name','a-nameEn','a-id','a-genre'],
+    'artist-base':['a-city','a-country','a-venueIds-picker'],
+    'artist-photo':['a-image','a-imageUrl','a-imagePosition'],
+    'artist-bio':['a-bio','a-bioEn'],
+    'artist-links':['a-instagram','a-soundcloud','a-bandcamp','a-website']
+  },
+  fullIds:['a-venueIds-picker','a-imageUrl','a-imagePosition','a-bio','a-bioEn'],
+  movePlainTo:'artist-photo', movePlainClass:'upload-fallback', movePlainFirst:true
+};
+
 function organizeForm(section,spec){
   const form=document.getElementById(spec.formId);
   if(!form || form.dataset.organized==='1') return;
@@ -483,7 +514,7 @@ function organizeForm(section,spec){
   spec.sections.forEach(s=>s.ids.forEach(id=>sectionForId.set(id,s.id)));
   const setLabel=(group,id,labelOverride)=>{
     const text=labelOverride || spec.labelMap[id], label=group?.querySelector(':scope > label');
-    if(text && label) label.innerHTML=`${text[0]} <span class="label-hint">${text[1]}</span>${text[2]?'<span class="required-mark">必須</span>':''}`;
+    if(text && label) label.innerHTML=`${text[0]} <span class="label-hint">${text[1]}</span>${text[2]?'<span class="required-mark">必須</span>':''}${text[3]?` <span class="label-hint">${text[3]}</span>`:''}`;
   };
   // 元の直下要素を一度だけ割り当てる。idの無い upload-fallback も明示的に扱う。
   originalChildren.forEach(child=>{
@@ -511,16 +542,19 @@ function organizeForm(section,spec){
     const englishSection=section==='venue'
       ? descriptionWrap?.querySelector('.pub-section')
       : dynamic.querySelector('.pub-section');
-    const prefix=section==='venue'?'v':'f';
+    const prefix=spec.prefix;
+    const descField=spec.descField;
     const nameEn=englishSection?.querySelector(`#${prefix}-nameEn`)?.closest('.form-group');
-    const descEn=englishSection?.querySelector(`#${prefix}-descEn`)?.closest('.form-group');
+    const descEn=englishSection?.querySelector(`#${prefix}-${descField}En`)?.closest('.form-group');
     const metaEn=englishSection?.querySelector(`#${prefix}-metaDescription_en`)?.closest('.form-group');
-    setLabel(nameEn,`${section==='venue'?'v':'f'}-nameEn`,['英語名','Name (EN)']);
-    setLabel(descEn,`${section==='venue'?'v':'f'}-descEn`,['紹介文（英語）','Description (EN)']);
-    if(section==='venue') setLabel(metaEn,'v-metaDescription_en',['検索結果の説明文（英語）','Meta description (EN)']);
+    setLabel(nameEn,`${prefix}-nameEn`,['英語名','Name (EN)']);
+    setLabel(descEn,`${prefix}-${descField}En`,[descField==='bio'?'プロフィール（英語）':'紹介文（英語）',descField==='bio'?'Bio (EN)':'Description (EN)']);
+    if(section!=='festival') setLabel(metaEn,`${prefix}-metaDescription_en`,['検索結果の説明文（英語）','Meta description (EN)']);
     const nameGroup=document.getElementById(prefix+'-name')?.closest('.form-group');
     if(nameEn) nameGroup?.after(nameEn);
-    const descGroup=document.getElementById(prefix+'-desc')?.closest('.form-group');
+    const descGroup=descField==='desc'
+      ? document.getElementById(prefix+'-desc')?.closest('.form-group')
+      : document.getElementById(prefix+'-'+descField)?.closest('.form-group');
     if(descEn) descGroup?.after(descEn);
     const seo=sectionNodes.get(`${section}-seo`).body;
     const publishSection=dynamic.querySelectorAll('.pub-section')[1];
@@ -539,6 +573,11 @@ function organizeForm(section,spec){
       if(group && group.parentElement===body) body.appendChild(group);
     });
   });
+  if(spec.movePlainFirst){
+    const photo=sectionNodes.get(spec.movePlainTo)?.body;
+    const upload=photo?.querySelector('.'+spec.movePlainClass);
+    if(upload) photo.prepend(upload);
+  }
   const status=document.getElementById(spec.statusField);
   status?.addEventListener('change',()=>updateFormStatusSummary(spec));
   updateFormStatusSummary(spec);
@@ -561,6 +600,7 @@ function openFormSectionForField(fieldId){
 
 function organizeVenueForm(){ organizeForm('venue',VENUE_FORM_SPEC); }
 function organizeFestivalForm(){ organizeForm('festival',FESTIVAL_FORM_SPEC); }
+function organizeArtistForm(){ organizeForm('artist',ARTIST_FORM_SPEC); }
 function updateVenueStatusSummary(){ updateFormStatusSummary(VENUE_FORM_SPEC); }
 function openVenueFormSectionForField(fieldId){ openFormSectionForField(fieldId); }
 
@@ -5854,7 +5894,7 @@ function validateBeforeSave(section, payload){
   const urlFields = ['url','ticketUrl','instagram','soundcloud','bandcamp','website','link','image','flyer'];
   urlFields.forEach(f => {
     if(payload[f] && !payload[f].startsWith('images/') && !isValidUrl(payload[f])){
-      if(['venue','festival'].includes(section)) openFormSectionForField((section==='venue'?'v-':'f-')+f);
+      if(['venue','festival','artist'].includes(section)) openFormSectionForField((section==='venue'?'v-':section==='festival'?'f-':'a-')+f);
       errors.push(f + ': 有効なURLではありません ('+payload[f]+')');
     }
   });

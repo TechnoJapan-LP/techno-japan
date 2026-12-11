@@ -18836,3 +18836,12 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 - 次の担当への注意・判断待ち:
   - ★レイアウト検査は文字列検査だけだと素通りする（共通化時に id でなく要素を集める誤りがあり、区切りが空のまま文字列検査は緑だった）。check_cms_*_form_layout.mjs の実描画部分を外さないこと。描けない環境では失敗にしてある。
   - preflight 中に main が動くと（Drive 画像同期・Publish）派生画像検査等が一時的に落ちることがある。main 側で再生成済みか確認してから流し直す。
+- 実施: ARTISTS入力画面を `organizeForm('artist', ARTIST_FORM_SPEC)` で BASICS / BASE / PHOTO / BIO / LINKS / PUBLISHING & SEO の6区切りへ整理。名前・プロフィールの英語欄を各区切りへ移し、ホーム会場・写真アップロード・SEO差し込み部品を意味の近い区切りへ配置。保存用ID・送信payload・既存ハンドラは変更していない。`scripts/check_cms_artist_form_layout.mjs` を追加し、preflightへ登録。`cms.js?v=256→257`、`cms.css?v=70→71`。
+- コミット: 未実施（ユーザー指示により git 操作なし）。
+- 検証: `node --check LP/cms.js`、`node --check scripts/check_cms_artist_form_layout.mjs`、`check_cms_artist_preview`、`check_cms_artist_bulk`、`check_cms_name_ja` は成功。専用フォーム検査と `check_cms_venue_form_layout` は静的検査後、実描画の localhost bind が `EPERM` で失敗。既存全検査・preflightは未実施（この作業では preflight を実行しない指定）。
+- 変更したパターン: ARTISTSのフォーム区切り化、動的 `a-nameEn` / `a-bioEn` の所属移動、公開状態summary、入力エラー時の区切り自動展開、CMSキャッシュ版数、専用DOM検査の追加。
+- 未確認の類似パターン: 会場・フェスの実描画DOM検査は localhost bind EPERM のため未完了。ARTISTSの実描画DOM検査、入力→プレビュー→閉じる→再表示→保存、および本番GASは未確認。
+- 次の担当への注意・判断待ち: `bash scripts/preflight.sh` と既存 `check_cms_*` 一式を実行し、実描画DOM検査が通ることを確認すること。CMS変更のため、認証済み環境で `cms.html?cb=<乱数>` を開き、必要なら Cmd+Shift+R 後に ARTIST の入力保持を実ブラウザで確認すること。本番Publish・GAS書き込み・git操作は未実施。
+- 追加修正: `organizeForm` の差し込み欄処理を各フォーム spec の `prefix` / `descField` (`v/desc`, `f/desc`, `a/bio`) から解決する形へ修正。ARTISTS の `a-bioEn` が BIO に入り、`a-bio` の直後になるようにした。会場・フェスの既存挙動は維持。
+- 追加検証: `check_cms_artist_form_layout.mjs` / `check_cms_venue_form_layout.mjs` / `check_cms_festival_form_layout.mjs` を実行。文字列検査は通過し、3本とも実描画だけ sandbox の `localhost bind不可 (EPERM)` で失敗。既存2本の文字列検査は spec 駆動の確認へ更新。git操作・preflight・本番GAS書き込みは未実施。
+- Claude 検証（手元・sandbox 外）: check_cms_*.mjs 28本すべて成功（実描画 DOM 検査を含む会場・フェス・アーティスト3本とも成功。初回は a-bioEn の所属漏れを実描画検査が検出→修正後成功）。headless Chrome 1440 / 390 で6区切りに全項目が入り、form 直下の取り残し0件を目視。本番での保存検証は公開後に実施予定（未確認）。

@@ -15,21 +15,26 @@ function findChrome(){
 }
 
 export async function runCmsFormLayoutBrowser(kind){
-  const formId=kind==='venue'?'form-venue':'form-festival';
-  const sectionId=kind==='venue'?'venue':'festival';
+  const formId=kind==='venue'?'form-venue':kind==='festival'?'form-festival':'form-artist';
+  const sectionId=kind==='venue'?'venue':kind==='festival'?'festival':'artist';
   const expected=kind==='venue' ? {
     'venue-basics':['v-id','v-name','v-name_kana','v-type','v-subtype','v-capacity','v-genre','v-features'],
     'venue-location':['v-city','v-area','v-address','v-address_en','v-access','v-access_en','v-lat','v-lng','v-map'],
     'venue-photos':['v-image','v-imageUrl','v-imagePosition','v-gallery','v-gallery-2-path','v-gallery-2-url','v-gallery-2-position','v-gallery-3-path','v-gallery-3-url','v-gallery-3-position'],
     'venue-description':['v-desc','v-descEn'], 'venue-links':['v-url','v-instagram'],
     'venue-hours':['v-hours','v-hours_en','v-charge','v-charge_en'], 'venue-seo':[]
-  } : {
+  } : kind==='festival' ? {
     'festival-basics':['f-id','f-name','f-nameEn','f-name_ja','f-type','f-sound','f-genre'],
     'festival-dates-place':['f-dateStart','f-dateEnd','festival-date-edit-note','f-city','f-country','f-location','f-location_ja','f-address','f-lat','f-lng','f-map'],
     'festival-editions':['f-editions','f-add-edition-btn'],
     'festival-lineup':['f-lineupInput','f-autocomplete','btn-fetch-lineup','bulk-lineup-wrap','bulk-lineup-text','lineup-fetch-status','f-lineupTags'],
     'festival-photos':['f-image','f-flyer','f-imageUrl','f-flyerUrl','f-imagePosition','f-heroGradient'],
     'festival-description':['f-desc','f-descEn'], 'festival-links':['f-url','f-ticketUrl','f-instagram'], 'festival-seo':[]
+  } : {
+    'artist-basics':['a-name','a-nameEn','a-id','a-genre'],
+    'artist-base':['a-city','a-country','a-venueIds-picker'],
+    'artist-photo':['a-image','a-imageUrl','a-imagePosition'],
+    'artist-bio':['a-bio','a-bioEn'], 'artist-links':['a-instagram','a-soundcloud','a-bandcamp','a-website'], 'artist-seo':[]
   };
   const warnings=[];
   const server=http.createServer((req,res)=>{
@@ -87,12 +92,16 @@ window.addEventListener('load',()=>setTimeout(()=>{
   if(form) out.directChildren=[...form.children].map(e=>e.id||e.className||e.tagName);
   const order=ids=>ids.map(id=>document.getElementById(id)).filter(Boolean);
   const before=(a,b)=>!!(a.compareDocumentPosition(b)&Node.DOCUMENT_POSITION_FOLLOWING);
-  const pairs=${JSON.stringify(kind==='venue'?[['v-name','v-nameEn'],['v-desc','v-descEn']]:[['f-name','f-nameEn','f-id','f-name_ja'],['f-location','f-location_ja']])};
+  const pairs=${JSON.stringify(kind==='venue'?[['v-name','v-nameEn'],['v-desc','v-descEn']]:kind==='festival'?[['f-name','f-nameEn','f-id','f-name_ja'],['f-location','f-location_ja']]:[['a-name','a-nameEn','a-id','a-genre'],['a-bio','a-bioEn']])};
   pairs.forEach(pair=>{const nodes=order(pair);out.pairs[pair.join('→')]=nodes.length===pair.length&&nodes.every((el,i)=>i===nodes.length-1||before(el,nodes[i+1]));});
   const summary=document.getElementById(${JSON.stringify(kind==='venue'?'venue-status-summary':'festival-status-summary')}); out.status=summary?.textContent||'';
   if(${JSON.stringify(kind)}==='venue'){
     const type=document.getElementById('v-type'), wrap=document.getElementById('v-subtype-wrap');
     if(type&&wrap){type.value='club';type.dispatchEvent(new Event('change'));out.clubHidden=wrap.hidden;out.clubDisplay=getComputedStyle(wrap).display;}
+  }
+  if(${JSON.stringify(kind)}==='artist'){
+    const basics=document.getElementById('artist-basics'); if(basics) basics.open=false;
+    window.openFormSectionForField('a-id'); out.validationOpensBasics=!!basics?.open;
   }
   window.__layoutWarnings=[];
   document.body.setAttribute('data-cms-form-check',JSON.stringify(out));

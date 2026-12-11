@@ -192,6 +192,7 @@ run "FESTIVALS name_ja の保持と生成"     node scripts/check_cms_name_ja.mj
 run "VENUES追加8列の保持と生成"          node scripts/check_cms_venue_access.mjs
 run "CMS会場フォームの順序と区切り"       node scripts/check_cms_venue_form_layout.mjs
 run "CMSフェスフォームの順序と区切り"       node scripts/check_cms_festival_form_layout.mjs
+run "CMSアーティストフォームの順序と区切り"   node scripts/check_cms_artist_form_layout.mjs
 run "VENUES meta description容量ガード"    node scripts/check_venue_meta_description.mjs
 run "CMS SOUND / GALLERY"                node scripts/check_cms_sound_gallery.mjs
 run "CMS の日付が時間帯でずれない"          node scripts/check_cms_date_timezone.mjs
