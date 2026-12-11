@@ -672,7 +672,7 @@
     "date": "2026-12-07"
   },
   "festival:body-soul": {
-    "hash": "fa55e29816292a93ac1bf29f6f4e4715e33ba819801820418c505088dcb3b10c",
+    "hash": "dda5ef14e3f7c23191ac07f010bb65239c5979330ac002f8abf2c32b77fe34fa",
     "date": "2026-12-12"
   },
   "festival:bondisco": {
@@ -712,7 +712,7 @@
     "date": "2026-12-06"
   },
   "festival:dots": {
-    "hash": "2cfd1235899c87dbe9b873bf91fb46e631d5abb0363f8e5bc347026c115a55cd",
+    "hash": "e3107aeca229f97f3cc6cfc8e14e242cd8354beaa14bffb2dae546d69e79e91a",
     "date": "2026-12-12"
   },
   "festival:dream-festival": {
@@ -748,7 +748,7 @@
     "date": "2026-12-06"
   },
   "festival:festival-fruezinho": {
-    "hash": "3da91a7446823f889e03a364d87f8f02b0a75d6ddf8d347e6c2c09a76c659efb",
+    "hash": "5ebcb38c22aedf4995efbc30112cbcacfb71a3e7ce63e1719473d038ea273bd9",
     "date": "2026-12-12"
   },
   "festival:ffkt": {
@@ -780,7 +780,7 @@
     "date": "2026-12-06"
   },
   "festival:halola-camp": {
-    "hash": "a6e82aabefc61705ed45f4a9814a25063f71338bab766bb24475d612c3b539f4",
+    "hash": "57d075eba6c1b61286065975cba92454e9f7433fae4dc9eb41872a3d1f2f68f6",
     "date": "2026-12-12"
   },
   "festival:intergalactic": {
@@ -932,7 +932,7 @@
     "date": "2026-12-07"
   },
   "festival:samsara": {
-    "hash": "777b44a842fded183390800d7a57fb33fe4348b2c65e708e98dd71122a67b303",
+    "hash": "e1a35a6dc2dff2a4c80487d7290bfb3ef952eff36ded9a3dcea74378e0369528",
     "date": "2026-12-12"
   },
   "festival:sangenjaya-art-music-festival": {
@@ -944,7 +944,7 @@
     "date": "2026-12-06"
   },
   "festival:signal": {
-    "hash": "f8a74e039f83cd491a75a06b62c3aec3eeda7549a24e039a28271223cd40c91b",
+    "hash": "02cf063e5c1e7518daa850f17ab2fbb6eac085634efe731cadee8bae0a15a523",
     "date": "2026-12-12"
   },
   "festival:snow-machine-japan": {
@@ -1004,7 +1004,7 @@
     "date": "2026-12-06"
   },
   "festival:wormhole": {
-    "hash": "01833b294da97f7e76305da7bcf343029eb48614aec1ad7fcda2766859b62521",
+    "hash": "2a064e4ddb34cb6603cdaf051ea5da48584128e7662ebe0adf6dd6773c5d5c00",
     "date": "2026-12-12"
   },
   "festival:yamauto": {
@@ -1050,6 +1050,10 @@
   "venue:cavalier": {
     "hash": "6905ff90601b45b5776a0fe8fa6e32a8513932b20d763f500d64402abcb899b3",
     "date": "2026-12-10"
+  },
+  "venue:chikayon": {
+    "hash": "bbc7661080e5a7001c7c393089dfc51c502739cb5bd25f059c0a8f3fcc99a4b4",
+    "date": "2026-12-12"
   },
   "venue:circus-osaka": {
     "hash": "203f236acdc1c4050614072d75a25a6fae98358335df919e4022358de98f3c1a",
@@ -1103,13 +1107,61 @@
     "hash": "f0da167fbd91edcad0ad17878420141f7838999ed9a5608c9a0615d5cfe12aa7",
     "date": "2026-12-10"
   },
+  "venue:dna-paradise-kyoto": {
+    "hash": "876408a3443b10ac995daf3a3e607d47d6e553b6a8fd5ceed4d0f63613566c94",
+    "date": "2026-12-12"
+  },
+  "venue:enbeach": {
+    "hash": "7f2311ba8f3df7025098be7f01da2dd62fe21a972a8ad80d96c450bd794d4328",
+    "date": "2026-12-12"
+  },
+  "venue:enter": {
+    "hash": "01a83ebd813d39d446014b9dc8061ca05a80a3a9fb3de2ed49ee7b582b9a010b",
+    "date": "2026-12-12"
+  },
+  "venue:flo-soak-in": {
+    "hash": "cf98d5be6768478c6d9b52107b4ec6096761e8511d09866b60ecd423eb9d1ffb",
+    "date": "2026-12-12"
+  },
   "venue:forestlimit": {
     "hash": "eca69f86655a70a958d961f4e8bb0bae2cfbdd319614935bc2410b1da46d35ae",
     "date": "2026-12-10"
   },
+  "venue:grand-space-quark": {
+    "hash": "7fe709ab5612dab669ddccec7d1edb583309c884eb7f4eceda99d120accaee42",
+    "date": "2026-12-12"
+  },
+  "venue:grassroots": {
+    "hash": "535b9ab2f0efaac214d13a796a98fc4ea26830f5ef9ee44deae83d2a04ede005",
+    "date": "2026-12-12"
+  },
+  "venue:hertzz": {
+    "hash": "aa1f4cb45997af8b4349eb9919dd29f7ae885df981687dedfa11da111807e828",
+    "date": "2026-12-12"
+  },
+  "venue:hven": {
+    "hash": "7cdbdf3ce7e76f8569cf8b74f31780c1c2b12cfe9ce88b25f2a776691b759b4e",
+    "date": "2026-12-12"
+  },
+  "venue:jb-s": {
+    "hash": "ce516e4c81de4e28b25886c819353d3c5d00c6a451c56577431864ca6d29894f",
+    "date": "2026-12-12"
+  },
+  "venue:kalakuta-disco": {
+    "hash": "285b178da447e6044556f842df4371842807c428dae1d34d6099c3f57fc39eba",
+    "date": "2026-12-12"
+  },
   "venue:liquidroom": {
     "hash": "8a6ba63d5a15871d881dce0e556d756ed86099e047b18c4b63bf9c36415b1cd0",
     "date": "2026-12-10"
+  },
+  "venue:mago": {
+    "hash": "83dd4412acdc0e444b225cb91403be95dff51e90027a5790c1d4b5e4c508c247",
+    "date": "2026-12-12"
+  },
+  "venue:meimei": {
+    "hash": "b62781ffe9e29269c419fbbe4748ee83635c5e1cc5a764c19aefae53e2d844bc",
+    "date": "2026-12-12"
   },
   "venue:mitsuki": {
     "hash": "ef140abc5bb1226d36c6333723740002c734a8836bd7db290ba72106202af610",
@@ -1119,6 +1171,10 @@
     "hash": "d37d37aa19db90f7729e4e6a242865e25e225b01835a785c349fd269316a918f",
     "date": "2026-12-10"
   },
+  "venue:numm": {
+    "hash": "a94f366d21f5a84db86843cc9ba604af2f6c0a81417b26c4d5bec0cb6b1f176a",
+    "date": "2026-12-12"
+  },
   "venue:o-east": {
     "hash": "80f34821da08662497ed10c1ee5f0b214a6adb34eac93b9d0bf63093eebf7ef2",
     "date": "2026-12-10"
@@ -1127,21 +1183,89 @@
     "hash": "8365a0ae4a4e515ae40cc84f158069e204d25abcf854eadc210be75b580700a1",
     "date": "2026-12-10"
   },
+  "venue:ohjo-bldg": {
+    "hash": "a1baf45aa7b72fd62a2737a8d2ed8cfd7c30045f7c7407ff930c7de589338787",
+    "date": "2026-12-12"
+  },
+  "venue:oiran-shibuya": {
+    "hash": "6483e7f20b9483a1095da4732a7ed1e011ec4f2eb5a942663e4a9050b4fdc034",
+    "date": "2026-12-12"
+  },
+  "venue:output": {
+    "hash": "52fa497d3d456c34d97698427aa1157d7dead87f7cfbaa2476d57bc4743d39c4",
+    "date": "2026-12-12"
+  },
+  "venue:precious-hall": {
+    "hash": "dccbdb8c95f0708ebb81eff881e8a44abd8e864118e71960153d1f2225b0dee8",
+    "date": "2026-12-12"
+  },
+  "venue:publichouse-ageya": {
+    "hash": "1297ec4242f60894e5906eeb035be203e701ca0bd04754bec8d7b746cac5164d",
+    "date": "2026-12-12"
+  },
+  "venue:rake-raka": {
+    "hash": "d060562c4fad5923d5e525ef0334865cf4ae9d6d6afdadde870c3d0b5b7f491d",
+    "date": "2026-12-12"
+  },
+  "venue:redbar": {
+    "hash": "e2b4f1d3aeb2c2a60b7149d2ef92c16b110a8ebedf86a93bba59726bef9b9552",
+    "date": "2026-12-12"
+  },
+  "venue:rlounge": {
+    "hash": "4b2183a24e34400966191004c5edbbf7387806fa19637393ced1b09882b2fdab",
+    "date": "2026-12-12"
+  },
   "venue:saloon": {
     "hash": "944df65c2dc1d1d2aac1dda09a067a6e4a2be5ec12c2ccc30a52b3e46fc674bf",
     "date": "2026-12-10"
+  },
+  "venue:shelter": {
+    "hash": "748ec8f8a91dced0f0126f67417de2dc7c22d560df837e9cfabbe9457258878b",
+    "date": "2026-12-12"
   },
   "venue:solfa": {
     "hash": "51344303f4cf869fa7dd55f9fafb6937095cb1ff279db1587ea5df7e4541c60f",
     "date": "2026-12-10"
   },
+  "venue:sound-bar-normal": {
+    "hash": "06e49b8e9767bf3bd16cdbb1bcb4fa13999729abcedd41040bc76c1eda841752",
+    "date": "2026-12-12"
+  },
+  "venue:soup": {
+    "hash": "dbe91f25861d2257c4d8e82a9e7c43232c63cb290076abd687e7939f08d5cbf9",
+    "date": "2026-12-12"
+  },
+  "venue:spread": {
+    "hash": "0431497c140153d65d2b9c3c73cc8528e97a6e154320acf31307d43ebb79806a",
+    "date": "2026-12-12"
+  },
+  "venue:studio-mule": {
+    "hash": "3f73e5b20a8ddfb1b01d54bfba5cf12e7b1ba294edc2867c629c7d6cb47ddade",
+    "date": "2026-12-12"
+  },
   "venue:sunhall": {
     "hash": "865d323a6c571be42c0e87f6ba3c229a0e07a7f69b8e9bc55fc2c7cbda0a2fa3",
     "date": "2026-12-10"
   },
+  "venue:suns-music-club-bar": {
+    "hash": "6e2459968a50571a16c07fc008a7d9910c2ad27e035c948f8faf65f3486a6f6e",
+    "date": "2026-12-12"
+  },
+  "venue:technobar-dfloor": {
+    "hash": "3741cee6181cd8dc2ca31daaf43f6555a0b26d8f6b776aaff4693a3e3d156065",
+    "date": "2026-12-12"
+  },
+  "venue:teranoma-tidepool": {
+    "hash": "52cb710e40039042677afbc8af3e4fc13981396820d69d560cfdec8170386c36",
+    "date": "2026-12-12"
+  },
   "venue:the-room": {
     "hash": "1a44aa6debcf25677d97cf90930ac27080facf762d05cb7c7b45d3a5f4ad2cb1",
     "date": "2026-12-10"
+  },
+  "venue:traffic": {
+    "hash": "b680697b480f350eab4e40e3c95c3731fb421197cf3c19186031eb0e1336ede9",
+    "date": "2026-12-12"
   },
   "venue:triangle": {
     "hash": "c71ac27cbd53bef41455b3620afd5bd29b9a66a747aad60b566cfb46d07355bb",
@@ -1162,5 +1286,13 @@
   "venue:www": {
     "hash": "1da68a8e4fa77c1eebbbec2f5bd23e1225a7d41f2ed16e2c9945d8251315dec9",
     "date": "2026-12-10"
+  },
+  "venue:yakuzen-bar": {
+    "hash": "eb1d0097051555396e92389eb83365aaa207550a6dd0eb5dd877bc71c543436b",
+    "date": "2026-12-12"
+  },
+  "venue:zerotokyo": {
+    "hash": "02412bdb47dc913fc6ab80a028ac2a77ab978b6ad0b31d428d2068927672dd60",
+    "date": "2026-12-12"
   }
 }
