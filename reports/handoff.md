@@ -18877,6 +18877,9 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 - 年を `editionKeyParts()` で判定し、最新年より後は会場類を引き継ぐ次の回、前は会場類を空にする過去回として作成。次の回は年差1かつ最新回の回数が数字の場合だけ回数を+1。statusは今年より前ならfinished、それ以外はannounced。
 - 開催回の選択欄は元配列indexをvalueに保ったまま年昇順・同年連番順に表示。19xxを含む最新回判定、日付同期、保存経路は維持。AGENTS.md / docs/CMS_GUIDE.md / `?v`（cms.js 258、cms.css 72）を更新。
 - `check_cms_editions.mjs` に単一ボタン、次回／過去回の引継ぎ、回数、status、重複、範囲外、年順、最新回維持の検査を追加。実ブラウザ操作検査をpreflightへ登録。
+- 作成成功後は年入力行を閉じ、重複年エラー時は入力行と値を保持するよう修正。実描画検査にも両経路を追加し、`cms.js?v=259`へ更新。
+- `.edition-add-input[hidden]{display:none}` を追加し、実描画検査は hidden 属性ではなく computed style と実寸で表示状態を判定。hidden 開閉要素と CSS display の衝突は同クラス以外に確認済み・0件。`cms.css?v=72→73`。
+- 開催回の実描画probeでフェス section・form tab・EDITIONS detailsを開いてから可視判定するよう修正（製品コード変更なし）。
 
 ### コミット
 - 未コミット・未push（ユーザー指示によりgit操作なし）。

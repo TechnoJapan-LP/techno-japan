@@ -160,6 +160,7 @@ check('開催回追加UIは単一ボタンで次回作成ボタンを持たな�
   const next = c.__T.editions.at(-1);
   check('次の回は会場類を引き継ぎ回数を+1', next?.year === '2026' && next.edition === '3' && next.location === 'latest venue' && next.pref === 'Tokyo' && next.status === 'announced', JSON.stringify(next));
   check('次の回の日程・LINEUPは空', next?.date === '' && next?.ticketUrl === '' && next?.flyer === '' && next?.lineup?.length === 0, JSON.stringify(next));
+  check('作成成功後は年入力行を閉じる', nodes['edition-add-input'].hidden === true, String(nodes['edition-add-input'].hidden));
   c.__T.showEditionAddInput();
   nodes['edition-add-year'].value = '1997';
   c.__T.addEdition();
@@ -170,9 +171,11 @@ check('開催回追加UIは単一ボタンで次回作成ボタンを持たな�
   const options = [...nodes['f-editions'].innerHTML.matchAll(/<option value="(\d+)"/g)].map(m => Number(m[1]));
   check('開催回の選択欄は年順で元のindexをvalueにする', JSON.stringify(options) === JSON.stringify([4, 2, 1, 0, 3]), JSON.stringify(options));
 
+  c.__T.showEditionAddInput();
   nodes['edition-add-year'].value = '1997';
   c.__T.addEdition();
   check('同じ年はエラーで追加しない', c.__pastToast?.kind === 'error' && c.__T.editions.length === 5, c.__pastToast?.message || 'toastなし');
+  check('同じ年のエラー時は入力行と値を保持する', nodes['edition-add-input'].hidden === false && nodes['edition-add-year'].value === '1997', `${nodes['edition-add-input'].hidden} / ${nodes['edition-add-year'].value}`);
   nodes['edition-add-year'].value = String(new Date().getFullYear() + 6);
   c.__T.addEdition();
   check('今年+6年以上は範囲外エラー', c.__pastToast?.kind === 'error' && c.__pastToast.message.includes('範囲'), c.__pastToast?.message || 'toastなし');

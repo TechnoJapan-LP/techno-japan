@@ -78,12 +78,31 @@ export async function runCmsFormLayoutBrowser(kind){
 function buildProbe(kind,formId,sectionId,expected){
   if(kind==='edition-add') return `<script>
 window.addEventListener('load',()=>setTimeout(()=>{
-  const out={button:false,input:false,created:false,selected:false,options:[],error:''};
+  const out={button:false,input:false,created:false,selected:false,createdInputHidden:false,duplicateInputVisible:false,duplicateInputValue:'',options:[],error:''};
+  const isVisible=el=>{if(!el)return false;const style=getComputedStyle(el);return style.display!=='none'&&el.getBoundingClientRect().height>0;};
+  document.querySelectorAll('.section').forEach(e=>e.classList.remove('active'));
+  document.getElementById('sec-festival')?.classList.add('active');
+  window.switchTab?.('festival','form');
+  const editionsSection=document.getElementById('festival-editions');
+  if(editionsSection) editionsSection.open=true;
   const host=document.getElementById('f-editions');
   const button=host?.querySelector('button[onclick*="showEditionAddInput"]'); out.button=!!button;
   button?.click();
-  const input=document.getElementById('edition-add-year'); out.input=!!input&&!input.hidden;
-  if(input){input.value='1997';document.querySelector('#edition-add-input button[onclick*="addEdition"]')?.click();}
+  const input=document.getElementById('edition-add-year'); out.input=isVisible(document.getElementById('edition-add-input'));
+  if(input){
+    input.value='1997';
+    document.querySelector('#edition-add-input button[onclick*="addEdition"]')?.click();
+    out.createdInputHidden=!isVisible(document.getElementById('edition-add-input'));
+    document.querySelector('button[onclick*="showEditionAddInput"]')?.click();
+    const duplicateInput=document.getElementById('edition-add-year');
+    if(duplicateInput){
+      duplicateInput.value='1997';
+      document.querySelector('#edition-add-input button[onclick*="addEdition"]')?.click();
+      const currentInput=document.getElementById('edition-add-year');
+      out.duplicateInputVisible=isVisible(document.getElementById('edition-add-input'));
+      out.duplicateInputValue=currentInput?.value||'';
+    }
+  }
   const select=host?.querySelector('.edition-selector-row select');
   out.options=[...(select?.options||[])].map(o=>({text:o.textContent,value:o.value}));
   out.created=out.options.some(o=>o.text.includes('1997'));

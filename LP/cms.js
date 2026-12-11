@@ -4577,6 +4577,7 @@ function addEdition(){
   selectedEditionIndex = editions.length - 1;
   markFormDirty();
   renderEditions();
+  hideEditionAddInput();
   refreshDetailPreviewSafely_();
   toast(year+'年の'+(isNext?'次の':'過去の')+'回を作成しました。'+(isNext?'日程・チケット・フライヤー・LINEUP ':'日程・会場・LINEUP ')+'を入力して保存してください','info');
 }

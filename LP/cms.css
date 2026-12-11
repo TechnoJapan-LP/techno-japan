@@ -109,6 +109,7 @@ input,select,textarea,button{font-family:var(--font-body);font-size:.9rem;color:
 .edition-empty{padding:10px 12px;color:var(--text3);font-size:.8rem;border:1px dashed var(--border);border-radius:var(--radius)}
 .edition-add-actions{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin-top:8px}
 .edition-add-input{display:flex;align-items:end;gap:8px;flex-wrap:wrap;margin:0 0 10px 0;padding:10px 12px;background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius)}
+.edition-add-input[hidden]{display:none}
 .edition-add-input label{display:flex;flex-direction:column;gap:4px;font-family:var(--font-mono);font-size:.65rem;color:var(--text3)}
 .edition-add-input input{width:110px;background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:8px 10px;color:var(--text);font-size:.85rem}
 @media(max-width:600px){.edition-fields{grid-template-columns:1fr}.edition-selector-row{flex-wrap:wrap}}
