@@ -2,9 +2,11 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://techno-japan.media/</loc>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://techno-japan.media/festivals.html</loc>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://techno-japan.media/artists.html</loc>
@@ -15,6 +17,7 @@
   </url>
   <url>
     <loc>https://techno-japan.media/news.html</loc>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://techno-japan.media/about.html</loc>
@@ -33,9 +36,11 @@
   </url>
   <url>
     <loc>https://techno-japan.media/en/index.html</loc>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://techno-japan.media/en/festivals.html</loc>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://techno-japan.media/en/artists.html</loc>
@@ -46,7 +51,7 @@
   </url>
   <url>
     <loc>https://techno-japan.media/en/news.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://techno-japan.media/en/about.html</loc>
@@ -101,7 +106,7 @@
   </url>
   <url>
     <loc>https://techno-japan.media/festivals/ultra-japan.html</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://techno-japan.media/festivals/re-birth-festival.html</loc>
@@ -1243,6 +1248,10 @@
     <lastmod>2026-11-19</lastmod>
   </url>
   <url>
+    <loc>https://techno-japan.media/en/articles/fly-to-the-moon-2026-info.html</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
     <loc>https://techno-japan.media/en/articles/forest-sound-camp-info.html</loc>
     <lastmod>2026-08-27</lastmod>
   </url>
@@ -2336,7 +2345,7 @@
   </url>
   <url>
     <loc>https://techno-japan.media/en/festivals/ultra-japan.html</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://techno-japan.media/en/festivals/waifu.html</loc>
@@ -2532,6 +2541,10 @@
   <url>
     <loc>https://techno-japan.media/articles/feature-yuta.html</loc>
     <lastmod>2026-11-19</lastmod>
+  </url>
+  <url>
+    <loc>https://techno-japan.media/articles/fly-to-the-moon-2026-info.html</loc>
+    <lastmod>2026-12-10</lastmod>
   </url>
   <url>
     <loc>https://techno-japan.media/articles/forest-sound-camp-info.html</loc>

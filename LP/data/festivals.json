@@ -1,5 +1,5 @@
 {
-  "_generatedAt": "2026-12-06T04:27:03.954Z",
+  "_generatedAt": "2026-12-11T03:30:40.189Z",
   "count": 93,
   "items": [
     {
@@ -316,7 +316,7 @@
       "URL": "https://ultrajapan.com/ja",
       "TICKETURL": "https://ultrajapan.com/ja/tickets-2026",
       "INSTAGRAM": "https://www.instagram.com/ultrajapan/",
-      "EDITIONS": "[{\"_row\":95,\"_editionId\":\"ultra-japan-2026\",\"_sheetRow\":{\"_row\":95,\"edition_id\":\"ultra-japan-2026\",\"festival_id\":\"ultra-japan\",\"edition\":\"2026\",\"date_start\":\"2026-09-19\",\"date_end\":\"2026-09-20\",\"pref\":\"Tokyo\",\"status\":\"announced\",\"editionId\":\"ultra-japan-2026\",\"EDITION_ID\":\"ultra-japan-2026\",\"festivalId\":\"ultra-japan\",\"FESTIVAL_ID\":\"ultra-japan\",\"EDITION\":\"2026\",\"DATE_START\":\"2026-09-19\",\"DATE_END\":\"2026-09-20\",\"PREF\":\"Tokyo\",\"STATUS\":\"announced\"},\"_lineupRows\":[],\"year\":\"2026\",\"edition\":\"\",\"date\":\"2026-09-19/2026-09-20\",\"location\":\"TOKYO ODAIBA ULTRA PARK\",\"location_ja\":\"\",\"pref\":\"Tokyo\",\"venueId\":\"\",\"address\":\"東京都江東区青海1丁目1\",\"lat\":\"35.6264\",\"lng\":\"139.7761\",\"ticketUrl\":\"https://ultrajapan.com/ja/tickets-2026\",\"flyer\":\"images/festivals/ultra-japan-2026-flyer.webp\",\"status\":\"announced\",\"lineup\":[\"Peggy Gou\",\"The Martinez Brothers\",\"Sara Landry\",\"Lilly Palmer\",\"Joris Voorn\",\"TRYM\",\"KEN ISHII B2B RISA TANIGUCHI\",\"Mogwaa\",\"DJ co.kr\",\"JOMMY\",\"Katimi Ai\",\"ENUOH × MATSUNAMI\"]}]",
+      "EDITIONS": "[{\"_row\":86,\"_editionId\":\"ultra-japan-2026\",\"year\":\"2026\",\"edition\":\"\",\"date\":\"2026-09-19/2026-09-20\",\"location\":\"TOKYO ODAIBA ULTRA PARK\",\"location_ja\":\"\",\"pref\":\"Tokyo\",\"venueId\":\"\",\"address\":\"東京都江東区青海1丁目1\",\"lat\":\"35.6264\",\"lng\":\"139.7761\",\"ticketUrl\":\"https://ultrajapan.com/ja/tickets-2026\",\"flyer\":\"images/festivals/ultra-japan-2026-flyer.webp\",\"status\":\"finished\",\"lineup\":[\"Peggy Gou\",\"The Martinez Brothers\",\"Sara Landry\",\"Lilly Palmer\",\"Joris Voorn\",\"TRYM\",\"KEN ISHII B2B RISA TANIGUCHI\",\"Mogwaa\",\"DJ co.kr\",\"JOMMY\",\"Katimi Ai\",\"ENUOH × MATSUNAMI\"]},{\"_row\":126,\"_editionId\":\"ultra-japan-2027\",\"year\":\"2027\",\"edition\":\"\",\"date\":\"2027-09-18/2027-09-19\",\"location\":\"TOKYO ODAIBA ULTRA PARK\",\"location_ja\":\"\",\"pref\":\"Tokyo\",\"venueId\":\"\",\"address\":\"東京都江東区青海1丁目1\",\"lat\":\"35.6264\",\"lng\":\"139.7761\",\"ticketUrl\":\"\",\"flyer\":\"\",\"status\":\"announced\",\"lineup\":[]}]",
       "STATUS": "published",
       "metaDescription": "お台場に世界最大級のEDMフェスが上陸。Ultra Japanは海外トップDJと日本人アーティストが集結し、東京湾を舞台に圧巻のメインステージを展開。RESISTANCEステージでは最旬テクノも堪能できる注目のフェスを徹底紹介。",
       "DESC_EN": "Ultra Japan brings the global EDM franchise to Tokyo Bay, drawing huge crowds out to Odaiba for its signature main-stage spectacle. The festival typically pairs overseas headline DJs with a select roster of Japanese artists, staying true to the Ultra brand's focus on peak-time electronic music across multiple stages. Over on the RESISTANCE stage, you can catch the techno artists of the moment.",

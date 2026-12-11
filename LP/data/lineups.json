@@ -1,5 +1,5 @@
 {
-  "_generatedAt": "2026-12-08T08:23:20.967Z",
+  "_generatedAt": "2026-12-11T03:30:40.189Z",
   "count": 3960,
   "items": [
     {
@@ -6052,6 +6052,7 @@
     {
       "EDITION_ID": "ultra-japan-2026",
       "ARTIST_ID": "peggy-gou",
+      "ACT_LABEL": "Peggy Gou",
       "SET_TYPE": "dj",
       "SORT": "1"
     },
@@ -6064,6 +6065,7 @@
     {
       "EDITION_ID": "ultra-japan-2026",
       "ARTIST_ID": "sara-landry",
+      "ACT_LABEL": "Sara Landry",
       "SET_TYPE": "dj",
       "SORT": "3"
     },
@@ -6076,6 +6078,7 @@
     {
       "EDITION_ID": "ultra-japan-2026",
       "ARTIST_ID": "joris-voorn",
+      "ACT_LABEL": "Joris Voorn",
       "SET_TYPE": "dj",
       "SORT": "5"
     },
