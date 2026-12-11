@@ -48,7 +48,7 @@ if (window.self === window.top) {
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@200;300;400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/vendor/leaflet-1.9.4/leaflet.css?v=2">
 <script src="/vendor/leaflet-1.9.4/leaflet.js?v=2"></script>
-<link rel="stylesheet" href="cms.css?v=71">
+<link rel="stylesheet" href="cms.css?v=72">
 <link rel="stylesheet" href="/vendor/quill-1.3.7/quill.snow.css?v=1">
 <script src="/vendor/quill-1.3.7/quill.min.js?v=2"></script>
 <style>
@@ -307,7 +307,7 @@ if (window.self === window.top) {
           <div class="lineup-tags" id="f-lineupTags"></div>
         </div>
       </div>
-      <div class="form-group full"><label>Editions <span class="label-hint">Festival共通情報ではなく、年ごとの日程・会場・フライヤー・LINEUPを管理します。過去回はここで選択して編集し、次回は「次回開催を作成」から追加してください。</span></label><div class="editions-section" id="f-editions"></div><button class="btn btn-sm" id="f-add-edition-btn" onclick="addEdition()" style="margin-top:8px">+ 開催回を追加</button></div>
+      <div class="form-group full"><label>Editions <span class="label-hint">Festival共通情報ではなく、年ごとの日程・会場・フライヤー・LINEUPを管理します。年を入力して開催回を追加できます。</span></label><div class="editions-section" id="f-editions"><button type="button" class="btn btn-sm btn-accent" id="f-add-edition-btn" onclick="showEditionAddInput()">＋ 開催回を追加</button><div id="edition-add-input" class="edition-add-input" hidden><label>年<input id="edition-add-year" type="number" min="1980" step="1" onkeydown="handleEditionAddKeydown(event)"></label><button type="button" class="btn btn-sm btn-accent" onclick="addEdition()">作成</button><button type="button" class="btn btn-sm" onclick="hideEditionAddInput()">キャンセル</button></div></div></div>
       <div class="full btn-row" id="festival-btn-new">
         <button class="btn btn-preview" onclick="openPreview('festival')">👁 Preview</button>
         <button class="btn btn-accent" onclick="submitFestival()">Generate Code</button>
@@ -701,6 +701,6 @@ if (window.self === window.top) {
 </div>
 
 <script type="module" src="article-shortcodes.js?v=12"></script>
-<script src="cms.js?v=257" defer></script>
+<script src="cms.js?v=258" defer></script>
 </body>
 </html>

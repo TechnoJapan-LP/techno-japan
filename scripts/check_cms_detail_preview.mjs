@@ -73,7 +73,7 @@ if (!cms.includes('let anchor=titleNode;') || !cms.includes('anchor=kanaNode;'))
 if (/renderVenueTemplatePreview_[\s\S]*editState\.venue\.desc_en/.test(cms)) failures.push('venue プレビューが editState.venue.desc_en を参照している');
 for (const token of ['editions','festival-save','festival-social-link','detail-hero-gradient']) if (!cms.includes(token)) failures.push(`フェスプレビューに ${token} の生成・参照がない`);
 if (!cms.includes('function refreshDetailPreviewSafely_(){') || !cms.includes("console.warn('詳細プレビューの更新に失敗しました'")) failures.push('詳細プレビューの安全な再描画ラッパーがない');
-for (const name of ['addEdition','createNextEdition','addSameYearEdition','removeEdition','selectEdition','updateEditionField']) {
+for (const name of ['addEdition','addSameYearEdition','removeEdition','selectEdition','updateEditionField']) {
   const body=cms.match(new RegExp(`function ${name}\\([\\s\\S]*?(?=\\nfunction |\\n/\\*|$)`))?.[0]||'';
   if (!body.includes('refreshDetailPreviewSafely_()') || body.includes('updateDetailPreviewIfOpen_()')) failures.push(`${name} が安全な再描画ラッパーを経由していない`);
 }

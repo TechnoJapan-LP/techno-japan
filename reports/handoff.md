@@ -18842,6 +18842,63 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 - 変更したパターン: ARTISTSのフォーム区切り化、動的 `a-nameEn` / `a-bioEn` の所属移動、公開状態summary、入力エラー時の区切り自動展開、CMSキャッシュ版数、専用DOM検査の追加。
 - 未確認の類似パターン: 会場・フェスの実描画DOM検査は localhost bind EPERM のため未完了。ARTISTSの実描画DOM検査、入力→プレビュー→閉じる→再表示→保存、および本番GASは未確認。
 - 次の担当への注意・判断待ち: `bash scripts/preflight.sh` と既存 `check_cms_*` 一式を実行し、実描画DOM検査が通ることを確認すること。CMS変更のため、認証済み環境で `cms.html?cb=<乱数>` を開き、必要なら Cmd+Shift+R 後に ARTIST の入力保持を実ブラウザで確認すること。本番Publish・GAS書き込み・git操作は未実施。
+
+## 2026-12-12 Codex: CMS検査3件の統合後追随修正（未コミット）
+
+### 実施
+- `check_cms_detail_preview.mjs` の安全な再描画検査対象から削除済みの `createNextEdition` を外し、統合後の `addEdition` を含む現行追加関数を検査する形へ更新。検査の安全ラッパー条件は維持。
+- `LP/cms.html` の初期DOMにも `f-add-edition-btn` と年入力行を残し、`organizeForm` の区切り所属検査と、開催回0件時の実描画操作の両方で同じ単一ボタンを使えるよう修正。描画後は `renderEditions()` が同じIDの単一ボタンへ置換する。
+
+### コミット
+- 未コミット・未push（git操作なし）。
+
+### 検証
+- 成功: `node scripts/check_cms_detail_preview.mjs`、`node scripts/check_cms_editions.mjs`（全58件）。
+- `check_cms_*.mjs` 一式を実行。コード由来の新規失敗はなし。フェス／開催回／会場／アーティストの実描画系など8本は sandbox の `localhost bind不可 (EPERM)`。`check_cms_ai_body.mjs` はAPIキー未設定等をモック表示しつつ検査項目自体は通過、終了コードは環境依存で失敗。
+- preflight、Publish、本番GAS書き込み、git操作は未実施。
+
+### 変更したパターン
+- 削除済み関数を参照するプレビュー回帰検査の現行関数追随、CMS開催回ボタンの初期DOM保持、開催回区切りへのID所属、実描画操作検査の前提DOM。
+
+### 未確認の類似パターン
+- 確認済み・0件: `createNextEdition` の残存参照、開催回追加ボタンの重複静的参照。
+- 未確認: localhost bind可能な環境での実描画操作、認証済みCMSでの入力→作成→選択状態、preflight全件。
+
+### 次の担当への注意・判断待ち
+- sandbox外で `node scripts/check_cms_festival_form_layout.mjs` と `node scripts/check_cms_past_edition_browser.mjs` を再実行し、`f-add-edition-btn` の所属と、ボタン→年入力→作成→選択欄反映を実ブラウザで確認すること。CMS変更のため `cms.html?cb=<乱数>` とCmd+Shift+Rを使用し、未確認のまま公開済みとして扱わないこと。
 - 追加修正: `organizeForm` の差し込み欄処理を各フォーム spec の `prefix` / `descField` (`v/desc`, `f/desc`, `a/bio`) から解決する形へ修正。ARTISTS の `a-bioEn` が BIO に入り、`a-bio` の直後になるようにした。会場・フェスの既存挙動は維持。
 - 追加検証: `check_cms_artist_form_layout.mjs` / `check_cms_venue_form_layout.mjs` / `check_cms_festival_form_layout.mjs` を実行。文字列検査は通過し、3本とも実描画だけ sandbox の `localhost bind不可 (EPERM)` で失敗。既存2本の文字列検査は spec 駆動の確認へ更新。git操作・preflight・本番GAS書き込みは未実施。
 - Claude 検証（手元・sandbox 外）: check_cms_*.mjs 28本すべて成功（実描画 DOM 検査を含む会場・フェス・アーティスト3本とも成功。初回は a-bioEn の所属漏れを実描画検査が検出→修正後成功）。headless Chrome 1440 / 390 で6区切りに全項目が入り、form 直下の取り残し0件を目視。本番での保存検証は公開後に実施予定（未確認）。
+
+## 2026-12-12 Codex: 開催回の年入力追加を次回／過去回の自動判定へ変更（未コミット）
+
+### 実施
+- 「＋ 過去の回を追加」と「次回開催を作成」を廃止し、開催回の操作行と開催回0件時に「＋ 開催回を追加」を1つだけ表示。押下後はページ内の年入力、作成、キャンセルを表示し、Enter/Escに対応。
+- 年を `editionKeyParts()` で判定し、最新年より後は会場類を引き継ぐ次の回、前は会場類を空にする過去回として作成。次の回は年差1かつ最新回の回数が数字の場合だけ回数を+1。statusは今年より前ならfinished、それ以外はannounced。
+- 開催回の選択欄は元配列indexをvalueに保ったまま年昇順・同年連番順に表示。19xxを含む最新回判定、日付同期、保存経路は維持。AGENTS.md / docs/CMS_GUIDE.md / `?v`（cms.js 258、cms.css 72）を更新。
+- `check_cms_editions.mjs` に単一ボタン、次回／過去回の引継ぎ、回数、status、重複、範囲外、年順、最新回維持の検査を追加。実ブラウザ操作検査をpreflightへ登録。
+
+### コミット
+- 未コミット・未push（ユーザー指示によりgit操作なし）。
+
+### 検証
+- 成功: `node scripts/check_cms_editions.mjs`（全58件）、`node --check scripts/check_cms_past_edition_browser.mjs`、`node --check scripts/check_cms_form_layout_browser.mjs`。asset version検査はcms.js/cms.cssの更新表示まで確認したが、git履歴走査で長時間停止したため中断。
+- 実ブラウザ検査: `node scripts/check_cms_past_edition_browser.mjs` とフェスフォーム実描画検査は localhost bind `EPERM` で失敗。描けない環境を成功扱いにはしていない。
+- preflight、Publish、GAS書き込み、実機CMS操作は未実施。
+
+### 変更したパターン
+- CMS開催回追加UI、年入力による次回／過去回分岐、会場・回数・statusの条件、19xx対応の年抽出、開催回selectの表示順、案内文、CMSガイドとAGENTS記述、CMS回帰検査。
+
+### 未確認の類似パターン
+- 確認済み・0件: `createNextEdition` および「次回開催を作成」「過去の回を追加」の旧UI参照。保存関数・EDITIONS末尾追記／既存update_row経路は既存VM検査で維持を確認。
+- 未確認: 認証済みCMSでのボタン→入力→作成→選択操作、モバイル実画面、preflight全件、asset version検査の完走。
+
+### 次の担当への注意・判断待ち
+- localhost bind可能な実ブラウザ環境で `node scripts/check_cms_past_edition_browser.mjs` と既存 `check_cms_*` を再実行すること。CMS変更なので `cms.html?cb=<乱数>` を開き、必要ならCmd+Shift+Rで確認すること。未確認のため公開済みとして扱わないこと。
+- Claude 検証（手元・sandbox 外）: check_cms_*.mjs 29本すべて成功（check_cms_past_edition_browser.mjs の実描画「ボタン→年入力→作成→選択」を含む）。check_asset_versions.py 成功。「次回開催を作成」の文言は cms.js / cms.html / AGENTS.md / CMS_GUIDE.md に残存0件。本番の実機確認は公開後（未確認）。
+
+## 2026-12-12 Claude 検証記録: CMS アーティスト入力画面の整理（72ddc44a5）
+- 実施: 本番公開、Publish pipeline success、本番 cms.js?v=257 / cms.css?v=71 を ?cb 付きで確認。
+- 検証: ユーザーが本番 CMS で acid-pauli を無変更保存 → ARTISTS 224行×22列を保存前後で全セル比較。変化は acid-pauli の lastEditedAt のみ。見出し行・他行は不変。
+- 未確認の類似パターン: 記事・著者・イベントの入力画面は未整理（記事は着手中）。
+- 次の担当への注意: preflight の重い実描画検査（CLS・EN 可視日本語・集中モード等）はマシン負荷が高いと時間切れ・位置ずれで落ちる。負荷が下がってから全件を流し直すこと（単独では成功を確認済み）。

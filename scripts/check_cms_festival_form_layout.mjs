@@ -11,7 +11,7 @@ const failures=[];
 const check=(ok,msg)=>{if(!ok) failures.push(msg)};
 const form=html.match(/<div class="form-grid" id="form-festival">([\s\S]*?)<div class="full btn-row" id="festival-btn-new">/)?.[1]||'';
 const ids=[...form.matchAll(/<(?:input|select|textarea)\b[^>]*\bid="([^"]+)"/g)].map(m=>m[1]);
-const expectedIds=['f-id','f-type','f-name','f-name_ja','f-city','f-country','f-location','f-location_ja','f-sound','f-url','f-ticketUrl','f-instagram','f-address','f-lat','f-lng','f-dateStart','f-dateEnd','f-image','f-flyer','f-imageUrl','f-flyerUrl','f-imagePosition','f-heroGradient','f-desc','f-lineupInput','bulk-lineup-text'];
+const expectedIds=['f-id','f-type','f-name','f-name_ja','f-city','f-country','f-location','f-location_ja','f-sound','f-url','f-ticketUrl','f-instagram','f-address','f-lat','f-lng','f-dateStart','f-dateEnd','f-image','f-flyer','f-imageUrl','f-flyerUrl','f-imagePosition','f-heroGradient','f-desc','f-lineupInput','bulk-lineup-text','edition-add-year'];
 check(JSON.stringify(ids)===JSON.stringify(expectedIds),'フェスフォームの input/select/textarea id 集合が変更されています');
 check(/\.cms-form-section\{/.test(css)&&/\.cms-section-grid\{/.test(css),'フェス用の汎用区切りCSSがありません');
 

@@ -4526,46 +4526,63 @@ function editionLabel(value){
 function editionDraft(year, fields={}){
   return {year,edition:'',date:'',location:'',location_ja:'',pref:'',venueId:'',address:'',lat:'',lng:'',ticketUrl:'',flyer:'',status:'announced',lineup:[],...fields};
 }
-/* 「+ 開催回を追加」で作られる年。既存の最大年+1（同じ FESTIVAL_ID-YYYY の
-   二重登録を防ぐため）。開催回がまだ無いときは今年。
-   ボタンのラベルにも出すので、addEdition と共用する（2026-09-14）。 */
+/* 「＋ 開催回を追加」の初期値。既存の最新年+1、開催回が無ければ今年。 */
 function nextEditionYear(){
   const years = editions.map(e => editionKeyParts(e.year).year)
-    .filter(y => Number.isInteger(y) && y >= 2000 && y <= 2100);
+    .filter(y => Number.isInteger(y) && y > 0);
   return String(years.length ? Math.max(...years) + 1 : Number(fmtDate(new Date()).slice(0,4)));
 }
+function latestEditionForAdd_(){
+  return editions.reduce((best, e) => {
+    const p = editionKeyParts(e.year), bp = editionKeyParts(best?.year);
+    return !best || p.year > bp.year || (p.year === bp.year && p.seq > bp.seq) ? e : best;
+  }, null);
+}
+function showEditionAddInput(){
+  const input = document.getElementById('edition-add-year');
+  const wrap = document.getElementById('edition-add-input');
+  if (!input || !wrap) return;
+  wrap.hidden = false;
+  input.value = nextEditionYear();
+  input.focus();
+  input.select();
+}
+function hideEditionAddInput(){
+  const wrap = document.getElementById('edition-add-input');
+  if (wrap) wrap.hidden = true;
+}
+function handleEditionAddKeydown(event){
+  if(event.key === 'Enter'){ event.preventDefault(); addEdition(); }
+  if(event.key === 'Escape'){ event.preventDefault(); hideEditionAddInput(); }
+}
 function addEdition(){
-  const year = nextEditionYear();
-  if(editions.some(e=>String(e.year||'').trim()===year)){
-    return toast('開催回 '+editionLabel(year)+' は既にあります','error');
+  const input = document.getElementById('edition-add-year');
+  const raw = String(input?.value || '').trim();
+  const currentYear = Number(fmtDate(new Date()).slice(0,4));
+  if(!/^\d{4}$/.test(raw)) return toast('開催回の年は4桁で入力してください','error');
+  const year = Number(raw);
+  if(year < 1980 || year > currentYear + 5) return toast('開催回の年は1980年から'+(currentYear+5)+'年の範囲で入力してください','error');
+  if(editions.some(e => editionKeyParts(e.year).year === year)){
+    return toast(year+'年の回は既にあります。同じ年の2回目なら「＋ 同じ年にもう1回」を使ってください','error');
   }
-  if(!confirm(year + '年の開催回を新しく作ります。\n\n既にある開催回を直したいときは、上の「開催回」の選択欄から選んでください。\n\n続けますか？')) return;
-  editions.push(editionDraft(year));
+  const latest = latestEditionForAdd_();
+  const latestYear = editionKeyParts(latest?.year).year;
+  const isNext = !latest || year > latestYear;
+  const fields = {status: year < currentYear ? 'finished' : 'announced'};
+  if(isNext && latest){
+    Object.assign(fields, {location:latest.location||'',location_ja:latest.location_ja||'',pref:latest.pref||'',venueId:latest.venueId||'',address:latest.address||'',lat:latest.lat||'',lng:latest.lng||''});
+    if(year - latestYear === 1 && /^\d+$/.test(String(latest.edition||''))) fields.edition = String(Number(latest.edition)+1);
+  }
+  editions.push(editionDraft(raw, fields));
   selectedEditionIndex = editions.length - 1;
   markFormDirty();
   renderEditions();
   refreshDetailPreviewSafely_();
-}
-// 既存の開催回を保存したまま、次回開催の入力枠を作る。
-// 会場情報は引き継ぐが、日程・チケット・フライヤー・LINEUPは空にして確認を促す。
-function createNextEdition(){
-  const base=editions[selectedEditionIndex];
-  if(!base) return toast('先に既存の開催回を選択してください','error');
-  const match=String(base.year||'').match(/20\d{2}/);
-  const nextYear=match ? String(Number(match[0])+1) : String(Number(fmtDate(new Date()).slice(0,4))+1);
-  if(editions.some(e=>String(e.year||'').trim()===nextYear)) return toast(nextYear+'年の開催回は既にあります','error');
-  if(!confirm(''+nextYear+'年の次回開催を作成します。\n日程・チケット・フライヤー・LINEUPは空欄で作成されます。')) return;
-  const editionNumber=String(base.edition||'').match(/^\d+$/) ? String(Number(base.edition)+1) : '';
-  editions.push({year:nextYear,edition:editionNumber,date:'',location:base.location||'',location_ja:base.location_ja||'',pref:base.pref||'',venueId:base.venueId||'',address:base.address||'',lat:base.lat||'',lng:base.lng||'',ticketUrl:'',flyer:'',status:'announced',lineup:[]});
-  selectedEditionIndex=editions.length-1;
-  markFormDirty();
-  renderEditions();
-  refreshDetailPreviewSafely_();
-  toast(nextYear+'年の開催回を作成しました。日程・チケット・フライヤー・LINEUPを入力してください','info');
+  toast(year+'年の'+(isNext?'次の':'過去の')+'回を作成しました。'+(isNext?'日程・チケット・フライヤー・LINEUP ':'日程・会場・LINEUP ')+'を入力して保存してください','info');
 }
 /* 同じ年に2回目以降の開催回を作る。連番は既存の最大+1（2026 → 2026-2 → 2026-3）。
    会場・住所・座標は引き継ぎ、日程・チケット・フライヤー・LINEUPは空にする
-   （createNextEdition と同じ方針）。 */
+   （年入力で次の回を作る場合と同じ方針）。 */
 function addSameYearEdition(){
   const base = editions[selectedEditionIndex];
   if (!base) return toast('先に既存の開催回を選択してください', 'error');
@@ -4780,20 +4797,25 @@ function uploadEditionFlyerFromUrl(i,button){
 function renderEditions(){
   const host=document.getElementById('f-editions');
   if(!host) return;
-  const addBtn = document.getElementById('f-add-edition-btn');
-  if (addBtn) addBtn.textContent = '+ 開催回を追加（' + nextEditionYear() + '）';
-  if(!editions.length){host.innerHTML='<div class="edition-empty">開催回がありません。「+ 開催回を追加」から追加してください。</div>';return;}
+  const addButton = '<button type="button" class="btn btn-sm btn-accent" id="f-add-edition-btn" onclick="showEditionAddInput()">＋ 開催回を追加</button>';
+  const addInput = '<div id="edition-add-input" class="edition-add-input" hidden><label>年<input id="edition-add-year" type="number" min="1980" max="'+(Number(fmtDate(new Date()).slice(0,4))+5)+'" step="1" onkeydown="handleEditionAddKeydown(event)"></label><button type="button" class="btn btn-sm btn-accent" onclick="addEdition()">作成</button><button type="button" class="btn btn-sm" onclick="hideEditionAddInput()">キャンセル</button></div>';
+  if(!editions.length){host.innerHTML='<div class="edition-empty">開催回がありません。</div><div class="edition-add-actions">'+addButton+addInput+'</div>';return;}
   selectedEditionIndex=Math.max(0,Math.min(selectedEditionIndex,editions.length-1));
   const ed=editions[selectedEditionIndex], i=selectedEditionIndex;
+  const displayOrder = editions.map((x,n)=>({x,n})).sort((a,b)=>{
+    const ap=editionKeyParts(a.x.year), bp=editionKeyParts(b.x.year);
+    return ap.year-bp.year || ap.seq-bp.seq || a.n-b.n;
+  });
   const val=(key)=>esc(ed[key]||'');
   host.innerHTML=`
     <div class="edition-selector-row">
       <label>開催回</label>
-      <select onchange="selectEdition(this.value)">${editions.map((x,n)=>`<option value="${n}" ${n===i?'selected':''}>${esc(x.year ? editionLabel(x.year) : '年未設定')}${x.edition?`（第${esc(x.edition)}回）`:''}</option>`).join('')}</select>
-      <button type="button" class="btn btn-sm btn-accent" onclick="createNextEdition()">次回開催を作成</button>
+      <select onchange="selectEdition(this.value)">${displayOrder.map(({x,n})=>`<option value="${n}" ${n===i?'selected':''}>${esc(x.year ? editionLabel(x.year) : '年未設定')}${x.edition?`（第${esc(x.edition)}回）`:''}</option>`).join('')}</select>
+      ${addButton}
       <button type="button" class="btn btn-sm" onclick="addSameYearEdition()">＋ 同じ年にもう1回</button>
       <button type="button" class="btn btn-sm" onclick="removeEdition(${i})">この回を削除</button>
     </div>
+    ${addInput}
     <div class="edition-block">
       <div class="edition-fields">
         <label>開催回 <span class="label-hint">年 または 年-連番（例: 2026 / 2026-2）</span><input type="text" placeholder="2026" value="${val('year')}" onchange="updateEditionField(${i},'year',this.value)"></label>
@@ -5967,7 +5989,7 @@ function validateBeforeSave(section, payload){
            「2025回なのに日程は2026」という状態で保存され、過去回の記録が
            壊れる。翌年へ更新するときは新しい開催回を作ること（AUDIT §9-47）。 */
         errors.push('EDITIONS ' + year + ' の日程が' + parts[0].slice(0, 4)
-          + '年になっています。翌年の開催なら「次回開催を作成」で別の回にしてください');
+          + '年になっています。翌年の開催なら「＋ 開催回を追加」で別の回にしてください');
       }
       const elat = String(ed.lat || '').trim(), elng = String(ed.lng || '').trim();
       if (elat && (!/^[-+]?\d+(?:\.\d+)?$/.test(elat) || Number(elat) < -90 || Number(elat) > 90)) errors.push('EDITIONS ' + year + ' のLATが不正です');
@@ -7193,7 +7215,8 @@ function festivalPrefFallback(){
    だけフォーム値を引き継いだ回を作り、通常の同期経路へ渡す。 */
 function ensureFestivalEditionForSave(dateStart, dateEnd){
   if(editions.length || !dateStart) return '';
-  const year=String(dateStart).match(/20\d{2}/)?.[0] || '';
+  const year=String(dateStart).slice(0,4);
+  if(editionKeyParts(year).year < 1) return '';
   if(!year) return '';
   editions.push(editionDraft(year, {
     date: dateEnd ? dateStart+'/'+dateEnd : dateStart,
@@ -7422,20 +7445,20 @@ function setFestivalDateEditingMode(isEditing){
    過去回を消す」を、CMS が自動でやっていた（AUDIT §9-47）。
 
    同じ年の開催回がある場合だけ同期する。無ければ触らず、
-   「次回開催を作成」を促す。ここで勝手に新しい回を作らないのは、
+   「＋ 開催回を追加」を促す。ここで勝手に新しい回を作らないのは、
    会場・チケット・フライヤーが未確認のまま公開されうるため。 */
 function syncFestivalDateToLatestEdition(date){
   if(!date || !editions.length) return;
-  const targetYear=String(date).match(/20\d{2}/)?.[0]||'';
+  const targetYear=String(date).slice(0,4);
   if(!targetYear) return;
-  const sameYear=editions.find(e=>String(e.year||'').match(/20\d{2}/)?.[0]===targetYear);
+  const sameYear=editions.find(e=>editionKeyParts(e.year).year===Number(targetYear));
   if(sameYear){
     if(sameYear.date!==date){ sameYear.date=date; markFormDirty(); }
     return;
   }
-  const years=editions.map(e=>String(e.year||'').match(/20\d{2}/)?.[0]).filter(Boolean);
+  const years=editions.map(e=>editionKeyParts(e.year).year).filter(y=>y > 0).map(String);
   if(years.length){
-    toast(targetYear+'年の開催回がありません。「次回開催を作成」で'+targetYear+'年を追加してください（既存の'
+    toast(targetYear+'年の開催回がありません。「＋ 開催回を追加」で'+targetYear+'年を追加してください（既存の'
       +years.sort().slice(-1)[0]+'年回は書き換えません）','error');
   }
 }
@@ -7449,7 +7472,7 @@ function promoteLatestEditionDateToFestivalForm(){
   const parts=String(latest.date).split('/').map(s=>s.trim()).filter(Boolean);
   if(!parts[0]) return;
   const currentYear=Number(String(document.getElementById('f-dateStart')?.value||'').slice(0,4)||0);
-  const latestYear=Number(String(latest.year||'').match(/20\d{2}/)?.[0]||0);
+  const latestYear=editionKeyParts(latest.year).year;
   if(latestYear>currentYear){
     setVal('f-dateStart',parts[0]);
     setVal('f-dateEnd',parts[1]||parts[0]);

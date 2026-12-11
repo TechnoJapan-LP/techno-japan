@@ -60,6 +60,11 @@ const BRIDGE = `
   editionDraft,
   get lineups(){return lineups},
   nextEditionYear,
+  showEditionAddInput,
+  hideEditionAddInput,
+  addEdition,
+  renderEditions,
+  promoteLatestEditionDateToFestivalForm,
   get editions(){return editions},
   addEdition,
   addSameYearEdition,
@@ -118,8 +123,71 @@ function makeCtx({ cityValue = 'Ibaraki' } = {}) {
   return ctx;
 }
 
+function makePastEditionDom(c) {
+  const nodes = {};
+  const original = c.document.getElementById;
+  c.document.getElementById = id => {
+    if (nodes[id]) return nodes[id];
+    if (id === 'f-editions') return nodes[id] = { innerHTML: '' };
+    if (id === 'f-add-edition-btn') return nodes[id] = { textContent: '' };
+    if (id === 'edition-add-input') return nodes[id] = { hidden: true };
+    if (id === 'edition-add-year') return nodes[id] = { value: '', focus(){}, select(){} };
+    return original(id);
+  };
+  return nodes;
+}
+
 const results = [];
 const check = (name, pass, detail) => { results.push([name, pass, detail]); };
+check('開催回追加UIは単一ボタンで次回作成ボタンを持たない',
+  !src.includes('createNextEdition') && (src.match(/id="f-add-edition-btn"/g)||[]).length === 1,
+  `createNext=${src.includes('createNextEdition')} / addButton=${(src.match(/id="f-add-edition-btn"/g)||[]).length}`);
+
+// ---- 年入力による次回／過去回追加・年順表示 -------------------------------
+{
+  const c = makeCtx();
+  c.__T.editions.length = 0;
+  c.__T.editions.push({ year:'2025', edition:'2', location:'latest venue', location_ja:'最新会場', pref:'Tokyo', venueId:'v1', address:'Address', lat:'35', lng:'139', lineup:['DJ'] }, { year:'2020-2' }, { year:'1998' });
+  const nodes = makePastEditionDom(c);
+  c.toast = (message, kind) => { c.__pastToast = {message, kind}; };
+  c.markFormDirty = () => { c.__pastDirty = true; };
+  c.renderEditions = () => {};
+  c.refreshDetailPreviewSafely_ = () => {};
+  c.__T.showEditionAddInput();
+  check('追加年の初期値は既存の最新年＋1', nodes['edition-add-year'].value === '2026', nodes['edition-add-year'].value);
+  nodes['edition-add-year'].value = '2026';
+  c.__T.addEdition();
+  const next = c.__T.editions.at(-1);
+  check('次の回は会場類を引き継ぎ回数を+1', next?.year === '2026' && next.edition === '3' && next.location === 'latest venue' && next.pref === 'Tokyo' && next.status === 'announced', JSON.stringify(next));
+  check('次の回の日程・LINEUPは空', next?.date === '' && next?.ticketUrl === '' && next?.flyer === '' && next?.lineup?.length === 0, JSON.stringify(next));
+  c.__T.showEditionAddInput();
+  nodes['edition-add-year'].value = '1997';
+  c.__T.addEdition();
+  const created = c.__T.editions.at(-1);
+  check('1997年の過去回は会場空・finishedで作成', created?.year === '1997' && created.status === 'finished' && created.location === '' && created.lineup?.length === 0 && created.edition === '', JSON.stringify(created));
+  check('追加後に選択状態・dirtyになる', c.__T.editions[c.__T.editions.length - 1] === created && c.__pastDirty === true, String(c.__pastDirty));
+  c.__T.renderEditions();
+  const options = [...nodes['f-editions'].innerHTML.matchAll(/<option value="(\d+)"/g)].map(m => Number(m[1]));
+  check('開催回の選択欄は年順で元のindexをvalueにする', JSON.stringify(options) === JSON.stringify([4, 2, 1, 0, 3]), JSON.stringify(options));
+
+  nodes['edition-add-year'].value = '1997';
+  c.__T.addEdition();
+  check('同じ年はエラーで追加しない', c.__pastToast?.kind === 'error' && c.__T.editions.length === 5, c.__pastToast?.message || 'toastなし');
+  nodes['edition-add-year'].value = String(new Date().getFullYear() + 6);
+  c.__T.addEdition();
+  check('今年+6年以上は範囲外エラー', c.__pastToast?.kind === 'error' && c.__pastToast.message.includes('範囲'), c.__pastToast?.message || 'toastなし');
+}
+
+{
+  const c = makeCtx();
+  const nodes = makePastEditionDom(c);
+  c.__T.editions.push({ year:'2026', date:'2026-08-15' }, { year:'1997', date:'1997-08-15' });
+  nodes['f-dateStart'] = { value:'2025-01-01' };
+  nodes['f-dateEnd'] = { value:'2025-01-02' };
+  const before = c.__T.editions.map(e => e.date).join('|');
+  c.__T.promoteLatestEditionDateToFestivalForm();
+  check('過去回を足しても最新の開催回の判定は最大年のまま', nodes['f-dateStart'].value === '2026-08-15' && c.__T.editions.map(e => e.date).join('|') === before, `${nodes['f-dateStart'].value} / ${c.__T.editions.map(e => e.date).join('|')}`);
+}
 
 // editRow() からシート読込完了までを通し、暫定値とユーザー編集を区別できるか確認する。
 async function loadFestivalForEditionMerge({ editions = '[]', sheetRows, lineupRows, editDuringLoad = null }) {
@@ -361,7 +429,7 @@ for (const section of ['venue', 'artist', 'article', 'festival']) {
       && dup[0].rowNums.join(',') === '108,114', JSON.stringify(dup));
 }
 
-// ---- 0) Add Edition の提案年と確認 ----------------------------------------
+// ---- 0) 開催回追加の初期年とページ内入力 ----------------------------------
 {
   const c = makeCtx();
   c.__T.editions.length = 0;
@@ -376,20 +444,16 @@ for (const section of ['venue', 'artist', 'article', 'festival']) {
   check('開催回が空なら今年を求める', c.__T.nextEditionYear() === String(new Date().getFullYear()), c.__T.nextEditionYear());
 
   c.__T.editions.push({ year: '2026', date: '2026-08-15' });
+  const nodes = makePastEditionDom(c);
   c.toast = () => {};
   c.markFormDirty = () => {};
   c.renderEditions = () => {};
-  c.confirm = () => false;
-  const beforeCancel = c.__T.editions.length;
-  c.__T.addEdition();
-  check('確認キャンセル時はAdd Editionを追加しない', c.__T.editions.length === beforeCancel, `件数=${c.__T.editions.length}`);
-
-  c.__T.editions.length = 0;
-  c.__T.editions.push({ year: '2026', date: '2026-08-15' });
-  c.confirm = () => true;
+  c.__T.showEditionAddInput();
+  check('ページ内入力の初期値は最新年+1', nodes['edition-add-year'].value === '2027', nodes['edition-add-year'].value);
   const proposedYear = c.__T.nextEditionYear();
+  nodes['edition-add-year'].value = proposedYear;
   c.__T.addEdition();
-  check('既存回がある場合はAdd Editionを翌年で作る',
+  check('入力年で開催回を作る',
     c.__T.editions.length === 2 && c.__T.editions.at(-1)?.year === proposedYear,
     `件数=${c.__T.editions.length} / 追加年=${c.__T.editions.at(-1)?.year}`);
 }

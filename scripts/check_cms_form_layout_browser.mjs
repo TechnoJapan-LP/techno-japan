@@ -76,6 +76,22 @@ export async function runCmsFormLayoutBrowser(kind){
 }
 
 function buildProbe(kind,formId,sectionId,expected){
+  if(kind==='edition-add') return `<script>
+window.addEventListener('load',()=>setTimeout(()=>{
+  const out={button:false,input:false,created:false,selected:false,options:[],error:''};
+  const host=document.getElementById('f-editions');
+  const button=host?.querySelector('button[onclick*="showEditionAddInput"]'); out.button=!!button;
+  button?.click();
+  const input=document.getElementById('edition-add-year'); out.input=!!input&&!input.hidden;
+  if(input){input.value='1997';document.querySelector('#edition-add-input button[onclick*="addEdition"]')?.click();}
+  const select=host?.querySelector('.edition-selector-row select');
+  out.options=[...(select?.options||[])].map(o=>({text:o.textContent,value:o.value}));
+  out.created=out.options.some(o=>o.text.includes('1997'));
+  if(select){const chosen=select.options[select.selectedIndex];out.selected=chosen?.textContent.includes('1997')===true;}
+  document.body.setAttribute('data-cms-form-check',JSON.stringify(out));
+},1500));
+</script>`;
+  
   return `<script>
 window.addEventListener('load',()=>setTimeout(()=>{
   const out={kind:${JSON.stringify(kind)},sections:{},directChildren:[],pairs:{},warnings:window.__layoutWarnings||[],status:'',clubHidden:null,clubDisplay:null};
