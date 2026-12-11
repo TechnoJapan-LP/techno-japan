@@ -1,6 +1,6 @@
 {
-  "_generatedAt": "2026-12-11T03:30:40.189Z",
-  "count": 3960,
+  "_generatedAt": "2026-12-11T15:46:33.213Z",
+  "count": 3994,
   "items": [
     {
       "EDITION_ID": "waifu-2026",
@@ -12250,13 +12250,13 @@
     },
     {
       "EDITION_ID": "wormhole-2024",
-      "ACT_LABEL": "ayapam",
+      "ACT_LABEL": "ayapam D.J.",
       "SET_TYPE": "dj",
       "SORT": "11"
     },
     {
       "EDITION_ID": "wormhole-2024",
-      "ACT_LABEL": "D.J. TAIHEI",
+      "ACT_LABEL": "TAIHEI",
       "SET_TYPE": "dj",
       "SORT": "12"
     },
@@ -14002,7 +14002,7 @@
     {
       "EDITION_ID": "samsara-2026",
       "ARTIST_ID": "occa",
-      "ACT_LABEL": "OCCA",
+      "ACT_LABEL": "Occa",
       "SET_TYPE": "dj",
       "SORT": "2"
     },
@@ -14014,7 +14014,8 @@
     },
     {
       "EDITION_ID": "samsara-2026",
-      "ACT_LABEL": "DJ SO",
+      "ARTIST_ID": "so",
+      "ACT_LABEL": "So",
       "SET_TYPE": "dj",
       "SORT": "4"
     },
@@ -14028,13 +14029,13 @@
     {
       "EDITION_ID": "samsara-2026",
       "ARTIST_ID": "iron",
-      "ACT_LABEL": "IRON",
+      "ACT_LABEL": "Iron",
       "SET_TYPE": "dj",
       "SORT": "6"
     },
     {
       "EDITION_ID": "samsara-2026",
-      "ACT_LABEL": "ÜuMA {∀}",
+      "ACT_LABEL": "ÜuMA",
       "SET_TYPE": "dj",
       "SORT": "7"
     },
@@ -25318,6 +25319,235 @@
       "SET_TYPE": "live",
       "STAGE": "夜春風 (Spotify O-EAST)",
       "SORT": "66"
+    },
+    {
+      "EDITION_ID": "wormhole-2026",
+      "ARTIST_ID": "yama",
+      "ACT_LABEL": "YAMA",
+      "SET_TYPE": "dj",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "wormhole-2026",
+      "ARTIST_ID": "cmt",
+      "ACT_LABEL": "CMT",
+      "SET_TYPE": "dj",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "wormhole-2026",
+      "ARTIST_ID": "dj-kuri",
+      "ACT_LABEL": "DJ KURI",
+      "SET_TYPE": "dj",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "wormhole-2026",
+      "ACT_LABEL": "APOLLO",
+      "SET_TYPE": "dj",
+      "SORT": "4"
+    },
+    {
+      "EDITION_ID": "wormhole-2026",
+      "ACT_LABEL": "HATTORI",
+      "SET_TYPE": "dj",
+      "SORT": "5"
+    },
+    {
+      "EDITION_ID": "wormhole-2026",
+      "ACT_LABEL": "deadram",
+      "SET_TYPE": "dj",
+      "SORT": "6"
+    },
+    {
+      "EDITION_ID": "wormhole-2026",
+      "ACT_LABEL": "TAIHEI",
+      "SET_TYPE": "dj",
+      "SORT": "7"
+    },
+    {
+      "EDITION_ID": "wormhole-2026",
+      "ACT_LABEL": "ayapam D.J.",
+      "SET_TYPE": "dj",
+      "SORT": "8"
+    },
+    {
+      "EDITION_ID": "wormhole-2026",
+      "ACT_LABEL": "STEW",
+      "SET_TYPE": "dj",
+      "SORT": "9"
+    },
+    {
+      "EDITION_ID": "wormhole-2026",
+      "ACT_LABEL": "MIHIRO",
+      "SET_TYPE": "dj",
+      "SORT": "10"
+    },
+    {
+      "EDITION_ID": "wormhole-2026",
+      "ACT_LABEL": "Kai",
+      "SET_TYPE": "dj",
+      "SORT": "11"
+    },
+    {
+      "EDITION_ID": "wormhole-2026",
+      "ACT_LABEL": "ACHIRI",
+      "SET_TYPE": "dj",
+      "SORT": "12"
+    },
+    {
+      "EDITION_ID": "wormhole-2026",
+      "ACT_LABEL": "CHAM",
+      "SET_TYPE": "dj",
+      "SORT": "13"
+    },
+    {
+      "EDITION_ID": "samsara-2026",
+      "ACT_LABEL": "{∀}",
+      "SET_TYPE": "dj",
+      "SORT": "8"
+    },
+    {
+      "EDITION_ID": "signal-2025",
+      "ACT_LABEL": "DJ Josko",
+      "SET_TYPE": "dj",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "signal-2025",
+      "ARTIST_ID": "cmt",
+      "ACT_LABEL": "CMT",
+      "SET_TYPE": "dj",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "signal-2025",
+      "ACT_LABEL": "Dubs",
+      "SET_TYPE": "dj",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "signal-2025",
+      "ACT_LABEL": "GA-SU",
+      "SET_TYPE": "dj",
+      "SORT": "4"
+    },
+    {
+      "EDITION_ID": "signal-2025",
+      "ACT_LABEL": "HIDAI × MIMU",
+      "ACT_PARTS": [
+        {
+          "name": "HIDAI",
+          "id": "hidai"
+        },
+        {
+          "name": "MIMU",
+          "id": "mimu"
+        }
+      ],
+      "ACT_JOINS": [
+        "×"
+      ],
+      "SET_TYPE": "dj",
+      "SORT": "5"
+    },
+    {
+      "EDITION_ID": "signal-2025",
+      "ARTIST_ID": "noco",
+      "ACT_LABEL": "NOCO",
+      "SET_TYPE": "dj",
+      "SORT": "6"
+    },
+    {
+      "EDITION_ID": "signal-2025",
+      "ACT_LABEL": "NORID",
+      "SET_TYPE": "dj",
+      "SORT": "7"
+    },
+    {
+      "EDITION_ID": "signal-2025",
+      "ARTIST_ID": "reek",
+      "ACT_LABEL": "REE.K",
+      "SET_TYPE": "dj",
+      "SORT": "8"
+    },
+    {
+      "EDITION_ID": "signal-2025",
+      "ARTIST_ID": "suimin",
+      "ACT_LABEL": "Suimin",
+      "SET_TYPE": "dj",
+      "SORT": "9"
+    },
+    {
+      "EDITION_ID": "signal-2025",
+      "ACT_LABEL": "Sancho Meiso Chaya",
+      "SET_TYPE": "dj",
+      "SORT": "10"
+    },
+    {
+      "EDITION_ID": "signal-2026",
+      "ACT_LABEL": "7e",
+      "SET_TYPE": "dj",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "signal-2026",
+      "ARTIST_ID": "cmt",
+      "ACT_LABEL": "CMT",
+      "SET_TYPE": "dj",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "signal-2026",
+      "ARTIST_ID": "reek",
+      "ACT_LABEL": "REE.K",
+      "SET_TYPE": "dj",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "signal-2026",
+      "ARTIST_ID": "hidai",
+      "ACT_LABEL": "Hidai",
+      "SET_TYPE": "dj",
+      "SORT": "4"
+    },
+    {
+      "EDITION_ID": "signal-2026",
+      "ACT_LABEL": "FREEBASS",
+      "SET_TYPE": "dj",
+      "SORT": "5"
+    },
+    {
+      "EDITION_ID": "signal-2026",
+      "ACT_LABEL": "naotsun",
+      "SET_TYPE": "dj",
+      "SORT": "6"
+    },
+    {
+      "EDITION_ID": "signal-2026",
+      "ARTIST_ID": "noco",
+      "ACT_LABEL": "NOCO",
+      "SET_TYPE": "dj",
+      "SORT": "7"
+    },
+    {
+      "EDITION_ID": "signal-2026",
+      "ACT_LABEL": "NORID",
+      "SET_TYPE": "dj",
+      "SORT": "8"
+    },
+    {
+      "EDITION_ID": "signal-2026",
+      "ARTIST_ID": "mimu",
+      "ACT_LABEL": "Mimu",
+      "SET_TYPE": "dj",
+      "SORT": "9"
+    },
+    {
+      "EDITION_ID": "signal-2026",
+      "ACT_LABEL": "messyutaka",
+      "SET_TYPE": "dj",
+      "SORT": "10"
     }
   ]
 }
