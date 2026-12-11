@@ -280,6 +280,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   organizeForm('venue', VENUE_FORM_SPEC);
   organizeForm('festival', FESTIVAL_FORM_SPEC);
   organizeForm('artist', ARTIST_FORM_SPEC);
+  organizeForm('article', ARTICLE_FORM_SPEC);
   renderRecentItems();
   renderTrashCount();
   refreshImageSyncButton();
@@ -495,6 +496,43 @@ const ARTIST_FORM_SPEC={
   movePlainTo:'artist-photo', movePlainClass:'upload-fallback', movePlainFirst:true
 };
 
+const ARTICLE_FORM_SPEC={
+  formId:'form-article', prefix:'ar', descField:'excerpt', sectionClass:'cms-form-section', bodyClass:'cms-section-grid',
+  statusField:'ar-status', statusSummaryId:'article-status-summary', statusSummarySectionId:'article-publishing',
+  labelMap:{
+    'ar-id':['ID（URL slug）','URL slug','required'], 'ar-title':['タイトル','Title','required'],
+    'ar-category':['カテゴリ','Category'], 'ar-date':['公開日','Date'], 'ar-updatedAt':['更新日','Updated'],
+    'ar-author':['書き手','Author'], 'ar-image':['画像パス（自動）','Image path (auto)'],
+    'ar-imageUrl':['URL から取り込み','Import from URL'], 'ar-cardRatio':['TOP画像の比率','Card ratio'],
+    'ar-heroRatio':['詳細ページ画像の比率','Hero ratio'], 'ar-excerpt':['要約','Excerpt'],
+    'ar-body-editor':['本文','Body'], 'ar-featured':['おすすめ','Featured'], 'ar-status':['公開状態','Status'],
+    'ar-publishAt':['予約公開','Publish at'], 'ar-readTime':['読了時間','Read time'], 'ar-views':['閲覧数','Views'],
+    'ar-tags':['タグ','Tags'], 'ar-festivalId-picker':['関連フェス','Related festivals'],
+    'ar-artistIds-picker':['関連アーティスト','Related artists'], 'ar-venueIds-picker':['関連会場','Related venues']
+  },
+  sections:[
+    {id:'article-quick-news',title:'速報を作る',en:'QUICK NEWS',open:false,ids:['news-flash-panel-wrap']},
+    {id:'article-basics',title:'基本情報',en:'BASICS',open:true,ids:['ar-title','ar-id','ar-category','ar-date','ar-author','ar-authorId','ar-updatedAt']},
+    {id:'article-content',title:'要約・本文',en:'CONTENT',open:true,ids:['ar-excerpt','ar-editor-wrap','ar-body-editor','ar-body-source','ar-body']},
+    {id:'article-english',title:'英語版',en:'ENGLISH',open:false, note:'/en/ ページ用。空欄なら日本語を表示',ids:['ar-title_en','ar-excerpt_en','ar-body_en']},
+    {id:'article-photo',title:'写真',en:'PHOTO',open:true,ids:['ar-image','ar-imageUrl','ar-cardRatio','ar-heroRatio']},
+    {id:'article-related',title:'関連付け',en:'RELATED',open:true,ids:['ar-festivalId-picker','ar-artistIds-picker','ar-venueIds-picker','ar-tags']},
+    {id:'article-publishing',title:'公開設定',en:'PUBLISHING',open:true,ids:['ar-status','ar-featured','ar-publishAt','ar-readTime','ar-views']},
+    {id:'article-seo',title:'SEO',en:'SEO',open:false,ids:[]},
+    {id:'article-instagram',title:'Instagram 投稿',en:'INSTAGRAM',open:false,ids:['instagram-tools']}
+  ],
+  displayOrder:{
+    'article-basics':['ar-title','ar-id','ar-category','ar-date','ar-author','ar-authorId','ar-updatedAt'],
+    'article-content':['ar-excerpt','ar-editor-wrap','ar-body-editor','ar-body-source','ar-body'],
+    'article-english':['ar-title_en','ar-excerpt_en','ar-body_en'],
+    'article-photo':['ar-image','ar-imageUrl','ar-cardRatio','ar-heroRatio'],
+    'article-related':['ar-festivalId-picker','ar-artistIds-picker','ar-venueIds-picker','ar-tags'],
+    'article-publishing':['ar-status','ar-featured','ar-publishAt','ar-readTime','ar-views']
+  },
+  fullIds:['ar-excerpt','ar-editor-wrap','ar-imageUrl','ar-festivalId-picker','ar-artistIds-picker','ar-venueIds-picker','ar-tags'],
+  movePlainTo:'article-photo', movePlainClass:'upload-fallback', movePlainFirst:true
+};
+
 function organizeForm(section,spec){
   const form=document.getElementById(spec.formId);
   if(!form || form.dataset.organized==='1') return;
@@ -506,7 +544,8 @@ function organizeForm(section,spec){
     const enClass=spec.sectionClass==='venue-form-section'?'venue-section-en':'cms-section-en';
     const noteClass=spec.sectionClass==='venue-form-section'?'venue-section-note':'cms-section-note';
     const statusClass=spec.sectionClass==='venue-form-section'?'venue-status-summary':'cms-status-summary';
-    summary.innerHTML=`<span>${s.title}</span><span class="${enClass}">${s.en}</span>${s.note?`<span class="${noteClass}">${s.note}</span>`:''}${s.id===spec.sections.at(-1).id?`<span class="${statusClass}" id="${spec.statusSummaryId}"></span>`:''}`;
+    const hasStatusSummary = spec.statusSummarySectionId ? s.id===spec.statusSummarySectionId : s.id===spec.sections.at(-1).id;
+    summary.innerHTML=`<span>${s.title}</span><span class="${enClass}">${s.en}</span>${s.note?`<span class="${noteClass}">${s.note}</span>`:''}${hasStatusSummary?`<span class="${statusClass}" id="${spec.statusSummaryId}"></span>`:''}`;
     const body=document.createElement('div'); body.className=spec.bodyClass;
     d.append(summary,body); form.appendChild(d); sectionNodes.set(s.id,{node:d,body});
   });
@@ -556,11 +595,21 @@ function organizeForm(section,spec){
       ? document.getElementById(prefix+'-desc')?.closest('.form-group')
       : document.getElementById(prefix+'-'+descField)?.closest('.form-group');
     if(descEn) descGroup?.after(descEn);
-    const seo=sectionNodes.get(`${section}-seo`).body;
-    const publishSection=dynamic.querySelectorAll('.pub-section')[1];
+    const publishSection=dynamic.querySelectorAll('.pub-section')[section==='article' ? 0 : 1];
+    const seo=sectionNodes.get(`${section}-seo`)?.body;
     const seoGroups=publishSection ? [...publishSection.querySelectorAll('.form-group')] : [];
-    seoGroups.forEach(group=>seo.appendChild(group));
-    const metaJa=seo.querySelector(`#${prefix}-metaDescription`)?.closest('.form-group');
+    if(section==='article'){
+      const basics=sectionNodes.get('article-basics')?.body;
+      const publishing=sectionNodes.get('article-publishing')?.body;
+      const authorId=dynamic.querySelector('#ar-authorId')?.closest('.form-group');
+      const publishAt=dynamic.querySelector('#ar-publishAt')?.closest('.form-group');
+      if(authorId) basics?.appendChild(authorId);
+      if(publishAt) publishing?.appendChild(publishAt);
+      seoGroups.filter(group=>group!==authorId && group!==publishAt).forEach(group=>seo?.appendChild(group));
+    } else {
+      seoGroups.forEach(group=>seo?.appendChild(group));
+    }
+    const metaJa=seo?.querySelector(`#${prefix}-metaDescription`)?.closest('.form-group');
     if(metaEn) metaJa?.after(metaEn);
     if(descEn) descEn.classList.add('full');
     dynamic.remove();
@@ -601,6 +650,7 @@ function openFormSectionForField(fieldId){
 function organizeVenueForm(){ organizeForm('venue',VENUE_FORM_SPEC); }
 function organizeFestivalForm(){ organizeForm('festival',FESTIVAL_FORM_SPEC); }
 function organizeArtistForm(){ organizeForm('artist',ARTIST_FORM_SPEC); }
+function organizeArticleForm(){ organizeForm('article',ARTICLE_FORM_SPEC); }
 function updateVenueStatusSummary(){ updateFormStatusSummary(VENUE_FORM_SPEC); }
 function openVenueFormSectionForField(fieldId){ openFormSectionForField(fieldId); }
 
@@ -5448,9 +5498,9 @@ function buildPublishingSection(section){
     <div class="form-group full cms-publishing-block${section === 'venue' ? ' venue-publishing-block' : ''}" data-cms-publishing="${section}">${section === 'venue' ? '<div class="venue-dynamic-description">' : ''}${enSection}${section === 'venue' ? '</div>' : ''}
       <div class="pub-section">
         <h3>📤 PUBLISHING & SEO</h3>
-        ${isArticle ? '<div class="label-hint">公開状態（Status）とタグは、上のフォームの Status / Tags 欄で設定します。</div>' : ''}
+        ${isArticle ? '' : ''}
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
-          ${isArticle ? `<div class="form-group"><label>Author</label><select id="${p}-authorId" style="width:100%"><option value="">— None —</option></select></div>` : `<div class="form-group">
+          ${isArticle ? `<div class="form-group"><label>書き手（登録者） <span class="label-hint">Author profile</span></label><select id="${p}-authorId" style="width:100%"><option value="">— None —</option></select></div>` : `<div class="form-group">
             <label>Status</label>
             <select id="${p}-status" style="width:100%">
               <option value="draft">📝 Draft</option>
@@ -5459,9 +5509,9 @@ function buildPublishingSection(section){
               <option value="scheduled">⏰ Scheduled</option>
             </select>
           </div>`}
-          ${isArticle ? `<div class="label-hint" style="margin-top:-4px;margin-bottom:8px">Scheduled: 下の Publish At（日本時間）を過ぎると自動で公開（最大でおよそ1時間＋Publish処理6〜7分遅れることがあります）。Publish Now は今まで通り押してください</div>` : `<div class="form-group"><label>Featured</label><select id="${p}-featuredFlag" style="width:100%"><option value="false">No</option><option value="true">⭐ Yes</option></select></div>`}
+          ${isArticle ? '' : `<div class="form-group"><label>Featured</label><select id="${p}-featuredFlag" style="width:100%"><option value="false">No</option><option value="true">⭐ Yes</option></select></div>`}
         </div>
-        ${isArticle ? `<div class="form-group"><label>Publish At (予約公開)</label><input type="datetime-local" id="${p}-publishAt" style="width:100%"></div>` : ''}
+        ${isArticle ? `<div class="form-group full"><label>予約公開 <span class="label-hint">Publish at</span></label><input type="datetime-local" id="${p}-publishAt" style="width:100%"><div class="label-hint">Scheduled: 下の日時（日本時間）を過ぎると自動で公開（最大でおよそ1時間＋Publish処理6〜7分遅れることがあります）。公開されると、およそ1時間以内に Status が自動で Published に変わります。Publish Now は今まで通り押してください</div></div>` : ''}
         <div class="form-group">
           <label>OG Image URL <span class="label-hint">(SNSシェア用画像)</span></label>
           <input type="url" id="${p}-ogImage" placeholder="https://... (空ならメイン画像を使用)" style="width:100%">
@@ -10179,9 +10229,10 @@ function submitArticle(){
     featured:g('ar-featured'),views:g('ar-views'),readTime:g('ar-readTime'),
     status:g('ar-status'),tags:g('ar-tags')
   };
-  if(!d.id||!d.title)return toast('ID and Title required','error');
+  if(!d.id||!d.title){ openFormSectionForField(!d.id?'ar-id':'ar-title'); return toast('ID and Title required','error'); }
   const normalizedPublishAt=normalizePublishAt(g('ar-publishAt'));
   if(String(d.status||'').trim().toLowerCase()==='scheduled' && !normalizedPublishAt){
+    openFormSectionForField('ar-publishAt');
     return aiFail('記事保存','予約公開には Publish At（日本時間）が必要です');
   }
   const escSingle = s => (s||'').replace(/\\/g,'\\\\').replace(/'/g,"\\'");

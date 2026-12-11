@@ -3,6 +3,42 @@
 セッション間の短期的な引き継ぎ専用ログです。
 長い背景説明・事故の経緯・設計判断は [AUDIT_TECHNO_JAPAN.md](../AUDIT_TECHNO_JAPAN.md) に記録し、ここからリンクしてください。
 
+## 2026-12-12 / Codex / CMS 記事フォーム整理 第4弾（未コミット）
+
+### 実施
+- `ARTICLE_FORM_SPEC` と `organizeForm('article', ARTICLE_FORM_SPEC)` を追加し、記事フォームを QUICK NEWS / BASICS / CONTENT / ENGLISH / PHOTO / RELATED / PUBLISHING / SEO / INSTAGRAM の9区切りへ再配置。
+- 記事の静的な入力ID・送信payload・既存ハンドラは維持。公開設定の差し込み部品は Author profile を BASICS、Publish at を PUBLISHING、OG image / Meta description / Editor notes を SEO へ移動。
+- 本文エディタ一式、英語版外枠、速報、Instagram ツールを内容変更なしで区切りへ所属させ、末尾ボタンを維持。公開状態 summary と、必須項目エラー時の区切り自動開閉を記事にも追加。
+- `scripts/check_cms_article_form_layout.mjs` を追加し、`scripts/preflight.sh` に登録。`scripts/check_cms_form_layout_browser.mjs` に記事の実描画・本文同期 probe を追加。
+- 旧「公開状態とタグは上のフォーム…」hint を削除し、Publish at の説明 hint を移動先の入力群へ保持。`cms.css?v=73`、`cms.js?v=259` へ更新。
+- 既存 `check_cms_article_state.py` の旧レイアウト前提を、新レイアウトの削除済み hint / Author profile 前提へ更新。
+
+### コミット
+- 未実施（ユーザー指示により git 操作禁止）。本番 Publish、GAS 書き込み、push も未実施。
+
+### 検証
+- 成功: `node --check LP/cms.js`、`node --check scripts/check_cms_article_form_layout.mjs`、`python3 scripts/check_cms_article_state.py`、`node scripts/check_cms_ai_body.mjs`、`node scripts/check_cms_article_generated_preview.mjs`、`node scripts/check_cms_date_timezone.mjs`、`node scripts/check_cms_publish_guard.mjs`、`node scripts/check_cms_authors.mjs`。
+- `node scripts/check_cms_article_form_layout.mjs` は静的検査まで成功。実描画 DOM 検査は sandbox の `localhost bind不可 (EPERM)` で未確認（exit 1）。
+- `check_cms_image_layouts.mjs` と `check_cms_instagram_image.mjs` も同じ localhost bind EPERM で未確認。`check_cms_article_state.py` は成功。
+- `python3 scripts/check_asset_versions.py --no-diff` は外部参照・クエリ無し参照の確認後、git履歴走査が長時間化したため中断。?v の更新値は `cms.css?v=73` / `cms.js?v=259` を目視確認。
+- preflight はユーザー指示どおり未実施。実ブラウザ確認、CMS操作、Publish pipeline、GAS書き込みは未実施。
+
+### 変更したパターン
+- 記事の静的 form-group を spec の区切り・表示順へ移す `organizeForm` パターン。
+- 動的 PUBLISHING 差し込みを記事の BASICS / PUBLISHING / SEO へ分配するパターン。
+- `ar-title` / `ar-id` の required 表示、公開状態 summary、閉じた区切りの validation open。
+- 記事フォームの実描画 DOM 所属、ペア順、未割当 warn、本文 editor→`#ar-body` 同期の専用回帰検査。
+
+### 未確認の類似パターン
+- 実ブラウザで CMS を `cms.html?cb=<乱数>` から開き、9区切りの表示・開閉・入力操作・編集→プレビュー→閉じる→再表示→保存: 未確認（localhost bind EPERM）。
+- 集中モードの表示・位置合わせ、閉じた ENGLISH / SEO / INSTAGRAM 内の入力、PC / モバイルの実操作: 未確認。
+- 本文エディタ入力→`#ar-body`反映、画像レイアウトツール、Instagram画像生成のブラウザ経路: 未確認（localhost bind EPERM）。
+- Publish pipeline、実データでの Publish Now、GAS 本番データ: 未確認・未実施。
+
+### 次の担当への注意・判断待ち
+- sandbox 外で `node scripts/check_cms_article_form_layout.mjs`、`check_cms_image_layouts.mjs`、`check_cms_instagram_image.mjs` を実行し、実描画 probe を成功させること。失敗した場合は公開を止めること。
+- CMS変更のため `cms.html?cb=<乱数>` を使用し、Cmd+Shift+R で強制リロードして確認すること。確認 URL、画面幅、操作、期待結果、実測結果をこの handoff に追記すること。
+
 ## 2026-12-11 / Codex / CMS フェスフォーム整理 第2弾（未コミット）
 
 ### 実施
@@ -18905,3 +18941,79 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 - 検証: ユーザーが本番 CMS で acid-pauli を無変更保存 → ARTISTS 224行×22列を保存前後で全セル比較。変化は acid-pauli の lastEditedAt のみ。見出し行・他行は不変。
 - 未確認の類似パターン: 記事・著者・イベントの入力画面は未整理（記事は着手中）。
 - 次の担当への注意: preflight の重い実描画検査（CLS・EN 可視日本語・集中モード等）はマシン負荷が高いと時間切れ・位置ずれで落ちる。負荷が下がってから全件を流し直すこと（単独では成功を確認済み）。
+
+## 2026-12-12 Codex: CMSフォーム検査の probe 構文検査と asset version 修正（未コミット）
+
+### 実施
+- `scripts/check_cms_form_layout_browser.mjs` の4フォーム用 probe と開催回追加 probe の `setTimeout` コールバックを async 化し、記事 probe の `await` 構文エラーを修正。
+- probe 生成後・サーバー起動前に kind 別で `new Function` 構文チェックを行い、エラー時は kind と理由を含めて失敗するよう再発防止検査を追加。
+- 会場・フェスの SEO 移動検査を、現行の `seo?.appendChild(group)` と `publishSection` 由来の `seoGroups` を確認する意味検査へ更新。検査を弱めていない。
+- `LP/cms.html` の `cms.js?v=259` を `?v=260` に更新。git操作・preflight・本番書き込み・pushは未実施。
+
+### コミット
+- 未コミット・未push（ユーザー指示によりgit操作なし）。
+
+### 検証
+- 成功: `node --check scripts/check_cms_form_layout_browser.mjs`。
+- 4本の `node scripts/check_cms_*_form_layout.mjs` は文字列検査まで成功し、実描画だけ sandbox の `localhost bind不可 (EPERM)` で失敗。実ブラウザ結果は未確認。
+- `python3 scripts/check_asset_versions.py --no-diff` は外部 JavaScript / クエリ無し asset の検査後、git履歴走査で停止したため中断（`KeyboardInterrupt`）。完走未確認。
+
+### 変更したパターン
+- CMSフォーム probe の非同期コールバック、生成スクリプトの kind 別構文検査、会場・フェス SEO 移動の回帰検査、CMS JS asset query version。
+
+### 未確認の類似パターン
+- 確認済み・0件: venue / festival / artist / article の文字列検査、probe生成の Node 構文検査。
+- 未確認: 4フォームの実描画 DOM 検査、開催回追加の実描画操作、asset version 検査の完走、実機CMS操作。
+
+### 次の担当への注意・判断待ち
+- sandbox外の localhost bind 可能な環境で4本を再実行し、実描画 DOM 検査を確認すること。CMS変更のため `cms.html?cb=<乱数>` と強制リロードを使い、未確認のまま公開済みとして扱わないこと。
+- `python3 scripts/check_asset_versions.py --no-diff` を完走させ、`cms.js?v=260` と既存 `cms.css?v=73` の整合を確認すること。
+
+## 2026-12-12 Codex: 記事フォームの登録者・予約公開欄の所属修正（未コミット）
+
+### 実施
+- `organizeForm('article', ...)` で差し込みブロックから移した `ar-authorId` を BASIC の `ar-author` 隣、`ar-publishAt` を PUBLISHING の `ar-status` / `ar-featured` 下へ残すよう、SEO移動対象から両グループを除外。
+- 記事フォーム検査に、`ar-authorId` / `ar-publishAt` を SEOへ戻さない除外処理の回帰チェックを追加。`cms.js?v=260` は維持。
+- git操作・preflight・本番書き込み・pushは未実施。
+
+### コミット
+- 未コミット・未push（ユーザー指示によりgit操作なし）。
+
+### 検証
+- 成功: `node --check LP/cms.js`、記事フォームの文字列検査。
+- 4本の `node scripts/check_cms_*_form_layout.mjs` は文字列検査まで成功。実描画は sandbox の `localhost bind不可 (EPERM)` で未確認。
+
+### 変更したパターン
+- 記事の差し込み PUBLISHING & SEO ブロックに含まれる登録者・予約公開グループの移動先固定、SEOグループ除外、回帰検査。
+
+### 未確認の類似パターン
+- 確認済み・0件: `ar-authorId` / `ar-publishAt` のソース上の所属・順序指定。
+- 未確認: sandbox外の実描画 DOM、実機CMSでの入力保持・保存、asset version検査の完走。
+
+### 次の担当への注意・判断待ち
+- localhost bind可能な環境で `node scripts/check_cms_article_form_layout.mjs` を再実行し、BASICS / PUBLISHING / SEO の実描画所属を確認すること。CMS変更のため `cms.html?cb=<乱数>` と強制リロードを使用し、未確認のまま公開済みとして扱わないこと。
+
+## 2026-12-12 Codex: 記事公開設定の予約公開レイアウト修正（未コミット）
+
+### 実施
+- Status 下に残っていた重複 Scheduled 説明を削除し、長い説明（Publishedへの自動更新説明を含む）を Publish At 下だけに残した。
+- `ar-publishAt` を `full` にして、公開設定を「Status｜Featured」→「予約公開（全幅・説明付き）」→「Read Time｜Views」の行構成に固定。
+- 実描画 probe に Scheduled 説明の1件・Publish At配下確認、Read Time / Views の同一 `top` 確認を追加。
+- `cms.js?v=260` は維持。CSS変更なしのため `cms.css?v=73` も維持。git操作・preflight・本番書き込み・pushは未実施。
+
+### コミット
+- 未コミット・未push（ユーザー指示によりgit操作なし）。
+
+### 検証
+- 成功: `node --check LP/cms.js`、`node --check scripts/check_cms_form_layout_browser.mjs`、記事フォームの文字列検査。
+- `node scripts/check_cms_article_form_layout.mjs` は実描画のみ sandbox の `localhost bind不可 (EPERM)` で未確認。
+
+### 変更したパターン
+- 記事の Status / Featured / Publish At / Read Time / Views の公開設定グリッド、Scheduled説明の単一化、実描画レイアウト回帰検査。
+
+### 未確認の類似パターン
+- 確認済み・0件: 記事フォームのソース上の Scheduled 説明重複、Publish At 全幅指定、probe 構文。
+- 未確認: 1440px実描画での実測、モバイル幅、認証済みCMS操作、asset version検査の完走。
+
+### 次の担当への注意・判断待ち
+- sandbox外の localhost bind可能な環境で `node scripts/check_cms_article_form_layout.mjs` を再実行し、Scheduled説明が1件で Publish At 下にあり、Read Time / Views が同じ行であることを確認すること。CMS変更のため `cms.html?cb=<乱数>` と強制リロードを使用し、未確認のまま公開済みとして扱わないこと。

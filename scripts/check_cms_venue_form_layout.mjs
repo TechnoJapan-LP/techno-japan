@@ -74,7 +74,8 @@ check(js.includes("spec.movePlainClass") && js.includes("targetId=spec.movePlain
 check(js.includes("const childIds=[child.id,...[...child.querySelectorAll('[id]')].map(el=>el.id)]") && js.includes('childIds.find(id=>sectionForId.has(id))'),'子要素内の既知idをid文字列で割り当てていません');
 check(js.includes("console.warn(`[CMS ${section} layout] 未割当の直下要素`"),'未割当の直下要素を警告していません');
 check(js.includes('const descField=spec.descField') && js.includes("document.getElementById(prefix+'-desc')") && js.includes('if(descEn) descGroup?.after(descEn)'),'英語紹介文を DESCRIPTION の直後へ移す処理がありません');
-check(js.includes('seoGroups.forEach(group=>seo.appendChild(group))'),'SEO項目を SEO へ移す処理がありません');
+check(/const seoGroups=publishSection\s*\?\s*\[\.\.\.publishSection\.querySelectorAll\('\.form-group'\)\]\s*:\s*\[\];/.test(js)
+  && /seoGroups\.forEach\(group=>seo\?\.appendChild\(group\)\)/.test(js), 'SEO項目を SEO へ移す処理がありません');
 check(js.includes('spec.statusSummaryId') && js.includes('updateFormStatusSummary(spec)'),'SEO summary に公開状態表示と更新処理がありません');
 check(js.includes("if(descEn) descEn.classList.add('full')"),'英語紹介文が全幅になっていません');
 check(!js.includes("form.querySelector(':scope > .form-group.full')"),'曖昧な full グループ選択が残っています');

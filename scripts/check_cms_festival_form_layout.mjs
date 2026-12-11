@@ -56,7 +56,9 @@ check(markup.includes('data-cms-publishing="festival"')&&markup.includes('cms-pu
 check(js.includes("const dynamic=originalChildren.find(child=>child.classList.contains('cms-publishing-block'))"),'動的差し込みブロックの共通処理がありません');
 check(js.includes("const nameGroup=document.getElementById(prefix+'-name')?.closest('.form-group')")&&js.includes('if(nameEn) nameGroup?.after(nameEn)'),'英語名をBASICSへ移す処理がありません');
 check(js.includes('const descField=spec.descField')&&js.includes("document.getElementById(prefix+'-desc')")&&js.includes('if(descEn) descGroup?.after(descEn)'),'英語紹介文をDESCRIPTIONへ移す処理がありません');
-check(js.includes("const seo=sectionNodes.get(`${section}-seo`).body")&&js.includes('seoGroups.forEach(group=>seo.appendChild(group))'),'SEO欄をPUBLISHING & SEOへ移す処理がありません');
+check(js.includes("const seo=sectionNodes.get(`${section}-seo`)?.body")
+  && /const seoGroups=publishSection\s*\?\s*\[\.\.\.publishSection\.querySelectorAll\('\.form-group'\)\]\s*:\s*\[\];/.test(js)
+  && /seoGroups\.forEach\(group=>seo\?\.appendChild\(group\)\)/.test(js), 'SEO欄をPUBLISHING & SEOへ移す処理がありません');
 check(js.includes('spec.statusSummaryId')&&js.includes('updateFormStatusSummary(spec)'),'公開状態のsummary表示または更新処理がありません');
 check(js.includes("field?.closest('.cms-form-section, .venue-form-section')"),'閉じた区切りを開く共通処理がありません');
 check(js.includes("organizeForm('festival', FESTIVAL_FORM_SPEC)"),'フェスフォームの整理呼び出しがありません');

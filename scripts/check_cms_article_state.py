@@ -39,11 +39,11 @@ if publishing_start < 0 or publishing_end <= publishing_start:
     errors.append("buildPublishingSection could not be located")
 else:
     publishing_block = JS[publishing_start:publishing_end]
-    if "isArticle ? '<div class=\"label-hint\">公開状態（Status）とタグは、上のフォームの Status / Tags 欄で設定します。</div>' : ''" not in publishing_block:
-        errors.append("article publishing note is missing")
+    if "公開状態（Status）とタグは、上のフォームの Status / Tags 欄で設定します。" in publishing_block:
+        errors.append("obsolete article publishing note remains")
     if "${isArticle ? '' : `<div class=\"form-group\">" not in publishing_block:
         errors.append("article publishing section does not conditionally omit Tags")
-    if "${isArticle ? `<div class=\"form-group\"><label>Author</label>" not in publishing_block:
+    if "${isArticle ? `<div class=\"form-group\"><label>書き手（登録者）" not in publishing_block:
         errors.append("article publishing section does not put Author in the first grid cell")
     if "<select id=\"${p}-status\"" not in publishing_block or "<input type=\"hidden\" id=\"${p}-tags\"" not in publishing_block:
         errors.append("non-article publishing Status/Tags templates are missing")

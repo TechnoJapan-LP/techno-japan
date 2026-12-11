@@ -15,8 +15,8 @@ function findChrome(){
 }
 
 export async function runCmsFormLayoutBrowser(kind){
-  const formId=kind==='venue'?'form-venue':kind==='festival'?'form-festival':'form-artist';
-  const sectionId=kind==='venue'?'venue':kind==='festival'?'festival':'artist';
+  const formId=kind==='venue'?'form-venue':kind==='festival'?'form-festival':kind==='artist'?'form-artist':'form-article';
+  const sectionId=kind==='venue'?'venue':kind==='festival'?'festival':kind==='artist'?'artist':'article';
   const expected=kind==='venue' ? {
     'venue-basics':['v-id','v-name','v-name_kana','v-type','v-subtype','v-capacity','v-genre','v-features'],
     'venue-location':['v-city','v-area','v-address','v-address_en','v-access','v-access_en','v-lat','v-lng','v-map'],
@@ -30,17 +30,27 @@ export async function runCmsFormLayoutBrowser(kind){
     'festival-lineup':['f-lineupInput','f-autocomplete','btn-fetch-lineup','bulk-lineup-wrap','bulk-lineup-text','lineup-fetch-status','f-lineupTags'],
     'festival-photos':['f-image','f-flyer','f-imageUrl','f-flyerUrl','f-imagePosition','f-heroGradient'],
     'festival-description':['f-desc','f-descEn'], 'festival-links':['f-url','f-ticketUrl','f-instagram'], 'festival-seo':[]
-  } : {
+  } : kind==='artist' ? {
     'artist-basics':['a-name','a-nameEn','a-id','a-genre'],
     'artist-base':['a-city','a-country','a-venueIds-picker'],
     'artist-photo':['a-image','a-imageUrl','a-imagePosition'],
     'artist-bio':['a-bio','a-bioEn'], 'artist-links':['a-instagram','a-soundcloud','a-bandcamp','a-website'], 'artist-seo':[]
+  } : {
+    'article-quick-news':['news-flash-panel-wrap'],
+    'article-basics':['ar-title','ar-id','ar-category','ar-date','ar-author','ar-authorId','ar-updatedAt'],
+    'article-content':['ar-excerpt','ar-editor-wrap','ar-body-editor','ar-body-source','ar-body'],
+    'article-english':['ar-title_en','ar-excerpt_en','ar-body_en'],
+    'article-photo':['ar-image','ar-imageUrl','ar-cardRatio','ar-heroRatio'],
+    'article-related':['ar-festivalId-picker','ar-artistIds-picker','ar-venueIds-picker','ar-tags'],
+    'article-publishing':['ar-status','ar-featured','ar-publishAt','ar-readTime','ar-views'],
+    'article-seo':[], 'article-instagram':['instagram-tools']
   };
   const warnings=[];
+  const probe=buildProbe(kind,formId,sectionId,expected);
+  assertProbeSyntax(kind,probe);
   const server=http.createServer((req,res)=>{
     const u=new URL(req.url,'http://x'); let p=decodeURIComponent(u.pathname); if(p==='/') p='/cms.html';
     if(p==='/__cms_form_probe.html'){
-      const probe=buildProbe(kind,formId,sectionId,expected);
       res.writeHead(200,{'Content-Type':MIME['.html']});
       return res.end(fs.readFileSync(path.join(ROOT,'cms.html'),'utf8').replace('</body>',probe+'</body>'));
     }
@@ -75,9 +85,16 @@ export async function runCmsFormLayoutBrowser(kind){
   return JSON.parse(json);
 }
 
+function assertProbeSyntax(kind,probe){
+  const script=probe.match(/<script>([\s\S]*)<\/script>/)?.[1];
+  if(!script) throw new Error(`CMS ${kind} probe の script を抽出できません`);
+  try{ new Function(script); }
+  catch(error){ throw new Error(`CMS ${kind} probe の構文エラー: ${error.message}`); }
+}
+
 function buildProbe(kind,formId,sectionId,expected){
   if(kind==='edition-add') return `<script>
-window.addEventListener('load',()=>setTimeout(()=>{
+window.addEventListener('load',()=>setTimeout(async()=>{
   const out={button:false,input:false,created:false,selected:false,createdInputHidden:false,duplicateInputVisible:false,duplicateInputValue:'',options:[],error:''};
   const isVisible=el=>{if(!el)return false;const style=getComputedStyle(el);return style.display!=='none'&&el.getBoundingClientRect().height>0;};
   document.querySelectorAll('.section').forEach(e=>e.classList.remove('active'));
@@ -112,8 +129,8 @@ window.addEventListener('load',()=>setTimeout(()=>{
 </script>`;
   
   return `<script>
-window.addEventListener('load',()=>setTimeout(()=>{
-  const out={kind:${JSON.stringify(kind)},sections:{},directChildren:[],pairs:{},warnings:window.__layoutWarnings||[],status:'',clubHidden:null,clubDisplay:null};
+window.addEventListener('load',()=>setTimeout(async()=>{
+  const out={kind:${JSON.stringify(kind)},sections:{},directChildren:[],pairs:{},warnings:window.__layoutWarnings||[],status:'',clubHidden:null,clubDisplay:null,scheduledHintCount:null,scheduledHintInPublishAt:null,readViewsSameTop:null};
   const form=document.getElementById(${JSON.stringify(formId)});
   document.querySelectorAll('.section').forEach(e=>e.classList.remove('active'));
   document.getElementById('sec-'+${JSON.stringify(sectionId)})?.classList.add('active');
@@ -127,9 +144,9 @@ window.addEventListener('load',()=>setTimeout(()=>{
   if(form) out.directChildren=[...form.children].map(e=>e.id||e.className||e.tagName);
   const order=ids=>ids.map(id=>document.getElementById(id)).filter(Boolean);
   const before=(a,b)=>!!(a.compareDocumentPosition(b)&Node.DOCUMENT_POSITION_FOLLOWING);
-  const pairs=${JSON.stringify(kind==='venue'?[['v-name','v-nameEn'],['v-desc','v-descEn']]:kind==='festival'?[['f-name','f-nameEn','f-id','f-name_ja'],['f-location','f-location_ja']]:[['a-name','a-nameEn','a-id','a-genre'],['a-bio','a-bioEn']])};
+  const pairs=${JSON.stringify(kind==='venue'?[['v-name','v-nameEn'],['v-desc','v-descEn']]:kind==='festival'?[['f-name','f-nameEn','f-id','f-name_ja'],['f-location','f-location_ja']]:kind==='artist'?[['a-name','a-nameEn','a-id','a-genre'],['a-bio','a-bioEn']]:[['ar-title','ar-id'],['ar-title_en','ar-excerpt_en','ar-body_en']])};
   pairs.forEach(pair=>{const nodes=order(pair);out.pairs[pair.join('→')]=nodes.length===pair.length&&nodes.every((el,i)=>i===nodes.length-1||before(el,nodes[i+1]));});
-  const summary=document.getElementById(${JSON.stringify(kind==='venue'?'venue-status-summary':'festival-status-summary')}); out.status=summary?.textContent||'';
+  const summary=document.getElementById(${JSON.stringify(kind==='venue'?'venue-status-summary':kind==='festival'?'festival-status-summary':kind==='artist'?'artist-status-summary':'article-status-summary')}); out.status=summary?.textContent||'';
   if(${JSON.stringify(kind)}==='venue'){
     const type=document.getElementById('v-type'), wrap=document.getElementById('v-subtype-wrap');
     if(type&&wrap){type.value='club';type.dispatchEvent(new Event('change'));out.clubHidden=wrap.hidden;out.clubDisplay=getComputedStyle(wrap).display;}
@@ -137,6 +154,24 @@ window.addEventListener('load',()=>setTimeout(()=>{
   if(${JSON.stringify(kind)}==='artist'){
     const basics=document.getElementById('artist-basics'); if(basics) basics.open=false;
     window.openFormSectionForField('a-id'); out.validationOpensBasics=!!basics?.open;
+  }
+  if(${JSON.stringify(kind)}==='article'){
+    const basics=document.getElementById('article-basics'); if(basics) basics.open=false;
+    window.openFormSectionForField('ar-id'); out.validationOpensBasics=!!basics?.open;
+    const editor=document.querySelector('#ar-body-editor .ql-editor');
+    out.editorRendered=!!editor;
+    if(typeof window.setArticleBody==='function'){
+      window.setArticleBody('<p>layout probe</p>');
+      await new Promise(resolve=>setTimeout(resolve,500));
+    }
+    out.editorBodySynced=document.getElementById('ar-body')?.value.includes('layout probe')===true;
+    const scheduledHints=[...document.querySelectorAll('.label-hint')].filter(el=>el.textContent.includes('Scheduled:'));
+    const publishAtGroup=document.getElementById('ar-publishAt')?.closest('.form-group');
+    const readTimeGroup=document.getElementById('ar-readTime')?.closest('.form-group');
+    const viewsGroup=document.getElementById('ar-views')?.closest('.form-group');
+    out.scheduledHintCount=scheduledHints.length;
+    out.scheduledHintInPublishAt=scheduledHints.length===1 && publishAtGroup?.contains(scheduledHints[0])===true;
+    out.readViewsSameTop=!!readTimeGroup&&!!viewsGroup&&Math.abs(readTimeGroup.getBoundingClientRect().top-viewsGroup.getBoundingClientRect().top)<1;
   }
   window.__layoutWarnings=[];
   document.body.setAttribute('data-cms-form-check',JSON.stringify(out));
