@@ -1,27 +1,27 @@
 {
-  "generatedAt": "2026-12-10T07:44:07.131Z",
+  "generatedAt": "2026-12-11T09:18:40.047Z",
   "propertyId": "535755449",
   "periods": {
     "current": {
-      "startDate": "2026-11-13",
-      "endDate": "2026-12-10",
+      "startDate": "2026-11-14",
+      "endDate": "2026-12-11",
       "label": "直近28日"
     },
     "previous": {
-      "startDate": "2026-10-16",
-      "endDate": "2026-11-12",
+      "startDate": "2026-10-17",
+      "endDate": "2026-11-13",
       "label": "前の28日"
     }
   },
   "current": {
-    "sessions": 123,
-    "totalUsers": 120,
-    "share": 0.049717057396928055,
+    "sessions": 127,
+    "totalUsers": 123,
+    "share": 0.051794453507340944,
     "bySource": [
       {
         "source": "chatgpt.com",
-        "sessions": 115,
-        "totalUsers": 112
+        "sessions": 119,
+        "totalUsers": 115
       },
       {
         "source": "gemini.google.com",
@@ -32,8 +32,8 @@
     "topLandingPages": [
       {
         "landingPage": "/",
-        "sessions": 14,
-        "totalUsers": 14
+        "sessions": 15,
+        "totalUsers": 15
       },
       {
         "landingPage": "/en/articles/topia-2026-info.html",
@@ -96,6 +96,11 @@
         "totalUsers": 3
       },
       {
+        "landingPage": "/en/venues/dj-bar-steam.html",
+        "sessions": 3,
+        "totalUsers": 2
+      },
+      {
         "landingPage": "/index.html",
         "sessions": 3,
         "totalUsers": 3
@@ -124,15 +129,10 @@
         "landingPage": "/en/articles/rebirth-2026-info.html",
         "sessions": 2,
         "totalUsers": 2
-      },
-      {
-        "landingPage": "/en/articles/sawagi-festival-2026-info.html",
-        "sessions": 2,
-        "totalUsers": 2
       }
     ],
-    "allSessions": 2474,
-    "allTotalUsers": 1885
+    "allSessions": 2452,
+    "allTotalUsers": 1874
   },
   "previous": {
     "sessions": 0,
@@ -192,11 +192,6 @@
         "totalUsers": 0
       },
       {
-        "landingPage": "/articles/otsukimi-2026-info.html",
-        "sessions": 0,
-        "totalUsers": 0
-      },
-      {
         "landingPage": "/articles/resonance-2026-info.html",
         "sessions": 0,
         "totalUsers": 0
@@ -248,6 +243,11 @@
       },
       {
         "landingPage": "/en/articles/intergalactic-2026-info.html",
+        "sessions": 0,
+        "totalUsers": 0
+      },
+      {
+        "landingPage": "/en/articles/japan-festival-2026-november.html",
         "sessions": 0,
         "totalUsers": 0
       }
