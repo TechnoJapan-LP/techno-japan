@@ -214,6 +214,8 @@ run "プレビューが実ページと同じ枠"    node scripts/check_cms_previ
 run "CMSアーティスト本番表示プレビュー" node scripts/check_cms_artist_preview.mjs
 run "CMSフェス・会場本番表示プレビュー" node scripts/check_cms_detail_preview.mjs
 run "記事フォームの状態保持"            python3 scripts/check_cms_article_state.py
+run "CMS同時編集の上書き防止"            node scripts/check_cms_edit_conflict.mjs
+run "CMS同時編集の実ブラウザprobe"        node scripts/check_cms_edit_conflict_browser.mjs
 
 echo
 echo "▸ GAS"

@@ -274,7 +274,7 @@ for (const section of ['venue', 'artist', 'article', 'festival']) {
   };
   const originalGet = c.document.getElementById;
   c.document.getElementById = (id) => ({...originalGet(id), value: values[id] || ''});
-  c.__T.editState[section] = {_row: 12};
+  c.__T.editState[section] = {_row: 12, ...(section === 'venue' ? {id:'venue-id',name:'Venue'} : section === 'artist' ? {id:'artist-id',name:'Artist'} : section === 'article' ? {id:'article-id',title:'Article'} : {id:'festival-id',name:'Festival',editions:''})};
   c.__T.editions.length = 0;
   c.__T.editionSheetLoaded = true;
   c.__T.lineups.f = [];
@@ -294,10 +294,20 @@ for (const section of ['venue', 'artist', 'article', 'festival']) {
   const syncCalls = [];
   c.syncExistingEditionRows = async () => { syncCalls.push('existing'); };
   c.syncNewEditionRows = async () => { syncCalls.push('new'); };
+  const latestBySection = {
+    venue: {_row:12,id:'venue-id',name:'Venue'},
+    artist: {_row:12,id:'artist-id',name:'Artist'},
+    article: {_row:12,id:'article-id',title:'Article'},
+    festival: {_row:12,id:'festival-id',name:'Festival',editions:''},
+  };
+  c.fetch = async (url, opts) => {
+    if (opts?.method === 'POST') return { json: async () => ({status:'ok'}) };
+    return { json: async () => ({status:'ok', rows:[latestBySection[section]]}) };
+  };
   let postProcessError = null;
   c.aiFail = (_where, message) => { postProcessError = message; };
-  c.saveEdit(section);
-  await new Promise(resolve => setTimeout(resolve, 0));
+  await c.saveEdit(section);
+  await new Promise(resolve => setTimeout(resolve, 10));
   check(`saveEdit(${section}) の成功応答で後処理例外が起きない`, postProcessError === null, postProcessError || '例外なし');
   if (section === 'festival') {
     check('フェス保存成功後に既存回・新規回の同期を呼ぶ', syncCalls.join(',') === 'existing,new', syncCalls.join(',') || '呼び出しなし');
@@ -307,7 +317,7 @@ for (const section of ['venue', 'artist', 'article', 'festival']) {
 // 成功応答後の例外は通信エラーではなく、保存完了後処理として表示する。
 {
   const c = makeCtx();
-  c.__T.editState.venue = {_row: 12};
+  c.__T.editState.venue = {_row: 12,id:'venue-id',name:'Venue'};
   c.gasPostJson_ = async () => ({status: 'ok'});
   c.validateBeforeSave = () => [];
   c.getPubFields = () => ({});
@@ -318,10 +328,14 @@ for (const section of ['venue', 'artist', 'article', 'festival']) {
   c.rerenderListFromCache = () => {};
   c.toast = () => {};
   c.loadList = () => { throw new Error('reload failed'); };
+  c.fetch = async (url, opts) => {
+    if (opts?.method === 'POST') return { json: async () => ({status:'ok'}) };
+    return { json: async () => ({status:'ok', rows:[{_row:12,id:'venue-id',name:'Venue'}]}) };
+  };
   let message = '';
   c.aiFail = (_where, text) => { message = text; };
-  c.saveEdit('venue');
-  await new Promise(resolve => setTimeout(resolve, 0));
+  await c.saveEdit('venue');
+  await new Promise(resolve => setTimeout(resolve, 10));
   check('保存成功後の例外を通信エラーと区別して表示する', message.includes('保存は完了しましたが、後処理でエラーが発生しました: reload failed'), message || '表示なし');
 }
 

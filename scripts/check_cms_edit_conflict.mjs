@@ -1,0 +1,34 @@
+import fs from 'node:fs';
+import vm from 'node:vm';
+import assert from 'node:assert/strict';
+
+const source=fs.readFileSync('LP/cms.js','utf8');
+const start=source.indexOf('function editDiffKey_');
+const end=source.indexOf('async function bulkSaveRow',start);
+assert(start>=0 && end>start,'競合ヘルパーが cms.js にありません');
+const ctx={console,Set,Map,String,Object,Array,JSON,SHEET_MAP:{article:'ARTICLES',festival:'FESTIVALS'}};
+vm.createContext(ctx);
+vm.runInContext(source.slice(start,end),ctx,{filename:'cms.js:edit-conflict'});
+
+const {diffEditRows,bulkPatchPayload,bulkRowIdentityField,rememberEditSave_,isOwnRecentEditSave_,editConflictValue_}=ctx;
+assert.deepEqual(Array.from(diffEditRows({Title:' A ',empty:'',_row:3,lastEditedAt:'x'},{title:'A',other:undefined,_row:3,lastEditedAt:'y'})),[],'大小文字・空セル・メタデータを無視');
+assert.deepEqual(Array.from(diffEditRows({title:'old',excerpt:'same',_row:3},{TITLE:'new',EXCERPT:'same',_row:4})),['TITLE'],'変更項目を検出');
+const payload={title:'mine',excerpt:'自分'};
+bulkPatchPayload(payload,{TITLE:'相手'});
+assert.equal(payload.title,'相手','大小文字が違うキーにもマージ');
+assert.equal(bulkRowIdentityField({id:'x'},{id:'x'}),'id');
+assert.equal(bulkRowIdentityField({name:'x'},{name:'x'}),'name');
+assert.equal(bulkRowIdentityField({title:'x'},{title:'x'}),'title');
+assert.equal(bulkRowIdentityField({_row:1},{_row:1}),'','識別項目なしは保存停止');
+const theirs=diffEditRows({title:'old',excerpt:'old'},{title:'other',excerpt:'old'});
+const mine=diffEditRows({title:'old',excerpt:'old'},{title:'old',excerpt:'mine'});
+assert.equal(theirs.filter(k=>mine.some(m=>m.toLowerCase()===k.toLowerCase())).length,0,'相手だけの変更は自動マージ可能');
+assert.deepEqual(Array.from(diffEditRows({editions:'old'},{editions:'new'})),['editions'],'festival editions変更を検出');
+const saved={sheet:'ARTICLES',row:7,id:'article-7',lastEditedAt:'2026-12-12T01:02:03.000Z'};
+rememberEditSave_('article',saved);
+assert.equal(isOwnRecentEditSave_('article',{_row:7,id:'article-7'},{_row:7,id:'article-7',title:'same',date:'2026-12-12T00:00:00.000Z',lastEditedAt:saved.lastEditedAt}),true,'自分の保存マーカーは書式差分を衝突にしない');
+assert.equal(isOwnRecentEditSave_('article',{_row:7,id:'article-7'},{_row:7,id:'article-7',lastEditedAt:'2026-12-12T01:02:04.000Z'}),false,'別の保存時刻は他人の変更として扱う');
+assert.equal(editConflictValue_('<script>alert(1)</script>  山田さんが直したタイトル'),'alert(1) 山田さんが直したタイトル','タグを除去して空白を詰める');
+assert.equal(editConflictValue_(''), '（空欄）','空欄を表示');
+assert.equal(editConflictValue_('12345678901234567890123456789012345678901'),'1234567890123456789012345678901234567890…','40文字で切る');
+console.log('✅ CMS 同時編集の差分・識別・自動マージ');

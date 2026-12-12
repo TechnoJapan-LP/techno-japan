@@ -262,14 +262,47 @@ let editionRowById = new Map();
 let editionSheetLoadError = '';
 let editionsLoadingPromise = null;
 let acHighlight = -1;
-const editState = { venue:null, festival:null, artist:null, event:null, article:null };
-const listCache = { venue:[], festival:[], artist:[], event:[], article:[] };
+const editState = { venue:null, festival:null, artist:null, event:null, article:null, author:null };
+const listCache = { venue:[], festival:[], artist:[], event:[], article:[], author:[] };
+let editLoadSequence = 0;
+
+function cmsEditorName(){
+  try { return String(localStorage.getItem('tj_cms_editor_name') || '').trim().slice(0,30); }
+  catch(e) { return ''; }
+}
+function initCmsEditorName(){
+  const host=document.getElementById('cms-editor-name');
+  if(!host) return;
+  const render=()=>{
+    const name=cmsEditorName();
+    host.innerHTML='';
+    const label=document.createElement('span');
+    label.textContent='編集者: '+(name||'未設定');
+    const button=document.createElement('button');
+    button.type='button'; button.className='cms-editor-name-edit'; button.textContent=name?'変更':'編集者名を設定';
+    button.onclick=()=>{
+      host.innerHTML='';
+      const input=document.createElement('input');
+      input.type='text'; input.maxLength=30; input.value=name; input.className='cms-editor-name-input';
+      const save=document.createElement('button'); save.type='button'; save.className='btn btn-sm'; save.textContent='保存';
+      const cancel=document.createElement('button'); cancel.type='button'; cancel.className='btn btn-sm'; cancel.textContent='取消';
+      const finish=(value)=>{ try { if(value) localStorage.setItem('tj_cms_editor_name',value); else localStorage.removeItem('tj_cms_editor_name'); } catch(e){} render(); };
+      save.onclick=()=>finish(input.value.trim().slice(0,30));
+      cancel.onclick=render;
+      input.onkeydown=e=>{if(e.key==='Enter')save.click(); if(e.key==='Escape')cancel.click();};
+      host.append('編集者名: ',input,save,cancel); input.focus();
+    };
+    host.append(label,button);
+  };
+  render();
+}
 
 /* ==============================================================
    INIT
    ============================================================== */
 document.addEventListener('DOMContentLoaded', async () => {
   await checkAuth();
+  initCmsEditorName();
   initGenreChips('v-genre');
   initFeatureChips('v-features');
   initGenreChips('f-genre');
@@ -5602,7 +5635,7 @@ function getPubFields(section){
     metaDescription: g(p+'-metaDescription'),
     editorNotes: g(p+'-editorNotes'),
     lastEditedAt: new Date().toISOString(),
-    lastEditedBy: 'editor'  // future: multi-user支援時に拡張
+    lastEditedBy: cmsEditorName() || 'editor'
   };
   if(section === 'venue') fields.metaDescription_en = g('v-metaDescription_en');
   if(section !== 'article'){
@@ -6879,7 +6912,9 @@ function sortFestivalList(key){
 function editRow(section, rowNum){
   const row=listCache[section].find(r=>r._row===rowNum);
   if(!row)return toast('Row not found','error');
+  const loadSequence=++editLoadSequence;
   editState[section]={...row};
+  clearFormDirty();
   recordRecentItem(section, row, rowNum);
 
   if(section==='venue'){
@@ -7017,11 +7052,193 @@ function editRow(section, rowNum){
   document.getElementById(section+'-btn-new').style.display='none';
   switchTab(section,'form',{fromEdit:true});
   document.querySelector('.main').scrollTo(0,0);
+  checkEditFreshness_(section,{...row},loadSequence);
+}
+
+async function checkEditFreshness_(section,openedRow,loadSequence){
+  let latest;
+  try { latest=await editLatestRow_(section,openedRow._row); } catch(e) { return; }
+  if(loadSequence!==editLoadSequence || !editState[section] || String(editState[section]._row)!==String(openedRow._row)) return;
+  const identityField=bulkRowIdentityField(openedRow,latest||{});
+  if(!latest || !identityField || editValue_(openedRow[identityField])!==editValue_(latest[identityField])) return;
+  if(isOwnRecentEditSave_(section,openedRow,latest)) return;
+  const changed=diffEditRows(openedRow,latest);
+  const old=document.getElementById(section+'-edit-stale-banner'); if(old) old.remove();
+  if(!changed.length) return;
+  const banner=document.getElementById(section+'-edit-banner'); if(!banner) return;
+  const by=String(latest.lastEditedBy||'').trim(); const date=latest.lastEditedAt?new Date(latest.lastEditedAt):null;
+  const time=date&&!Number.isNaN(date.getTime())?date.toLocaleTimeString('ja-JP',{timeZone:'Asia/Tokyo',hour:'2-digit',minute:'2-digit',hour12:false}):'日時不明';
+  const note=document.createElement('span'); note.id=section+'-edit-stale-banner'; note.className='edit-stale-note';
+  note.append('この項目は '+(by&&by!=='editor'?by:'不明')+' が '+time+' に更新しています。表示が古い可能性があります。');
+  const button=document.createElement('button'); button.type='button'; button.className='btn btn-sm'; button.textContent='最新を読み込む';
+  button.onclick=()=>{
+    if(formDirty) saveEditConflictBackup_(section,openedRow,{...openedRow,...captureEditFormBackup_(section)});
+    listCache[section]=(listCache[section]||[]).map(row=>String(row._row)===String(latest._row)?latest:row);
+    writeSheetCache(section,listCache[section]);
+    note.remove(); toast(formDirty?'入力内容を控えました':'最新の状態を読み込みました','info'); editRow(section,latest._row);
+  };
+  note.append(button); banner.insertBefore(note,banner.firstChild);
 }
 
 /* ==============================================================
    SAVE EDIT
    ============================================================== */
+function editDiffKey_(key){
+  const k=String(key||'');
+  return !!k && !k.startsWith('_') && !/^(action|sheet|row|lasteditedat|lasteditedby)$/i.test(k);
+}
+const recentCmsSaves = new Map();
+function editSaveMarkerKey_(section,row,record){
+  const source=record&&typeof record==='object'?record:{};
+  const identityField=bulkRowIdentityField(source,source)||'id';
+  const identity=source[identityField] ?? '';
+  return String(source.sheet||SHEET_MAP[section]||section)+':'+String(row??source.row??'')+':'+String(identity);
+}
+function rememberEditSave_(section,payload){
+  if(!payload || payload.lastEditedAt===undefined) return;
+  recentCmsSaves.set(editSaveMarkerKey_(section,payload.row,payload),String(payload.lastEditedAt));
+}
+function isOwnRecentEditSave_(section,state,latest){
+  if(!latest || latest.lastEditedAt===undefined) return false;
+  const key=editSaveMarkerKey_(section,latest._row,state);
+  return recentCmsSaves.get(key)===String(latest.lastEditedAt);
+}
+function editValue_(value){ return String(value ?? '').trim(); }
+function diffEditRows(base, latest){
+  const a=base&&typeof base==='object'?base:{};
+  const b=latest&&typeof latest==='object'?latest:{};
+  const keys=new Map();
+  [...Object.keys(a),...Object.keys(b)].forEach(key=>{
+    if(!editDiffKey_(key)) return;
+    const norm=String(key).toLowerCase();
+    if(!keys.has(norm)) keys.set(norm,key);
+  });
+  const changed=[];
+  for(const [norm,key] of keys){
+    const ak=Object.keys(a).find(k=>String(k).toLowerCase()===norm);
+    const bk=Object.keys(b).find(k=>String(k).toLowerCase()===norm);
+    if(editValue_(ak===undefined?'':a[ak])!==editValue_(bk===undefined?'':b[bk])) changed.push(bk||ak||key);
+  }
+  return changed;
+}
+function editDiffSet_(keys){ return new Set((keys||[]).map(k=>String(k).toLowerCase())); }
+function editConflictValue_(value){
+  const plain=String(value ?? '').replace(/<[^>]*>/g,'').replace(/\s+/g,' ').trim();
+  if(!plain) return '（空欄）';
+  return plain.length>40 ? plain.slice(0,40)+'…' : plain;
+}
+function editFieldLabel_(section,key){
+  const known={id:'ID',name:'名前',title:'タイトル',excerpt:'概要',body:'本文',desc:'紹介文',bio:'プロフィール',genre:'ジャンル',date:'日付',status:'公開状態',image:'画像',editions:'開催回',lineup:'出演者',author:'著者',city:'市区町村',location:'会場',url:'URL',editorNotes:'編集メモ'};
+  const id=section==='venue'?'v-':section==='festival'?'f-':section==='artist'?'a-':section==='event'?'e-':section==='article'?'ar-':'au-';
+  const norm=String(key).toLowerCase();
+  if(known[norm]) return known[norm];
+  const candidates=[...document.querySelectorAll('#form-'+section+' label')];
+  for(const label of candidates){
+    const control=label.querySelector('input,textarea,select');
+    if(control && control.id.toLowerCase().startsWith(id) && control.id.toLowerCase().slice(id.length)===norm) return label.textContent.trim();
+  }
+  const aliases={updated_at:'更新日時',updatedAt:'更新日時',publishAt:'公開日時',editorNotes:'編集メモ',desc_en:'説明（英語）',bio_en:'プロフィール（英語）'};
+  return aliases[key] || aliases[norm] || known[norm] || String(key);
+}
+function editConflictBackupKey_(section,state){
+  const identity=bulkRowIdentityField(state,state)||'row';
+  const value=state?.[identity] ?? state?._row ?? '';
+  return 'tj_cms_conflict_backup:'+section+':'+String(value);
+}
+function saveEditConflictBackup_(section,state,payload){
+  try { localStorage.setItem(editConflictBackupKey_(section,state),JSON.stringify(payload)); } catch(e) {}
+}
+function captureEditFormBackup_(section){
+  const out={};
+  document.querySelectorAll('#form-'+section+' input, #form-'+section+' textarea, #form-'+section+' select').forEach(el=>{
+    if(!el.id || el.disabled) return;
+    out[el.id]=el.type==='checkbox'?el.checked:el.value;
+  });
+  return out;
+}
+function setEditSaveChecking_(section,checking){
+  const banner=document.getElementById(section+'-edit-banner');
+  if(!banner) return;
+  const buttons=typeof banner.querySelectorAll==='function' ? banner.querySelectorAll('button') : [];
+  buttons.forEach(button=>{
+    if(!button.matches('.btn-preview') && !button.textContent.includes('Cancel')) button.disabled=checking;
+  });
+  let status=typeof banner.querySelector==='function' ? banner.querySelector('.edit-checking-status') : null;
+  if(checking){
+    if(!status && typeof document.createElement==='function' && typeof banner.appendChild==='function'){status=document.createElement('span');status.className='edit-checking-status';banner.appendChild(status);}
+    if(status) status.textContent='最新の状態を確認中…';
+  } else if(status) status.remove();
+}
+function editLatestRow_(section, rowNum){
+  return fetch(GAS_URL+'?action=get_sheet&sheet='+SHEET_MAP[section])
+    .then(r=>r.json()).then(d=>{
+      if(d.status!=='ok'||!Array.isArray(d.rows)) throw new Error('latest rows unavailable');
+      const rows=canonicalizeRows(d.rows);
+      return rows.find(row=>String(row._row)===String(rowNum)) || null;
+    });
+}
+function renderEditConflict_(section,state,payload,latest,theirs,mine,overlap,ctx){
+  const old=document.getElementById('cms-edit-conflict-panel'); if(old) old.remove();
+  const panel=document.createElement('div'); panel.id='cms-edit-conflict-panel'; panel.className='cms-edit-conflict-panel';
+  const by=String(latest.lastEditedBy||'').trim();
+  const at=latest.lastEditedAt ? new Date(latest.lastEditedAt) : null;
+  const when=at&&!Number.isNaN(at.getTime()) ? at.toLocaleString('ja-JP',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}).replace(/-/g,'/') : '日時不明';
+  const overlapSet=editDiffSet_(overlap);
+  panel.innerHTML='<h3>ほかの人がこの項目を先に保存しています</h3>'+
+    '<p>編集者: '+esc(by&&by!=='editor'?by:'不明')+' / '+esc(when)+'</p>'+
+    '<div class="cms-edit-conflict-fields"></div><div class="cms-edit-conflict-actions"></div><div class="cms-edit-conflict-confirm"></div>';
+  const fields=panel.querySelector('.cms-edit-conflict-fields');
+  const list=document.createElement('ul');
+  theirs.forEach(key=>{
+    const actual=Object.keys(latest).find(k=>k.toLowerCase()===String(key).toLowerCase());
+    const item=document.createElement('li');
+    const label=document.createElement('span'); label.textContent=editFieldLabel_(section,key);
+    const value=document.createElement('span'); value.className='cms-edit-conflict-value'; value.textContent=' → '+editConflictValue_(actual===undefined?'':latest[actual]);
+    item.append(label,value);
+    if(overlapSet.has(String(key).toLowerCase())){ const mark=document.createElement('strong'); mark.textContent=' あなたも変更'; item.append(mark); }
+    list.appendChild(item);
+  });
+  fields.appendChild(list);
+  const actions=panel.querySelector('.cms-edit-conflict-actions');
+  const confirmBox=panel.querySelector('.cms-edit-conflict-confirm');
+  const close=()=>panel.remove();
+  const commit=(nextPayload)=>{panel.remove(); setEditSaveChecking_(section,false); commitEdit(section,nextPayload,ctx);};
+  if(!overlap.length){
+    const keep=document.createElement('button'); keep.className='btn btn-sm btn-accent'; keep.textContent='相手の変更を残して保存';
+    keep.onclick=()=>{const merged={...payload}; const patch={}; theirs.forEach(key=>{const actual=Object.keys(latest).find(k=>k.toLowerCase()===String(key).toLowerCase()); if(actual) patch[actual]=latest[actual];}); bulkPatchPayload(merged,patch); merged.lastEditedAt=payload.lastEditedAt; merged.lastEditedBy=payload.lastEditedBy; commit(merged);};
+    actions.appendChild(keep);
+  }
+  const overwrite=document.createElement('button'); overwrite.className='btn btn-sm btn-yellow'; overwrite.textContent='自分の内容で上書き保存';
+  overwrite.onclick=()=>{
+    if(!confirmBox.textContent){confirmBox.textContent='次の項目は相手の変更が消えます: '+overlap.concat(theirs.filter(k=>!overlapSet.has(String(k).toLowerCase()))).map(k=>editFieldLabel_(section,k)).join('、');}
+    else commit(payload);
+  };
+  const reload=document.createElement('button'); reload.className='btn btn-sm'; reload.textContent='保存をやめて最新を読み込む';
+  reload.onclick=()=>{saveEditConflictBackup_(section,state,payload); listCache[section]=(listCache[section]||[]).map(row=>String(row._row)===String(latest._row)?latest:row); writeSheetCache(section,listCache[section]); close(); toast('入力内容を控えました','info'); editRow(section,latest._row);};
+  const cancel=document.createElement('button'); cancel.className='btn btn-sm'; cancel.textContent='閉じる'; cancel.onclick=close;
+  actions.append(overwrite,reload,cancel); document.body.appendChild(panel);
+}
+async function checkEditConflict(section,state,payload,ctx){
+  let latest;
+  try { latest=await editLatestRow_(section,state._row); }
+  catch(e){ setEditSaveChecking_(section,false); toast('最新の状態を確認できませんでした。通信を確かめてもう一度保存してください','error'); return false; }
+  const identityField=bulkRowIdentityField(state,latest||{});
+  if(!latest || !identityField || editValue_(state[identityField])!==editValue_(latest[identityField])){
+    setEditSaveChecking_(section,false);
+    saveEditConflictBackup_(section,state,payload);
+    aiFail('保存を停止しました','この項目の行の位置が変わりました（ほかの人が行を追加・削除した可能性があります）。入力内容は控えておきました。再読み込みしてから開き直してください。');
+    return false;
+  }
+  if(isOwnRecentEditSave_(section,state,latest)){ commitEdit(section,payload,ctx); return true; }
+  const theirs=diffEditRows(state,latest);
+  if(!theirs.length){ commitEdit(section,payload,ctx); return true; }
+  const mine=diffEditRows(state,payload);
+  const overlap=theirs.filter(key=>editDiffSet_(mine).has(String(key).toLowerCase()));
+  if(section==='festival' && theirs.some(key=>String(key).toLowerCase()==='editions') && !overlap.some(key=>String(key).toLowerCase()==='editions')) overlap.push(theirs.find(key=>String(key).toLowerCase()==='editions'));
+  renderEditConflict_(section,state,payload,latest,theirs,mine,overlap,ctx);
+  setEditSaveChecking_(section,false);
+  return false;
+}
 function gasWriteSucceeded(result){
   return !!result && (result.status==='ok' || result.status==='success' || result.success===true);
 }
@@ -7367,6 +7584,7 @@ function saveEdit(section){
   }
   // Publishing fields をマージ（author以外）
   if(section !== 'author') Object.assign(payload, getPubFields(section));
+  else Object.assign(payload,{lastEditedAt:new Date().toISOString(),lastEditedBy:cmsEditorName()||'editor'});
   if(section === 'article') prepareArticlePayload_(payload);
 
   // 新規登録だけでなく既存Festivalの編集も同じ入口検査を通す。
@@ -7395,8 +7613,18 @@ function saveEdit(section){
     if(editionErrors.length) return toast(editionErrors[0], 'error');
   }
 
+  const ctx={autoEditionYear,unregisteredArtists,editionsForSync,rowNum:state._row};
+  setEditSaveChecking_(section,true);
+  return checkEditConflict(section,state,payload,ctx).catch(error=>{
+    setEditSaveChecking_(section,false);
+    toast('最新の状態を確認できませんでした。通信を確かめてもう一度保存してください','error');
+    console.error('[CMS edit conflict check]',error);
+  });
+}
+
+function commitEdit(section,payload,ctx){
+  const {autoEditionYear,unregisteredArtists,editionsForSync,rowNum}=ctx;
   // ---- 楽観的UI: GAS応答を待たずにリストへ即反映 ----
-  const rowNum = state._row;
   applyOptimisticUpdate(section, rowNum, payload);
   clearFormDirty();
   if (section === 'article') { clearArticleDraft(); if (typeof festPickerClear === 'function') festPickerClear(); }
@@ -7409,6 +7637,7 @@ function saveEdit(section){
     .then(d=>{
       if(d.status==='ok'||d.success){
         try {
+          rememberEditSave_(section,payload);
           toast('Updated ✓','success');
           if(autoEditionYear) toast(autoEditionYear+'年の開催回を自動で作成しました','success');
           if(section==='festival'){
@@ -7466,9 +7695,17 @@ function rerenderListFromCache(section){
    CANCEL EDIT
    ============================================================== */
 function cancelEdit(section){
+  editLoadSequence++;
+  const conflict=document.getElementById('cms-edit-conflict-panel'); if(conflict) conflict.remove();
   editState[section]=null;
-  document.getElementById(section+'-edit-banner').classList.remove('show');
-  document.getElementById(section+'-btn-new').style.display='';
+  const banner=document.getElementById(section+'-edit-banner');
+  banner?.classList?.remove('show');
+  if(typeof banner?.querySelector==='function'){
+    banner.querySelector('#'+section+'-edit-stale-banner')?.remove();
+    banner.querySelector('.edit-checking-status')?.remove();
+  }
+  const newButton=document.getElementById(section+'-btn-new');
+  if(newButton?.style) newButton.style.display='';
   resetForm(section);
 }
 

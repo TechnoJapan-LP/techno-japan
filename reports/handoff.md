@@ -19017,3 +19017,120 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 
 ### 次の担当への注意・判断待ち
 - sandbox外の localhost bind可能な環境で `node scripts/check_cms_article_form_layout.mjs` を再実行し、Scheduled説明が1件で Publish At 下にあり、Read Time / Views が同じ行であることを確認すること。CMS変更のため `cms.html?cb=<乱数>` と強制リロードを使用し、未確認のまま公開済みとして扱わないこと。
+
+## 2026-12-12 Codex: CMS同時編集の上書き防止（未コミット）
+
+### 実施
+- `LP/cms.js` に編集者名、保存直前の最新行確認、行識別子確認、差分・重複項目の衝突パネル、最新読込バナー、入力バックアップを追加。
+- `saveEdit` を確認段階と `commitEdit` に分離し、festival の EDITIONS / LINEUPS 同期、楽観的UI、記事公開ガードの既存経路を維持。
+- `scripts/check_cms_edit_conflict.mjs` を追加し、`scripts/preflight.sh` に登録。
+- `scripts/check_cms_edit_conflict_browser.mjs` を追加し、probe の Node 構文確認も行ってから実ブラウザ実行するようにした。
+- `LP/cms.html` の `cms.js?v=261` / `cms.css?v=74` へ更新。`docs/CMS_GUIDE.md` に同時編集の説明を追加。
+
+### コミット
+- 未コミット・未push（ユーザー指示によりgit操作なし）。
+
+### 検証
+- 成功: `node --check LP/cms.js`、`node --check scripts/check_cms_edit_conflict.mjs`、`node --check scripts/check_cms_edit_conflict_browser.mjs`、`node scripts/check_cms_edit_conflict.mjs`、`node scripts/check_cms_fetch_path.mjs`。
+- ブラウザprobe: localhost bind不可（EPERM）のためスキップ。実ブラウザ結果は未確認。
+- 未実施: `bash scripts/preflight.sh`、実ブラウザでの CMS 入力→保存操作、Publish pipeline、本番 GAS 書き込み。
+- 未確認: 2人同時保存、GAS キャッシュ経由の実データ、sandbox外の headless Chrome 実描画。
+
+### 変更したパターン
+- update_row を使う既存編集の保存直前に get_sheet を読み、`_row` と id/name/title を確認するパターン。
+- 大文字小文字・空セル・前後空白を吸収する差分、festival の `editions` を重複変更として扱うパターン。
+- 編集者名の localStorage 保存、衝突バックアップ、最新状態バナー、CMS asset version の更新。
+
+### 未確認の類似パターン
+- 確認済み・0件: pure helper の大文字小文字キー、空セル、メタデータ・`_row` 除外、相手だけの変更、識別項目、EDITIONS 差分。
+- 未確認: venue / festival / artist / event / article / author 全6フォームの実ブラウザ保存操作、衝突パネルの全ボタン、モバイル表示、実機の2人同時保存。
+
+### 次の担当への注意・判断待ち
+- sandbox外で既存の CMS 実描画検査を再実行し、変更なし保存、相手だけ変更の自動マージ、同一項目変更の2段階上書き、行識別値不一致のバックアップ、開いた直後の古い状態バナーを実機で確認すること。
+- 保存直前の数秒の競合窓は残る。git操作・preflight・push・本番GAS書き込みは未実施。
+
+## 2026-12-12 Codex: CMS同時編集検査の非同期・実描画拡張（未コミット）
+
+### 実施
+- `setEditSaveChecking_` / `cancelEdit` を不完全な偽 DOM でも落ちないよう防御し、`check_cms_editions.mjs` の偽 document で保存前確認を通過できるようにした。
+- `scripts/check_cms_editions.mjs` に最新行を返す `get_sheet` モックと `await saveEdit()` を追加。FESTIVAL の既存回→新規回同期順序、保存後例外の扱いを維持して検査。
+- `scripts/check_cms_edit_conflict_browser.mjs` を実 CMS DOM の5場面（無変更保存、相手だけ変更、自分も同項目変更、識別値不一致、古い状態の再読込）＋festival `editions` 競合へ拡張。probe は Node 側で構文確認してから実行する。
+- `?v` は `cms.js=261` / `cms.css=74` のまま。
+
+### コミット
+- 未コミット・未push（ユーザー指示によりgit操作なし）。
+
+### 検証
+- 成功: `node scripts/check_cms_editions.mjs`（全60件）、`node --check LP/cms.js`、関連検査の Node 構文確認。
+- `scripts/check_cms_*.mjs` 32本を実行。純粋な検査は成功。実描画系は sandbox の `localhost bind不可 (EPERM)` で未確認。
+- 実描画未確認: article / artist / festival / venue form layout、past edition browser、focus mode、image layouts、CMS layout、Instagram image、edit conflict browser。`check_cms_form_layout_browser.mjs` は probe 生成の終了まで成功。
+- 未実施: `bash scripts/preflight.sh`、Publish pipeline、本番 GAS 書き込み、実機での2人同時保存。
+
+### 変更したパターン
+- 非同期の保存直前 `get_sheet` 確認を検査モックで再現し、保存完了後の同期処理を tick 待ちではなく `await` で検証するパターン。
+- 不完全 DOM を返す VM 検査に対する `typeof` / optional chaining 防御。
+- 実 CMS DOM 上で update_row の回数・payload・競合パネルのボタン操作を確認する probe パターン。
+
+### 未確認の類似パターン
+- 確認済み・0件: check_cms_editions の既存回/新規回同期、保存後例外、純粋な同時編集差分検査。
+- 未確認: localhost bind可能環境での実描画7場面、モバイル幅、認証済みCMS操作、実機の2人同時保存。
+
+### 次の担当への注意・判断待ち
+- localhost bind可能な環境で `node scripts/check_cms_edit_conflict_browser.mjs` を実行し、5場面＋festival editions の全判定を完走させること。CMS変更なので `cms.html?cb=<乱数>` と強制リロードを使用すること。
+- 全体の preflight はまだ実行していない。git操作・push・本番GAS書き込みも未実施。
+
+## 2026-12-12 Codex: 自分の直後保存による競合誤検知の抑止（未コミット）
+
+### 実施
+- `LP/cms.js` に直近の CMS 保存を記録するメモリ `Map` を追加。キーは `sheet:row:識別値`、値は送信した `lastEditedAt`。
+- 保存成功時にマーカーを記録し、保存直前の競合確認と編集開始後の古さバナーで、識別値確認後に `lastEditedAt` が一致する場合は自分の保存として扱うようにした。
+- `scripts/check_cms_edit_conflict.mjs` に、日付等の書式差分を自分の保存として扱う検査と、別の `lastEditedAt` は他人の変更として扱う検査を追加。
+- 実描画 probe に、自分の保存直後の再編集（パネル・バナーなしで update_row 1回）と、その後の別時刻保存（パネル表示）を追加。`?v` は `261/74` のまま。
+
+### コミット
+- 未コミット・未push（ユーザー指示によりgit操作なし）。
+
+### 検証
+- 成功: `node --check LP/cms.js`、`node scripts/check_cms_edit_conflict.mjs`、`node scripts/check_cms_editions.mjs`（全60件）。
+- 実描画 probe は Node 構文確認後に実行したが、sandbox の `localhost bind不可 (EPERM)` でスキップ。
+- 未実施: `bash scripts/preflight.sh`、Publish pipeline、本番 GAS 書き込み、実機同時編集。
+
+### 変更したパターン
+- 保存成功後の自己保存時刻を、次回の保存直前確認と編集開始時の stale 判定で共有するパターン。
+- 自分の時刻一致は識別値検査後にだけ適用し、別時刻の他人保存は従来どおり衝突パネルへ送るパターン。
+
+### 未確認の類似パターン
+- 確認済み・0件: pure helper の自己保存マーカー一致・時刻不一致、EDITIONS 保存検査。
+- 未確認: 実ブラウザの自己保存直後シナリオ、モバイル幅、GAS が返す `lastEditedAt` の実データ形式差、実機2人同時保存。
+
+### 次の担当への注意・判断待ち
+- localhost bind可能な環境で `node scripts/check_cms_edit_conflict_browser.mjs` を実行し、自己保存直後のパネル・バナー非表示と他人保存のパネル表示を確認すること。
+- preflight、git操作、push、本番GAS書き込みは未実施。
+
+## 2026-12-12 Codex: 衝突パネルの相手値表示（未コミット）
+
+### 実施
+- 衝突パネルの各項目を「項目 → 相手の値」形式で表示するよう変更。
+- 相手の値は HTML タグ除去、空白圧縮、40文字切り詰め、空欄の `（空欄）` 表示を行い、値は DOM の `textContent` で挿入。
+- 実描画 probe に相手値の表示と `<script>` が要素として解釈されないことの確認を追加。
+- `?v` は `cms.js=261` / `cms.css=74` のまま。
+
+### コミット
+- 未コミット・未push（ユーザー指示によりgit操作なし）。
+
+### 検証
+- `node --check LP/cms.js`、`node --check scripts/check_cms_edit_conflict.mjs`、`node --check scripts/check_cms_edit_conflict_browser.mjs` を実行。
+- `node scripts/check_cms_edit_conflict.mjs` は成功。
+- 実描画 probe は sandbox の `localhost bind不可 (EPERM)` のため未確認。
+- 未実施: `bash scripts/preflight.sh`、Publish pipeline、本番 GAS 書き込み、実機確認。
+
+### 変更したパターン
+- 衝突項目一覧への安全な相手値表示、タグ除去・空白正規化・40文字省略。
+
+### 未確認の類似パターン
+- 確認済み・0件: pure helper のタグ除去、空欄、40文字切り詰め、probe の構文確認。
+- 未確認: localhost bind可能環境での実描画表示、モバイル幅、実機 CMS 操作。
+
+### 次の担当への注意・判断待ち
+- localhost bind可能な環境で `node scripts/check_cms_edit_conflict_browser.mjs` を実行し、相手値が表示され、`<script>` が DOM 要素にならないことを確認すること。
+- preflight、git操作、push、本番GAS書き込みは未実施。

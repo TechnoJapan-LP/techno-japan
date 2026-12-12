@@ -198,6 +198,19 @@ input,select,textarea,button{font-family:var(--font-body);font-size:.9rem;color:
 /* 必須フィールドの赤マーク（JSで付与） */
 label .req-star{color:var(--accent);margin-left:4px}
 .edit-banner span{flex:1}
+.cms-editor-name{padding:0 12px 12px;color:var(--text3);font: .62rem var(--font-mono);line-height:1.6}
+.cms-editor-name button{margin-left:6px;color:var(--text2);font:inherit;background:none;border:0;text-decoration:underline;cursor:pointer}
+.cms-editor-name-input{width:100%;box-sizing:border-box;margin:4px 0;padding:5px;background:var(--bg3);border:1px solid var(--border);color:var(--text);font:inherit}
+.cms-edit-conflict-panel{position:fixed;right:24px;bottom:24px;z-index:800;max-width:520px;width:calc(100% - 48px);padding:20px;background:var(--bg2);border:1px solid var(--yellow);border-radius:var(--radius);box-shadow:0 8px 32px rgba(0,0,0,.55);color:var(--text);font-size:.82rem;line-height:1.5}
+.cms-edit-conflict-panel h3{margin:0 0 8px;color:var(--yellow);font-size:1rem}
+.cms-edit-conflict-panel p{margin:0 0 8px;color:var(--text2)}
+.cms-edit-conflict-panel ul{margin:8px 0 14px;padding-left:20px;max-height:180px;overflow:auto}
+.cms-edit-conflict-value{color:var(--text2);word-break:break-word}
+.cms-edit-conflict-panel li strong{color:var(--accent);font-size:.7rem;margin-left:5px}
+.cms-edit-conflict-actions{display:flex;flex-wrap:wrap;gap:6px}
+.cms-edit-conflict-confirm{margin:0 0 8px;color:var(--yellow);font-size:.75rem}
+.edit-checking-status,.edit-stale-note{font-size:.68rem;color:var(--yellow);letter-spacing:0}
+.edit-stale-note{display:flex;align-items:center;gap:8px;flex:1;flex-wrap:wrap}
 .dialog-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:500;align-items:center;justify-content:center}
 .dialog-overlay.show{display:flex}
 .dialog-box{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:28px 32px;max-width:400px;width:90%}
