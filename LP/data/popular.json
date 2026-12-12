@@ -1,19 +1,19 @@
 {
-  "generatedAt": "2026-12-11T09:18:36.948Z",
+  "generatedAt": "2026-12-12T09:47:14.085Z",
   "days": 30,
   "source": "ga4",
   "items": [
     {
       "id": "japan-festival-2026-october",
-      "views": 198
-    },
-    {
-      "id": "japan-festival-2026-november",
-      "views": 91
+      "views": 193
     },
     {
       "id": "dei-fest-2026-info",
-      "views": 90
+      "views": 91
+    },
+    {
+      "id": "japan-festival-2026-november",
+      "views": 89
     },
     {
       "id": "mutek-jp-2026-info",
@@ -21,7 +21,7 @@
     },
     {
       "id": "resonance-2026-info",
-      "views": 64
+      "views": 65
     },
     {
       "id": "rdc-2027-lineup",
@@ -29,27 +29,27 @@
     },
     {
       "id": "labyrinth-2026-info",
-      "views": 54
+      "views": 53
     },
     {
       "id": "rural-2027-lineup",
       "views": 48
     },
     {
-      "id": "denki-bodhisattva-2026-info",
-      "views": 37
-    },
-    {
       "id": "nippachi-2026-info",
-      "views": 30
+      "views": 34
     },
     {
-      "id": "topia-2026-info",
-      "views": 29
+      "id": "denki-bodhisattva-2026-info",
+      "views": 32
     },
     {
       "id": "asia-music-event-2026-news",
       "views": 28
+    },
+    {
+      "id": "topia-2026-info",
+      "views": 27
     },
     {
       "id": "feature-yuta",
@@ -57,7 +57,7 @@
     },
     {
       "id": "asia-festival-2026-second",
-      "views": 23
+      "views": 25
     },
     {
       "id": "otsukimi-2026-info",
@@ -73,7 +73,7 @@
     },
     {
       "id": "intergalactic-2026-info",
-      "views": 12
+      "views": 13
     },
     {
       "id": "snow-mashine-2027-info",
@@ -81,15 +81,15 @@
     },
     {
       "id": "the-vault-denki-bodhisattva-2026-info",
-      "views": 10
+      "views": 11
     },
     {
       "id": "treak-2026-info",
-      "views": 10
+      "views": 11
     },
     {
       "id": "japan-festival-2026-september",
-      "views": 8
+      "views": 9
     },
     {
       "id": "odyssey-2026-info",
@@ -112,11 +112,15 @@
       "views": 4
     },
     {
-      "id": "transcendence-2025-report",
-      "views": 4
+      "id": "fly-to-the-moon-2026-info",
+      "views": 3
     },
     {
       "id": "synapse-2026-info",
+      "views": 3
+    },
+    {
+      "id": "transcendence-2025-report",
       "views": 3
     },
     {
