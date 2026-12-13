@@ -1,27 +1,27 @@
 {
-  "generatedAt": "2026-12-12T09:47:17.030Z",
+  "generatedAt": "2026-12-13T07:38:06.074Z",
   "propertyId": "535755449",
   "periods": {
     "current": {
-      "startDate": "2026-11-15",
-      "endDate": "2026-12-12",
+      "startDate": "2026-11-16",
+      "endDate": "2026-12-13",
       "label": "直近28日"
     },
     "previous": {
-      "startDate": "2026-10-18",
-      "endDate": "2026-11-14",
+      "startDate": "2026-10-19",
+      "endDate": "2026-11-15",
       "label": "前の28日"
     }
   },
   "current": {
-    "sessions": 127,
-    "totalUsers": 124,
-    "share": 0.05276277523888658,
+    "sessions": 131,
+    "totalUsers": 127,
+    "share": 0.055088309503784696,
     "bySource": [
       {
         "source": "chatgpt.com",
-        "sessions": 119,
-        "totalUsers": 116
+        "sessions": 123,
+        "totalUsers": 119
       },
       {
         "source": "gemini.google.com",
@@ -32,8 +32,8 @@
     "topLandingPages": [
       {
         "landingPage": "/",
-        "sessions": 14,
-        "totalUsers": 14
+        "sessions": 15,
+        "totalUsers": 15
       },
       {
         "landingPage": "/en/articles/topia-2026-info.html",
@@ -43,7 +43,7 @@
       {
         "landingPage": "/en/festivals/labyrinth.html",
         "sessions": 9,
-        "totalUsers": 8
+        "totalUsers": 7
       },
       {
         "landingPage": "/en/index.html",
@@ -62,6 +62,11 @@
       },
       {
         "landingPage": "/en/articles/denki-bodhisattva-2026-info.html",
+        "sessions": 5,
+        "totalUsers": 5
+      },
+      {
+        "landingPage": "/festivals/ala.html",
         "sessions": 5,
         "totalUsers": 5
       },
@@ -101,11 +106,6 @@
         "totalUsers": 2
       },
       {
-        "landingPage": "/festivals/ala.html",
-        "sessions": 3,
-        "totalUsers": 3
-      },
-      {
         "landingPage": "/articles/dei-fest-2026-info.html",
         "sessions": 2,
         "totalUsers": 2
@@ -131,8 +131,8 @@
         "totalUsers": 2
       }
     ],
-    "allSessions": 2407,
-    "allTotalUsers": 1842
+    "allSessions": 2378,
+    "allTotalUsers": 1830
   },
   "previous": {
     "sessions": 0,
