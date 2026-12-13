@@ -19134,3 +19134,53 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 ### 次の担当への注意・判断待ち
 - localhost bind可能な環境で `node scripts/check_cms_edit_conflict_browser.mjs` を実行し、相手値が表示され、`<script>` が DOM 要素にならないことを確認すること。
 - preflight、git操作、push、本番GAS書き込みは未実施。
+
+## 2026-12-13 Claude: CMS 記事画面の整理・開催回の追加・同時編集の上書き防止 —— 本番確認の記録
+
+### 実施
+- 本番に出したもの:
+  - 開催回の追加を「＋ 開催回を追加」1つに統一（`c6167343f`）
+  - 年入力行が作成後も閉じない不具合の修正（`0f62334d6`）
+  - 記事フォームを9区切りに整理（`688fd3c4d`）
+  - 同時編集の上書き防止（`503f8847a`）
+- 上の Codex エントリにある「未確認（localhost bind 不可）」は、Claude が手元の headless Chrome ですべて実行し、成功した。
+  - 実行したもの: check_cms_*.mjs 全32本、check_cms_edit_conflict_browser.mjs（5場面＋festival editions＋自分の保存直後＋値のエスケープ）
+- 手元の検査で Claude が見つけて直したもの:
+  - probe に await が混入し、4画面すべての実描画検査が結果を返していなかった
+  - 記事フォームで書き手（登録者）と予約公開が SEO 区切りに残っていた
+  - 予約公開の説明が2重に出ていた
+  - 検査の probe 内で Node 側の変数（baseArticle）を参照していた
+  - 検査の値に含めた `</script>` が probe を途中で閉じていた
+
+### コミット
+- 0f62334d6 / 688fd3c4d / 503f8847a（いずれも preflight 全件成功のうえ push）。本エントリは記録のみ。
+
+### 検証
+- 本番: deploy と Publish pipeline の成功を確認。cms.html の ?v（cms.js=261 / cms.css=74）を ?cb= 付きで確認。
+- 記事画面: ユーザーが Cmd+Shift+R のあと denki-bodhisattva-2026-info を保存。ARTICLES 32行×30列を保存前後で比較した。
+  - 変化は body と LASTEDITEDAT のみ
+  - body の差は Quill の属性並び替えと `class=""` だけ。alt・レイアウト・ペア・文章は不変
+- 上書き防止: ユーザーが本番 CMS で2タブ試験を実施（A で編集メモを保存 → 古いままの B で無変更保存）。
+  - B で衝突パネルが出たことをユーザーが確認
+  - 「相手の変更を残して保存」後の ARTICLES を比較。変化は EDITORNOTES（A の値が残った）・LASTEDITEDBY（設定した編集者名）・LASTEDITEDAT の3つのみ
+- 検査がバグを捕まえられるかを、壊して確かめた:
+  - diffEditRows を常に空にする → 実描画検査が失敗
+  - isOwnRecentEditSave_ を常に false にする → 実描画検査が失敗
+
+### 変更したパターン
+- saveEdit を「検証まで」と「commitEdit（楽観的UI〜送信）」に分け、間に checkEditConflict（get_sheet で同じ行を読む → 識別値の照合 → 差分 → パネル）を挟んだ。
+- 編集者名は localStorage tj_cms_editor_name に保存し、lastEditedBy に記録する。
+- 退避は localStorage `tj_cms_conflict_backup:<section>:<識別値>`。
+
+### 未確認の類似パターン
+- 新規登録（submitToSheet）は対象外。行が増えるだけで上書きは起きない。
+- 一括処理の bulkSaveRow は、もともと最新を読んで差分だけ当てる作りなので対象外。
+- 開催回（EDITIONS / LINEUPS）の行単位の書き込みは保護していない。フェス本体で相手が editions を変えていた場合は自動では混ぜず、パネルを出す。
+- 本番で試していない場面: 同じ項目の衝突（2回押しての上書き）、行のずれによる停止、開いた時点の古さバナー。いずれも実描画検査のみで確認した。
+
+### 次の担当への注意・判断待ち
+- 残る弱点:
+  - 数秒以内のほぼ同時保存はすり抜ける。完全に防ぐには GAS 側で比較してから書き込む必要がある（GAS の貼り替えと再デプロイが必要）。
+  - シートを直接編集した場合は、get_sheet のキャッシュにより最大1分ほど検出が遅れる。
+- 試験で入れた編集メモ「同時編集テストA」（denki-bodhisattva-2026-info）が残っている。ユーザーに後片付けを依頼済み。
+- 次の候補: 書き手（AUTHORS）とイベント（EVENT）の入力画面を同じ型で整理する。
