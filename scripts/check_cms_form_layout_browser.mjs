@@ -15,8 +15,8 @@ function findChrome(){
 }
 
 export async function runCmsFormLayoutBrowser(kind){
-  const formId=kind==='venue'?'form-venue':kind==='festival'?'form-festival':kind==='artist'?'form-artist':'form-article';
-  const sectionId=kind==='venue'?'venue':kind==='festival'?'festival':kind==='artist'?'artist':'article';
+  const formId=kind==='venue'?'form-venue':kind==='festival'?'form-festival':kind==='artist'?'form-artist':kind==='event'?'form-event':kind==='author'?'form-author':'form-article';
+  const sectionId=kind==='venue'?'venue':kind==='festival'?'festival':kind==='artist'?'artist':kind==='event'?'event':kind==='author'?'author':'article';
   const expected=kind==='venue' ? {
     'venue-basics':['v-id','v-name','v-name_kana','v-type','v-subtype','v-capacity','v-genre','v-features'],
     'venue-location':['v-city','v-area','v-address','v-address_en','v-access','v-access_en','v-lat','v-lng','v-map'],
@@ -35,6 +35,13 @@ export async function runCmsFormLayoutBrowser(kind){
     'artist-base':['a-city','a-country','a-venueIds-picker'],
     'artist-photo':['a-image','a-imageUrl','a-imagePosition'],
     'artist-bio':['a-bio','a-bioEn'], 'artist-links':['a-instagram','a-soundcloud','a-bandcamp','a-website'], 'artist-seo':[]
+  } : kind==='event' ? {
+    'event-basics':['e-name','e-nameEn','e-date','e-time'],
+    'event-venue':['e-venue','e-city'], 'event-lineup':['e-lineupInput','e-autocomplete','e-lineupTags'],
+    'event-description':['e-desc','e-descEn'], 'event-links':['e-link'], 'event-seo':[]
+  } : kind==='author' ? {
+    'author-basics':['au-name','au-id'], 'author-photo':['au-image'], 'author-bio':['au-bio'],
+    'author-links':['au-instagram','au-twitter','au-website']
   } : {
     'article-quick-news':['news-flash-panel-wrap'],
     'article-basics':['ar-title','ar-id','ar-category','ar-date','ar-author','ar-authorId','ar-updatedAt'],
@@ -144,9 +151,9 @@ window.addEventListener('load',()=>setTimeout(async()=>{
   if(form) out.directChildren=[...form.children].map(e=>e.id||e.className||e.tagName);
   const order=ids=>ids.map(id=>document.getElementById(id)).filter(Boolean);
   const before=(a,b)=>!!(a.compareDocumentPosition(b)&Node.DOCUMENT_POSITION_FOLLOWING);
-  const pairs=${JSON.stringify(kind==='venue'?[['v-name','v-nameEn'],['v-desc','v-descEn']]:kind==='festival'?[['f-name','f-nameEn','f-id','f-name_ja'],['f-location','f-location_ja']]:kind==='artist'?[['a-name','a-nameEn','a-id','a-genre'],['a-bio','a-bioEn']]:[['ar-title','ar-id'],['ar-title_en','ar-excerpt_en','ar-body_en']])};
+  const pairs=${JSON.stringify(kind==='venue'?[['v-name','v-nameEn'],['v-desc','v-descEn']]:kind==='festival'?[['f-name','f-nameEn','f-id','f-name_ja'],['f-location','f-location_ja']]:kind==='artist'?[['a-name','a-nameEn','a-id','a-genre'],['a-bio','a-bioEn']]:kind==='event'?[['e-name','e-nameEn'],['e-desc','e-descEn']]:kind==='author'?[['au-name','au-id']]:[['ar-title','ar-id'],['ar-title_en','ar-excerpt_en','ar-body_en']])};
   pairs.forEach(pair=>{const nodes=order(pair);out.pairs[pair.join('→')]=nodes.length===pair.length&&nodes.every((el,i)=>i===nodes.length-1||before(el,nodes[i+1]));});
-  const summary=document.getElementById(${JSON.stringify(kind==='venue'?'venue-status-summary':kind==='festival'?'festival-status-summary':kind==='artist'?'artist-status-summary':'article-status-summary')}); out.status=summary?.textContent||'';
+  const summary=document.getElementById(${JSON.stringify(kind==='venue'?'venue-status-summary':kind==='festival'?'festival-status-summary':kind==='artist'?'artist-status-summary':kind==='event'?'event-status-summary':'article-status-summary')}); out.status=summary?.textContent||'';
   if(${JSON.stringify(kind)}==='venue'){
     const type=document.getElementById('v-type'), wrap=document.getElementById('v-subtype-wrap');
     if(type&&wrap){type.value='club';type.dispatchEvent(new Event('change'));out.clubHidden=wrap.hidden;out.clubDisplay=getComputedStyle(wrap).display;}
@@ -154,6 +161,14 @@ window.addEventListener('load',()=>setTimeout(async()=>{
   if(${JSON.stringify(kind)}==='artist'){
     const basics=document.getElementById('artist-basics'); if(basics) basics.open=false;
     window.openFormSectionForField('a-id'); out.validationOpensBasics=!!basics?.open;
+  }
+  if(${JSON.stringify(kind)}==='event'){
+    const basics=document.getElementById('event-basics'); if(basics) basics.open=false;
+    window.openFormSectionForField('e-name'); out.validationOpensBasics=!!basics?.open;
+  }
+  if(${JSON.stringify(kind)}==='author'){
+    const basics=document.getElementById('author-basics'); if(basics) basics.open=false;
+    window.openFormSectionForField('au-id'); out.validationOpensBasics=!!basics?.open;
   }
   if(${JSON.stringify(kind)}==='article'){
     const basics=document.getElementById('article-basics'); if(basics) basics.open=false;

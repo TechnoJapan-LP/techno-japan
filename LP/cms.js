@@ -313,7 +313,9 @@ document.addEventListener('DOMContentLoaded', async () => {
   organizeForm('venue', VENUE_FORM_SPEC);
   organizeForm('festival', FESTIVAL_FORM_SPEC);
   organizeForm('artist', ARTIST_FORM_SPEC);
+  organizeForm('event', EVENT_FORM_SPEC);
   organizeForm('article', ARTICLE_FORM_SPEC);
+  organizeForm('author', AUTHOR_FORM_SPEC);
   renderRecentItems();
   renderTrashCount();
   refreshImageSyncButton();
@@ -529,6 +531,51 @@ const ARTIST_FORM_SPEC={
   movePlainTo:'artist-photo', movePlainClass:'upload-fallback', movePlainFirst:true
 };
 
+const EVENT_FORM_SPEC={
+  formId:'form-event', prefix:'e', descField:'desc', sectionClass:'cms-form-section', bodyClass:'cms-section-grid',
+  statusField:'e-status', statusSummaryId:'event-status-summary',
+  labelMap:{
+    'e-name':['イベント名','Name','required'], 'e-nameEn':['英語名','Name (EN)'],
+    'e-date':['日付','Date'], 'e-time':['時間','Time','','例: 23:00 - 05:00'],
+    'e-venue':['会場','Venue'], 'e-city':['都市','City'], 'e-lineupInput':['出演者','Lineup'],
+    'e-desc':['紹介文','Description'], 'e-link':['リンク','Link']
+  },
+  sections:[
+    {id:'event-basics',title:'基本情報',en:'BASICS',open:true,ids:['e-name','e-nameEn','e-date','e-time']},
+    {id:'event-venue',title:'会場',en:'VENUE',open:true,ids:['e-venue','e-city']},
+    {id:'event-lineup',title:'出演者',en:'LINEUP',open:true,ids:['e-lineupInput','e-autocomplete','e-lineupTags']},
+    {id:'event-description',title:'紹介文',en:'DESCRIPTION',open:true,ids:['e-desc','e-descEn']},
+    {id:'event-links',title:'リンク',en:'LINKS',open:true,ids:['e-link']},
+    {id:'event-seo',title:'公開設定・SEO',en:'PUBLISHING & SEO',open:false,ids:[]}
+  ],
+  displayOrder:{
+    'event-basics':['e-name','e-nameEn','e-date','e-time'], 'event-venue':['e-venue','e-city'],
+    'event-lineup':['e-lineupInput','e-autocomplete','e-lineupTags'], 'event-description':['e-desc','e-descEn'],
+    'event-links':['e-link']
+  },
+  fullIds:['e-lineupInput','e-desc','e-descEn']
+};
+
+const AUTHOR_FORM_SPEC={
+  formId:'form-author', prefix:'au', descField:'bio', sectionClass:'cms-form-section', bodyClass:'cms-section-grid',
+  labelMap:{
+    'au-name':['名前','Name','required'], 'au-id':['ID','ID','required'], 'au-image':['画像','Image (URL)'],
+    'au-bio':['プロフィール','Bio'], 'au-instagram':['Instagram','Instagram'],
+    'au-twitter':['X (Twitter)','X (Twitter)'], 'au-website':['公式サイト','Website']
+  },
+  sections:[
+    {id:'author-basics',title:'基本情報',en:'BASICS',open:true,ids:['au-name','au-id']},
+    {id:'author-photo',title:'写真',en:'PHOTO',open:true,ids:['au-image']},
+    {id:'author-bio',title:'プロフィール',en:'BIO',open:true,ids:['au-bio']},
+    {id:'author-links',title:'リンク・SNS',en:'LINKS',open:true,ids:['au-instagram','au-twitter','au-website']}
+  ],
+  displayOrder:{
+    'author-basics':['au-name','au-id'], 'author-photo':['au-image'], 'author-bio':['au-bio'],
+    'author-links':['au-instagram','au-twitter','au-website']
+  },
+  fullIds:['au-image','au-bio']
+};
+
 const ARTICLE_FORM_SPEC={
   formId:'form-article', prefix:'ar', descField:'excerpt', sectionClass:'cms-form-section', bodyClass:'cms-section-grid',
   statusField:'ar-status', statusSummaryId:'article-status-summary', statusSummarySectionId:'article-publishing',
@@ -577,7 +624,7 @@ function organizeForm(section,spec){
     const enClass=spec.sectionClass==='venue-form-section'?'venue-section-en':'cms-section-en';
     const noteClass=spec.sectionClass==='venue-form-section'?'venue-section-note':'cms-section-note';
     const statusClass=spec.sectionClass==='venue-form-section'?'venue-status-summary':'cms-status-summary';
-    const hasStatusSummary = spec.statusSummarySectionId ? s.id===spec.statusSummarySectionId : s.id===spec.sections.at(-1).id;
+    const hasStatusSummary = !!spec.statusSummaryId && (spec.statusSummarySectionId ? s.id===spec.statusSummarySectionId : s.id===spec.sections.at(-1).id);
     summary.innerHTML=`<span>${s.title}</span><span class="${enClass}">${s.en}</span>${s.note?`<span class="${noteClass}">${s.note}</span>`:''}${hasStatusSummary?`<span class="${statusClass}" id="${spec.statusSummaryId}"></span>`:''}`;
     const body=document.createElement('div'); body.className=spec.bodyClass;
     d.append(summary,body); form.appendChild(d); sectionNodes.set(s.id,{node:d,body});
@@ -606,6 +653,7 @@ function organizeForm(section,spec){
     sectionNodes.get(targetId).body.appendChild(child);
     const controlId=[child.id,...[...child.querySelectorAll('[id]')].map(el=>el.id)].filter(Boolean).find(id=>sectionForId.has(id));
     if((spec.removeFullFor||[]).includes(controlId)) child.classList.remove('full');
+    if((spec.fullIds||[]).includes(controlId)) child.classList.add('full');
   });
   // 動的ブロックは外枠を捨て、項目単位で所定の区切りへ移す。
   const dynamic=originalChildren.find(child=>child.classList.contains('cms-publishing-block'));
@@ -683,7 +731,9 @@ function openFormSectionForField(fieldId){
 function organizeVenueForm(){ organizeForm('venue',VENUE_FORM_SPEC); }
 function organizeFestivalForm(){ organizeForm('festival',FESTIVAL_FORM_SPEC); }
 function organizeArtistForm(){ organizeForm('artist',ARTIST_FORM_SPEC); }
+function organizeEventForm(){ organizeForm('event',EVENT_FORM_SPEC); }
 function organizeArticleForm(){ organizeForm('article',ARTICLE_FORM_SPEC); }
+function organizeAuthorForm(){ organizeForm('author',AUTHOR_FORM_SPEC); }
 function updateVenueStatusSummary(){ updateFormStatusSummary(VENUE_FORM_SPEC); }
 function openVenueFormSectionForField(fieldId){ openFormSectionForField(fieldId); }
 
@@ -5995,12 +6045,13 @@ function findSimilarIds(section, id){
 }
 function validateBeforeSave(section, payload){
   const errors = [];
+  const fieldPrefix = {venue:'v', festival:'f', artist:'a', event:'e', article:'ar', author:'au'}[section];
   if(section === 'article' && payload.__articleVisibilityError) errors.push(payload.__articleVisibilityError);
   // URL系フィールドをチェック
   const urlFields = ['url','ticketUrl','instagram','soundcloud','bandcamp','website','link','image','flyer'];
   urlFields.forEach(f => {
     if(payload[f] && !payload[f].startsWith('images/') && !isValidUrl(payload[f])){
-      if(['venue','festival','artist'].includes(section)) openFormSectionForField((section==='venue'?'v-':section==='festival'?'f-':'a-')+f);
+      if(fieldPrefix) openFormSectionForField(fieldPrefix+'-'+f);
       errors.push(f + ': 有効なURLではありません ('+payload[f]+')');
     }
   });
@@ -8828,12 +8879,12 @@ function submitToSheet(section){
     payload={action:'add_artist',id:g('a-id'),name:g('a-name'),city:g('a-city'),country:g('a-country'),
       genre:normalizeArtistGenre_(g('a-genre')),image:g('a-image'),imagePosition:g('a-imagePosition'),bio:g('a-bio'),venueIds:g('a-venueIds'),
       instagram:g('a-instagram'),soundcloud:g('a-soundcloud'),bandcamp:g('a-bandcamp'),website:g('a-website')};
-    if(!payload.id||!payload.name)return toast('ID and Name required','error');
+    if(!payload.id||!payload.name){ openFormSectionForField(!payload.id?'a-id':'a-name'); return toast('ID and Name required','error'); }
   }
   else if(section==='event'){
     payload={action:'add_event',name:g('e-name'),date:g('e-date'),venue:g('e-venue'),
       city:g('e-city'),time:g('e-time'),desc:g('e-desc'),lineup:lineups.e.join(', '),link:g('e-link')};
-    if(!payload.name)return toast('Name required','error');
+    if(!payload.name){ openFormSectionForField('e-name'); return toast('Name required','error'); }
   }
   else if(section==='article'){
     payload={action:'add_article',id:g('ar-id'),title:g('ar-title'),category:g('ar-category'),
@@ -8851,7 +8902,7 @@ function submitToSheet(section){
   else if(section==='author'){
     payload={action:'add_author',id:g('au-id'),name:g('au-name'),bio:g('au-bio'),
       image:g('au-image'),instagram:g('au-instagram'),twitter:g('au-twitter'),website:g('au-website')};
-    if(!payload.id||!payload.name)return toast('ID and Name required','error');
+    if(!payload.id||!payload.name){ openFormSectionForField(!payload.id?'au-id':'au-name'); return toast('ID and Name required','error'); }
   }
   // Publishing fields をマージ（author以外）
   if(section !== 'author') Object.assign(payload, getPubFields(section));

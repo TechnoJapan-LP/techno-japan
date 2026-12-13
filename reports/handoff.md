@@ -5,6 +5,36 @@
 
 ## 2026-12-12 / Codex / CMS 記事フォーム整理 第4弾（未コミット）
 
+## 2026-12-13 / Codex / CMS 書き手・イベントフォーム整理（未コミット）
+
+### 実施
+- `EVENT_FORM_SPEC` と `AUTHOR_FORM_SPEC`、`organizeForm('event', ...)` / `organizeForm('author', ...)` を追加。
+- EVENT を BASICS / VENUE / LINEUP / DESCRIPTION / LINKS / PUBLISHING & SEO、AUTHOR を BASICS / PHOTO / BIO / LINKS に再配置。
+- EVENT の公開設定差し込み（英語名・英語紹介文・status / featured / tags / OG / meta / notes）は既存の `buildPublishingSection` と `getPubFields` を維持したまま所定区切りへ移動。
+- 保存用 field id・payload・送信経路は変更せず、AUTHOR の実際の必須項目（ID / 名前）と EVENT の必須項目（名前）だけを表示・エラー開閉対象にした。
+- `openFormSectionForField` の URL エラー対象を全フォーム prefix へ拡張し、EVENT/AUTHOR の必須エラーでも BASICS を開くようにした。
+- `scripts/check_cms_event_form_layout.mjs` / `scripts/check_cms_author_form_layout.mjs` を追加し、preflight に登録。`check_cms_form_layout_browser.mjs` に event / author の所属、順序、status summary（event）、エラー時開閉 probe を追加。
+- `LP/cms.html` の `cms.js?v=261` を `262` に更新。CSS は変更なし（`cms.css?v=74` 維持）。
+
+### コミット
+- 未実施（ユーザー指示により git 操作・push・本番書き込みなし）。
+
+### 検証
+- 成功: `node --check LP/cms.js`、`node --check scripts/check_cms_form_layout_browser.mjs`、`node --check scripts/check_cms_event_form_layout.mjs`、`node --check scripts/check_cms_author_form_layout.mjs`。
+- 専用 EVENT/AUTHOR 検査は静的検査後、実描画 probe が sandbox の `localhost bind不可 (EPERM)` で未確認（検査は失敗扱い）。
+- preflight、実ブラウザ操作、CMS入力→プレビュー→閉じる→再表示→保存、Publish pipeline、GAS書き込みは未実施。
+
+### 変更したパターン
+- 既存の `organizeForm + *_FORM_SPEC + cms-form-section` に EVENT/AUTHOR を追加。
+- `prefix` / `descField` を使った公開設定・英語欄の差し込み分配を EVENT に適用。
+- `fullIds` を共通処理で尊重し、EVENT の LINEUP / DESCRIPTION、AUTHOR の Image / Bio を全幅化。
+
+### 未確認の類似パターン
+- 確認済み・0件（EVENT/AUTHOR の静的所属・表示順・差し込みIDは確認）。実描画の全経路は未確認。
+
+### 次の担当への注意・判断待ち
+- sandbox 外で `node scripts/check_cms_event_form_layout.mjs` と `node scripts/check_cms_author_form_layout.mjs` を再実行し、実描画DOM検査を通すこと。CMS は `cms.html?cb=<乱数>` を開き、Cmd+Shift+R 後に EVENT/AUTHOR の変更箇所を操作確認すること。
+
 ### 実施
 - `ARTICLE_FORM_SPEC` と `organizeForm('article', ARTICLE_FORM_SPEC)` を追加し、記事フォームを QUICK NEWS / BASICS / CONTENT / ENGLISH / PHOTO / RELATED / PUBLISHING / SEO / INSTAGRAM の9区切りへ再配置。
 - 記事の静的な入力ID・送信payload・既存ハンドラは維持。公開設定の差し込み部品は Author profile を BASICS、Publish at を PUBLISHING、OG image / Meta description / Editor notes を SEO へ移動。
