@@ -1,27 +1,27 @@
 {
-  "generatedAt": "2026-12-13T07:38:06.074Z",
+  "generatedAt": "2026-12-14T08:04:11.004Z",
   "propertyId": "535755449",
   "periods": {
     "current": {
-      "startDate": "2026-11-16",
-      "endDate": "2026-12-13",
+      "startDate": "2026-11-17",
+      "endDate": "2026-12-14",
       "label": "直近28日"
     },
     "previous": {
-      "startDate": "2026-10-19",
-      "endDate": "2026-11-15",
+      "startDate": "2026-10-20",
+      "endDate": "2026-11-16",
       "label": "前の28日"
     }
   },
   "current": {
-    "sessions": 131,
-    "totalUsers": 127,
-    "share": 0.055088309503784696,
+    "sessions": 134,
+    "totalUsers": 130,
+    "share": 0.05651623787431464,
     "bySource": [
       {
         "source": "chatgpt.com",
-        "sessions": 123,
-        "totalUsers": 119
+        "sessions": 126,
+        "totalUsers": 122
       },
       {
         "source": "gemini.google.com",
@@ -81,6 +81,11 @@
         "totalUsers": 3
       },
       {
+        "landingPage": "/articles/resonance-2026-info.html",
+        "sessions": 3,
+        "totalUsers": 3
+      },
+      {
         "landingPage": "/en/articles/asia-festival-2026-second.html",
         "sessions": 3,
         "totalUsers": 3
@@ -124,15 +129,10 @@
         "landingPage": "/en/articles/intergalactic-2026-info.html",
         "sessions": 2,
         "totalUsers": 2
-      },
-      {
-        "landingPage": "/en/articles/rebirth-2026-info.html",
-        "sessions": 2,
-        "totalUsers": 2
       }
     ],
-    "allSessions": 2378,
-    "allTotalUsers": 1830
+    "allSessions": 2371,
+    "allTotalUsers": 1840
   },
   "previous": {
     "sessions": 0,
