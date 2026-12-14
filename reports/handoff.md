@@ -19494,3 +19494,66 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 - ユーザーが記事を1件「変更を保存」したら ARTICLES を読み直し、本文の属性順・LASTEDITEDAT 以外が変わっていないことを確かめる。
 - スマホで CMS を使うかどうかはユーザー判断待ち（使い方ページには「パソコンから使う」と記載）。
 - 改善候補の残り: 人ごとのログイン、GAS 側での同時編集比較、負荷時の preflight 時間切れ対策。
+
+## 2026-12-15 Codex: preflight の時間切れ再試行と負荷待ち（未コミット）
+
+### 実施
+- `scripts/lib/preflight_runner.sh` を新設し、`run` / `run_timeout` / `run_once_` / `wait_for_low_load_` / `kill_headless_children` を `scripts/preflight.sh` から分離。
+- 時間切れのときだけ、既定で1回だけ低負荷待ち（最大180秒）後に同じ制限時間で再試行するよう変更。通常の終了コード失敗は再試行しない。
+- `PREFLIGHT_TIMEOUT_RETRY=0` で再試行を無効化できるようにし、再試行成功はまとめに明示するよう変更。
+- ブラウザ検査区切りの直前にも同じ低負荷待ちを追加。
+- `scripts/test_preflight_runner.sh` を新設し、生成物とデータ区切りに登録。指定された成功・通常失敗・時間切れ再試行・再試行後時間切れ・再試行無効化の5ケースを検査。
+
+### コミット
+- 未コミット・未push（ユーザー指示によりgit操作なし）。
+
+### 検証
+- `bash -n scripts/preflight.sh scripts/lib/preflight_runner.sh scripts/test_preflight_runner.sh` 成功。
+- `bash scripts/test_preflight_runner.sh` 成功（pass=2 / fail=3、自己テスト内の期待値）。
+- `git diff --check` 成功。
+- `bash scripts/preflight.sh --fast` は、外部画像取得失敗を伴う既存の「詳細ページを生成できる」が1回目・再試行とも240秒で時間切れとなり、その後の実行が長時間化したため中断。preflight全件成功は未確認。
+- 実ブラウザ確認、Publish pipeline、push、本番書き込みは未実施。
+
+### 変更したパターン
+- 検査1回分の実行と時間切れ判定を `run_once_` に分離。
+- 時間切れ時だけの低負荷待ち・1回限定再試行・再試行成功一覧表示。
+- ブラウザ検査開始前の低負荷待ち。
+- preflight runner自己テストの追加。
+
+### 未確認の類似パターン
+- 本番相当の高負荷環境で、load がCPU数未満になるまで待つ実測は未確認。
+- `PREFLIGHT_LOAD_WAIT_MAX` を正の値にした待機表示は未確認（自己テストでは0で無効化）。
+- `--fast` を含むpreflight全件成功、通常モードのブラウザ検査は未確認。
+
+### 次の担当への注意・判断待ち
+- 外部画像取得が可能な環境で `bash scripts/preflight.sh --fast` を再実行し、全件成功を確認すること。
+- 通常モードではブラウザ検査区切り直前の負荷待ち表示と、実ブラウザ検査を確認すること。
+
+## 2026-12-15 Claude: CMS スマホ用メニュー —— 本番公開の確認
+
+### 実施
+- bfbb9b5ab（スマホでは左メニューを「☰ メニュー」から開く引き出し式に）を本番公開し、反映を確認した。
+- 使い方ページ（アーティファクト T29jSTQf2H9Yti69mrCe2D）の「スマホでは使えない」記述を、メニューの開き方の説明に差し替えた。
+
+### コミット
+- bfbb9b5ab feat(cms): スマホでは左メニューを「☰ メニュー」から開く引き出し式に
+- このエントリは preflight 再試行のコミットに同梱
+
+### 検証
+- preflight（pre-push）全117件成功 → push。Deploy 成功。
+- 本番 https://techno-japan.media/cms.html?cb=乱数 で cms.js?v=264 / cms.css?v=76 と `cms-menu-toggle` を確認。
+- `gh workflow run "Publish pipeline"` 成功。
+- ローカル実描画（headless Chrome、390px dpr2 mobile と 1440px）: check_cms_mobile_menu.mjs（閉じた状態・開いた状態・記事へ切替で閉じる・暗幕/Escape で閉じる・編集帯がバーと重ならない・検索と置換の後にフォーカスを奪わない・1440px で従来どおり）成功。引き出しを常時表示に壊す／フォーカスを常にトグルへ戻すように壊す、の2通りで検査が失敗することを確認。check_cms_labels / 各フォーム検査 / 同時編集検査 / 開催回検査も成功。
+- **実機スマホ（iPhone Safari）でのタッチ操作は未確認。** headless はタッチを模擬しない。
+
+### 変更したパターン
+- 768px 以下: サイドバーを translateX(-100%) の引き出しに、上部バー（☰ メニュー＋今のセクション名）、暗幕、編集帯 top:52px、一覧の表を横スクロール。
+- メニュー内のボタン押下で閉じる（委譲）。フォーカスを戻すのは Escape で閉じたときだけ。
+
+### 未確認の類似パターン
+- 実機 iPhone / Android でのタッチ、ソフトウェアキーボード表示中の上部バーの位置。
+- 768〜900px の中間幅（従来のパソコン表示のまま）。
+- モーダル（画像一覧・ごみ箱・集計など）自体のスマホ表示は今回対象外。
+
+### 次の担当への注意・判断待ち
+- ユーザーに実機スマホで「☰ メニュー → 記事 → 編集 → 閉じる」を試してもらう。

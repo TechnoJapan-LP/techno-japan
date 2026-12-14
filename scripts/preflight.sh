@@ -53,18 +53,7 @@ if ! mkdir "$LOCK_ROOT" 2>/dev/null; then
 fi
 echo "$$" > "$LOCK_PID"
 
-kill_headless_children() {
-  local root child command
-  for child in $(pgrep -P "${1:-$$}" 2>/dev/null || true); do
-    kill_headless_children "$child"
-    command="$(ps -p "$child" -o command= 2>/dev/null || true)"
-    case " $command " in
-      *" --headless"*|*" headless "*|*--remote-debugging-port=*)
-        kill "$child" 2>/dev/null || true
-        ;;
-    esac
-  done
-}
+source scripts/lib/preflight_runner.sh
 
 cleanup() {
   kill_headless_children
@@ -82,44 +71,7 @@ FAST=0
 
 pass=0; fail=0; skipped=0
 failed_names=()
-
-run() {
-  run_timeout "$CHECK_TIMEOUT" "$@"
-}
-
-run_timeout() {
-  local timeout="$1"; shift
-  local name="$1"; shift
-  local started now elapsed pid status out_file
-  started=$(date +%s)
-  echo "  ▶ $name"
-  out_file="${TMPDIR:-/tmp}/preflight-$$-${RANDOM}.out"
-  ("$@") >"$out_file" 2>&1 &
-  pid=$!
-  while kill -0 "$pid" 2>/dev/null; do
-    now=$(date +%s); elapsed=$((now - started))
-    if [ "$elapsed" -ge "$timeout" ]; then
-      kill_headless_children "$pid"
-      kill "$pid" 2>/dev/null || true
-      wait "$pid" 2>/dev/null || true
-      echo "  ❌ $name — TIMEOUT after ${elapsed}s (limit ${timeout}s)"
-      fail=$((fail+1)); failed_names+=("$name (timeout)")
-      tail -12 "$out_file" | sed 's/^/      /'
-      rm -f "$out_file"
-      return
-    fi
-    sleep 1
-  done
-  wait "$pid"; status=$?
-  now=$(date +%s); elapsed=$((now - started))
-  if [ "$status" -eq 0 ]; then
-    echo "  ✅ $name (${elapsed}s)"; pass=$((pass+1))
-  else
-    echo "  ❌ $name (${elapsed}s)"; fail=$((fail+1)); failed_names+=("$name")
-    tail -12 "$out_file" | sed 's/^/      /'
-  fi
-  rm -f "$out_file"
-}
+timeout_retry_names=()
 
 skip() {
   printf '  %-46s' "$1"; echo "− 省略（--fast）"; skipped=$((skipped+1))
@@ -173,6 +125,7 @@ run "LINEUP 非公開アーティストの参照判定" node scripts/check_lineu
 run "EDITIONS欠落フェスの公開補完"        node scripts/check_fetch_data_editions.mjs
 run "次回開催の提案と反映（模擬GAS）"       node scripts/test_edition_proposals.mjs
 run "開催回フライヤー選択"                  node scripts/test_pick_flyer.mjs
+run "preflight runner 自己テスト"             bash scripts/test_preflight_runner.sh
 
 echo
 echo "▸ キャッシュと配信"
@@ -243,6 +196,7 @@ if [ "$FAST" = "1" ]; then
   skip "モバイルの言語切替"
 else
   # 実測で単独でも209秒、preflight全体では240秒を超えたため。検査の中身は変えない。
+  wait_for_low_load_
   run_timeout 480 "ハブページが JS 込みで描ける"    python3 scripts/check_hub_pages.py --budget 15000
   run "全ページのスクロール"            node scripts/check_page_scroll.mjs
   run_timeout 600 "読み込み中のずれ（CLS）"       node scripts/check_hub_cls.mjs
@@ -284,10 +238,21 @@ if [ "$fail" -gt 0 ]; then
   echo
   echo " 落ちたもの:"
   for n in "${failed_names[@]}"; do echo "   ・$n"; done
+  if [ "${#timeout_retry_names[@]}" -gt 0 ]; then
+    echo
+    echo " ⚠️ 時間切れ後の再試行で通ったもの:"
+    for n in "${timeout_retry_names[@]}"; do echo "   ・$n"; done
+  fi
   echo
   echo " **本番へ出さないこと。**直してから、もう一度これを通す。"
   echo "════════════════════════════════════════════════════════════════"
   exit 1
+fi
+
+if [ "${#timeout_retry_names[@]}" -gt 0 ]; then
+  echo " ⚠️ 時間切れ後の再試行で通ったもの:"
+  for n in "${timeout_retry_names[@]}"; do echo "   ・$n"; done
+  echo
 fi
 
 if [ "$skipped" -gt 0 ]; then
