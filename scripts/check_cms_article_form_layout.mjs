@@ -41,8 +41,9 @@ check(js.includes('seoGroups.filter(group=>group!==authorId && group!==publishAt
 check(js.includes("function organizeArticleForm()"),'記事フォーム整理関数がありません');
 
 const build=js.slice(js.indexOf('function buildPublishingSection(section){'),js.indexOf('function updateCharCount'));
+const labelHelpers=js.slice(js.indexOf('function cmsButtonLabel_'),js.indexOf('/* Static CMS controls'));
 const ctx={PUB_PREFIXES:{venue:'v',festival:'f',artist:'a',event:'e',article:'ar'}};
-vm.runInNewContext(`${build}\n;globalThis.__articleMarkup=buildPublishingSection('article');`,ctx);
+vm.runInNewContext(`${labelHelpers}\n${build}\n;globalThis.__articleMarkup=buildPublishingSection('article');`,ctx);
 const markup=ctx.__articleMarkup;
 const dynamicIds=[...markup.matchAll(/<(?:input|select|textarea)\b[^>]*\bid="([^"]+)"/g)].map(m=>m[1]);
 for(const id of ['ar-authorId','ar-publishAt','ar-ogImage','ar-metaDescription','ar-editorNotes']) check(dynamicIds.includes(id),`差し込み部品 ${id} がありません`);

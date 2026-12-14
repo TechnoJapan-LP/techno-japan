@@ -48,7 +48,7 @@ if (window.self === window.top) {
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@200;300;400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/vendor/leaflet-1.9.4/leaflet.css?v=2">
 <script src="/vendor/leaflet-1.9.4/leaflet.js?v=2"></script>
-<link rel="stylesheet" href="cms.css?v=74">
+<link rel="stylesheet" href="cms.css?v=75">
 <link rel="stylesheet" href="/vendor/quill-1.3.7/quill.snow.css?v=1">
 <script src="/vendor/quill-1.3.7/quill.min.js?v=2"></script>
 <style>
@@ -72,30 +72,30 @@ if (window.self === window.top) {
 <aside class="sidebar">
   <div class="sidebar-logo">TECHNO JAPAN<span>CMS Admin</span></div>
   <nav>
-    <button class="active" onclick="switchSection('festival',this)"><span class="icon">&#9670;</span><span>Festival</span></button>
-    <button onclick="switchSection('venue',this)"><span class="icon">&#9675;</span><span>Venue</span></button>
-    <button onclick="switchSection('artist',this)"><span class="icon">&#9651;</span><span>Artist</span></button>
-    <button onclick="switchSection('event',this)"><span class="icon">&#9724;</span><span>Event</span></button>
-    <button onclick="switchSection('article',this)"><span class="icon">&#9998;</span><span>Article</span></button>
-    <button onclick="switchSection('author',this)"><span class="icon">&#9787;</span><span>Author</span></button>
+    <button class="active" onclick="switchSection('festival',this)"><span class="icon">&#9670;</span><span class="lbl-ja">フェス</span><span class="lbl-en">Festival</span></button>
+    <button onclick="switchSection('venue',this)"><span class="icon">&#9675;</span><span class="lbl-ja">会場</span><span class="lbl-en">Venue</span></button>
+    <button onclick="switchSection('artist',this)"><span class="icon">&#9651;</span><span class="lbl-ja">アーティスト</span><span class="lbl-en">Artist</span></button>
+    <button onclick="switchSection('event',this)"><span class="icon">&#9724;</span><span class="lbl-ja">イベント</span><span class="lbl-en">Event</span></button>
+    <button onclick="switchSection('article',this)"><span class="icon">&#9998;</span><span class="lbl-ja">記事</span><span class="lbl-en">Article</span></button>
+    <button onclick="switchSection('author',this)"><span class="icon">&#9787;</span><span class="lbl-ja">書き手</span><span class="lbl-en">Author</span></button>
   </nav>
   <div id="recent-items" style="padding:0 4px;border-top:1px solid var(--border);max-height:240px;overflow-y:auto"></div>
   <div style="padding:12px;display:flex;flex-direction:column;gap:6px">
-    <button id="btn-publish-now" class="btn btn-sm btn-accent" style="width:100%;font-size:.7rem" onclick="publishDataJs()">🚀 Publish Now</button>
-    <button class="btn btn-sm" style="width:100%;font-size:.7rem" onclick="exportDataJs()">⬇ Export data.js</button>
+    <button id="btn-publish-now" class="btn btn-sm btn-accent" style="width:100%;font-size:.7rem" onclick="publishDataJs()">🚀 <span class="lbl-ja">サイトに公開</span><span class="lbl-en">Publish now</span></button>
+    <button class="btn btn-sm" style="width:100%;font-size:.7rem" onclick="exportDataJs()">⬇ <span class="lbl-ja">data.js を書き出す</span><span class="lbl-en">Export</span></button>
   </div>
-  <div style="padding:0 12px 8px"><button class="btn btn-sm" style="width:100%;font-size:.7rem" onclick="openImageLibrary()">🖼 Images</button></div>
+  <div style="padding:0 12px 8px"><button class="btn btn-sm" style="width:100%;font-size:.7rem" onclick="openImageLibrary()">🖼 <span class="lbl-ja">画像一覧</span><span class="lbl-en">Images</span></button></div>
   <div style="padding:0 12px 8px">
     <button id="btn-sync-images" class="btn btn-sm" style="width:100%;font-size:.7rem" onclick="triggerImageSync()">↻ 画像を今すぐ同期</button>
     <div id="image-sync-status" style="display:none;margin-top:5px;font-family:var(--font-mono);font-size:.58rem;line-height:1.45;color:var(--yellow)"></div>
   </div>
-  <div style="padding:0 12px 8px"><button class="btn btn-sm" style="width:100%;font-size:.7rem" onclick="openTrash()">🗑 Trash <span id="trash-count" style="opacity:.6"></span></button></div>
-  <div style="padding:0 12px 8px"><button class="btn btn-sm" style="width:100%;font-size:.7rem" onclick="openStats()">📊 Stats</button></div>
-  <div style="padding:0 12px 8px"><button class="btn btn-sm" style="width:100%;font-size:.7rem" onclick="openHomeDashboard()">🏠 Home</button></div>
-  <div style="padding:0 12px 8px"><button class="btn btn-sm" style="width:100%;font-size:.7rem" onclick="openBulkAssist()">⚡ Bulk Assist</button></div>
-  <div style="padding:0 12px 8px"><button class="btn btn-sm" style="width:100%;font-size:.7rem" onclick="openBulkImport()">⬆ Bulk Import</button></div>
-  <div style="padding:0 12px 8px"><button class="btn btn-sm" style="width:100%;font-size:.7rem" onclick="openFindReplace()">🔍 Find & Replace</button></div>
-  <div style="padding:0 12px 12px"><button class="btn btn-sm" style="width:100%;font-size:.7rem;color:var(--text3)" onclick="cmsLogout()">🔒 Logout</button></div>
+  <div style="padding:0 12px 8px"><button class="btn btn-sm" style="width:100%;font-size:.7rem" onclick="openTrash()">🗑 <span class="lbl-ja">ごみ箱</span><span class="lbl-en">Trash</span> <span id="trash-count" style="opacity:.6"></span></button></div>
+  <div style="padding:0 12px 8px"><button class="btn btn-sm" style="width:100%;font-size:.7rem" onclick="openStats()">📊 <span class="lbl-ja">集計</span><span class="lbl-en">Stats</span></button></div>
+  <div style="padding:0 12px 8px"><button class="btn btn-sm" style="width:100%;font-size:.7rem" onclick="openHomeDashboard()">🏠 <span class="lbl-ja">ホーム</span><span class="lbl-en">Home</span></button></div>
+  <div style="padding:0 12px 8px"><button class="btn btn-sm" style="width:100%;font-size:.7rem" onclick="openBulkAssist()">⚡ <span class="lbl-ja">まとめて補完</span><span class="lbl-en">Bulk assist</span></button></div>
+  <div style="padding:0 12px 8px"><button class="btn btn-sm" style="width:100%;font-size:.7rem" onclick="openBulkImport()">⬆ <span class="lbl-ja">まとめて取り込み</span><span class="lbl-en">Bulk import</span></button></div>
+  <div style="padding:0 12px 8px"><button class="btn btn-sm" style="width:100%;font-size:.7rem" onclick="openFindReplace()">🔍 <span class="lbl-ja">検索と置換</span><span class="lbl-en">Find &amp; replace</span></button></div>
+  <div style="padding:0 12px 12px"><button class="btn btn-sm" style="width:100%;font-size:.7rem;color:var(--text3)" onclick="cmsLogout()">🔒 <span class="lbl-ja">ログアウト</span><span class="lbl-en">Logout</span></button></div>
   <div id="cms-editor-name" class="cms-editor-name"></div>
   <div class="sidebar-footer">v1.5</div>
 </aside>
@@ -104,7 +104,7 @@ if (window.self === window.top) {
 
 <!-- ==================== VENUE ==================== -->
 <div id="sec-venue" class="section">
-  <div class="main-header"><h1>VENUE</h1><p>Manage venues</p></div>
+  <div class="main-header"><h1>VENUE</h1><p>会場の登録・編集</p></div>
   <div class="tab-bar">
     <button class="active" onclick="switchTab('venue','list')">List</button>
     <button onclick="switchTab('venue','form')">New</button>
@@ -114,7 +114,7 @@ if (window.self === window.top) {
     <div style="margin-bottom:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
       <input type="text" id="venue-search" placeholder="Search name / city / area / type..." oninput="debouncedFilterVenue()" style="flex:1;min-width:180px;padding:8px 12px;background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius);font-size:.85rem;color:var(--text)">
       <div style="display:flex;gap:4px;align-items:center">
-        <span style="font-family:var(--font-mono);font-size:.65rem;letter-spacing:1px;color:var(--text3)">SORT:</span>
+        <span style="font-family:var(--font-mono);font-size:.65rem;letter-spacing:1px;color:var(--text3)">並べ替え</span>
         <button class="btn btn-sm btn-accent" onclick="sortVenueList('name')">Name</button>
         <button class="btn btn-sm" onclick="sortVenueList('city')">City</button>
         <button class="btn btn-sm" onclick="sortVenueList('type')">Type</button>
@@ -125,7 +125,7 @@ if (window.self === window.top) {
     <div class="data-list" id="venue-list"><div class="data-list-empty">Click "Refresh" to load data</div></div>
   </div>
   <div class="tab-content" id="venue-tab-form">
-    <div class="edit-banner" id="venue-edit-banner"><span>Editing: <strong id="venue-edit-name"></strong></span><button class="btn btn-sm btn-preview" onclick="openPreview('venue')">👁 Preview</button><button class="btn btn-sm btn-yellow" onclick="saveEdit('venue')">Save Changes</button><button class="btn btn-sm" onclick="cancelEdit('venue')">Cancel</button></div>
+    <div class="edit-banner" id="venue-edit-banner"><span>編集中: <strong id="venue-edit-name"></strong></span><button class="btn btn-sm btn-preview" onclick="openPreview('venue')">👁 <span class="lbl-ja">プレビュー</span><span class="lbl-en">Preview</span></button><button class="btn btn-sm btn-yellow" onclick="saveEdit('venue')">Save Changes</button><button class="btn btn-sm" onclick="cancelEdit('venue')">Cancel</button></div>
     <div class="form-grid" id="form-venue">
       <div class="form-group"><label>ID</label><input type="text" id="v-id" placeholder="e.g. club-metro" oninput="autoFillVenueImage()"></div>
       <div class="form-group"><label>Name <span class="label-hint">会場名を入れて「📍 検索」で住所と座標を自動取得</span></label><div class="input-row"><input type="text" id="v-name" placeholder="e.g. CLUB METRO" onkeydown="if(event.key==='Enter'){event.preventDefault();geocodeFromLocation('v')}"><button class="btn btn-blue btn-sm" onclick="geocodeFromLocation('v')">📍 検索</button></div></div>
@@ -207,19 +207,19 @@ if (window.self === window.top) {
       </div>
       <div class="form-group full"><label>Description</label><textarea id="v-desc" rows="8" placeholder="Venue description..." style="width:100%;margin-bottom:8px"></textarea><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn btn-green btn-sm" onclick="aiGenerate('venue')">AI Generate</button><button class="btn btn-sm" onclick="translateField('v-desc','en-to-jp')">EN→JP</button><button class="btn btn-sm" onclick="translateField('v-desc','jp-to-en')">JP→EN</button></div></div>
       <div class="full btn-row" id="venue-btn-new">
-        <button class="btn btn-preview" onclick="openPreview('venue')">👁 Preview</button>
-        <button class="btn btn-accent" onclick="submitVenue()">Generate Code</button>
+        <button class="btn btn-preview" onclick="openPreview('venue')">👁 <span class="lbl-ja">プレビュー</span><span class="lbl-en">Preview</span></button>
+        <button class="btn btn-accent" onclick="submitVenue()" hidden>Generate Code</button>
         <button class="btn" onclick="submitToSheet('venue')">Save to Spreadsheet</button>
         <button class="btn" onclick="resetForm('venue')">Reset</button>
       </div>
     </div>
-    <div class="output-panel" id="output-venue"><div class="output-header"><span>data.js output</span><button class="btn btn-sm" onclick="copyOutput('venue')">Copy</button></div><div class="output-code" id="code-venue"></div></div>
+    <div class="output-panel" id="output-venue" hidden><div class="output-header"><span>data.js output</span><button class="btn btn-sm" onclick="copyOutput('venue')">Copy</button></div><div class="output-code" id="code-venue"></div></div>
   </div>
 </div>
 
 <!-- ==================== FESTIVAL ==================== -->
 <div id="sec-festival" class="section active">
-  <div class="main-header"><h1>FESTIVAL</h1><p>Manage festivals and raves</p></div>
+  <div class="main-header"><h1>FESTIVAL</h1><p>フェスの登録・編集</p></div>
   <div class="tab-bar">
     <button class="active" onclick="switchTab('festival','list')">List</button>
     <button onclick="switchTab('festival','form')">New</button>
@@ -229,11 +229,11 @@ if (window.self === window.top) {
     <div style="margin-bottom:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
       <input type="text" id="festival-search" placeholder="Search name / city / location..." oninput="debouncedFilterFestival()" style="flex:1;min-width:180px;padding:8px 12px;background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius);font-size:.85rem;color:var(--text)">
       <div class="view-toggle" id="festival-view-toggle">
-        <button class="active" data-view="list" onclick="setFestivalView('list')">📋 List</button>
-        <button data-view="calendar" onclick="setFestivalView('calendar')">📅 Calendar</button>
+        <button class="active" data-view="list" onclick="setFestivalView('list')">📋 <span class="lbl-ja">一覧</span><span class="lbl-en">List</span></button>
+        <button data-view="calendar" onclick="setFestivalView('calendar')">📅 <span class="lbl-ja">カレンダー</span><span class="lbl-en">Calendar</span></button>
       </div>
       <div style="display:flex;gap:4px;align-items:center" id="festival-sort-buttons">
-        <span style="font-family:var(--font-mono);font-size:.65rem;letter-spacing:1px;color:var(--text3)">SORT:</span>
+        <span style="font-family:var(--font-mono);font-size:.65rem;letter-spacing:1px;color:var(--text3)">並べ替え</span>
         <button class="btn btn-sm btn-accent" onclick="sortFestivalList('date')">Date</button>
         <button class="btn btn-sm" onclick="sortFestivalList('name')">Name</button>
         <button class="btn btn-sm" onclick="sortFestivalList('city')">City</button>
@@ -245,7 +245,7 @@ if (window.self === window.top) {
     <div class="data-list" id="festival-list"><div class="data-list-empty">Click "Refresh" to load data</div></div>
   </div>
   <div class="tab-content" id="festival-tab-form">
-    <div class="edit-banner" id="festival-edit-banner"><span>Editing: <strong id="festival-edit-name"></strong></span><button class="btn btn-sm btn-preview" onclick="openPreview('festival')">👁 Preview</button><button class="btn btn-sm btn-yellow" onclick="saveEdit('festival')">Save Changes</button><button class="btn btn-sm" onclick="cancelEdit('festival')">Cancel</button></div>
+    <div class="edit-banner" id="festival-edit-banner"><span>編集中: <strong id="festival-edit-name"></strong></span><button class="btn btn-sm btn-preview" onclick="openPreview('festival')">👁 <span class="lbl-ja">プレビュー</span><span class="lbl-en">Preview</span></button><button class="btn btn-sm btn-yellow" onclick="saveEdit('festival')">Save Changes</button><button class="btn btn-sm" onclick="cancelEdit('festival')">Cancel</button></div>
     <div class="form-grid" id="form-festival">
       <div class="form-group"><label>ID</label><input type="text" id="f-id" placeholder="e.g. rural-festival" oninput="autoFillFestivalImage()"></div>
       <div class="form-group"><label>Type</label><select id="f-type"><option value="festival">Festival</option><option value="rave">Rave</option></select></div>
@@ -296,13 +296,13 @@ if (window.self === window.top) {
         <div class="lineup-section">
           <div class="lineup-input-wrap"><input type="text" id="f-lineupInput" placeholder="Type artist ID..." oninput="filterArtists('f-lineupInput','f-autocomplete','f')" onkeydown="acKeydown(event,'f-autocomplete','f')"><div class="autocomplete-list" id="f-autocomplete"></div></div>
           <div class="btn-row" style="margin-top:10px">
-            <button class="btn btn-sm btn-blue" id="btn-fetch-lineup" onclick="fetchLineup()">Fetch Lineup (AI)</button>
-            <button class="btn btn-sm" onclick="toggleBulkLineup()">Bulk Text Input</button>
+            <button class="btn btn-sm btn-blue" id="btn-fetch-lineup" onclick="fetchLineup()"><span class="lbl-ja">ラインナップを取得</span><span class="lbl-en">Fetch lineup (AI)</span></button>
+            <button class="btn btn-sm" onclick="toggleBulkLineup()"><span class="lbl-ja">まとめて入力</span><span class="lbl-en">Bulk input</span></button>
             <button type="button" class="btn btn-sm" onclick="clearLineup('f')" style="margin-left:6px">🗑 全部クリア</button>
           </div>
           <div id="bulk-lineup-wrap" style="display:none;margin-top:10px">
             <textarea id="bulk-lineup-text" rows="3" placeholder="Paste artist names (comma or newline separated)..." style="width:100%;background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius);padding:10px 12px;font-size:.85rem;color:var(--text);resize:vertical"></textarea>
-            <button class="btn btn-sm" onclick="processBulkLineup()" style="margin-top:6px">Add Artists</button>
+            <button class="btn btn-sm" onclick="processBulkLineup()" style="margin-top:6px"><span class="lbl-ja">追加</span><span class="lbl-en">Add artists</span></button>
           </div>
           <div id="lineup-fetch-status" style="display:none;margin-top:8px;padding:8px 12px;border-radius:var(--radius);font-family:var(--font-mono);font-size:.7rem;letter-spacing:.5px"></div>
           <div class="lineup-tags" id="f-lineupTags"></div>
@@ -310,19 +310,19 @@ if (window.self === window.top) {
       </div>
       <div class="form-group full"><label>Editions <span class="label-hint">Festival共通情報ではなく、年ごとの日程・会場・フライヤー・LINEUPを管理します。年を入力して開催回を追加できます。</span></label><div class="editions-section" id="f-editions"><button type="button" class="btn btn-sm btn-accent" id="f-add-edition-btn" onclick="showEditionAddInput()">＋ 開催回を追加</button><div id="edition-add-input" class="edition-add-input" hidden><label>年<input id="edition-add-year" type="number" min="1980" step="1" onkeydown="handleEditionAddKeydown(event)"></label><button type="button" class="btn btn-sm btn-accent" onclick="addEdition()">作成</button><button type="button" class="btn btn-sm" onclick="hideEditionAddInput()">キャンセル</button></div></div></div>
       <div class="full btn-row" id="festival-btn-new">
-        <button class="btn btn-preview" onclick="openPreview('festival')">👁 Preview</button>
-        <button class="btn btn-accent" onclick="submitFestival()">Generate Code</button>
+        <button class="btn btn-preview" onclick="openPreview('festival')">👁 <span class="lbl-ja">プレビュー</span><span class="lbl-en">Preview</span></button>
+        <button class="btn btn-accent" onclick="submitFestival()" hidden>Generate Code</button>
         <button class="btn" onclick="submitToSheet('festival')">Save to Spreadsheet</button>
         <button class="btn" onclick="resetForm('festival')">Reset</button>
       </div>
     </div>
-    <div class="output-panel" id="output-festival"><div class="output-header"><span>data.js output</span><button class="btn btn-sm" onclick="copyOutput('festival')">Copy</button></div><div class="output-code" id="code-festival"></div></div>
+    <div class="output-panel" id="output-festival" hidden><div class="output-header"><span>data.js output</span><button class="btn btn-sm" onclick="copyOutput('festival')">Copy</button></div><div class="output-code" id="code-festival"></div></div>
   </div>
 </div>
 
 <!-- ==================== ARTIST ==================== -->
 <div id="sec-artist" class="section">
-  <div class="main-header"><h1>ARTIST</h1><p>Manage artists</p></div>
+  <div class="main-header"><h1>ARTIST</h1><p>アーティストの登録・編集</p></div>
   <div class="tab-bar">
     <button class="active" onclick="switchTab('artist','list')">List</button>
     <button onclick="switchTab('artist','form')">New</button>
@@ -332,7 +332,7 @@ if (window.self === window.top) {
     <div style="margin-bottom:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
       <input type="text" id="artist-search" placeholder="Search name / ID..." oninput="debouncedFilterArtist()" style="flex:1;min-width:180px;padding:8px 12px;background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius);font-size:.85rem;color:var(--text)">
       <div style="display:flex;gap:4px;align-items:center">
-        <span style="font-family:var(--font-mono);font-size:.65rem;letter-spacing:1px;color:var(--text3)">SORT:</span>
+        <span style="font-family:var(--font-mono);font-size:.65rem;letter-spacing:1px;color:var(--text3)">並べ替え</span>
         <button class="btn btn-sm btn-accent" onclick="sortArtistList('name')">Name</button>
         <button class="btn btn-sm" onclick="sortArtistList('city')">City</button>
         <button class="btn btn-sm" onclick="sortArtistList('genre')">Genre</button>
@@ -343,7 +343,7 @@ if (window.self === window.top) {
     <div class="data-list" id="artist-list"><div class="data-list-empty">Click "Refresh" to load data</div></div>
   </div>
   <div class="tab-content" id="artist-tab-form">
-    <div class="edit-banner" id="artist-edit-banner"><span>Editing: <strong id="artist-edit-name"></strong></span><button class="btn btn-sm btn-preview" onclick="openPreview('artist')">👁 Preview</button><button class="btn btn-sm btn-yellow" onclick="saveEdit('artist')">Save Changes</button><button class="btn btn-sm" onclick="cancelEdit('artist')">Cancel</button></div>
+    <div class="edit-banner" id="artist-edit-banner"><span>編集中: <strong id="artist-edit-name"></strong></span><button class="btn btn-sm btn-preview" onclick="openPreview('artist')">👁 <span class="lbl-ja">プレビュー</span><span class="lbl-en">Preview</span></button><button class="btn btn-sm btn-yellow" onclick="saveEdit('artist')">Save Changes</button><button class="btn btn-sm" onclick="cancelEdit('artist')">Cancel</button></div>
     <div class="form-grid" id="form-artist">
       <div class="form-group"><label>ID</label><input type="text" id="a-id" placeholder="e.g. dj-nobu" oninput="autoFillArtistImage()"></div>
       <div class="form-group"><label>Name</label><input type="text" id="a-name" placeholder="e.g. DJ NOBU"></div>
@@ -386,19 +386,19 @@ if (window.self === window.top) {
       <div class="form-group full"><label>Bio</label><textarea id="a-bio" rows="8" placeholder="Artist biography..." style="width:100%;margin-bottom:8px"></textarea><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn btn-green btn-sm" onclick="aiGenerate('artist')">AI Generate</button><button class="btn btn-sm" onclick="translateField('a-bio','en-to-jp')">EN→JP</button><button class="btn btn-sm" onclick="translateField('a-bio','jp-to-en')">JP→EN</button></div>
 </div>
       <div class="full btn-row" id="artist-btn-new">
-        <button class="btn btn-preview" onclick="openPreview('artist')">👁 Preview</button>
-        <button class="btn btn-accent" onclick="submitArtist()">Generate Code</button>
+        <button class="btn btn-preview" onclick="openPreview('artist')">👁 <span class="lbl-ja">プレビュー</span><span class="lbl-en">Preview</span></button>
+        <button class="btn btn-accent" onclick="submitArtist()" hidden>Generate Code</button>
         <button class="btn" onclick="submitToSheet('artist')">Save to Spreadsheet</button>
         <button class="btn" onclick="resetForm('artist')">Reset</button>
       </div>
     </div>
-    <div class="output-panel" id="output-artist"><div class="output-header"><span>data.js output</span><button class="btn btn-sm" onclick="copyOutput('artist')">Copy</button></div><div class="output-code" id="code-artist"></div></div>
+    <div class="output-panel" id="output-artist" hidden><div class="output-header"><span>data.js output</span><button class="btn btn-sm" onclick="copyOutput('artist')">Copy</button></div><div class="output-code" id="code-artist"></div></div>
   </div>
 </div>
 
 <!-- ==================== EVENT ==================== -->
 <div id="sec-event" class="section">
-  <div class="main-header"><h1>EVENT</h1><p>Manage events</p></div>
+  <div class="main-header"><h1>EVENT</h1><p>イベントの登録・編集</p></div>
   <div class="tab-bar">
     <button class="active" onclick="switchTab('event','list')">List</button>
     <button onclick="switchTab('event','form')">New</button>
@@ -408,11 +408,11 @@ if (window.self === window.top) {
     <div style="margin-bottom:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
       <input type="text" id="event-search" placeholder="Search name / venue / city..." oninput="debouncedFilterEvent()" style="flex:1;min-width:180px;padding:8px 12px;background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius);font-size:.85rem;color:var(--text)">
       <div class="view-toggle" id="event-view-toggle">
-        <button class="active" data-view="list" onclick="setEventView('list')">📋 List</button>
-        <button data-view="calendar" onclick="setEventView('calendar')">📅 Calendar</button>
+        <button class="active" data-view="list" onclick="setEventView('list')">📋 <span class="lbl-ja">一覧</span><span class="lbl-en">List</span></button>
+        <button data-view="calendar" onclick="setEventView('calendar')">📅 <span class="lbl-ja">カレンダー</span><span class="lbl-en">Calendar</span></button>
       </div>
       <div style="display:flex;gap:4px;align-items:center" id="event-sort-buttons">
-        <span style="font-family:var(--font-mono);font-size:.65rem;letter-spacing:1px;color:var(--text3)">SORT:</span>
+        <span style="font-family:var(--font-mono);font-size:.65rem;letter-spacing:1px;color:var(--text3)">並べ替え</span>
         <button class="btn btn-sm btn-accent" onclick="sortEventList('date')">Date</button>
         <button class="btn btn-sm" onclick="sortEventList('name')">Name</button>
         <button class="btn btn-sm" onclick="sortEventList('venue')">Venue</button>
@@ -423,7 +423,7 @@ if (window.self === window.top) {
     <div class="data-list" id="event-list"><div class="data-list-empty">Click "Refresh" to load data</div></div>
   </div>
   <div class="tab-content" id="event-tab-form">
-    <div class="edit-banner" id="event-edit-banner"><span>Editing: <strong id="event-edit-name"></strong></span><button class="btn btn-sm btn-yellow" onclick="saveEdit('event')">Save Changes</button><button class="btn btn-sm" onclick="cancelEdit('event')">Cancel</button></div>
+    <div class="edit-banner" id="event-edit-banner"><span>編集中: <strong id="event-edit-name"></strong></span><button class="btn btn-sm btn-yellow" onclick="saveEdit('event')">Save Changes</button><button class="btn btn-sm" onclick="cancelEdit('event')">Cancel</button></div>
     <div class="form-grid" id="form-event">
       <div class="form-group"><label>Name</label><input type="text" id="e-name" placeholder="e.g. UNDERGROUND FREQUENCY"></div>
       <div class="form-group"><label>Date</label><input type="date" id="e-date"></div>
@@ -434,18 +434,18 @@ if (window.self === window.top) {
       <div class="form-group full"><label>Description</label><textarea id="e-desc" rows="3" placeholder="Event description..."></textarea></div>
       <div class="form-group full"><label>Lineup</label><div class="lineup-section"><div class="lineup-input-wrap"><input type="text" id="e-lineupInput" placeholder="Type artist ID..." oninput="filterArtists('e-lineupInput','e-autocomplete','e')" onkeydown="acKeydown(event,'e-autocomplete','e')"><div class="autocomplete-list" id="e-autocomplete"></div></div><div class="lineup-tags" id="e-lineupTags"></div></div></div>
       <div class="full btn-row" id="event-btn-new">
-        <button class="btn btn-accent" onclick="submitEvent()">Generate Code</button>
+        <button class="btn btn-accent" onclick="submitEvent()" hidden>Generate Code</button>
         <button class="btn" onclick="submitToSheet('event')">Save to Spreadsheet</button>
         <button class="btn" onclick="resetForm('event')">Reset</button>
       </div>
     </div>
-    <div class="output-panel" id="output-event"><div class="output-header"><span>data.js output</span><button class="btn btn-sm" onclick="copyOutput('event')">Copy</button></div><div class="output-code" id="code-event"></div></div>
+    <div class="output-panel" id="output-event" hidden><div class="output-header"><span>data.js output</span><button class="btn btn-sm" onclick="copyOutput('event')">Copy</button></div><div class="output-code" id="code-event"></div></div>
   </div>
 </div>
 
 <!-- ==================== ARTICLE ==================== -->
 <div id="sec-article" class="section">
-  <div class="main-header"><h1>ARTICLE</h1><p>Manage articles</p></div>
+  <div class="main-header"><h1>ARTICLE</h1><p>記事の作成・編集</p></div>
   <div class="tab-bar">
     <button class="active" onclick="switchTab('article','list')">List</button>
     <button onclick="switchTab('article','form')">New</button>
@@ -454,7 +454,7 @@ if (window.self === window.top) {
     <div style="margin-bottom:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
       <input type="text" id="article-search" placeholder="Search title / category..." oninput="debouncedFilterArticle()" style="flex:1;min-width:180px;padding:8px 12px;background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius);font-size:.85rem;color:var(--text)">
       <div style="display:flex;gap:4px;align-items:center">
-        <span style="font-family:var(--font-mono);font-size:.65rem;letter-spacing:1px;color:var(--text3)">SORT:</span>
+        <span style="font-family:var(--font-mono);font-size:.65rem;letter-spacing:1px;color:var(--text3)">並べ替え</span>
         <button class="btn btn-sm btn-accent" onclick="sortArticleList('date')">Date</button>
         <button class="btn btn-sm" onclick="sortArticleList('title')">Title</button>
         <button class="btn btn-sm" onclick="sortArticleList('category')">Category</button>
@@ -465,7 +465,7 @@ if (window.self === window.top) {
     <div class="data-list" id="article-list"><div class="data-list-empty">Click "Refresh" to load data</div></div>
   </div>
   <div class="tab-content" id="article-tab-form">
-    <div class="edit-banner" id="article-edit-banner"><span>Editing: <strong id="article-edit-name"></strong></span><button class="btn btn-sm btn-yellow" onclick="saveEdit('article')">Save Changes</button><button class="btn btn-sm" onclick="cancelEdit('article')">Cancel</button></div>
+    <div class="edit-banner" id="article-edit-banner"><span>編集中: <strong id="article-edit-name"></strong></span><button class="btn btn-sm btn-yellow" onclick="saveEdit('article')">Save Changes</button><button class="btn btn-sm" onclick="cancelEdit('article')">Cancel</button></div>
     <div class="form-grid" id="form-article">
       <div class="form-group full" id="news-flash-panel-wrap">
         <details id="news-flash-panel">
@@ -545,7 +545,7 @@ if (window.self === window.top) {
         <label>Excerpt (1-2 sentences) <span class="label-hint">本文から自動生成可能</span></label>
         <textarea id="ar-excerpt" rows="3" placeholder="Short summary..."></textarea>
         <div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap">
-          <button class="btn btn-green btn-sm" onclick="aiSummarize('excerpt')">✨ AI Excerpt 生成</button>
+          <button class="btn btn-green btn-sm" onclick="aiSummarize('excerpt')"><span class="lbl-ja">✨ AIで要約を作る</span><span class="lbl-en">AI excerpt</span></button>
         </div>
       </div>
       <div class="form-group full" style="border:1px solid rgba(240,237,232,0.12);border-radius:var(--radius);padding:14px 16px">
@@ -640,12 +640,12 @@ if (window.self === window.top) {
         <div style="margin-top:12px"><label for="instagram-caption">キャプション</label><textarea id="instagram-caption" rows="9" placeholder="画像を作るとキャプションが入ります"></textarea><button type="button" class="btn btn-sm" style="margin-top:6px" onclick="copyInstagramCaption()">キャプションをコピー</button></div>
       </div>
       <div class="full btn-row" id="article-btn-new">
-        <button class="btn btn-accent" onclick="submitArticle()">Generate Code</button>
+        <button class="btn btn-accent" onclick="submitArticle()" hidden>Generate Code</button>
         <button class="btn" onclick="submitToSheet('article')">Save to Spreadsheet</button>
         <button class="btn" onclick="resetForm('article')">Reset</button>
       </div>
     </div>
-    <div class="output-panel" id="output-article"><div class="output-header"><span>data.js output</span><button class="btn btn-sm" onclick="copyOutput('article')">Copy</button></div><div class="output-code" id="code-article"></div></div>
+    <div class="output-panel" id="output-article" hidden><div class="output-header"><span>data.js output</span><button class="btn btn-sm" onclick="copyOutput('article')">Copy</button></div><div class="output-code" id="code-article"></div></div>
   </div>
 </div>
 
@@ -670,7 +670,7 @@ if (window.self === window.top) {
     <div class="data-list" id="author-list"><div class="data-list-empty">Click "Refresh" to load data</div></div>
   </div>
   <div class="tab-content" id="author-tab-form">
-    <div class="edit-banner" id="author-edit-banner"><span>Editing: <strong id="author-edit-name"></strong></span><button class="btn btn-sm btn-yellow" onclick="saveEdit('author')">Save Changes</button><button class="btn btn-sm" onclick="cancelEdit('author')">Cancel</button></div>
+    <div class="edit-banner" id="author-edit-banner"><span>編集中: <strong id="author-edit-name"></strong></span><button class="btn btn-sm btn-yellow" onclick="saveEdit('author')">Save Changes</button><button class="btn btn-sm" onclick="cancelEdit('author')">Cancel</button></div>
     <div class="form-grid" id="form-author">
       <div class="form-group"><label>ID</label><input type="text" id="au-id" placeholder="e.g. john-smith"></div>
       <div class="form-group"><label>Name</label><input type="text" id="au-name" placeholder="e.g. John Smith"></div>
@@ -702,6 +702,6 @@ if (window.self === window.top) {
 </div>
 
 <script type="module" src="article-shortcodes.js?v=12"></script>
-<script src="cms.js?v=262" defer></script>
+<script src="cms.js?v=263" defer></script>
 </body>
 </html>

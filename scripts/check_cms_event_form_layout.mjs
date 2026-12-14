@@ -15,7 +15,8 @@ const expected=[['event-basics',['e-name','e-nameEn','e-date','e-time'],true],['
 check(sections.length===6,'イベントフォームの区切り数が6ではありません'); expected.forEach(([id,fields,open],i)=>{const got=sections[i];check(got?.id===id,`区切り ${i+1} の順序が不正です`);check(JSON.stringify(got?.ids||[])===JSON.stringify(fields),`${id} の所属が不正です`);check(got?.open===open,`${id} の開閉状態が不正です`)});
 check(source.includes("title:'公開設定・SEO',en:'PUBLISHING & SEO'"),'公開設定・SEO見出しがありません');
 const build=js.slice(js.indexOf('function buildPublishingSection(section){'),js.indexOf('function updateCharCount'));
-const ctx={PUB_PREFIXES:{venue:'v',festival:'f',artist:'a',event:'e',article:'ar'}}; vm.runInNewContext(`${build}\n;globalThis.markup=buildPublishingSection('event');`,ctx);
+const labelHelpers=js.slice(js.indexOf('function cmsButtonLabel_'),js.indexOf('/* Static CMS controls'));
+const ctx={PUB_PREFIXES:{venue:'v',festival:'f',artist:'a',event:'e',article:'ar'}}; vm.runInNewContext(`${labelHelpers}\n${build}\n;globalThis.markup=buildPublishingSection('event');`,ctx);
 const dynamicIds=[...ctx.markup.matchAll(/<(?:input|select|textarea)\b[^>]*\bid="([^"]+)"/g)].map(m=>m[1]);
 for(const id of ['e-nameEn','e-descEn','e-status','e-featuredFlag','e-tags-input','e-tags','e-ogImage','e-metaDescription','e-editorNotes']) check(dynamicIds.includes(id),`差し込み部品 ${id} がありません`);
 check(js.includes("organizeForm('event', EVENT_FORM_SPEC)"),'イベントフォームの整理呼び出しがありません');

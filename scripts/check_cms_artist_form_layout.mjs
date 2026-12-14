@@ -25,8 +25,9 @@ expectedSections.forEach(([id,fields,open],i)=>{const got=sections[i];check(got?
 check(sectionSource.includes("title:'公開設定・SEO',en:'PUBLISHING & SEO'"),'公開設定・SEOの見出しが不正です');
 for(const [section,fields] of Object.entries({'artist-basics':['a-name','a-nameEn','a-id','a-genre'],'artist-base':['a-city','a-country','a-venueIds-picker'],'artist-photo':['a-image','a-imageUrl','a-imagePosition'],'artist-bio':['a-bio','a-bioEn'],'artist-links':['a-instagram','a-soundcloud','a-bandcamp','a-website']})) check(js.includes(`'${section}':${JSON.stringify(fields).replaceAll('"',"'")}`),`${section} の表示順固定配列が不正です`);
 const build=js.slice(js.indexOf('function buildPublishingSection(section){'),js.indexOf('function updateCharCount'));
+const labelHelpers=js.slice(js.indexOf('function cmsButtonLabel_'),js.indexOf('/* Static CMS controls'));
 const ctx={PUB_PREFIXES:{venue:'v',festival:'f',artist:'a',event:'e',article:'ar'}};
-vm.runInNewContext(`${build}\n;globalThis.__artistMarkup=buildPublishingSection('artist');`,ctx);
+vm.runInNewContext(`${labelHelpers}\n${build}\n;globalThis.__artistMarkup=buildPublishingSection('artist');`,ctx);
 const markup=ctx.__artistMarkup; const dynamicIds=[...markup.matchAll(/<(?:input|select|textarea)\b[^>]*\bid="([^"]+)"/g)].map(m=>m[1]);
 for(const id of ['a-nameEn','a-bioEn','a-status','a-featuredFlag','a-ogImage','a-metaDescription','a-tags-input','a-tags','a-editorNotes']) check(dynamicIds.includes(id),`差し込み部品 ${id} がありません`);
 check(markup.includes('data-cms-publishing="artist"')&&markup.includes('cms-publishing-block'),'アーティスト差し込みブロックの共通マーカーがありません');

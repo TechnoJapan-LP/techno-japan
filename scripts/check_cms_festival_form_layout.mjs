@@ -47,8 +47,9 @@ for(const [a,b,section] of [['f-dateStart','f-dateEnd','festival-dates-place'],[
 }
 
 const build=js.slice(js.indexOf('function buildPublishingSection(section){'),js.indexOf('function updateCharCount'));
+const labelHelpers=js.slice(js.indexOf('function cmsButtonLabel_'),js.indexOf('/* Static CMS controls'));
 const ctx={PUB_PREFIXES:{venue:'v',festival:'f',artist:'a',event:'e',article:'ar'}};
-vm.runInNewContext(`${build}\n;globalThis.__festivalMarkup=buildPublishingSection('festival');`,ctx);
+vm.runInNewContext(`${labelHelpers}\n${build}\n;globalThis.__festivalMarkup=buildPublishingSection('festival');`,ctx);
 const markup=ctx.__festivalMarkup;
 const dynamicIds=[...markup.matchAll(/<(?:input|select|textarea)\b[^>]*\bid="([^"]+)"/g)].map(m=>m[1]);
 for(const id of ['f-nameEn','f-descEn','f-status','f-featuredFlag','f-ogImage','f-metaDescription','f-tags-input','f-tags','f-editorNotes']) check(dynamicIds.includes(id),`差し込み部品 ${id} がありません`);

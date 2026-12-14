@@ -19244,3 +19244,191 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 ### 次の担当への注意・判断待ち
 - 同時編集の上書き防止の残る弱点（GAS 側での比較）は未着手。必要になったらユーザーに GAS の貼り替えと再デプロイを依頼する。
 - 試験で入れた編集メモ「同時編集テストA」（denki-bodhisattva-2026-info）が残っていれば、空にしてもらう。
+
+## 2026-12-14 Codex: CMS 日英ラベル統一（未コミット）
+
+### 実施
+- CMS のサイドバー、タブ、一覧操作、編集バナー、新規作成行、画像・補助操作を日本語＋小さな英語の表示へ統一する共通 `.lbl-ja` / `.lbl-en` CSS と変換処理を追加。
+- 一覧行の Edit / Delete、同期中表示、Publish の Building / Checking / Pushing 表示を日英表記へ変更。
+- `Generate Code` ボタンと output-panel を非表示化（関数は残置）。
+- `setEditSaveChecking_` はボタン文字列ではなく `.btn-edit-cancel` / cancelEdit onclick で閉じるボタンを判定するよう変更。
+- `scripts/check_cms_labels.mjs` を追加し、preflight に登録。1440px / 390px の実描画、英語だけの表示、Generate Code 非表示、横溢れ、保存確認中の閉じるボタンを検査する。
+- `docs/CMS_GUIDE.md` を新表記へ更新。`cms.css` は v75、`cms.js` は v263 に更新。
+
+## 2026-12-14 Codex: サイドバー下段の高さ修正（未コミット）
+
+### 実施
+- サイドバー下段の `.btn` を絵文字・日本語・英語の横並びに変更。英語は小さく薄く、狭い場合は省略表示にした。
+- ボタン高さを30pxに固定し、1440×1000でログアウトまでビューポート内に収まる実描画検査を追加。
+- `?v=263/75` は変更していない。
+
+### コミット
+- 未コミット・未push（ユーザー指示によりgit操作なし）。
+
+### 検証
+- `node --check LP/cms.js`、`node --check scripts/check_cms_labels.mjs`、`git diff --check` は成功。
+- 実ブラウザ検査、preflight、push、本番書き込みは未実施。
+
+### 変更したパターン
+- サイドバー下段の `.btn` の縦積みラベルを横並びへ変更。
+- `check_cms_labels.mjs` に1440×1000の高さ・ログアウト位置・スクロール制限を追加。
+
+### 未確認の類似パターン
+- 390pxモバイル幅でのサイドバー下段の見た目は未確認。
+- toast、フォーム内ボタンは今回対象外。
+
+### 次の担当への注意・判断待ち
+- headless Chrome で `node scripts/check_cms_labels.mjs` を実行し、1440×1000で各ボタン40px以下、ログアウトが画面内であることを確認すること。
+
+## 2026-12-14 Codex: 入力画面・編集状態のラベル検査強化（未コミット）
+
+### 実施
+- venue / festival / artist / event / article の Generate Code ボタンと output-panel にHTMLの `hidden` 属性を追加。CSS selectorもフォームのDOM移動に依存しない全体指定へ変更。
+- `check_cms_labels.mjs` を、6セクションそれぞれの一覧・新規入力・既存行編集の3状態をモック行で実際に切り替えて検査するよう変更。
+- 各状態で英語単独ボタン、Generate Code / output-panelの表示、はみ出し、編集バナーの閉じる操作を確認。Generate Code / output-panel は `hidden` 属性そのものも検査し、属性を外しただけでも失敗するようにした。
+- EN→JP、JP→EN、Fetch Lineup、AI Excerpt / Meta、UPLOAD URL などの混在・英語単独ボタンを日英ラベルへ追加。
+- `?v=263/75` は変更していない。
+
+### コミット
+- 未コミット・未push（ユーザー指示によりgit操作なし）。
+
+### 検証
+- `node --check LP/cms.js`、`node --check scripts/check_cms_labels.mjs`、`git diff --check` は成功。
+- 実ブラウザ検査、preflight、push、本番書き込みは未実施。
+
+### 変更したパターン
+- 入力画面・編集バナー・一覧行の状態遷移を含むCMS UI検査。
+- Generate Code / output-panel の表示禁止を、視覚状態とHTML属性の両方で検査。
+
+### 未確認の類似パターン
+- toast内の英語表記、VISUAL / HTML / PCなどの許可対象は今回も対象外。
+- sandbox内のlocalhost bindは引き続き未確認。
+
+### 次の担当への注意・判断待ち
+- `node scripts/check_cms_labels.mjs` をheadless Chrome環境で実行し、Generate Codeの `hidden` 属性を一時的に外すと検査が失敗することも確認すること。
+
+## 2026-12-14 Codex: ラベル検査の全件報告と英語語幹修正（未コミット）
+
+### 実施
+- `check_cms_labels.mjs` は幅・セクション・一覧/新規/編集の全状態を走査し、失敗を配列に蓄積して最後にまとめて報告するよう変更。
+- `👁 Preview` を `👁 プレビュー Preview` に変更。
+- `✨ Descriptionから生成` を `✨ 紹介文から生成 Generate from description` に変更。
+- Fetch Lineup、Bulk input、Add artists、AI excerpt、AI meta、Remove / Dismiss / Close / Find / Replace / Restore などの生成ボタンを同じ日英ラベル規則へ追加。
+- `?v=263/75` は変更していない。
+
+### コミット
+- 未コミット・未push（ユーザー指示によりgit操作なし）。
+
+### 検証
+- `node --check LP/cms.js`、`node --check scripts/check_cms_labels.mjs`、`git diff --check` は成功。
+- 実ブラウザ検査、preflight、push、本番書き込みは未実施。
+
+### 変更したパターン
+- `cms.html` の静的フォームボタン、`cms.js` の動的フォーム・モーダル・画像操作ボタン。
+- 検査失敗の全件収集（最初の1件で停止しない）。
+
+### 未確認の類似パターン
+- toast 内の英語表記、VISUAL / HTML / PC / JA / EN は対象外。
+- sandbox 内のlocalhost bindによる実描画は未確認。
+
+### 次の担当への注意・判断待ち
+- Claude の headless Chrome で `node scripts/check_cms_labels.mjs` を再実行し、失敗一覧が空になることを確認すること。
+
+## 2026-12-14 Codex: 編集バナー・並べ替え・セクション説明の日本語化（未コミット）
+
+### 実施
+- 全6セクションの編集バナーを `編集中: ○○` に変更。
+- 全一覧の `SORT:` を `並べ替え` に変更。
+- VENUE / FESTIVAL / ARTIST / EVENT / ARTICLE の説明文を日本語化。AUTHORは既存の日本語を維持。
+- `check_cms_labels.mjs` に可視要素の `Editing:` / `SORT:` / `Manage ` 残存検査を追加し、各状態の検査結果にも含めた。
+- `?v=263/75` は変更していない。
+
+### コミット
+- 未コミット・未push（ユーザー指示によりgit操作なし）。
+
+### 検証
+- `node --check LP/cms.js`、`node --check scripts/check_cms_labels.mjs`、`git diff --check` は成功。
+- 実ブラウザ検査、preflight、push、本番書き込みは未実施。
+
+### 変更したパターン
+- 編集バナーの静的ラベル、一覧の並べ替え見出し、セクション説明文。
+- 画面内の旧英語文字列を可視DOMで検出する検査。
+
+### 未確認の類似パターン
+- toast内の英語、フォーム項目ラベル、VISUAL / HTML / PCなどの許可表記は対象外。
+- sandbox内のlocalhost bindによる実描画は未確認。
+
+### 次の担当への注意・判断待ち
+- Claude の headless Chrome で `node scripts/check_cms_labels.mjs` を再実行し、6セクションの全状態で旧英語文字列が検出されないことを確認すること。
+
+## 2026-12-14 Codex: englishOnly 判定の日本語文字基準化（未コミット）
+
+### 実施
+- `englishOnly` 判定を、絵文字・記号・数字を除いた表示文字にひらがな・カタカナ・漢字が1文字もなく、`.lbl-ja` もないボタンだけを英語のみとする条件へ変更。
+- `TOP画像を作る`、`✨ AI タイトル候補`、`✨ 英語altを一括生成`、`保存（JPEG）`、`🗑 この回のLINEUPを全部クリア` などの日本語混在ボタンを誤検出しないようにした。
+- festival / event の一覧切替を `📋 一覧 List` / `📅 カレンダー Calendar` に変更。
+- `?v=263/75` は変更していない。
+
+### コミット
+- 未コミット・未push（ユーザー指示によりgit操作なし）。
+
+### 検証
+- `node --check LP/cms.js`、`node --check scripts/check_cms_labels.mjs`、`git diff --check` は成功。
+- 実ブラウザ検査、preflight、push、本番書き込みは未実施。
+
+### 変更したパターン
+- 日本語文字の有無を基準にした英語単独ボタン検出。
+- Festival / Event の一覧・カレンダー表示切替ラベル。
+
+### 未確認の類似パターン
+- VISUAL / HTML / PC などの許可リストは従来どおり対象外。
+- sandbox 内のlocalhost bindによる実描画は未確認。
+
+### 次の担当への注意・判断待ち
+- Claude の headless Chrome で `node scripts/check_cms_labels.mjs` を再実行し、日本語混在ボタンが失敗一覧に出ず、英語単独ボタンだけが検出されることを確認すること。
+
+## 2026-12-14 Codex: フォームレイアウト検査のhelper取り込み修正（未コミット）
+
+### 実施
+- venue / festival / artist / event / article の5検査で、`buildPublishingSection` をVM実行する前に `cmsButtonLabel_` と関連するラベルhelperを `cms.js` から同時に取り出すよう変更。
+- `cms.js` 本体は変更していない。
+
+### コミット
+- 未コミット・未push（ユーザー指示によりgit操作なし）。
+
+### 検証
+- `node --check scripts/check_cms_*.mjs` 相当の全ファイル構文検査は成功。
+- 5本を実行し、`ReferenceError: cmsButtonLabel_ is not defined` は解消。実描画部分は sandbox の localhost bind EPERM のみで未確認。
+- preflight、push、本番書き込みは未実施。
+
+### 変更したパターン
+- VMへ関数断片を取り込んで実行するフォームレイアウト検査のhelper依存解決。
+
+### 未確認の類似パターン
+- 他の検査で同じように関数断片を切り出している箇所は検索済み。今回のhelper不足該当は5本のみ。
+- localhost bind可能環境での実描画DOM検査は未確認。
+
+### 次の担当への注意・判断待ち
+- Claude の環境で5本を再実行し、静的文字列検査が通過し、実描画結果だけを確認すること。
+
+### コミット
+- 未コミット・未push（ユーザー指示によりgit操作なし）。
+
+### 検証
+- `git diff --check`、`node --check LP/cms.js`、`node --check scripts/check_cms_labels.mjs` を実行済み。
+- `node scripts/check_cms_labels.mjs` は未実施（Claude が手元の headless Chrome で実行予定）。
+- `python3 scripts/check_asset_versions.py --no-diff` は外部JS参照・クエリ無し参照までは成功したが、git履歴走査が長時間化したため中断。`cms.css?v=75` / `cms.js?v=263` は目視確認済み。
+- `bash scripts/preflight.sh`、Publish pipeline、push、本番GAS書き込みは未実施。
+
+### 変更したパターン
+- 静的・生成ボタンのラベルを `<span class="lbl-ja">…</span><span class="lbl-en">…</span>` にする表示パターン。
+- 進捗表示の英語単独文字列、ボタン文字列に依存する Cancel 判定。
+
+### 未確認の類似パターン
+- toast の英語表示は対象外（今回未確認・別作業）。
+- フォーム内の項目ラベルや記事エディタの VISUAL / HTML は対象外・既存表記を維持。
+- localhost / headless Chrome での全画面実操作、実機タッチ操作は未確認。
+
+### 次の担当への注意・判断待ち
+- headless Chrome で `node scripts/check_cms_labels.mjs` を実行し、1440px / 390px の probe 結果を確認すること。
+- その後 `bash scripts/preflight.sh` を実行する場合も、ユーザー指示どおり push・本番書き込みは行わないこと。

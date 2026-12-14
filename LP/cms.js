@@ -297,10 +297,71 @@ function initCmsEditorName(){
   render();
 }
 
+function cmsButtonLabel_(ja, en){
+  return '<span class="lbl-ja">'+ja+'</span><span class="lbl-en">'+en+'</span>';
+}
+function cmsFieldLabel_(en){
+  const ja={Name:'名前',Date:'日付',City:'都市',Type:'種類',Genre:'ジャンル',Title:'タイトル',Category:'カテゴリ',Venue:'会場',Status:'公開状態','Read Time':'読了時間',ID:'ID',Website:'ウェブサイト'}[en]||en;
+  return cmsButtonLabel_(ja,en);
+}
+
+/* Static CMS controls share the same bilingual treatment as generated rows. */
+function cmsLabelizeStatic_(){
+  const labels={
+    'List':['一覧','List'],'New':['新規作成','New'],'⚡ Quick':['クイック追加','Quick'],
+    'Refresh':['再読み込み','Refresh'],'Name':['名前','Name'],'Date':['日付','Date'],
+    'City':['都市','City'],'Type':['種類','Type'],'Genre':['ジャンル','Genre'],
+    'Title':['タイトル','Title'],'Category':['カテゴリ','Category'],'Venue':['会場','Venue'],
+    'Save Changes':['変更を保存','Save'],'Cancel':['閉じる','Cancel'],
+    'Save to Spreadsheet':['保存','Save'],'Save':['保存','Save'],'Reset':['入力を消す','Reset'],
+    'Copy':['コピー','Copy'],'Delete':['削除','Delete'],'Edit':['編集','Edit'],
+    'UPLOAD':['アップロード','Upload'],'Upload Image':['画像をアップロード','Upload'],
+    'Geocode':['住所から座標','Geocode'],'Bulk Text Input':['まとめて入力','Bulk input'],
+    'Add Artists':['追加','Add'],'AI Generate':['AI で下書き','AI draft'],
+    'EN→JP':['日本語へ翻訳','EN → JP'],'JP→EN':['英語へ翻訳','JP → EN'],
+    'Fetch Lineup (AI)':['ラインナップを取得','Fetch lineup (AI)'],
+    'AI Excerpt 生成':['AIで要約を作る','AI excerpt'],'AI Meta 生成':['AIでメタ説明を作る','AI meta'],
+    '✨ AI Excerpt 生成':['✨ AIで要約を作る','AI excerpt'],'✨ AI Meta 生成':['✨ AIでメタ説明を作る','AI meta'],
+    '✨ Descriptionから生成':['✨ 紹介文から生成','Generate from description'],'✨ Bioから生成':['✨ 紹介文から生成','Generate from bio'],
+    '👁 Preview':['👁 プレビュー','Preview'],'✕ Remove':['✕ 削除','Remove'],'Dismiss':['閉じる','Dismiss'],
+    'Close':['閉じる','Close'],'Find':['検索','Find'],'Replace All':['すべて置換','Replace all'],
+    'Restore':['復元','Restore'],'✕ Close':['✕ 閉じる','Close'],
+    'Upload Flyer':['フライヤーをアップロード','Upload flyer'],'UPLOAD URL':['URLからアップロード','Upload URL']
+  };
+  document.querySelectorAll('button').forEach(button=>{
+    const key=button.textContent.trim();
+    const pair=labels[key];
+    if(pair && !button.querySelector('.lbl-ja')){
+      button.innerHTML=cmsButtonLabel_(pair[0],pair[1]);
+    }
+    if(key==='Cancel') button.classList.add('btn-edit-cancel');
+  });
+  document.querySelectorAll('.edit-banner button').forEach(button=>{
+    if(button.textContent.trim()==='Cancel') button.classList.add('btn-edit-cancel');
+  });
+  const placeholders={
+    'venue-search':'名前・都市・エリア・種類で検索','festival-search':'名前・都市・場所で検索',
+    'artist-search':'名前・IDで検索','event-search':'名前・会場・都市で検索',
+    'article-search':'タイトル・カテゴリで検索','author-search':'名前・IDで検索'
+  };
+  Object.entries(placeholders).forEach(([id,value])=>{const el=document.getElementById(id);if(el)el.placeholder=value;});
+  if(window.MutationObserver && !window.__cmsLabelObserver){
+    window.__cmsLabelObserver=new MutationObserver(()=>{
+      document.querySelectorAll('button').forEach(button=>{
+        const key=button.textContent.trim(), pair=labels[key];
+        if(pair && !button.querySelector('.lbl-ja')) button.innerHTML=cmsButtonLabel_(pair[0],pair[1]);
+        if(key==='Cancel' || button.getAttribute('onclick')?.includes('cancelEdit(')) button.classList.add('btn-edit-cancel');
+      });
+    });
+    window.__cmsLabelObserver.observe(document.body,{childList:true,subtree:true});
+  }
+}
+
 /* ==============================================================
    INIT
    ============================================================== */
 document.addEventListener('DOMContentLoaded', async () => {
+  cmsLabelizeStatic_();
   await checkAuth();
   initCmsEditorName();
   initGenreChips('v-genre');
@@ -5468,7 +5529,7 @@ function fetchLineup(){
   })
     .then(r=>r.json())
     .then(d=>{
-      btn.disabled=false; btn.textContent='Fetch Lineup (AI)';
+      btn.disabled=false; btn.innerHTML=cmsButtonLabel_('ラインナップを取得','Fetch lineup (AI)');
       if(d.status==='ok'&&d.artists&&d.artists.length){
         let matched=0, unmatched=0;
         d.artists.forEach(name=>{
@@ -5493,7 +5554,7 @@ function fetchLineup(){
       }
     })
     .catch(err=>{
-      btn.disabled=false; btn.textContent='Fetch Lineup (AI)';
+      btn.disabled=false; btn.innerHTML=cmsButtonLabel_('ラインナップを取得','Fetch lineup (AI)');
       toast('Fetch error: '+err.message,'error');
     });
 }
@@ -5603,7 +5664,7 @@ function buildPublishingSection(section){
           <label>Meta Description <span class="label-hint">(SEO用 / 160文字以内推奨)</span></label>
           <textarea id="${p}-metaDescription" rows="2" placeholder="検索結果に表示される説明文..." style="width:100%" oninput="updateCharCount('${p}-metaDescription',160)"></textarea>
           <div class="char-count" id="${p}-metaDescription-count">0 / 160</div>
-          ${isArticle ? `<button class="btn btn-green btn-sm" style="margin-top:6px" onclick="aiSummarize('meta')">✨ AI Meta 生成</button>` : `<button class="btn btn-green btn-sm" style="margin-top:6px" onclick="aiMetaGenerate('${p}','${section}')">✨ ${descLabel}から生成</button>`}
+          ${isArticle ? `<button class="btn btn-green btn-sm" style="margin-top:6px" onclick="aiSummarize('meta')">${cmsButtonLabel_('✨ AIでメタ説明を作る','AI meta')}</button>` : `<button class="btn btn-green btn-sm" style="margin-top:6px" onclick="aiMetaGenerate('${p}','${section}')">${cmsButtonLabel_('✨ 紹介文から生成','Generate from description')}</button>`}
         </div>
         ${isArticle ? '' : `<div class="form-group">
           <label>Tags <span class="label-hint">(Enter または , で追加)</span>
@@ -6768,7 +6829,7 @@ function renderList(section, rows){
   }[section];
   const showStatus = section !== 'author';
   const showThumb = ['article','artist','venue','festival'].includes(section);
-  const ths=(showThumb?'<th style="width:64px"></th>':'')+(showStatus?'<th style="width:40px">📊</th><th style="width:90px">Status</th>':'')+cols.map(c=>'<th>'+c.l+'</th>').join('')+'<th></th>';
+  const ths=(showThumb?'<th style="width:64px"></th>':'')+(showStatus?'<th style="width:40px">📊</th><th style="width:90px">'+cmsFieldLabel_('Status')+'</th>':'')+cols.map(c=>'<th>'+cmsFieldLabel_(c.l)+'</th>').join('')+'<th></th>';
   const trs=rows.map(r=>{
     let prefix='';
     if(showThumb){
@@ -6799,8 +6860,8 @@ function renderList(section, rows){
     const nameVal=esc(r.name||r.title||r.id||'');
     // 楽観的挿入直後（GAS応答待ち）は行番号未確定なので操作ボタンを出さない
     const actions = r.__syncing
-      ? '<td class="actions"><span style="font-family:var(--font-mono);font-size:.7rem;color:var(--text3)">⏳ syncing...</span></td>'
-      : '<td class="actions"><button class="btn btn-sm btn-blue" onclick="editRow(\''+section+'\','+r._row+')">Edit</button><button class="btn btn-sm btn-accent" onclick="confirmDelete(\''+section+'\','+r._row+',\''+nameVal.replace(/'/g,"\\'")+'\')">Delete</button></td>';
+      ? '<td class="actions"><span style="font-family:var(--font-mono);font-size:.7rem;color:var(--text3)">⏳ 同期中…</span></td>'
+      : '<td class="actions"><button class="btn btn-sm btn-blue" onclick="editRow(\''+section+'\','+r._row+')">'+cmsButtonLabel_('編集','Edit')+'</button><button class="btn btn-sm btn-accent" onclick="confirmDelete(\''+section+'\','+r._row+',\''+nameVal.replace(/'/g,"\\'")+'\')">'+cmsButtonLabel_('削除','Delete')+'</button></td>';
     return '<tr'+(r.__syncing?' style="opacity:.55"':'')+'>'+prefix+tds+actions+'</tr>';
   }).join('');
   c.innerHTML='<table class="data-table"><thead><tr>'+ths+'</tr></thead><tbody>'+trs+'</tbody></table>';
@@ -7212,7 +7273,7 @@ function setEditSaveChecking_(section,checking){
   if(!banner) return;
   const buttons=typeof banner.querySelectorAll==='function' ? banner.querySelectorAll('button') : [];
   buttons.forEach(button=>{
-    if(!button.matches('.btn-preview') && !button.textContent.includes('Cancel')) button.disabled=checking;
+    if(!button.matches('.btn-preview') && !button.matches('.btn-edit-cancel') && !String(button.getAttribute?.('onclick')||'').includes('cancelEdit(')) button.disabled=checking;
   });
   let status=typeof banner.querySelector==='function' ? banner.querySelector('.edit-checking-status') : null;
   if(checking){
@@ -9370,7 +9431,7 @@ function showTitleCandidates(candidates){
   });
   const close = document.createElement('button');
   close.className = 'btn btn-sm';
-  close.textContent = 'Cancel';
+  close.innerHTML = cmsButtonLabel_('閉じる','Cancel');
   close.style.cssText = 'margin-top:8px';
   close.onclick = () => modal.remove();
   inner.appendChild(close);
@@ -10053,8 +10114,8 @@ function publishDataJs(opts){
   if (warn && !confirm(warn)) return;
   if (!confirm('data.js をビルドして GitHub に直接 push します。\n（数分後に LP 本番に反映）\n\n続行しますか?')) return;
   const btn = document.getElementById('btn-publish-now');
-  if (btn) { btn.disabled = true; btn.dataset.originalText = btn.innerHTML; btn.innerHTML = 'Building...'; }
-  toast('Building data.js...','info');
+  if (btn) { btn.disabled = true; btn.dataset.originalText = btn.innerHTML; btn.innerHTML = '<span class="lbl-ja">作成中…</span><span class="lbl-en">Building</span>'; }
+  toast('data.js を作成中…','info');
   /* EDITIONS も取る。data.js には入らないが、**ID が重複していると
      公開処理が必ず失敗する**ため、押す前に見る必要がある（§9-66）。
      取れなかった場合は d.EDITIONS が未定義になり、重複検査は黙って飛ばす。 */
@@ -10067,7 +10128,7 @@ function publishDataJs(opts){
     if(!sane.ok) throw new Error(sane.message);
     const content = buildFullDataJs(d);
     const hubContent = buildHubDataJs(d);
-    if (btn) btn.innerHTML = 'Checking...';
+    if (btn) btn.innerHTML = '<span class="lbl-ja">確認中…</span><span class="lbl-en">Checking</span>';
     return fetchPublishedDataJs().then((live) => {
       /* 中身が同じなら送らない。送っても空コミットになるだけで、
          「成功したのに何も変わらない」という最も分かりにくい結果になる。 */
@@ -10081,8 +10142,8 @@ function publishDataJs(opts){
         throw new Error('Publishをキャンセルしました');
       }
       try { localStorage.setItem('tj_publish_counts', JSON.stringify(sane.counts)); } catch(_){}
-      if (btn) btn.innerHTML = 'Pushing to GitHub...';
-      toast('Pushing to GitHub...','info');
+      if (btn) btn.innerHTML = '<span class="lbl-ja">公開中…</span><span class="lbl-en">Pushing</span>';
+      toast('GitHubへ公開中…','info');
       return gasPostJson_({
       action: 'publish_data_js',
         content: content,

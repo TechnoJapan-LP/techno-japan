@@ -33,6 +33,7 @@ input,select,textarea,button{font-family:var(--font-body);font-size:.9rem;color:
 .main-header p{color:var(--text2);margin-top:6px;font-size:.85rem}
 .tab-bar{display:flex;gap:0;margin-bottom:24px;border-bottom:1px solid var(--border)}
 .tab-bar button{padding:10px 24px;background:none;border:none;border-bottom:2px solid transparent;cursor:pointer;font-family:var(--font-mono);font-size:.75rem;letter-spacing:1px;text-transform:uppercase;color:var(--text3);transition:.2s}
+.tab-bar button .lbl-en{font-size:.72em}
 .tab-bar button:hover{color:var(--text2)}
 .tab-bar button.active{color:var(--text);border-bottom-color:var(--accent)}
 .tab-content{display:none}
@@ -55,6 +56,14 @@ input,select,textarea,button{font-family:var(--font-body);font-size:.9rem;color:
 .chip:hover{border-color:var(--text2)}
 .chip.selected{background:var(--accent);border-color:var(--accent);color:#fff}
 .btn{padding:8px 16px;border:1px solid var(--border);border-radius:var(--radius);background:var(--bg3);cursor:pointer;font-family:var(--font-mono);font-size:.7rem;letter-spacing:1px;text-transform:uppercase;transition:.2s;white-space:nowrap}
+.lbl-ja,.lbl-en{display:block;line-height:1.2}
+.lbl-en{font-size:.68em;font-weight:400;letter-spacing:.04em;color:var(--text3);text-transform:none;margin-top:2px}
+.btn .lbl-en{color:currentColor;opacity:.62}
+.btn-sm .lbl-en{font-size:.64em}
+.btn .lbl-ja,.btn .lbl-en{white-space:normal}
+.sidebar .btn{display:flex;align-items:center;gap:6px;min-height:30px;height:30px;overflow:hidden;white-space:nowrap;word-spacing:normal}
+.sidebar .btn .lbl-ja{display:inline;flex:0 0 auto}
+.sidebar .btn .lbl-en{display:inline;min-width:0;margin-top:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .btn:hover{border-color:var(--text2);background:var(--bg4)}
 .btn-accent{background:var(--accent);border-color:var(--accent);color:#fff}
 .btn-accent:hover{background:var(--accent2);border-color:var(--accent2)}
@@ -117,6 +126,7 @@ input,select,textarea,button{font-family:var(--font-body);font-size:.9rem;color:
 .gradient-swatch{width:40px;height:26px;border-radius:4px;cursor:pointer;border:2px solid transparent;transition:.2s}
 .gradient-swatch:hover,.gradient-swatch.selected{border-color:var(--text)}
 .output-panel{margin-top:32px;max-width:1200px;background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;display:none}
+.output-panel,button[onclick^="submitVenue"],button[onclick^="submitFestival"],button[onclick^="submitArtist"],button[onclick^="submitEvent"]{display:none!important}
 .output-panel.show{display:block}
 .output-header{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--border)}
 .output-header span{font-family:var(--font-mono);font-size:.75rem;letter-spacing:1px;color:var(--text2)}
@@ -312,7 +322,7 @@ label .req-star{color:var(--accent);margin-left:4px}
   .sidebar{width:60px;overflow-x:hidden}
   .sidebar-logo,.sidebar nav button span,.sidebar-footer{display:none}
   .sidebar nav button{justify-content:center;padding:12px}
-  .sidebar .btn{white-space:nowrap;overflow:hidden;text-overflow:clip;padding-left:12px;padding-right:0;text-align:left;text-indent:0;word-spacing:80px;font-size:14px !important}
+  .sidebar .btn{white-space:nowrap;overflow:hidden;text-overflow:clip;padding-left:12px;padding-right:0;text-align:left;text-indent:0;word-spacing:normal;font-size:14px !important}
   #image-sync-status,#trash-count{display:none !important}
   #recent-items{overflow-x:hidden}
   .main{margin-left:60px;padding:20px 16px 80px}

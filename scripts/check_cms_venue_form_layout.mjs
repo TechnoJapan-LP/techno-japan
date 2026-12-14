@@ -58,8 +58,9 @@ for(const [a,b,section] of [['v-address','v-address_en','venue-location'],['v-ac
 }
 
 const build=js.slice(js.indexOf('function buildPublishingSection(section){'),js.indexOf('function updateCharCount'));
+const labelHelpers=js.slice(js.indexOf('function cmsButtonLabel_'),js.indexOf('/* Static CMS controls'));
 const buildContext={PUB_PREFIXES:{venue:'v',festival:'f',artist:'a',event:'e',article:'ar'}};
-vm.runInNewContext(`${build}\n;globalThis.__venueMarkup=buildPublishingSection('venue');`,buildContext);
+vm.runInNewContext(`${labelHelpers}\n${build}\n;globalThis.__venueMarkup=buildPublishingSection('venue');`,buildContext);
 const venueMarkup=buildContext.__venueMarkup;
 const dynamicIds=[...venueMarkup.matchAll(/<(?:input|select|textarea)\b[^>]*\bid="([^"]+)"/g)].map(m=>m[1]);
 const expectedDynamic=['v-nameEn','v-descEn','v-metaDescription_en','v-status','v-featuredFlag','v-ogImage','v-metaDescription','v-tags-input','v-tags','v-editorNotes'];

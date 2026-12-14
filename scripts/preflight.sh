@@ -187,6 +187,7 @@ run "WRITER応募フォーム"                node scripts/check_writer_form.mjs
 
 echo
 echo "▸ CMS"
+run "CMSボタン・一覧ラベルとレスポンシブ表示" node scripts/check_cms_labels.mjs
 run "開催回（EDITIONS）"                node scripts/check_cms_editions.mjs
 run "FESTIVALS name_ja の保持と生成"     node scripts/check_cms_name_ja.mjs
 run "VENUES追加8列の保持と生成"          node scripts/check_cms_venue_access.mjs
