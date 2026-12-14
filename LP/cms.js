@@ -361,6 +361,7 @@ function cmsLabelizeStatic_(){
    INIT
    ============================================================== */
 document.addEventListener('DOMContentLoaded', async () => {
+  initCmsMobileMenu_();
   cmsLabelizeStatic_();
   await checkAuth();
   initCmsEditorName();
@@ -900,6 +901,46 @@ function switchSection(name, btn) {
   document.getElementById('sec-' + name).classList.add('active');
   document.querySelectorAll('.sidebar nav button').forEach(b => b.classList.remove('active'));
   if (btn) btn.classList.add('active');
+  setCmsMobileTitle_(btn || document.querySelector('.sidebar nav button.active'));
+}
+
+function setCmsMobileTitle_(btn) {
+  const title = document.getElementById('cms-mobile-title');
+  const label = btn?.querySelector('.lbl-ja');
+  if (title && label) title.textContent = label.textContent.trim();
+}
+
+function setCmsMenuOpen_(open, {restoreFocus = false} = {}) {
+  const body = document.body;
+  const toggle = document.querySelector('.cms-menu-toggle');
+  const backdrop = document.querySelector('.cms-menu-backdrop');
+  const wasOpen = body.classList.contains('cms-menu-open');
+  body.classList.toggle('cms-menu-open', open);
+  if (toggle) toggle.setAttribute('aria-expanded', String(open));
+  if (backdrop) backdrop.hidden = !open;
+  if (open) {
+    document.querySelector('.sidebar nav button.active')?.focus({preventScroll:true});
+  } else if (wasOpen && restoreFocus) {
+    toggle?.focus();
+  }
+}
+
+function initCmsMobileMenu_() {
+  const toggle = document.querySelector('.cms-menu-toggle');
+  const sidebar = document.getElementById('cms-sidebar');
+  const backdrop = document.querySelector('.cms-menu-backdrop');
+  const media = window.matchMedia('(max-width:768px)');
+  if (!toggle || !sidebar || !backdrop) return;
+  toggle.addEventListener('click', () => setCmsMenuOpen_(!document.body.classList.contains('cms-menu-open')));
+  backdrop.addEventListener('click', () => setCmsMenuOpen_(false));
+  sidebar.addEventListener('click', e => {
+    if (media.matches && e.target.closest('button,a')) setCmsMenuOpen_(false);
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && document.body.classList.contains('cms-menu-open')) setCmsMenuOpen_(false, {restoreFocus:true});
+  });
+  media.addEventListener?.('change', e => { if (!e.matches) setCmsMenuOpen_(false); });
+  setCmsMobileTitle_(sidebar.querySelector('nav button.active'));
 }
 function switchTab(section, tab, opts) {
   const parent = document.getElementById('sec-' + section);

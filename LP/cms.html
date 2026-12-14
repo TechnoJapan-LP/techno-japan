@@ -48,7 +48,7 @@ if (window.self === window.top) {
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@200;300;400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/vendor/leaflet-1.9.4/leaflet.css?v=2">
 <script src="/vendor/leaflet-1.9.4/leaflet.js?v=2"></script>
-<link rel="stylesheet" href="cms.css?v=75">
+<link rel="stylesheet" href="cms.css?v=76">
 <link rel="stylesheet" href="/vendor/quill-1.3.7/quill.snow.css?v=1">
 <script src="/vendor/quill-1.3.7/quill.min.js?v=2"></script>
 <style>
@@ -69,7 +69,7 @@ if (window.self === window.top) {
   <div class="pv" id="preview-content"></div>
 </div>
 
-<aside class="sidebar">
+<aside class="sidebar" id="cms-sidebar">
   <div class="sidebar-logo">TECHNO JAPAN<span>CMS Admin</span></div>
   <nav>
     <button class="active" onclick="switchSection('festival',this)"><span class="icon">&#9670;</span><span class="lbl-ja">フェス</span><span class="lbl-en">Festival</span></button>
@@ -100,7 +100,13 @@ if (window.self === window.top) {
   <div class="sidebar-footer">v1.5</div>
 </aside>
 
+<div class="cms-menu-backdrop" hidden></div>
+
 <div class="main">
+<div class="cms-mobile-bar">
+  <button type="button" class="cms-menu-toggle" aria-controls="cms-sidebar" aria-expanded="false">☰ <span class="lbl-ja">メニュー</span><span class="lbl-en">Menu</span></button>
+  <span class="cms-mobile-title" id="cms-mobile-title">フェス</span>
+</div>
 
 <!-- ==================== VENUE ==================== -->
 <div id="sec-venue" class="section">
@@ -702,6 +708,6 @@ if (window.self === window.top) {
 </div>
 
 <script type="module" src="article-shortcodes.js?v=12"></script>
-<script src="cms.js?v=263" defer></script>
+<script src="cms.js?v=264" defer></script>
 </body>
 </html>

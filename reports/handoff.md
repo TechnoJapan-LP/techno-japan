@@ -3,6 +3,37 @@
 セッション間の短期的な引き継ぎ専用ログです。
 長い背景説明・事故の経緯・設計判断は [AUDIT_TECHNO_JAPAN.md](../AUDIT_TECHNO_JAPAN.md) に記録し、ここからリンクしてください。
 
+## 2026-12-15 / Codex / CMSスマホ引き出し式メニュー（未コミット）
+
+### 実施
+- LP/cms.html に cms-mobile-bar、cms-mobile-title、cms-menu-backdrop を追加し、sidebarへ cms-sidebar を付与。
+- LP/cms.css の768px以下だけを変更し、sidebarを幅最大300pxの左引き出し式に変更。ロゴ・日英ラベル・下段ボタン・編集者名をモバイルでも表示し、mainの余白、編集帯、一覧横スクロールを調整。
+- LP/cms.js に setCmsMenuOpen_ / initCmsMobileMenu_ / セクション名更新を追加。トグル、暗幕、Escape、メニュー内クリック委譲、769px以上へ戻った時のクローズ、現在ボタンへのフォーカスを実装。
+- scripts/check_cms_mobile_menu.mjs を追加し、scripts/preflight.sh に登録。
+- LP/cms.html の cms.css?v=75→76、cms.js?v=263→264。
+
+### コミット
+- 未コミット（ユーザー指示によりgit操作・pushなし）。
+
+### 検証
+- 成功: node --check LP/cms.js、node --check scripts/check_cms_mobile_menu.mjs、git diff --check。
+- bash scripts/preflight.sh: 完走、成功83 / 失敗34。詳細ページ生成2件は外部画像取得失敗による240秒timeout。ブラウザ系はsandboxのlocalhost bind EPERMで失敗（専用 CMSモバイル引き出しメニュー も同じ）。?v検査は成功（137秒）。
+- 専用390px/1440px実ブラウザ操作、CMSの入力→プレビュー→閉じる→再表示→保存、Publish pipeline、本番データ書き込みは未確認。
+
+### 変更したパターン
+- 768px以下の固定sidebarを、transformと暗幕を使う引き出し式メニューへ変更。
+- モバイル上部バーとsection titleの同期、メニュー操作時のフォーカス復帰。
+- CMSアセットクエリをCSS/JSともに1段更新。
+
+### 未確認の類似パターン
+- 確認済み・0件（769px以上のCSSルールは変更していない）。ただし実ブラウザでのPC回帰・モバイル各操作はsandbox制約により未確認。
+
+### 次の担当への注意・判断待ち
+- cms.html は cms.css?v=76 / cms.js?v=264 を参照するため、CMS確認前に ?cb=<乱数> 付きで開き、Cmd+Shift+Rで強制リロードすること。
+- localhostを起動できる環境で node scripts/check_cms_mobile_menu.mjs と bash scripts/preflight.sh を再実行し、390px/1440pxの実測が通るまで公開しないこと。
+- 専用検査のChrome起動待機とページ準備待機を、100ms間隔・各最大15秒のポーリングへ変更（2026-12-15）。
+- CMS変更のため、実機確認後もPublish pipeline実行と実際のPublish Now・生成コミット確認が必要。
+
 ## 2026-12-12 / Codex / CMS 記事フォーム整理 第4弾（未コミット）
 
 ## 2026-12-13 / Codex / CMS 書き手・イベントフォーム整理（未コミット）
