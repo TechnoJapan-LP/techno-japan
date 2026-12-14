@@ -48,7 +48,7 @@ if (window.self === window.top) {
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@200;300;400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/vendor/leaflet-1.9.4/leaflet.css?v=2">
 <script src="/vendor/leaflet-1.9.4/leaflet.js?v=2"></script>
-<link rel="stylesheet" href="cms.css?v=76">
+<link rel="stylesheet" href="cms.css?v=77">
 <link rel="stylesheet" href="/vendor/quill-1.3.7/quill.snow.css?v=1">
 <script src="/vendor/quill-1.3.7/quill.min.js?v=2"></script>
 <style>
@@ -56,6 +56,24 @@ if (window.self === window.top) {
 </style>
 </head>
 <body>
+<div id="cms-login" class="cms-login-overlay" hidden>
+  <form class="cms-login-card" autocomplete="on">
+    <h1>TECHNO JAPAN <span>CMS</span></h1>
+    <p>メンバー登録がある場合は名前を入力してください。空欄なら共通パスワードです。</p>
+    <label>名前（任意）<input name="userName" type="text" maxlength="30" autocomplete="username"></label>
+    <label>パスワード<input name="password" type="password" autocomplete="current-password" autofocus></label>
+    <div class="cms-login-error" role="alert"></div>
+    <button class="btn btn-accent" type="submit">ログイン</button>
+  </form>
+</div>
+<div id="cms-members-panel" class="cms-members-overlay" hidden>
+  <div class="cms-members-card">
+    <div class="cms-members-heading"><h2>👥 メンバー <small>Members</small></h2><button type="button" class="cms-members-close">×</button></div>
+    <div class="cms-members-list"></div>
+    <form class="cms-member-add"><h3>＋ メンバーを追加</h3><input name="name" maxlength="30" placeholder="名前" required><select name="role"><option value="editor">編集者</option><option value="admin">管理者</option></select><input name="password" type="password" minlength="8" placeholder="初期パスワード（8文字以上）" required><input name="password2" type="password" minlength="8" placeholder="もう一度入力" required><button class="btn btn-accent" type="submit">追加</button></form>
+    <div class="cms-members-message" role="alert"></div>
+  </div>
+</div>
 
 <!-- LIVE PREVIEW OVERLAY -->
 <div class="preview-overlay" id="preview-overlay">
@@ -78,6 +96,7 @@ if (window.self === window.top) {
     <button onclick="switchSection('event',this)"><span class="icon">&#9724;</span><span class="lbl-ja">イベント</span><span class="lbl-en">Event</span></button>
     <button onclick="switchSection('article',this)"><span class="icon">&#9998;</span><span class="lbl-ja">記事</span><span class="lbl-en">Article</span></button>
     <button onclick="switchSection('author',this)"><span class="icon">&#9787;</span><span class="lbl-ja">書き手</span><span class="lbl-en">Author</span></button>
+    <button id="btn-cms-members" hidden><span class="icon">👥</span><span class="lbl-ja">メンバー</span><span class="lbl-en">Members</span></button>
   </nav>
   <div id="recent-items" style="padding:0 4px;border-top:1px solid var(--border);max-height:240px;overflow-y:auto"></div>
   <div style="padding:12px;display:flex;flex-direction:column;gap:6px">
@@ -708,6 +727,6 @@ if (window.self === window.top) {
 </div>
 
 <script type="module" src="article-shortcodes.js?v=12"></script>
-<script src="cms.js?v=265" defer></script>
+<script src="cms.js?v=266" defer></script>
 </body>
 </html>

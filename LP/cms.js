@@ -26,10 +26,10 @@ window.setupPassword = async (pw) => {
 };
 
 // パスワードハッシュを GAS の login に送り、成功なら {token, expires} を得る
-async function requestToken_(pw){
+async function requestToken_(pw, userName=''){
   try {
     const hash = await sha256(pw);
-    const res = await fetch(GAS_URL, { method:'POST', body: JSON.stringify({ action:'login', passHash: hash }) }).then(r=>r.json());
+    const res = await fetch(GAS_URL, { method:'POST', body: JSON.stringify({ action:'login', passHash: hash, userName: String(userName||'').trim() }) }).then(r=>r.json());
     return (res && res.status === 'ok' && res.token) ? res : null;
   } catch(e){ return null; }
 }
@@ -37,25 +37,43 @@ async function requestToken_(pw){
 async function checkAuth(){
   const token = localStorage.getItem('cms_token');
   const exp = +(localStorage.getItem('cms_token_exp') || 0);
-  if(token && exp > Date.now()){ AUTH_TOKEN = token; return true; }  // 期限内トークンあり
+  if(token && exp > Date.now()){ AUTH_TOKEN = token; initCmsEditorName(); return true; }  // 期限内トークンあり
   localStorage.removeItem('cms_token'); localStorage.removeItem('cms_token_exp');
-  for(let i = 0; i < 3; i++){
-    const pw = prompt(i===0 ? 'CMS Password:' : 'Wrong password. Try again:');
-    if(pw === null) break;
-    const r = await requestToken_(pw);
-    if(r){
-      localStorage.setItem('cms_token', r.token);
-      localStorage.setItem('cms_token_exp', String(r.expires || 0));
-      AUTH_TOKEN = r.token;
-      return true;
-    }
+  const panel=document.getElementById('cms-login');
+  /* VM回帰検査や古い埋め込みページにはパネルがないため、そこだけ旧式入力へ
+     フォールバックする。通常の cms.html では必ず上のフォームを使う。 */
+  if(!panel || typeof panel.querySelector!=='function'){
+    const r=await requestToken_('','');
+    if(r){ localStorage.setItem('cms_token',r.token); localStorage.setItem('cms_token_exp',String(r.expires||0)); localStorage.setItem('cms_user',JSON.stringify(r.user||null)); AUTH_TOKEN=r.token; return true; }
+    throw new Error('auth-failed');
   }
+  panel.hidden=false;
+  const nameInput=panel.querySelector('[name="userName"]'), pwInput=panel.querySelector('[name="password"]'), form=panel.querySelector('form'), error=panel.querySelector('.cms-login-error');
+  try { nameInput.value=localStorage.getItem('tj_cms_login_name')||''; } catch(e) {}
+  let attempts=0;
+  const result=await new Promise(resolve=>{
+    const submit=async()=>{
+      const pw=pwInput.value, name=String(nameInput.value||'').trim();
+      if(!pw){ error.textContent='パスワードを入力してください'; return; }
+      form.querySelector('button[type="submit"]').disabled=true; error.textContent='';
+      const r=await requestToken_(pw,name); form.querySelector('button[type="submit"]').disabled=false;
+      if(r){
+        try { if(name) localStorage.setItem('tj_cms_login_name',name); else localStorage.removeItem('tj_cms_login_name'); localStorage.setItem('cms_user',JSON.stringify(r.user||null)); } catch(e) {}
+        resolve(r); return;
+      }
+      attempts++; error.textContent=attempts>=3?'🔒 Access denied':'ログインできませんでした。もう一度お試しください';
+      if(attempts>=3){ form.querySelector('button[type="submit"]').disabled=true; resolve(null); }
+    };
+    form.onsubmit=e=>{e.preventDefault();submit();};
+  });
+  panel.hidden=true;
+  if(result){ localStorage.setItem('cms_token',result.token); localStorage.setItem('cms_token_exp',String(result.expires||0)); AUTH_TOKEN=result.token; return true; }
   document.body.innerHTML = '<div style="padding:40px;color:#fff;font-family:monospace;background:#0a0a0a;height:100vh;display:flex;align-items:center;justify-content:center"><div><h1 style="margin:0 0 16px">🔒 Access denied</h1><p style="opacity:.6">Refresh the page to try again.</p></div></div>';
   document.body.style.background = '#0a0a0a';
   throw new Error('auth-failed');
 }
 
-window.cmsLogout = () => { localStorage.removeItem('cms_token'); localStorage.removeItem('cms_token_exp'); localStorage.removeItem('cms_auth'); location.reload(); };
+window.cmsLogout = () => { localStorage.removeItem('cms_token'); localStorage.removeItem('cms_token_exp'); localStorage.removeItem('cms_auth'); localStorage.removeItem('cms_user'); location.reload(); };
 
 /* GAS への通信にセッショントークンを差し込み、期限切れなら1回だけ回復する。
 
@@ -274,10 +292,11 @@ function initCmsEditorName(){
   const host=document.getElementById('cms-editor-name');
   if(!host) return;
   const render=()=>{
-    const name=cmsEditorName();
+    const member=cmsCurrentUser_(), name=member&&!member.shared?member.name:cmsEditorName();
     host.innerHTML='';
     const label=document.createElement('span');
     label.textContent='編集者: '+(name||'未設定');
+    if(member&&!member.shared){ host.append(label); return; }
     const button=document.createElement('button');
     button.type='button'; button.className='cms-editor-name-edit'; button.textContent=name?'変更':'編集者名を設定';
     button.onclick=()=>{
@@ -295,6 +314,40 @@ function initCmsEditorName(){
     host.append(label,button);
   };
   render();
+}
+
+function cmsCurrentUser_(){ try { return JSON.parse(localStorage.getItem('cms_user')||'null'); } catch(e) { return null; } }
+async function cmsUsersRequest_(action, extra={}){ return gasPostJson_({action,...extra}); }
+function initCmsMembers_(){
+  const user=cmsCurrentUser_(), button=document.getElementById('btn-cms-members');
+  if(!button) return;
+  const admin=!user || user.role==='admin';
+  button.hidden=!admin;
+  if(admin) button.onclick=()=>openCmsMembers_();
+}
+function openCmsMembers_(){
+  const panel=document.getElementById('cms-members-panel'); if(!panel) return;
+  panel.hidden=false; const list=panel.querySelector('.cms-members-list'), message=panel.querySelector('.cms-members-message');
+  const showMessage=t=>{message.textContent=t||'';};
+  const render=users=>{
+    list.replaceChildren();
+    (users||[]).forEach(u=>{
+      const row=document.createElement('div'); row.className='cms-member-row';
+      const info=document.createElement('div'); const name=document.createElement('strong'); name.textContent=u.name; const meta=document.createElement('small'); meta.textContent=(u.role==='admin'?'管理者':'編集者')+' / '+(u.disabled?'無効':'有効')+' / '+(u.updatedAt||'更新日時なし'); info.append(name,meta);
+      const actions=document.createElement('div');
+      const password=document.createElement('button'); password.className='btn btn-sm'; password.textContent='パスワード再設定'; password.onclick=()=>cmsMemberPassword_(u,render,showMessage);
+      const toggle=document.createElement('button'); toggle.className='btn btn-sm'; toggle.textContent=u.disabled?'有効に戻す':'無効にする'; toggle.onclick=async()=>{const r=await cmsUsersRequest_('cms_users_disable',{id:u.id,disabled:!u.disabled}); if(r.status==='ok') render(r.users); else showMessage(r.message||'サーバー側の更新がまだです（GAS の貼り替えと再デプロイが必要）');};
+      const role=document.createElement('button'); role.className='btn btn-sm'; role.textContent='権限変更'; role.onclick=async()=>{const r=await cmsUsersRequest_('cms_users_save',{id:u.id,name:u.name,role:u.role==='admin'?'editor':'admin'}); if(r.status==='ok') render(r.users); else showMessage(r.message||'サーバー側の更新がまだです（GAS の貼り替えと再デプロイが必要）');};
+      actions.append(password,toggle,role); row.append(info,actions); list.append(row);
+    });
+  };
+  panel.querySelector('.cms-members-close').onclick=()=>{panel.hidden=true;};
+  panel.querySelector('form').onsubmit=async e=>{e.preventDefault(); const f=e.currentTarget, name=f.elements.name.value.trim(), pw=f.elements.password.value, pw2=f.elements.password2.value; if(pw.length<8||pw!==pw2){showMessage('パスワードは8文字以上で、2回とも同じにしてください');return;} const r=await cmsUsersRequest_('cms_users_save',{name,role:f.elements.role.value,passHash:await sha256(pw)}); if(r.status==='ok'){f.reset();render(r.users);showMessage('保存しました');}else showMessage(r.message||'サーバー側の更新がまだです（GAS の貼り替えと再デプロイが必要）');};
+  const load=async()=>{const r=await cmsUsersRequest_('cms_users_list'); if(r.status==='ok') render(r.users); else showMessage(r.message||'サーバー側の更新がまだです（GAS の貼り替えと再デプロイが必要）');};
+  load();
+}
+async function cmsMemberPassword_(user,render,showMessage){
+  const pw=window.prompt(user.name+' さんの新しいパスワード（8文字以上）'); if(pw===null)return; const pw2=window.prompt('もう一度入力してください'); if(pw.length<8||pw!==pw2){showMessage('パスワードは8文字以上で、2回とも同じにしてください');return;} const r=await cmsUsersRequest_('cms_users_save',{id:user.id,name:user.name,role:user.role,passHash:await sha256(pw)}); if(r.status==='ok') render(r.users); else showMessage(r.message||'サーバー側の更新がまだです（GAS の貼り替えと再デプロイが必要）');
 }
 
 function cmsButtonLabel_(ja, en){
@@ -365,6 +418,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   cmsLabelizeStatic_();
   await checkAuth();
   initCmsEditorName();
+  initCmsMembers_();
   initGenreChips('v-genre');
   initFeatureChips('v-features');
   initGenreChips('f-genre');
@@ -7365,7 +7419,7 @@ function renderEditConflict_(section,state,payload,latest,theirs,mine,overlap,ct
   const overwrite=document.createElement('button'); overwrite.className='btn btn-sm btn-yellow'; overwrite.textContent='自分の内容で上書き保存';
   overwrite.onclick=()=>{
     if(!confirmBox.textContent){confirmBox.textContent='次の項目は相手の変更が消えます: '+overlap.concat(theirs.filter(k=>!overlapSet.has(String(k).toLowerCase()))).map(k=>editFieldLabel_(section,k)).join('、');}
-    else commit(payload);
+    else { payload.__force=true; commit(payload); }
   };
   const reload=document.createElement('button'); reload.className='btn btn-sm'; reload.textContent='保存をやめて最新を読み込む';
   reload.onclick=()=>{saveEditConflictBackup_(section,state,payload); listCache[section]=(listCache[section]||[]).map(row=>String(row._row)===String(latest._row)?latest:row); writeSheetCache(section,listCache[section]); close(); toast('入力内容を控えました','info'); editRow(section,latest._row);};
@@ -7383,6 +7437,8 @@ async function checkEditConflict(section,state,payload,ctx){
     aiFail('保存を停止しました','この項目の行の位置が変わりました（ほかの人が行を追加・削除した可能性があります）。入力内容は控えておきました。再読み込みしてから開き直してください。');
     return false;
   }
+  payload.__expect={idField:identityField,idValue:latest[identityField],lastEditedAt:latest.lastEditedAt??''};
+  ctx.latest=latest;
   if(isOwnRecentEditSave_(section,state,latest)){ commitEdit(section,payload,ctx); return true; }
   const theirs=diffEditRows(state,latest);
   if(!theirs.length){ commitEdit(section,payload,ctx); return true; }
@@ -7767,7 +7823,7 @@ function saveEdit(section){
     if(editionErrors.length) return toast(editionErrors[0], 'error');
   }
 
-  const ctx={autoEditionYear,unregisteredArtists,editionsForSync,rowNum:state._row};
+  const ctx={autoEditionYear,unregisteredArtists,editionsForSync,rowNum:state._row,state};
   setEditSaveChecking_(section,true);
   return checkEditConflict(section,state,payload,ctx).catch(error=>{
     setEditSaveChecking_(section,false);
@@ -7790,9 +7846,18 @@ function commitEdit(section,payload,ctx){
 
   gasPostJson_(payload)
     .then(d=>{
+      if(d && d.status==='conflict'){
+        saveEditConflictBackup_(section,ctx.state||{},payload);
+        aiFail('保存されませんでした', d.reason==='row_moved'
+          ? '行の位置が変わりました。入力内容は控えてあります。一覧を再読み込みしてから開き直してください'
+          : '数秒前に '+String(d.current?.lastEditedBy||'別の編集者')+' さんが保存していました。入力内容は控えてあります。一覧を再読み込みしてから開き直してください');
+        invalidateSheetCache(section); loadList(section,{force:true});
+        return;
+      }
       if(d.status==='ok'||d.success){
         try {
-          rememberEditSave_(section,payload);
+          const savedPayload = d.lastEditedAt===undefined ? payload : {...payload,lastEditedAt:d.lastEditedAt};
+          rememberEditSave_(section,savedPayload);
           toast('Updated ✓','success');
           if(autoEditionYear) toast(autoEditionYear+'年の開催回を自動で作成しました','success');
           if(section==='festival'){
@@ -7829,6 +7894,7 @@ function applyOptimisticUpdate(section, rowNum, payload){
   const idx = rows.findIndex(r => r._row === rowNum);
   if(idx < 0) return;
   const {action, sheet, row, ...fields} = payload;
+  Object.keys(fields).forEach(key=>{ if(String(key).startsWith('__')) delete fields[key]; });
   rows[idx] = {...rows[idx], ...fields};
   writeSheetCache(section, rows);
 }

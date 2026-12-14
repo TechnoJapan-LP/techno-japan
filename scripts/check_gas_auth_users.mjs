@@ -1,0 +1,26 @@
+import fs from 'node:fs';
+import vm from 'node:vm';
+import assert from 'node:assert/strict';
+import crypto from 'node:crypto';
+
+const source=fs.readFileSync('scripts/gas-update/Auth.gs','utf8');
+const props=new Map([['CMS_PASSWORD_HASH','shared-hash']]);
+const users={}; const sessions={}; let updated=[]; let lockFail=false;
+const sheet={headers:['ID','LASTEDITEDAT','LASTEDITEDBY','NAME'], rows:[['x',new Date('2026-01-01T00:00:00.000Z'),'old','old']]};
+const values=()=>sheet.rows;
+const ctx={Date,JSON,String,Object,Array,Utilities:{DigestAlgorithm:{SHA_256:'sha256'},getUuid:()=>crypto.randomUUID(),computeDigest:(_,s)=>Array.from(crypto.createHash('sha256').update(String(s)).digest()),base64Encode:b=>Buffer.from(b).toString('base64')},PropertiesService:{getScriptProperties:()=>({getProperty:k=>props.get(k)||null,setProperty:(k,v)=>props.set(k,String(v))})},LockService:{getScriptLock:()=>({waitLock:ms=>{if(lockFail)throw new Error('lock')},releaseLock:()=>{}})},SpreadsheetApp:{getActiveSpreadsheet:()=>({getSheetByName:()=>({getLastColumn:()=>sheet.headers.length,getRange:(r,c,n,m)=>({getValues:()=>r===1?[sheet.headers]:[values()[r-2]]})})})},updateRow:d=>{updated.push({...d}); sheet.rows[d.row-2]=[d.id||d.ID||'x',d.lastEditedAt||new Date().toISOString(),d.lastEditedBy||'',d.name||'']; return {status:'ok'}},console};
+vm.createContext(ctx); vm.runInContext(source,ctx,{filename:'Auth.gs'});
+const login=ctx.cmsLogin_, action=ctx.cmsUsersAction_;
+assert.equal(login('shared-hash','').user.shared,true); const old=JSON.parse(props.get('CMS_SESSIONS')); old.old=Date.now()+100000; props.set('CMS_SESSIONS',JSON.stringify(old)); assert.equal(ctx.cmsSession_('old').shared,true);
+const admin=ctx.cmsSession_(login('shared-hash','').token); assert.equal(action({action:'cms_users_save',name:'Alice',role:'editor',passHash:'pw'}, {user:admin}).status,'ok');
+const list=action({action:'cms_users_list'},{user:admin}); assert.equal(list.users.length,1); assert.ok(!JSON.stringify(list).includes('salt')); assert.ok(!JSON.stringify(list).includes('hash'));
+const alice=login('pw','alice'); assert.equal(alice.status,'ok'); assert.equal(alice.user.role,'editor'); assert.equal(login('bad','ALICE').status,'error');
+const editor=ctx.cmsSession_(alice.token); assert.equal(action({action:'cms_users_list'},{user:editor}).message,'権限がありません');
+assert.equal(action({action:'cms_users_save',id:editor.uid,name:'Alice',role:'editor'},{user:editor}).status,'error');
+const payload={action:'update_row',sheet:'ARTISTS',row:2,id:'x',name:'new',__expect:{idField:'id',idValue:'x',lastEditedAt:'2026-01-01T00:00:00.000Z'}};
+assert.equal(ctx.cmsGuardedUpdateRow_(payload).status,'ok'); assert.equal(updated.length,1); assert.equal(payload.__expect,undefined);
+updated=[]; sheet.rows[0][1]=new Date('2026-01-02T00:00:00.000Z'); const conflict=ctx.cmsGuardedUpdateRow_({action:'update_row',sheet:'ARTISTS',row:2,id:'x',__expect:{idField:'id',idValue:'x',lastEditedAt:'2026-01-01T00:00:00.000Z'}}); assert.equal(conflict.status,'conflict'); assert.equal(updated.length,0);
+updated=[]; sheet.rows[0][1]=new Date('2026-12-13T06:46:34.126Z'); const datePayload={action:'update_row',sheet:'ARTISTS',row:2,id:'x',name:'date-ok',__expect:{idField:'id',idValue:'x',lastEditedAt:'2026-12-13T06:46:34.126Z'}}; assert.equal(ctx.cmsGuardedUpdateRow_(datePayload).status,'ok'); assert.equal(updated.length,1,'DateセルとISO（ミリ秒付き）は保存される');
+updated=[]; sheet.rows[0][1]=new Date('2026-12-13T06:46:34.126Z'); const msConflict=ctx.cmsGuardedUpdateRow_({action:'update_row',sheet:'ARTISTS',row:2,id:'x',__expect:{idField:'id',idValue:'x',lastEditedAt:'2026-12-13T06:46:34.127Z'}}); assert.equal(msConflict.status,'conflict','ミリ秒だけ違う値は競合'); assert.equal(updated.length,0);
+lockFail=true; assert.match(ctx.cmsGuardedUpdateRow_({action:'update_row'}).message,/混み合っています/);
+console.log('✅ GAS 認証・メンバー・サーバー側競合ガード');

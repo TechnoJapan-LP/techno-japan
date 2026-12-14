@@ -19582,3 +19582,46 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 ### 次の担当への注意・判断待ち
 - sandbox外で `node scripts/check_cms_edit_conflict_browser.mjs` を実行し、`saveTwice` と ownRecent 後の有効性を確認すること。
 - その後、ユーザー指示どおり省略なしの `bash scripts/preflight.sh` を実行すること。CMS変更のため `cms.html?cb=<乱数>` を Cmd+Shift+R で再読込し、記事A→記事Bの保存操作を実ブラウザで確認するまで公開済みとして扱わないこと。
+
+## 2026-12-15 / Codex: 人ごとのログイン＋サーバー側上書き防止（未コミット）
+
+### 実施
+- `scripts/gas-update/Auth.gs` を新規追加。共通パスワード互換、`CMS_USERS`、メンバー管理、無効化時のセッション破棄、本人名のサーバー上書き、LockService付き `cmsGuardedUpdateRow_` を実装。
+- `LP/cms.js` / `cms.html` / `cms.css` にログインパネル、メンバー管理パネル、メンバー名固定表示、`__expect` / `__force` payload、サーバー競合応答のバックアップ・再読込処理を追加。`?v` は `cms.js=265`、`cms.css=77`。
+- `scripts/check_gas_auth_users.mjs` と `scripts/check_cms_members_browser.mjs` を追加し、preflightへ登録。
+- `scripts/gas-update/README.md` に貼り替え・4か所のコード.gs変更・ロールバック手順を追加。
+
+### コミット
+- 未実施（ユーザー指示によりgit操作なし）。本番GASへの貼り替え・再デプロイ・本番書き込みも未実施。
+
+### 検証
+- `node --check LP/cms.js`、`node --check scripts/check_gas_auth_users.mjs`、`node --check scripts/check_cms_members_browser.mjs`、新規2検査、`check_cms_auth_retry.mjs`、`check_cms_edit_conflict.mjs` は成功。
+- `bash scripts/preflight.sh` は詳細ページ生成の外部画像取得timeout、localhost bind EPERM、既存のブラウザ検査環境制限で36件失敗。省略なしの実ブラウザ操作、CMSの入力→プレビュー→閉じる→再表示→保存、Publish pipeline、実際のPublish Nowは未実施。
+- GAS貼り替え前のため、実GASのログイン・メンバー追加・競合保存は未確認。
+
+### 変更したパターン
+- `prompt()`によるログインを全画面フォームへ変更し、名前を `tj_cms_login_name`、ユーザー情報を `cms_user` に保存。
+- 保存前の既存クライアント競合確認に、サーバー検証用 `__expect`（識別列・識別値・LASTEDITEDAT）を付加し、上書き選択時だけ `__force` を付加。
+- メンバー名・状態・エラーをDOMの `textContent` で描画。
+
+### 未確認の類似パターン
+- 確認済み・0件（ただし、1440px / 390pxの実ブラウザ操作は未確認）。
+- パスワード再設定ボタンのUI操作、無効化されたメンバーの次回通信での締め出し、Date型LASTEDITEDATの実シート比較は未確認。
+
+### 次の担当への注意・判断待ち
+- 先に `Auth.gs` を本番GASへ全文貼り替え、コード.gsの4か所を変更して新バージョンを再デプロイすること。完了までCMS側を公開しない。
+- CMS公開後は `cms.html?cb=<乱数>` をCmd+Shift+Rで開き、ログイン、管理者／編集者の表示差、メンバー追加、競合保存を実ブラウザで確認すること。
+- 本番GAS未貼り替え・本番未確認。
+
+### 2026-12-15 レビュー指摘4点の修正追記
+- `Auth.gs` の `sameDate` は Date／ISO双方を `comparable()` で文字列化してから `Date.parse` するよう修正。ミリ秒付きDateセル一致保存と、ミリ秒差分conflictの検査を追加。
+- `checkEditConflict` は `latest.lastEditedAt ?? ''` を使い、空セルでキャッシュの `state.lastEditedAt` に戻らないよう修正。
+- `applyOptimisticUpdate` は `__` 内部キーを `listCache` に取り込まないよう修正。
+- `commitEdit` はGAS応答の `lastEditedAt` がある場合、そのサーバー時刻で `rememberEditSave_` するよう修正。
+- `check_cms_members_browser.mjs` に上記2・3の静的確認項目を追加。
+- 関連検査・構文検査・`git diff --check` は成功。GAS貼り替え、本番、実ブラウザ操作は未確認。
+
+### 2026-12-15 実ブラウザ検査追加
+- `scripts/check_cms_members_real.mjs` を新規追加。既存 `checkAuth` は差し替えず、GAS URLだけを横取りする偽GASを `cms.js` の先頭へ注入し、ログイン、3回失敗、メンバー追加、XSS無害化、編集者固定表示、`__expect` 保存、競合時の `aiFail`／バックアップ、390px・dpr2の寸法をCDPで操作確認する。
+- `scripts/preflight.sh` のCMSブラウザ検査列へ登録。
+- `node --check scripts/check_cms_members_real.mjs` は成功。sandboxではlocalhost bind不可のため、実行結果は未確認（Claude環境で実行すること）。

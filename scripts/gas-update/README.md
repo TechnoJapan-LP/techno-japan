@@ -91,7 +91,6 @@ Consoleで [`snapshot.js`](snapshot.js) 全体を実行する。出力JSONを
 ```bash
 node scripts/check_gas_sync.mjs
 ```
-
 `live-snapshot.json`はGASの実物を確認した後に更新する。先に更新して「反映済み」と
 記録してはいけない。
 
@@ -115,3 +114,52 @@ GitHub Actionsのcronは間引かれることがあるため、予約公開の�
 7. 動作確認として関数 `dispatchScheduledPublishCheck` を1回「実行」し、エラーが出ないことを確認する。GitHubのActionsに「Scheduled publish check」が `workflow_dispatch` で増える。トリガーを止めるときは `removeScheduledPublishTrigger` を実行する。
 
 時間主導トリガーは保存済みの最新コードで動くため、ウェブアプリの再デプロイは不要。GitHubトークンは既存のScript Properties `GITHUB_ACTIONS_TOKEN` を使用し、コードへ貼り付けない。
+# 人ごとのログインと上書き防止（2026-12）
+
+本更新は、メンバーごとのログインと、数秒差の同時保存による上書き防止をまとめて追加します。本番GASには自動で反映されません。次の貼り替えは、管理者がApps Scriptで行ってください。
+
+1. Apps Scriptの「Techno Japan」を開きます。
+2. `Auth.gs` を開き、中身を全部消して、同じフォルダの [`Auth.gs`](Auth.gs) を全文貼り付けます。
+3. `コード.gs` で次の4か所を検索して置き換えます。
+
+   - 検索 `if (cmsValidateToken_(provided)) return { ok: true };`
+     ```js
+     var s = cmsSession_(provided); if (s) return { ok: true, user: s };
+     ```
+   - 検索 `cmsLogin_(data.passHash)`
+     ```js
+     cmsLogin_(data.passHash, data.userName)
+     ```
+   - 検索 `if (!auth.ok) return buildResponse({ status: 'error', message: '認証エラー: ' + auth.reason });`
+     この直後に追加します。
+     ```js
+     cmsApplyUser_(data, auth);
+     if (/^cms_(users_|whoami)/.test(String(data.action))) return buildResponse(cmsUsersAction_(data, auth));
+     ```
+   - 検索 `if (data.action === "update_row") return buildResponse(updateRow(data));`
+     ```js
+     if (data.action === "update_row") return buildResponse(cmsGuardedUpdateRow_(data));
+     ```
+
+4. 保存し、デプロイ → デプロイを管理 → 対象の鉛筆 → バージョン「新バージョン」→ デプロイを押します。
+5. 完了したらClaudeに伝えてください。CMS側の公開と動作確認を行います。
+
+`CMS_USERS` はログイン成功後、CMSの「👥 メンバー」から管理します。パスワードは平文で保存せず、メンバー名だけを他の管理者へ共有してください。共通パスワードでログインした場合は従来どおり管理者扱いです。
+
+## ロールバック
+
+Auth.gs とコード.gsを元に戻し、同じ手順で新しいバージョンをデプロイします。貼り替え前のAuth.gsは次の内容です。
+
+```js
+var CMS_SESSION_TTL_MS = 24 * 60 * 60 * 1000;
+var CMS_SESSIONS_KEY = 'CMS_SESSIONS';
+function cmsLogin_(passHash) {
+  try { var expected = PropertiesService.getScriptProperties().getProperty('CMS_PASSWORD_HASH'); if (!expected) return { status: 'error', message: 'CMS_PASSWORD_HASH not set' }; if (!passHash || passHash !== expected) return { status: 'error', message: 'invalid credentials' }; var token = Utilities.getUuid().replace(/-/g, '') + Utilities.getUuid().replace(/-/g, ''); var sessions = cmsPruneSessions_(cmsReadSessions_()); sessions[token] = Date.now() + CMS_SESSION_TTL_MS; cmsWriteSessions_(sessions); return { status: 'ok', token: token, expires: sessions[token] }; } catch (err) { return { status: 'error', message: err.toString() }; }
+}
+function cmsValidateToken_(token) { try { if (!token) return false; var sessions = cmsReadSessions_(); var exp = sessions[token]; return !!exp && exp > Date.now(); } catch (e) { return false; } }
+function cmsReadSessions_() { try { return JSON.parse(PropertiesService.getScriptProperties().getProperty(CMS_SESSIONS_KEY) || '{}'); } catch (e) { return {}; } }
+function cmsWriteSessions_(s) { PropertiesService.getScriptProperties().setProperty(CMS_SESSIONS_KEY, JSON.stringify(s)); }
+function cmsPruneSessions_(s) { var now = Date.now(), out = {}; for (var k in s) { if (s[k] > now) out[k] = s[k]; } return out; }
+function cmsRevokeAllSessions_() { cmsWriteSessions_({}); }
+```
+旧版Auth.gsの控えはここまでです。

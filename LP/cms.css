@@ -212,6 +212,11 @@ label .req-star{color:var(--accent);margin-left:4px}
 .cms-editor-name{padding:0 12px 12px;color:var(--text3);font: .62rem var(--font-mono);line-height:1.6}
 .cms-editor-name button{margin-left:6px;color:var(--text2);font:inherit;background:none;border:0;text-decoration:underline;cursor:pointer}
 .cms-editor-name-input{width:100%;box-sizing:border-box;margin:4px 0;padding:5px;background:var(--bg3);border:1px solid var(--border);color:var(--text);font:inherit}
+.cms-login-overlay,.cms-members-overlay{position:fixed;inset:0;z-index:2000;background:rgba(6,6,6,.96);display:flex;align-items:center;justify-content:center;padding:20px;box-sizing:border-box}
+.cms-login-overlay[hidden],.cms-members-overlay[hidden]{display:none}
+.cms-login-card,.cms-members-card{width:min(520px,100%);box-sizing:border-box;background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:24px;box-shadow:0 12px 50px rgba(0,0,0,.5)}
+.cms-login-card h1{font-family:var(--font-display);letter-spacing:2px;margin:0 0 8px}.cms-login-card h1 span,.cms-members-heading small{color:var(--accent);font: .65rem var(--font-mono);letter-spacing:1px}.cms-login-card p{color:var(--text2);font-size:.78rem;line-height:1.6;margin:0 0 18px}.cms-login-card label{display:block;color:var(--text2);font: .7rem var(--font-mono);margin:10px 0}.cms-login-card input,.cms-member-add input,.cms-member-add select{display:block;width:100%;box-sizing:border-box;margin-top:5px;padding:10px;background:var(--bg3);border:1px solid var(--border);color:var(--text);border-radius:var(--radius)}.cms-login-card button{width:100%;margin-top:12px}.cms-login-error,.cms-members-message{min-height:1.3em;color:var(--accent);font-size:.75rem;margin-top:8px}
+.cms-members-card{max-height:calc(100vh - 40px);overflow:auto}.cms-members-heading{display:flex;align-items:center;justify-content:space-between}.cms-members-heading h2{margin:0 0 16px;font-family:var(--font-mono);font-size:1rem}.cms-members-close{border:0;background:none;color:var(--text2);font-size:1.6rem;cursor:pointer}.cms-member-row{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--border)}.cms-member-row strong,.cms-member-row small{display:block}.cms-member-row small{color:var(--text3);font-size:.65rem;margin-top:4px}.cms-member-row>div:last-child{display:flex;flex-wrap:wrap;gap:5px;justify-content:flex-end}.cms-member-add{border-top:1px solid var(--border);margin-top:14px;padding-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:7px}.cms-member-add h3,.cms-member-add button{grid-column:1/-1}.cms-member-add h3{font-size:.8rem;margin:0 0 3px;color:var(--text2)}
 .cms-edit-conflict-panel{position:fixed;right:24px;bottom:24px;z-index:800;max-width:520px;width:calc(100% - 48px);padding:20px;background:var(--bg2);border:1px solid var(--yellow);border-radius:var(--radius);box-shadow:0 8px 32px rgba(0,0,0,.55);color:var(--text);font-size:.82rem;line-height:1.5}
 .cms-edit-conflict-panel h3{margin:0 0 8px;color:var(--yellow);font-size:1rem}
 .cms-edit-conflict-panel p{margin:0 0 8px;color:var(--text2)}
@@ -333,6 +338,7 @@ label .req-star{color:var(--accent);margin-left:4px}
   .data-list{overflow-x:auto}
   .edit-banner.show{top:52px}
   .form-grid{grid-template-columns:minmax(0,1fr)}
+  .cms-member-row{display:block}.cms-member-row>div:last-child{justify-content:flex-start;margin-top:8px}.cms-member-add{grid-template-columns:1fr}
 }
 /* ---------- Article rich-text editor (Quill) ---------- */
 /* 中身（タブ / Quillツールバー / エディタ / 画像ツールバー）を必ず含める。

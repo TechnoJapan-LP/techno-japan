@@ -173,6 +173,9 @@ run "CMSフェス・会場本番表示プレビュー" node scripts/check_cms_de
 run "記事フォームの状態保持"            python3 scripts/check_cms_article_state.py
 run "CMS同時編集の上書き防止"            node scripts/check_cms_edit_conflict.mjs
 run "CMS同時編集の実ブラウザprobe"        node scripts/check_cms_edit_conflict_browser.mjs
+run "CMSメンバーの実ブラウザ操作"          node scripts/check_cms_members_real.mjs
+run "GAS認証・メンバー・上書き防止"        node scripts/check_gas_auth_users.mjs
+run "CMSメンバーUI・ログインprobe"         node scripts/check_cms_members_browser.mjs
 
 echo
 echo "▸ GAS"
