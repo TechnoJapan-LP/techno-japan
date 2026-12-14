@@ -19432,3 +19432,34 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 ### 次の担当への注意・判断待ち
 - headless Chrome で `node scripts/check_cms_labels.mjs` を実行し、1440px / 390px の probe 結果を確認すること。
 - その後 `bash scripts/preflight.sh` を実行する場合も、ユーザー指示どおり push・本番書き込みは行わないこと。
+
+## 2026-12-14 Claude: CMS 日英ラベル統一 —— 本番公開と確認
+
+### 実施
+- CMS のサイドバー・タブ・一覧・編集中の帯・保存ボタンを「日本語＋小さく英語」（`cmsButtonLabel_` / `.lbl-ja` `.lbl-en`）に統一し、Generate Code と output-panel を非表示にして本番公開した。
+- 新人向けの使い方ページ（claude.ai アーティファクト T29jSTQf2H9Yti69mrCe2D、非公開・共有はユーザー判断）を新表記の画面写真で作成。`docs/CMS_GUIDE.md` も新表記に更新済み。
+
+### コミット
+- 9fc1df925 feat(cms): ボタン・一覧・メニューを日本語＋小さく英語に統一、Generate Code を非表示
+- このエントリのコミット
+
+### 検証
+- `bash scripts/preflight.sh`（pre-push 経由）: 1回目は負荷で「全ページのスクロール」が 240s 時間切れ（115成功/1失敗）。負荷が下がってから再実行し 116件すべて成功、push。
+- `scripts/check_cms_labels.mjs`: 6画面×一覧/新規作成/編集中、1440px と 390px の実描画で、英語だけのボタン 0、Generate Code 非表示、サイドバー横溢れ 0。Generate Code を表示に戻すと失敗することを確認（壊して落ちる）。
+- Deploy LP 成功。本番 https://techno-japan.media/cms.html?cb=乱数 で cms.js?v=263 / cms.css?v=75 を確認。
+- `gh workflow run "Publish pipeline"` 成功（データ変化なしのため publish コミットは増えず）。
+- 実機保存: ARTICLES シートを保存前後で比較したが差分 0 件（ユーザーの保存がまだ記事で行われていない）。**実機での保存確認は未確認。**保存処理そのものは変更していない（変えたのは表示文字と `setEditSaveChecking_` の閉じるボタン判定のみ）。
+
+### 変更したパターン
+- ボタン表記: サイドバー各セクション、🚀 サイトに公開、一覧/新規作成タブ、並べ替え・再読み込み・編集・削除、「編集中: ○○」帯の 変更を保存/閉じる、新規作成行の 保存/入力を消す、👁 プレビュー、✨ 紹介文から生成、📋 一覧/📅 カレンダー、セクション副題。
+- `setEditSaveChecking_` の閉じるボタン特定を文字列から class/onclick に変更。
+
+### 未確認の類似パターン
+- フォーム内の項目ラベル（入力欄の見出し）と記事エディタの VISUAL / HTML は対象外で英語のまま。
+- スマホ幅（<900px）ではサイドバーが 60px の細い帯になりボタンが押せない（本番に以前からある問題。今回の変更とは無関係）。
+- 実機での1件保存（上記）。
+
+### 次の担当への注意・判断待ち
+- ユーザーが記事を1件「変更を保存」したら ARTICLES を読み直し、本文の属性順・LASTEDITEDAT 以外が変わっていないことを確かめる。
+- スマホで CMS を使うかどうかはユーザー判断待ち（使い方ページには「パソコンから使う」と記載）。
+- 改善候補の残り: 人ごとのログイン、GAS 側での同時編集比較、負荷時の preflight 時間切れ対策。
