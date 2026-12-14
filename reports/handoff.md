@@ -19214,3 +19214,33 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
   - シートを直接編集した場合は、get_sheet のキャッシュにより最大1分ほど検出が遅れる。
 - 試験で入れた編集メモ「同時編集テストA」（denki-bodhisattva-2026-info）が残っている。ユーザーに後片付けを依頼済み。
 - 次の候補: 書き手（AUTHORS）とイベント（EVENT）の入力画面を同じ型で整理する。
+
+## 2026-12-14 Claude: CMS 書き手・イベント画面の整理 —— 本番確認
+
+### 実施
+- 6b7128653: 書き手（4区切り）とイベント（6区切り）の入力画面を整理（EVENT_FORM_SPEC / AUTHOR_FORM_SPEC）。これで CMS の全6画面が同じ型になった。
+- 1回目の preflight は2件失敗した。
+  - CLS が600秒で打ち切り
+  - VENUES の地図が offline
+  - どちらも変更範囲外で、負荷が高かった時間帯の失敗。負荷が下がってから全件を再実行し、115件すべて成功した。
+
+### コミット
+- 6b7128653（preflight 全115件成功のうえ push）。本エントリは記録のみ。
+
+### 検証
+- 手元の headless Chrome で次を確認した。
+  - check_cms_event_form_layout.mjs / check_cms_author_form_layout.mjs（区切りへの所属・並び・エラー時に区切りが開く）
+  - check_cms_*.mjs 全件
+- 1440px と 390px で撮影し、今の画面と見比べた。
+- 本番: deploy と Publish pipeline が成功。cms.js=262 を ?cb= 付きで確認した。
+- ユーザーが Cmd+Shift+R のあと、AUTHORS の masafumi-take を無変更で保存した。AUTHORS の全セルは保存前と同一（この表に LASTEDITEDAT 列は無い）。
+
+### 変更したパターン
+- organizeForm の spec を2つ追加した。保存の中身（payload）は変えていない。
+
+### 未確認の類似パターン
+- EVENTS は本番に0行のため、保存での確認はしていない。実描画検査のみで確認した。
+
+### 次の担当への注意・判断待ち
+- 同時編集の上書き防止の残る弱点（GAS 側での比較）は未着手。必要になったらユーザーに GAS の貼り替えと再デプロイを依頼する。
+- 試験で入れた編集メモ「同時編集テストA」（denki-bodhisattva-2026-info）が残っていれば、空にしてもらう。
