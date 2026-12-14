@@ -55,6 +55,9 @@ setTimeout(async()=>{
     const optimistic={...clone(${JSON.stringify(baseArticle)}),...ownPayload}; listCache.article=[optimistic]; rememberEditSave_('article',ownPayload); window.__gasRows=[{...optimistic,date:'2026-01-01T00:00:00.000Z',lastEditedAt:ownAt}]; editRow('article',7); await sleep(80); const ownBanner=!!document.getElementById('article-edit-stale-banner');
     await runConflict('article',optimistic,ownPayload,{...optimistic,date:'2026-01-01T00:00:00.000Z',lastEditedAt:ownAt});
     out.scenarios.ownRecent={posts:window.__gasPosts.length,panel:!!document.getElementById('cms-edit-conflict-panel'),banner:ownBanner};
+    listCache.article=[clone(optimistic)]; editRow('article',7); await sleep(80);
+    const ownSaveButton=Array.from(document.querySelectorAll('#article-edit-banner button')).find(b=>String(b.getAttribute('onclick')||'').includes('saveEdit('));
+    out.scenarios.ownRecentNextEdit={saveEnabled:!!ownSaveButton&&!ownSaveButton.disabled};
 
     // 自分の保存後に別の lastEditedAt で保存された場合は衝突を表示
     state=clone(${JSON.stringify(baseArticle)}); const otherAt='2026-12-12T01:02:04.000Z'; rememberEditSave_('article',{...articlePayload(),lastEditedAt:ownAt});
@@ -87,15 +90,26 @@ setTimeout(async()=>{
     await checkEditConflict('festival',festival,{action:'update_row',sheet:'FESTIVALS',row:9,id:'festival-9',name:'Festival',editions:'old-editions',lastEditedAt:new Date().toISOString(),lastEditedBy:'tester'},{rowNum:9,editionsForSync:[],unregisteredArtists:[],autoEditionYear:''});
     const fp=document.getElementById('cms-edit-conflict-panel'); out.scenarios.festivalEditions={keep:Array.from(fp?.querySelectorAll('button')||[]).some(b=>b.textContent.includes('相手の変更を残して保存'))}; fp?.remove();
 
+    // 保存直後に一覧へ戻り、別の記事を開いて2件目も保存できることを確認する。
+    const articleA=clone(${JSON.stringify(baseArticle)}); const articleB={...clone(articleA),_row:8,id:'article-8',title:'Second',excerpt:'Second excerpt'};
+    listCache.article=[articleA,articleB]; window.__gasRows=[clone(articleA),clone(articleB)]; window.__gasPosts=[];
+    editRow('article',7); await sleep(80); setArticleForm('First changed','First excerpt'); await saveEdit('article'); await sleep(120);
+    editRow('article',8); await sleep(80);
+    const secondSaveButton=Array.from(document.querySelectorAll('#article-edit-banner button')).find(b=>String(b.getAttribute('onclick')||'').includes('saveEdit('));
+    const firstSaveCount=window.__gasPosts.length; setArticleForm('Second changed','Second excerpt'); await saveEdit('article'); await sleep(120);
+    out.scenarios.saveTwice={firstSaveCount,secondSaveCount:window.__gasPosts.length,saveEnabled:!!secondSaveButton&&!secondSaveButton.disabled};
+
     const s=out.scenarios;
     if(s.noChange.posts!==1) throw new Error('変更なし保存の送信回数が不正');
     if(s.ownRecent.posts!==1 || s.ownRecent.panel || s.ownRecent.banner) throw new Error('自分の保存直後の誤検知を抑止できない');
+    if(!s.ownRecentNextEdit.saveEnabled) throw new Error('自分の保存直後の次の編集で保存ボタンが無効');
     if(!s.otherAfterOwn.panel || s.otherAfterOwn.posts!==0) throw new Error('自分の保存後の他人変更を検出できない');
     if(s.theirsOnly.posts!==1 || s.theirsOnly.payload.title!==otherTitle || s.theirsOnly.payload.excerpt!=='自分の概要' || !s.theirsOnly.valueShown || s.theirsOnly.scriptElement) throw new Error('自動マージpayloadまたは相手の値表示が不正');
     if(s.overlapBefore.keep || s.overlapAfterFirst.posts!==0 || s.overlapAfterSecond.posts!==1) throw new Error('重複変更の2段階上書きが不正');
     if(s.identityMismatch.posts!==0 || s.identityMismatch.title!=='入力保持' || !s.identityMismatch.backup) throw new Error('識別値不一致の停止が不正');
     if(!s.staleReload.banner || s.staleReload.title!=='開いた後の最新') throw new Error('古い状態の再読込が不正');
     if(s.festivalEditions.keep) throw new Error('festival editions に自動マージボタンがある');
+    if(s.saveTwice.firstSaveCount!==1 || s.saveTwice.secondSaveCount!==2 || !s.saveTwice.saveEnabled) throw new Error('同じ画面で2件目の保存ができない: saveTwice='+JSON.stringify(s.saveTwice)+' ownRecentNextEdit='+JSON.stringify(s.ownRecentNextEdit));
   }catch(error){out.error=String(error?.stack||error)}
   document.body.setAttribute('data-cms-edit-conflict-browser',JSON.stringify(out));
 },2200);

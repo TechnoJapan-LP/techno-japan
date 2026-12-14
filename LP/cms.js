@@ -7202,6 +7202,7 @@ function editRow(section, rowNum){
 
   document.getElementById(section+'-edit-name').textContent=row.name||row.title||row.id||'';
   document.getElementById(section+'-edit-banner').classList.add('show');
+  setEditSaveChecking_(section,false);
   document.getElementById(section+'-btn-new').style.display='none';
   switchTab(section,'form',{fromEdit:true});
   document.querySelector('.main').scrollTo(0,0);
@@ -7776,6 +7777,7 @@ function saveEdit(section){
 }
 
 function commitEdit(section,payload,ctx){
+  setEditSaveChecking_(section,false);
   const {autoEditionYear,unregisteredArtists,editionsForSync,rowNum}=ctx;
   // ---- 楽観的UI: GAS応答を待たずにリストへ即反映 ----
   applyOptimisticUpdate(section, rowNum, payload);

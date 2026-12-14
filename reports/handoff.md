@@ -19504,6 +19504,14 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 - ブラウザ検査区切りの直前にも同じ低負荷待ちを追加。
 - `scripts/test_preflight_runner.sh` を新設し、生成物とデータ区切りに登録。指定された成功・通常失敗・時間切れ再試行・再試行後時間切れ・再試行無効化の5ケースを検査。
 
+## 2026-12-15 Codex: CMS 保存後の編集帯ボタン無効化を修正（未コミット）
+
+### 実施
+- `commitEdit` の先頭で `setEditSaveChecking_(section,false)` を呼び、変更なし・自分の直前の保存・衝突パネルの全経路で保存ボタンを再有効化。
+- `editRow` で編集帯を表示する直後にも同じリセットを追加し、前回の disabled 状態を持ち越さないようにした。
+- `scripts/check_cms_edit_conflict_browser.mjs` に `saveTwice`（記事A保存→記事B保存）と、自分の直前の保存後に次の編集帯の保存ボタンが有効であることの判定を追加。失敗理由を既存の評価部で報告する。
+- `LP/cms.html` の `cms.js?v=264` を `v=265` に更新。
+
 ### コミット
 - 未コミット・未push（ユーザー指示によりgit操作なし）。
 
@@ -19557,3 +19565,20 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 
 ### 次の担当への注意・判断待ち
 - ユーザーに実機スマホで「☰ メニュー → 記事 → 編集 → 閉じる」を試してもらう。
+
+- 成功: `node --check LP/cms.js`、`node --check scripts/check_cms_edit_conflict_browser.mjs`、`python3 scripts/check_asset_versions.py --no-diff`、`git diff --check`。
+- `node scripts/check_cms_edit_conflict_browser.mjs` は sandbox の localhost bind 制約によりスキップ。`saveTwice` の実ブラウザ結果は未確認。
+- `bash scripts/preflight.sh`、実ブラウザでの CMS 入力→保存、Publish pipeline、本番GAS書き込み、push は未実施。
+
+### 変更したパターン
+- 編集帯の保存確認中 disabled 状態を、保存完了経路と次回 `editRow` 表示経路で解除するパターン。
+- 同一画面で記事2件を連続保存するブラウザ回帰シナリオ、および ownRecent 後の保存ボタン有効性。
+- CMS JavaScript キャッシュバスター `cms.js?v=264→265`。
+
+### 未確認の類似パターン
+- 確認済み・0件: `commitEdit` の全入口、`editRow` の編集帯表示、記事A→記事Bの2件連続保存シナリオ定義。
+- 未確認: sandbox外の実ブラウザでの saveTwice 実行、venue / festival / artist / event / author の実機保存、認証済み本番CMS操作。
+
+### 次の担当への注意・判断待ち
+- sandbox外で `node scripts/check_cms_edit_conflict_browser.mjs` を実行し、`saveTwice` と ownRecent 後の有効性を確認すること。
+- その後、ユーザー指示どおり省略なしの `bash scripts/preflight.sh` を実行すること。CMS変更のため `cms.html?cb=<乱数>` を Cmd+Shift+R で再読込し、記事A→記事Bの保存操作を実ブラウザで確認するまで公開済みとして扱わないこと。
