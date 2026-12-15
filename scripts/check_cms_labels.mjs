@@ -95,7 +95,10 @@ window.addEventListener('load',()=>setTimeout(async()=>{
   out.sidebarButtonHeights=[...document.querySelectorAll('.sidebar > div button.btn')].map(b=>Math.round(b.getBoundingClientRect().height));
   out.sidebarWithinViewport=[...document.querySelectorAll('.sidebar > div button.btn')].every(b=>b.getBoundingClientRect().bottom<=innerHeight+1);
   const sidebar=document.querySelector('.sidebar'),sidebarStyle=getComputedStyle(sidebar);
-  out.sidebarScrollWithinLimit=sidebarStyle.overflowY==='auto'||sidebarStyle.overflowY==='scroll' ? sidebar.scrollHeight<=sidebar.clientHeight : true;
+  out.sidebarScrollHeight=sidebar.scrollHeight;
+  out.sidebarClientHeight=sidebar.clientHeight;
+  out.sidebarOverflowY=sidebarStyle.overflowY;
+  out.sidebarReachable=sidebar.scrollHeight<=sidebar.clientHeight+1 || sidebarStyle.overflowY==='auto'||sidebarStyle.overflowY==='scroll';
   out.cancelEnabled=sections.every(s=>out[s].edit.cancelEnabled);
   out.legacyText=[...document.querySelectorAll('body *')]
     .filter(visible)
@@ -131,7 +134,7 @@ try{
     if(Number(width)===1440){
       if((r.sidebarButtonHeights||[]).some(h=>h>40)) failures.push(`${width}px: sidebarButtonHeights=${JSON.stringify(r.sidebarButtonHeights)}`);
       if(r.sidebarWithinViewport!==true) failures.push(`${width}px: sidebarWithinViewport=${r.sidebarWithinViewport}`);
-      if(r.sidebarScrollWithinLimit!==true) failures.push(`${width}px: sidebarScrollWithinLimit=${r.sidebarScrollWithinLimit}`);
+      if(r.sidebarReachable!==true) failures.push(`${width}px: sidebarReachable=${r.sidebarReachable} (scrollHeight=${r.sidebarScrollHeight}, clientHeight=${r.sidebarClientHeight}, overflowY=${r.sidebarOverflowY})`);
     }
     failures.push(...(r._probeErrors||[]).map(e=>`${width}px: ${e}`));
     if(r.legacyText?.length) failures.push(`${width}px: legacyText=${JSON.stringify(r.legacyText)}`);

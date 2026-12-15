@@ -19668,7 +19668,9 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 
 ### 検証
 - `scripts/check_cms_mobile_menu.mjs` に「1440×560 で最後のボタンまでスクロールで届く」実ブラウザ検査を追加し成功。修正を外すと失敗（scrollHeight 935 / 画面 560 / 最後のボタン下端 875px / overflowY visible）することを確認。
-- preflight 全件は push 時に実行。
+- 1回目の push 前 preflight で2件失敗し、push は中止された。
+  - `check_cms_labels.mjs` の `sidebarScrollWithinLimit` は「overflow:auto ならスクロール不要」を要求する古い前提だった（overflow:visible 時代は常に素通り）。実測 1440×1000（headless innerHeight 913）で内容 935px と、修正前から footer が画面外に出ていた。「はみ出すならスクロールできること」（`sidebarReachable`）に改め、修正を外すと失敗（overflowY visible）することを確認。
+  - `check_hub_pages.py` の venues 地図5項目は load 9〜15 の高負荷時の失敗。単独再実行で全件成功（venues.html は今回未変更）。
 
 ### 変更したパターン
 - PC 幅の `.sidebar` のはみ出し時スクロール。
