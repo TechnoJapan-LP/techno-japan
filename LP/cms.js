@@ -7256,6 +7256,7 @@ function editRow(section, rowNum){
 
   document.getElementById(section+'-edit-name').textContent=row.name||row.title||row.id||'';
   document.getElementById(section+'-edit-banner').classList.add('show');
+  showEditConflictBackup_(section, row);
   setEditSaveChecking_(section,false);
   document.getElementById(section+'-btn-new').style.display='none';
   switchTab(section,'form',{fromEdit:true});
@@ -7280,7 +7281,7 @@ async function checkEditFreshness_(section,openedRow,loadSequence){
   note.append('この項目は '+(by&&by!=='editor'?by:'不明')+' が '+time+' に更新しています。表示が古い可能性があります。');
   const button=document.createElement('button'); button.type='button'; button.className='btn btn-sm'; button.textContent='最新を読み込む';
   button.onclick=()=>{
-    if(formDirty) saveEditConflictBackup_(section,openedRow,{...openedRow,...captureEditFormBackup_(section)});
+    if(formDirty){ const editBackup={form:captureEditFormBackup_(section),rich:captureRichEditBackup_(section)}; saveEditConflictBackup_(section,openedRow,{...openedRow,...editBackup.form},editBackup); }
     listCache[section]=(listCache[section]||[]).map(row=>String(row._row)===String(latest._row)?latest:row);
     writeSheetCache(section,listCache[section]);
     note.remove(); toast(formDirty?'入力内容を控えました':'最新の状態を読み込みました','info'); editRow(section,latest._row);
@@ -7353,8 +7354,99 @@ function editConflictBackupKey_(section,state){
   const value=state?.[identity] ?? state?._row ?? '';
   return 'tj_cms_conflict_backup:'+section+':'+String(value);
 }
-function saveEditConflictBackup_(section,state,payload){
-  try { localStorage.setItem(editConflictBackupKey_(section,state),JSON.stringify(payload)); } catch(e) {}
+function captureRichEditBackup_(section){
+  const out={};
+  document.querySelectorAll('#form-'+section+' .ql-editor').forEach(editor=>{
+    const host=editor.closest('[id]');
+    if(host?.id) out[host.id]=editor.innerHTML;
+  });
+  return out;
+}
+function saveEditConflictBackup_(section,state,payload,snapshot){
+  try {
+    const form=snapshot?.form || captureEditFormBackup_(section);
+    const rich=snapshot?.rich || captureRichEditBackup_(section);
+    localStorage.setItem(editConflictBackupKey_(section,state),JSON.stringify({
+      v:2, savedAt:new Date().toISOString(), section,
+      form:{...form}, rich:{...rich}, payload
+    }));
+  } catch(e) {}
+}
+function clearEditConflictBackup_(section,state){
+  try { localStorage.removeItem(editConflictBackupKey_(section,state)); } catch(e) {}
+}
+function readEditConflictBackup_(section,state){
+  const key=editConflictBackupKey_(section,state);
+  let backup;
+  try { backup=JSON.parse(localStorage.getItem(key)||'null'); } catch(e) { backup=null; }
+  if(!backup) return null;
+  if(backup.v===2){
+    const age=Date.now()-Date.parse(backup.savedAt||'');
+    if(!Number.isFinite(age) || age>7*24*60*60*1000){ try{localStorage.removeItem(key);}catch(e){}; return null; }
+    return backup;
+  }
+  // 旧形式はフォーム要素IDと一致する値だけを復元対象にする。
+  const form={};
+  const formRoot=document.querySelector('#form-'+section);
+  Object.keys(backup).forEach(id=>{
+    const el=formRoot?.querySelector('#'+CSS.escape(id));
+    if(el) form[id]=backup[id];
+  });
+  return Object.keys(form).length ? {v:1,form,rich:{}} : null;
+}
+function removeEditConflictNotice_(section){
+  document.getElementById(section+'-edit-backup-note')?.remove();
+}
+function restoreEditConflictBackup_(section,state,backup){
+  const form=backup?.form||{};
+  const formRoot=document.querySelector('#form-'+section);
+  const excludedIds = new Set([
+    'ar-body-source', 'ar-body', 'ar-body-editor', 'instagram-caption'
+  ]);
+  const pickerIds = section === 'article'
+    ? new Set(['ar-festivalId', 'ar-artistIds', 'ar-venueIds'])
+    : section === 'artist'
+      ? new Set(['a-venueIds'])
+      : new Set();
+  Object.keys(form).forEach(id=>{
+    const el=formRoot?.querySelector('#'+CSS.escape(id));
+    if(!el) return;
+    if (excludedIds.has(id) || pickerIds.has(id)
+      || /-search$/.test(id) || /-bulk-input$/.test(id)
+      || id.startsWith('news-flash-') || el.type === 'file' || el.disabled) return;
+    if(el.type==='checkbox') el.checked=!!form[id];
+    else setVal(id, form[id]);
+  });
+  if (section === 'article') {
+    festPickerSetValue(form['ar-festivalId'] || '');
+    entityPickerSetValue('artist', form['ar-artistIds'] || '');
+    entityPickerSetValue('venue', form['ar-venueIds'] || '');
+    const rich=backup?.rich||{};
+    const body=Object.prototype.hasOwnProperty.call(rich,'ar-body-editor')
+      ? rich['ar-body-editor'] : form['ar-body'];
+    setArticleBody(body || '');
+  } else if (section === 'artist') {
+    entityPickerSetValue('artistVenue', form['a-venueIds'] || '');
+  }
+  markFormDirty();
+  if (section === 'article') renderEnglishBodyAltEditor();
+  const note=document.getElementById(section+'-edit-backup-note');
+  if(note){ note.textContent='控えを戻しました。内容を確かめてから「変更を保存」を押してください'; }
+}
+function showEditConflictBackup_(section,state){
+  removeEditConflictNotice_(section);
+  const backup=readEditConflictBackup_(section,state);
+  if(!backup) return;
+  const banner=document.getElementById(section+'-edit-banner');
+  if(!banner) return;
+  const note=document.createElement('span'); note.id=section+'-edit-backup-note'; note.className='edit-backup-note';
+  const time=backup.savedAt ? new Date(backup.savedAt).toLocaleTimeString('ja-JP',{timeZone:'Asia/Tokyo',hour:'2-digit',minute:'2-digit',hour12:false}) : '時刻不明';
+  note.append('保存されなかった入力の控えがあります（'+time+'）');
+  const restore=document.createElement('button'); restore.type='button'; restore.className='btn btn-sm btn-yellow'; restore.textContent='控えを戻す';
+  restore.onclick=()=>restoreEditConflictBackup_(section,state,backup);
+  const discard=document.createElement('button'); discard.type='button'; discard.className='btn btn-sm'; discard.textContent='控えを捨てる';
+  discard.onclick=()=>{clearEditConflictBackup_(section,state); removeEditConflictNotice_(section);};
+  note.append(restore,discard); banner.insertBefore(note,banner.firstChild);
 }
 function captureEditFormBackup_(section){
   const out={};
@@ -7422,7 +7514,7 @@ function renderEditConflict_(section,state,payload,latest,theirs,mine,overlap,ct
     else { payload.__force=true; commit(payload); }
   };
   const reload=document.createElement('button'); reload.className='btn btn-sm'; reload.textContent='保存をやめて最新を読み込む';
-  reload.onclick=()=>{saveEditConflictBackup_(section,state,payload); listCache[section]=(listCache[section]||[]).map(row=>String(row._row)===String(latest._row)?latest:row); writeSheetCache(section,listCache[section]); close(); toast('入力内容を控えました','info'); editRow(section,latest._row);};
+  reload.onclick=()=>{saveEditConflictBackup_(section,state,payload,ctx?.editBackup); listCache[section]=(listCache[section]||[]).map(row=>String(row._row)===String(latest._row)?latest:row); writeSheetCache(section,listCache[section]); close(); toast('入力内容を控えました','info'); editRow(section,latest._row);};
   const cancel=document.createElement('button'); cancel.className='btn btn-sm'; cancel.textContent='閉じる'; cancel.onclick=close;
   actions.append(overwrite,reload,cancel); document.body.appendChild(panel);
 }
@@ -7433,8 +7525,8 @@ async function checkEditConflict(section,state,payload,ctx){
   const identityField=bulkRowIdentityField(state,latest||{});
   if(!latest || !identityField || editValue_(state[identityField])!==editValue_(latest[identityField])){
     setEditSaveChecking_(section,false);
-    saveEditConflictBackup_(section,state,payload);
-    aiFail('保存を停止しました','この項目の行の位置が変わりました（ほかの人が行を追加・削除した可能性があります）。入力内容は控えておきました。再読み込みしてから開き直してください。');
+    saveEditConflictBackup_(section,state,payload,ctx?.editBackup);
+    aiFail('保存を停止しました','この項目の行の位置が変わりました（ほかの人が行を追加・削除した可能性があります）。入力内容は控えてあります。一覧を再読み込みして同じ項目を開くと「控えを戻す」で戻せます。');
     return false;
   }
   payload.__expect={idField:identityField,idValue:latest[identityField],lastEditedAt:latest.lastEditedAt??''};
@@ -7823,7 +7915,8 @@ function saveEdit(section){
     if(editionErrors.length) return toast(editionErrors[0], 'error');
   }
 
-  const ctx={autoEditionYear,unregisteredArtists,editionsForSync,rowNum:state._row,state};
+  const ctx={autoEditionYear,unregisteredArtists,editionsForSync,rowNum:state._row,state,
+    editBackup:{form:captureEditFormBackup_(section),rich:captureRichEditBackup_(section)}};
   setEditSaveChecking_(section,true);
   return checkEditConflict(section,state,payload,ctx).catch(error=>{
     setEditSaveChecking_(section,false);
@@ -7847,10 +7940,10 @@ function commitEdit(section,payload,ctx){
   gasPostJson_(payload)
     .then(d=>{
       if(d && d.status==='conflict'){
-        saveEditConflictBackup_(section,ctx.state||{},payload);
+        saveEditConflictBackup_(section,ctx.state||{},payload,ctx.editBackup);
         aiFail('保存されませんでした', d.reason==='row_moved'
-          ? '行の位置が変わりました。入力内容は控えてあります。一覧を再読み込みしてから開き直してください'
-          : '数秒前に '+String(d.current?.lastEditedBy||'別の編集者')+' さんが保存していました。入力内容は控えてあります。一覧を再読み込みしてから開き直してください');
+          ? '行の位置が変わりました。入力内容は控えてあります。一覧を再読み込みして同じ項目を開くと「控えを戻す」で戻せます'
+          : '数秒前に '+String(d.current?.lastEditedBy||'別の編集者')+' さんが保存していました。入力内容は控えてあります。一覧を再読み込みして同じ項目を開くと「控えを戻す」で戻せます');
         invalidateSheetCache(section); loadList(section,{force:true});
         return;
       }
@@ -7858,6 +7951,8 @@ function commitEdit(section,payload,ctx){
         try {
           const savedPayload = d.lastEditedAt===undefined ? payload : {...payload,lastEditedAt:d.lastEditedAt};
           rememberEditSave_(section,savedPayload);
+          clearEditConflictBackup_(section,ctx.state||{});
+          removeEditConflictNotice_(section);
           toast('Updated ✓','success');
           if(autoEditionYear) toast(autoEditionYear+'年の開催回を自動で作成しました','success');
           if(section==='festival'){
@@ -7918,6 +8013,7 @@ function rerenderListFromCache(section){
 function cancelEdit(section){
   editLoadSequence++;
   const conflict=document.getElementById('cms-edit-conflict-panel'); if(conflict) conflict.remove();
+  removeEditConflictNotice_(section);
   editState[section]=null;
   const banner=document.getElementById(section+'-edit-banner');
   banner?.classList?.remove('show');

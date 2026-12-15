@@ -19701,3 +19701,60 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 
 ### 次の担当への注意・判断待ち
 - なし。メンバー管理は「👥 メンバー」から。不具合時は GAS をバージョン68へ戻す。
+
+## 2026-12-15 「控えを戻す」無限ループ対策
+
+### 実施
+- `restoreEditConflictBackup_` の復元時に `input` / `change` イベントを発火しないよう変更し、通常値は `setVal`、checkbox は `checked` へ直接設定。
+- 検索欄、bulk入力、速報UI、Instagramキャプション、Quill本文関連、file、disabled要素を復元対象から除外。
+- 記事の本文は `setArticleBody`、記事のフェス／アーティスト／会場とアーティストの会場は既存の専用picker関数で復元。
+- 復元完了後は `markFormDirty()` を呼び、記事のみ `renderEnglishBodyAltEditor()` を呼ぶ。
+
+### コミット
+- 未コミット（既存の作業ツリー変更と合わせて次担当がコミットすること）。
+
+### 検証
+- `node --check LP/cms.js` 成功。
+- `node scripts/check_cms_edit_conflict.mjs` 成功。
+- `node scripts/check_cms_auth_retry.mjs` 成功（全8件）。
+- `node scripts/check_cms_members_browser.mjs` 成功。
+- 実ブラウザ検査、Publish pipeline、preflight は未実施。
+
+### 変更したパターン
+- `restoreEditConflictBackup_` のフォーム値・picker・Quill本文の復元経路。
+
+### 未確認の類似パターン
+- 確認済み・0件（ただし実ブラウザでの「控えを戻す」クリック操作は未確認）。
+
+### 次の担当への注意・判断待ち
+- `cms.html?cb=<乱数>` を実ブラウザで開き、「控えを戻す」をクリックして固まらないこと、本文・入力値・picker表示が保持されることを確認する。
+- CMS変更の公開前ルールに従い、必要なら Publish pipeline と `bash scripts/preflight.sh` を実行し、結果を追記してからコミットすること。
+
+## 2026-12-15 保存が止まったときの「控え」を画面から戻せるようにする（cms.js v267 / css v79）
+
+### 実施
+- 不具合: 保存停止時に「入力内容は控えてあります」と表示し localStorage に保存していたが、読み出す処理がどこにも無く利用者は戻せなかった。
+- 控えを v2 形式（保存操作開始時点のフォーム値・本文 HTML・payload・savedAt）で保存。呼び出し元4か所すべて（最新を読み込む／保存をやめて最新を読み込む／行の位置変更／GAS conflict）。
+- `editRow` で控えがあれば編集バナーに「保存されなかった入力の控えがあります（HH:MM）」＋「控えを戻す」「控えを捨てる」。戻すときはイベントを発火せず `setVal`・`setArticleBody`・各ピッカー関数（新規記事の下書き復元と同じ実績ある経路）で入れる。自動保存はしない。保存成功で控えと案内を消す。7日超は削除。旧形式は `#form-<section>` 内の id 一致のみ。
+- 表示文言を「一覧を再読み込みして同じ項目を開くと『控えを戻す』で戻せます」に統一。
+- 実装は Codex（3回の修正指示）。
+
+### コミット
+- 本エントリを含む feat(cms) コミット
+
+### 検証
+- `scripts/check_cms_members_real.mjs`（偽 GAS・実ブラウザ CDP）に3シナリオ追加し全件成功: conflict → v2 控え（タイトル・Quill 本文、onerror は残らない）／再読み込み→同じ記事で案内→戻す→タイトルと本文が戻る→保存成功で控えと案内が消える／別記事では出ない・「控えを捨てる」で消える。
+- 壊して失敗を確認: editRow の案内呼び出しを外す → `{"note":"","button":false}` で失敗。本文復元を空にする → `"body":""` で失敗。
+- 途中の失敗と対処: (1) 検査自身の Quill 貼り付けで onerror が発火していた（検査を修正） (2) 検査の括弧誤り (3) **初版の復元はフォーム全要素に input/change を発火し、ページが無限ループで固まった**（ダイアログ無し・CDP タイムアウト）→ 下書き復元と同じ経路に変更して解消 (4) 保存成功後も案内が残る → 保存成功と cancelEdit で消す。
+- 関連検査 check_cms_edit_conflict(_browser) / auth_retry / members_browser / gas_auth_users / labels / mobile_menu 成功。
+- **未確認**: 本番での実操作（本番データへの書き込みを伴うためユーザー操作待ち）、記事以外（フェス・会場等）での復元の実ブラウザ操作。
+
+### 変更したパターン
+- 控えの保存形式と読み出し UI（LP/cms.js）。保存停止メッセージ3種の文言。
+
+### 未確認の類似パターン
+- フェス編集画面の開催回（EDITIONS）・LINEUP など、フォーム外の状態を持つ項目は控えから戻らない可能性がある（フォーム要素の値のみ戻す）。
+- 新規記事の下書き自動保存（tryRecoverArticleDraft、confirm で確認）とは別の仕組みのまま。統合は未着手。
+
+### 次の担当への注意・判断待ち
+- 使い方ページ（artifact T29jSTQf2H9Yti69mrCe2D）の「保存されませんでした」節を「控えを戻す」の手順に更新すること。

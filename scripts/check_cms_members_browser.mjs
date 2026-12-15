@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 const js=fs.readFileSync('LP/cms.js','utf8');
 const html=fs.readFileSync('LP/cms.html','utf8');
 const css=fs.readFileSync('LP/cms.css','utf8');
-for(const text of ['cms-login','userName','localStorage.setItem(\'cms_user\'','cms_users_list','cms_users_save','cms_users_disable','__expect','__force','saveEditConflictBackup_']) assert.ok(js.includes(text),`CMSメンバー実装がありません: ${text}`);
+for(const text of ['cms-login','userName','localStorage.setItem(\'cms_user\'','cms_users_list','cms_users_save','cms_users_disable','__expect','__force','saveEditConflictBackup_','readEditConflictBackup_','restoreEditConflictBackup_']) assert.ok(js.includes(text),`CMSメンバー実装がありません: ${text}`);
 for(const text of ['cms-login','cms-members-panel','btn-cms-members','パスワード（8文字以上）']) assert.ok(html.includes(text),`CMSメンバーUIがありません: ${text}`);
 assert.ok(!/prompt\(/.test(js.slice(0,2200)),'ログイン処理に prompt が残っています');
 assert.ok(css.includes('.cms-login-overlay')&&css.includes('.cms-members-overlay'),'ログイン／メンバーパネルのレスポンシブCSSがありません');
