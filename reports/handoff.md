@@ -19737,3 +19737,188 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 
 ### 次の担当への注意・判断待ち
 - preflight は Linux の headless Chromium（クラシックスクロールバー）でも通るようになった。幅の検査は innerWidth ではなく clientWidth で比べること。
+
+## 2026-12-15 人ごとのログイン 本番での実操作確認
+
+### 実施
+- ユーザーが本番 CMS で、メンバー「Perkey」を追加 → そのメンバーでログイン → 記事 `japan-festival-2026-september`（ARTICLES 10行目）を保存。
+
+### コミット
+- 本エントリのみ（docs）
+
+### 検証
+- Google Sheets 読み取り: ARTICLES!O10:P10 = `Perkey` / `2026-12-15T04:24:29.517Z`。サーバー側で最終更新者が本人名になることを本番で確認。
+- 同じ行の A〜M・N（本文 HTML 全文）・Q〜Z が残っていることを確認（EXCERPT・AB〜AD の空欄は公開中の data.js でも元から空）。
+
+### 変更したパターン
+- なし（確認のみ）
+
+### 未確認の類似パターン
+- 2人同時保存での「保存されませんでした」パネル（本番）、メンバーの無効化、パスワード再設定は本番未操作（偽 GAS の実ブラウザ検査では確認済み）。
+
+### 次の担当への注意・判断待ち
+- なし。メンバー管理は「👥 メンバー」から。不具合時は GAS をバージョン68へ戻す。
+
+## 2026-12-15 「控えを戻す」無限ループ対策
+
+### 実施
+- `restoreEditConflictBackup_` の復元時に `input` / `change` イベントを発火しないよう変更し、通常値は `setVal`、checkbox は `checked` へ直接設定。
+- 検索欄、bulk入力、速報UI、Instagramキャプション、Quill本文関連、file、disabled要素を復元対象から除外。
+- 記事の本文は `setArticleBody`、記事のフェス／アーティスト／会場とアーティストの会場は既存の専用picker関数で復元。
+- 復元完了後は `markFormDirty()` を呼び、記事のみ `renderEnglishBodyAltEditor()` を呼ぶ。
+
+### コミット
+- 未コミット（既存の作業ツリー変更と合わせて次担当がコミットすること）。
+
+### 検証
+- `node --check LP/cms.js` 成功。
+- `node scripts/check_cms_edit_conflict.mjs` 成功。
+- `node scripts/check_cms_auth_retry.mjs` 成功（全8件）。
+- `node scripts/check_cms_members_browser.mjs` 成功。
+- 実ブラウザ検査、Publish pipeline、preflight は未実施。
+
+### 変更したパターン
+- `restoreEditConflictBackup_` のフォーム値・picker・Quill本文の復元経路。
+
+### 未確認の類似パターン
+- 確認済み・0件（ただし実ブラウザでの「控えを戻す」クリック操作は未確認）。
+
+### 次の担当への注意・判断待ち
+- `cms.html?cb=<乱数>` を実ブラウザで開き、「控えを戻す」をクリックして固まらないこと、本文・入力値・picker表示が保持されることを確認する。
+- CMS変更の公開前ルールに従い、必要なら Publish pipeline と `bash scripts/preflight.sh` を実行し、結果を追記してからコミットすること。
+
+## 2026-12-15 保存が止まったときの「控え」を画面から戻せるようにする（cms.js v268 / css v79）
+
+### 実施
+- 不具合: 保存停止時に「入力内容は控えてあります」と表示し localStorage に保存していたが、読み出す処理がどこにも無く利用者は戻せなかった。
+- 控えを v2 形式（保存操作開始時点のフォーム値・本文 HTML・payload・savedAt）で保存。呼び出し元4か所すべて（最新を読み込む／保存をやめて最新を読み込む／行の位置変更／GAS conflict）。
+- `editRow` で控えがあれば編集バナーに「保存されなかった入力の控えがあります（HH:MM）」＋「控えを戻す」「控えを捨てる」。戻すときはイベントを発火せず `setVal`・`setArticleBody`・各ピッカー関数（新規記事の下書き復元と同じ実績ある経路）で入れる。自動保存はしない。保存成功で控えと案内を消す。7日超は削除。旧形式は `#form-<section>` 内の id 一致のみ。
+- 表示文言を「一覧を再読み込みして同じ項目を開くと『控えを戻す』で戻せます」に統一。
+- 実装は Codex（3回の修正指示）。
+
+### コミット
+- 本エントリを含む feat(cms) コミット
+
+### 検証
+- `scripts/check_cms_members_real.mjs`（偽 GAS・実ブラウザ CDP）に3シナリオ追加し全件成功: conflict → v2 控え（タイトル・Quill 本文、onerror は残らない）／再読み込み→同じ記事で案内→戻す→タイトルと本文が戻る→保存成功で控えと案内が消える／別記事では出ない・「控えを捨てる」で消える。
+- 壊して失敗を確認: editRow の案内呼び出しを外す → `{"note":"","button":false}` で失敗。本文復元を空にする → `"body":""` で失敗。
+- 途中の失敗と対処: (1) 検査自身の Quill 貼り付けで onerror が発火していた（検査を修正） (2) 検査の括弧誤り (3) **初版の復元はフォーム全要素に input/change を発火し、ページが無限ループで固まった**（ダイアログ無し・CDP タイムアウト）→ 下書き復元と同じ経路に変更して解消 (4) 保存成功後も案内が残る → 保存成功と cancelEdit で消す。
+- 関連検査 check_cms_edit_conflict(_browser) / auth_retry / members_browser / gas_auth_users / labels / mobile_menu 成功。
+- 1回目の push 前 preflight で `check_cms_editions.mjs`（簡易 DOM の VM）が `element.remove` 未実装で editRow ごと失敗し、push 中止。案内の表示・削除を try/catch と remove の有無確認で包み、**案内の失敗で編集画面を止めない**ようにした（実ブラウザでは元々動作）。editions / edit_conflict / members_real 再成功。
+- 2回目の preflight で「?v の上げ忘れ」検査が失敗（修正コミットで cms.js を変えたのに v=267 のまま）。v=268 に上げ、check_asset_versions 成功。
+- **未確認**: 本番での実操作（本番データへの書き込みを伴うためユーザー操作待ち）、記事以外（フェス・会場等）での復元の実ブラウザ操作。
+
+### 変更したパターン
+- 控えの保存形式と読み出し UI（LP/cms.js）。保存停止メッセージ3種の文言。
+
+### 未確認の類似パターン
+- フェス編集画面の開催回（EDITIONS）・LINEUP など、フォーム外の状態を持つ項目は控えから戻らない可能性がある（フォーム要素の値のみ戻す）。
+- 新規記事の下書き自動保存（tryRecoverArticleDraft、confirm で確認）とは別の仕組みのまま。統合は未着手。
+
+### 次の担当への注意・判断待ち
+- 使い方ページ（artifact T29jSTQf2H9Yti69mrCe2D）の「保存されませんでした」節を「控えを戻す」の手順に更新すること。
+
+### 2026-12-15 追記: 控えを戻す 本番確認
+- Deploy 成功、Publish pipeline 成功（run 49483095330）。本番 cms.js v268 / css v79。
+- 本番 `https://techno-japan.media/cms.html?cb=7719342`（Chrome、1512px）で、書き込みなしの確認: 記事 `japan-festival-2026-september` の編集画面が開く（本文 3009 文字、例外 0、控えなしで案内なし）。localStorage に確認用の v2 控えを置いて開き直すと「保存されなかった入力の控えがあります（16:04）」と「控えを戻す」「控えを捨てる」が出る。「控えを捨てる」で控えと案内が消え、フォームのタイトルは元のまま。保存はしていない。
+- 使い方ページ（artifact）の「保存されませんでした」節を「控えを戻す」の手順に更新（version 1797318246-3560）。
+- 未確認: 本番で実際に保存が止まった状態からの「控えを戻す」→保存（ユーザー操作待ち）。
+
+## 2026-12-15 編集者は「サイトに公開」「削除」「まとめて補完・取り込み・置換」を使えないようにする（GAS v70 / cms.js v269）
+
+### 実施
+- ユーザーが制限対象を選択（公開・削除・まとめて3種。画像同期は対象外）。
+- GAS: `Auth.gs` 末尾に `CMS_ADMIN_ONLY_ACTIONS` / `cmsDenyForRole_`（editor の publish_data_js・delete_row・`__bulk` 付き書き込みを forbidden、`__bulk` は data から削除）。コード.gs の `cmsApplyUser_(data, auth);` 直後に1行。ユーザー許可（「GAS を書き換えてよい」）を得て Claude が Chrome で貼り替え、**バージョン70** で再デプロイ（戻し先 v69）。Auth.gs は SHA-256 先頭 `ec183ec47f0d84d3` で手元と一致、関数の二重定義なし。
+- CMS: `cmsIsAdmin_` / `applyCmsRoleUi_`。編集者は公開・まとめて3種のボタンと一覧の削除ボタンを非表示、関数側でも拒否、まとめて系の送信に `__bulk:true`、forbidden 応答は aiFail。左下に「（編集者）／（管理者）」。実装は Codex。
+
+### コミット
+- 本エントリを含む feat(cms) コミット
+
+### 検証
+- `check_cms_members_real.mjs`（偽 GAS・実ブラウザ）: 編集者でボタン非表示・削除ボタン無し・publishDataJs/confirmDelete 直接呼び出しでも GAS に届かない、管理者は全表示、削除の正規フローで forbidden → aiFail、表示ラベル。3回連続成功。
+- 壊して失敗を確認: `cmsIsAdmin_` を常に true → 編集者シナリオ失敗。GAS の role 判定を外す → `check_gas_auth_users.mjs` 失敗。
+- 途中: 検査の誤り（gasPostJson_ 直呼びでパネルを期待）と、390px シナリオの再読み込み待ち不足による不安定な失敗を修正。
+- 本番 GAS へ不正トークンで publish_data_js / delete_row / login / get_sheet → 従来どおり認証エラー（例外なし）。
+- 関連検査（members_browser / edit_conflict(_browser) / auth_retry / editions / labels / mobile_menu / asset_versions）成功。
+- **未確認**: 本番で編集者アカウントでログインしてボタンが消えること（ユーザー操作待ち）。
+
+### 変更したパターン
+- GAS の role による action 拒否、CMS の role による UI 非表示と関数ガード、まとめて系送信の `__bulk` 印。
+
+### 未確認の類似パターン
+- `__bulk` を付けない一括書き込み経路が他にあれば、編集者でもサーバーは止めない（まとめて3種の送信は確認済み。「画像を今すぐ同期」・ごみ箱からの復元（add_*）・クイック追加は対象外のまま）。
+- 編集者が開発者ツールで `__bulk` を外して送ることは防げない（誤操作防止が目的）。公開・削除はサーバーで確実に止まる。
+
+### 次の担当への注意・判断待ち
+- ユーザーに、編集者メンバー（例: Perkey）でログインして左下のボタンが消えることの確認を依頼。
+- 使い方ページの「メンバーを追加する」節の「編集者と管理者の違い」を更新すること。
+
+### 2026-12-15 追記: 編集者の制限 本番確認
+- Deploy 成功、Publish pipeline 成功（run 49500610415）。本番 cms.js v269。
+- 本番 `https://techno-japan.media/cms.html?cb=4410925`（Chrome）: 共通パスワードの管理者表示で公開・まとめて3種・メンバーが表示、記事一覧の削除ボタン 32、ラベル「（管理者）」、例外 0。
+- 同じタブでだけ `cms_user` を editor に差し替えて画面を再描画（サーバー送信なし、fetch を遮断して確認）: 公開・まとめて3種が非表示、削除ボタン 0・編集ボタン 32、ラベル「編集者: 確認用（編集者）」、publishDataJs / confirmDelete / openBulkAssist を直接呼んでも送信 0・ダイアログ開かず。確認後に元へ戻した。
+- 使い方ページの「編集者と管理者の違い」を表に更新（version 1797324395-cfd4）。
+- 未確認: 本物の編集者アカウントで本番ログインしての確認（ユーザー操作待ち）、サーバー側拒否の本番実測（本番の公開・削除を試すことになるため行わない。偽 GAS 検査と GAS の vm 検査で確認済み）。
+## 2026-12-15 編集者に隠したはずの左メニューのボタンが画面に出たままだった不具合の修正（cms.js v270 / css v80）
+
+### 実施
+- ユーザー報告「ボタンは消えていないが、管理者しかできないと表示される」。`hidden` は付いていたが、`.sidebar .btn{display:flex}`・`.sidebar nav button{display:flex}` が UA の `[hidden]{display:none}` に勝ち、表示されたままだった（押すと関数側ガードのトーストが出る）。「👥 メンバー」も同じ原因で編集者に見えていたはず。
+- `.sidebar button[hidden],.sidebar > div[hidden]{display:none !important}` を追加。余白用の親 div も一緒に隠す。実装は Codex。
+
+### 判断の誤り（直前の本番確認）
+- 直前の本番確認で「非表示」を `el.hidden` 属性で判定し「消えた」と報告していた。**属性ではなく見え方を測るべきだった**（AGENTS.md「測っているものを確かめる」）。検査も同じ誤りで、属性しか見ていなかった。
+
+### コミット
+- 本エントリを含む fix(cms) コミット
+
+### 検証
+- `check_cms_members_real.mjs` の判定を `getComputedStyle(el).display!=='none'` かつ高さ>0 に変更。1440px と 390px（☰ を開いた状態）で、編集者は5ボタンとも見えない・管理者は5つとも見える。3回連続成功。
+- 壊して失敗を確認: 追加した CSS 1行を外すと編集者シナリオ2件が失敗（`hidden:false`／`membersHidden:false`）。
+- labels / mobile_menu / members_browser / editions / edit_conflict_browser / asset_versions 成功。
+
+### 変更したパターン
+- 左メニュー内 button と余白 div の [hidden] を CSS で確実に効かせる。
+
+### 未確認の類似パターン
+- サイドバー以外で `hidden` 属性と display 指定が衝突している要素は未調査（cms.css には個別に `[hidden]{display:none}` を足している箇所が8件あり、同じ罠の跡）。
+
+### 次の担当への注意・判断待ち
+- 本番反映後、ユーザーに編集者アカウントで Cmd+Shift+R → 左下のボタンが消えたことの確認を依頼。
+
+### 2026-12-15 追記: 編集者のボタン非表示 本番でユーザー確認
+- ユーザーが本番 CMS（cms.js v270 / css v80）に編集者アカウントでログインし、Cmd+Shift+R 後に左メニューの「サイトに公開」「まとめて補完」「まとめて取り込み」「検索と置換」「メンバー」が消えたことを確認（「ボタンは消えた。」）。
+- Claude 側の本番確認は、ログイン期限切れのため画面背面で editor 表示に切り替えて computed style を測定（5つとも display:none）。
+- 注意: 同時刻にメインの作業フォルダで別セッションがアーティスト BOOKING 欄の作業中（LP/cms.js・cms.html も変更中）。公開時は cms.js v270 / css v80 以降に合わせて ?v を上げること。
+
+## 2026-12-15 アーティスト詳細に BOOKING 欄（ARTISTS W〜AC の7列）
+
+### 実施
+- 依頼: リポジトリ直下 `codex-booking-display.md`（未コミットのまま残置）。設計 Claude・実装 Codex。
+- CMS（`cms.js` v273 / `cms.html`）: `SHEET_FIELD_NAMES` に BOOKING 7列（get_sheet の小文字キーを名寄せ）、`bookingCheckedMonth()`（YYYY-MM / 日付 / ISO / Date.toString を日本時間の年月へ）、`buildArtistsJs` が `bookingAgency` ほか7キーを data.js へ出力（URL は http(s) のみ）、data-hub.js からは除外、Publish 前の件数表示に「ブッキング N」。
+- **CMS 入力欄は指示書では任意だったが必須として追加**: `update_row` は送らなかった列を空にするため、欄が無いと CMS で1回保存しただけでブッキング情報が消えていた。区切り「ブッキング窓口」（初期は閉）＋7欄、通常保存と add_artist の payload に7キー。
+- 詳細ページ（`build-detail-pages.mjs` `artistBookingHtml`、`detail.css` v110）: Based in / Genre の下に1行。**オーナー決定（2026-12-15）**: 日本・アジア窓口があればそれだけ、無ければ世界の窓口だけ、どちらも無ければ出さない。BOOKING_CHECKED から6か月超（ビルド時の日本時間）で非表示。注記「最終確認・訂正はこちら」は出さない（一度実装後に撤去）。見た目は案C（地域は薄色、Agency 名は本文色＋薄い下線、hover で下線が accent）。デザイン4案をローカルで比較のうえ決定。
+- `fetch-data.mjs`: BOOKING_URL / BOOKING_ASIA_URL / BOOKING_CHECKED の形式を警告（Publish は止めない）。
+- `docs/DATA_SCHEMA.md` §2.2 に7列と表示規則を追記。
+- 検査: `check_artist_booking.mjs` 新設（preflight 登録）、`check_cms_artist_form_layout.mjs` / `check_cms_form_layout_browser.mjs` を7区切りへ、`check_data_hub.mjs` / `check_cms_publish_guard.mjs` 更新。
+
+### コミット
+- このエントリを含む feat(artists) コミット
+
+### 検証
+- 公開 CSV（読み取りのみ）: BOOKING 入力68行、うち published 53、ASIA のみ4行、確認月は全件 2026-12。
+- CSV を get_sheet 形（小文字キー・空セル省略）にして cms.js の `canonicalizeRows`→`buildArtistsJs` を実際に通した data.js（一時）でビルド → 53組×JA/EN=106ページに欄。一時データは戻し、`content-dates.json` の巻き込みも元に戻した（今のコミットでは BOOKING 欄 0 件、詳細ページの差分は detail.css の ?v のみ）。
+- ローカル headless Chrome（1280px / 390px dpr3・タッチ模擬）: prins-thomas は「Japan — AHB Production ↗」のみ、antal は「Worldwide — Octopus Agents ↗」、gonno は「Asia — MIHN ↗」。全106ページ（390px）で横はみ出し0・リンク押下判定 OK。ユーザーにローカルプレビュー（127.0.0.1:8792）で確認してもらい了承。
+- CMS 実ブラウザ（偽 GAS、本番送信なし、1400px）: 小文字キー＋Date.toString の確認月の行を読込 → 7欄に値・確認月 2026-12 → 日本アジア地域を変更 → プレビュー開閉で保持 → 保存 payload に7キー＋bio_en/name_en/metaDescription 等も保持 → 再読込後に開き直して変更値。例外0。
+- `bash scripts/preflight.sh`: 全122件成功。
+
+### 変更したパターン
+- ARTISTS への新列追加（名寄せ・data.js 出力・data-hub 除外・CMS 入力欄・通常保存/新規保存 payload・件数表示・取得時の警告・詳細ページ表示）。
+
+### 未確認の類似パターン
+- CMS のアーティスト「本番表示プレビュー」（CMS 内のページ風プレビュー）には BOOKING 行を出していない（入力値の保持は確認済み）。
+- 静的ページなので6か月の期限は次のビルド時に反映される（ビルドが止まれば期限切れでも残る）。
+- CMS の「まとめて補完／取り込み」は最新行の全キーを送るため BOOKING も保持される想定（コード読みのみ、実操作は未確認）。
+
+### 次の担当への注意・判断待ち
+- **本番で BOOKING 欄が出るのは CMS の Publish Now 後**（data.js に7キーが入ってから）。Publish 前の件数表示で「ブッキング 53」前後が出ることを確認する。
+- CMS を更新したので、ユーザーに Cmd+Shift+R での強制リロードを案内すること。

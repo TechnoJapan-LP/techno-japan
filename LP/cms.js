@@ -44,7 +44,7 @@ async function checkAuth(){
      フォールバックする。通常の cms.html では必ず上のフォームを使う。 */
   if(!panel || typeof panel.querySelector!=='function'){
     const r=await requestToken_('','');
-    if(r){ localStorage.setItem('cms_token',r.token); localStorage.setItem('cms_token_exp',String(r.expires||0)); localStorage.setItem('cms_user',JSON.stringify(r.user||null)); AUTH_TOKEN=r.token; return true; }
+    if(r){ localStorage.setItem('cms_token',r.token); localStorage.setItem('cms_token_exp',String(r.expires||0)); localStorage.setItem('cms_user',JSON.stringify(r.user||null)); AUTH_TOKEN=r.token; applyCmsRoleUi_(); return true; }
     throw new Error('auth-failed');
   }
   panel.hidden=false;
@@ -67,7 +67,7 @@ async function checkAuth(){
     form.onsubmit=e=>{e.preventDefault();submit();};
   });
   panel.hidden=true;
-  if(result){ localStorage.setItem('cms_token',result.token); localStorage.setItem('cms_token_exp',String(result.expires||0)); AUTH_TOKEN=result.token; return true; }
+  if(result){ localStorage.setItem('cms_token',result.token); localStorage.setItem('cms_token_exp',String(result.expires||0)); AUTH_TOKEN=result.token; applyCmsRoleUi_(); return true; }
   document.body.innerHTML = '<div style="padding:40px;color:#fff;font-family:monospace;background:#0a0a0a;height:100vh;display:flex;align-items:center;justify-content:center"><div><h1 style="margin:0 0 16px">🔒 Access denied</h1><p style="opacity:.6">Refresh the page to try again.</p></div></div>';
   document.body.style.background = '#0a0a0a';
   throw new Error('auth-failed');
@@ -295,7 +295,7 @@ function initCmsEditorName(){
     const member=cmsCurrentUser_(), name=member&&!member.shared?member.name:cmsEditorName();
     host.innerHTML='';
     const label=document.createElement('span');
-    label.textContent='編集者: '+(name||'未設定');
+    label.textContent='編集者: '+(name||'未設定')+'（'+(member&&!member.shared&&member.role==='editor'?'編集者':'管理者')+'）';
     if(member&&!member.shared){ host.append(label); return; }
     const button=document.createElement('button');
     button.type='button'; button.className='cms-editor-name-edit'; button.textContent=name?'変更':'編集者名を設定';
@@ -317,11 +317,22 @@ function initCmsEditorName(){
 }
 
 function cmsCurrentUser_(){ try { return JSON.parse(localStorage.getItem('cms_user')||'null'); } catch(e) { return null; } }
+function cmsIsAdmin_(){ const u=cmsCurrentUser_(); return !u || u.role==='admin'; }
 async function cmsUsersRequest_(action, extra={}){ return gasPostJson_({action,...extra}); }
+function applyCmsRoleUi_(){
+  const admin=cmsIsAdmin_();
+  ['btn-publish-now','btn-bulk-assist','btn-bulk-import','btn-find-replace'].forEach(id=>{
+    const el=document.getElementById(id); if(!el) return;
+    el.hidden=!admin;
+    const parent=el.parentElement;
+    if(parent?.parentElement?.classList.contains('sidebar') && parent.children.length===1 && parent.children[0]===el) parent.hidden=!admin;
+  });
+  return admin;
+}
 function initCmsMembers_(){
   const user=cmsCurrentUser_(), button=document.getElementById('btn-cms-members');
+  const admin=applyCmsRoleUi_();
   if(!button) return;
-  const admin=!user || user.role==='admin';
   button.hidden=!admin;
   if(admin) button.onclick=()=>openCmsMembers_();
 }
@@ -626,7 +637,14 @@ const ARTIST_FORM_SPEC={
     'a-venueIds-picker':['ホームの会場','Home venues','','クラブのレジデントのみ'], 'a-image':['画像パス（自動）','Image path'],
     'a-imageUrl':['URL から取り込み','Import from URL'], 'a-imagePosition':['表示位置','Position'],
     'a-instagram':['Instagram','Instagram'], 'a-soundcloud':['SoundCloud','SoundCloud'],
-    'a-bandcamp':['Bandcamp','Bandcamp'], 'a-website':['公式サイト','Website'], 'a-bio':['プロフィール','Bio']
+    'a-bandcamp':['Bandcamp','Bandcamp'], 'a-website':['公式サイト','Website'],
+    'a-bookingAgency':['ブッキング窓口','Booking agency'], 'a-bookingUrl':['窓口の公式URL','Agency website URL'],
+    'a-bookingTerritory':['担当地域','Territory','','英語。例: Worldwide'],
+    'a-bookingAsiaAgency':['日本・アジア窓口','Japan / Asia booking agency'],
+    'a-bookingAsiaUrl':['日本・アジア窓口のURL','Japan / Asia agency URL'],
+    'a-bookingAsiaTerritory':['日本・アジアの担当地域','Japan / Asia territory','','Japan / Asia'],
+    'a-bookingChecked':['最終確認月','Last checked','','YYYY-MM。6か月を過ぎるとサイトに出ません'],
+    'a-bio':['プロフィール','Bio']
   },
   sections:[
     {id:'artist-basics',title:'基本情報',en:'BASICS',open:true,ids:['a-name','a-nameEn','a-id','a-genre']},
@@ -634,6 +652,7 @@ const ARTIST_FORM_SPEC={
     {id:'artist-photo',title:'写真',en:'PHOTO',open:true,ids:['a-image','a-imageUrl','a-imagePosition']},
     {id:'artist-bio',title:'プロフィール',en:'BIO',open:true,ids:['a-bio','a-bioEn']},
     {id:'artist-links',title:'リンク・SNS',en:'LINKS',open:true,ids:['a-instagram','a-soundcloud','a-bandcamp','a-website']},
+    {id:'artist-booking',title:'ブッキング窓口',en:'BOOKING',open:false,ids:['a-bookingAgency','a-bookingUrl','a-bookingTerritory','a-bookingAsiaAgency','a-bookingAsiaUrl','a-bookingAsiaTerritory','a-bookingChecked']},
     {id:'artist-seo',title:'公開設定・SEO',en:'PUBLISHING & SEO',open:false,ids:[]}
   ],
   displayOrder:{
@@ -641,7 +660,8 @@ const ARTIST_FORM_SPEC={
     'artist-base':['a-city','a-country','a-venueIds-picker'],
     'artist-photo':['a-image','a-imageUrl','a-imagePosition'],
     'artist-bio':['a-bio','a-bioEn'],
-    'artist-links':['a-instagram','a-soundcloud','a-bandcamp','a-website']
+    'artist-links':['a-instagram','a-soundcloud','a-bandcamp','a-website'],
+    'artist-booking':['a-bookingAgency','a-bookingUrl','a-bookingTerritory','a-bookingAsiaAgency','a-bookingAsiaUrl','a-bookingAsiaTerritory','a-bookingChecked']
   },
   fullIds:['a-venueIds-picker','a-imageUrl','a-imagePosition','a-bio','a-bioEn'],
   movePlainTo:'artist-photo', movePlainClass:'upload-fallback', movePlainFirst:true
@@ -3007,7 +3027,7 @@ function previewRenderBody_(body){
 function writeArticleSimplePreview_(win, title, body){
   const safeBody = String(body || '').replace(/<script/gi, '&lt;script');
   win.document.open();
-      win.document.write(`<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title><link rel="stylesheet" href="/common.css?v=62"><link rel="stylesheet" href="/detail.css?v=106"><link rel="stylesheet" href="/article-fx.css?v=26"><style>/* フォールバックでは common.js を読まないためネイティブカーソルに戻す */*{cursor:auto !important}a,button,[role="button"],summary{cursor:pointer !important}</style></head><body><main class="article-detail"><div class="article-detail-inner"><div class="article-meta-top"><span class="cat-pill">ARTICLE PREVIEW</span></div><h1>${esc(title)}</h1><div class="article-body">${safeBody}</div></div></main><script src="/article-fx.js?v=20"><\/script></body></html>`);
+      win.document.write(`<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title><link rel="stylesheet" href="/common.css?v=62"><link rel="stylesheet" href="/detail.css?v=110"><link rel="stylesheet" href="/article-fx.css?v=26"><style>/* フォールバックでは common.js を読まないためネイティブカーソルに戻す */*{cursor:auto !important}a,button,[role="button"],summary{cursor:pointer !important}</style></head><body><main class="article-detail"><div class="article-detail-inner"><div class="article-meta-top"><span class="cat-pill">ARTICLE PREVIEW</span></div><h1>${esc(title)}</h1><div class="article-body">${safeBody}</div></div></main><script src="/article-fx.js?v=20"><\/script></body></html>`);
   win.document.close();
 }
 async function openArticleGeneratedPreview(){
@@ -6726,6 +6746,7 @@ const SHEET_FIELD_NAMES = [
   'EDITION_ID','FESTIVAL_ID','EDITION','DATE_START','DATE_END','LOCATION','LOCATION_JA',
   'PREF','VENUE_ID','ADDRESS','LAT','LNG','TICKETURL','FLYER','STATUS',
   'ARTIST_ID','ACT_LABEL','SET_TYPE','STAGE','DAY','START','END','SORT',
+  'BOOKING_AGENCY','BOOKING_URL','BOOKING_TERRITORY','BOOKING_ASIA_AGENCY','BOOKING_ASIA_URL','BOOKING_ASIA_TERRITORY','BOOKING_CHECKED',
 ];
 /* 同じ列に複数の正しい綴り（editionId と EDITION_ID）があるため、配列で持つ。 */
 const SHEET_FIELD_BY_NORM = (() => {
@@ -6956,7 +6977,7 @@ function renderList(section, rows){
     // 楽観的挿入直後（GAS応答待ち）は行番号未確定なので操作ボタンを出さない
     const actions = r.__syncing
       ? '<td class="actions"><span style="font-family:var(--font-mono);font-size:.7rem;color:var(--text3)">⏳ 同期中…</span></td>'
-      : '<td class="actions"><button class="btn btn-sm btn-blue" onclick="editRow(\''+section+'\','+r._row+')">'+cmsButtonLabel_('編集','Edit')+'</button><button class="btn btn-sm btn-accent" onclick="confirmDelete(\''+section+'\','+r._row+',\''+nameVal.replace(/'/g,"\\'")+'\')">'+cmsButtonLabel_('削除','Delete')+'</button></td>';
+      : '<td class="actions"><button class="btn btn-sm btn-blue" onclick="editRow(\''+section+'\','+r._row+')">'+cmsButtonLabel_('編集','Edit')+'</button>'+(cmsIsAdmin_()?'<button class="btn btn-sm btn-accent" onclick="confirmDelete(\''+section+'\','+r._row+',\''+nameVal.replace(/'/g,"\\'")+'\')">'+cmsButtonLabel_('削除','Delete')+'</button>':'')+'</td>';
     return '<tr'+(r.__syncing?' style="opacity:.55"':'')+'>'+prefix+tds+actions+'</tr>';
   }).join('');
   c.innerHTML='<table class="data-table"><thead><tr>'+ths+'</tr></thead><tbody>'+trs+'</tbody></table>';
@@ -7209,6 +7230,13 @@ function editRow(section, rowNum){
     setVal('a-imagePosition',row.imagePosition || '');
     setVal('a-instagram',row.instagram); setVal('a-soundcloud',row.soundcloud);
     setVal('a-bandcamp',row.bandcamp); setVal('a-website',row.website);
+    setVal('a-bookingAgency',row.BOOKING_AGENCY ?? row.booking_agency ?? '');
+    setVal('a-bookingUrl',row.BOOKING_URL ?? row.booking_url ?? '');
+    setVal('a-bookingTerritory',row.BOOKING_TERRITORY ?? row.booking_territory ?? '');
+    setVal('a-bookingAsiaAgency',row.BOOKING_ASIA_AGENCY ?? row.booking_asia_agency ?? '');
+    setVal('a-bookingAsiaUrl',row.BOOKING_ASIA_URL ?? row.booking_asia_url ?? '');
+    setVal('a-bookingAsiaTerritory',row.BOOKING_ASIA_TERRITORY ?? row.booking_asia_territory ?? '');
+    setVal('a-bookingChecked',bookingCheckedMonth(row.BOOKING_CHECKED ?? row.booking_checked ?? ''));
     entityPickerSetValue('artistVenue', row.venueIds || row.venueids || '');
     if(typeof syncArtistImagePos==='function') syncArtistImagePos();
     if(row.image) showCurrentImage('preview-a-image',row.image,"clearImageField('a',{section:'artist'})");
@@ -7256,6 +7284,8 @@ function editRow(section, rowNum){
 
   document.getElementById(section+'-edit-name').textContent=row.name||row.title||row.id||'';
   document.getElementById(section+'-edit-banner').classList.add('show');
+  try { showEditConflictBackup_(section, row); }
+  catch(e) { console.warn('[CMS edit backup notice]', e); }
   setEditSaveChecking_(section,false);
   document.getElementById(section+'-btn-new').style.display='none';
   switchTab(section,'form',{fromEdit:true});
@@ -7280,7 +7310,7 @@ async function checkEditFreshness_(section,openedRow,loadSequence){
   note.append('この項目は '+(by&&by!=='editor'?by:'不明')+' が '+time+' に更新しています。表示が古い可能性があります。');
   const button=document.createElement('button'); button.type='button'; button.className='btn btn-sm'; button.textContent='最新を読み込む';
   button.onclick=()=>{
-    if(formDirty) saveEditConflictBackup_(section,openedRow,{...openedRow,...captureEditFormBackup_(section)});
+    if(formDirty){ const editBackup={form:captureEditFormBackup_(section),rich:captureRichEditBackup_(section)}; saveEditConflictBackup_(section,openedRow,{...openedRow,...editBackup.form},editBackup); }
     listCache[section]=(listCache[section]||[]).map(row=>String(row._row)===String(latest._row)?latest:row);
     writeSheetCache(section,listCache[section]);
     note.remove(); toast(formDirty?'入力内容を控えました':'最新の状態を読み込みました','info'); editRow(section,latest._row);
@@ -7353,8 +7383,101 @@ function editConflictBackupKey_(section,state){
   const value=state?.[identity] ?? state?._row ?? '';
   return 'tj_cms_conflict_backup:'+section+':'+String(value);
 }
-function saveEditConflictBackup_(section,state,payload){
-  try { localStorage.setItem(editConflictBackupKey_(section,state),JSON.stringify(payload)); } catch(e) {}
+function captureRichEditBackup_(section){
+  const out={};
+  document.querySelectorAll('#form-'+section+' .ql-editor').forEach(editor=>{
+    const host=editor.closest('[id]');
+    if(host?.id) out[host.id]=editor.innerHTML;
+  });
+  return out;
+}
+function saveEditConflictBackup_(section,state,payload,snapshot){
+  try {
+    const form=snapshot?.form || captureEditFormBackup_(section);
+    const rich=snapshot?.rich || captureRichEditBackup_(section);
+    localStorage.setItem(editConflictBackupKey_(section,state),JSON.stringify({
+      v:2, savedAt:new Date().toISOString(), section,
+      form:{...form}, rich:{...rich}, payload
+    }));
+  } catch(e) {}
+}
+function clearEditConflictBackup_(section,state){
+  try { localStorage.removeItem(editConflictBackupKey_(section,state)); } catch(e) {}
+}
+function readEditConflictBackup_(section,state){
+  const key=editConflictBackupKey_(section,state);
+  let backup;
+  try { backup=JSON.parse(localStorage.getItem(key)||'null'); } catch(e) { backup=null; }
+  if(!backup) return null;
+  if(backup.v===2){
+    const age=Date.now()-Date.parse(backup.savedAt||'');
+    if(!Number.isFinite(age) || age>7*24*60*60*1000){ try{localStorage.removeItem(key);}catch(e){}; return null; }
+    return backup;
+  }
+  // 旧形式はフォーム要素IDと一致する値だけを復元対象にする。
+  const form={};
+  const formRoot=document.querySelector('#form-'+section);
+  Object.keys(backup).forEach(id=>{
+    const el=formRoot?.querySelector('#'+CSS.escape(id));
+    if(el) form[id]=backup[id];
+  });
+  return Object.keys(form).length ? {v:1,form,rich:{}} : null;
+}
+function removeEditConflictNotice_(section){
+  const n=document.getElementById(section+'-edit-backup-note');
+  if(n && typeof n.remove==='function') n.remove();
+  else if(n && n.parentNode && typeof n.parentNode.removeChild==='function') n.parentNode.removeChild(n);
+}
+function restoreEditConflictBackup_(section,state,backup){
+  const form=backup?.form||{};
+  const formRoot=document.querySelector('#form-'+section);
+  const excludedIds = new Set([
+    'ar-body-source', 'ar-body', 'ar-body-editor', 'instagram-caption'
+  ]);
+  const pickerIds = section === 'article'
+    ? new Set(['ar-festivalId', 'ar-artistIds', 'ar-venueIds'])
+    : section === 'artist'
+      ? new Set(['a-venueIds'])
+      : new Set();
+  Object.keys(form).forEach(id=>{
+    const el=formRoot?.querySelector('#'+CSS.escape(id));
+    if(!el) return;
+    if (excludedIds.has(id) || pickerIds.has(id)
+      || /-search$/.test(id) || /-bulk-input$/.test(id)
+      || id.startsWith('news-flash-') || el.type === 'file' || el.disabled) return;
+    if(el.type==='checkbox') el.checked=!!form[id];
+    else setVal(id, form[id]);
+  });
+  if (section === 'article') {
+    festPickerSetValue(form['ar-festivalId'] || '');
+    entityPickerSetValue('artist', form['ar-artistIds'] || '');
+    entityPickerSetValue('venue', form['ar-venueIds'] || '');
+    const rich=backup?.rich||{};
+    const body=Object.prototype.hasOwnProperty.call(rich,'ar-body-editor')
+      ? rich['ar-body-editor'] : form['ar-body'];
+    setArticleBody(body || '');
+  } else if (section === 'artist') {
+    entityPickerSetValue('artistVenue', form['a-venueIds'] || '');
+  }
+  markFormDirty();
+  if (section === 'article') renderEnglishBodyAltEditor();
+  const note=document.getElementById(section+'-edit-backup-note');
+  if(note){ note.textContent='控えを戻しました。内容を確かめてから「変更を保存」を押してください'; }
+}
+function showEditConflictBackup_(section,state){
+  removeEditConflictNotice_(section);
+  const backup=readEditConflictBackup_(section,state);
+  if(!backup) return;
+  const banner=document.getElementById(section+'-edit-banner');
+  if(!banner) return;
+  const note=document.createElement('span'); note.id=section+'-edit-backup-note'; note.className='edit-backup-note';
+  const time=backup.savedAt ? new Date(backup.savedAt).toLocaleTimeString('ja-JP',{timeZone:'Asia/Tokyo',hour:'2-digit',minute:'2-digit',hour12:false}) : '時刻不明';
+  note.append('保存されなかった入力の控えがあります（'+time+'）');
+  const restore=document.createElement('button'); restore.type='button'; restore.className='btn btn-sm btn-yellow'; restore.textContent='控えを戻す';
+  restore.onclick=()=>restoreEditConflictBackup_(section,state,backup);
+  const discard=document.createElement('button'); discard.type='button'; discard.className='btn btn-sm'; discard.textContent='控えを捨てる';
+  discard.onclick=()=>{clearEditConflictBackup_(section,state); removeEditConflictNotice_(section);};
+  note.append(restore,discard); banner.insertBefore(note,banner.firstChild);
 }
 function captureEditFormBackup_(section){
   const out={};
@@ -7422,7 +7545,7 @@ function renderEditConflict_(section,state,payload,latest,theirs,mine,overlap,ct
     else { payload.__force=true; commit(payload); }
   };
   const reload=document.createElement('button'); reload.className='btn btn-sm'; reload.textContent='保存をやめて最新を読み込む';
-  reload.onclick=()=>{saveEditConflictBackup_(section,state,payload); listCache[section]=(listCache[section]||[]).map(row=>String(row._row)===String(latest._row)?latest:row); writeSheetCache(section,listCache[section]); close(); toast('入力内容を控えました','info'); editRow(section,latest._row);};
+  reload.onclick=()=>{saveEditConflictBackup_(section,state,payload,ctx?.editBackup); listCache[section]=(listCache[section]||[]).map(row=>String(row._row)===String(latest._row)?latest:row); writeSheetCache(section,listCache[section]); close(); toast('入力内容を控えました','info'); editRow(section,latest._row);};
   const cancel=document.createElement('button'); cancel.className='btn btn-sm'; cancel.textContent='閉じる'; cancel.onclick=close;
   actions.append(overwrite,reload,cancel); document.body.appendChild(panel);
 }
@@ -7433,8 +7556,8 @@ async function checkEditConflict(section,state,payload,ctx){
   const identityField=bulkRowIdentityField(state,latest||{});
   if(!latest || !identityField || editValue_(state[identityField])!==editValue_(latest[identityField])){
     setEditSaveChecking_(section,false);
-    saveEditConflictBackup_(section,state,payload);
-    aiFail('保存を停止しました','この項目の行の位置が変わりました（ほかの人が行を追加・削除した可能性があります）。入力内容は控えておきました。再読み込みしてから開き直してください。');
+    saveEditConflictBackup_(section,state,payload,ctx?.editBackup);
+    aiFail('保存を停止しました','この項目の行の位置が変わりました（ほかの人が行を追加・削除した可能性があります）。入力内容は控えてあります。一覧を再読み込みして同じ項目を開くと「控えを戻す」で戻せます。');
     return false;
   }
   payload.__expect={idField:identityField,idValue:latest[identityField],lastEditedAt:latest.lastEditedAt??''};
@@ -7772,7 +7895,9 @@ function saveEdit(section){
     Object.assign(payload,{id:g('a-id'),name:g('a-name'),city:g('a-city'),country:g('a-country'),
       genre:normalizeArtistGenre_(g('a-genre')),image:g('a-image'),imagePosition:g('a-imagePosition'),bio:g('a-bio'),venueIds:g('a-venueIds'),
       instagram:g('a-instagram'),soundcloud:g('a-soundcloud'),
-      bandcamp:g('a-bandcamp'),website:g('a-website')});
+      bandcamp:g('a-bandcamp'),website:g('a-website'),
+      BOOKING_AGENCY:g('a-bookingAgency'),BOOKING_URL:g('a-bookingUrl'),BOOKING_TERRITORY:g('a-bookingTerritory'),
+      BOOKING_ASIA_AGENCY:g('a-bookingAsiaAgency'),BOOKING_ASIA_URL:g('a-bookingAsiaUrl'),BOOKING_ASIA_TERRITORY:g('a-bookingAsiaTerritory'),BOOKING_CHECKED:g('a-bookingChecked')});
   }
   else if(section==='event'){
     Object.assign(payload,{name:g('e-name'),date:g('e-date'),venue:g('e-venue'),
@@ -7823,7 +7948,8 @@ function saveEdit(section){
     if(editionErrors.length) return toast(editionErrors[0], 'error');
   }
 
-  const ctx={autoEditionYear,unregisteredArtists,editionsForSync,rowNum:state._row,state};
+  const ctx={autoEditionYear,unregisteredArtists,editionsForSync,rowNum:state._row,state,
+    editBackup:{form:captureEditFormBackup_(section),rich:captureRichEditBackup_(section)}};
   setEditSaveChecking_(section,true);
   return checkEditConflict(section,state,payload,ctx).catch(error=>{
     setEditSaveChecking_(section,false);
@@ -7847,10 +7973,10 @@ function commitEdit(section,payload,ctx){
   gasPostJson_(payload)
     .then(d=>{
       if(d && d.status==='conflict'){
-        saveEditConflictBackup_(section,ctx.state||{},payload);
+        saveEditConflictBackup_(section,ctx.state||{},payload,ctx.editBackup);
         aiFail('保存されませんでした', d.reason==='row_moved'
-          ? '行の位置が変わりました。入力内容は控えてあります。一覧を再読み込みしてから開き直してください'
-          : '数秒前に '+String(d.current?.lastEditedBy||'別の編集者')+' さんが保存していました。入力内容は控えてあります。一覧を再読み込みしてから開き直してください');
+          ? '行の位置が変わりました。入力内容は控えてあります。一覧を再読み込みして同じ項目を開くと「控えを戻す」で戻せます'
+          : '数秒前に '+String(d.current?.lastEditedBy||'別の編集者')+' さんが保存していました。入力内容は控えてあります。一覧を再読み込みして同じ項目を開くと「控えを戻す」で戻せます');
         invalidateSheetCache(section); loadList(section,{force:true});
         return;
       }
@@ -7858,6 +7984,9 @@ function commitEdit(section,payload,ctx){
         try {
           const savedPayload = d.lastEditedAt===undefined ? payload : {...payload,lastEditedAt:d.lastEditedAt};
           rememberEditSave_(section,savedPayload);
+          clearEditConflictBackup_(section,ctx.state||{});
+          try { removeEditConflictNotice_(section); }
+          catch(e) { console.warn('[CMS edit backup notice]', e); }
           toast('Updated ✓','success');
           if(autoEditionYear) toast(autoEditionYear+'年の開催回を自動で作成しました','success');
           if(section==='festival'){
@@ -7918,6 +8047,8 @@ function rerenderListFromCache(section){
 function cancelEdit(section){
   editLoadSequence++;
   const conflict=document.getElementById('cms-edit-conflict-panel'); if(conflict) conflict.remove();
+  try { removeEditConflictNotice_(section); }
+  catch(e) { console.warn('[CMS edit backup notice]', e); }
   editState[section]=null;
   const banner=document.getElementById(section+'-edit-banner');
   banner?.classList?.remove('show');
@@ -8010,6 +8141,7 @@ function collectFestivalChildren_(festivalId){
   return {editions,lineups,editionIds};
 }
 function confirmDelete(section,rowNum,name){
+  if(!cmsIsAdmin_()) return toast('この操作は管理者だけができます','error');
   if(section==='festival' && !editionSheetLoaded){
     return toast('開催回データを読み込めていません。少し待ってからもう一度お試しください','error');
   }
@@ -8027,6 +8159,7 @@ function confirmDelete(section,rowNum,name){
 }
 function closeConfirm(){document.getElementById('confirmDialog').classList.remove('show');pendingDelete=null}
 function executeDelete(){
+  if(!cmsIsAdmin_()) return toast('この操作は管理者だけができます','error');
   if(!pendingDelete)return;
   const{section,rowNum}=pendingDelete;
   // 削除前に行データを保存（Undoで復元できるように）
@@ -8052,6 +8185,7 @@ function executeDelete(){
     try{
       for(const target of ordered){
         const d=await gasPostJson_({action:'delete_row',sheet:target.sheet,row:target.row});
+        if(d && d.reason==='forbidden'){ aiFail('削除', 'この操作は管理者だけができます'); throw new Error('__forbidden__'); }
         if(!(d.status==='ok'||d.success)) throw new Error(target.label+' '+(d.message||'削除に失敗しました'));
         deleted.push(target.label+' '+target.row+'行');
       }
@@ -8072,6 +8206,7 @@ function executeDelete(){
    FIND & REPLACE / BULK EDIT
    ============================================================== */
 function openFindReplace(){
+  if(!cmsIsAdmin_()) return toast('この操作は管理者だけができます','error');
   const overlay=document.createElement('div');
   overlay.className='dialog-overlay show';
   overlay.style.zIndex=700;
@@ -8191,6 +8326,7 @@ let bulkCancel = false;
 let bulkData = null; // { artist:[], festival:[], venue:[] } (rows with _row)
 
 function openBulkAssist(){
+  if(!cmsIsAdmin_()) return toast('この操作は管理者だけができます','error');
   bulkCancel = false;
   const overlay = document.createElement('div');
   overlay.className = 'dialog-overlay show';
@@ -8272,6 +8408,7 @@ const biProg = msg => { const el=document.getElementById('bi-progress'); if(el) 
 const biField = 'font-family:var(--font-mono);font-size:.8rem;width:100%;padding:8px;background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius);color:var(--text)';
 
 function openBulkImport(){
+  if(!cmsIsAdmin_()) return toast('この操作は管理者だけができます','error');
   biCancel = false;
   const ov = document.createElement('div');
   ov.className = 'dialog-overlay show'; ov.id = 'bi-overlay'; ov.style.zIndex = 700;
@@ -8370,7 +8507,8 @@ async function biCsvRun(section){
     biProg(`追加中... ${done+fail+1}/${rows.length}\n${r.name}`);
     try {
       const {dateStart, dateEnd, ...vals} = r;
-      const res = await fetch(GAS_URL,{method:'POST',body:JSON.stringify({action, ...vals, status:'draft'})}).then(x=>x.json());
+      const res = await fetch(GAS_URL,{method:'POST',body:JSON.stringify({action, ...vals, status:'draft', __bulk:true})}).then(x=>x.json());
+      if(res && res.reason==='forbidden'){ aiFail('まとめて取り込み', 'この操作は管理者だけができます'); throw new Error('__forbidden__'); }
       (res.success||res.status==='ok') ? done++ : fail++;
     } catch(e){ fail++; }
     await new Promise(r=>setTimeout(r,600));
@@ -8392,12 +8530,13 @@ async function biDuplicate(){
   if(!src) return toast('複製元が見つかりません','error');
   if(!confirm(`「${src.name}」を複製して下書き（${newId}）を作成します。ラインナップ等もコピーされます。続行?`)) return;
   const {_row, ...fields} = src;
-  const payload = { action: QUICK_ADD_DEFS.festival.action, ...fields, id:newId, status:'draft',
+  const payload = { action: QUICK_ADD_DEFS.festival.action, ...fields, id:newId, status:'draft', __bulk:true,
     date: (ds && de) ? ds+'/'+de : (ds || fields.date || '') };
   biProg('複製中...');
   try {
     const res = await fetch(GAS_URL,{method:'POST',body:JSON.stringify(payload)}).then(x=>x.json());
-    if(res.success||res.status==='ok'){ biProg('✓ 下書きを作成しました: '+newId); invalidateSheetCache('festival'); toast('複製しました (draft)','success'); }
+    if(res && res.reason==='forbidden') aiFail('まとめて取り込み', 'この操作は管理者だけができます');
+    else if(res.success||res.status==='ok'){ biProg('✓ 下書きを作成しました: '+newId); invalidateSheetCache('festival'); toast('複製しました (draft)','success'); }
     else biProg('失敗: '+(res.message||res.error||''));
   } catch(e){ biProg('通信エラー: '+e.message); }
 }
@@ -8429,7 +8568,8 @@ async function biImgRun(){
       const c = await compressUrlAndUpload(p.url, target, p.id);
       if(c){ path=c.path; }
       else {
-        const up = await gasPostJson_({action:'upload_from_url', imageUrl:p.url, type:target, id:p.id});
+        const up = await gasPostJson_({action:'upload_from_url', imageUrl:p.url, type:target, id:p.id, __bulk:true});
+        if(up && up.reason==='forbidden'){ aiFail('まとめて取り込み', 'この操作は管理者だけができます'); throw new Error('__forbidden__'); }
         // webp 化されず原寸で入った分は、同期時に変換されるまでサイトに出ない。
         // 黙って done に混ぜると気づけないので ID を控えて最後に出す。
         if(up.success && up.path){ path=up.path; fellBack.push(p.id); }
@@ -8491,7 +8631,7 @@ async function bulkSaveRow(section, row, changes){
       if(JSON.stringify(row[key]) !== JSON.stringify(latest[latestKey])) patch[key]=row[key];
     });
   }
-  const payload = { action:'update_row', sheet, row:latest._row, ...latest };
+  const payload = { action:'update_row', sheet, row:latest._row, ...latest, __bulk:true };
   delete payload._row;
 
   /* get_sheet は日付型セルを Date.toString() 形式で返すことがある。
@@ -8513,6 +8653,7 @@ async function bulkSaveRow(section, row, changes){
   // 明示的な変更値は、日付型セルの正規化後に重ねてそのまま使う。
   bulkPatchPayload(payload,patch);
   const r = await fetch(GAS_URL,{method:'POST',body:JSON.stringify(payload)}).then(r=>r.json());
+  if(r && r.reason==='forbidden'){ aiFail('まとめて処理', 'この操作は管理者だけができます'); throw new Error('__forbidden__'); }
   if(!(r.status==='ok'||r.success)) throw new Error(r.message||'save failed');
   return r;
 }
@@ -9048,7 +9189,9 @@ function submitToSheet(section){
   else if(section==='artist'){
     payload={action:'add_artist',id:g('a-id'),name:g('a-name'),city:g('a-city'),country:g('a-country'),
       genre:normalizeArtistGenre_(g('a-genre')),image:g('a-image'),imagePosition:g('a-imagePosition'),bio:g('a-bio'),venueIds:g('a-venueIds'),
-      instagram:g('a-instagram'),soundcloud:g('a-soundcloud'),bandcamp:g('a-bandcamp'),website:g('a-website')};
+      instagram:g('a-instagram'),soundcloud:g('a-soundcloud'),bandcamp:g('a-bandcamp'),website:g('a-website'),
+      BOOKING_AGENCY:g('a-bookingAgency'),BOOKING_URL:g('a-bookingUrl'),BOOKING_TERRITORY:g('a-bookingTerritory'),
+      BOOKING_ASIA_AGENCY:g('a-bookingAsiaAgency'),BOOKING_ASIA_URL:g('a-bookingAsiaUrl'),BOOKING_ASIA_TERRITORY:g('a-bookingAsiaTerritory'),BOOKING_CHECKED:g('a-bookingChecked')};
     if(!payload.id||!payload.name){ openFormSectionForField(!payload.id?'a-id':'a-name'); return toast('ID and Name required','error'); }
   }
   else if(section==='event'){
@@ -9778,6 +9921,7 @@ function buildHubDataJs(d){
     return copy;
   });
   const lite = Object.assign({}, d, {
+    ARTISTS: omit(d.ARTISTS, ['BOOKING_AGENCY','booking_agency','BOOKING_URL','booking_url','BOOKING_TERRITORY','booking_territory','BOOKING_ASIA_AGENCY','booking_asia_agency','BOOKING_ASIA_URL','booking_asia_url','BOOKING_ASIA_TERRITORY','booking_asia_territory','BOOKING_CHECKED','booking_checked']),
     FESTIVALS: omit(d.FESTIVALS, ['desc', 'desc_en', 'editions', 'sound']),
     VENUES: omit(d.VENUES, ['gallery','hours','hours_en','charge','charge_en','galleryPosition']),
     ARTICLES: omit((d.ARTICLES || []).filter((article) => isArticleLiveCms(article)), ['body', 'body_en']),
@@ -10172,7 +10316,7 @@ function publishPayloadSummary(content) {
     'これから公開する内容',
     '',
     `  FESTIVALS  ${items('FESTIVALS')}件`,
-    `  ARTISTS    ${items('ARTISTS')}件（紹介文 ${field('ARTISTS','bio')} / 画像 ${field('ARTISTS','image')} / リンク ${field('ARTISTS','links')}）`,
+    `  ARTISTS    ${items('ARTISTS')}件（紹介文 ${field('ARTISTS','bio')} / 画像 ${field('ARTISTS','image')} / リンク ${field('ARTISTS','links')} / ブッキング ${field('ARTISTS','bookingChecked')}）`,
     `  VENUES     ${items('VENUES')}件（SUBTYPE ${field('VENUES','subtype')} / HOURS ${field('VENUES','hours')} / HOURS_EN ${field('VENUES','hours_en')} / ACCESS ${field('VENUES','access')} / ADDRESS_EN ${field('VENUES','address_en')} / CHARGE_EN ${field('VENUES','charge_en')} / FEATURES ${field('VENUES','features')}）`,
     `  ARTICLES   ${items('ARTICLES')}件（英語本文 ${field('ARTICLES','body_en')} / 関連フェス ${field('ARTICLES','festivalId')} / 関連アーティスト ${field('ARTICLES','artistIds')} / 関連会場 ${field('ARTICLES','venueIds')}）`,
     ...warningLines('アーティスト', artistWarnings),
@@ -10218,6 +10362,7 @@ function fetchPublishedDataJs() {
 }
 
 function publishDataJs(opts){
+  if(!cmsIsAdmin_()) return toast('この操作は管理者だけができます','error');
   opts = opts || {};
   const warn = unsavedEditWarning();
   if (warn && !confirm(warn)) return;
@@ -10350,6 +10495,26 @@ function fmtDate(d){
   }
   return s;
 }
+function bookingCheckedMonth(value){
+  if(value instanceof Date){
+    if(isNaN(value.getTime())) return '';
+    const p=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit'}).formatToParts(value);
+    const v=Object.fromEntries(p.filter(x=>x.type!=='literal').map(x=>[x.type,x.value]));
+    return v.year+'-'+v.month;
+  }
+  const s=String(value??'').trim();
+  if(!s) return '';
+  const monthOnly=!/[Tt]|\sGMT[+-]\d{4}/.test(s) && s.match(/^(\d{4})[-\/]([0-9]{1,2})(?:$|[-\/])/);
+  if(monthOnly){
+    const month=Number(monthOnly[2]);
+    return month>=1&&month<=12 ? monthOnly[1]+'-'+String(month).padStart(2,'0') : '';
+  }
+  const parsed=new Date(s);
+  if(isNaN(parsed.getTime())) return '';
+  const p=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit'}).formatToParts(parsed);
+  const v=Object.fromEntries(p.filter(x=>x.type!=='literal').map(x=>[x.type,x.value]));
+  return v.year+'-'+v.month;
+}
 function buildArtistsJs(rows){
   // draft と id 無し行は公開しない（ARTICLES と同じルール）
   rows = rows.filter(r => String(r.id||'').trim() && (!r.status || String(r.status).toLowerCase() === 'published'));
@@ -10366,6 +10531,20 @@ function buildArtistsJs(rows){
     if(r.bio) l.push('    bio: "'+q(r.bio)+'",');
     if(r.bio_en) l.push('    bio_en: "'+q(r.bio_en)+'",');
     if(r.name_en) l.push('    name_en: "'+q(r.name_en)+'",');
+    const bookingAgency=String(r.BOOKING_AGENCY ?? r.booking_agency ?? '').trim();
+    const bookingUrl=String(r.BOOKING_URL ?? r.booking_url ?? '').trim();
+    const bookingTerritory=String(r.BOOKING_TERRITORY ?? r.booking_territory ?? '').trim();
+    const bookingAsiaAgency=String(r.BOOKING_ASIA_AGENCY ?? r.booking_asia_agency ?? '').trim();
+    const bookingAsiaUrl=String(r.BOOKING_ASIA_URL ?? r.booking_asia_url ?? '').trim();
+    const bookingAsiaTerritory=String(r.BOOKING_ASIA_TERRITORY ?? r.booking_asia_territory ?? '').trim();
+    const bookingChecked=bookingCheckedMonth(r.BOOKING_CHECKED ?? r.booking_checked ?? '');
+    if(bookingAgency) l.push('    bookingAgency: "'+q(bookingAgency)+'",');
+    if(/^https?:\/\//i.test(bookingUrl)) l.push('    bookingUrl: "'+q(bookingUrl)+'",');
+    if(bookingTerritory) l.push('    bookingTerritory: "'+q(bookingTerritory)+'",');
+    if(bookingAsiaAgency) l.push('    bookingAsiaAgency: "'+q(bookingAsiaAgency)+'",');
+    if(/^https?:\/\//i.test(bookingAsiaUrl)) l.push('    bookingAsiaUrl: "'+q(bookingAsiaUrl)+'",');
+    if(bookingAsiaTerritory) l.push('    bookingAsiaTerritory: "'+q(bookingAsiaTerritory)+'",');
+    if(bookingChecked) l.push('    bookingChecked: "'+q(bookingChecked)+'",');
     const venueIds = [...new Set((Array.isArray(r.venueIds) ? r.venueIds : String(r.venueIds || r.venueids || '').split(','))
       .map(v => String(v).trim().toLowerCase()).filter(v => /^[a-z0-9-]+$/.test(v)))];
     if(venueIds.length) l.push('    venueIds: '+JSON.stringify(venueIds)+',');
@@ -10735,7 +10914,7 @@ function resetForm(section){
   const fields={
     venue:['v-id','v-name','v-city','v-area','v-subtype','v-name_kana','v-access','v-access_en','v-hours','v-hours_en','v-charge','v-charge_en','v-image','v-imagePosition','v-gallery','v-gallery-position','v-gallery-2-path','v-gallery-3-path','v-gallery-2-position','v-gallery-3-position','v-capacity','v-address','v-address_en','v-lat','v-lng','v-url','v-instagram','v-desc','v-imageUrl','v-gallery-2-url','v-gallery-3-url'],
     festival:['f-id','f-name','f-name_ja','f-city','f-sound','f-location','f-location_ja','f-url','f-ticketUrl','f-instagram','f-address','f-lat','f-lng','f-dateStart','f-dateEnd','f-image','f-imagePosition','f-flyer','f-heroGradient','f-desc','f-imageUrl','f-flyerUrl'],
-    artist:['a-id','a-name','a-city','a-country','a-genre','a-image','a-imagePosition','a-bio','a-venueIds','a-instagram','a-soundcloud','a-bandcamp','a-website','a-imageUrl'],
+    artist:['a-id','a-name','a-city','a-country','a-genre','a-image','a-imagePosition','a-bio','a-venueIds','a-instagram','a-soundcloud','a-bandcamp','a-website','a-bookingAgency','a-bookingUrl','a-bookingTerritory','a-bookingAsiaAgency','a-bookingAsiaUrl','a-bookingAsiaTerritory','a-bookingChecked','a-imageUrl'],
     event:['e-name','e-date','e-venue','e-city','e-time','e-desc','e-link'],
     article:['ar-id','ar-title','ar-category','ar-date','ar-updatedAt','ar-author','ar-image','ar-imageUrl','ar-readTime','ar-views','ar-excerpt','ar-body','ar-tags','ar-cardRatio','ar-heroRatio','ar-festivalId','ar-artistIds','ar-venueIds','ar-title_en','ar-excerpt_en','ar-body_en'],
     author:['au-id','au-name','au-bio','au-image','au-instagram','au-twitter','au-website'],

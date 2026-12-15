@@ -17,6 +17,13 @@ const list=action({action:'cms_users_list'},{user:admin}); assert.equal(list.use
 const alice=login('pw','alice'); assert.equal(alice.status,'ok'); assert.equal(alice.user.role,'editor'); assert.equal(login('bad','ALICE').status,'error');
 const editor=ctx.cmsSession_(alice.token); assert.equal(action({action:'cms_users_list'},{user:editor}).message,'権限がありません');
 assert.equal(action({action:'cms_users_save',id:editor.uid,name:'Alice',role:'editor'},{user:editor}).status,'error');
+assert.equal(ctx.cmsDenyForRole_({action:'publish_data_js'},{user:editor}).reason,'forbidden');
+assert.equal(ctx.cmsDenyForRole_({action:'delete_row'},{user:editor}).reason,'forbidden');
+const editorBulk={action:'update_row',__bulk:true}; assert.equal(ctx.cmsDenyForRole_(editorBulk,{user:editor}).reason,'forbidden'); assert.equal(editorBulk.__bulk,undefined);
+assert.equal(ctx.cmsDenyForRole_({action:'update_row'},{user:editor}),null);
+assert.equal(ctx.cmsDenyForRole_({action:'publish_data_js'},{user:admin}),null);
+const adminBulk={action:'update_row',__bulk:true}; assert.equal(ctx.cmsDenyForRole_(adminBulk,{user:admin}),null); assert.equal(adminBulk.__bulk,undefined);
+assert.equal(ctx.cmsDenyForRole_({action:'delete_row'},{user:{role:'admin',shared:true}}),null);
 const payload={action:'update_row',sheet:'ARTISTS',row:2,id:'x',name:'new',__expect:{idField:'id',idValue:'x',lastEditedAt:'2026-01-01T00:00:00.000Z'}};
 assert.equal(ctx.cmsGuardedUpdateRow_(payload).status,'ok'); assert.equal(updated.length,1); assert.equal(payload.__expect,undefined);
 updated=[]; sheet.rows[0][1]=new Date('2026-01-02T00:00:00.000Z'); const conflict=ctx.cmsGuardedUpdateRow_({action:'update_row',sheet:'ARTISTS',row:2,id:'x',__expect:{idField:'id',idValue:'x',lastEditedAt:'2026-01-01T00:00:00.000Z'}}); assert.equal(conflict.status,'conflict'); assert.equal(updated.length,0);

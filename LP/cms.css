@@ -23,6 +23,7 @@ input,select,textarea,button{font-family:var(--font-body);font-size:.9rem;color:
 .sidebar-logo span{color:var(--accent);font-size:.7rem;font-family:var(--font-mono);display:block;letter-spacing:1px;margin-top:2px}
 .sidebar nav{padding:16px 12px;flex:1}
 .sidebar nav button{display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;background:none;border:1px solid transparent;border-radius:var(--radius);cursor:pointer;font-family:var(--font-mono);font-size:.8rem;letter-spacing:1px;text-transform:uppercase;color:var(--text2);transition:.2s;text-align:left}
+.sidebar button[hidden],.sidebar > div[hidden]{display:none !important}
 .sidebar nav button:hover{color:var(--text);background:var(--bg3)}
 .sidebar nav button.active{color:var(--text);background:var(--bg3);border-color:var(--border)}
 .sidebar nav button .icon{font-size:1rem;width:20px;text-align:center}
@@ -227,6 +228,7 @@ label .req-star{color:var(--accent);margin-left:4px}
 .cms-edit-conflict-confirm{margin:0 0 8px;color:var(--yellow);font-size:.75rem}
 .edit-checking-status,.edit-stale-note{font-size:.68rem;color:var(--yellow);letter-spacing:0}
 .edit-stale-note{display:flex;align-items:center;gap:8px;flex:1;flex-wrap:wrap}
+.edit-backup-note{display:flex;align-items:center;gap:8px;flex:1;flex-wrap:wrap;color:var(--yellow);font-size:.68rem;letter-spacing:0}
 .dialog-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:500;align-items:center;justify-content:center}
 .dialog-overlay.show{display:flex}
 .dialog-box{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:28px 32px;max-width:400px;width:90%}

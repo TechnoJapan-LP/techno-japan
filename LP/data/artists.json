@@ -1,5 +1,5 @@
 {
-  "_generatedAt": "2026-12-07T09:56:59.775Z",
+  "_generatedAt": "2026-12-15T09:56:37.253Z",
   "count": 160,
   "items": [
     {
@@ -16,7 +16,10 @@
       "STATUS": "published",
       "metaDescription": "千葉発、東京を拠点に世界で活躍するDJ Nobu。パンクとハードコアを原点に、ダークでヒプノティックなテクノを追求。DIYパーティーFuture Terrorやレーベル Bitta、名作ミックス Nuit Noire など、その軌跡とサウンドを紹介します。",
       "name_en": "DJ Nobu",
-      "bio_en": "DJ Nobu started out in Chiba and now plays around the world from his base in Tokyo. His roots are in the punk and hardcore scenes of the '90s. Dark, hypnotic techno is the axis, but he draws in house and ambient on his own terms. In 2001 he started Future Terror, a DIY party in Chiba, and he holds the residency Reprise at WOMB in Shibuya. In 2012 he launched the label Bitta. His mixes include No Way Back (2006), ON (2010) and Nuit Noire (2015). He has released Sway on Semantica and the Nepia EP (2021) on Non Series, and Bitta has put out Final Trace (2026), the debut album by Doltz, and Wax and Wane, a split with JakoJako."
+      "bio_en": "DJ Nobu started out in Chiba and now plays around the world from his base in Tokyo. His roots are in the punk and hardcore scenes of the '90s. Dark, hypnotic techno is the axis, but he draws in house and ambient on his own terms. In 2001 he started Future Terror, a DIY party in Chiba, and he holds the residency Reprise at WOMB in Shibuya. In 2012 he launched the label Bitta. His mixes include No Way Back (2006), ON (2010) and Nuit Noire (2015). He has released Sway on Semantica and the Nepia EP (2021) on Non Series, and Bitta has put out Final Trace (2026), the debut album by Doltz, and Wax and Wane, a split with JakoJako.",
+      "BOOKING_AGENCY": "Triangle Agency",
+      "BOOKING_URL": "https://triangleagency.com/",
+      "BOOKING_CHECKED": "2026-12"
     },
     {
       "ID": "wata-igarashi",
@@ -33,7 +36,10 @@
       "metaDescription": "東京出身・アムステルダム拠点のテクノDJ/プロデューサーWATA IGARASHI。サイケデリックで宇宙的なサウンドデザインと催眠的なミキシングで世界を魅了。KompaktやDekmantelからのアルバム、BerghainやLabyrinth出演まで、その軌跡と魅力を紹介。",
       "name_en": "WATA IGARASHI",
       "bio_en": "One of Japan's foremost techno DJs and producers. With roots in Tokyo and now based in Amsterdam, he has earned international acclaim for a singular sound that is at once psychedelic and cosmic in scale. Meticulous sound design and tight mixing guide the dancefloor into hypnotic territory. He has released work on esteemed labels such as The Bunker NY and Time to Express, along with albums including *Agartha* on Kompakt and *My Supernova* on Dekmantel. Having performed at major clubs and festivals around the world — among them Berghain in Berlin and Labyrinth in Japan — he remains at the forefront of the contemporary techno scene.",
-      "imagePosition": "center top"
+      "imagePosition": "center top",
+      "BOOKING_AGENCY": "Triangle Agency",
+      "BOOKING_URL": "https://triangleagency.com/",
+      "BOOKING_CHECKED": "2026-12"
     },
     {
       "ID": "kotsu",
@@ -266,7 +272,11 @@
       "STATUS": "published",
       "metaDescription": "アムステルダムのレーベル兼レコード店Rush Hourを1997年から率いるDJ、Antal。ハウスやテクノの新作と旧譜の再発を手がけながら、ファンクやワールドディスコまでジャンルの枠を超えて繋ぐ独自のプレイスタイルに迫ります。",
       "name_en": "Antal",
-      "bio_en": "Amsterdam DJ Antal has run Rush Hour with a close crew since 1997. He is also a curator, an entrepreneur and a football trainer. Drawing on a deep record collection, he anchors his sets in raw house from Chicago and Detroit, then moves seamlessly into Afro-funk, forgotten disco and boogie. His strength is selection: even the most obscure record lands, because he knows exactly when to play it and how it sits between what comes before and after. A b2b with Hunee at Lowlands Festival in 2014 took his DJing international, from across Europe to Tokyo and San Francisco. Rush Hour now spans a label, a distribution arm and a record store, reissuing overlooked records alongside new music, and Antal's DJing works in the same spirit, linking eras and generations."
+      "bio_en": "Amsterdam DJ Antal has run Rush Hour with a close crew since 1997. He is also a curator, an entrepreneur and a football trainer. Drawing on a deep record collection, he anchors his sets in raw house from Chicago and Detroit, then moves seamlessly into Afro-funk, forgotten disco and boogie. His strength is selection: even the most obscure record lands, because he knows exactly when to play it and how it sits between what comes before and after. A b2b with Hunee at Lowlands Festival in 2014 took his DJing international, from across Europe to Tokyo and San Francisco. Rush Hour now spans a label, a distribution arm and a record store, reissuing overlooked records alongside new music, and Antal's DJing works in the same spirit, linking eras and generations.",
+      "BOOKING_AGENCY": "Octopus Agents",
+      "BOOKING_URL": "https://octopus-agents.com/",
+      "BOOKING_TERRITORY": "Worldwide",
+      "BOOKING_CHECKED": "2026-12"
     },
     {
       "ID": "hunee",
@@ -283,7 +293,11 @@
       "STATUS": "published",
       "metaDescription": "ドイツのボーフム育ちで韓国にルーツを持つDJ兼プロデューサー、Huneeのプロフィール。ベルリンのレコード店勤務を経てアムステルダムのRush Hourへ。2015年のアルバムHunch Musicや主宰レーベルLifetonesまで、その軌跡を紹介します。",
       "name_en": "Hunee",
-      "bio_en": "Hunee grew up in Bochum, a former industrial city in western Germany, the son of South Korean parents. He moved to Berlin three days after finishing school, digging and working in record shops while DJing around the city. Now back in Amsterdam as part of the Rush Hour family, he has released on Rush Hour, W.T. and Future Times, including the 2015 album Hunch Music, and runs the Lifetones label."
+      "bio_en": "Hunee grew up in Bochum, a former industrial city in western Germany, the son of South Korean parents. He moved to Berlin three days after finishing school, digging and working in record shops while DJing around the city. Now back in Amsterdam as part of the Rush Hour family, he has released on Rush Hour, W.T. and Future Times, including the 2015 album Hunch Music, and runs the Lifetones label.",
+      "BOOKING_AGENCY": "T S Agency",
+      "BOOKING_URL": "https://t-s-agency.com/",
+      "BOOKING_TERRITORY": "Worldwide",
+      "BOOKING_CHECKED": "2026-12"
     },
     {
       "ID": "ben-ufo",
@@ -297,7 +311,11 @@
       "SOUNDCLOUD": "https://soundcloud.com/benufo",
       "STATUS": "published",
       "metaDescription": "自作トラックをほとんど持たないまま、選曲だけで世界の第一線に立ち続けるUKのDJ、Ben UFO。Hessle Audioの共同主宰者としての歩みと、Rinse FMでの長年のレギュラー番組、そしてDJという職能の定義を実践で押し広げてきた軌跡をたどる。",
-      "bio_en": "A UK DJ whose instincts were shaped by rave culture as it ran through dubstep and drum & bass. His selections cross house, techno, broken rhythms and the experimental, slipping surprise and play into a tightly built flow. In 2007 he co-founded Hessle Audio with Pearson Sound and Pangaea. The label has held to a spacious, percussive sound, putting out early records by Blawan, Peverelist, Untold and Joe. His Rinse FM show and the mix CDs Rinse:16 (2011) and FabricLive.67 (2013) document how that sound has evolved. His approach goes back to the sound system culture of Plastic People in London. From fabric and Panorama Bar to Golden Pudel in Hamburg and Contact in Tokyo, he works strange tracks and unreleased material into his sets."
+      "bio_en": "A UK DJ whose instincts were shaped by rave culture as it ran through dubstep and drum & bass. His selections cross house, techno, broken rhythms and the experimental, slipping surprise and play into a tightly built flow. In 2007 he co-founded Hessle Audio with Pearson Sound and Pangaea. The label has held to a spacious, percussive sound, putting out early records by Blawan, Peverelist, Untold and Joe. His Rinse FM show and the mix CDs Rinse:16 (2011) and FabricLive.67 (2013) document how that sound has evolved. His approach goes back to the sound system culture of Plastic People in London. From fabric and Panorama Bar to Golden Pudel in Hamburg and Contact in Tokyo, he works strange tracks and unreleased material into his sets.",
+      "BOOKING_AGENCY": "THE·TEAM",
+      "BOOKING_URL": "https://the.team/",
+      "BOOKING_TERRITORY": "Worldwide (excl. Americas)",
+      "BOOKING_CHECKED": "2026-12"
     },
     {
       "ID": "daphni",
@@ -325,7 +343,10 @@
       "SOUNDCLOUD": "https://soundcloud.com/djmaria-jp",
       "STATUS": "published",
       "metaDescription": "東京発の新世代テクノを体現するDJ MARIA.。グルーヴィーなテクノとトランスを軸に、ダウンテンポやアンビエントまで織り込む没入感あるセットで注目を集める。ベルリンBerghain、ベルギーLa Nature、ノルウェーMonument、ポルトガルBOOMなど world級の舞台に立つ彼女の魅力に迫る。",
-      "bio_en": "One of the DJs who define Tokyo's new-generation techno. Groovy techno and trance sit at the centre, with downtempo and ambient woven through, in sets known for building a narrative across a night. DJ MARIA. has played Berghain in Berlin, La Nature in Belgium, Monument in Norway and BOOM in Portugal."
+      "bio_en": "One of the DJs who define Tokyo's new-generation techno. Groovy techno and trance sit at the centre, with downtempo and ambient woven through, in sets known for building a narrative across a night. DJ MARIA. has played Berghain in Berlin, La Nature in Belgium, Monument in Norway and BOOM in Portugal.",
+      "BOOKING_AGENCY": "Octopus Agents",
+      "BOOKING_URL": "https://octopus-agents.com/",
+      "BOOKING_CHECKED": "2026-12"
     },
     {
       "ID": "dungeoneering",
@@ -370,7 +391,11 @@
       "STATUS": "published",
       "metaDescription": "神経科学の博士号を持つロンドンの鬼才 Sam Shepherd ことFloating Points。Eglo と Pluto の設立から、Elaenia、Pharoah Sanders との Promises、2024年の Cascade まで、その軌跡をたどる。",
       "name_en": "Floating Points",
-      "bio_en": "Sam Shepherd grew up in Manchester and earned a PhD in neuroscience at UCL. Shepherd co-founded Eglo Records with Alexander Nut in 2008 and set up the Pluto label in 2015, the year the debut Floating Points album \"Elaenia\" came out. \"Promises\", made with Pharoah Sanders and the London Symphony Orchestra, followed in 2021, and \"Cascade\" in 2024."
+      "bio_en": "Sam Shepherd grew up in Manchester and earned a PhD in neuroscience at UCL. Shepherd co-founded Eglo Records with Alexander Nut in 2008 and set up the Pluto label in 2015, the year the debut Floating Points album \"Elaenia\" came out. \"Promises\", made with Pharoah Sanders and the London Symphony Orchestra, followed in 2021, and \"Cascade\" in 2024.",
+      "BOOKING_AGENCY": "THE·TEAM",
+      "BOOKING_URL": "https://the.team/",
+      "BOOKING_TERRITORY": "Worldwide",
+      "BOOKING_CHECKED": "2026-12"
     },
     {
       "ID": "gerd-janson",
@@ -386,7 +411,10 @@
       "STATUS": "published",
       "metaDescription": "フランクフルトを拠点に活躍するDJ、Gerd Jansonの軌跡。2002年設立のレーベルRunning Backでハウスとディスコを発信し、Robert Johnsonでのパーティー主宰や音楽ライターとしての顔も持つ重要人物を紹介します。",
       "name_en": "Gerd Janson",
-      "bio_en": "Frankfurt-based DJ Gerd Janson co-founded Running Back with Thorsten Scheu (Glance) in 2002, and the label has stayed rooted in house and disco ever since. His first residency came in 1998 at Café Kesselhaus in Darmstadt; later he hosted the Liquid nights at Frankfurt's Robert Johnson alongside Thomas Hammann. Away from the booth, he wrote about music for Groove and Spex."
+      "bio_en": "Frankfurt-based DJ Gerd Janson co-founded Running Back with Thorsten Scheu (Glance) in 2002, and the label has stayed rooted in house and disco ever since. His first residency came in 1998 at Café Kesselhaus in Darmstadt; later he hosted the Liquid nights at Frankfurt's Robert Johnson alongside Thomas Hammann. Away from the booth, he wrote about music for Groove and Spex.",
+      "BOOKING_AGENCY": "T S Agency",
+      "BOOKING_URL": "https://t-s-agency.com/",
+      "BOOKING_CHECKED": "2026-12"
     },
     {
       "ID": "gonno",
@@ -402,7 +430,11 @@
       "STATUS": "published",
       "metaDescription": "日本のハウス/テクノシーンを牽引するDJ/プロデューサーGonnoのプロフィール。International FeelやOstgut-Tonなど海外レーベルからの作品、Pitchforkも評価した2ndアルバム、増村和彦とのライブユニットまで軌跡を紹介。",
       "bio_en": "A DJ and producer working in Japan's house and techno scene. He has released mainly on overseas labels including International Feel Recordings (Ibiza), Beats In Space (New York) and Ostgut Ton (Berlin). His second album, Remember The Life Is Beautiful (2015), was covered by Pitchfork and Resident Advisor and named among the year's best by Japan's Music Magazine. He also performs live with drummer and percussionist Kazuhiko Masumura as Gonno x Masumura, whose album In Circles pairs acid-tinged, melodic synths with live drumming shaped by Afrobeat.",
-      "imagePosition": "center"
+      "imagePosition": "center",
+      "BOOKING_ASIA_AGENCY": "MIHN",
+      "BOOKING_ASIA_URL": "https://www.mihn.hk/artist-roster/international-artists",
+      "BOOKING_ASIA_TERRITORY": "Asia",
+      "BOOKING_CHECKED": "2026-12"
     },
     {
       "ID": "haai",
@@ -419,7 +451,11 @@
       "STATUS": "published",
       "metaDescription": "西オーストラリア出身、ロンドン拠点のプロデューサー兼DJ、HAAiことTeneil Throssellを紹介。Phonoxのレジデントから世界へ。Muteからのアルバム『Baby, We're Ascending』『HUMANiSE』、DJ-Kicks参加まで経歴と魅力を解説。",
       "name_en": "HAAi",
-      "bio_en": "HAAi is Teneil Throssell, a producer and DJ from Western Australia now based in London. She started out as a singer-songwriter, and in London held a residency at Phonox in Brixton. Her debut album \"Baby, We're Ascending\" came out on Mute in 2022, followed by \"HUMANiSE\" on the same label in 2025. In 2023 she mixed an instalment of !K7's DJ-Kicks series."
+      "bio_en": "HAAi is Teneil Throssell, a producer and DJ from Western Australia now based in London. She started out as a singer-songwriter, and in London held a residency at Phonox in Brixton. Her debut album \"Baby, We're Ascending\" came out on Mute in 2022, followed by \"HUMANiSE\" on the same label in 2025. In 2023 she mixed an instalment of !K7's DJ-Kicks series.",
+      "BOOKING_AGENCY": "Earth Agency",
+      "BOOKING_URL": "https://earth-agency.com/",
+      "BOOKING_TERRITORY": "Worldwide",
+      "BOOKING_CHECKED": "2026-12"
     },
     {
       "ID": "helena-hauff",
@@ -436,7 +472,11 @@
       "metaDescription": "ハンブルクを拠点に活躍するDJ/プロデューサー、Helena Hauffを紹介。テクノ、エレクトロ、アシッドを横断しハードウェアで紡ぐ硬質なサウンド、Werkdiscsからの『Discreet Desires』、Ninja Tuneの『Qualm』、自身のレーベルReturn To Disorderまで徹底解説。",
       "name_en": "Helena Hauff",
       "bio_en": "Hamburg DJ and producer Helena Hauff moves across techno, electro and acid, building tracks on hardware. The debut album \"Discreet Desires\" came out on Werkdiscs in 2015, followed by \"Qualm\" on Ninja Tune in 2018. 2015 also saw the launch of Helena Hauff's own label, Return To Disorder.",
-      "imagePosition": "center top"
+      "imagePosition": "center top",
+      "BOOKING_AGENCY": "Annex Agency",
+      "BOOKING_URL": "https://annexagency.co.uk/",
+      "BOOKING_TERRITORY": "Old World / Australasia",
+      "BOOKING_CHECKED": "2026-12"
     },
     {
       "ID": "jonathan-kusuma",
@@ -452,7 +492,11 @@
       "STATUS": "published",
       "metaDescription": "ジャカルタ拠点のプロデューサー兼DJ、Jonathan Kusuma。コレクティブ兼レーベルDekadenzを主宰し、ベルリンの名門Cocktail d'Amoreなどから作品を発表。インドネシアのアンダーグラウンドを牽引する男の経歴とリリースをチェック。",
       "name_en": "Jonathan Kusuma",
-      "bio_en": "Jonathan Kusuma is a musician, producer and DJ from Jakarta, where Dekadenz, the collective, label and party he started with two friends, keeps him rooted. His debut EP \"Gong 3000\" came out on I'm a Cliché in 2014, and the \"Black Magic EP\" followed on Cocktail d'Amore in 2016. Before Dekadenz he was involved with the local labels Space.rec (2009 to 2015) and Akamady Records, the latter with Gerhan Ferdinal, aka Komodo."
+      "bio_en": "Jonathan Kusuma is a musician, producer and DJ from Jakarta, where Dekadenz, the collective, label and party he started with two friends, keeps him rooted. His debut EP \"Gong 3000\" came out on I'm a Cliché in 2014, and the \"Black Magic EP\" followed on Cocktail d'Amore in 2016. Before Dekadenz he was involved with the local labels Space.rec (2009 to 2015) and Akamady Records, the latter with Gerhan Ferdinal, aka Komodo.",
+      "BOOKING_ASIA_AGENCY": "MIHN",
+      "BOOKING_ASIA_URL": "https://www.mihn.hk/artist-roster/international-artists",
+      "BOOKING_ASIA_TERRITORY": "Asia",
+      "BOOKING_CHECKED": "2026-12"
     },
     {
       "ID": "jonny-rock",
@@ -468,7 +512,11 @@
       "STATUS": "published",
       "metaDescription": "ロンドンのハウス/ディスコDJ、Jonny Rockのプロフィール。PhonicaやBlackmarket Recordsでの店員時代、Luke SolomonのFreaksでのギター参加、Playhouseからのリリース歴、シカゴハウスとブギー、トルコのサイケを混ぜる独自のDJスタイルを紹介します。",
       "name_en": "Jonny Rock",
-      "bio_en": "Jonny Rock is a London DJ and producer from the city's house and disco scene. In the 2000s he worked behind the counter at Phonica and Blackmarket Records, and he played guitar in Luke Solomon's Freaks project. Releases include Make Love in Public Spaces, Cabin Fever, Wolf + Lamb Black, Playhouse and Music for Freaks. His sets link old school Chicago house, underground disco and boogie, sometimes with Turkish psychedelic records dug up in Istanbul and Izmir."
+      "bio_en": "Jonny Rock is a London DJ and producer from the city's house and disco scene. In the 2000s he worked behind the counter at Phonica and Blackmarket Records, and he played guitar in Luke Solomon's Freaks project. Releases include Make Love in Public Spaces, Cabin Fever, Wolf + Lamb Black, Playhouse and Music for Freaks. His sets link old school Chicago house, underground disco and boogie, sometimes with Turkish psychedelic records dug up in Istanbul and Izmir.",
+      "BOOKING_AGENCY": "Interwave",
+      "BOOKING_URL": "https://interwave.live/",
+      "BOOKING_TERRITORY": "Worldwide",
+      "BOOKING_CHECKED": "2026-12"
     },
     {
       "ID": "kikiorix",
@@ -499,7 +547,11 @@
       "metaDescription": "Digital Mystikz、DMZ、DEEP MEDi MUSIK。ロンドン南部からダブステップを生んだプロデューサー、Mala。2012年のMala in Cuba、今世紀の名曲投票2位のAnti War Dubまで、ダブステップ創始者の歩みをたどる。",
       "name_en": "Mala",
       "bio_en": "Mark Lawrence, raised in South Norwood, South London, helped shape dubstep before it had a name, as one half of Digital Mystikz with Coki and a founding member of DMZ. He set up DEEP MEDi MUSIK in 2006 and released \"Mala in Cuba\" in 2012. In 2025 his 2006 track \"Anti War Dub\" came second in RA's Favourite Music of the Century poll.",
-      "imagePosition": "center top"
+      "imagePosition": "center top",
+      "BOOKING_AGENCY": "THE·TEAM",
+      "BOOKING_URL": "https://the.team/",
+      "BOOKING_TERRITORY": "EU / ROW",
+      "BOOKING_CHECKED": "2026-12"
     },
     {
       "ID": "nc4k",
@@ -529,7 +581,11 @@
       "metaDescription": "香港とハノイを拠点にアジアのダンスシーンを牽引するDJ、Ouissam。Cliché Records設立に始まり、Homesick、Fragrant Harbourを主宰。クラブSavage開設、クィア・パーティーSnug、フェスEquationのキュレーションまで、その活動の全貌を紹介。",
       "name_en": "Ouissam",
       "bio_en": "A DJ who has spent more than a decade working across Asia. Ouissam founded Cliché Records in Hong Kong, one of the first in the city to push a mix of disco, house and techno, then started the Homesick and Fragrant Harbour labels. In Hanoi he set up the club Savage, where he runs the monthly queer night Snug, and he also curates the Equation festival.",
-      "imagePosition": "center top"
+      "imagePosition": "center top",
+      "BOOKING_ASIA_AGENCY": "Equation Agency",
+      "BOOKING_ASIA_URL": "https://equation-agency.com/",
+      "BOOKING_ASIA_TERRITORY": "Asia",
+      "BOOKING_CHECKED": "2026-12"
     },
     {
       "ID": "yamarchy",
@@ -563,7 +619,10 @@
       "metaDescription": "ロッテルダム発のDJ、Suze Ijó。David MancusoのLoftに影響を受けたコミュニティFirst Floorで育ち、シカゴ・ハウスや80年代のソウルフルなグルーヴを紡ぐ。Panorama BarやDe School、Dekmantel Festivalでのキュレーションまで、その軌跡を紹介。",
       "name_en": "Suze Ijó",
       "bio_en": "A Rotterdam-born DJ whose record collecting stepped up when she joined First Floor, a now-closed community space in her home city modelled on David Mancuso's Loft parties. That Loft ethos runs through sets of Chicago house, uplifting 80s cuts and warm soulful grooves. She has played Panorama Bar, De School and Nowadays, and curated the Connects Stage at Dekmantel Festival.",
-      "imagePosition": "center top"
+      "imagePosition": "center top",
+      "BOOKING_AGENCY": "Minor AM",
+      "BOOKING_URL": "https://minor-am.com/",
+      "BOOKING_CHECKED": "2026-12"
     },
     {
       "ID": "four-tet",
@@ -580,7 +639,11 @@
       "STATUS": "published",
       "metaDescription": "ロンドンのプロデューサー Kieran Hebden ことFour Tet。Fridgeを経て1998年にソロ始動し、PauseやRounds、There Is Love in Youで知られる。Steve Reidとの即興、BurialやThom Yorkeとの共作まで、その音楽遍歴をたどる。",
       "name_en": "Four Tet",
-      "bio_en": "Four Tet is London producer and DJ Kieran Hebden. After the post-rock band Fridge, he started the project in 1998 with the 36-minute single \"Thirtysixtwentyfive\". Albums like \"Pause\" (2001), \"Rounds\" (2003) and \"There Is Love in You\" (2010) built his name, alongside improvised records with drummer Steve Reid and collaborations with Burial and Thom Yorke."
+      "bio_en": "Four Tet is London producer and DJ Kieran Hebden. After the post-rock band Fridge, he started the project in 1998 with the 36-minute single \"Thirtysixtwentyfive\". Albums like \"Pause\" (2001), \"Rounds\" (2003) and \"There Is Love in You\" (2010) built his name, alongside improvised records with drummer Steve Reid and collaborations with Burial and Thom Yorke.",
+      "BOOKING_AGENCY": "Eat Your Own Ears",
+      "BOOKING_URL": "https://www.eatyourownears.com/",
+      "BOOKING_TERRITORY": "UK / Europe / Rest of World",
+      "BOOKING_CHECKED": "2026-12"
     },
     {
       "ID": "eric-cloutier",
@@ -597,7 +660,10 @@
       "STATUS": "published",
       "metaDescription": "デトロイト生まれベルリン在住のDJ、Eric Cloutier。ニューヨークのThe Bunkerで培った長尺ミックスの技術を武器に、現在はTresorのレジデントとして活躍。25年以上のキャリアで掘り続けた深く催眠的なダブ・テクノの美学と、主宰レーベルPalinoiaの活動を紹介する。",
       "name_en": "Eric Cloutier",
-      "bio_en": "Detroit-born, Berlin-based DJ Eric Cloutier spent years as a mainstay of New York's The Bunker before moving to Berlin, where he is now a resident at Tresor. Over a 25-plus year career he has kept digging for deep, hypnotic, dubby records. His label Palinoia releases his own productions alongside music from newer names."
+      "bio_en": "Detroit-born, Berlin-based DJ Eric Cloutier spent years as a mainstay of New York's The Bunker before moving to Berlin, where he is now a resident at Tresor. Over a 25-plus year career he has kept digging for deep, hypnotic, dubby records. His label Palinoia releases his own productions alongside music from newer names.",
+      "BOOKING_AGENCY": "Outlined AM",
+      "BOOKING_URL": "https://outlined-am.com/",
+      "BOOKING_CHECKED": "2026-12"
     },
     {
       "ID": "fuji",
@@ -629,7 +695,14 @@
       "metaDescription": "ノルウェーのスペースディスコを担ってきたDJ／プロデューサー、Prins Thomas。ブレイクダンスからヒップホップやエレクトロを掛け始め、ベーシストとしてのバンド活動を経て、2003年からLindstrømと制作を重ねる。ノルウェーの才能に絞ったレーベルFull Puppも主宰。その歩みを紹介。",
       "name_en": "Prins Thomas",
       "bio_en": "Thomas Moen Hermansen is a DJ, producer and remixer at the heart of Norwegian space disco. He started mixing hip hop and electro as an extension of breakdancing, then went on to play bass in a long run of bands. He has worked with Lindstrøm since 2003, and runs Full Pupp, a label devoted to Norwegian talent, alongside sublabels including Internasjonal.",
-      "imagePosition": "center"
+      "imagePosition": "center",
+      "BOOKING_AGENCY": "Neptune Music",
+      "BOOKING_URL": "https://neptunemusic.net/",
+      "BOOKING_TERRITORY": "Worldwide (excl. Japan)",
+      "BOOKING_ASIA_AGENCY": "AHB Production",
+      "BOOKING_ASIA_URL": "https://ahbproduction.com/",
+      "BOOKING_ASIA_TERRITORY": "Japan",
+      "BOOKING_CHECKED": "2026-12"
     },
     {
       "ID": "rami",
@@ -741,7 +814,10 @@
       "STATUS": "published",
       "metaDescription": "サウンドアーティスト／DJのDoltz.を紹介。Omega PointとDJ Nobu主宰のBittaに参加し、ノルウェーのMonumentや東京のWOMBでプレイ。シンセサイザーを用いた制作やドローイングも手がける注目アーティストの素顔に迫る。",
       "name_en": "Doltz.",
-      "bio_en": "A sound artist and DJ involved with Omega Point and with Bitta, the outfit run by DJ Nobu. Doltz has played Monument in Norway and WOMB in Tokyo, and also works with synthesizers and drawing."
+      "bio_en": "A sound artist and DJ involved with Omega Point and with Bitta, the outfit run by DJ Nobu. Doltz has played Monument in Norway and WOMB in Tokyo, and also works with synthesizers and drawing.",
+      "BOOKING_AGENCY": "KLS Bookings",
+      "BOOKING_URL": "https://www.klsbookings.com/",
+      "BOOKING_CHECKED": "2026-12"
     },
     {
       "ID": "joma",
@@ -923,7 +999,10 @@
       "SOUNDCLOUD": "https://soundcloud.com/acidpauli",
       "STATUS": "published",
       "metaDescription": "ベルリンを拠点に活動するMartin Gretschmannのソロ名義、Acid Pauli。Nico Stojanと共にレーベルOuïeを主宰し、ダンスフロアと実験性を自在に行き来するDJセットで唯一無二の存在感を放つアーティストのプロフィールを紹介します。",
-      "bio_en": "The solo alias of Berlin-based Martin Gretschmann. He co-runs the label Ouïe with Nico Stojan and is known for a distinctive strain of dance music—rooted in techno and house, yet psychedelic and experimental."
+      "bio_en": "The solo alias of Berlin-based Martin Gretschmann. He co-runs the label Ouïe with Nico Stojan and is known for a distinctive strain of dance music—rooted in techno and house, yet psychedelic and experimental.",
+      "BOOKING_AGENCY": "T S Agency",
+      "BOOKING_URL": "https://t-s-agency.com/",
+      "BOOKING_CHECKED": "2026-12"
     },
     {
       "ID": "alabaster-deplume",
@@ -1135,7 +1214,10 @@
       "STATUS": "published",
       "metaDescription": "ブリストル出身のHugh PescodによるジャングルDnB名義Clipz。Full CycleやDigital Soundboyでの初期作から、Redlight名義とLobster Boy設立を経てハウスやベースへ拡張、約10年ののち原点へ回帰するまでの軌跡を紹介。",
       "name_en": "CLIPZ",
-      "bio_en": "Clipz is the jungle and drum & bass alias of Bristol DJ/producer Hugh Pescod. He released on Full Cycle and Digital Soundboy from the early 2000s, then in 2009 switched to Redlight and launched his Lobster Boy label, pushing into house and bass music. After a decade under that name, he has come back to Clipz and the sound he started with."
+      "bio_en": "Clipz is the jungle and drum & bass alias of Bristol DJ/producer Hugh Pescod. He released on Full Cycle and Digital Soundboy from the early 2000s, then in 2009 switched to Redlight and launched his Lobster Boy label, pushing into house and bass music. After a decade under that name, he has come back to Clipz and the sound he started with.",
+      "BOOKING_AGENCY": "Earth Agency",
+      "BOOKING_URL": "https://earth-agency.com/",
+      "BOOKING_CHECKED": "2026-12"
     },
     {
       "ID": "dj-hype",
@@ -1165,7 +1247,10 @@
       "STATUS": "published",
       "metaDescription": "静岡出身・ベルリン拠点のDJ MASDA。90年代から掘り続けるレコードを武器に、初期テクノからエレクトロ、ハウスまでを自在に行き来する。So Inagawaとともに主宰するCabaret Recordingsや、Bassiani、Dimensions、Resident Advisorへのミックス提供まで、その軌跡を紹介。",
       "name_en": "DJ MASDA",
-      "bio_en": "A DJ born and raised at the foot of Mt. Fuji in Shizuoka, now working between Japan and Berlin. DJ Masda started out playing vinyl in the '90s and has kept digging deeper into house and techno ever since. His selections blend old and new with precise mixing, as heard in mixes for Resident Advisor, XLR8R, NightClubber.ro, Technique Tokyo, Undersound, Bassiani and Dimensions. In Tokyo, his parties Cabaret and Middle of NowHere have brought in like-minded DJs from Japan and abroad. He co-founded the label Cabaret Recordings with So Inagawa, and leads A&R at the Tokyo distributor Energy Flash Distribution."
+      "bio_en": "A DJ born and raised at the foot of Mt. Fuji in Shizuoka, now working between Japan and Berlin. DJ Masda started out playing vinyl in the '90s and has kept digging deeper into house and techno ever since. His selections blend old and new with precise mixing, as heard in mixes for Resident Advisor, XLR8R, NightClubber.ro, Technique Tokyo, Undersound, Bassiani and Dimensions. In Tokyo, his parties Cabaret and Middle of NowHere have brought in like-minded DJs from Japan and abroad. He co-founded the label Cabaret Recordings with So Inagawa, and leads A&R at the Tokyo distributor Energy Flash Distribution.",
+      "BOOKING_AGENCY": "Octopus Agents",
+      "BOOKING_URL": "https://octopus-agents.com/",
+      "BOOKING_CHECKED": "2026-12"
     },
     {
       "ID": "guchon",
@@ -1198,7 +1283,9 @@
       "STATUS": "published",
       "metaDescription": "インド・ゴアを拠点に活動するDJ/プロデューサーKohra。ウルドゥー語で霧を意味する名を持ち、2011年設立のQilla Recordsを主宰。2024年には100作目となる大型コンピ Chakravyuh を発表。アンビエントからアシッド、トランス、ジャングルまで横断する独自の世界を紹介します。",
       "name_en": "Kohra",
-      "bio_en": "A DJ and producer based in Goa, India, whose name is Urdu for fog. Kohra founded Qilla Records in 2011, and in 2024 the label marked its 100th release with \"Chakravyuh\", a compilation of more than 35 artists. His sets drift through ambient, acid, trance, techno and jungle, and his own records have also landed on Bedrock and Spacelab."
+      "bio_en": "A DJ and producer based in Goa, India, whose name is Urdu for fog. Kohra founded Qilla Records in 2011, and in 2024 the label marked its 100th release with \"Chakravyuh\", a compilation of more than 35 artists. His sets drift through ambient, acid, trance, techno and jungle, and his own records have also landed on Bedrock and Spacelab.",
+      "BOOKING_AGENCY": "Interbeing Agency",
+      "BOOKING_CHECKED": "2026-12"
     },
     {
       "ID": "lady-shaka",
@@ -1271,7 +1358,10 @@
       "STATUS": "published",
       "metaDescription": "Paquita Gordonはイタリアとスペインを拠点に全曲レコードでプレイするDJ。サイケデリアやダブ、スピリチュアルジャズが交差するコズミックな世界と、ハウスやテクノ、ドラムンベース、トランスを行き来するクラブの顔を併せ持つ。RA.639も手がける彼女の音楽観を紹介する。",
       "name_en": "Paquita Gordon",
-      "bio_en": "A vinyl-only DJ working between Italy and Spain. Her sets have two sides: a cosmic one that moves through psychedelia, black music, ambient, dub, folk and spiritual jazz, and a club one that runs from house and techno to drum and bass and trance. She is drawn to the tribal roots of sound and the ritual, collective side of live music, and recorded RA.639 for the RA podcast."
+      "bio_en": "A vinyl-only DJ working between Italy and Spain. Her sets have two sides: a cosmic one that moves through psychedelia, black music, ambient, dub, folk and spiritual jazz, and a club one that runs from house and techno to drum and bass and trance. She is drawn to the tribal roots of sound and the ritual, collective side of live music, and recorded RA.639 for the RA podcast.",
+      "BOOKING_AGENCY": "Triangle Agency",
+      "BOOKING_URL": "https://triangleagency.com/",
+      "BOOKING_CHECKED": "2026-12"
     },
     {
       "ID": "powder",
@@ -1302,7 +1392,10 @@
       "STATUS": "published",
       "metaDescription": "ロンドンを拠点に160BPM超の高速サウンドを鳴らすDJ／プロデューサーSHERELLE。NAINAと立ち上げたHOOVERSOUND、黒人やLGBTQIのアーティストを支援するBEAUTIFUL、デビュー作WITH A VENGEANCE、DJ Mag受賞歴まで徹底解説。",
       "name_en": "SHERELLE",
-      "bio_en": "A London DJ and producer who has made 160bpm and up her home turf. She co-founded HOOVERSOUND with NAINA in 2020 and runs BEAUTIFUL, a project that opens studio access to Black and LGBTQI artists. She has released her debut album WITH A VENGEANCE and took DJ Mag's Best of British 2025 award for Breakthrough Producer."
+      "bio_en": "A London DJ and producer who has made 160bpm and up her home turf. She co-founded HOOVERSOUND with NAINA in 2020 and runs BEAUTIFUL, a project that opens studio access to Black and LGBTQI artists. She has released her debut album WITH A VENGEANCE and took DJ Mag's Best of British 2025 award for Breakthrough Producer.",
+      "BOOKING_AGENCY": "THE·TEAM",
+      "BOOKING_URL": "https://the.team/",
+      "BOOKING_CHECKED": "2026-12"
     },
     {
       "ID": "upsammy",
@@ -1319,7 +1412,11 @@
       "STATUS": "published",
       "metaDescription": "アムステルダム拠点のプロデューサー兼DJ、upsammyを解説。Dekmantelから放った2020年のデビュー作Zoom、EP Bend、ドラムンベースに接近したOpen Catalyst、De Schoolレジデント時代やWhitiesでの活動まで紹介。",
       "name_en": "upsammy",
-      "bio_en": "An Amsterdam-based producer and DJ whose debut album Zoom came out on Dekmantel in 2020, made with nothing more than an Analog Rytm, Ableton, a modular synth and field recordings. Dekmantel has since put out her Bend EP (2021) and Open Catalyst (2025), a turn toward drum and bass. She was a resident at De School and has also released on Whities."
+      "bio_en": "An Amsterdam-based producer and DJ whose debut album Zoom came out on Dekmantel in 2020, made with nothing more than an Analog Rytm, Ableton, a modular synth and field recordings. Dekmantel has since put out her Bend EP (2021) and Open Catalyst (2025), a turn toward drum and bass. She was a resident at De School and has also released on Whities.",
+      "BOOKING_AGENCY": "Futura Artists",
+      "BOOKING_URL": "https://futura-artists.com/",
+      "BOOKING_TERRITORY": "Worldwide",
+      "BOOKING_CHECKED": "2026-12"
     },
     {
       "ID": "occa",
@@ -1350,7 +1447,10 @@
       "STATUS": "published",
       "metaDescription": "ボルティモア出身、NY拠点のプロデューサー/DJ/ビジュアルアーティストGE-OLOGY。Mos DefやDe La Soulらヒップホップ作品を手がけ、2015年にTheo ParrishのSound SignatureからMoon Circuitryを発表した異色のキャリアを辿る。",
       "name_en": "GE-OLOGY",
-      "bio_en": "Born in Baltimore and based in New York since the 80s, GE-OLOGY is a producer, DJ and visual artist whose production credits include Mos Def, Talib Kweli, Jill Scott, De La Soul and Little Dragon's Yukimi Nagano. After years working mostly at hip hop tempos, he released \"Moon Circuitry\" featuring Mark de Clive-Lowe on Theo Parrish's Sound Signature in 2015. His first production credit goes back to 1993, with Baltimore house outfit The Basement Boys."
+      "bio_en": "Born in Baltimore and based in New York since the 80s, GE-OLOGY is a producer, DJ and visual artist whose production credits include Mos Def, Talib Kweli, Jill Scott, De La Soul and Little Dragon's Yukimi Nagano. After years working mostly at hip hop tempos, he released \"Moon Circuitry\" featuring Mark de Clive-Lowe on Theo Parrish's Sound Signature in 2015. His first production credit goes back to 1993, with Baltimore house outfit The Basement Boys.",
+      "BOOKING_AGENCY": "BomMaa Agency",
+      "BOOKING_URL": "https://www.bommaa.com/",
+      "BOOKING_CHECKED": "2026-12"
     },
     {
       "ID": "idjut-boys",
@@ -1442,7 +1542,10 @@
       "STATUS": "published",
       "metaDescription": "チュニジアとフランスを拠点に活動するプロデューサー、Azu Tiwaline。サハラに宿る自身のルーツを掘り下げ、有機的な響きと荒々しさが同居する独自のビートを生み出す。I.O.T. Recordsからの2部作デビュー作やLivity Soundのリリースを軸に紹介。",
       "name_en": "Azu Tiwaline",
-      "bio_en": "Producer splitting her time between Tunisia and France, with music that digs into her roots in the Sahara and sets organic textures against raw ones. Her debut album Draw Me a Silence came out in two parts on France's I.O.T. Records, and the Magnetic Service EP followed on Livity Sound."
+      "bio_en": "Producer splitting her time between Tunisia and France, with music that digs into her roots in the Sahara and sets organic textures against raw ones. Her debut album Draw Me a Silence came out in two parts on France's I.O.T. Records, and the Magnetic Service EP followed on Livity Sound.",
+      "BOOKING_AGENCY": "disconnect",
+      "BOOKING_URL": "https://disconnect.li/",
+      "BOOKING_CHECKED": "2026-12"
     },
     {
       "ID": "cmt",
@@ -1551,7 +1654,10 @@
       "STATUS": "published",
       "metaDescription": "メルボルン拠点のJulien HuynhとWill Holdenによるデュオ、Hybrid Man。ハードウェアライブセットを軸に、Paper-CutsやButter Sessionsから作品を発表。ラジオ番組Hearing Thingsを含む活動の全貌を紹介します。",
       "name_en": "Hybrid Man",
-      "bio_en": "Hybrid Man is the Naarm/Melbourne duo of Julien Huynh and Will Holden, built around hardware live sets. Their first EP, \"Lyrebird\", came out on local label Paper-Cuts in 2019, followed by \"Shapeshifting\" on Butter Sessions in 2022. In 2023 they started Hearing Things on Skylab Radio, a show for tracks that sit outside dancefloor styles."
+      "bio_en": "Hybrid Man is the Naarm/Melbourne duo of Julien Huynh and Will Holden, built around hardware live sets. Their first EP, \"Lyrebird\", came out on local label Paper-Cuts in 2019, followed by \"Shapeshifting\" on Butter Sessions in 2022. In 2023 they started Hearing Things on Skylab Radio, a show for tracks that sit outside dancefloor styles.",
+      "BOOKING_AGENCY": "WAT Artists",
+      "BOOKING_URL": "https://www.watartists.com/",
+      "BOOKING_CHECKED": "2026-12"
     },
     {
       "ID": "jakojako",
@@ -1567,7 +1673,10 @@
       "WEBSITE": "https://jakojako.com/",
       "STATUS": "published",
       "name_en": "JakoJako",
-      "bio_en": "JakoJako is Sibel Koçer, a Berlin producer, live performer and Berghain resident. Modular synthesis sits at the centre of her studio and stage work, and she spent several years at SchneidersLaden, the Berlin synth shop where she first met Mute founder Daniel Miller. Mute released her EPs \"Verve\" (2023) and \"Segmente\" (2024), then her album \"Têt 41\" (2025), recorded in Vietnam over the Tết Lunar New Year."
+      "bio_en": "JakoJako is Sibel Koçer, a Berlin producer, live performer and Berghain resident. Modular synthesis sits at the centre of her studio and stage work, and she spent several years at SchneidersLaden, the Berlin synth shop where she first met Mute founder Daniel Miller. Mute released her EPs \"Verve\" (2023) and \"Segmente\" (2024), then her album \"Têt 41\" (2025), recorded in Vietnam over the Tết Lunar New Year.",
+      "BOOKING_AGENCY": "LittleBig Music Agency",
+      "BOOKING_URL": "https://lb-agency.net/",
+      "BOOKING_CHECKED": "2026-12"
     },
     {
       "ID": "haruka",
@@ -1616,7 +1725,10 @@
       "STATUS": "published",
       "metaDescription": "ベルリンを拠点に活動するプロデューサー、Phillip Sollmannのテクノ名義Efdemin。Dialからのアルバム EfdeminやChicago、Ostgut TonのNew Atlantis、主宰レーベルnaïfや本名義のアンビエント作品まで、その歩みと音楽性を紹介します。",
       "name_en": "Efdemin",
-      "bio_en": "Efdemin is the techno name of Berlin-based DJ/producer Phillip Sollmann. He has released on Hamburg's Dial since 2004, including the albums \"Efdemin\" (2007) and \"Chicago\" (2010), and put out \"New Atlantis\" on Ostgut Ton in 2019. He runs the vinyl-only label naïf, and under his own name makes drone and ambient work."
+      "bio_en": "Efdemin is the techno name of Berlin-based DJ/producer Phillip Sollmann. He has released on Hamburg's Dial since 2004, including the albums \"Efdemin\" (2007) and \"Chicago\" (2010), and put out \"New Atlantis\" on Ostgut Ton in 2019. He runs the vinyl-only label naïf, and under his own name makes drone and ambient work.",
+      "BOOKING_AGENCY": "Onboard Music",
+      "BOOKING_URL": "https://onboardmusic.net/",
+      "BOOKING_CHECKED": "2026-12"
     },
     {
       "ID": "anthony-linell",
@@ -1632,7 +1744,9 @@
       "STATUS": "published",
       "name_en": "Anthony Linell",
       "bio_en": "Stockholm producer and DJ who runs Northern Electronics with Varg (Jonas Rönnberg). His early records came out as Abdulla Rashim, on a label of the same name, while more recent work drops the aliases altogether. Alongside the techno there is Lundin Oil, which edges toward noise and experimental music, and Ulwhednar, his duo with Varg.",
-      "imagePosition": "center top"
+      "imagePosition": "center top",
+      "BOOKING_AGENCY": "Mantis AM",
+      "BOOKING_CHECKED": "2026-12"
     },
     {
       "ID": "vril",
@@ -1647,7 +1761,11 @@
       "STATUS": "published",
       "metaDescription": "ドイツ出身のテクノプロデューサーVRIL。2011年のBerghainでのプレイで注目を集め、Giegling傘下Forumからデビュー作Torusを発表。以降はDelsinを拠点にPortal、Anima Mundi、Animistなど深淵なアルバムを重ねる。その軌跡と作品を紹介。",
       "name_en": ".VRIL",
-      "bio_en": "A German producer who first drew attention playing Berghain in 2011. His debut album Torus came out in 2014 on Forum, the Giegling offshoot, and since then Amsterdam's Delsin has released a run of albums: Portal (2015), Anima Mundi (2018), Alte Seele (2021) and Animist (2023)."
+      "bio_en": "A German producer who first drew attention playing Berghain in 2011. His debut album Torus came out in 2014 on Forum, the Giegling offshoot, and since then Amsterdam's Delsin has released a run of albums: Portal (2015), Anima Mundi (2018), Alte Seele (2021) and Animist (2023).",
+      "BOOKING_AGENCY": "LittleBig Music Agency",
+      "BOOKING_URL": "https://lb-agency.net/",
+      "BOOKING_TERRITORY": "Worldwide",
+      "BOOKING_CHECKED": "2026-12"
     },
     {
       "ID": "rrose",
@@ -1664,7 +1782,10 @@
       "STATUS": "published",
       "metaDescription": "カリフォルニアを拠点に活動するテクノ・プロデューサー、Rroseのプロフィールを紹介。主宰レーベルEauxの運営やSandwell District、Stroboscopic Artefacts、Infrastructureからのリリース、Bob OstertagやLucyとの共作、2019年の初ソロアルバムHymn to Moistureまでを解説します。",
       "name_en": "Rrose",
-      "bio_en": "A California-based techno producer who runs the Eaux label, with EPs on Sandwell District, Stroboscopic Artefacts and Infrastructure. Rrose has also made collaborative albums with Bob Ostertag, Charlemagne Palestine and Lucy. The first solo album, Hymn to Moisture, came out on Eaux in 2019."
+      "bio_en": "A California-based techno producer who runs the Eaux label, with EPs on Sandwell District, Stroboscopic Artefacts and Infrastructure. Rrose has also made collaborative albums with Bob Ostertag, Charlemagne Palestine and Lucy. The first solo album, Hymn to Moisture, came out on Eaux in 2019.",
+      "BOOKING_AGENCY": "Triangle Agency",
+      "BOOKING_URL": "https://triangleagency.com/",
+      "BOOKING_CHECKED": "2026-12"
     },
     {
       "ID": "goth-trad",
@@ -1732,7 +1853,9 @@
       "STATUS": "published",
       "metaDescription": "テキサス州オースティン拠点のDJ／プロデューサー、Sara Landry。独学で培ったインダストリアル・テクノをmau5trapなどから発表し、主宰イベントKLUBHAUSも展開。2026年UltraではAmelie LensとB2B、アルバムDivine Interventionも発表。",
       "name_en": "Sara Landry",
-      "bio_en": "An Austin, Texas DJ and producer, self-taught in both production and audio engineering, whose industrial techno has landed on T-Minus, Kraftek and mau5trap. She runs KLUBHAUS, a warehouse and livestream event series, went B2B with Amelie Lens at Ultra Music Festival in 2026, and has her album Divine Intervention out now."
+      "bio_en": "An Austin, Texas DJ and producer, self-taught in both production and audio engineering, whose industrial techno has landed on T-Minus, Kraftek and mau5trap. She runs KLUBHAUS, a warehouse and livestream event series, went B2B with Amelie Lens at Ultra Music Festival in 2026, and has her album Divine Intervention out now.",
+      "BOOKING_AGENCY": "Net Department",
+      "BOOKING_CHECKED": "2026-12"
     },
     {
       "ID": "peggy-gou",
@@ -1749,7 +1872,11 @@
       "STATUS": "published",
       "metaDescription": "韓国出身ベルリン拠点のDJ/プロデューサー、Peggy Gou。2016年のEPデビューから自身のレーベルGudu Records設立、世界的ヒットとなったNanana、そして2024年のXL移籍第一弾アルバムI Hear Youまで、その歩みを解説します。",
       "name_en": "Peggy Gou",
-      "bio_en": "A Korean-born, Berlin-based DJ and producer. Her first release, the \"September War\" EP, came out on Rekids in 2016, and in 2019 she launched her own label, Gudu Records. The 2023 single \"(It Goes Like) Nanana\" led into her debut album \"I Hear You\", released on XL Recordings in June 2024."
+      "bio_en": "A Korean-born, Berlin-based DJ and producer. Her first release, the \"September War\" EP, came out on Rekids in 2016, and in 2019 she launched her own label, Gudu Records. The 2023 single \"(It Goes Like) Nanana\" led into her debut album \"I Hear You\", released on XL Recordings in June 2024.",
+      "BOOKING_AGENCY": "WME",
+      "BOOKING_URL": "https://www.wmeagency.com/",
+      "BOOKING_TERRITORY": "Worldwide",
+      "BOOKING_CHECKED": "2026-12"
     },
     {
       "ID": "joris-voorn",
@@ -1766,7 +1893,10 @@
       "STATUS": "published",
       "metaDescription": "アムステルダムを拠点に活躍するオランダ人DJ兼プロデューサー、Joris Voornの歩みを紹介。2004年のIncidentでの飛躍からアルバムFuture History、レーベルGreenやRejectedの設立、パーティーSpectrumの主宰まで、その軌跡をたどる。",
       "name_en": "Joris Voorn",
-      "bio_en": "Born in Tilburg and based in Amsterdam, Joris Voorn broke through with \"Incident\" in 2004, the same year his debut album \"Future History\" came out on Sino. In 2005 he founded Green with Edwin Oosterwal, home to \"From A Deep Place\" (2007) and \"Nobody Knows\" (2014), and he also runs the house-leaning Rejected. Spectrum is his radio show and event series."
+      "bio_en": "Born in Tilburg and based in Amsterdam, Joris Voorn broke through with \"Incident\" in 2004, the same year his debut album \"Future History\" came out on Sino. In 2005 he founded Green with Edwin Oosterwal, home to \"From A Deep Place\" (2007) and \"Nobody Knows\" (2014), and he also runs the house-leaning Rejected. Spectrum is his radio show and event series.",
+      "BOOKING_AGENCY": "WME",
+      "BOOKING_URL": "https://www.wmeagency.com/",
+      "BOOKING_CHECKED": "2026-12"
     },
     {
       "ID": "noco",
@@ -1895,7 +2025,10 @@
       "STATUS": "published",
       "metaDescription": "イタリア出身のDJ/プロデューサー、Donato Dozzyのプロフィール。ローマのBrancaleoneとベルリンPanorama Barでのレジデント時代から、Labyrinth出演、レーベルAquaplano設立、アルバムK、NeelとのVoices From The Lakeまでを解説。",
       "name_en": "Donato Dozzy",
-      "bio_en": "Italian DJ/producer Donato Dozzy held residencies at Brancaleone in Rome from 1999 and at Berlin's Panorama Bar from 2004 to 2006. Labyrinth first invited him in 2007, and he came back to close the festival in 2008. He started the Aquaplano label in 2008, released his debut album \"K\" in 2010, and also works with Neel as Voices From The Lake."
+      "bio_en": "Italian DJ/producer Donato Dozzy held residencies at Brancaleone in Rome from 1999 and at Berlin's Panorama Bar from 2004 to 2006. Labyrinth first invited him in 2007, and he came back to close the festival in 2008. He started the Aquaplano label in 2008, released his debut album \"K\" in 2010, and also works with Neel as Voices From The Lake.",
+      "BOOKING_AGENCY": "Octopus Agents",
+      "BOOKING_URL": "https://octopus-agents.com/",
+      "BOOKING_CHECKED": "2026-12"
     },
     {
       "ID": "jonathan-fitoussi",
@@ -1929,7 +2062,13 @@
       "metaDescription": "ベルギー出身のテクノ・プロデューサー、Peter Van Hoesen。重低音と抽象性が融合した音像でTime To Expressを主宰し、SendaiやAtom™とのSYNC.でも活躍。2017年にはThe Labyrinthへレジデントとして出演した彼の軌跡を追う。",
       "name_en": "Peter Van Hoesen",
       "bio_en": "A Belgian producer, live performer and sound designer best known for a bass-heavy, abstract take on techno. He runs the labels Time To Express and Center 91, records with Yves De Mey as Sendai, with albums on Editions Mego among others, and plays live with Atom™ as SYNC. In 2017 he topped the bill at The Labyrinth as a resident alongside Donato Dozzy.",
-      "imagePosition": "center top"
+      "imagePosition": "center top",
+      "BOOKING_AGENCY": "Berytus",
+      "BOOKING_URL": "https://berytus.art/",
+      "BOOKING_ASIA_AGENCY": "MIHN",
+      "BOOKING_ASIA_URL": "https://www.mihn.hk/artist-roster/international-artists",
+      "BOOKING_ASIA_TERRITORY": "Asia",
+      "BOOKING_CHECKED": "2026-12"
     },
     {
       "ID": "petar-dundov",
@@ -1946,7 +2085,10 @@
       "STATUS": "published",
       "metaDescription": "クロアチア・ザグレブ出身のテクノ・プロデューサー、Petar Dundov。ベルギーの Music Man から2008年にデビュー作 Escapements を発表し、Jeff Mills の Tomorrow からも作品を残す。複雑な旋律と催眠的に高まる展開で知られる彼の軌跡をたどる。",
       "name_en": "Petar Dundov",
-      "bio_en": "A Zagreb producer, born in the city in the early 70s, who only began releasing under his own name after 2000. A long relationship with Belgium's Music Man produced his 2008 debut album \"Escapements\", and he made the \"Sculptures\" mini LP for Jeff Mills' Tomorrow label. His techno is known for intricate melodies and slow-burning, hypnotic progressions."
+      "bio_en": "A Zagreb producer, born in the city in the early 70s, who only began releasing under his own name after 2000. A long relationship with Belgium's Music Man produced his 2008 debut album \"Escapements\", and he made the \"Sculptures\" mini LP for Jeff Mills' Tomorrow label. His techno is known for intricate melodies and slow-burning, hypnotic progressions.",
+      "BOOKING_AGENCY": "Unbound Artists",
+      "BOOKING_URL": "https://unboundartists.com/",
+      "BOOKING_CHECKED": "2026-12"
     },
     {
       "ID": "napirelly",
@@ -2038,7 +2180,11 @@
       "metaDescription": "計算生物学の博士号を持つロンドン拠点の電子音楽家Max Cooper。レーベルMeshを主宰し、音楽と映像で芸術と科学の交差を探求する。アクロポリス古代劇場での公演やZaha Hadid Architectsとの協働、V&A展示まで、その軌跡と作品世界を紹介します。",
       "name_en": "Max Cooper",
       "bio_en": "A London-based electronic composer and multimedia artist, and a former scientist with a PhD in computational biology, who runs the label Mesh. His work sits where art and science meet, built into 3D/AV live shows and installations. He played the ancient theatre at the Acropolis in Athens in 2021, has worked with Zaha Hadid Architects, and has shown work at the V&A.",
-      "imagePosition": "center"
+      "imagePosition": "center",
+      "BOOKING_AGENCY": "LittleBig Music Agency",
+      "BOOKING_URL": "https://lb-agency.net/",
+      "BOOKING_TERRITORY": "Worldwide (Live)",
+      "BOOKING_CHECKED": "2026-12"
     },
     {
       "ID": "lisa-mizuno",
@@ -2121,7 +2267,11 @@
       "metaDescription": "ニュージーランド出身、ロンドン・ペッカムを拠点に活動する兄弟デュオ Chaos In The CBD。母の音楽趣味とメルボルンのレイヴ体験から始まった歩み、Rhythm Section との出会い、全英ダンス・アルバム・チャート2位を記録したデビュー作『A Deeper Life』までを辿る。",
       "name_en": "Chaos In The CBD",
       "bio_en": "Chaos In The CBD are brothers Louis and Ben Helliker-Hales, based in Peckham, South London, and raised in Auckland, New Zealand. Raves in Melbourne pulled them into house, and Detroit's Recloose, then living in Auckland, mentored them directly. After moving to London in 2012 they met Bradley Zero, and their Midnight In Peckham EP on his label Rhythm Section carried them to an international audience. Their productions are known for a mellow house sound, but their DJ sets run tougher and hotter. In 2017 they founded In Dust We Trust with Jon Sable, and their debut album A Deeper Life, released on the label in 2025, reached No. 2 on the UK Dance Albums Chart.",
-      "imagePosition": "center top"
+      "imagePosition": "center top",
+      "BOOKING_AGENCY": "THE·TEAM",
+      "BOOKING_URL": "https://the.team/",
+      "BOOKING_TERRITORY": "Europe / Asia / Africa",
+      "BOOKING_CHECKED": "2026-12"
     },
     {
       "ID": "craig-richards",
@@ -2152,7 +2302,9 @@
       "STATUS": "published",
       "metaDescription": "Motor City Drum Ensemble名義で知られるドイツのDJ／プロデューサー、Danilo Plessow。6歳でドラムを始めた少年がRaw Cutsシリーズでハウスシーンを席巻するまでの歩みと、DJ-Kicksなど主要作をまとめて紹介します。",
       "name_en": "Danilo Plessow",
-      "bio_en": "German DJ and producer Danilo Plessow began drumming at six and was composing with a computer and samples by 11. In 2000 his project Inverse Cinematics released on Stuttgart's Pulver Records, catching the ear of Gilles Peterson and Rainer Trüby. After several nu-jazz projects he returned to house as Motor City Drum Ensemble, a name nodding to Detroit and to Stuttgart's car industry. The Raw Cuts series, launched on his own label in 2008, made his name. He has remixed Caribou, DJ Sprinkles, Jazzanova, Tiga and Midland, and in 2011 mixed an instalment of !K7's DJ-Kicks series."
+      "bio_en": "German DJ and producer Danilo Plessow began drumming at six and was composing with a computer and samples by 11. In 2000 his project Inverse Cinematics released on Stuttgart's Pulver Records, catching the ear of Gilles Peterson and Rainer Trüby. After several nu-jazz projects he returned to house as Motor City Drum Ensemble, a name nodding to Detroit and to Stuttgart's car industry. The Raw Cuts series, launched on his own label in 2008, made his name. He has remixed Caribou, DJ Sprinkles, Jazzanova, Tiga and Midland, and in 2011 mixed an instalment of !K7's DJ-Kicks series.",
+      "BOOKING_AGENCY": "Circuit",
+      "BOOKING_CHECKED": "2026-12"
     },
     {
       "ID": "jeff-mills",
@@ -2168,7 +2320,10 @@
       "STATUS": "published",
       "metaDescription": "デトロイト生まれのDJ兼プロデューサー、ジェフ・ミルズの軌跡。Underground Resistance から Axis Records 設立、メトロポリスのシネミックス、オーケストラ共演、Spiral Deluxe まで、宇宙とSFを追い続ける鬼才の全体像を解説。",
       "name_en": "Jeff Mills",
-      "bio_en": "Born in Detroit in 1963, Jeff Mills is a DJ, producer and composer. Known as The Wizard on Detroit radio in the '80s and a member of Underground Resistance, he co-founded Axis Records with Robert Hood in 1992 and has built his work around space and science fiction. From the 2000s he moved further into other art forms, including a new score for Fritz Lang's Metropolis and a series of cine-mix performances. In 2015 he formed the band Spiral Deluxe in Tokyo, and has also worked with Tony Allen. Since Blue Potential in 2005 he has regularly performed with orchestras. France made him a Chevalier of the Ordre des Arts et des Lettres in 2007 and an Officier in 2017. In Japan he played WIRE01 to WIRE04."
+      "bio_en": "Born in Detroit in 1963, Jeff Mills is a DJ, producer and composer. Known as The Wizard on Detroit radio in the '80s and a member of Underground Resistance, he co-founded Axis Records with Robert Hood in 1992 and has built his work around space and science fiction. From the 2000s he moved further into other art forms, including a new score for Fritz Lang's Metropolis and a series of cine-mix performances. In 2015 he formed the band Spiral Deluxe in Tokyo, and has also worked with Tony Allen. Since Blue Potential in 2005 he has regularly performed with orchestras. France made him a Chevalier of the Ordre des Arts et des Lettres in 2007 and an Officier in 2017. In Japan he played WIRE01 to WIRE04.",
+      "BOOKING_AGENCY": "Triangle Agency",
+      "BOOKING_URL": "https://triangleagency.com/",
+      "BOOKING_CHECKED": "2026-12"
     },
     {
       "ID": "jyoty",
@@ -2184,7 +2339,10 @@
       "STATUS": "published",
       "metaDescription": "アムステルダム生まれロンドン拠点のDJ兼ラジオホスト、Jyoty。Rinse FMで培った選曲眼でKOKOやParadisoをソールドアウト、Alexandra Palaceでヘッドライン公演を実現。Mixmag表紙、Burberryら高級ブランドとの仕事、インドでの女性DJ育成まで、その軌跡を紹介。",
       "name_en": "Jyoty",
-      "bio_en": "Born in Amsterdam and based in London, Jyoty is a DJ, radio host and curator who came up through radio and has held a long-running show on Rinse FM. An ear for new music and a gift for drawing out her guests built her a worldwide listenership. She has sold out KOKO in London and Paradiso in Amsterdam, hosts her own stages at festivals including Glastonbury, made the cover of Mixmag in January 2023, and in 2025 headlined Jyoty's Palace at Alexandra Palace. She has also been commissioned for music by Burberry, Jacquemus and Prada. Out of respect for her Indian roots, she has run DJ workshops for women in Kolkata with the British Council and taught on courses for young British Asian women entering the music industry."
+      "bio_en": "Born in Amsterdam and based in London, Jyoty is a DJ, radio host and curator who came up through radio and has held a long-running show on Rinse FM. An ear for new music and a gift for drawing out her guests built her a worldwide listenership. She has sold out KOKO in London and Paradiso in Amsterdam, hosts her own stages at festivals including Glastonbury, made the cover of Mixmag in January 2023, and in 2025 headlined Jyoty's Palace at Alexandra Palace. She has also been commissioned for music by Burberry, Jacquemus and Prada. Out of respect for her Indian roots, she has run DJ workshops for women in Kolkata with the British Council and taught on courses for young British Asian women entering the music industry.",
+      "BOOKING_AGENCY": "AD Music Group",
+      "BOOKING_URL": "https://admusicgroup.com/",
+      "BOOKING_CHECKED": "2026-12"
     },
     {
       "ID": "palms-trax",
@@ -2200,7 +2358,11 @@
       "STATUS": "published",
       "metaDescription": "ベルリンを拠点に活動するDJ、Palms Traxのプロフィール。レコード店Phonicaでの日々からLobster Thereminでのデビュー、Dekmantelでの飛躍まで。ヴィンテージ・ハウスとレア・ディスコを横断する選曲と、人気ラジオCooking with Palms Traxの魅力を解説。",
       "name_en": "Palms Trax",
-      "bio_en": "Palms Trax is Jay Donaldson, who grew up in an English seaside town and found Chicago house and Detroit techno while working at Phonica, the London record shop. He is now based in Berlin. His debut \"Equation\" came out on Lobster Theremin in 2013, followed by the EPs In Gold (2015) and High Point On Low Ground (2016) on Dekmantel. His set at Dekmantel Festival 2015 led to repeat slots on the festival's main stage. Moving between vintage house, rare disco and UK underground staples, he has played clubs including Panorama Bar, Concrete, Contact and De School, and has hosted the radio show \"Cooking with Palms Trax\" since 2015."
+      "bio_en": "Palms Trax is Jay Donaldson, who grew up in an English seaside town and found Chicago house and Detroit techno while working at Phonica, the London record shop. He is now based in Berlin. His debut \"Equation\" came out on Lobster Theremin in 2013, followed by the EPs In Gold (2015) and High Point On Low Ground (2016) on Dekmantel. His set at Dekmantel Festival 2015 led to repeat slots on the festival's main stage. Moving between vintage house, rare disco and UK underground staples, he has played clubs including Panorama Bar, Concrete, Contact and De School, and has hosted the radio show \"Cooking with Palms Trax\" since 2015.",
+      "BOOKING_AGENCY": "Octopus Agents",
+      "BOOKING_URL": "https://octopus-agents.com/",
+      "BOOKING_TERRITORY": "World",
+      "BOOKING_CHECKED": "2026-12"
     },
     {
       "ID": "sofia-kourtesis",
@@ -2217,7 +2379,11 @@
       "STATUS": "published",
       "metaDescription": "ペルー・リマ出身、ベルリン拠点のDJ／プロデューサー Sofia Kourtesis。ラテンのルーツとクラブカルチャーが溶け合うハウスとテクノ、Ninja Tuneからのデビュー作 Madres、EP Volver、そして2026年の DJ-Kicks まで軌跡をたどる。",
       "name_en": "Sofia Kourtesis",
-      "bio_en": "Born in Lima, Peru in 1985, Sofia Kourtesis moved to Germany at 17 and is now a Berlin-based producer and DJ. Her music draws on her Latin American roots and Berlin's club culture, blending house, techno and organic textures. After releases on Studio Barnhus, her debut album Madres, about love, resilience and hope, arrived on Ninja Tune in 2023. She has played Berghain and KOKO, appeared at Glastonbury and toured with Caribou, Four Tet, Floating Points and Bicep. In 2025 she released the Volver EP, featuring \"Unidos\" with Daphni, dedicated to the LGBTQ+ community and to trans women. In 2026 she mixed the 75th instalment of !K7's DJ-Kicks."
+      "bio_en": "Born in Lima, Peru in 1985, Sofia Kourtesis moved to Germany at 17 and is now a Berlin-based producer and DJ. Her music draws on her Latin American roots and Berlin's club culture, blending house, techno and organic textures. After releases on Studio Barnhus, her debut album Madres, about love, resilience and hope, arrived on Ninja Tune in 2023. She has played Berghain and KOKO, appeared at Glastonbury and toured with Caribou, Four Tet, Floating Points and Bicep. In 2025 she released the Volver EP, featuring \"Unidos\" with Daphni, dedicated to the LGBTQ+ community and to trans women. In 2026 she mixed the 75th instalment of !K7's DJ-Kicks.",
+      "BOOKING_AGENCY": "Earth Agency",
+      "BOOKING_URL": "https://earth-agency.com/",
+      "BOOKING_TERRITORY": "ROW",
+      "BOOKING_CHECKED": "2026-12"
     },
     {
       "ID": "daito-manabe",
@@ -2280,7 +2446,11 @@
       "STATUS": "published",
       "metaDescription": "ジャカルタ出身、バリ島拠点のプロデューサーDea。ロンドンで実験音楽を学び、アクースマティックな音響をポップから実験領域まで横断させる。Potato Head Beach Clubでのプレイ、Studio Eksotikaの設計、ジャカルタのウェアハウス・パーティーまで、その奇妙な音の軌跡を追う。",
       "name_en": "Dea",
-      "bio_en": "Born in Jakarta and based in Bali, Dea (Aradea Barandana) is a musician, producer, sound designer and bassist. Alongside his solo work as Dea, he is known for collaborative projects including Precious Bloom and Zatua. He studied at LCC and other experimental music institutions in London, and a deep attachment to obscure sound and acousmatic music runs through everything he makes. His work ranges from pop to the experimental, from studio to stage, but there is always a touch of the weird in it. In Bali he plays at Potato Head Beach Club and runs the audiophile space Studio Eksotika. In Jakarta he has also thrown warehouse parties."
+      "bio_en": "Born in Jakarta and based in Bali, Dea (Aradea Barandana) is a musician, producer, sound designer and bassist. Alongside his solo work as Dea, he is known for collaborative projects including Precious Bloom and Zatua. He studied at LCC and other experimental music institutions in London, and a deep attachment to obscure sound and acousmatic music runs through everything he makes. His work ranges from pop to the experimental, from studio to stage, but there is always a touch of the weird in it. In Bali he plays at Potato Head Beach Club and runs the audiophile space Studio Eksotika. In Jakarta he has also thrown warehouse parties.",
+      "BOOKING_AGENCY": "EBB Music",
+      "BOOKING_URL": "https://ebbmusic.eu/",
+      "BOOKING_TERRITORY": "World",
+      "BOOKING_CHECKED": "2026-12"
     },
     {
       "ID": "kenji-takimi",
@@ -2372,7 +2542,11 @@
       "STATUS": "published",
       "metaDescription": "香港出身のDJ／プロデューサー Xiaolin。元クラシック／ジャズのヴァイオリン奏者という経歴を持ち、アナログシンセによるアトモスフェリックなアシッドからアンビエントまでを描く。Sun、Moon、Bodyの3つのライブ形式や80年代広東ディスコへのトリビュート3部作、Rainbow Disco Clubでの高橋琢己との共演まで紹介。",
       "name_en": "Xiaolin",
-      "bio_en": "Hong Kong-born DJ, producer and record collector, originally trained as a classical and jazz violinist. Drawing on a love of film, anime, nature and French Impressionism, Xiaolin makes atmospheric music heavy on analogue synths, ranging from acid and electro to ambient. The live set comes in three formats: Sun for sunrise slots, Moon for meditative settings and Body for the club. On Bless You, a sublabel of Sound Metaphors, Xiaolin released a trilogy of EPs paying tribute to '80s Cantonese disco. Xiaolin has played Wonderfruit, Nuits Sonores and Panorama Bar, and debuted a live set with Kuniyuki Takahashi at Rainbow Disco Club in April 2025."
+      "bio_en": "Hong Kong-born DJ, producer and record collector, originally trained as a classical and jazz violinist. Drawing on a love of film, anime, nature and French Impressionism, Xiaolin makes atmospheric music heavy on analogue synths, ranging from acid and electro to ambient. The live set comes in three formats: Sun for sunrise slots, Moon for meditative settings and Body for the club. On Bless You, a sublabel of Sound Metaphors, Xiaolin released a trilogy of EPs paying tribute to '80s Cantonese disco. Xiaolin has played Wonderfruit, Nuits Sonores and Panorama Bar, and debuted a live set with Kuniyuki Takahashi at Rainbow Disco Club in April 2025.",
+      "BOOKING_ASIA_AGENCY": "MIHN",
+      "BOOKING_ASIA_URL": "https://www.mihn.hk/artist-roster/international-artists",
+      "BOOKING_ASIA_TERRITORY": "Asia",
+      "BOOKING_CHECKED": "2026-12"
     },
     {
       "ID": "ogazon",
@@ -2387,7 +2561,12 @@
       "STATUS": "published",
       "metaDescription": "ベルリン拠点のヴァイナルDJ Ogazón。ハウスとテクノの境界を溶かすミックスで知られ、BerghainとPanorama Barに度々出演。Rinse FMのレジデントを務め、2026年にはRA.1060を担当。その経歴とスタイルを紹介。",
       "name_en": "Ogazón",
-      "bio_en": "A Berlin-based, vinyl-only DJ. Ogazón treats house and techno with equal fluency, often making the supposed line between them feel beside the point. Sets are carefully considered and built around the journey the audience takes, with a keen ear for the nuance and context of electronic music, and delivered with a forward-driving sound and total commitment. Ogazón plays Berghain and Panorama Bar regularly, holds a resident show on Rinse FM and recorded RA.1060 for the RA podcast in 2026."
+      "bio_en": "A Berlin-based, vinyl-only DJ. Ogazón treats house and techno with equal fluency, often making the supposed line between them feel beside the point. Sets are carefully considered and built around the journey the audience takes, with a keen ear for the nuance and context of electronic music, and delivered with a forward-driving sound and total commitment. Ogazón plays Berghain and Panorama Bar regularly, holds a resident show on Rinse FM and recorded RA.1060 for the RA podcast in 2026.",
+      "BOOKING_AGENCY": "Ekipa Agency",
+      "BOOKING_ASIA_AGENCY": "MIHN",
+      "BOOKING_ASIA_URL": "https://www.mihn.hk/artist-roster/international-artists",
+      "BOOKING_ASIA_TERRITORY": "Asia",
+      "BOOKING_CHECKED": "2026-12"
     },
     {
       "ID": "djrum",
@@ -2402,7 +2581,10 @@
       "STATUS": "published",
       "metaDescription": "ロンドンのプロデューサー兼DJ、Djrumことフェリックス・マニュエル。ジャズピアノやハープを操る異色の経歴から、R&Sの名作Portrait with Firewood、全英ダンスチャート1位を獲得した最新作Under Tangled Silenceまでを紹介。",
       "name_en": "Djrum",
-      "bio_en": "Real name Felix Manuel, a London-based producer and DJ. Trained in jazz piano, he also plays harp and flute. In 2018 he released *Portrait with Firewood* on R&S, and *Under Tangled Silence*, issued by Houndstooth in 2025, topped the UK Dance Album Chart."
+      "bio_en": "Real name Felix Manuel, a London-based producer and DJ. Trained in jazz piano, he also plays harp and flute. In 2018 he released *Portrait with Firewood* on R&S, and *Under Tangled Silence*, issued by Houndstooth in 2025, topped the UK Dance Album Chart.",
+      "BOOKING_AGENCY": "Omni Artists",
+      "BOOKING_URL": "https://www.omni-artists.net/",
+      "BOOKING_CHECKED": "2026-12"
     },
     {
       "ID": "jane-fitz",
@@ -2494,7 +2676,9 @@
       "metaDescription": "バンコクを拠点に活動するDJ・プロデューサー、Sunju Hargun。インドと日本のルーツを持ち、ディープでスペーシーなテクノにトライバルやアンビエントを融合。Siamese Twins Records共同設立者としてアジアの地下シーンを牽引し、Tresorや Labyrinthにも出演。",
       "name_en": "Sunju Hargun",
       "bio_en": "A Bangkok-based DJ and producer. With roots in both India and Japan, he builds his sound around deep, spacey techno, weaving in tribal, psychedelic and ambient elements at will. As co-founder of the label Siamese Twins Records, he has been a driving force in Asia's underground scene, with appearances at renowned institutions around the world including Tresor in Berlin and Labyrinth in Japan.",
-      "imagePosition": "center top"
+      "imagePosition": "center top",
+      "BOOKING_AGENCY": "Interbeing Agency",
+      "BOOKING_CHECKED": "2026-12"
     }
   ]
 }

@@ -10,7 +10,7 @@ const css=fs.readFileSync('LP/cms.css','utf8');
 const failures=[]; const check=(ok,msg)=>{if(!ok) failures.push(msg)};
 const form=html.match(/<div class="form-grid" id="form-artist">([\s\S]*?)<div class="full btn-row" id="artist-btn-new">/)?.[1]||'';
 const ids=[...form.matchAll(/<(?:input|select|textarea)\b[^>]*\bid="([^"]+)"/g)].map(m=>m[1]);
-const expectedIds=['a-id','a-name','a-city','a-country','a-genre','a-venueIds-search','a-venueIds','a-image','a-imageUrl','a-imagePosition','a-instagram','a-soundcloud','a-bandcamp','a-website','a-bio'];
+const expectedIds=['a-id','a-name','a-city','a-country','a-genre','a-venueIds-search','a-venueIds','a-image','a-imageUrl','a-imagePosition','a-instagram','a-soundcloud','a-bandcamp','a-website','a-bookingAgency','a-bookingUrl','a-bookingTerritory','a-bookingAsiaAgency','a-bookingAsiaUrl','a-bookingAsiaTerritory','a-bookingChecked','a-bio'];
 check(JSON.stringify(ids)===JSON.stringify(expectedIds),'アーティストフォームの input/select/textarea id 集合が変更されています');
 check(/\.cms-form-section\{/.test(css)&&/\.cms-section-grid\{/.test(css),'汎用区切りCSSがありません');
 const sectionSource=js.match(/const ARTIST_FORM_SPEC=\{[\s\S]*?sections:\[([\s\S]*?)\n  \],/)?.[1]||'';
@@ -18,7 +18,7 @@ const sections=[...sectionSource.matchAll(/\{id:'([^']+)',title:'([^']+)',en:'([
 const expectedSections=[
   ['artist-basics',['a-name','a-nameEn','a-id','a-genre'],true], ['artist-base',['a-city','a-country','a-venueIds-picker'],true],
   ['artist-photo',['a-image','a-imageUrl','a-imagePosition'],true], ['artist-bio',['a-bio','a-bioEn'],true],
-  ['artist-links',['a-instagram','a-soundcloud','a-bandcamp','a-website'],true], ['artist-seo',[],false]
+  ['artist-links',['a-instagram','a-soundcloud','a-bandcamp','a-website'],true], ['artist-booking',['a-bookingAgency','a-bookingUrl','a-bookingTerritory','a-bookingAsiaAgency','a-bookingAsiaUrl','a-bookingAsiaTerritory','a-bookingChecked'],false], ['artist-seo',[],false]
 ];
 check(sections.length===expectedSections.length,'アーティストフォームの区切り数が6ではありません');
 expectedSections.forEach(([id,fields,open],i)=>{const got=sections[i];check(got?.id===id,`区切り ${i+1} の順序が不正です`);check(JSON.stringify(got?.ids||[])===JSON.stringify(fields),`${id} の所属 field id が不正です`);check(got?.open===open,`${id} の初期開閉状態が不正です`);});
@@ -36,7 +36,7 @@ check(js.includes("if(section==='artist')"),'アーティストの差し込み�
 const browser=await runCmsFormLayoutBrowser('artist');
 if(browser.skipped) failures.push(`実描画検査を実行できません: ${browser.reason}`);
 else{
-  check(JSON.stringify(browser.directChildren)===JSON.stringify(['artist-basics','artist-base','artist-photo','artist-bio','artist-links','artist-seo','artist-btn-new']),'実描画後のform直下に区切り・ボタン行以外が残っています');
+  check(JSON.stringify(browser.directChildren)===JSON.stringify(['artist-basics','artist-base','artist-photo','artist-bio','artist-links','artist-booking','artist-seo','artist-btn-new']),'実描画後のform直下に区切り・ボタン行以外が残っています');
   for(const [id,result] of Object.entries(browser.sections||{})) check(result.present&&result.missing.length===0,`実描画で${id}の所属idが不足: ${result.missing.join(',')}`);
   for(const [pair,ok] of Object.entries(browser.pairs||{})) check(ok,`実描画でペア順が不正: ${pair}`);
   check((browser.warnings||[]).length===0,`実描画で未割当warnが${browser.warnings.length}件あります`);

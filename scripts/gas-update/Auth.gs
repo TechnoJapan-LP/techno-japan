@@ -125,3 +125,12 @@ function cmsGuardedUpdateRow_(data) {
   } finally { lock.releaseLock(); }
 }
 function cmsRevokeAllSessions_() { cmsWriteSessions_({}); }
+
+var CMS_ADMIN_ONLY_ACTIONS = ['publish_data_js', 'delete_row'];
+function cmsDenyForRole_(data, auth) {
+  var bulk = data && data.__bulk; if (data) delete data.__bulk;
+  var role = auth && auth.user ? auth.user.role : 'admin';
+  if (role === 'admin') return null;
+  if (CMS_ADMIN_ONLY_ACTIONS.indexOf(String(data && data.action)) >= 0 || bulk) return { status: 'error', reason: 'forbidden', message: 'この操作は管理者だけができます' };
+  return null;
+}

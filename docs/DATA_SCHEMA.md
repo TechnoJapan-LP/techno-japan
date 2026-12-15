@@ -115,7 +115,12 @@
 | MEMBER_IDS | `albino-sound, daigos` | `music-group`の構成員。ARTISTSのIDをカンマ区切り。設定時は`MusicGroup.member`へ出力 |
 | INSTAGRAM / SOUNDCLOUD / BANDCAMP / WEBSITE | | |
 | imagePosition | | |
+| BOOKING_AGENCY / BOOKING_URL / BOOKING_TERRITORY | `Neptune Music` / `https://neptunemusic.net/` / `Worldwide (excl. Japan)` | 主な（世界の）ブッキング窓口。地域は英語、空欄可。URL は Agency 公式（`http(s)://` のみ出力） |
+| BOOKING_ASIA_AGENCY / BOOKING_ASIA_URL / BOOKING_ASIA_TERRITORY | `AHB Production` / `https://ahbproduction.com/` / `Japan` | 日本・アジアの窓口。地域は `Japan` / `Asia` |
+| BOOKING_CHECKED | `2026-12` | 最終確認月（YYYY-MM）。シートで日付型になっても CMS が日本時間の年月に直す |
 | (共通メタ §1.6) | | |
+
+**BOOKING 欄の表示（2026-12-15 オーナー決定）**: アーティスト詳細（JA/EN）の Based in / Genre の下に**1行だけ**出す。日本向けメディアなので、日本・アジアの窓口があればそれだけ、無ければ世界の窓口だけ、どちらも無ければ出さない。BOOKING_CHECKED から**6か月を超えたら**（ビルド時点の日本時間で判定）欄ごと出さない。メールアドレスと日本人アーティストの個人連絡先は載せない（列も持たない）。「最終確認」「訂正はこちら」の注記は出さない。7列は CMS の通常保存で必ず送る（`update_row` は送らなかった列を空にするため）。
 
 **スタブ運用(公式仕様)**: ラインナップ取り込み時、未登録アーティストは ID+NAME のみのスタブ行として自動追加してよい。スタブは STATUS 空欄(=draft)のまま。充実したら published にする。
 

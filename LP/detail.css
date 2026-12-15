@@ -768,6 +768,27 @@ a.lineup-item:hover { border-color: var(--accent); color: var(--accent); opacity
 .artist-facts .fact:last-child {
   border-bottom: 1px solid var(--text-a10);
 }
+.artist-booking-body {
+  min-width: 0;
+}
+.artist-booking-line {
+  color: var(--text-a62);
+  overflow-wrap: anywhere;
+}
+.artist-booking-line a {
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: var(--text-a40);
+  text-underline-offset: 4px;
+  white-space: nowrap;
+}
+.artist-booking-line a:hover,
+.artist-booking-line a:focus-visible {
+  text-decoration-color: var(--accent);
+}
+.artist-booking-name {
+  color: var(--text);
+}
 .artist-appearances {
   margin-top: 104px;
 }

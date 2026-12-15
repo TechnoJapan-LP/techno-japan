@@ -5,8 +5,8 @@
     <link>https://techno-japan.media</link>
     <description>Japan&apos;s underground techno and house music media platform.</description>
     <language>ja-JP</language>
-    <lastBuildDate>Sat, 12 Dec 2026 12:17:18 +0900</lastBuildDate>
-    <!-- items-hash: da95aa926d43f771a413d4bd7b290bae53875b1857b675ca0769634922ed7401 -->
+    <lastBuildDate>Tue, 15 Dec 2026 22:22:43 +0900</lastBuildDate>
+    <!-- items-hash: 99a73a2f500ab12d978f3172ce2bbddc6307264adf32d74c98e272db93f797b6 -->
     <atom:link href="https://techno-japan.media/rss.xml" rel="self" type="application/rss+xml"/>
     <item>
       <title>Nippachi Festival</title>
@@ -438,6 +438,14 @@
       <guid isPermaLink="true">https://techno-japan.media/articles/fly-to-the-moon-2026-info.html</guid>
       <pubDate>Fri, 11 Dec 2026 12:00:00 +0900</pubDate>
       <category>FESTIVAL&amp;RAVE</category>
+      <description></description>
+    </item>
+    <item>
+      <title>QUERICO × YOYAKU | パリ発のレコードカルチャーYOYAKUが、大阪と東京へ</title>
+      <link>https://techno-japan.media/articles/querico-yoyaku-2026-info.html</link>
+      <guid isPermaLink="true">https://techno-japan.media/articles/querico-yoyaku-2026-info.html</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 +0900</pubDate>
+      <category>NEWS</category>
       <description></description>
     </item>
   </channel>

@@ -1,5 +1,5 @@
 {
-  "_generatedAt": "2026-12-11T15:46:33.213Z",
+  "_generatedAt": "2026-12-15T14:12:22.115Z",
   "count": 3994,
   "items": [
     {
@@ -1381,6 +1381,7 @@
     {
       "EDITION_ID": "synapse-festival-2025",
       "ARTIST_ID": "ground",
+      "ACT_LABEL": "Ground",
       "SET_TYPE": "dj",
       "SORT": "4"
     },
@@ -1417,12 +1418,14 @@
     {
       "EDITION_ID": "synapse-festival-2025",
       "ARTIST_ID": "so",
+      "ACT_LABEL": "So",
       "SET_TYPE": "dj",
       "SORT": "10"
     },
     {
       "EDITION_ID": "synapse-festival-2025",
       "ARTIST_ID": "ysk",
+      "ACT_LABEL": "YSK",
       "SET_TYPE": "dj",
       "SORT": "11"
     },
@@ -1447,6 +1450,7 @@
     {
       "EDITION_ID": "synapse-festival-2025",
       "ARTIST_ID": "olive-oil",
+      "ACT_LABEL": "Olive Oil",
       "SET_TYPE": "dj",
       "SORT": "15"
     },
@@ -1483,6 +1487,7 @@
     {
       "EDITION_ID": "synapse-festival-2025",
       "ARTIST_ID": "joma",
+      "ACT_LABEL": "Joma",
       "SET_TYPE": "dj",
       "SORT": "21"
     },
@@ -4436,6 +4441,7 @@
     {
       "EDITION_ID": "synapse-festival-2026",
       "ARTIST_ID": "cmt",
+      "ACT_LABEL": "CMT",
       "SET_TYPE": "dj",
       "SORT": "1"
     },
@@ -4460,12 +4466,14 @@
     {
       "EDITION_ID": "synapse-festival-2026",
       "ARTIST_ID": "ge-ology",
+      "ACT_LABEL": "GE-OLOGY",
       "SET_TYPE": "dj",
       "SORT": "5"
     },
     {
       "EDITION_ID": "synapse-festival-2026",
       "ARTIST_ID": "ground",
+      "ACT_LABEL": "Ground",
       "SET_TYPE": "dj",
       "SORT": "6"
     },
@@ -4504,6 +4512,7 @@
     {
       "EDITION_ID": "synapse-festival-2026",
       "ARTIST_ID": "occa",
+      "ACT_LABEL": "Occa",
       "SET_TYPE": "dj",
       "SORT": "12"
     },
@@ -4522,6 +4531,7 @@
     {
       "EDITION_ID": "synapse-festival-2026",
       "ARTIST_ID": "tonbo",
+      "ACT_LABEL": "Tonbo",
       "SET_TYPE": "dj",
       "SORT": "15"
     },
@@ -4534,6 +4544,7 @@
     {
       "EDITION_ID": "synapse-festival-2026",
       "ARTIST_ID": "ysk",
+      "ACT_LABEL": "YSK",
       "SET_TYPE": "dj",
       "SORT": "17"
     },
@@ -7504,12 +7515,14 @@
     {
       "EDITION_ID": "sawagi-festival-2025",
       "ARTIST_ID": "akuma-no-numa",
+      "ACT_LABEL": "Akuma no Numa",
       "SET_TYPE": "dj",
       "SORT": "1"
     },
     {
       "EDITION_ID": "sawagi-festival-2025",
       "ARTIST_ID": "akira-arasawa",
+      "ACT_LABEL": "AKIRA ARASAWA",
       "SET_TYPE": "dj",
       "SORT": "2"
     },
@@ -7522,6 +7535,7 @@
     {
       "EDITION_ID": "sawagi-festival-2025",
       "ARTIST_ID": "choko",
+      "ACT_LABEL": "CHOKO",
       "SET_TYPE": "dj",
       "SORT": "4"
     },
@@ -7534,6 +7548,7 @@
     {
       "EDITION_ID": "sawagi-festival-2025",
       "ARTIST_ID": "dj-kuri",
+      "ACT_LABEL": "DJ KURI",
       "SET_TYPE": "dj",
       "SORT": "6"
     },
@@ -7546,12 +7561,14 @@
     {
       "EDITION_ID": "sawagi-festival-2025",
       "ARTIST_ID": "dj-sodeyama",
+      "ACT_LABEL": "DJ SODEYAMA",
       "SET_TYPE": "dj",
       "SORT": "8"
     },
     {
       "EDITION_ID": "sawagi-festival-2025",
       "ARTIST_ID": "dj-yazi",
+      "ACT_LABEL": "DJ YAZI",
       "SET_TYPE": "dj",
       "SORT": "9"
     },
@@ -7650,6 +7667,7 @@
     {
       "EDITION_ID": "sawagi-festival-2025",
       "ARTIST_ID": "kyomi",
+      "ACT_LABEL": "Kyomi",
       "SET_TYPE": "dj",
       "SORT": "21"
     },
@@ -7699,18 +7717,21 @@
     {
       "EDITION_ID": "sawagi-festival-2025",
       "ARTIST_ID": "noco",
+      "ACT_LABEL": "NOCO",
       "SET_TYPE": "dj",
       "SORT": "27"
     },
     {
       "EDITION_ID": "sawagi-festival-2025",
       "ARTIST_ID": "occa",
+      "ACT_LABEL": "Occa",
       "SET_TYPE": "dj",
       "SORT": "28"
     },
     {
       "EDITION_ID": "sawagi-festival-2025",
       "ARTIST_ID": "qmico",
+      "ACT_LABEL": "Qmico",
       "SET_TYPE": "dj",
       "SORT": "29"
     },
@@ -7729,6 +7750,7 @@
     {
       "EDITION_ID": "sawagi-festival-2025",
       "ARTIST_ID": "sakuma",
+      "ACT_LABEL": "Sakuma",
       "SET_TYPE": "dj",
       "SORT": "32"
     },
@@ -7765,6 +7787,7 @@
     {
       "EDITION_ID": "sawagi-festival-2025",
       "ARTIST_ID": "suguru-mochizuki",
+      "ACT_LABEL": "Suguru Mochizuki",
       "SET_TYPE": "dj",
       "SORT": "38"
     },
@@ -7795,6 +7818,7 @@
     {
       "EDITION_ID": "sawagi-festival-2025",
       "ARTIST_ID": "yama",
+      "ACT_LABEL": "YAMA",
       "SET_TYPE": "dj",
       "SORT": "43"
     },
@@ -7825,30 +7849,35 @@
     {
       "EDITION_ID": "sawagi-festival-2026",
       "ARTIST_ID": "akira-arasawa",
+      "ACT_LABEL": "AKIRA ARASAWA",
       "SET_TYPE": "dj",
       "SORT": "5"
     },
     {
       "EDITION_ID": "sawagi-festival-2026",
       "ARTIST_ID": "compuma",
+      "ACT_LABEL": "COMPUMA",
       "SET_TYPE": "dj",
       "SORT": "6"
     },
     {
       "EDITION_ID": "sawagi-festival-2026",
       "ARTIST_ID": "dj-kensei",
+      "ACT_LABEL": "DJ KENSEI",
       "SET_TYPE": "dj",
       "SORT": "7"
     },
     {
       "EDITION_ID": "sawagi-festival-2026",
       "ARTIST_ID": "dj-kuri",
+      "ACT_LABEL": "DJ KURI",
       "SET_TYPE": "dj",
       "SORT": "8"
     },
     {
       "EDITION_ID": "sawagi-festival-2026",
       "ARTIST_ID": "dj-sodeyama",
+      "ACT_LABEL": "DJ SODEYAMA",
       "SET_TYPE": "dj",
       "SORT": "9"
     },
@@ -7867,6 +7896,7 @@
     {
       "EDITION_ID": "sawagi-festival-2026",
       "ARTIST_ID": "herbalistek",
+      "ACT_LABEL": "Herbalistek",
       "SET_TYPE": "dj",
       "SORT": "12"
     },
@@ -7879,24 +7909,28 @@
     {
       "EDITION_ID": "sawagi-festival-2026",
       "ARTIST_ID": "reek",
+      "ACT_LABEL": "REE.K",
       "SET_TYPE": "dj",
       "SORT": "14"
     },
     {
       "EDITION_ID": "sawagi-festival-2026",
       "ARTIST_ID": "sunga",
+      "ACT_LABEL": "SUNGA",
       "SET_TYPE": "dj",
       "SORT": "15"
     },
     {
       "EDITION_ID": "sawagi-festival-2026",
       "ARTIST_ID": "yama",
+      "ACT_LABEL": "YAMA",
       "SET_TYPE": "dj",
       "SORT": "16"
     },
     {
       "EDITION_ID": "sawagi-festival-2026",
       "ARTIST_ID": "ysk",
+      "ACT_LABEL": "YSK",
       "SET_TYPE": "dj",
       "SORT": "17"
     },
@@ -7963,6 +7997,7 @@
     {
       "EDITION_ID": "sawagi-festival-2026",
       "ARTIST_ID": "occa",
+      "ACT_LABEL": "Occa",
       "SET_TYPE": "dj",
       "SORT": "28"
     },
@@ -7987,6 +8022,7 @@
     {
       "EDITION_ID": "sawagi-festival-2026",
       "ARTIST_ID": "taichi-kawahira",
+      "ACT_LABEL": "TAICHI KAWAHIRA",
       "SET_TYPE": "dj",
       "SORT": "32"
     },

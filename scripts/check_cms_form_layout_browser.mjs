@@ -34,7 +34,8 @@ export async function runCmsFormLayoutBrowser(kind){
     'artist-basics':['a-name','a-nameEn','a-id','a-genre'],
     'artist-base':['a-city','a-country','a-venueIds-picker'],
     'artist-photo':['a-image','a-imageUrl','a-imagePosition'],
-    'artist-bio':['a-bio','a-bioEn'], 'artist-links':['a-instagram','a-soundcloud','a-bandcamp','a-website'], 'artist-seo':[]
+    'artist-bio':['a-bio','a-bioEn'], 'artist-links':['a-instagram','a-soundcloud','a-bandcamp','a-website'],
+    'artist-booking':['a-bookingAgency','a-bookingUrl','a-bookingTerritory','a-bookingAsiaAgency','a-bookingAsiaUrl','a-bookingAsiaTerritory','a-bookingChecked'], 'artist-seo':[]
   } : kind==='event' ? {
     'event-basics':['e-name','e-nameEn','e-date','e-time'],
     'event-venue':['e-venue','e-city'], 'event-lineup':['e-lineupInput','e-autocomplete','e-lineupTags'],

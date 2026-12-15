@@ -64,7 +64,7 @@ const DATA_PATH = path.join(LP_DIR, 'data.js');
    次に共通ルールを触ったときは 226ページに新CSSが届かない。
    呼び出し側で上書きできる引数にしておくと同じことが起きるので定数にする。
    CSS を変更したら、ここを上げて全詳細ページを再生成する。AUDIT §9-44。 */
-const DETAIL_CSS_VERSION = 106;
+const DETAIL_CSS_VERSION = 110;
 
 /* 記事ページの演出アセット。**べた書きしないこと。**
 
@@ -235,12 +235,13 @@ function loadData() {
 
 /* CMS の Publish でも data-hub.js を送っているが、GAS 側が複数ファイルに
    対応していない場合に備えてビルドでも生成する（2026-09-15）。
-   除外する11項目は cms.js の buildHubDataJs と同じ。片方だけ変えないこと。 */
+   除外する18項目は cms.js の buildHubDataJs と同じ。片方だけ変えないこと。 */
 function buildHubDataJs(data) {
   const strip = (name, row) => Object.fromEntries(Object.entries(row).filter(([key]) => {
     if (name === 'ARTICLES') return key !== 'body' && key !== 'body_en';
     if (name === 'FESTIVALS') return key !== 'desc' && key !== 'desc_en' && key !== 'editions' && key !== 'sound';
     if (name === 'VENUES') return !['gallery', 'hours', 'hours_en', 'charge', 'charge_en', 'galleryPosition'].includes(key);
+    if (name === 'ARTISTS') return !['bookingAgency', 'bookingUrl', 'bookingTerritory', 'bookingAsiaAgency', 'bookingAsiaUrl', 'bookingAsiaTerritory', 'bookingChecked'].includes(key);
     return true;
   }));
   const rows = (name) => (data[name] || []).map((row) => strip(name, row));
@@ -318,6 +319,32 @@ function safeUrl(value) {
   if (SAFE_URL_SCHEMES.has(protocol)) return v;
   console.warn(`  ⚠ 危険なスキームの URL を除去: ${v.slice(0, 80)}`);
   return '';
+}
+
+function artistBookingHtml(a, lang, now = process.env.TJ_BUILD_NOW || new Date()) {
+  const checked = String(a.bookingChecked || '').match(/^(\d{4})-(0[1-9]|1[0-2])$/);
+  if (!checked) return '';
+  const buildDate = new Date(now);
+  if (Number.isNaN(buildDate.getTime())) return '';
+  const parts = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Tokyo', year: 'numeric', month: '2-digit' })
+    .formatToParts(buildDate);
+  const current = Object.fromEntries(parts.filter((part) => part.type !== 'literal').map((part) => [part.type, part.value]));
+  const elapsed = (Number(current.year) * 12 + Number(current.month)) - (Number(checked[1]) * 12 + Number(checked[2]));
+  if (elapsed < 0 || elapsed > 6) return '';
+  const booking = String(a.bookingAsiaAgency || '').trim()
+    ? [a.bookingAsiaAgency, a.bookingAsiaTerritory, a.bookingAsiaUrl]
+    : String(a.bookingAgency || '').trim()
+      ? [a.bookingAgency, a.bookingTerritory, a.bookingUrl]
+      : null;
+  if (!booking) return '';
+  const [agency, territory, url] = booking;
+  const name = esc(String(agency).trim());
+  const agencyName = `<span class="artist-booking-name">${name}</span>`;
+  const safe = safeUrl(url);
+  const agencyHtml = safe ? `<a href="${esc(safe)}" target="_blank" rel="noopener">${agencyName}<span aria-hidden="true">&nbsp;↗</span></a>` : agencyName;
+  const region = String(territory || '').trim();
+  const line = `<span class="artist-booking-line">${region ? `${esc(region)} — ` : ''}${agencyHtml}</span>`;
+  return `<div class="fact artist-booking"><span class="mono">Booking</span><div class="artist-booking-body">${line}</div></div>`;
 }
 
 // 本文HTMLからタグを除いて説明文を作る（meta description 用）
@@ -3306,9 +3333,10 @@ function artistPage(a, artistsById, lang = 'ja', artistAppearances = new Map(), 
     </section>`
     : '';
   const bioHtml = bilingualBody(a.bio, a.bio_en, lang, 'artist-bio').replaceAll('class="lang-btn', 'class="lang-btn chip');
+  const bookingHtml = artistBookingHtml(a, lang);
   const factsHtml = `<div class="artist-facts facts">
       <div class="fact"><span class="mono">Based in</span><span>${esc(basedIn || '—')}</span></div>
-      <div class="fact"><span class="mono">Genre</span><span>${esc(genreLine || '—')}</span></div>
+      <div class="fact"><span class="mono">Genre</span><span>${esc(genreLine || '—')}</span></div>${bookingHtml ? '\n      ' + bookingHtml : ''}
     </div>`;
   const headImage = a.image
     ? `<img ${dimensionAttrs(a.image)} src="/${String(a.image).replace(/^\//, '')}"${heroSrcsetAttr(a.image, '(max-width: 900px) calc(100vw - 32px), min(510px, 41vw)')} alt="${esc(name)}" fetchpriority="high"${imagePositionStyle(a)}>`
@@ -4915,6 +4943,6 @@ ${FAVICON_TAGS}
   }
 }
 
-export { venueMetaDescriptionHasCapacity, venueMetaDescription, venueIntroHasCapacity, venueGeneratedDescription };
+export { venueMetaDescriptionHasCapacity, venueMetaDescription, venueIntroHasCapacity, venueGeneratedDescription, artistBookingHtml };
 
 if (path.basename(process.argv[1] || '') === 'build-detail-pages.mjs') main();
