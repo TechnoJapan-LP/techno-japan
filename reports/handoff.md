@@ -19766,3 +19766,32 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 - 本番 `https://techno-japan.media/cms.html?cb=7719342`（Chrome、1512px）で、書き込みなしの確認: 記事 `japan-festival-2026-september` の編集画面が開く（本文 3009 文字、例外 0、控えなしで案内なし）。localStorage に確認用の v2 控えを置いて開き直すと「保存されなかった入力の控えがあります（16:04）」と「控えを戻す」「控えを捨てる」が出る。「控えを捨てる」で控えと案内が消え、フォームのタイトルは元のまま。保存はしていない。
 - 使い方ページ（artifact）の「保存されませんでした」節を「控えを戻す」の手順に更新（version 1797318246-3560）。
 - 未確認: 本番で実際に保存が止まった状態からの「控えを戻す」→保存（ユーザー操作待ち）。
+
+## 2026-12-15 編集者は「サイトに公開」「削除」「まとめて補完・取り込み・置換」を使えないようにする（GAS v70 / cms.js v269）
+
+### 実施
+- ユーザーが制限対象を選択（公開・削除・まとめて3種。画像同期は対象外）。
+- GAS: `Auth.gs` 末尾に `CMS_ADMIN_ONLY_ACTIONS` / `cmsDenyForRole_`（editor の publish_data_js・delete_row・`__bulk` 付き書き込みを forbidden、`__bulk` は data から削除）。コード.gs の `cmsApplyUser_(data, auth);` 直後に1行。ユーザー許可（「GAS を書き換えてよい」）を得て Claude が Chrome で貼り替え、**バージョン70** で再デプロイ（戻し先 v69）。Auth.gs は SHA-256 先頭 `ec183ec47f0d84d3` で手元と一致、関数の二重定義なし。
+- CMS: `cmsIsAdmin_` / `applyCmsRoleUi_`。編集者は公開・まとめて3種のボタンと一覧の削除ボタンを非表示、関数側でも拒否、まとめて系の送信に `__bulk:true`、forbidden 応答は aiFail。左下に「（編集者）／（管理者）」。実装は Codex。
+
+### コミット
+- 本エントリを含む feat(cms) コミット
+
+### 検証
+- `check_cms_members_real.mjs`（偽 GAS・実ブラウザ）: 編集者でボタン非表示・削除ボタン無し・publishDataJs/confirmDelete 直接呼び出しでも GAS に届かない、管理者は全表示、削除の正規フローで forbidden → aiFail、表示ラベル。3回連続成功。
+- 壊して失敗を確認: `cmsIsAdmin_` を常に true → 編集者シナリオ失敗。GAS の role 判定を外す → `check_gas_auth_users.mjs` 失敗。
+- 途中: 検査の誤り（gasPostJson_ 直呼びでパネルを期待）と、390px シナリオの再読み込み待ち不足による不安定な失敗を修正。
+- 本番 GAS へ不正トークンで publish_data_js / delete_row / login / get_sheet → 従来どおり認証エラー（例外なし）。
+- 関連検査（members_browser / edit_conflict(_browser) / auth_retry / editions / labels / mobile_menu / asset_versions）成功。
+- **未確認**: 本番で編集者アカウントでログインしてボタンが消えること（ユーザー操作待ち）。
+
+### 変更したパターン
+- GAS の role による action 拒否、CMS の role による UI 非表示と関数ガード、まとめて系送信の `__bulk` 印。
+
+### 未確認の類似パターン
+- `__bulk` を付けない一括書き込み経路が他にあれば、編集者でもサーバーは止めない（まとめて3種の送信は確認済み。「画像を今すぐ同期」・ごみ箱からの復元（add_*）・クイック追加は対象外のまま）。
+- 編集者が開発者ツールで `__bulk` を外して送ることは防げない（誤操作防止が目的）。公開・削除はサーバーで確実に止まる。
+
+### 次の担当への注意・判断待ち
+- ユーザーに、編集者メンバー（例: Perkey）でログインして左下のボタンが消えることの確認を依頼。
+- 使い方ページの「メンバーを追加する」節の「編集者と管理者の違い」を更新すること。
