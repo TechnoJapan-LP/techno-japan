@@ -44,7 +44,7 @@ async function checkAuth(){
      フォールバックする。通常の cms.html では必ず上のフォームを使う。 */
   if(!panel || typeof panel.querySelector!=='function'){
     const r=await requestToken_('','');
-    if(r){ localStorage.setItem('cms_token',r.token); localStorage.setItem('cms_token_exp',String(r.expires||0)); localStorage.setItem('cms_user',JSON.stringify(r.user||null)); AUTH_TOKEN=r.token; return true; }
+    if(r){ localStorage.setItem('cms_token',r.token); localStorage.setItem('cms_token_exp',String(r.expires||0)); localStorage.setItem('cms_user',JSON.stringify(r.user||null)); AUTH_TOKEN=r.token; applyCmsRoleUi_(); return true; }
     throw new Error('auth-failed');
   }
   panel.hidden=false;
@@ -67,7 +67,7 @@ async function checkAuth(){
     form.onsubmit=e=>{e.preventDefault();submit();};
   });
   panel.hidden=true;
-  if(result){ localStorage.setItem('cms_token',result.token); localStorage.setItem('cms_token_exp',String(result.expires||0)); AUTH_TOKEN=result.token; return true; }
+  if(result){ localStorage.setItem('cms_token',result.token); localStorage.setItem('cms_token_exp',String(result.expires||0)); AUTH_TOKEN=result.token; applyCmsRoleUi_(); return true; }
   document.body.innerHTML = '<div style="padding:40px;color:#fff;font-family:monospace;background:#0a0a0a;height:100vh;display:flex;align-items:center;justify-content:center"><div><h1 style="margin:0 0 16px">🔒 Access denied</h1><p style="opacity:.6">Refresh the page to try again.</p></div></div>';
   document.body.style.background = '#0a0a0a';
   throw new Error('auth-failed');
@@ -295,7 +295,7 @@ function initCmsEditorName(){
     const member=cmsCurrentUser_(), name=member&&!member.shared?member.name:cmsEditorName();
     host.innerHTML='';
     const label=document.createElement('span');
-    label.textContent='編集者: '+(name||'未設定');
+    label.textContent='編集者: '+(name||'未設定')+'（'+(member&&!member.shared&&member.role==='editor'?'編集者':'管理者')+'）';
     if(member&&!member.shared){ host.append(label); return; }
     const button=document.createElement('button');
     button.type='button'; button.className='cms-editor-name-edit'; button.textContent=name?'変更':'編集者名を設定';
@@ -317,11 +317,17 @@ function initCmsEditorName(){
 }
 
 function cmsCurrentUser_(){ try { return JSON.parse(localStorage.getItem('cms_user')||'null'); } catch(e) { return null; } }
+function cmsIsAdmin_(){ const u=cmsCurrentUser_(); return !u || u.role==='admin'; }
 async function cmsUsersRequest_(action, extra={}){ return gasPostJson_({action,...extra}); }
+function applyCmsRoleUi_(){
+  const admin=cmsIsAdmin_();
+  ['btn-publish-now','btn-bulk-assist','btn-bulk-import','btn-find-replace'].forEach(id=>{ const el=document.getElementById(id); if(el) el.hidden=!admin; });
+  return admin;
+}
 function initCmsMembers_(){
   const user=cmsCurrentUser_(), button=document.getElementById('btn-cms-members');
+  const admin=applyCmsRoleUi_();
   if(!button) return;
-  const admin=!user || user.role==='admin';
   button.hidden=!admin;
   if(admin) button.onclick=()=>openCmsMembers_();
 }
@@ -6956,7 +6962,7 @@ function renderList(section, rows){
     // 楽観的挿入直後（GAS応答待ち）は行番号未確定なので操作ボタンを出さない
     const actions = r.__syncing
       ? '<td class="actions"><span style="font-family:var(--font-mono);font-size:.7rem;color:var(--text3)">⏳ 同期中…</span></td>'
-      : '<td class="actions"><button class="btn btn-sm btn-blue" onclick="editRow(\''+section+'\','+r._row+')">'+cmsButtonLabel_('編集','Edit')+'</button><button class="btn btn-sm btn-accent" onclick="confirmDelete(\''+section+'\','+r._row+',\''+nameVal.replace(/'/g,"\\'")+'\')">'+cmsButtonLabel_('削除','Delete')+'</button></td>';
+      : '<td class="actions"><button class="btn btn-sm btn-blue" onclick="editRow(\''+section+'\','+r._row+')">'+cmsButtonLabel_('編集','Edit')+'</button>'+(cmsIsAdmin_()?'<button class="btn btn-sm btn-accent" onclick="confirmDelete(\''+section+'\','+r._row+',\''+nameVal.replace(/'/g,"\\'")+'\')">'+cmsButtonLabel_('削除','Delete')+'</button>':'')+'</td>';
     return '<tr'+(r.__syncing?' style="opacity:.55"':'')+'>'+prefix+tds+actions+'</tr>';
   }).join('');
   c.innerHTML='<table class="data-table"><thead><tr>'+ths+'</tr></thead><tbody>'+trs+'</tbody></table>';
@@ -8111,6 +8117,7 @@ function collectFestivalChildren_(festivalId){
   return {editions,lineups,editionIds};
 }
 function confirmDelete(section,rowNum,name){
+  if(!cmsIsAdmin_()) return toast('この操作は管理者だけができます','error');
   if(section==='festival' && !editionSheetLoaded){
     return toast('開催回データを読み込めていません。少し待ってからもう一度お試しください','error');
   }
@@ -8128,6 +8135,7 @@ function confirmDelete(section,rowNum,name){
 }
 function closeConfirm(){document.getElementById('confirmDialog').classList.remove('show');pendingDelete=null}
 function executeDelete(){
+  if(!cmsIsAdmin_()) return toast('この操作は管理者だけができます','error');
   if(!pendingDelete)return;
   const{section,rowNum}=pendingDelete;
   // 削除前に行データを保存（Undoで復元できるように）
@@ -8153,6 +8161,7 @@ function executeDelete(){
     try{
       for(const target of ordered){
         const d=await gasPostJson_({action:'delete_row',sheet:target.sheet,row:target.row});
+        if(d && d.reason==='forbidden'){ aiFail('削除', 'この操作は管理者だけができます'); throw new Error('__forbidden__'); }
         if(!(d.status==='ok'||d.success)) throw new Error(target.label+' '+(d.message||'削除に失敗しました'));
         deleted.push(target.label+' '+target.row+'行');
       }
@@ -8173,6 +8182,7 @@ function executeDelete(){
    FIND & REPLACE / BULK EDIT
    ============================================================== */
 function openFindReplace(){
+  if(!cmsIsAdmin_()) return toast('この操作は管理者だけができます','error');
   const overlay=document.createElement('div');
   overlay.className='dialog-overlay show';
   overlay.style.zIndex=700;
@@ -8292,6 +8302,7 @@ let bulkCancel = false;
 let bulkData = null; // { artist:[], festival:[], venue:[] } (rows with _row)
 
 function openBulkAssist(){
+  if(!cmsIsAdmin_()) return toast('この操作は管理者だけができます','error');
   bulkCancel = false;
   const overlay = document.createElement('div');
   overlay.className = 'dialog-overlay show';
@@ -8373,6 +8384,7 @@ const biProg = msg => { const el=document.getElementById('bi-progress'); if(el) 
 const biField = 'font-family:var(--font-mono);font-size:.8rem;width:100%;padding:8px;background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius);color:var(--text)';
 
 function openBulkImport(){
+  if(!cmsIsAdmin_()) return toast('この操作は管理者だけができます','error');
   biCancel = false;
   const ov = document.createElement('div');
   ov.className = 'dialog-overlay show'; ov.id = 'bi-overlay'; ov.style.zIndex = 700;
@@ -8471,7 +8483,8 @@ async function biCsvRun(section){
     biProg(`追加中... ${done+fail+1}/${rows.length}\n${r.name}`);
     try {
       const {dateStart, dateEnd, ...vals} = r;
-      const res = await fetch(GAS_URL,{method:'POST',body:JSON.stringify({action, ...vals, status:'draft'})}).then(x=>x.json());
+      const res = await fetch(GAS_URL,{method:'POST',body:JSON.stringify({action, ...vals, status:'draft', __bulk:true})}).then(x=>x.json());
+      if(res && res.reason==='forbidden'){ aiFail('まとめて取り込み', 'この操作は管理者だけができます'); throw new Error('__forbidden__'); }
       (res.success||res.status==='ok') ? done++ : fail++;
     } catch(e){ fail++; }
     await new Promise(r=>setTimeout(r,600));
@@ -8493,12 +8506,13 @@ async function biDuplicate(){
   if(!src) return toast('複製元が見つかりません','error');
   if(!confirm(`「${src.name}」を複製して下書き（${newId}）を作成します。ラインナップ等もコピーされます。続行?`)) return;
   const {_row, ...fields} = src;
-  const payload = { action: QUICK_ADD_DEFS.festival.action, ...fields, id:newId, status:'draft',
+  const payload = { action: QUICK_ADD_DEFS.festival.action, ...fields, id:newId, status:'draft', __bulk:true,
     date: (ds && de) ? ds+'/'+de : (ds || fields.date || '') };
   biProg('複製中...');
   try {
     const res = await fetch(GAS_URL,{method:'POST',body:JSON.stringify(payload)}).then(x=>x.json());
-    if(res.success||res.status==='ok'){ biProg('✓ 下書きを作成しました: '+newId); invalidateSheetCache('festival'); toast('複製しました (draft)','success'); }
+    if(res && res.reason==='forbidden') aiFail('まとめて取り込み', 'この操作は管理者だけができます');
+    else if(res.success||res.status==='ok'){ biProg('✓ 下書きを作成しました: '+newId); invalidateSheetCache('festival'); toast('複製しました (draft)','success'); }
     else biProg('失敗: '+(res.message||res.error||''));
   } catch(e){ biProg('通信エラー: '+e.message); }
 }
@@ -8530,7 +8544,8 @@ async function biImgRun(){
       const c = await compressUrlAndUpload(p.url, target, p.id);
       if(c){ path=c.path; }
       else {
-        const up = await gasPostJson_({action:'upload_from_url', imageUrl:p.url, type:target, id:p.id});
+        const up = await gasPostJson_({action:'upload_from_url', imageUrl:p.url, type:target, id:p.id, __bulk:true});
+        if(up && up.reason==='forbidden'){ aiFail('まとめて取り込み', 'この操作は管理者だけができます'); throw new Error('__forbidden__'); }
         // webp 化されず原寸で入った分は、同期時に変換されるまでサイトに出ない。
         // 黙って done に混ぜると気づけないので ID を控えて最後に出す。
         if(up.success && up.path){ path=up.path; fellBack.push(p.id); }
@@ -8592,7 +8607,7 @@ async function bulkSaveRow(section, row, changes){
       if(JSON.stringify(row[key]) !== JSON.stringify(latest[latestKey])) patch[key]=row[key];
     });
   }
-  const payload = { action:'update_row', sheet, row:latest._row, ...latest };
+  const payload = { action:'update_row', sheet, row:latest._row, ...latest, __bulk:true };
   delete payload._row;
 
   /* get_sheet は日付型セルを Date.toString() 形式で返すことがある。
@@ -8614,6 +8629,7 @@ async function bulkSaveRow(section, row, changes){
   // 明示的な変更値は、日付型セルの正規化後に重ねてそのまま使う。
   bulkPatchPayload(payload,patch);
   const r = await fetch(GAS_URL,{method:'POST',body:JSON.stringify(payload)}).then(r=>r.json());
+  if(r && r.reason==='forbidden'){ aiFail('まとめて処理', 'この操作は管理者だけができます'); throw new Error('__forbidden__'); }
   if(!(r.status==='ok'||r.success)) throw new Error(r.message||'save failed');
   return r;
 }
@@ -10319,6 +10335,7 @@ function fetchPublishedDataJs() {
 }
 
 function publishDataJs(opts){
+  if(!cmsIsAdmin_()) return toast('この操作は管理者だけができます','error');
   opts = opts || {};
   const warn = unsavedEditWarning();
   if (warn && !confirm(warn)) return;

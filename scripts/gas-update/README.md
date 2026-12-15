@@ -146,6 +146,18 @@ GitHub Actionsのcronは間引かれることがあるため、予約公開の�
 
 `CMS_USERS` はログイン成功後、CMSの「👥 メンバー」から管理します。パスワードは平文で保存せず、メンバー名だけを他の管理者へ共有してください。共通パスワードでログインした場合は従来どおり管理者扱いです。
 
+## 編集者の操作制限（2026-12）
+
+編集者からの公開・削除・一括書き込みをGAS側でも拒否する。`Auth.gs` の末尾へ、同梱の追記部分（`CMS_ADMIN_ONLY_ACTIONS` と `cmsDenyForRole_`）を貼り付ける。
+
+`コード.gs` の `cmsApplyUser_(data, auth);` の直後に次の1行を追加する。
+
+```js
+var deny = cmsDenyForRole_(data, auth); if (deny) return buildResponse(deny);
+```
+
+保存後、Apps Script の対象デプロイを「新バージョン」で再デプロイする。ロールバック時はこの1行を削除して再デプロイする（`Auth.gs` の追記は残っていても、呼び出されなければ拒否は発生しない）。
+
 ## ロールバック
 
 Auth.gs とコード.gsを元に戻し、同じ手順で新しいバージョンをデプロイします。貼り替え前のAuth.gsは次の内容です。
