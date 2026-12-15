@@ -408,6 +408,13 @@ if (window.self === window.top) {
       <div class="form-group"><label>SoundCloud</label><input type="url" id="a-soundcloud" placeholder="https://soundcloud.com/..."></div>
       <div class="form-group"><label>Bandcamp</label><input type="url" id="a-bandcamp" placeholder="https://...bandcamp.com/"></div>
       <div class="form-group"><label>Website</label><input type="url" id="a-website" placeholder="https://..."></div>
+      <div class="form-group"><label>Booking agency</label><input id="a-bookingAgency" placeholder="Agency name"></div>
+      <div class="form-group"><label>Agency website URL</label><input type="url" id="a-bookingUrl" placeholder="https://..."></div>
+      <div class="form-group"><label>Territory</label><input id="a-bookingTerritory" placeholder="Worldwide"></div>
+      <div class="form-group"><label>Japan / Asia booking agency</label><input id="a-bookingAsiaAgency" placeholder="Agency name"></div>
+      <div class="form-group"><label>Japan / Asia agency URL</label><input type="url" id="a-bookingAsiaUrl" placeholder="https://..."></div>
+      <div class="form-group"><label>Japan / Asia territory</label><input id="a-bookingAsiaTerritory" placeholder="Japan / Asia"></div>
+      <div class="form-group"><label>Last checked</label><input id="a-bookingChecked" placeholder="2026-12"></div>
       <div class="form-group full"><label>Bio</label><textarea id="a-bio" rows="8" placeholder="Artist biography..." style="width:100%;margin-bottom:8px"></textarea><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn btn-green btn-sm" onclick="aiGenerate('artist')">AI Generate</button><button class="btn btn-sm" onclick="translateField('a-bio','en-to-jp')">EN→JP</button><button class="btn btn-sm" onclick="translateField('a-bio','jp-to-en')">JP→EN</button></div>
 </div>
       <div class="full btn-row" id="artist-btn-new">
@@ -727,6 +734,6 @@ if (window.self === window.top) {
 </div>
 
 <script type="module" src="article-shortcodes.js?v=12"></script>
-<script src="cms.js?v=270" defer></script>
+<script src="cms.js?v=274" defer></script>
 </body>
 </html>

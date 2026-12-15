@@ -637,7 +637,14 @@ const ARTIST_FORM_SPEC={
     'a-venueIds-picker':['ホームの会場','Home venues','','クラブのレジデントのみ'], 'a-image':['画像パス（自動）','Image path'],
     'a-imageUrl':['URL から取り込み','Import from URL'], 'a-imagePosition':['表示位置','Position'],
     'a-instagram':['Instagram','Instagram'], 'a-soundcloud':['SoundCloud','SoundCloud'],
-    'a-bandcamp':['Bandcamp','Bandcamp'], 'a-website':['公式サイト','Website'], 'a-bio':['プロフィール','Bio']
+    'a-bandcamp':['Bandcamp','Bandcamp'], 'a-website':['公式サイト','Website'],
+    'a-bookingAgency':['ブッキング窓口','Booking agency'], 'a-bookingUrl':['窓口の公式URL','Agency website URL'],
+    'a-bookingTerritory':['担当地域','Territory','','英語。例: Worldwide'],
+    'a-bookingAsiaAgency':['日本・アジア窓口','Japan / Asia booking agency'],
+    'a-bookingAsiaUrl':['日本・アジア窓口のURL','Japan / Asia agency URL'],
+    'a-bookingAsiaTerritory':['日本・アジアの担当地域','Japan / Asia territory','','Japan / Asia'],
+    'a-bookingChecked':['最終確認月','Last checked','','YYYY-MM。6か月を過ぎるとサイトに出ません'],
+    'a-bio':['プロフィール','Bio']
   },
   sections:[
     {id:'artist-basics',title:'基本情報',en:'BASICS',open:true,ids:['a-name','a-nameEn','a-id','a-genre']},
@@ -645,6 +652,7 @@ const ARTIST_FORM_SPEC={
     {id:'artist-photo',title:'写真',en:'PHOTO',open:true,ids:['a-image','a-imageUrl','a-imagePosition']},
     {id:'artist-bio',title:'プロフィール',en:'BIO',open:true,ids:['a-bio','a-bioEn']},
     {id:'artist-links',title:'リンク・SNS',en:'LINKS',open:true,ids:['a-instagram','a-soundcloud','a-bandcamp','a-website']},
+    {id:'artist-booking',title:'ブッキング窓口',en:'BOOKING',open:false,ids:['a-bookingAgency','a-bookingUrl','a-bookingTerritory','a-bookingAsiaAgency','a-bookingAsiaUrl','a-bookingAsiaTerritory','a-bookingChecked']},
     {id:'artist-seo',title:'公開設定・SEO',en:'PUBLISHING & SEO',open:false,ids:[]}
   ],
   displayOrder:{
@@ -652,7 +660,8 @@ const ARTIST_FORM_SPEC={
     'artist-base':['a-city','a-country','a-venueIds-picker'],
     'artist-photo':['a-image','a-imageUrl','a-imagePosition'],
     'artist-bio':['a-bio','a-bioEn'],
-    'artist-links':['a-instagram','a-soundcloud','a-bandcamp','a-website']
+    'artist-links':['a-instagram','a-soundcloud','a-bandcamp','a-website'],
+    'artist-booking':['a-bookingAgency','a-bookingUrl','a-bookingTerritory','a-bookingAsiaAgency','a-bookingAsiaUrl','a-bookingAsiaTerritory','a-bookingChecked']
   },
   fullIds:['a-venueIds-picker','a-imageUrl','a-imagePosition','a-bio','a-bioEn'],
   movePlainTo:'artist-photo', movePlainClass:'upload-fallback', movePlainFirst:true
@@ -3018,7 +3027,7 @@ function previewRenderBody_(body){
 function writeArticleSimplePreview_(win, title, body){
   const safeBody = String(body || '').replace(/<script/gi, '&lt;script');
   win.document.open();
-      win.document.write(`<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title><link rel="stylesheet" href="/common.css?v=62"><link rel="stylesheet" href="/detail.css?v=106"><link rel="stylesheet" href="/article-fx.css?v=25"><style>/* フォールバックでは common.js を読まないためネイティブカーソルに戻す */*{cursor:auto !important}a,button,[role="button"],summary{cursor:pointer !important}</style></head><body><main class="article-detail"><div class="article-detail-inner"><div class="article-meta-top"><span class="cat-pill">ARTICLE PREVIEW</span></div><h1>${esc(title)}</h1><div class="article-body">${safeBody}</div></div></main><script src="/article-fx.js?v=20"><\/script></body></html>`);
+      win.document.write(`<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title><link rel="stylesheet" href="/common.css?v=62"><link rel="stylesheet" href="/detail.css?v=110"><link rel="stylesheet" href="/article-fx.css?v=25"><style>/* フォールバックでは common.js を読まないためネイティブカーソルに戻す */*{cursor:auto !important}a,button,[role="button"],summary{cursor:pointer !important}</style></head><body><main class="article-detail"><div class="article-detail-inner"><div class="article-meta-top"><span class="cat-pill">ARTICLE PREVIEW</span></div><h1>${esc(title)}</h1><div class="article-body">${safeBody}</div></div></main><script src="/article-fx.js?v=20"><\/script></body></html>`);
   win.document.close();
 }
 async function openArticleGeneratedPreview(){
@@ -6737,6 +6746,7 @@ const SHEET_FIELD_NAMES = [
   'EDITION_ID','FESTIVAL_ID','EDITION','DATE_START','DATE_END','LOCATION','LOCATION_JA',
   'PREF','VENUE_ID','ADDRESS','LAT','LNG','TICKETURL','FLYER','STATUS',
   'ARTIST_ID','ACT_LABEL','SET_TYPE','STAGE','DAY','START','END','SORT',
+  'BOOKING_AGENCY','BOOKING_URL','BOOKING_TERRITORY','BOOKING_ASIA_AGENCY','BOOKING_ASIA_URL','BOOKING_ASIA_TERRITORY','BOOKING_CHECKED',
 ];
 /* 同じ列に複数の正しい綴り（editionId と EDITION_ID）があるため、配列で持つ。 */
 const SHEET_FIELD_BY_NORM = (() => {
@@ -7220,6 +7230,13 @@ function editRow(section, rowNum){
     setVal('a-imagePosition',row.imagePosition || '');
     setVal('a-instagram',row.instagram); setVal('a-soundcloud',row.soundcloud);
     setVal('a-bandcamp',row.bandcamp); setVal('a-website',row.website);
+    setVal('a-bookingAgency',row.BOOKING_AGENCY ?? row.booking_agency ?? '');
+    setVal('a-bookingUrl',row.BOOKING_URL ?? row.booking_url ?? '');
+    setVal('a-bookingTerritory',row.BOOKING_TERRITORY ?? row.booking_territory ?? '');
+    setVal('a-bookingAsiaAgency',row.BOOKING_ASIA_AGENCY ?? row.booking_asia_agency ?? '');
+    setVal('a-bookingAsiaUrl',row.BOOKING_ASIA_URL ?? row.booking_asia_url ?? '');
+    setVal('a-bookingAsiaTerritory',row.BOOKING_ASIA_TERRITORY ?? row.booking_asia_territory ?? '');
+    setVal('a-bookingChecked',bookingCheckedMonth(row.BOOKING_CHECKED ?? row.booking_checked ?? ''));
     entityPickerSetValue('artistVenue', row.venueIds || row.venueids || '');
     if(typeof syncArtistImagePos==='function') syncArtistImagePos();
     if(row.image) showCurrentImage('preview-a-image',row.image,"clearImageField('a',{section:'artist'})");
@@ -7878,7 +7895,9 @@ function saveEdit(section){
     Object.assign(payload,{id:g('a-id'),name:g('a-name'),city:g('a-city'),country:g('a-country'),
       genre:normalizeArtistGenre_(g('a-genre')),image:g('a-image'),imagePosition:g('a-imagePosition'),bio:g('a-bio'),venueIds:g('a-venueIds'),
       instagram:g('a-instagram'),soundcloud:g('a-soundcloud'),
-      bandcamp:g('a-bandcamp'),website:g('a-website')});
+      bandcamp:g('a-bandcamp'),website:g('a-website'),
+      BOOKING_AGENCY:g('a-bookingAgency'),BOOKING_URL:g('a-bookingUrl'),BOOKING_TERRITORY:g('a-bookingTerritory'),
+      BOOKING_ASIA_AGENCY:g('a-bookingAsiaAgency'),BOOKING_ASIA_URL:g('a-bookingAsiaUrl'),BOOKING_ASIA_TERRITORY:g('a-bookingAsiaTerritory'),BOOKING_CHECKED:g('a-bookingChecked')});
   }
   else if(section==='event'){
     Object.assign(payload,{name:g('e-name'),date:g('e-date'),venue:g('e-venue'),
@@ -9170,7 +9189,9 @@ function submitToSheet(section){
   else if(section==='artist'){
     payload={action:'add_artist',id:g('a-id'),name:g('a-name'),city:g('a-city'),country:g('a-country'),
       genre:normalizeArtistGenre_(g('a-genre')),image:g('a-image'),imagePosition:g('a-imagePosition'),bio:g('a-bio'),venueIds:g('a-venueIds'),
-      instagram:g('a-instagram'),soundcloud:g('a-soundcloud'),bandcamp:g('a-bandcamp'),website:g('a-website')};
+      instagram:g('a-instagram'),soundcloud:g('a-soundcloud'),bandcamp:g('a-bandcamp'),website:g('a-website'),
+      BOOKING_AGENCY:g('a-bookingAgency'),BOOKING_URL:g('a-bookingUrl'),BOOKING_TERRITORY:g('a-bookingTerritory'),
+      BOOKING_ASIA_AGENCY:g('a-bookingAsiaAgency'),BOOKING_ASIA_URL:g('a-bookingAsiaUrl'),BOOKING_ASIA_TERRITORY:g('a-bookingAsiaTerritory'),BOOKING_CHECKED:g('a-bookingChecked')};
     if(!payload.id||!payload.name){ openFormSectionForField(!payload.id?'a-id':'a-name'); return toast('ID and Name required','error'); }
   }
   else if(section==='event'){
@@ -9900,6 +9921,7 @@ function buildHubDataJs(d){
     return copy;
   });
   const lite = Object.assign({}, d, {
+    ARTISTS: omit(d.ARTISTS, ['BOOKING_AGENCY','booking_agency','BOOKING_URL','booking_url','BOOKING_TERRITORY','booking_territory','BOOKING_ASIA_AGENCY','booking_asia_agency','BOOKING_ASIA_URL','booking_asia_url','BOOKING_ASIA_TERRITORY','booking_asia_territory','BOOKING_CHECKED','booking_checked']),
     FESTIVALS: omit(d.FESTIVALS, ['desc', 'desc_en', 'editions', 'sound']),
     VENUES: omit(d.VENUES, ['gallery','hours','hours_en','charge','charge_en','galleryPosition']),
     ARTICLES: omit((d.ARTICLES || []).filter((article) => isArticleLiveCms(article)), ['body', 'body_en']),
@@ -10294,7 +10316,7 @@ function publishPayloadSummary(content) {
     'これから公開する内容',
     '',
     `  FESTIVALS  ${items('FESTIVALS')}件`,
-    `  ARTISTS    ${items('ARTISTS')}件（紹介文 ${field('ARTISTS','bio')} / 画像 ${field('ARTISTS','image')} / リンク ${field('ARTISTS','links')}）`,
+    `  ARTISTS    ${items('ARTISTS')}件（紹介文 ${field('ARTISTS','bio')} / 画像 ${field('ARTISTS','image')} / リンク ${field('ARTISTS','links')} / ブッキング ${field('ARTISTS','bookingChecked')}）`,
     `  VENUES     ${items('VENUES')}件（SUBTYPE ${field('VENUES','subtype')} / HOURS ${field('VENUES','hours')} / HOURS_EN ${field('VENUES','hours_en')} / ACCESS ${field('VENUES','access')} / ADDRESS_EN ${field('VENUES','address_en')} / CHARGE_EN ${field('VENUES','charge_en')} / FEATURES ${field('VENUES','features')}）`,
     `  ARTICLES   ${items('ARTICLES')}件（英語本文 ${field('ARTICLES','body_en')} / 関連フェス ${field('ARTICLES','festivalId')} / 関連アーティスト ${field('ARTICLES','artistIds')} / 関連会場 ${field('ARTICLES','venueIds')}）`,
     ...warningLines('アーティスト', artistWarnings),
@@ -10473,6 +10495,26 @@ function fmtDate(d){
   }
   return s;
 }
+function bookingCheckedMonth(value){
+  if(value instanceof Date){
+    if(isNaN(value.getTime())) return '';
+    const p=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit'}).formatToParts(value);
+    const v=Object.fromEntries(p.filter(x=>x.type!=='literal').map(x=>[x.type,x.value]));
+    return v.year+'-'+v.month;
+  }
+  const s=String(value??'').trim();
+  if(!s) return '';
+  const monthOnly=!/[Tt]|\sGMT[+-]\d{4}/.test(s) && s.match(/^(\d{4})[-\/]([0-9]{1,2})(?:$|[-\/])/);
+  if(monthOnly){
+    const month=Number(monthOnly[2]);
+    return month>=1&&month<=12 ? monthOnly[1]+'-'+String(month).padStart(2,'0') : '';
+  }
+  const parsed=new Date(s);
+  if(isNaN(parsed.getTime())) return '';
+  const p=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit'}).formatToParts(parsed);
+  const v=Object.fromEntries(p.filter(x=>x.type!=='literal').map(x=>[x.type,x.value]));
+  return v.year+'-'+v.month;
+}
 function buildArtistsJs(rows){
   // draft と id 無し行は公開しない（ARTICLES と同じルール）
   rows = rows.filter(r => String(r.id||'').trim() && (!r.status || String(r.status).toLowerCase() === 'published'));
@@ -10489,6 +10531,20 @@ function buildArtistsJs(rows){
     if(r.bio) l.push('    bio: "'+q(r.bio)+'",');
     if(r.bio_en) l.push('    bio_en: "'+q(r.bio_en)+'",');
     if(r.name_en) l.push('    name_en: "'+q(r.name_en)+'",');
+    const bookingAgency=String(r.BOOKING_AGENCY ?? r.booking_agency ?? '').trim();
+    const bookingUrl=String(r.BOOKING_URL ?? r.booking_url ?? '').trim();
+    const bookingTerritory=String(r.BOOKING_TERRITORY ?? r.booking_territory ?? '').trim();
+    const bookingAsiaAgency=String(r.BOOKING_ASIA_AGENCY ?? r.booking_asia_agency ?? '').trim();
+    const bookingAsiaUrl=String(r.BOOKING_ASIA_URL ?? r.booking_asia_url ?? '').trim();
+    const bookingAsiaTerritory=String(r.BOOKING_ASIA_TERRITORY ?? r.booking_asia_territory ?? '').trim();
+    const bookingChecked=bookingCheckedMonth(r.BOOKING_CHECKED ?? r.booking_checked ?? '');
+    if(bookingAgency) l.push('    bookingAgency: "'+q(bookingAgency)+'",');
+    if(/^https?:\/\//i.test(bookingUrl)) l.push('    bookingUrl: "'+q(bookingUrl)+'",');
+    if(bookingTerritory) l.push('    bookingTerritory: "'+q(bookingTerritory)+'",');
+    if(bookingAsiaAgency) l.push('    bookingAsiaAgency: "'+q(bookingAsiaAgency)+'",');
+    if(/^https?:\/\//i.test(bookingAsiaUrl)) l.push('    bookingAsiaUrl: "'+q(bookingAsiaUrl)+'",');
+    if(bookingAsiaTerritory) l.push('    bookingAsiaTerritory: "'+q(bookingAsiaTerritory)+'",');
+    if(bookingChecked) l.push('    bookingChecked: "'+q(bookingChecked)+'",');
     const venueIds = [...new Set((Array.isArray(r.venueIds) ? r.venueIds : String(r.venueIds || r.venueids || '').split(','))
       .map(v => String(v).trim().toLowerCase()).filter(v => /^[a-z0-9-]+$/.test(v)))];
     if(venueIds.length) l.push('    venueIds: '+JSON.stringify(venueIds)+',');
@@ -10858,7 +10914,7 @@ function resetForm(section){
   const fields={
     venue:['v-id','v-name','v-city','v-area','v-subtype','v-name_kana','v-access','v-access_en','v-hours','v-hours_en','v-charge','v-charge_en','v-image','v-imagePosition','v-gallery','v-gallery-position','v-gallery-2-path','v-gallery-3-path','v-gallery-2-position','v-gallery-3-position','v-capacity','v-address','v-address_en','v-lat','v-lng','v-url','v-instagram','v-desc','v-imageUrl','v-gallery-2-url','v-gallery-3-url'],
     festival:['f-id','f-name','f-name_ja','f-city','f-sound','f-location','f-location_ja','f-url','f-ticketUrl','f-instagram','f-address','f-lat','f-lng','f-dateStart','f-dateEnd','f-image','f-imagePosition','f-flyer','f-heroGradient','f-desc','f-imageUrl','f-flyerUrl'],
-    artist:['a-id','a-name','a-city','a-country','a-genre','a-image','a-imagePosition','a-bio','a-venueIds','a-instagram','a-soundcloud','a-bandcamp','a-website','a-imageUrl'],
+    artist:['a-id','a-name','a-city','a-country','a-genre','a-image','a-imagePosition','a-bio','a-venueIds','a-instagram','a-soundcloud','a-bandcamp','a-website','a-bookingAgency','a-bookingUrl','a-bookingTerritory','a-bookingAsiaAgency','a-bookingAsiaUrl','a-bookingAsiaTerritory','a-bookingChecked','a-imageUrl'],
     event:['e-name','e-date','e-venue','e-city','e-time','e-desc','e-link'],
     article:['ar-id','ar-title','ar-category','ar-date','ar-updatedAt','ar-author','ar-image','ar-imageUrl','ar-readTime','ar-views','ar-excerpt','ar-body','ar-tags','ar-cardRatio','ar-heroRatio','ar-festivalId','ar-artistIds','ar-venueIds','ar-title_en','ar-excerpt_en','ar-body_en'],
     author:['au-id','au-name','au-bio','au-image','au-instagram','au-twitter','au-website'],

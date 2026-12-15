@@ -19832,3 +19832,36 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 - ユーザーが本番 CMS（cms.js v270 / css v80）に編集者アカウントでログインし、Cmd+Shift+R 後に左メニューの「サイトに公開」「まとめて補完」「まとめて取り込み」「検索と置換」「メンバー」が消えたことを確認（「ボタンは消えた。」）。
 - Claude 側の本番確認は、ログイン期限切れのため画面背面で editor 表示に切り替えて computed style を測定（5つとも display:none）。
 - 注意: 同時刻にメインの作業フォルダで別セッションがアーティスト BOOKING 欄の作業中（LP/cms.js・cms.html も変更中）。公開時は cms.js v270 / css v80 以降に合わせて ?v を上げること。
+
+## 2026-12-15 アーティスト詳細に BOOKING 欄（ARTISTS W〜AC の7列）
+
+### 実施
+- 依頼: リポジトリ直下 `codex-booking-display.md`（未コミットのまま残置）。設計 Claude・実装 Codex。
+- CMS（`cms.js` v273 / `cms.html`）: `SHEET_FIELD_NAMES` に BOOKING 7列（get_sheet の小文字キーを名寄せ）、`bookingCheckedMonth()`（YYYY-MM / 日付 / ISO / Date.toString を日本時間の年月へ）、`buildArtistsJs` が `bookingAgency` ほか7キーを data.js へ出力（URL は http(s) のみ）、data-hub.js からは除外、Publish 前の件数表示に「ブッキング N」。
+- **CMS 入力欄は指示書では任意だったが必須として追加**: `update_row` は送らなかった列を空にするため、欄が無いと CMS で1回保存しただけでブッキング情報が消えていた。区切り「ブッキング窓口」（初期は閉）＋7欄、通常保存と add_artist の payload に7キー。
+- 詳細ページ（`build-detail-pages.mjs` `artistBookingHtml`、`detail.css` v110）: Based in / Genre の下に1行。**オーナー決定（2026-12-15）**: 日本・アジア窓口があればそれだけ、無ければ世界の窓口だけ、どちらも無ければ出さない。BOOKING_CHECKED から6か月超（ビルド時の日本時間）で非表示。注記「最終確認・訂正はこちら」は出さない（一度実装後に撤去）。見た目は案C（地域は薄色、Agency 名は本文色＋薄い下線、hover で下線が accent）。デザイン4案をローカルで比較のうえ決定。
+- `fetch-data.mjs`: BOOKING_URL / BOOKING_ASIA_URL / BOOKING_CHECKED の形式を警告（Publish は止めない）。
+- `docs/DATA_SCHEMA.md` §2.2 に7列と表示規則を追記。
+- 検査: `check_artist_booking.mjs` 新設（preflight 登録）、`check_cms_artist_form_layout.mjs` / `check_cms_form_layout_browser.mjs` を7区切りへ、`check_data_hub.mjs` / `check_cms_publish_guard.mjs` 更新。
+
+### コミット
+- このエントリを含む feat(artists) コミット
+
+### 検証
+- 公開 CSV（読み取りのみ）: BOOKING 入力68行、うち published 53、ASIA のみ4行、確認月は全件 2026-12。
+- CSV を get_sheet 形（小文字キー・空セル省略）にして cms.js の `canonicalizeRows`→`buildArtistsJs` を実際に通した data.js（一時）でビルド → 53組×JA/EN=106ページに欄。一時データは戻し、`content-dates.json` の巻き込みも元に戻した（今のコミットでは BOOKING 欄 0 件、詳細ページの差分は detail.css の ?v のみ）。
+- ローカル headless Chrome（1280px / 390px dpr3・タッチ模擬）: prins-thomas は「Japan — AHB Production ↗」のみ、antal は「Worldwide — Octopus Agents ↗」、gonno は「Asia — MIHN ↗」。全106ページ（390px）で横はみ出し0・リンク押下判定 OK。ユーザーにローカルプレビュー（127.0.0.1:8792）で確認してもらい了承。
+- CMS 実ブラウザ（偽 GAS、本番送信なし、1400px）: 小文字キー＋Date.toString の確認月の行を読込 → 7欄に値・確認月 2026-12 → 日本アジア地域を変更 → プレビュー開閉で保持 → 保存 payload に7キー＋bio_en/name_en/metaDescription 等も保持 → 再読込後に開き直して変更値。例外0。
+- `bash scripts/preflight.sh`: 全122件成功。
+
+### 変更したパターン
+- ARTISTS への新列追加（名寄せ・data.js 出力・data-hub 除外・CMS 入力欄・通常保存/新規保存 payload・件数表示・取得時の警告・詳細ページ表示）。
+
+### 未確認の類似パターン
+- CMS のアーティスト「本番表示プレビュー」（CMS 内のページ風プレビュー）には BOOKING 行を出していない（入力値の保持は確認済み）。
+- 静的ページなので6か月の期限は次のビルド時に反映される（ビルドが止まれば期限切れでも残る）。
+- CMS の「まとめて補完／取り込み」は最新行の全キーを送るため BOOKING も保持される想定（コード読みのみ、実操作は未確認）。
+
+### 次の担当への注意・判断待ち
+- **本番で BOOKING 欄が出るのは CMS の Publish Now 後**（data.js に7キーが入ってから）。Publish 前の件数表示で「ブッキング 53」前後が出ることを確認する。
+- CMS を更新したので、ユーザーに Cmd+Shift+R での強制リロードを案内すること。

@@ -320,6 +320,18 @@ async function main() {
     validateId('ARTISTS', r.ID, seenA, pub, r._row);
     checkGenre('ARTISTS', r.ID, r.GENRE);
     if (r.URL && /instagram\.com/i.test(r.URL)) warnings.push(`ARTISTS ${r.ID}: URLカラムにinstagram.com`);
+    const bookingUrl = r.BOOKING_URL ?? r.booking_url ?? '';
+    const bookingAsiaUrl = r.BOOKING_ASIA_URL ?? r.booking_asia_url ?? '';
+    const bookingChecked = r.BOOKING_CHECKED ?? r.booking_checked ?? '';
+    if (String(bookingUrl).trim() && !/^https?:\/\//i.test(String(bookingUrl).trim())) {
+      warnings.push(`ARTISTS ${r.ID}: BOOKING_URL形式不正 "${bookingUrl}"`);
+    }
+    if (String(bookingAsiaUrl).trim() && !/^https?:\/\//i.test(String(bookingAsiaUrl).trim())) {
+      warnings.push(`ARTISTS ${r.ID}: BOOKING_ASIA_URL形式不正 "${bookingAsiaUrl}"`);
+    }
+    if (String(bookingChecked).trim() && !/^\d{4}-(0[1-9]|1[0-2])$/.test(String(bookingChecked).trim())) {
+      warnings.push(`ARTISTS ${r.ID}: BOOKING_CHECKED形式不正 "${bookingChecked}"`);
+    }
     const artistVenueIds = refIds(r.venueIds || r.venueids || r.VENUE_IDS);
     for (const venueId of artistVenueIds) {
       if (!venueIds.has(venueId)) warnings.push(`ARTISTS ${r.ID}: venueIds参照切れ "${venueId}"`);

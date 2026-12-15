@@ -22,6 +22,7 @@ const EXCLUDED = {
   FESTIVALS: ['desc', 'desc_en', 'editions', 'sound'],
   VENUES: ['gallery', 'hours', 'hours_en', 'charge', 'charge_en', 'galleryPosition'],
   ARTICLES: ['body', 'body_en'],
+  ARTISTS: ['bookingAgency', 'bookingUrl', 'bookingTerritory', 'bookingAsiaAgency', 'bookingAsiaUrl', 'bookingAsiaTerritory', 'bookingChecked'],
 };
 const DATASETS = ['FESTIVALS', 'ARTISTS', 'VENUES', 'ARTICLES', 'EVENTS'];
 
@@ -58,6 +59,7 @@ for (const name of DATASETS) {
     if (name === 'ARTICLES') return key !== 'body' && key !== 'body_en';
     if (name === 'FESTIVALS') return key !== 'desc' && key !== 'desc_en' && key !== 'editions' && key !== 'sound';
     if (name === 'VENUES') return !['gallery', 'hours', 'hours_en', 'charge', 'charge_en', 'galleryPosition'].includes(key);
+    if (name === 'ARTISTS') return !['bookingAgency', 'bookingUrl', 'bookingTerritory', 'bookingAsiaAgency', 'bookingAsiaUrl', 'bookingAsiaTerritory', 'bookingChecked'].includes(key);
     return true;
   })));
 }
