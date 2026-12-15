@@ -19730,7 +19730,7 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 - `cms.html?cb=<乱数>` を実ブラウザで開き、「控えを戻す」をクリックして固まらないこと、本文・入力値・picker表示が保持されることを確認する。
 - CMS変更の公開前ルールに従い、必要なら Publish pipeline と `bash scripts/preflight.sh` を実行し、結果を追記してからコミットすること。
 
-## 2026-12-15 保存が止まったときの「控え」を画面から戻せるようにする（cms.js v267 / css v79）
+## 2026-12-15 保存が止まったときの「控え」を画面から戻せるようにする（cms.js v268 / css v79）
 
 ### 実施
 - 不具合: 保存停止時に「入力内容は控えてあります」と表示し localStorage に保存していたが、読み出す処理がどこにも無く利用者は戻せなかった。
@@ -19748,6 +19748,7 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 - 途中の失敗と対処: (1) 検査自身の Quill 貼り付けで onerror が発火していた（検査を修正） (2) 検査の括弧誤り (3) **初版の復元はフォーム全要素に input/change を発火し、ページが無限ループで固まった**（ダイアログ無し・CDP タイムアウト）→ 下書き復元と同じ経路に変更して解消 (4) 保存成功後も案内が残る → 保存成功と cancelEdit で消す。
 - 関連検査 check_cms_edit_conflict(_browser) / auth_retry / members_browser / gas_auth_users / labels / mobile_menu 成功。
 - 1回目の push 前 preflight で `check_cms_editions.mjs`（簡易 DOM の VM）が `element.remove` 未実装で editRow ごと失敗し、push 中止。案内の表示・削除を try/catch と remove の有無確認で包み、**案内の失敗で編集画面を止めない**ようにした（実ブラウザでは元々動作）。editions / edit_conflict / members_real 再成功。
+- 2回目の preflight で「?v の上げ忘れ」検査が失敗（修正コミットで cms.js を変えたのに v=267 のまま）。v=268 に上げ、check_asset_versions 成功。
 - **未確認**: 本番での実操作（本番データへの書き込みを伴うためユーザー操作待ち）、記事以外（フェス・会場等）での復元の実ブラウザ操作。
 
 ### 変更したパターン
