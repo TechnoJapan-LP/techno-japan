@@ -19656,3 +19656,25 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 ### 次の担当への注意・判断待ち
 - ユーザーに依頼: Cmd+Shift+R → 共通パスワードでログイン → 👥 メンバーで自分以外を1人追加 → 別ブラウザ（シークレット）でその名前でログイン → 1件保存して「最終更新者」が本人名になるか確認。
 - 不具合時はデプロイをバージョン68へ戻す（README のロールバック手順。戻すと全員ログインし直し）。
+
+## 2026-12-15 CMS 左メニューが PC で下までスクロールできない不具合の修正（cms.css v78）
+
+### 実施
+- ユーザー報告「左のメニューが下にスクロールできない。倍率を下げないと見れない」。PC 用 `.sidebar` は position:fixed で overflow 指定が無く、同日「👥 メンバー」追加で縦が伸び、高さの低い画面で下部（画像一覧〜ホーム）が画面外に出ていた。スマホ用（@media）にだけ overflow-y:auto があった。
+- `.sidebar` に `overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain` を追加。cms.css v77→v78。実装は Codex。
+
+### コミット
+- 本エントリを含む fix(cms) コミット
+
+### 検証
+- `scripts/check_cms_mobile_menu.mjs` に「1440×560 で最後のボタンまでスクロールで届く」実ブラウザ検査を追加し成功。修正を外すと失敗（scrollHeight 935 / 画面 560 / 最後のボタン下端 875px / overflowY visible）することを確認。
+- preflight 全件は push 時に実行。
+
+### 変更したパターン
+- PC 幅の `.sidebar` のはみ出し時スクロール。
+
+### 未確認の類似パターン
+- 確認済み・0件（スマホ側は既に overflow-y:auto。他の position:fixed パネルは今回の症状と無関係）。
+
+### 次の担当への注意・判断待ち
+- ユーザーに Cmd+Shift+R を依頼。メニュー項目を今後増やすときはこの検査が守る。
