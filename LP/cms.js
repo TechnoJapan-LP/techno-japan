@@ -7832,6 +7832,19 @@ function ensureFestivalEditionForSave(dateStart, dateEnd){
   return year;
 }
 
+function savedNextStepMessage_(section, payload){
+  const p = String(section || '').toLowerCase();
+  const prefix = p === 'article' ? 'ar' : ({festival:'f',artist:'a',venue:'v',event:'e'}[p] || '');
+  let status = payload && payload.status;
+  if (!String(status || '').trim() && prefix) status = document.getElementById(prefix+'-status')?.value;
+  status = String(status || '').trim().toLowerCase();
+  if (status === 'draft') return '保存しました。下書きなので、サイトには出ません';
+  if (status === 'scheduled') return '保存しました。予約した日時に公開されます';
+  return cmsIsAdmin_()
+    ? '保存しました。サイトに出すには「サイトに公開」を押してください'
+    : '保存しました。サイトに出すには管理者が「サイトに公開」を押します';
+}
+
 function saveEdit(section){
   const state=editState[section];
   let autoEditionYear='';
@@ -7987,7 +8000,7 @@ function commitEdit(section,payload,ctx){
           clearEditConflictBackup_(section,ctx.state||{});
           try { removeEditConflictNotice_(section); }
           catch(e) { console.warn('[CMS edit backup notice]', e); }
-          toast('Updated ✓','success');
+          toast(savedNextStepMessage_(section, payload), 'success', 6000);
           if(autoEditionYear) toast(autoEditionYear+'年の開催回を自動で作成しました','success');
           if(section==='festival'){
             syncExistingEditionRows(payload.id,editionsForSync||[])
@@ -9250,7 +9263,7 @@ function submitToSheet(section){
       console.log('Save response:',r);
       if(r.success||r.status==='ok'){
         try {
-          toast('Saved ✓','success');
+          toast(savedNextStepMessage_(section, payload), 'success', 6000);
           if(section==='festival' && payload.editions?.length){
             if(autoCreatedEditionYear) toast(autoCreatedEditionYear+'年の開催回を自動で作成しました','success');
             loadEditionsFromSheet(payload.id)
@@ -10152,6 +10165,78 @@ function publishSanityCheck(d){
   return {ok:true, counts};
 }
 
+function parsePublishSections_(text){
+  const sections = ['FESTIVALS','ARTISTS','VENUES','ARTICLES','EVENTS'];
+  const maskStrings = (value) => {
+    let out='', quote='', escaped=false, lineComment=false, blockComment=false;
+    for(let i=0;i<String(value).length;i++){
+      const c=value[i], n=value[i+1];
+      if(lineComment){out+=c==='\n'?'\n':' ';if(c==='\n')lineComment=false;continue;}
+      if(blockComment){out+=c==='\n'?'\n':' ';if(c==='*'&&n==='/'){out+=' ';i++;blockComment=false;}continue;}
+      if(quote){out+=c==='\n'?'\n':' ';if(escaped)escaped=false;else if(c==='\\')escaped=true;else if(c===quote)quote='';continue;}
+      if(c==='/'&&n==='/'){out+='  ';i++;lineComment=true;continue;}
+      if(c==='/'&&n==='*'){out+='  ';i++;blockComment=true;continue;}
+      if(c==='"'||c==="'"||c==='`'){out+=' ';quote=c;continue;} out+=c;
+    } return out;
+  };
+  const arrayBody=(value,name)=>{const start=value.indexOf('const '+name+' = [');if(start<0)throw new Error('const '+name+' = [ がありません');const open=value.indexOf('[',start),masked=maskStrings(value);let depth=0;for(let i=open;i<masked.length;i++){if(masked[i]==='[')depth++;else if(masked[i]===']'&&--depth===0)return value.slice(open+1,i);}throw new Error('配列の終端 ] がありません');};
+  const objects=(body)=>{const masked=maskStrings(body),result=[];let brace=0,begin=-1;for(let i=0;i<masked.length;i++){if(masked[i]==='{'){if(brace===0)begin=i;brace++;}else if(masked[i]==='}'){brace--;if(brace<0)throw new Error('オブジェクトの括弧が不正です');if(brace===0)result.push(body.slice(begin,i+1));}}if(brace!==0)throw new Error('オブジェクトの括弧が閉じていません');return result;};
+  const parse=(value,name)=>objects(arrayBody(String(value||''),name)).map((item,index)=>{const masked=maskStrings(item),fields=new Map(),starts=[];let m;const re=/^    ([A-Za-z_$][\w$]*):[ \t]*/gm;while((m=re.exec(masked)))starts.push({key:m[1],start:m.index});starts.forEach((field,i)=>{const colon=item.indexOf(':',field.start);let v=item.slice(colon+1,i+1<starts.length?starts[i+1].start:item.length).trim().replace(/,\s*$/,'').trim();fields.set(field.key,v);});const raw=fields.get('id');return {id:raw?raw.replace(/^"|"$/g,''):'#'+(index+1),fields};});
+  return Object.fromEntries(sections.map(name=>[name,parse(text,name)]));
+}
+
+function pendingRowValue_(row, key){
+  if(!row) return '';
+  const actual=Object.keys(row).find(k=>k.toLowerCase()===String(key).toLowerCase());
+  return actual==null?'':row[actual];
+}
+function pendingDate_(value){
+  const d=new Date(value); if(!value||isNaN(d.getTime())) return '';
+  return new Intl.DateTimeFormat('ja-JP',{timeZone:'Asia/Tokyo',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}).format(d);
+}
+function buildPendingChanges_(liveText,newText,sheets){
+  const names={FESTIVALS:'フェス',ARTISTS:'アーティスト',VENUES:'会場',ARTICLES:'記事',EVENTS:'イベント'};
+  let live,next; try{live=parsePublishSections_(liveText);next=parsePublishSections_(newText);}catch(e){return {changes:[],drafts:[],error:e.message};}
+  const rowsBySection=Object.fromEntries(Object.entries(sheets||{}).map(([k,v])=>[k,Array.isArray(v)?v:[]]));
+  const rowFor=(section,id)=>rowsBySection[section]?.find(row=>String(pendingRowValue_(row,'id')||pendingRowValue_(row,'ID')).trim()===String(id).trim());
+  const make=(section,kind,id)=>{const row=rowFor(section,id)||{};return {section,kind,id,label:String(pendingRowValue_(row,section==='ARTICLES'?'title':'name')||id),by:String(pendingRowValue_(row,'lastEditedBy')||''),at:String(pendingRowValue_(row,'lastEditedAt')||'')};};
+  const changes=[];
+  Object.keys(names).forEach(section=>{const before=new Map((live[section]||[]).map(x=>[x.id,x])),after=new Map((next[section]||[]).map(x=>[x.id,x]));after.forEach((_,id)=>{if(!before.has(id))changes.push(make(section,'add',id));else{const a=before.get(id).fields,b=after.get(id).fields;const keys=new Set([...a.keys(),...b.keys()]);if([...keys].some(k=>a.get(k)!==b.get(k)))changes.push(make(section,'change',id));}});before.forEach((_,id)=>{if(!after.has(id))changes.push(make(section,'remove',id));});});
+  const cutoff=Date.now()-7*24*60*60*1000; const drafts=[];
+  ['ARTICLES','FESTIVALS','ARTISTS','VENUES'].forEach(section=>(rowsBySection[section]||[]).forEach(row=>{const status=String(pendingRowValue_(row,'status')).toLowerCase(),at=new Date(pendingRowValue_(row,'lastEditedAt')).getTime();if(status==='draft'&&at>=cutoff)drafts.push({...make(section,'change',pendingRowValue_(row,'id')),at:String(pendingRowValue_(row,'lastEditedAt')||'')});}));
+  drafts.sort((a,b)=>new Date(b.at)-new Date(a.at));
+  return {changes,drafts:drafts.slice(0,10),names};
+}
+
+function pendingKindLabel_(kind){return {add:'追加',change:'変更',remove:'削除'}[kind]||kind;}
+function renderPendingChanges_(pending,content,canPublish,live){
+  const host=document.getElementById('cms-pending-content'),actions=document.getElementById('cms-pending-actions'); if(!host||!actions)return;
+  const names=pending.names||{};
+  const table=(rows,title)=>rows.length?'<h3 class="cms-pending-heading">'+esc(title)+'</h3><table class="cms-pending-table"><thead><tr><th>区分</th><th>名前</th><th>種類</th><th>保存した人</th><th>保存した日時</th></tr></thead><tbody>'+rows.map(x=>'<tr><td>'+esc(names[x.section]||x.section)+'</td><td>'+esc(x.label)+'</td><td class="'+(x.kind==='remove'?'cms-pending-kind-remove':'')+'">'+esc(pendingKindLabel_(x.kind))+'</td><td>'+esc(x.by||'—')+'</td><td>'+esc(pendingDate_(x.at)||'—')+'</td></tr>').join('')+'</tbody></table>':'';
+  host.innerHTML=(pending.changes.length?table(pending.changes,'変更'):'<p class="cms-pending-empty">公開中の内容と同じです。公開するものはありません</p>')+(pending.drafts.length?table(pending.drafts,'下書き（サイトには出ません）'):'')+'<details class="cms-pending-details"><summary>件数の確認（詳しい人向け）</summary><pre>'+esc(publishPayloadSummary(content))+'</pre><pre>'+esc(publishContentDiff_(live,content))+'</pre></details>';
+  actions.innerHTML=canPublish?'<button class="btn btn-accent" data-pending-confirm>この内容で公開する</button><button class="btn" data-pending-cancel>やめる</button>':'<button class="btn" data-pending-cancel>閉じる</button>';
+}
+let pendingChangesResolve_=null;
+let pendingChangesCleanup_=null;
+function finishPendingChanges_(ok){
+  const resolve=pendingChangesResolve_;
+  pendingChangesResolve_=null;
+  if(pendingChangesCleanup_){pendingChangesCleanup_();pendingChangesCleanup_=null;}
+  const panel=document.getElementById('cms-pending-panel');if(panel)panel.hidden=true;
+  if(resolve)resolve(ok);
+}
+function closePendingChanges(){finishPendingChanges_(false);}
+function showPendingChanges_(pending,content,canPublish,live){return new Promise(resolve=>{
+  const panel=document.getElementById('cms-pending-panel');
+  pendingChangesResolve_=resolve;
+  renderPendingChanges_(pending,content,canPublish,live);panel.hidden=false;
+  const onKeydown=e=>{if(e.key==='Escape')closePendingChanges();};
+  document.addEventListener('keydown',onKeydown);
+  pendingChangesCleanup_=()=>document.removeEventListener('keydown',onKeydown);
+  document.querySelector('[data-pending-confirm]')?.addEventListener('click',()=>finishPendingChanges_(true),{once:true});
+  document.querySelector('[data-pending-cancel]')?.addEventListener('click',()=>closePendingChanges(),{once:true});
+});}
+
 /* 公開中の data.js と今回生成する data.js の内容を比較する。
    正規表現だけで配列を切ると、記事本文のテンプレート文字列内にある
    `    foo: ` を項目と誤認するため、文字列と括弧の深度を追跡する。 */
@@ -10361,12 +10446,22 @@ function fetchPublishedDataJs() {
     });
 }
 
+function viewPendingChanges(){
+  const btn=document.getElementById('btn-pending-view');
+  if(btn){btn.disabled=true;btn.dataset.originalText=btn.innerHTML;btn.innerHTML='確認中…';}
+  fetchAllSheets(['VENUES','FESTIVALS','ARTISTS','EVENTS','ARTICLES'],{fresh:true,perSheet:true})
+    .then(d=>{const sane=publishSanityCheck(d);if(!sane.ok)throw new Error(sane.message);const content=buildFullDataJs(d);return fetchPublishedDataJs().then(live=>({d,content,live}));})
+    .then(({d,content,live})=>showPendingChanges_(buildPendingChanges_(live,content,d),content,false,live))
+    .catch(e=>{console.error('Pending changes error:',e);aiFail('公開待ちの確認',e.message);})
+    .finally(()=>{if(btn){btn.disabled=false;btn.innerHTML=btn.dataset.originalText||'📋 公開待ちを見る';}});
+}
+
 function publishDataJs(opts){
   if(!cmsIsAdmin_()) return toast('この操作は管理者だけができます','error');
   opts = opts || {};
   const warn = unsavedEditWarning();
   if (warn && !confirm(warn)) return;
-  if (!confirm('data.js をビルドして GitHub に直接 push します。\n（数分後に LP 本番に反映）\n\n続行しますか?')) return;
+  if (!confirm('サイトに公開の準備をします。数十秒かかります。続けますか？')) return;
   const btn = document.getElementById('btn-publish-now');
   if (btn) { btn.disabled = true; btn.dataset.originalText = btn.innerHTML; btn.innerHTML = '<span class="lbl-ja">作成中…</span><span class="lbl-en">Building</span>'; }
   toast('data.js を作成中…','info');
@@ -10391,21 +10486,21 @@ function publishDataJs(opts){
           + '\n\nシートの編集が保存されているか、CMS を再読み込みしてから'
           + 'もう一度お試しください。');
       }
-      const diff = publishContentDiff_(live, content);
-      if (!confirm('Publish前の差分確認\n\n'+diff+'\n\n'+publishPayloadSummary(content)+'\n\nこの内容で公開しますか?')) {
-        throw new Error('Publishをキャンセルしました');
-      }
-      try { localStorage.setItem('tj_publish_counts', JSON.stringify(sane.counts)); } catch(_){}
-      if (btn) btn.innerHTML = '<span class="lbl-ja">公開中…</span><span class="lbl-en">Pushing</span>';
-      toast('GitHubへ公開中…','info');
-      return gasPostJson_({
-      action: 'publish_data_js',
-        content: content,
-        files: [
-          { path: 'LP/data.js', content },
-          { path: 'LP/data-hub.js', content: hubContent },
-        ],
-        message: opts.message || 'cms: publish data.js'
+      const pending = buildPendingChanges_(live, content, d);
+      return showPendingChanges_(pending, content, true, live).then(ok=>{
+        if (!ok) throw new Error('Publishをキャンセルしました');
+        try { localStorage.setItem('tj_publish_counts', JSON.stringify(sane.counts)); } catch(_){}
+        if (btn) btn.innerHTML = '<span class="lbl-ja">公開中…</span><span class="lbl-en">Pushing</span>';
+        toast('GitHubへ公開中…','info');
+        return gasPostJson_({
+          action: 'publish_data_js',
+          content: content,
+          files: [
+            { path: 'LP/data.js', content },
+            { path: 'LP/data-hub.js', content: hubContent },
+          ],
+          message: opts.message || 'cms: publish data.js'
+        });
       });
     });
   }).then(r=>{
@@ -10955,5 +11050,5 @@ function cmsSafeUrl(value){
 function escDesc(s){return(s||'').replace(/"/g,'\\"').replace(/\n/g,' ')}
 function stripLeadingLineupMarkers(value){return String(value??'').replace(/^\?+/, '')}
 function cleanLineup(arr){return (arr||[]).map(stripLeadingLineupMarkers)}
-function toast(msg,type){const t=document.getElementById('toast');t.textContent=msg;t.className='toast '+type+' show';clearTimeout(t._timer);t._timer=setTimeout(()=>t.classList.remove('show'),3000)}
+function toast(msg,type,duration){const t=document.getElementById('toast');t.textContent=msg;t.className='toast '+type+' show';clearTimeout(t._timer);t._timer=setTimeout(()=>t.classList.remove('show'),duration||3000)}
 document.addEventListener('click',e=>{if(!e.target.closest('.lineup-input-wrap'))document.querySelectorAll('.autocomplete-list').forEach(l=>l.classList.remove('show'))});

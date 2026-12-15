@@ -176,6 +176,8 @@ run "CMS同時編集の実ブラウザprobe"        node scripts/check_cms_edit_
 run "CMSメンバーの実ブラウザ操作"          node scripts/check_cms_members_real.mjs
 run "GAS認証・メンバー・上書き防止"        node scripts/check_gas_auth_users.mjs
 run "CMSメンバーUI・ログインprobe"         node scripts/check_cms_members_browser.mjs
+run "CMS公開待ちの変更"                    node scripts/check_cms_pending_changes.mjs
+run "CMS公開待ちの変更（実ブラウザ）"         node scripts/check_cms_pending_changes_real.mjs
 
 echo
 echo "▸ GAS"

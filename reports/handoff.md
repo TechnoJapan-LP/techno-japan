@@ -19928,3 +19928,31 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 - 1回目のユーザー Publish（`e8a51378e`）は旧 CMS（v270）で動いたためブッキング 0 件（データ破損なし）。CMS v274 の配信確認後、Cmd+Shift+R のうえ再度 Publish（`49dab5291`、data.js の bookingChecked 53件）→ Publish pipeline 成功（run 49559748094）。
 - 本番 headless Chrome（1280px / 390px dpr3）: prins-thomas JA/EN「Japan — AHB Production ↗」、antal JA/EN「Worldwide — Octopus Agents ↗」、gonno「Asia — MIHN ↗」、dj-nobu「Triangle Agency ↗」（シートどおり・地域空欄）。全8画面ではみ出し0、リンクは target=_blank rel=noopener で押下可能。
 - 未確認: 本番 CMS での BOOKING 欄の実操作（保存を伴うため行っていない。ローカル偽 GAS では確認済み）。
+## 2026-12-15 「公開待ちの変更」を見えるようにする（cms.js v276 / css v81、GAS 変更なし）
+
+### 実施
+- きっかけ: ユーザーが QUERICO 記事（STATUS=draft）を保存し、サイトに出ないので「保存できなかった」と誤解した（シートには 21:10 に保存済みだった）。
+- 保存後の案内: `savedNextStepMessage_`。「Updated ✓」「Saved ✓」を、draft → 「下書きなので、サイトには出ません」、scheduled → 「予約した日時に公開されます」、その他 → 管理者「『サイトに公開』を押してください」／編集者「管理者が『サイトに公開』を押します」に。6秒表示（toast に表示時間の引数を追加）。
+- 公開前の確認: `publishDataJs` の confirm（ID と項目名の羅列）を `#cms-pending-panel` に置き換え。区分・名前・追加/変更/削除・保存した人・日時（JST）を表で表示、7日以内に保存された下書きを「下書き（サイトには出ません）」として別表示、従来の件数要約と `publishContentDiff_` は「詳しい人向け」に格納。「やめる」・×・Esc のどれで閉じても公開ボタンが元に戻る。
+- 「📋 公開待ちを見る」（`viewPendingChanges`）: 編集者も押せる。公開と同じ取得・検査をして画面を出すだけで、何も送らない。
+- 既存の安全装置（publishSanityCheck・同一内容なら送らない・aiFail・perSheet 逐次）は維持。実装は Codex。
+
+### コミット
+- 本エントリを含む feat(cms) コミット
+
+### 検証
+- 新規 `check_cms_pending_changes.mjs`（vm）と `check_cms_pending_changes_real.mjs`（偽 GAS・headless Chrome・1440/390px）。実ブラウザ検査は 3 回連続成功: 管理者で表示・やめる/×/Esc で送信0かつボタン復帰・公開で送信1・編集者は公開ボタン無しで閲覧のみ・XSS 無効・390px ではみ出し無し・保存後案内4文言（draft/管理者/編集者）。
+- 壊して失敗を確認: (1) 閉じる処理で Promise を解決しない → やめる/×/Esc の3件失敗（ボタンが「確認中…」のまま）。(2) 名前の esc を外す → XSS シナリオ失敗。
+- 検査の作り直し3回（確認ダイアログ未処理で停止、× が別パネルを押していた、偽 GAS の `today` 未定義）。いずれも検査側で、実装の不具合ではなかった。
+- `check_cms_fetch_path.mjs` を「Publish・Export・公開待ちの3経路、すべて perSheet:true」に更新（全件テストで2経路の想定が失敗したため）。公開待ちの経路を perSheet:false に壊すと失敗することを確認。
+- 関連: pending_changes / publish_guard / members_real / labels / mobile_menu / members_browser / edit_conflict_browser / editions / data_hub / asset_versions 成功。
+
+### 変更したパターン
+- 公開前の確認を confirm から自前パネル＋Promise に。保存成功時の toast を状態別の案内に。
+
+### 未確認の類似パターン
+- クイック追加（`quickAdd` 系）とまとめて取り込みの成功メッセージは従来のまま（状態別案内なし）。
+- `publishContentDiff_` と `parsePublishSections_` で解析処理が二重になっている（出力は変えないため共通化は見送り）。
+
+### 次の担当への注意・判断待ち
+- 本番反映後、Chrome で「公開待ちを見る」を開いて実データで表示されることを確認する（送信なし）。管理者の実際の公開はユーザーが行う。

@@ -23,7 +23,7 @@
  *
  *   1. perSheet:true のとき get_all_sheets を**呼ばない**
  *   2. perSheet 無しのときは従来どおり一括で取る（既存動作を壊さない）
- *   3. Publish と Export の呼び出しが perSheet:true になっている
+ *   3. Publish・Export・公開待ちの3経路の呼び出しが perSheet:true になっている
  *
  * 使い方:
  *   node scripts/check_cms_fetch_path.mjs
@@ -151,10 +151,19 @@ console.log('\n呼び出し側');
   const calls = source.split('\n')
     .map((l, i) => [i + 1, l])
     .filter(([, l]) => l.includes("fetchAllSheets(['VENUES','FESTIVALS','ARTISTS','EVENTS','ARTICLES'],{fresh:true"));
-  check('Publish と Export の2経路が見つかる', calls.length === 2, `${calls.length}件`);
-  check('その2経路とも perSheet:true になっている',
-    calls.every(([, l]) => l.includes('perSheet:true')),
-    calls.map(([n]) => n + '行目').join(' , '));
+  check('Publish・Export・公開待ちの3経路が見つかる', calls.length === 3, `${calls.length}件`);
+  const lines = source.split('\n');
+  const functionNames = calls.map(([lineNo]) => {
+    for (let i = lineNo - 1; i >= 0; i--) {
+      const match = lines[i].match(/^\s*function\s+([A-Za-z_$][\w$]*)\s*\(/);
+      if (match) return match[1];
+    }
+    return '(不明)';
+  });
+  check('その3経路とも perSheet:true になっている',
+    calls.every(([, l]) => l.includes('perSheet:true'))
+      && functionNames.every((name) => ['publishDataJs', 'exportDataJs', 'viewPendingChanges'].includes(name)),
+    calls.map(([n], i) => `${n}行目(${functionNames[i]})`).join(' , '));
   check('publish_data_js の呼び出しは残っている', !!publishLine);
 }
 
