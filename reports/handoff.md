@@ -19726,7 +19726,8 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
   - スクロールバーあり: 1440 右端 1044→1029（サイドメニュー 1085 まで 56px）、1920 左端 -7→0・キャプション -7→0、1280 884→869、900 900→885（clientWidth 885 と一致）、390 変化なし。横スクロール（scrollWidth=clientWidth）なし。
   - スクロールバーなし（Mac・スマホ相当）: 全幅・全ページで変更前と同一の座標。
   - サイドメニューの sticky、読了プログレスバー（fixed、body 直下）は変更前と同じく動作。1440 のスクリーンショットで目視確認。
-- **未確認**: 実機の Windows Chrome、実機スマホ。CMS の記事プレビュー（cms.js 内のフォールバックは article-fx.css?v=25 のべた書きのまま。cms.js は Publish 経路のため今回は触っていない）。
+- 追記: push 前 preflight の「ARTICLE本番表示プレビュー」が cms.js 内の article-fx.css?v=25 を検出して失敗したため、cms.js の記事プレビューの参照を ?v=26 に（変更はこの1文字列のみ）、cms.js ?v=266→267。`check_cms_article_generated_preview.mjs` 成功。
+- **実機未確認**: 実機の Windows Chrome、実機スマホ。cms.js を触ったので AGENTS.md の Publish 経路ルールの対象。マージ後に Publish pipeline を1回流して success を確認し、CMS を ?cb= 付きで開いて記事プレビューが例外なく開くことを確認する。ユーザーに Cmd+Shift+R を伝える。
 
 ### 変更したパターン
 - 記事の data-layout="full" 画像（≥901px と 701–900px）の幅計算を 100vw → 100cqw。
