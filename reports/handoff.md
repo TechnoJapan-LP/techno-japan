@@ -19865,3 +19865,9 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 ### 次の担当への注意・判断待ち
 - **本番で BOOKING 欄が出るのは CMS の Publish Now 後**（data.js に7キーが入ってから）。Publish 前の件数表示で「ブッキング 53」前後が出ることを確認する。
 - CMS を更新したので、ユーザーに Cmd+Shift+R での強制リロードを案内すること。
+
+### 2026-12-15 追記: BOOKING 欄 本番確認
+- push は2回、他セッションの反映（画像同期・ユーザーの Publish）に先を越されて拒否 → rebase して再 push（`0284742f8`、pre-push preflight 全122件成功）。途中、Publish で増えた記事 `querico-yoyaku-2026-info` の detail.css ?v を同じコミットで 110 に揃えた。Deploy 成功。
+- 1回目のユーザー Publish（`e8a51378e`）は旧 CMS（v270）で動いたためブッキング 0 件（データ破損なし）。CMS v274 の配信確認後、Cmd+Shift+R のうえ再度 Publish（`49dab5291`、data.js の bookingChecked 53件）→ Publish pipeline 成功（run 49559748094）。
+- 本番 headless Chrome（1280px / 390px dpr3）: prins-thomas JA/EN「Japan — AHB Production ↗」、antal JA/EN「Worldwide — Octopus Agents ↗」、gonno「Asia — MIHN ↗」、dj-nobu「Triangle Agency ↗」（シートどおり・地域空欄）。全8画面ではみ出し0、リンクは target=_blank rel=noopener で押下可能。
+- 未確認: 本番 CMS での BOOKING 欄の実操作（保存を伴うため行っていない。ローカル偽 GAS では確認済み）。
