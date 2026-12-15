@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://techno-japan.media/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-15</lastmod>
   </url>
   <url>
     <loc>https://techno-japan.media/festivals.html</loc>
@@ -17,7 +17,7 @@
   </url>
   <url>
     <loc>https://techno-japan.media/news.html</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-15</lastmod>
   </url>
   <url>
     <loc>https://techno-japan.media/about.html</loc>
@@ -36,7 +36,7 @@
   </url>
   <url>
     <loc>https://techno-japan.media/en/index.html</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-15</lastmod>
   </url>
   <url>
     <loc>https://techno-japan.media/en/festivals.html</loc>
@@ -51,7 +51,7 @@
   </url>
   <url>
     <loc>https://techno-japan.media/en/news.html</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-15</lastmod>
   </url>
   <url>
     <loc>https://techno-japan.media/en/about.html</loc>
@@ -1434,6 +1434,10 @@
   <url>
     <loc>https://techno-japan.media/en/articles/post-20251120.html</loc>
     <lastmod>2026-01-09</lastmod>
+  </url>
+  <url>
+    <loc>https://techno-japan.media/en/articles/querico-yoyaku-2026-info.html</loc>
+    <lastmod>2026-12-15</lastmod>
   </url>
   <url>
     <loc>https://techno-japan.media/en/articles/rdc-2027-lineup.html</loc>
@@ -2861,6 +2865,10 @@
   <url>
     <loc>https://techno-japan.media/articles/post-20251120.html</loc>
     <lastmod>2026-01-09</lastmod>
+  </url>
+  <url>
+    <loc>https://techno-japan.media/articles/querico-yoyaku-2026-info.html</loc>
+    <lastmod>2026-12-15</lastmod>
   </url>
   <url>
     <loc>https://techno-japan.media/articles/rdc-2027-lineup.html</loc>
