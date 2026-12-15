@@ -19706,3 +19706,33 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 
 ### 次の担当への注意・判断待ち
 - 2026-12-15 時点で、ユーザーがシートの一部提案を `applied` にしている。反映処理は approved しか拾わないので、反映したい行は `approved` に戻してもらう（applied のままだと「反映済み」扱いで飛ばされ、EDITIONS には何も入らない）。
+
+## 2026-12-15 preflight の2件失敗（TOP オープニング / 記事本文の画像）の原因と修正
+
+### 実施
+- Edition apply の push 前 preflight で2件失敗。origin/main（無変更）でも同じく失敗することを確認（今回の変更由来ではない）。同日別環境（Mac）では成功していた。
+- 原因はどちらも **クラシックスクロールバー（Linux / Windows の Chrome）で innerWidth・100vw がスクロールバー幅 15px を含む** こと。
+  - 記事の「全幅」画像（data-layout="full"、≥901px）の式が 100vw 基準のため、スクロールバーがある環境では右端が 15px サイドメニュー側へはみ出し（余白 56px → 41px）、1920px では左に 7px 切れてキャプションも 7px 画面外、701–900px ではスクロールバーの下に潜っていた。**Windows の実利用者にも出ていた実際の表示崩れ**（現在 forest-sound-camp-info / sawagi-festival-2026-info の JA・EN が該当）。
+    → `LP/article-fx.css` で `.article-detail { container-type: inline-size }` とし、該当2ブロックの 100vw を 100cqw（スクロールバーを除く実幅）に置換。article-fx.css ?v=25→26（`bump_asset_versions.py`、生成側 `ARTICLE_FX_CSS_VERSION` も 26）。
+    → `check_article_image_fit.mjs` の 701–900px の右端の期待値を innerWidth → `documentElement.clientWidth` に（100vw のままだとスクロールバーの下に潜るのが正しい扱いになっていた）。
+  - TOP オープニングは表示の不具合ではなく **検査の測り方**。position:fixed のローダーはスクロールバー部分を覆えず（イントロは overflow を変えない設計）、検査が innerWidth と比べていた。`check_top_intro.mjs` の比較対象を clientWidth/clientHeight に変更。
+
+### コミット
+- 本エントリを含む fix(article) コミット（Edition apply と同じ PR）
+
+### 検証
+- 修正後、`check_article_image_fit.mjs` 8/8、`check_top_intro.mjs` PASS。
+- 実ブラウザ（Playwright Chromium）で変更前（origin/main）と変更後を同じ方法で比較。対象 forest-sound-camp-info（JA/EN）・sawagi-festival-2026-info（JA）、幅 1440/1920/1280/900/390。
+  - スクロールバーあり: 1440 右端 1044→1029（サイドメニュー 1085 まで 56px）、1920 左端 -7→0・キャプション -7→0、1280 884→869、900 900→885（clientWidth 885 と一致）、390 変化なし。横スクロール（scrollWidth=clientWidth）なし。
+  - スクロールバーなし（Mac・スマホ相当）: 全幅・全ページで変更前と同一の座標。
+  - サイドメニューの sticky、読了プログレスバー（fixed、body 直下）は変更前と同じく動作。1440 のスクリーンショットで目視確認。
+- **未確認**: 実機の Windows Chrome、実機スマホ。CMS の記事プレビュー（cms.js 内のフォールバックは article-fx.css?v=25 のべた書きのまま。cms.js は Publish 経路のため今回は触っていない）。
+
+### 変更したパターン
+- 記事の data-layout="full" 画像（≥901px と 701–900px）の幅計算を 100vw → 100cqw。
+
+### 未確認の類似パターン
+- `article-fx.css` の fx-bleed / fx-full（≤700px 等）や `.fx-image-pair` の 100vw / 50vw、`detail.css:307,2036` の 100vw は未変更。≤700px はスマホ（オーバーレイスクロールバー）なので影響なしと判断。PC 幅で 100vw を使う他の箇所はスクロールバー環境で同じずれが起き得る（未調査）。
+
+### 次の担当への注意・判断待ち
+- preflight は Linux の headless Chromium（クラシックスクロールバー）でも通るようになった。幅の検査は innerWidth ではなく clientWidth で比べること。

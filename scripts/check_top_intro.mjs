@@ -89,7 +89,9 @@ function introGeometryScript() {
     const rect = intro?.getBoundingClientRect();
     return {loader: !!intro, position: style?.position, zIndex: style?.zIndex,
       rect: rect && {x: rect.x, y: rect.y, width: rect.width, height: rect.height},
-      viewport: {width: innerWidth, height: innerHeight}};
+      // 覆うべきは「見えている領域」。innerWidth はクラシックスクロールバー（Windows / Linux）の幅を含み、
+      // position:fixed の要素はそこを覆えない（イントロは overflow を変えない設計なのでスクロールバーは残る）。2026-12-15
+      viewport: {width: document.documentElement.clientWidth, height: document.documentElement.clientHeight, innerWidth, innerHeight}};
   })()`;
 }
 function validIntroGeometry(value) {
