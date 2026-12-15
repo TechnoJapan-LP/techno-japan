@@ -35,9 +35,9 @@
     "note": "[festival-life/ra/zaiko/ticket] Peatix etsuetsu2027は404"
   },
   "festival-fruezinho": {
-    "checked_at": "2026-11-26",
-    "result": "no-news",
-    "note": "[festival-life/ra/zaiko/ticket/official] 公式は2026/6/13まで。shop.frue.jpに「FESTIVAL FRUEZINHO 2027」棚が2026-11-24作成（商品0・日付なし）→近く発表、要再確認"
+    "checked_at": "2026-12-15",
+    "result": "proposed",
+    "note": "[search/festival-life抜粋] 2027/6/12 を提案（medium・ユーザー確認済み）"
   },
   "fuji-rock": {
     "checked_at": "2026-11-26",
@@ -75,9 +75,9 @@
     "note": "[festival-life/official] 公式見出しが森、道、市場2027に変わったが日程未発表。要再確認"
   },
   "nu-festival": {
-    "checked_at": "2026-11-26",
-    "result": "no-news",
-    "note": "[official/festival-life/ra] 2026初回のみ"
+    "checked_at": "2026-12-15",
+    "result": "proposed",
+    "note": "[search/prtimes抜粋] 2027/3/12-14 を提案（high・ユーザー確認済み）"
   },
   "orbit": {
     "checked_at": "2026-11-26",
@@ -340,9 +340,9 @@
     "note": "[ra/zaiko/ticket] Topia#5（2026/10/24-25 屋内）開催済み。2027なし"
   },
   "festival-de-frue": {
-    "checked_at": "2026-11-26",
-    "result": "no-news",
-    "note": "[festival-life/ra/official] 全経路で2026が最新"
+    "checked_at": "2026-12-15",
+    "result": "proposed",
+    "note": "[search/公式shop抜粋/festival-life抜粋] 2027/11/13-14 を提案（high・ユーザー確認済み）"
   },
   "grow-the-culture-open-air": {
     "checked_at": "2026-11-26",
