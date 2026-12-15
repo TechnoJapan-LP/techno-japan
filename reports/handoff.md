@@ -19802,3 +19802,28 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 - 同じタブでだけ `cms_user` を editor に差し替えて画面を再描画（サーバー送信なし、fetch を遮断して確認）: 公開・まとめて3種が非表示、削除ボタン 0・編集ボタン 32、ラベル「編集者: 確認用（編集者）」、publishDataJs / confirmDelete / openBulkAssist を直接呼んでも送信 0・ダイアログ開かず。確認後に元へ戻した。
 - 使い方ページの「編集者と管理者の違い」を表に更新（version 1797324395-cfd4）。
 - 未確認: 本物の編集者アカウントで本番ログインしての確認（ユーザー操作待ち）、サーバー側拒否の本番実測（本番の公開・削除を試すことになるため行わない。偽 GAS 検査と GAS の vm 検査で確認済み）。
+## 2026-12-15 編集者に隠したはずの左メニューのボタンが画面に出たままだった不具合の修正（cms.js v270 / css v80）
+
+### 実施
+- ユーザー報告「ボタンは消えていないが、管理者しかできないと表示される」。`hidden` は付いていたが、`.sidebar .btn{display:flex}`・`.sidebar nav button{display:flex}` が UA の `[hidden]{display:none}` に勝ち、表示されたままだった（押すと関数側ガードのトーストが出る）。「👥 メンバー」も同じ原因で編集者に見えていたはず。
+- `.sidebar button[hidden],.sidebar > div[hidden]{display:none !important}` を追加。余白用の親 div も一緒に隠す。実装は Codex。
+
+### 判断の誤り（直前の本番確認）
+- 直前の本番確認で「非表示」を `el.hidden` 属性で判定し「消えた」と報告していた。**属性ではなく見え方を測るべきだった**（AGENTS.md「測っているものを確かめる」）。検査も同じ誤りで、属性しか見ていなかった。
+
+### コミット
+- 本エントリを含む fix(cms) コミット
+
+### 検証
+- `check_cms_members_real.mjs` の判定を `getComputedStyle(el).display!=='none'` かつ高さ>0 に変更。1440px と 390px（☰ を開いた状態）で、編集者は5ボタンとも見えない・管理者は5つとも見える。3回連続成功。
+- 壊して失敗を確認: 追加した CSS 1行を外すと編集者シナリオ2件が失敗（`hidden:false`／`membersHidden:false`）。
+- labels / mobile_menu / members_browser / editions / edit_conflict_browser / asset_versions 成功。
+
+### 変更したパターン
+- 左メニュー内 button と余白 div の [hidden] を CSS で確実に効かせる。
+
+### 未確認の類似パターン
+- サイドバー以外で `hidden` 属性と display 指定が衝突している要素は未調査（cms.css には個別に `[hidden]{display:none}` を足している箇所が8件あり、同じ罠の跡）。
+
+### 次の担当への注意・判断待ち
+- 本番反映後、ユーザーに編集者アカウントで Cmd+Shift+R → 左下のボタンが消えたことの確認を依頼。

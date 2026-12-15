@@ -321,7 +321,12 @@ function cmsIsAdmin_(){ const u=cmsCurrentUser_(); return !u || u.role==='admin'
 async function cmsUsersRequest_(action, extra={}){ return gasPostJson_({action,...extra}); }
 function applyCmsRoleUi_(){
   const admin=cmsIsAdmin_();
-  ['btn-publish-now','btn-bulk-assist','btn-bulk-import','btn-find-replace'].forEach(id=>{ const el=document.getElementById(id); if(el) el.hidden=!admin; });
+  ['btn-publish-now','btn-bulk-assist','btn-bulk-import','btn-find-replace'].forEach(id=>{
+    const el=document.getElementById(id); if(!el) return;
+    el.hidden=!admin;
+    const parent=el.parentElement;
+    if(parent?.parentElement?.classList.contains('sidebar') && parent.children.length===1 && parent.children[0]===el) parent.hidden=!admin;
+  });
   return admin;
 }
 function initCmsMembers_(){
