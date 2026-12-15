@@ -7256,7 +7256,8 @@ function editRow(section, rowNum){
 
   document.getElementById(section+'-edit-name').textContent=row.name||row.title||row.id||'';
   document.getElementById(section+'-edit-banner').classList.add('show');
-  showEditConflictBackup_(section, row);
+  try { showEditConflictBackup_(section, row); }
+  catch(e) { console.warn('[CMS edit backup notice]', e); }
   setEditSaveChecking_(section,false);
   document.getElementById(section+'-btn-new').style.display='none';
   switchTab(section,'form',{fromEdit:true});
@@ -7395,7 +7396,9 @@ function readEditConflictBackup_(section,state){
   return Object.keys(form).length ? {v:1,form,rich:{}} : null;
 }
 function removeEditConflictNotice_(section){
-  document.getElementById(section+'-edit-backup-note')?.remove();
+  const n=document.getElementById(section+'-edit-backup-note');
+  if(n && typeof n.remove==='function') n.remove();
+  else if(n && n.parentNode && typeof n.parentNode.removeChild==='function') n.parentNode.removeChild(n);
 }
 function restoreEditConflictBackup_(section,state,backup){
   const form=backup?.form||{};
@@ -7952,7 +7955,8 @@ function commitEdit(section,payload,ctx){
           const savedPayload = d.lastEditedAt===undefined ? payload : {...payload,lastEditedAt:d.lastEditedAt};
           rememberEditSave_(section,savedPayload);
           clearEditConflictBackup_(section,ctx.state||{});
-          removeEditConflictNotice_(section);
+          try { removeEditConflictNotice_(section); }
+          catch(e) { console.warn('[CMS edit backup notice]', e); }
           toast('Updated ✓','success');
           if(autoEditionYear) toast(autoEditionYear+'年の開催回を自動で作成しました','success');
           if(section==='festival'){
@@ -8013,7 +8017,8 @@ function rerenderListFromCache(section){
 function cancelEdit(section){
   editLoadSequence++;
   const conflict=document.getElementById('cms-edit-conflict-panel'); if(conflict) conflict.remove();
-  removeEditConflictNotice_(section);
+  try { removeEditConflictNotice_(section); }
+  catch(e) { console.warn('[CMS edit backup notice]', e); }
   editState[section]=null;
   const banner=document.getElementById(section+'-edit-banner');
   banner?.classList?.remove('show');

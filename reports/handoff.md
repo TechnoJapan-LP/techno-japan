@@ -19747,6 +19747,7 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 - 壊して失敗を確認: editRow の案内呼び出しを外す → `{"note":"","button":false}` で失敗。本文復元を空にする → `"body":""` で失敗。
 - 途中の失敗と対処: (1) 検査自身の Quill 貼り付けで onerror が発火していた（検査を修正） (2) 検査の括弧誤り (3) **初版の復元はフォーム全要素に input/change を発火し、ページが無限ループで固まった**（ダイアログ無し・CDP タイムアウト）→ 下書き復元と同じ経路に変更して解消 (4) 保存成功後も案内が残る → 保存成功と cancelEdit で消す。
 - 関連検査 check_cms_edit_conflict(_browser) / auth_retry / members_browser / gas_auth_users / labels / mobile_menu 成功。
+- 1回目の push 前 preflight で `check_cms_editions.mjs`（簡易 DOM の VM）が `element.remove` 未実装で editRow ごと失敗し、push 中止。案内の表示・削除を try/catch と remove の有無確認で包み、**案内の失敗で編集画面を止めない**ようにした（実ブラウザでは元々動作）。editions / edit_conflict / members_real 再成功。
 - **未確認**: 本番での実操作（本番データへの書き込みを伴うためユーザー操作待ち）、記事以外（フェス・会場等）での復元の実ブラウザ操作。
 
 ### 変更したパターン
