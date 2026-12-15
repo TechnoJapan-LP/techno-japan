@@ -6,6 +6,7 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { findCandidates } from './editions/candidates.mjs';
 import { authFetch, loadEditionProposals, planPush } from './editions/push-proposals.mjs';
+import { parseArgs as applyArgs, preview as applyPreview } from './editions/apply-proposals.mjs';
 const proposals = loadEditionProposals();
 
 const headers = { EDITION_PROPOSALS:['PROPOSAL_ID','FESTIVAL_ID','EDITION','DATE_START','DATE_END','VENUE_CHANGED','LOCATION','LOCATION_JA','PREF','ADDRESS','LAT','LNG','SOURCE_URL','SOURCE_QUOTE','CONFIDENCE','REVIEW_STATUS','FOUND_AT','NOTES','APPLIED_AT'], EDITIONS:['EDITION_ID','FESTIVAL_ID','EDITION','DATE_START','DATE_END','LOCATION','LOCATION_JA','VENUE_ID','PREF','ADDRESS','LAT','LNG','TICKETURL','FLYER','STATUS'], FESTIVALS:['ID','DATE','name','desc','ticketurl','ticketUrl','flyer','lastEditedAt','lineup'], LINEUPS:['EDITION_ID','ARTIST_ID','ACT_LABEL','SET_TYPE','SORT'], ARTISTS:['ID','NAME'] };
@@ -137,5 +138,24 @@ const proposal = {PROPOSAL_ID:'alpha-2027',FESTIVAL_ID:'alpha',EDITION:'2027',DA
 {
   const candidates = findCandidates([{id:'jp-old',name:'Old',country:'JP',date:'2025-01-01',editions:[{year:'2025',date:'2025-01-01'}]},{id:'foreign',country:'US',date:'2020-01-01'},{id:'future',country:'',date:'2027-01-01'}],{today:'2026-11-26',checked:{'jp-old':{checked_at:'2026-11-01T00:00:00+09:00'}},all:false}); assert.equal(candidates.length,0); assert.equal(findCandidates([{id:'jp-old',name:'Old',country:'JP',date:'2025-01-01'}],{today:'2026-11-26',all:true})[0].id,'jp-old');
   const dir = fs.mkdtempSync(path.join(os.tmpdir(),'edition-fixture-')); const fixture = path.join(dir,'data.js'); fs.writeFileSync(fixture,'const FESTIVALS = [{id:"a",name:"A",country:"JP",date:"2025-01-01"},{id:"b",name:"B",country:"US",date:"2020-01-01"}];'); const run = spawnSync(process.execPath,['scripts/editions/candidates.mjs','--data',fixture,'--today','2026-11-26','--all'],{encoding:'utf8'}); assert.equal(run.status,0); assert.equal(JSON.parse(run.stdout)[0].id,'a');
+}
+{
+  // apply-proposals.mjs: 既定は dry-run。--only は空要素を捨てる。preview は approved だけを出し、会場は最新回から引き継ぐ表示。
+  assert.deepEqual(applyArgs([]), {execute:false, only:null});
+  assert.deepEqual(applyArgs(['--execute','--only','a-2027, ,b-2027']), {execute:true, only:['a-2027','b-2027']});
+  assert.deepEqual(applyArgs(['--only','']), {execute:false, only:null});
+  const rows = applyPreview([
+    {PROPOSAL_ID:'a-2027',FESTIVAL_ID:'a',DATE_START:'2027-05-01',DATE_END:'2027-05-02',VENUE_CHANGED:'no',CONFIDENCE:'high',REVIEW_STATUS:'approved',SOURCE_URL:'https://a'},
+    {PROPOSAL_ID:'b-2027',FESTIVAL_ID:'b',DATE_START:'2027-06-01',DATE_END:'2027-06-01',VENUE_CHANGED:'yes',LOCATION_JA:'新会場',CONFIDENCE:'medium',review_status:'APPROVED',SOURCE_URL:'https://b'},
+    {PROPOSAL_ID:'c-2027',FESTIVAL_ID:'c',REVIEW_STATUS:'applied'},
+    {PROPOSAL_ID:'d-2027',FESTIVAL_ID:'d',REVIEW_STATUS:'pending'},
+  ], [
+    {EDITION_ID:'a-2025',FESTIVAL_ID:'a',DATE_START:'2025-05-01',LOCATION_JA:'旧会場'},
+    {EDITION_ID:'a-2026',FESTIVAL_ID:'a',DATE_START:'2026-05-01',LOCATION_JA:'最新会場'},
+  ], null);
+  assert.deepEqual(rows.map((r) => r.proposal_id), ['a-2027','b-2027']);
+  assert.equal(rows[0].venue, '最新会場（a-2026 から引継ぎ）');
+  assert.equal(rows[1].venue, '新会場（変更）');
+  assert.deepEqual(applyPreview([{PROPOSAL_ID:'a-2027',FESTIVAL_ID:'a',REVIEW_STATUS:'approved'},{PROPOSAL_ID:'b-2027',FESTIVAL_ID:'b',REVIEW_STATUS:'approved'}], [], ['b-2027']).map((r) => r.proposal_id), ['b-2027']);
 }
 console.log('✅ 次回開催の提案と反映（模擬GAS）');

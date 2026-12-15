@@ -241,7 +241,9 @@ try {
             const geometryOk = viewport.width >= 901
               ? Math.abs(r.left) <= 1 && r.right >= body.right - 1 &&
                 (!sidebar || sidebar.left < body.right || r.right <= sidebar.left - 56 + 1)
-              : Math.abs(r.left) <= 1 && Math.abs(r.right - viewport.width) <= 1;
+              // 右端は「見えている幅」（clientWidth）で比べる。innerWidth はクラシックスクロールバー
+              // （Windows / Linux）の幅を含み、そこまで広げると画像がスクロールバーの下に潜る（2026-12-15）。
+              : Math.abs(r.left) <= 1 && Math.abs(r.right - document.documentElement.clientWidth) <= 1;
             if (!geometryOk) errors.push({ reason: 'explicit full figure geometry', element: fig.className, rect: r, body: { left: body.left, right: body.right }, sidebar: sidebar && rect(document.querySelector('.article-sidebar')), viewport: viewport.width });
           });
           if (!pair) errors.push({ reason: 'missing pair', element: '.fx-image-pair' });

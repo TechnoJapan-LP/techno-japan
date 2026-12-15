@@ -19681,6 +19681,63 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 ### 次の担当への注意・判断待ち
 - ユーザーに Cmd+Shift+R を依頼。メニュー項目を今後増やすときはこの検査が守る。
 
+## 2026-12-15 次回開催提案の反映を GitHub Actions から実行できるようにする（Edition apply）
+
+### 実施
+- ユーザー要望「承認後の反映（手順⑤）を毎回 CMS にログインした別セッションへ頼むのが大変」。Chrome 操作案と比較し、PC 非依存・ログが残る Actions 案を採用（ユーザー了承）。
+- `scripts/editions/apply-proposals.mjs` を新設。GAS 認証は `push-proposals.mjs` の `login`/`authFetch` を再利用し、反映処理は CMS と同じ `applyApproved`（`cms-edition-proposals.js`）をそのまま呼ぶ。既定 dry-run、`--execute` で書き込み、`--only` で ID を絞る。反映前に approved 件の日程・引き継ぐ会場を表示し、Step Summary にも出す。error が1件でもあれば失敗終了。
+- `.github/workflows/edition-apply.yml` を新設（workflow_dispatch のみ、inputs: execute / only、concurrency は edition-proposals と共有、permissions: contents read）。
+- `docs/design/NEXT_EDITION_UPDATE.md` ⑤ に起動手順と「applied はユーザーが付ける値ではない」を追記。段階2.5の流れ図を更新。
+
+### コミット
+- 本エントリを含む feat(editions) コミット（PR 経由で main へ）
+
+### 検証
+- `scripts/test_edition_proposals.mjs` に parseArgs（既定 dry-run・--only の空要素除去）と preview（approved だけ・大文字小文字の列名・最新回から会場引継ぎ・VENUE_CHANGED=yes・--only）の検査を追加し成功。
+- CMS_AUTH_HASH 未設定時に書き込まず失敗終了することを確認。
+- preflight は本 PR の記載を参照。
+- **実機未確認**: Actions 上での dry-run / execute（main にマージされるまで workflow_dispatch できないため）。マージ後、最初に dry-run を流して approved 件の表示と plan を確認し、ユーザー了承後に execute → 読み直し → Publish pipeline success → 本番フェスページの日程、まで確認すること。
+
+### 変更したパターン
+- 次回開催提案の反映経路を「CMS 画面内」に加えて「Actions（同じ applyApproved）」で実行可能にした。
+
+### 未確認の類似パターン
+- 提案の追記（push-proposals.mjs）は既に Actions 化済み。他に CMS 画面内でしか実行できない書き込み処理の Actions 化は未調査。
+
+### 次の担当への注意・判断待ち
+- 2026-12-15 時点で、ユーザーがシートの一部提案を `applied` にしている。反映処理は approved しか拾わないので、反映したい行は `approved` に戻してもらう（applied のままだと「反映済み」扱いで飛ばされ、EDITIONS には何も入らない）。
+
+## 2026-12-15 preflight の2件失敗（TOP オープニング / 記事本文の画像）の原因と修正
+
+### 実施
+- Edition apply の push 前 preflight で2件失敗。origin/main（無変更）でも同じく失敗することを確認（今回の変更由来ではない）。同日別環境（Mac）では成功していた。
+- 原因はどちらも **クラシックスクロールバー（Linux / Windows の Chrome）で innerWidth・100vw がスクロールバー幅 15px を含む** こと。
+  - 記事の「全幅」画像（data-layout="full"、≥901px）の式が 100vw 基準のため、スクロールバーがある環境では右端が 15px サイドメニュー側へはみ出し（余白 56px → 41px）、1920px では左に 7px 切れてキャプションも 7px 画面外、701–900px ではスクロールバーの下に潜っていた。**Windows の実利用者にも出ていた実際の表示崩れ**（現在 forest-sound-camp-info / sawagi-festival-2026-info の JA・EN が該当）。
+    → `LP/article-fx.css` で `.article-detail { container-type: inline-size }` とし、該当2ブロックの 100vw を 100cqw（スクロールバーを除く実幅）に置換。article-fx.css ?v=25→26（`bump_asset_versions.py`、生成側 `ARTICLE_FX_CSS_VERSION` も 26）。
+    → `check_article_image_fit.mjs` の 701–900px の右端の期待値を innerWidth → `documentElement.clientWidth` に（100vw のままだとスクロールバーの下に潜るのが正しい扱いになっていた）。
+  - TOP オープニングは表示の不具合ではなく **検査の測り方**。position:fixed のローダーはスクロールバー部分を覆えず（イントロは overflow を変えない設計）、検査が innerWidth と比べていた。`check_top_intro.mjs` の比較対象を clientWidth/clientHeight に変更。
+
+### コミット
+- 本エントリを含む fix(article) コミット（Edition apply と同じ PR）
+
+### 検証
+- 修正後、`check_article_image_fit.mjs` 8/8、`check_top_intro.mjs` PASS。
+- 実ブラウザ（Playwright Chromium）で変更前（origin/main）と変更後を同じ方法で比較。対象 forest-sound-camp-info（JA/EN）・sawagi-festival-2026-info（JA）、幅 1440/1920/1280/900/390。
+  - スクロールバーあり: 1440 右端 1044→1029（サイドメニュー 1085 まで 56px）、1920 左端 -7→0・キャプション -7→0、1280 884→869、900 900→885（clientWidth 885 と一致）、390 変化なし。横スクロール（scrollWidth=clientWidth）なし。
+  - スクロールバーなし（Mac・スマホ相当）: 全幅・全ページで変更前と同一の座標。
+  - サイドメニューの sticky、読了プログレスバー（fixed、body 直下）は変更前と同じく動作。1440 のスクリーンショットで目視確認。
+- 追記: push 前 preflight の「ARTICLE本番表示プレビュー」が cms.js 内の article-fx.css?v=25 を検出して失敗したため、cms.js の記事プレビューの参照を ?v=26 に（変更はこの1文字列のみ）、cms.js ?v=266→267。`check_cms_article_generated_preview.mjs` 成功。
+- **実機未確認**: 実機の Windows Chrome、実機スマホ。cms.js を触ったので AGENTS.md の Publish 経路ルールの対象。マージ後に Publish pipeline を1回流して success を確認し、CMS を ?cb= 付きで開いて記事プレビューが例外なく開くことを確認する。ユーザーに Cmd+Shift+R を伝える。
+
+### 変更したパターン
+- 記事の data-layout="full" 画像（≥901px と 701–900px）の幅計算を 100vw → 100cqw。
+
+### 未確認の類似パターン
+- `article-fx.css` の fx-bleed / fx-full（≤700px 等）や `.fx-image-pair` の 100vw / 50vw、`detail.css:307,2036` の 100vw は未変更。≤700px はスマホ（オーバーレイスクロールバー）なので影響なしと判断。PC 幅で 100vw を使う他の箇所はスクロールバー環境で同じずれが起き得る（未調査）。
+
+### 次の担当への注意・判断待ち
+- preflight は Linux の headless Chromium（クラシックスクロールバー）でも通るようになった。幅の検査は innerWidth ではなく clientWidth で比べること。
+
 ## 2026-12-15 人ごとのログイン 本番での実操作確認
 
 ### 実施
