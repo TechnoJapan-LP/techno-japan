@@ -19625,3 +19625,34 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 - `scripts/check_cms_members_real.mjs` を新規追加。既存 `checkAuth` は差し替えず、GAS URLだけを横取りする偽GASを `cms.js` の先頭へ注入し、ログイン、3回失敗、メンバー追加、XSS無害化、編集者固定表示、`__expect` 保存、競合時の `aiFail`／バックアップ、390px・dpr2の寸法をCDPで操作確認する。
 - `scripts/preflight.sh` のCMSブラウザ検査列へ登録。
 - `node --check scripts/check_cms_members_real.mjs` は成功。sandboxではlocalhost bind不可のため、実行結果は未確認（Claude環境で実行すること）。
+
+## 2026-12-15 人ごとのログイン＋GAS側上書き防止 本番公開（GAS v69 / cms.js v266）
+
+### 実施
+- ユーザーの「B でやって」を受け、Claude が Chrome で Apps Script「Techno Japan」を編集。Auth.gs を `scripts/gas-update/Auth.gs` で全文置換（SHA-256 先頭 `5dc2276153bdf70b` で手元と一致を確認）。コード.gs を4か所変更（checkAuth の `cmsSession_`、login の `data.userName`、doPost の `!auth.ok` 直後に `cmsApplyUser_` と `cms_users_/whoami` 分岐、`update_row` → `cmsGuardedUpdateRow_`）。
+- README と差異: 本番の update_row 行は空白が多く（`"update_row")            return`）、`!auth.ok` 行は doPost と doGet に2つある。doPost 側だけに追加した。
+- デプロイ ID `AKfycbxhJ6rt…ZsV-Lpg`（CMS が使う唯一の URL）を「新バージョン」で再デプロイ → **バージョン69**。戻すときは同じデプロイを **バージョン68** に切り替える。
+- feat/cms-members（f8ef9dd00）を safe-push で main へ。
+
+### コミット
+- f8ef9dd00 feat(cms): 人ごとのログインとサーバー側の上書き防止
+- 本エントリと live-snapshot.json 更新のコミット
+
+### 検証
+- 本番 GAS へ不正値で読み取りのみ: get_sheet/update_row/cms_whoami（偽トークン）→「認証エラー: Invalid auth token」、login（誤パスワード、名前あり/なし）→「invalid credentials」。例外なし。
+- Monaco 上で関数の二重定義なし、新関数は各1回。AI 関数3つの指紋は前回スナップショットと一致（`check_gas_sync.mjs` 成功）。
+- preflight 全121件成功 → push。Deploy 成功、Publish pipeline 成功（run 49438792595）。
+- 本番 `https://techno-japan.media/cms.html?cb=8821734`（1424px）: cms.js v266 / css v77。旧形式のセッションのままログイン状態が維持され、フェス一覧の REFRESH（get_sheet）成功、「👥 メンバー」パネルが開きエラーなし（メンバー0件）。
+- **未確認**: 名前つきログイン、メンバー追加、本番での保存・競合停止（本番データへの書き込みとパスワード入力が要るためユーザー操作待ち）。実機スマホ。
+
+### 変更したパターン
+- 本番 GAS: Auth.gs 全文、コード.gs 4か所。CMS: ログイン画面・メンバー管理・`__expect`/`__force` 付き保存（f8ef9dd00）。
+
+### 未確認の類似パターン
+- doGet 側の `!auth.ok` には `cmsApplyUser_` を入れていない（GET は読み取りのみなので不要と判断）。
+- EDITIONS は `cmsGuardedUpdateRow_` で照合を素通しする設計のまま。
+- 他のデプロイ（「無題」×5）は旧版のまま。CMS からは参照されていない（cms.js / workflows の URL は1種類のみ確認済み）。
+
+### 次の担当への注意・判断待ち
+- ユーザーに依頼: Cmd+Shift+R → 共通パスワードでログイン → 👥 メンバーで自分以外を1人追加 → 別ブラウザ（シークレット）でその名前でログイン → 1件保存して「最終更新者」が本人名になるか確認。
+- 不具合時はデプロイをバージョン68へ戻す（README のロールバック手順。戻すと全員ログインし直し）。
