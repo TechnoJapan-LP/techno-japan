@@ -19956,3 +19956,9 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 
 ### 次の担当への注意・判断待ち
 - 本番反映後、Chrome で「公開待ちを見る」を開いて実データで表示されることを確認する（送信なし）。管理者の実際の公開はユーザーが行う。
+
+### 2026-12-16 追記: 「公開待ちの変更」本番確認と Publish の Cloudflare エラー
+- 本番 cms.js v276 / css v81（Deploy 成功、run 49610126655 の前段）。全件テスト 124 件成功までに、負荷による時間切れ（全ページのスクロール・CLS・モバイル検索モーダル・CMSメンバー・TOP オープニング）で4回やり直した。いずれも単独実行では成功。並行セッションのテストと重なると時間切れになりやすい。
+- 本番 `https://techno-japan.media/cms.html?cb=8831207`（Chrome、1307px）: 「📋 公開待ちを見る」→ 14 秒で表示、POST 送信 0、「公開中の内容と同じです」、下書き欄に会場 IPPEN（editor 12/12 02:01）。「閉じる」でボタン復帰。保存後案内の文言も新しいもの。QUERICO 記事は 12/15 22:06 に published へ変更・23:11 に公開済みのため下書き欄に出ないのが正しい。
+- Publish pipeline が最後の「Deploy to Cloudflare (production)」で3回続けて失敗（Cloudflare API `/workers/scripts/techno-japan/deployments` が unknown error, code 10013。run 49610126655 と再実行、49613829190）。同じ設定の deploy-pages を手動実行（49616003536）は成功、Cloudflare Status に該当障害の掲示なし。4回目の Publish（49617445891）は成功。**一時的な Cloudflare 側の失敗と判断**（原因は未特定）。再発したら Publish を再実行し、続くなら wrangler の更新（4.20.0）と API トークンの権限を確認する。
+- 未確認: 本番で管理者が「サイトに公開」を押し、新しい確認画面から公開まで通すこと（実際に公開されるため行っていない。ユーザーの次回公開時に確認を依頼）。
