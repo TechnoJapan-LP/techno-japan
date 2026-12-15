@@ -1,27 +1,27 @@
 {
-  "generatedAt": "2026-12-14T08:04:11.004Z",
+  "generatedAt": "2026-12-15T14:19:52.077Z",
   "propertyId": "535755449",
   "periods": {
     "current": {
-      "startDate": "2026-11-17",
-      "endDate": "2026-12-14",
+      "startDate": "2026-11-18",
+      "endDate": "2026-12-15",
       "label": "直近28日"
     },
     "previous": {
-      "startDate": "2026-10-20",
-      "endDate": "2026-11-16",
+      "startDate": "2026-10-21",
+      "endDate": "2026-11-17",
       "label": "前の28日"
     }
   },
   "current": {
-    "sessions": 134,
-    "totalUsers": 130,
-    "share": 0.05651623787431464,
+    "sessions": 138,
+    "totalUsers": 133,
+    "share": 0.05862361937128292,
     "bySource": [
       {
         "source": "chatgpt.com",
-        "sessions": 126,
-        "totalUsers": 122
+        "sessions": 130,
+        "totalUsers": 125
       },
       {
         "source": "gemini.google.com",
@@ -47,7 +47,12 @@
       },
       {
         "landingPage": "/en/index.html",
-        "sessions": 7,
+        "sessions": 8,
+        "totalUsers": 6
+      },
+      {
+        "landingPage": "/festivals/ala.html",
+        "sessions": 6,
         "totalUsers": 6
       },
       {
@@ -66,14 +71,14 @@
         "totalUsers": 5
       },
       {
-        "landingPage": "/festivals/ala.html",
-        "sessions": 5,
-        "totalUsers": 5
-      },
-      {
         "landingPage": "/en/articles/japan-festival-2026-november.html",
         "sessions": 4,
         "totalUsers": 4
+      },
+      {
+        "landingPage": "/en/venues/dj-bar-steam.html",
+        "sessions": 4,
+        "totalUsers": 3
       },
       {
         "landingPage": "/articles/feature-yuta.html",
@@ -96,19 +101,9 @@
         "totalUsers": 3
       },
       {
-        "landingPage": "/en/festivals/rural.html",
-        "sessions": 3,
-        "totalUsers": 3
-      },
-      {
         "landingPage": "/en/venues.html?area=OSAKA",
         "sessions": 3,
         "totalUsers": 3
-      },
-      {
-        "landingPage": "/en/venues/dj-bar-steam.html",
-        "sessions": 3,
-        "totalUsers": 2
       },
       {
         "landingPage": "/articles/dei-fest-2026-info.html",
@@ -126,13 +121,18 @@
         "totalUsers": 2
       },
       {
+        "landingPage": "/en/articles/forest-sound-camp-info.html",
+        "sessions": 2,
+        "totalUsers": 2
+      },
+      {
         "landingPage": "/en/articles/intergalactic-2026-info.html",
         "sessions": 2,
         "totalUsers": 2
       }
     ],
-    "allSessions": 2371,
-    "allTotalUsers": 1840
+    "allSessions": 2354,
+    "allTotalUsers": 1837
   },
   "previous": {
     "sessions": 0,
