@@ -71,6 +71,22 @@ checked.json の note には「どこを見たか」を残す（例: `festival-l
 
 対象: REVIEW_STATUS=approved の行。1件ずつ、すべて CMS 画面内（認証付き fetch）で行う。
 
+**実行経路（2026-12-15 追加）**: GitHub Actions の `Edition apply`（`.github/workflows/edition-apply.yml`）。
+中身は CMS と同じ `applyApproved` を `scripts/editions/apply-proposals.mjs` から呼ぶだけで、下の手順・検査はそのまま。
+CMS 画面にログインしたセッションが無くても、`gh api` で起動できる。
+
+```bash
+# 1) 確認のみ（既定）。approved の件数・日程・引き継ぐ会場と plan を出す。書き込まない
+gh api -X POST repos/TechnoJapan-LP/techno-japan/actions/workflows/edition-apply.yml/dispatches -f ref=main
+# 2) 結果をユーザーに見せて OK をもらってから書き込む（--only で ID を絞れる）
+gh api -X POST repos/TechnoJapan-LP/techno-japan/actions/workflows/edition-apply.yml/dispatches \
+  -f ref=main -f 'inputs[execute]=true' -f 'inputs[only]=matricaria-2027,paramount-2027'
+# 3) 反映後は Publish pipeline を起動し、success と本番ページの日程を確認する
+```
+
+- **`applied` はユーザーが付ける値ではない**。反映が終わった印で、反映処理が付ける。ユーザーが付けるのは `approved` / `rejected`。
+- 提案の追記（`edition-proposals.yml`）と同じ concurrency グループで、GAS へ同時に書かない。
+
 1. EDITIONS / FESTIVALS / EDITION_PROPOSALS を get_sheet で読む。
 2. 検査（どれかに当たればその提案は REVIEW_STATUS=error、NOTES に理由。書き込まない）
    - FESTIVAL_ID が FESTIVALS に無い
@@ -110,8 +126,8 @@ Claude の定期巡回（2週間ごと）
   → edition-proposals.yml が main にデータを取り込み、GAS の EDITION_PROPOSALS へ pending で追記
   → 追記があれば GitHub Issue で通知
   → ユーザーがシートの REVIEW_STATUS を approved に変更
-  → Claude が承認済み提案を反映
-  → ユーザーが Publish Now を実行
+  → Claude が Edition apply（Actions）で承認済み提案を反映（dry-run → 確認 → execute）
+  → Claude が Publish pipeline を起動（CMS の Publish Now と同じ）
 ```
 
 提案ファイルは次の形にする。`proposals` が空配列でもよい。

@@ -19680,3 +19680,29 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 
 ### 次の担当への注意・判断待ち
 - ユーザーに Cmd+Shift+R を依頼。メニュー項目を今後増やすときはこの検査が守る。
+
+## 2026-12-15 次回開催提案の反映を GitHub Actions から実行できるようにする（Edition apply）
+
+### 実施
+- ユーザー要望「承認後の反映（手順⑤）を毎回 CMS にログインした別セッションへ頼むのが大変」。Chrome 操作案と比較し、PC 非依存・ログが残る Actions 案を採用（ユーザー了承）。
+- `scripts/editions/apply-proposals.mjs` を新設。GAS 認証は `push-proposals.mjs` の `login`/`authFetch` を再利用し、反映処理は CMS と同じ `applyApproved`（`cms-edition-proposals.js`）をそのまま呼ぶ。既定 dry-run、`--execute` で書き込み、`--only` で ID を絞る。反映前に approved 件の日程・引き継ぐ会場を表示し、Step Summary にも出す。error が1件でもあれば失敗終了。
+- `.github/workflows/edition-apply.yml` を新設（workflow_dispatch のみ、inputs: execute / only、concurrency は edition-proposals と共有、permissions: contents read）。
+- `docs/design/NEXT_EDITION_UPDATE.md` ⑤ に起動手順と「applied はユーザーが付ける値ではない」を追記。段階2.5の流れ図を更新。
+
+### コミット
+- 本エントリを含む feat(editions) コミット（PR 経由で main へ）
+
+### 検証
+- `scripts/test_edition_proposals.mjs` に parseArgs（既定 dry-run・--only の空要素除去）と preview（approved だけ・大文字小文字の列名・最新回から会場引継ぎ・VENUE_CHANGED=yes・--only）の検査を追加し成功。
+- CMS_AUTH_HASH 未設定時に書き込まず失敗終了することを確認。
+- preflight は本 PR の記載を参照。
+- **実機未確認**: Actions 上での dry-run / execute（main にマージされるまで workflow_dispatch できないため）。マージ後、最初に dry-run を流して approved 件の表示と plan を確認し、ユーザー了承後に execute → 読み直し → Publish pipeline success → 本番フェスページの日程、まで確認すること。
+
+### 変更したパターン
+- 次回開催提案の反映経路を「CMS 画面内」に加えて「Actions（同じ applyApproved）」で実行可能にした。
+
+### 未確認の類似パターン
+- 提案の追記（push-proposals.mjs）は既に Actions 化済み。他に CMS 画面内でしか実行できない書き込み処理の Actions 化は未調査。
+
+### 次の担当への注意・判断待ち
+- 2026-12-15 時点で、ユーザーがシートの一部提案を `applied` にしている。反映処理は approved しか拾わないので、反映したい行は `approved` に戻してもらう（applied のままだと「反映済み」扱いで飛ばされ、EDITIONS には何も入らない）。

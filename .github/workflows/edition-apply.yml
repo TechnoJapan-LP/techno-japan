@@ -1,0 +1,53 @@
+name: Edition apply
+
+# 承認済み（REVIEW_STATUS=approved）の次回開催提案を EDITIONS / FESTIVALS へ反映する。
+# 手動起動のみ。既定は dry-run（読むだけ）で、execute=true のときだけ本番シートへ書き込む。
+# 反映後のサイト更新は Publish pipeline を別に起動する（このワークフローは data.js を作らない）。
+# 手順と安全条件: docs/design/NEXT_EDITION_UPDATE.md「⑤ apply の手順と守ること」
+
+on:
+  workflow_dispatch:
+    inputs:
+      execute:
+        description: 'true で本番シートへ書き込む（false は確認のみ）'
+        required: false
+        default: false
+        type: boolean
+      only:
+        description: '対象の PROPOSAL_ID（カンマ区切り。空なら approved 全件）'
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+# 提案の追記（edition-proposals.yml）と同じグループにして、GAS へ同時に書かない。
+concurrency:
+  group: edition-proposals
+  cancel-in-progress: false
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: main
+
+      - name: Set up Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: '20'
+
+      - name: Apply approved proposals
+        env:
+          CMS_AUTH_HASH: ${{ secrets.CMS_AUTH_HASH }}
+          EXECUTE: ${{ inputs.execute }}
+          ONLY: ${{ inputs.only }}
+        run: |
+          args=()
+          if [ "$EXECUTE" = "true" ]; then args+=(--execute); fi
+          if [ -n "$ONLY" ]; then args+=(--only "$ONLY"); fi
+          node scripts/editions/apply-proposals.mjs "${args[@]}"
