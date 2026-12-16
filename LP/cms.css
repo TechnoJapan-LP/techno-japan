@@ -66,6 +66,7 @@ input,select,textarea,button{font-family:var(--font-body);font-size:.9rem;color:
 .sidebar .btn{display:flex;align-items:center;gap:6px;min-height:30px;height:30px;overflow:hidden;white-space:nowrap;word-spacing:normal}
 .sidebar .btn .lbl-ja{display:inline;flex:0 0 auto}
 .sidebar .btn .lbl-en{display:inline;min-width:0;margin-top:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cms-side-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px;min-width:0}.cms-side-pair .btn{width:100%;min-width:0;max-width:100%;font-size:.7rem;padding-left:6px;padding-right:6px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;justify-content:center}.cms-side-pair .btn span{min-width:0;overflow:hidden;text-overflow:ellipsis}.cms-side-pair .btn .lbl-en{display:none}
 .btn:hover{border-color:var(--text2);background:var(--bg4)}
 .btn-accent{background:var(--accent);border-color:var(--accent);color:#fff}
 .btn-accent:hover{background:var(--accent2);border-color:var(--accent2)}

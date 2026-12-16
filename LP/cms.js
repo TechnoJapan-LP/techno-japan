@@ -10509,7 +10509,7 @@ function viewPendingChanges(){
     .then(d=>{const sane=publishSanityCheck(d);if(!sane.ok)throw new Error(sane.message);const content=buildFullDataJs(d);return fetchPublishedDataJs().then(live=>({d,content,live}));})
     .then(({d,content,live})=>showPendingChanges_(buildPendingChanges_(live,content,d),content,false,live))
     .catch(e=>{console.error('Pending changes error:',e);aiFail('公開待ちの確認',e.message);})
-    .finally(()=>{if(btn){btn.disabled=false;btn.innerHTML=btn.dataset.originalText||'📋 公開待ちを見る';}});
+  .finally(()=>{if(btn){btn.disabled=false;btn.innerHTML=btn.dataset.originalText||'📋 公開待ち';}});
 }
 
 function publishDataJs(opts){
