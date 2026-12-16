@@ -27,6 +27,9 @@ const data = {
   VENUES: [{_row:2,id:'v1',name:'会場いち',status:'published',lastEditedBy:'佐藤',lastEditedAt:iso(now-20*day)}],
   EVENTS: [{_row:2,ID:'e1',NAME:'イベントいち',STATUS:'scheduled',LASTEDITEDBY:'山田',LASTEDITEDAT:iso(now-6*day)}],
 };
+// 「今日」は日本時間の0時から。テストを0時過ぎに流しても期待値がずれないよう、現在時刻から数える。
+const jstMidnight = (() => { const p = Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date(now)).map(x=>[x.type,x.value])); return Date.UTC(+p.year,+p.month-1,+p.day) - 9*3600000; })();
+const expectedToday = [now-5*min, now-30*min, now-2*60*min].filter(t => t >= jstMidnight).length;
 const trash = [{id:'t1',section:'artist',name:'消したアーティスト',deletedAt:iso(now-30*min),deletedBy:'管理者',item:{row:{id:'gone'}}}];
 const fake = `(function(){
   const data=${JSON.stringify(data)}, trash=${JSON.stringify(trash)};
@@ -134,7 +137,7 @@ try {
       document.querySelector('#cms-recent-trash').click(); o.noTrash=${count};
       document.querySelector('#cms-recent-trash').click();
       o.sent=window.__gasLog.length; return o;})()`);
-    if (v.all!==6 || v.week!==5 || v.today!==3 || v.sato!==2 || v.none!==1 || v.event!==1 || v.noTrash!==5) throw new Error(JSON.stringify(v));
+    if (v.all!==6 || v.week!==5 || v.today!==expectedToday || v.sato!==2 || v.none!==1 || v.event!==1 || v.noTrash!==5) throw new Error(JSON.stringify(v));
     return v;
   });
   await step('「開く」でその記事の編集画面が開き、パネルは閉じる', async()=>{
