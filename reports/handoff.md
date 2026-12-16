@@ -20053,3 +20053,8 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 ### 次の担当への注意・判断待ち
 - 左メニューの高さは 1440×1000 でほぼ上限。ボタンを足すときは横並びかメニュー内の整理が必要（`check_cms_labels` が止める）。
 - 残りの改善候補: ごみ箱で本来の削除日を出す（GAS 変更）。
+
+### 2026-12-16 追記: EN ページの可視日本語（データ修正）
+- 本エントリの push で preflight「EN画面の可視日本語」が失敗（artists/rrose・so の EN ページに「…Shibuya Hikarie Hall ほか」）。原因は EDITIONS `mutek-2019` の LOCATION（英語用の列）に「ほか」が入っていたこと（同日 20:27 頃追加の MUTEK 過去回データ。CMS の変更とは無関係）。
+- ユーザー許可（「直して良い」）を得て、Google Sheets で EDITIONS!F324 の1マスだけを「LINE CUBE SHIBUYA / Shibuya Stream Hall / Shibuya Hikarie Hall and more」に変更（前後の行・他列は不変を読み直しで確認、LOCATION_JA は「ほか」のまま）。Publish pipeline 成功、`LP/en/artists/rrose.html` で「ほか」0件・「and more」1件。
+- 未確認の類似パターン: 他の EDITIONS の LOCATION に日本語が混ざっていないかの全件点検は未実施（今回の検査で検出されたのは1件のみ）。
