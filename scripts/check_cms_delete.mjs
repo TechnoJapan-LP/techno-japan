@@ -34,12 +34,15 @@ const results=[];const check=(n,ok,d)=>results.push([n,ok,d]);
 {
  const c=context();c.__T.editionSheetLoaded=true;c.__T.listCache.festival=[{_row:5,id:'yagura'}];c.__T.editionSheetRows=[{_row:20,FESTIVAL_ID:'yagura',EDITION_ID:'yagura-2026'},{_row:22,FESTIVAL_ID:'yagura',EDITION_ID:'yagura-2027'}];c.__T.lineupSheetRows=[{_row:30,EDITION_ID:'yagura-2026'},{_row:28,EDITION_ID:'yagura-2026'},{_row:31,EDITION_ID:'yagura-2027'}];c.confirmDelete('festival',5,'YAGURA');await c.elements.get('confirmOk').onclick();
  const expected=[['LINEUPS',31],['LINEUPS',30],['LINEUPS',28],['EDITIONS',22],['EDITIONS',20],['FESTIVALS',5]];
- check('削除順はLINEUPS→EDITIONS→FESTIVALS、各シート降順',JSON.stringify(c.calls.map(x=>[x.sheet,x.row]))===JSON.stringify(expected),JSON.stringify(c.calls));
+ const deletes=c.calls.filter(x=>x.action==='delete_row');
+ const trashAdds=c.calls.filter(x=>x.action==='cms_trash_add');
+ check('削除順はLINEUPS→EDITIONS→FESTIVALS、各シート降順',JSON.stringify(deletes.map(x=>[x.sheet,x.row]))===JSON.stringify(expected),JSON.stringify(c.calls));
+ check('削除後にごみ箱追加を1回だけ送る',trashAdds.length===1&&c.calls.indexOf(trashAdds[0])>c.calls.lastIndexOf(deletes[deletes.length-1]),JSON.stringify(c.calls));
 }
 {
- const c=context();c.__T.editionSheetLoaded=true;c.__T.listCache.festival=[{_row:5,id:'yagura'}];c.__T.editionSheetRows=[{_row:20,FESTIVAL_ID:'yagura',EDITION_ID:'yagura-2026'}];c.__T.lineupSheetRows=[{_row:30,EDITION_ID:'yagura-2026'},{_row:28,EDITION_ID:'yagura-2026'}];let n=0;c.gasPostJson_=async body=>{n++;if(n===2)return{status:'error',message:'停止'};c.calls.push(body);return{status:'ok'}};c.confirmDelete('festival',5,'YAGURA');await c.elements.get('confirmOk').onclick();check('途中失敗後は次のdelete_rowを呼ばない',c.calls.length===1&&c.calls[0].sheet==='LINEUPS',JSON.stringify(c.calls));
+ const c=context();c.__T.editionSheetLoaded=true;c.__T.listCache.festival=[{_row:5,id:'yagura'}];c.__T.editionSheetRows=[{_row:20,FESTIVAL_ID:'yagura',EDITION_ID:'yagura-2026'}];c.__T.lineupSheetRows=[{_row:30,EDITION_ID:'yagura-2026'},{_row:28,EDITION_ID:'yagura-2026'}];let n=0;c.gasPostJson_=async body=>{n++;if(n===2)return{status:'error',message:'停止'};c.calls.push(body);return{status:'ok'}};c.confirmDelete('festival',5,'YAGURA');await c.elements.get('confirmOk').onclick();const deletes=c.calls.filter(x=>x.action==='delete_row');check('途中失敗後は次のdelete_rowを呼ばない',deletes.length===1&&deletes[0].sheet==='LINEUPS',JSON.stringify(c.calls));
 }
 {
- const c=context();c.__T.editionSheetLoaded=true;c.__T.listCache.festival=[{_row:5,id:'empty'}];c.__T.editionSheetRows=[];c.__T.lineupSheetRows=[];c.confirmDelete('festival',5,'EMPTY');await c.elements.get('confirmOk').onclick();check('関連0件は親1回だけ削除する',c.calls.length===1&&c.calls[0].sheet==='FESTIVALS',JSON.stringify(c.calls));
+ const c=context();c.__T.editionSheetLoaded=true;c.__T.listCache.festival=[{_row:5,id:'empty'}];c.__T.editionSheetRows=[];c.__T.lineupSheetRows=[];c.confirmDelete('festival',5,'EMPTY');await c.elements.get('confirmOk').onclick();const deletes=c.calls.filter(x=>x.action==='delete_row');check('関連0件は親1回だけ削除する',deletes.length===1&&deletes[0].sheet==='FESTIVALS',JSON.stringify(c.calls));
 }
 let failed=0;for(const[r,ok,d]of results){if(!ok)failed++;console.log(r+'  '+(ok?'✅':'❌')+'  '+d)}if(failed)process.exitCode=1;

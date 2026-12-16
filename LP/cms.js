@@ -327,7 +327,6 @@ function applyCmsRoleUi_(){
     const parent=el.parentElement;
     if(parent?.parentElement?.classList.contains('sidebar') && parent.children.length===1 && parent.children[0]===el) parent.hidden=!admin;
   });
-  if(admin && AUTH_TOKEN) scheduleTrashSync_();
   return admin;
 }
 function initCmsMembers_(){
