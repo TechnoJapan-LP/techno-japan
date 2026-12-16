@@ -2779,7 +2779,7 @@ const FESTIVALS = [
     id: "festival-de-frue",
     type: "festival",
     name: "FESTIVAL de FRUE",
-    date: "2026-10-31/2026-11-01",
+    date: "2027-11-13/2027-11-14",
     location: "TSUMAGOI RESORT SAINO SATO",
     location_ja: "つま恋リゾート 彩の郷",
     city: "Shizuoka",
@@ -2794,7 +2794,6 @@ const FESTIVALS = [
     url: "https://frue.jp/",
     ticketUrl: "https://shop.frue.jp/",
     instagram: "https://www.instagram.com/frue_presents/",
-    lineup: ["Acid Pauli", "Alabaster DePlume", "Juana Molina", "Kiko Dinucci", "Kuo from Sunset Rollercoaster", "Sylvan Esso", "The Master Musicians of Joujouka"],
     editions: [
       { year: 2026, editionKey: "2026", date: "2026-10-31/2026-11-01", lineup: ["Acid Pauli", "Alabaster DePlume", "Juana Molina", "Kiko Dinucci", "Kuo from Sunset Rollercoaster", "Sylvan Esso", "The Master Musicians of Joujouka"] },
     ],
@@ -3434,7 +3433,7 @@ const FESTIVALS = [
     id: "nu-festival",
     type: "festival",
     name: "NU FESTIVAL",
-    date: "2026-06-26/2026-06-28",
+    date: "2027-03-12/2027-03-14",
     location: "Takanawa Gateway City",
     location_ja: "高輪ゲートウェイシティ",
     city: "Tokyo",
@@ -3451,7 +3450,6 @@ const FESTIVALS = [
     url: "https://nufestival.jp/",
     ticketUrl: "https://nufestival.jp/tickets/",
     instagram: "https://www.instagram.com/nu_fes_tokyo/",
-    lineup: ["Shinichi Osawa", "Shingo Nakamura", "Sputniko!", "Meitei", "Nick Luscombe", "100LDK", "Actress", "akie", "Albert.DATA", "Andrea Faroppa", "Broth Works", "Cal Lyall", "akey", "Chloé Juliette", "Chris SSG", "COLA REN", "comboy", "DAITO MANABE", "DJ EMMA", "DJ Emerald", "dj-krush", "FULLHOUSE", "Grandbrothers", "Haruka Hirata", "Ikebana Whispering", "Imai Kazuo", "Ito Atsuhiro", "Ito Keiji", "Keigo Tatsumi", "KO KIMURA", "kotsu", "Kyomi", "Masaaki Hara", "MEITEI", "Menden-no-Meiban-Kaiho-Domei", "Minsan-no-Kimochi", "MISOLA", "Muddersten", "Namaiki", "Nao Tokui", "Nari", "Nathan Fake", "Neutone", "Nick Luscombe", "onnacodomo", "Paracollider", "Ponpoko-Yama", "Portrait XO", "RHYME", "Ryogo", "SAKURA", "SAMO", "Sapphire Slows", "SATOSHI OTSUKI", "Shhhhh", "Shinichi Osawa", "Shingo Nakamura", "Shöka", "Suzanne Ciani", "TAKENOKO", "Technique & Picnic", "TONTON", "Two Shell", "William Basinski", "Yagi Michiyo"],
   },
   {
     id: "samsara",
@@ -3529,7 +3527,7 @@ const FESTIVALS = [
     id: "festival-fruezinho",
     type: "festival",
     name: "FESTIVAL FRUEZINHO",
-    date: "2026-06-13",
+    date: "2027-06-12",
     location: "Tachikawa Stage Garden",
     location_ja: "立川ステージガーデン",
     name_ja: "フルージーニョ",
@@ -3546,7 +3544,6 @@ const FESTIVALS = [
     url: "https://fruezinho.com/",
     ticketUrl: "https://shop.frue.jp/collections/festival-fruezinho-2026",
     instagram: "https://www.instagram.com/frue_presents/",
-    lineup: ["Arsenal Mikebe", "GEZAN ft. Arsenal Mikebe", "Marc Ribot Y Los Cubanos Postizos", "PANDIT PRAN NATH 30th Urs Celebration with SARA / YUMIKO OHNO and TERRY RILEY", "Sam Gendel & Sam Wilkes", "井上園子 with 西内徹", "岡田拓郎"],
     editions: [
       { year: 2026, editionKey: "2026", date: "2026-06-13", lineup: ["Arsenal Mikebe", "GEZAN ft. Arsenal Mikebe", "Marc Ribot Y Los Cubanos Postizos", "PANDIT PRAN NATH 30th Urs Celebration with SARA / YUMIKO OHNO and TERRY RILEY", "Sam Gendel & Sam Wilkes", "井上園子 with 西内徹", "岡田拓郎"] },
       { year: 2025, editionKey: "2025", date: "2025-06-14/2025-06-14", lineup: ["Medeski & Martin", "Tortoise", "Eiko Ishibashi", "Mônica Salmaso & André Mehmari", "Fabiano do Nascimento"] },
@@ -3665,7 +3662,7 @@ const FESTIVALS = [
     id: "matricaria",
     type: "festival",
     name: "MATRICARIA",
-    date: "2026-05-29/2026-05-31",
+    date: "2027-05-28/2027-05-30",
     location: "Naeba Greenland",
     location_ja: "苗場グリーンランド",
     city: "Niigata",
@@ -3682,7 +3679,6 @@ const FESTIVALS = [
     url: "https://matricaria.page/",
     ticketUrl: "https://matricaria.zaiko.io/e/matricaria26",
     instagram: "https://www.instagram.com/matricaria_festival/",
-    lineup: ["Prins Thomas", "Eric Cloutier", "Pianeti Sintetici", "Adhémar", "Akie", "Allen Mock", "Caimann", "DJ Yazi", "FUJI", "Ground", "Iron", "Joma", "Noritake", "Ojisan", "RAMI", "Suguru Mochizuki", "SUNGA", "YUKIMASA", "gonno", "doltz", "Tonbo"],
     editions: [
       { year: 2026, editionKey: "2026", date: "2026-05-29/2026-05-31", lineup: ["Prins Thomas", "Eric Cloutier", "Pianeti Sintetici", "Adhémar", "Akie", "Allen Mock", "Caimann", "DJ Yazi", "Doltz.", "FUJI", "Ground", "Iron", "Joma", "Noritake", "Ojisan", "RAMI", "Suguru Mochizuki", "SUNGA", "Tonbo", "YUKIMASA", "gonno"] },
     ],
@@ -3691,7 +3687,7 @@ const FESTIVALS = [
     id: "paramount",
     type: "rave",
     name: "PARAMOUNT",
-    date: "2026-05-23/2026-05-24",
+    date: "2027-05-22/2027-05-23",
     location: "Gunma Cycle Sports Center",
     location_ja: "群馬サイクルスポーツセンター",
     city: "Gunma",
@@ -3708,7 +3704,6 @@ const FESTIVALS = [
     url: "https://paramount-jp.net/",
     ticketUrl: "https://l.instagram.com/",
     instagram: "https://www.instagram.com/paramount_openair/",
-    lineup: ["AMORAL", "oma totem", "SUNA", "Hidai", "Mimu", "NOCO", "Shuuma", "TAAAHHH", "Space Drum Meditation"],
   },
   {
     id: "mori-michi-ichiba",
@@ -7099,6 +7094,59 @@ const ARTICLES = [
     artistIds: ["feline"],
     readTime: 3,
     tags: ["osaka","tokyo","club","vent","circusosaka","house"],
+    status: "published",
+  },
+  {
+    id: "kyotophonie-2027-info",
+    title: "KYOTOPHONIE 2027 | Thomas Bangalterが、京都の寺とホールとクラブで「時間」をめぐる1か月を組む",
+    title_en: "KYOTOPHONIE 2027 | Thomas Bangalter curates a month on time across Kyoto's temples, halls and a club",
+    excerpt: "京都の音楽祭KYOTOPHONIEの2027年版に、Daft Punkの元メンバーThomas Bangalterが招かれた。会期は4月17日から5月16日。禅寺、国際会館、コンサートホール、CLUB METROを舞台に「時間」の三部作を組む。",
+    excerpt_en: "Kyoto music festival KYOTOPHONIE invites former Daft Punk member Thomas Bangalter to shape its 2027 programme. From 17 April to 16 May, a trilogy on time runs through a Zen temple, a conference hall, a concert hall and CLUB METRO.",
+    body: `<p>京都の音楽祭KYOTOPHONIEが、5回目となる2027年版のプログラムにThomas Bangalterを招いた。Daft Punkの元メンバーとして知られる彼が、日本とフランスの音楽家、美術家、技術者、職人とともに、分野をまたぐプログラムを京都で組む。会期は2027年4月17日（土）から5月16日（日）まで。</p><p><img src="https://lh3.googleusercontent.com/d/19ag0oSxvUUQv0Q7mPegGx3X_afe8GqWh=w2000" data-layout="contained"></p><h2>写真祭から始まった、京都の音楽祭</h2><p>KYOTOPHONIEは、京都の国際写真祭KYOTOGRAPHIEから派生するかたちで、2023年に始まった音楽祭。2027年も写真祭と同じ春に会期を重ね、オープニングのパーティーは両者の合同で開かれる。</p><p>2027年のプログラムは2026年12月9日、京都での記者会見で発表された。海外メディアの取材によれば、主催側とBangalterの話し合いは約3年前から続いており、Bangalterは前回のKYOTOGRAPHIEの期間中、京都で1か月を過ごしたという。</p><p><img src="https://lh3.googleusercontent.com/d/1ukjMSrtaP_mmL-3vYi4xY663BtDSneDI=w2000" data-layout="contained" class="" data-zoom="1" data-x="50" data-y="50" alt="KYOTOGRAPHIE" style="--crop-zoom: 1; --crop-x: 50%; --crop-y: 50%;"></p><h2>過去・現在・未来の三部作</h2><p>Bangalterのプログラムは「A Trilogy of Time」と題され、過去から未来へ時間を旅する三部作として組まれている。京都に残る自然と文化遺産、そして近代建築が、その舞台になる。</p><h3>YO-IN 8 | 余韻</h3><p>建仁寺の塔頭、両足院で会期中に開かれるサウンドインスタレーション。報道によれば、特注の木製ターンテーブル8台が、同期しないままレコードを同時に鳴らす。庭を望む部屋で、音の重なりが刻々と変わっていく。</p><p><img src="https://lh3.googleusercontent.com/d/15FKsrh4_napD_-AL0pZtVDO4NvHfUOww=w2000" data-layout="contained" class="" data-zoom="1" data-x="50" data-y="50" alt="YO-IN 8 | 余韻 at 両足院" style="--crop-zoom: 1; --crop-x: 50%; --crop-y: 50%;"></p><h3>PRESENT BREATH</h3><p>4月18日（日）、国立京都国際会館でのオーディオビジュアル公演。Bangalterがステージに上がり、タブラ奏者のU-zhaan、フルート奏者のJocelyn Mienniel、液体を使ったライブペインティングで知られる中山晃子、サウンドアーティストの古舘健と共演する。</p><p><img src="https://lh3.googleusercontent.com/d/1pJui1b0EJnsWFou4hx8zVCibu4bbnpX2=w2000" data-layout="contained" class="" data-zoom="1" data-x="50" data-y="50" alt="PRESENT BREATH at 国立京都国際会館" style="--crop-zoom: 1; --crop-x: 50%; --crop-y: 50%;"></p><h3>YO-HAKU 19 | 余白 十九</h3><p>会期中に開かれるもうひとつのサウンドインスタレーションで、会場は未発表。報道によれば、19台のターンテーブルが、繰り返さないステレオ録音を同期させずに流す。<span style="color: rgba(240, 237, 232, 0.85);">撮るより先に、その場で聴くことを求めるプログラムになる。</span></p><p><img src="https://lh3.googleusercontent.com/d/17rJGjIY_X_jnoCeYQgMsF-CJ4895LwxX=w2000" data-layout="contained" class="" data-zoom="1" data-x="50" data-y="50" alt="YO-HAKU 19 | 余白 十九" style="--crop-zoom: 1; --crop-x: 50%; --crop-y: 50%;"></p><h2>スマホをしまって聴く</h2><p>主催者は、Bangalterの公演とインスタレーションでスマートフォンの使用をほぼ禁止する方針を示している。空間そのものに向き合ってもらうための判断だという。撮るより先に、その場で聴くことを求めるプログラムになる。</p><p>記録より体験を優先するという考え方は、撮影を控えるルールを掲げてきた国内外のクラブの姿勢とも重なる。</p><h2>コンサートホールのMYTHOLOGIES</h2><p>5月1日（土）、京都コンサートホール 大ホールでは、Bangalterが作曲したオーケストラ作品「MYTHOLOGIES」が演奏される。振付家Angelin Preljocajのバレエのために書かれた約90分の作品で、Bangalterにとって初めての本格的なオーケストラ曲にあたる。指揮はYannick Paget、演奏はN'SO KYOTO。</p><p><img src="https://lh3.googleusercontent.com/d/1OyHZNa4wsmZGyn_ndni46WJHVnylMsZo=w2000" data-layout="contained" class="" data-zoom="1" data-x="50" data-y="50" alt="MYTHOLOGIES at 京都コンサートホール 大ホール" style="--crop-zoom: 1; --crop-x: 50%; --crop-y: 50%;"></p><h2>盆踊りとCLUB METROで幕を開ける</h2><p>初日の4月17日（土）には、2つのオープニングが用意されている。ひとつは、古い家電を楽器に変えるプロジェクトElectronicos Fantasticos!による盆踊り。会場は未発表で、誰でも参加できる公開イベントとして開かれる。</p><p><img src="https://lh3.googleusercontent.com/d/1Gayc-DCuNMz2K7HA3qYtpeIgNZ6nyXbF=w2000" data-layout="contained" class="" data-zoom="1" data-x="50" data-y="50" alt="Electronicos Fantasticos!" style="--crop-zoom: 1; --crop-x: 50%; --crop-y: 50%;"></p><p>夜は[[venue:club-metro]]で、KYOTOGRAPHIEと合同のキックオフパーティー。Ed Banger Recordsを率いるPedro WinterがDJで出演し、スペシャルゲストも加わる。寺とホールを巡るプログラムの入口に、京都のクラブが置かれている。</p><p><img src="https://lh3.googleusercontent.com/d/1CeVMJbI9ApnpUbmS7ek4wu_MvtW49_OP=w2000" data-layout="contained" class="" data-zoom="1" data-x="50" data-y="50" alt="KYOTOGRAPHIE&amp;KYOTOPHONIE 2027 キックオフパーティー" style="--crop-zoom: 1; --crop-x: 50%; --crop-y: 50%;"></p><h3>OUT OF HANDS</h3><p>特別公演として、4月29日（木・祝）にはロームシアター京都 ノースホールで「OUT OF HANDS」も上演される。作曲家・ピアニストの中野公揮と、人形浄瑠璃文楽の人形遣い、吉田簑紫郎による作品で、2023年にKYOTOPHONIEで初演されたプロダクションの新たな章となる。</p><p><img src="https://lh3.googleusercontent.com/d/1N1iXUItfdwU_oJtPWRISVy9TvqHJsaaP=w2000" data-layout="contained" class="" data-zoom="1" data-x="50" data-y="50" alt="OUT OF HANDS at ロームシアター京都 ノースホール" style="--crop-zoom: 1; --crop-x: 50%; --crop-y: 50%;"></p><h2>詳細は1月中旬に発表</h2><p>各公演の詳細は2027年1月中旬に発表される予定。チケットの情報も、公式サイトで順次案内される。春の京都で、寺の一室からクラブのフロアまでを1か月かけて行き来する音楽祭になる。</p><p><span style="color: rgba(240, 237, 232, 0.85);">[[event|KYOTOPHONIE|2027-04-17〜2027-05-16|Kyoto, 京都府|https://kyotophonie.jp/en/]]</span></p><h4>開催情報</h4><ul><li>名称: KYOTOPHONIE 2027</li><li>会期: 2027年4月17日（土）〜5月16日（日）</li><li>会場: 両足院、国立京都国際会館、京都コンサートホール、ロームシアター京都、CLUB METRO ほか（京都市内）</li><li>4月17日（土）: オープニング公演 Electronicos Fantasticos!（盆踊り、会場未発表）／キックオフパーティー Pedro Winter ほか（CLUB METRO）</li><li>4月17日〜5月16日: YO-IN 8（両足院）／YO-HAKU 19（会場未発表）</li><li>4月18日（日）: PRESENT BREATH（国立京都国際会館）</li><li>4月29日（木・祝）: OUT OF HANDS（ロームシアター京都 ノースホール）</li><li>5月1日（土）: MYTHOLOGIES（京都コンサートホール 大ホール）</li><li>チケット・詳細: <a href="https://kyotophonie.jp/en/" rel="noopener noreferrer" target="_blank">KYOTOPHONIE 公式サイト</a></li></ul><p><br></p>`,
+    body_en: `<p>Kyoto music festival KYOTOPHONIE has invited Thomas Bangalter to shape its fifth edition in 2027. Best known as one half of Daft Punk, he is building a cross-disciplinary programme in Kyoto with musicians, visual artists, technicians and artisans from Japan and France. It runs from Saturday 17 April to Sunday 16 May 2027.</p>
+<p>[[event|KYOTOPHONIE|2027-04-17〜2027-05-16|Kyoto, Japan|https://kyotophonie.jp/en/]]</p>
+<h2>A music festival grown from a photo festival</h2>
+<p>KYOTOPHONIE launched in 2023 as an offshoot of KYOTOGRAPHIE, the international photography festival held across Kyoto each spring. In 2027 the two again share the spring, and open together with a joint party.</p>
+<p>The 2027 edition was announced at a press conference in Kyoto on 9 December 2026. Bangalter told international press that conversations with the organisers began around three years ago, and that he spent a month in Kyoto during the last KYOTOGRAPHIE.</p>
+<h2>Past, present and future</h2>
+<p>Bangalter's programme is titled A Trilogy of Time, moving from the past into the future through the impermanence of the here and now. Kyoto's preserved nature, cultural heritage and modernist architecture provide the settings.</p>
+<h3>YO-IN 8</h3>
+<p>A sound installation at Ryosoku-in, a sub-temple of Kennin-ji, one of Kyoto's oldest Zen temples, open for the full run. According to reports, eight custom wooden turntables play records simultaneously and out of sync, in a room overlooking the temple garden.</p>
+<h3>PRESENT BREATH</h3>
+<p>On Sunday 18 April, Bangalter takes the stage at the Kyoto International Conference Center, the modernist hall by the lake at Takaragaike. He performs with tabla player U-zhaan, flautist Jocelyn Mienniel, live painter Akiko Nakayama, known for her work with liquids, and sound artist Ken Furudate.</p>
+<h3>YO-HAKU 19</h3>
+<p>A second installation, also running throughout the festival, in a venue yet to be announced. Reports describe 19 turntables playing non-repeating stereo recordings without synchronisation.</p>
+<p>[[pullquote|Listening in the room comes before recording it.]]</p>
+<h2>Phones away</h2>
+<p>Organisers say mobile phones will be largely prohibited during Bangalter's performances and installations, so visitors can engage with the spaces without distraction. Listening in the room comes before recording it.</p>
+<p>It is a principle many clubs in Japan and abroad already live by, with no-photo policies on the floor.</p>
+<h2>MYTHOLOGIES in the concert hall</h2>
+<p>On Saturday 1 May, Kyoto Concert Hall's Main Hall hosts MYTHOLOGIES, Bangalter's score for a ballet by choreographer Angelin Preljocaj. Around 90 minutes long, it is his first full orchestral work. Yannick Paget conducts N'SO KYOTO.</p>
+<h2>Bon odori and CLUB METRO</h2>
+<p>Opening day, Saturday 17 April, has two starts. Electronicos Fantasticos!, a Japanese project that turns old household appliances into instruments, leads a public bon odori, the circle dance of Japan's summer festivals. The location is still to be announced.</p>
+<p>At night, [[venue:club-metro]] hosts the joint KYOTOGRAPHIE and KYOTOPHONIE Kick-Off Party, with Ed Banger Records founder Pedro Winter on the decks and special guests. A long-running Kyoto club, it serves as the front door to a programme that otherwise moves through temples and halls.</p>
+<h3>OUT OF HANDS</h3>
+<p>As a special event on Thursday 29 April, Rohm Theatre Kyoto's North Hall stages OUT OF HANDS, a contemporary bunraku piece by composer and pianist Koki Nakano and puppeteer Minoshiro Yoshida. It continues a KYOTOPHONIE production first presented in 2023.</p>
+<h2>More in mid-January</h2>
+<p>Full programme details are due in mid-January 2027, with ticket information to follow on the official site. For a month in spring, the festival runs from a temple room to a club floor across the city.</p>
+<h4>Event information</h4>
+<ul>
+<li>Name: KYOTOPHONIE 2027</li>
+<li>Dates: Saturday 17 April to Sunday 16 May 2027</li>
+<li>Venues: Ryosoku-in, Kyoto International Conference Center, Kyoto Concert Hall, Rohm Theatre Kyoto, CLUB METRO and more, across Kyoto</li>
+<li>17 April: opening bon odori with Electronicos Fantasticos! (venue TBA) / Kick-Off Party with Pedro Winter and guests (CLUB METRO)</li>
+<li>17 April to 16 May: YO-IN 8 (Ryosoku-in) / YO-HAKU 19 (venue TBA)</li>
+<li>18 April: PRESENT BREATH (Kyoto International Conference Center)</li>
+<li>29 April: OUT OF HANDS (Rohm Theatre Kyoto North Hall)</li>
+<li>1 May: MYTHOLOGIES (Kyoto Concert Hall Main Hall)</li>
+<li>Tickets and details: <a href="https://kyotophonie.jp/en/" target="_blank" rel="noopener">KYOTOPHONIE official site</a></li>
+</ul>`,
+    category: "NEWS",
+    date: "2026-12-16",
+    author: "TECHNO JAPAN 編集部",
+    image: "images/articles/kyotophonie-2027-info.webp",
+    readTime: 3,
+    tags: ["kyoto","festival","kyotophonie"],
     status: "published",
   },
 ];
