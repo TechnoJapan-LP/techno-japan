@@ -181,6 +181,8 @@ run "GAS共有ごみ箱"                        node scripts/check_gas_trash.mjs
 run "CMSメンバーUI・ログインprobe"         node scripts/check_cms_members_browser.mjs
 run "CMS公開待ちの変更"                    node scripts/check_cms_pending_changes.mjs
 run "CMS公開待ちの変更（実ブラウザ）"         node scripts/check_cms_pending_changes_real.mjs
+run "CMS最近の変更"                          node scripts/check_cms_recent_changes.mjs
+run "CMS最近の変更の実ブラウザ操作"           node scripts/check_cms_recent_changes_real.mjs
 
 echo
 echo "▸ GAS"

@@ -10223,6 +10223,46 @@ function buildPendingChanges_(liveText,newText,sheets){
   return {changes,drafts:drafts.slice(0,10),names};
 }
 
+function buildRecentChanges_(sheets, trashItems, nowMs){
+  const map={ARTICLES:'article',FESTIVALS:'festival',ARTISTS:'artist',VENUES:'venue',EVENTS:'event'};
+  const cutoff=Number(nowMs)-30*24*60*60*1000, out=[];
+  Object.entries(map).forEach(([sheet,section])=>(Array.isArray(sheets?.[sheet])?sheets[sheet]:[]).forEach(row=>{
+    const rawAt=pendingRowValue_(row,'lastEditedAt'), atMs=new Date(rawAt).getTime();
+    if(!rawAt||!Number.isFinite(atMs)||atMs<cutoff||atMs>Number(nowMs))return;
+    const id=String(pendingRowValue_(row,'id')||'').trim();
+    const title=section==='article'?pendingRowValue_(row,'title'):pendingRowValue_(row,'name');
+    out.push({section,sheet,id,label:String(title||id),status:String(pendingRowValue_(row,'status')||''),by:String(pendingRowValue_(row,'lastEditedBy')||'').trim(),at:String(rawAt),atMs,kind:'change',row});
+  }));
+  (Array.isArray(trashItems)?trashItems:[]).forEach(item=>{
+    const rawAt=item?.deletedAt, atMs=new Date(rawAt).getTime();
+    if(!rawAt||!Number.isFinite(atMs)||atMs<cutoff||atMs>Number(nowMs))return;
+    const section=map[String(item?.sheet||'').toUpperCase()]||String(item?.section||''); if(!map[item?.section?.toUpperCase()]&&!['article','festival','artist','venue','event'].includes(section))return;
+    const row=item?.item?.row||item?.row||null, id=String(pendingRowValue_(row,'id')||item?.id||'').trim();
+    const label=item?.name||item?.title||pendingRowValue_(row,'title')||pendingRowValue_(row,'name')||id;
+    out.push({section,sheet:String(section).toUpperCase()+'S',id,label:String(label||id),status:'',by:String(item?.deletedBy||item?.by||'').trim(),at:String(rawAt),atMs,kind:'remove',row:null});
+  });
+  return out.sort((a,b)=>b.atMs-a.atMs).filter((x,i,a)=>a.findIndex(y=>y.kind===x.kind&&y.section===x.section&&y.id===x.id)===i).slice(0,200);
+}
+
+const RECENT_SECTION_LABELS_={article:'記事',festival:'フェス',artist:'アーティスト',venue:'会場',event:'イベント'};
+function recentRelative_(atMs,nowMs){const n=Math.max(0,Math.floor((nowMs-atMs)/60000));return n<60?n+'分前':n<1440?Math.floor(n/60)+'時間前':Math.floor(n/1440)+'日前';}
+function recentJstMidnight_(nowMs){const p=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date(nowMs));const v=Object.fromEntries(p.map(x=>[x.type,x.value]));return Date.UTC(+v.year,+v.month-1,+v.day)-9*60*60*1000;}
+function recentStatusLabel_(status,kind){if(kind==='remove')return '削除';return {published:'公開',draft:'下書き',scheduled:'予約'}[String(status||'').toLowerCase()]||String(status||'');}
+function renderRecentChanges_(items,admin,trashError){
+  const host=document.getElementById('cms-recent-content');if(!host)return;
+  const names=[...new Set(items.map(x=>x.by).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ja'));
+  host.innerHTML='<p class="cms-recent-note">各項目の最後の保存だけを表示します（同じ項目を何度か保存した場合は最新の1回）。書き手は記録がないため出ません。</p>'
+    +(trashError?'<p class="cms-recent-note">削除の記録は読み込めませんでした</p>':'')
+    +'<div class="cms-recent-filters"><label>期間 <select id="cms-recent-period"><option value="today">今日</option><option value="7" selected>7日</option><option value="30">30日</option></select></label><label>人 <select id="cms-recent-person"><option value="">すべて</option>'+names.map(n=>'<option value="'+esc(n)+'">'+esc(n)+'</option>').join('')+(items.some(x=>!x.by)?'<option value="__none">名前なし</option>':'')+'</select></label><label>区分 <select id="cms-recent-section"><option value="">すべて</option>'+Object.entries(RECENT_SECTION_LABELS_).map(([k,v])=>'<option value="'+k+'">'+esc(v)+'</option>').join('')+'</select></label>'
+    +(admin?'<label><input id="cms-recent-trash" type="checkbox" checked> 削除も表示</label>':'')+'</div><div id="cms-recent-results"></div>';
+  const render=()=>{const now=Date.now(),period=document.getElementById('cms-recent-period').value, since=period==='today'?recentJstMidnight_(now):now-(Number(period)||7)*86400000,person=document.getElementById('cms-recent-person').value,section=document.getElementById('cms-recent-section').value,showTrash=!admin||document.getElementById('cms-recent-trash').checked;const filtered=items.filter(x=>x.atMs>=since&&(!person||(person==='__none'?!x.by:x.by===person))&&(!section||x.section===section)&&(showTrash||x.kind!=='remove'));const result=document.getElementById('cms-recent-results');const count='<p class="cms-recent-count">'+filtered.length+'件（期間・条件に合うもの）</p>';if(!filtered.length){result.innerHTML=count+'<p class="cms-pending-empty">この条件の変更はありません</p>';return;}result.innerHTML=count+'<div class="cms-recent-table-wrap"><table class="cms-pending-table cms-recent-table"><thead><tr><th>日時</th><th>人</th><th>区分</th><th>名前</th><th>状態</th><th></th></tr></thead><tbody>'+filtered.map(x=>'<tr><td>'+esc(pendingDate_(x.at)||'—')+'<br><span class="cms-recent-count">'+esc(recentRelative_(x.atMs,now))+'</span></td><td>'+esc(x.by||'—')+'</td><td>'+esc(RECENT_SECTION_LABELS_[x.section]||x.section)+'</td><td>'+esc(x.label)+'</td><td class="'+(x.kind==='remove'?'cms-pending-kind-remove':'')+'">'+esc(recentStatusLabel_(x.status,x.kind))+'</td><td>'+(x.kind==='remove'?'<button class="btn btn-sm" data-recent-trash>ごみ箱で見る</button>':'<button class="btn btn-sm btn-blue" data-recent-open="'+esc(x.section)+'" data-recent-id="'+esc(x.id)+'">開く</button>')+'</td></tr>').join('')+'</tbody></table></div>';result.querySelectorAll('[data-recent-trash]').forEach(b=>b.addEventListener('click',()=>{closeRecentChanges();openTrash();}));result.querySelectorAll('[data-recent-open]').forEach(b=>b.addEventListener('click',()=>openRecentRow_(b.dataset.recentOpen,b.dataset.recentId)));};
+  ['cms-recent-period','cms-recent-person','cms-recent-section','cms-recent-trash'].forEach(id=>document.getElementById(id)?.addEventListener('change',render));render();
+}
+function openRecentRow_(section,id){closeRecentChanges();const btn=[...document.querySelectorAll('.sidebar nav button')].find(b=>String(b.getAttribute('onclick')||'').includes("switchSection('"+section+"'"));if(btn)btn.click();loadList(section,{force:true,silent:true});const end=Date.now()+10000;(function poll(){const row=(listCache[section]||[]).find(r=>String(pendingRowValue_(r,'id')).trim().toLowerCase()===String(id).trim().toLowerCase());if(row){editRow(section,row._row);return;}if(Date.now()<end){setTimeout(poll,100);}else toast('見つかりませんでした（削除された可能性があります）','error');})();}
+let recentChangesCleanup_=null;
+function closeRecentChanges(){if(recentChangesCleanup_){recentChangesCleanup_();recentChangesCleanup_=null;}const p=document.getElementById('cms-recent-panel');if(p)p.hidden=true;}
+function viewRecentChanges(){const panel=document.getElementById('cms-recent-panel'),host=document.getElementById('cms-recent-content');if(!panel||!host)return;panel.hidden=false;host.innerHTML='<p class="cms-recent-note">読み込み中…</p>';const onKey=e=>{if(e.key==='Escape')closeRecentChanges();};document.addEventListener('keydown',onKey);recentChangesCleanup_=()=>document.removeEventListener('keydown',onKey);(async()=>{try{const sheets=await fetchAllSheets(['ARTICLES','FESTIVALS','ARTISTS','VENUES','EVENTS'],{fresh:true,perSheet:true});let trash=[],trashError=false;if(cmsIsAdmin_()){try{trash=await loadTrash_();}catch(e){trashError=true;}}renderRecentChanges_(buildRecentChanges_(sheets,trash,Date.now()),cmsIsAdmin_(),trashError);}catch(e){host.innerHTML='<p class="cms-recent-error">'+esc(e.message||'最近の変更を読み込めませんでした')+'</p>';}})();}
+
 function pendingKindLabel_(kind){return {add:'追加',change:'変更',remove:'削除'}[kind]||kind;}
 function renderPendingChanges_(pending,content,canPublish,live){
   const host=document.getElementById('cms-pending-content'),actions=document.getElementById('cms-pending-actions'); if(!host||!actions)return;

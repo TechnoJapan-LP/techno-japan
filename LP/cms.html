@@ -48,7 +48,7 @@ if (window.self === window.top) {
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@200;300;400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/vendor/leaflet-1.9.4/leaflet.css?v=2">
 <script src="/vendor/leaflet-1.9.4/leaflet.js?v=2"></script>
-<link rel="stylesheet" href="cms.css?v=81">
+<link rel="stylesheet" href="cms.css?v=82">
 <link rel="stylesheet" href="/vendor/quill-1.3.7/quill.snow.css?v=1">
 <script src="/vendor/quill-1.3.7/quill.min.js?v=2"></script>
 <style>
@@ -81,6 +81,12 @@ if (window.self === window.top) {
     <div class="cms-pending-actions" id="cms-pending-actions"></div>
   </div>
 </div>
+<div id="cms-recent-panel" class="cms-members-overlay" hidden>
+  <div class="cms-members-card cms-pending-card cms-recent-card">
+    <div class="cms-members-heading"><h2>🕘 最近の変更</h2><button type="button" class="cms-members-close" onclick="closeRecentChanges()">×</button></div>
+    <div id="cms-recent-content"></div>
+  </div>
+</div>
 
 <!-- LIVE PREVIEW OVERLAY -->
 <div class="preview-overlay" id="preview-overlay">
@@ -109,6 +115,7 @@ if (window.self === window.top) {
   <div style="padding:12px;display:flex;flex-direction:column;gap:6px">
     <button id="btn-publish-now" class="btn btn-sm btn-accent" style="width:100%;font-size:.7rem" onclick="publishDataJs()">🚀 <span class="lbl-ja">サイトに公開</span><span class="lbl-en">Publish now</span></button>
     <button id="btn-pending-view" class="btn btn-sm" style="width:100%;font-size:.7rem" onclick="viewPendingChanges()">📋 <span class="lbl-ja">公開待ちを見る</span><span class="lbl-en">Pending changes</span></button>
+    <button id="btn-recent-changes" class="btn btn-sm" style="width:100%;font-size:.7rem" onclick="viewRecentChanges()">🕘 <span class="lbl-ja">最近の変更</span><span class="lbl-en">Recent changes</span></button>
     <button id="btn-export-data" class="btn btn-sm" style="width:100%;font-size:.7rem" onclick="exportDataJs()">⬇ <span class="lbl-ja">data.js を書き出す</span><span class="lbl-en">Export</span></button>
   </div>
   <div style="padding:0 12px 8px"><button class="btn btn-sm" style="width:100%;font-size:.7rem" onclick="openImageLibrary()">🖼 <span class="lbl-ja">画像一覧</span><span class="lbl-en">Images</span></button></div>
@@ -742,6 +749,6 @@ if (window.self === window.top) {
 </div>
 
 <script type="module" src="article-shortcodes.js?v=12"></script>
-<script src="cms.js?v=281" defer></script>
+<script src="cms.js?v=282" defer></script>
 </body>
 </html>
