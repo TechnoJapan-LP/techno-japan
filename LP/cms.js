@@ -2084,9 +2084,9 @@ function setArticleImageToolsEnabled(enabled){
   const pair = document.getElementById('ar-image-pair');
   const pairId = articleSelectedImage?.dataset.pairId;
   const pairSize = articleSelectedImage?.dataset.pairSize;
-  if (pair) pair.textContent = pairId ? 'セットを解除' : '2枚セット（50:50）';
+  if (pair) pair.textContent = pairId ? 'セットを解除' : '2枚セット';
   const trio = document.getElementById('ar-image-trio');
-  if (trio) trio.textContent = pairId ? 'セットを解除' : '3枚セット（3列）';
+  if (trio) trio.textContent = pairId ? 'セットを解除' : '3枚セット';
 }
 
 function articleImageBlock(img, root = articleQuill?.root){
@@ -3834,7 +3834,7 @@ const ARTICLE_BODY_HELP = [
     { name: '画像を入れる', how: 'ツールバーの画像ボタン、またはドラッグ＆ドロップ／ペースト', note: '入れた瞬間に端末側で webp に変換・縮小される（原寸のまま上がることはない）', action: null },
     { name: '幅を選ぶ', how: '画像をクリック → 「レイアウト」: 中央・標準 / 左寄せ（2/3）/ 右寄せ（2/3）/ 全幅 / 小さめ', note: '「全幅」は画面の左端からサイドメニューの手前まで広がる（スマホは画面いっぱい）。横長の写真向け。縦長の写真は画面を埋めるほど大きくなる', action: null },
     { name: '切り抜く', how: '「トリミング」: なし / 16:10 / 4:3 / 1:1 ＋ 拡大率・位置（横・縦）', note: '人物の顔が切れるときは位置を動かす', action: null },
-    { name: '2枚並べる', how: '画像を選んで「2枚セット（50:50）」', note: '隣の画像と横並びになる', action: null },
+    { name: '2枚並べる', how: '画像を選んで「2枚セット」', note: '隣の画像と横並びになる', action: null },
     { name: 'alt（説明文）', how: '英語版は「✨ 英語altを一括生成」', note: '日本語の alt は画像ごとに入力', action: null },
     { name: '公開時に自動で', how: '画面幅ごとの派生画像（srcset）、幅・高さの属性（表示のガタつき防止）、遅延読み込み、スクロールで現れる演出、FIG.01 のような図版番号', note: '', action: null }
   ]},

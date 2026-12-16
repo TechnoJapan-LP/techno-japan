@@ -377,7 +377,8 @@ label .req-star{color:var(--accent);margin-left:4px}
 }
 .article-image-layout-tools select:disabled,.article-image-layout-tools button:disabled{opacity:.45;cursor:not-allowed}
 .article-crop-control{display:inline-flex;align-items:center;gap:4px;color:var(--text3);white-space:nowrap}
-.article-crop-control input[type=range]{width:76px;accent-color:var(--accent)}
+.article-crop-control input[type=range]{width:110px;min-width:70px;flex:1 1 90px;accent-color:var(--accent)}
+.article-image-tools-break{flex-basis:100%;height:0}
 .ql-editor img.tj-image-selected{outline:2px solid var(--accent);outline-offset:4px}
 .ql-editor img[data-crop="16:10"]{aspect-ratio:16/10;height:auto;object-fit:cover;border:1px dashed var(--yellow)}
 .ql-editor img[data-crop="4:3"]{aspect-ratio:4/3;height:auto;object-fit:cover;border:1px dashed var(--yellow)}

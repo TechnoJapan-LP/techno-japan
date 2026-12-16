@@ -48,7 +48,7 @@ if (window.self === window.top) {
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@200;300;400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/vendor/leaflet-1.9.4/leaflet.css?v=2">
 <script src="/vendor/leaflet-1.9.4/leaflet.js?v=2"></script>
-<link rel="stylesheet" href="cms.css?v=85">
+<link rel="stylesheet" href="cms.css?v=86">
 <link rel="stylesheet" href="/vendor/quill-1.3.7/quill.snow.css?v=1">
 <script src="/vendor/quill-1.3.7/quill.min.js?v=2"></script>
 <style>
@@ -634,16 +634,16 @@ if (window.self === window.top) {
             <option value="">自動（おまかせ配置）</option><option value="contained">中央・標準</option><option value="left">左寄せ（文字回り込み）</option>
             <option value="right">右寄せ（文字回り込み）</option><option value="full">全幅（横長の写真向け）</option><option value="compact">小さめ</option>
           </select>
-          <span class="label-hint">自動は本番で全幅・右・左・小さめが順に入れ替わります。固定したいときは中央・標準などを選んでください</span>
           <select id="ar-image-crop" aria-label="画像のトリミング比率" disabled>
             <option value="none">トリミングなし</option><option value="16:10">トリミング 16:10</option>
             <option value="4:3">トリミング 4:3</option><option value="1:1">トリミング 1:1</option>
           </select>
+          <span class="article-image-tools-break" aria-hidden="true"></span>
           <label class="article-crop-control">拡大 <input id="ar-image-zoom" type="range" min="1" max="2" step="0.05" value="1" disabled></label>
           <label class="article-crop-control">左右 <input id="ar-image-x" type="range" min="0" max="100" step="1" value="50" disabled></label>
           <label class="article-crop-control">上下 <input id="ar-image-y" type="range" min="0" max="100" step="1" value="50" disabled></label>
-          <button type="button" class="btn btn-sm" id="ar-image-pair" disabled>2枚セット（50:50）</button>
-          <button type="button" class="btn btn-sm" id="ar-image-trio" disabled>3枚セット（3列）</button>
+          <button type="button" class="btn btn-sm" id="ar-image-pair" disabled>2枚セット</button>
+          <button type="button" class="btn btn-sm" id="ar-image-trio" disabled>3枚セット</button>
           <button type="button" class="btn btn-sm" id="ar-image-layout-apply" disabled>画像に適用</button>
           <!-- 画像の説明文（alt）。2026-08-15 追加。
 
@@ -661,9 +661,6 @@ if (window.self === window.top) {
                    aria-label="画像の説明文（alt）"
                    style="flex:1;min-width:0">
           </label>
-          <span class="label-hint" id="ar-image-alt-hint" style="flex:1 1 100%;margin-top:-2px">
-            目の見えない方の読み上げと、画像検索・AI検索に使われます。装飾だけの画像は空のままで構いません
-          </span>
         </div>
           <textarea id="ar-body-source" placeholder="<p>HTMLを直接編集できます</p>"></textarea>
           <div class="ar-word-count" id="ar-word-count">— 0 chars · 0 min read</div>
@@ -752,6 +749,6 @@ if (window.self === window.top) {
 
 <script type="module" src="article-shortcodes.js?v=12"></script>
 <script src="/festival-programs.js?v=1"></script>
-<script src="cms.js?v=285" defer></script>
+<script src="cms.js?v=286" defer></script>
 </body>
 </html>

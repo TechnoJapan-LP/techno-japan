@@ -216,6 +216,7 @@ else
   run "CMS フォームの重なり"            node scripts/check_cms_layout.mjs
   run "CMS 集中モード"                  node scripts/check_cms_focus_mode.mjs
   run "CMS 記事画像レイアウト"           node scripts/check_cms_image_layouts.mjs
+  run "CMS本文画像の設定パネル（簡潔表示）" node scripts/check_cms_image_tools_compact.mjs
   run "VENUES 種別フィルタ"              node scripts/check_venue_type_filters.mjs
 run "VENUES 詳細ページ"                 node scripts/check_venue_details.mjs
 run "アーティストのBOOKING欄"             node scripts/check_artist_booking.mjs
