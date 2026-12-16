@@ -1343,7 +1343,7 @@ function renderFestivalTemplatePreview_(){
     else if(spans[1]) spans[1].textContent=factValues[i]||'—';
     if(i===1){ const map=spans[2]; if(map?.tagName==='A'){ map.href=cmsSafeUrl(mapUrl); map.hidden=!mapUrl; } }
   });
-  const actions=page.querySelector('.festival-actions .festival-action-buttons'); if(actions) actions.innerHTML=[detailPreviewSafeLink_(detailPreviewValue_('f-url'),'Official site','btn festival-official-link'),detailPreviewSafeLink_(current?current.ticketUrl:detailPreviewValue_('f-ticketUrl'),'Tickets','btn2 festival-ticket-link').replace(' ↗</a>','</a>'),`<button class="btn2 festival-save" type="button" data-festival-save="${esc(detailPreviewValue_('f-id'))}" aria-pressed="false">Save</button>`,detailPreviewSafeLink_(detailPreviewValue_('f-instagram'),'Instagram','btn2 festival-social-link','Instagram').replace(' ↗</a>','</a>')].filter(Boolean).join('');
+  const actions=page.querySelector('.festival-actions .festival-action-buttons'); if(actions) actions.innerHTML=[detailPreviewSafeLink_(detailPreviewValue_('f-url'),'Official site','btn festival-official-link'),detailPreviewSafeLink_(current?current.ticketUrl:detailPreviewValue_('f-ticketUrl'),'Tickets','btn2 festival-ticket-link').replace(' ↗</a>','</a>'),`<button class="btn2 festival-save" type="button" data-festival-save="${esc(detailPreviewValue_('f-id'))}" aria-pressed="false">保存</button>`,detailPreviewSafeLink_(detailPreviewValue_('f-instagram'),'Instagram','btn2 festival-social-link','Instagram').replace(' ↗</a>','</a>')].filter(Boolean).join('');
   const overview=page.querySelector('.festival-overview-copy');
   if(overview){ overview.innerHTML=detailPreviewBilingualBody_(detailPreviewValue_('f-desc'),detailPreviewValue_('f-descEn'),'festival-description-inline')+(flyer?`<div class="festival-flyer-wrap"><div class="detail-flyer-col"><div class="mono red festival-overview-label">Flyer</div><div class="detail-flyer-image"><img src="${esc(flyer)}" alt="${esc(name)}${flyerPick.edition?` ${esc(editionLabel(flyerPick.edition))}`:''} Flyer" loading="lazy"></div></div></div>`:''); }
   doc.querySelectorAll('.festival-preview-template-note').forEach(el=>el.remove());
@@ -2623,11 +2623,11 @@ function uploadArticleImageFile(file){
   const origMB = (file.size/1024/1024).toFixed(1);
   window.articleImageUploading = true;
   window.articleImageUploadStartedAt = Date.now();
-  toast('Compressing... ('+origMB+'MB)', 'info');
+  toast('圧縮中… ('+origMB+'MB)', 'info');
   compressImage(file).then(({ dataUrl, blob, width, height, mimeType, ext }) => {
     const compMB = (blob.size/1024/1024).toFixed(2);
     const fmtLabel = mimeType === 'image/webp' ? 'WebP' : 'JPEG';
-    toast('Uploading... '+compMB+'MB ('+fmtLabel+')', 'info');
+    toast('アップロード中… '+compMB+'MB ('+fmtLabel+')', 'info');
     const filename = id + '-' + Date.now() + '.' + ext;
     const body = {
       action: 'upload_image', type: 'article-body',
@@ -2637,16 +2637,16 @@ function uploadArticleImageFile(file){
       .then(r => r.json())
       .then(d => {
         if (d.status === 'ok' || d.success) {
-          toast('挿入しました ('+width+'×'+height+'). 忘れずに「Save Changes」を', 'success');
+          toast('挿入しました ('+width+'×'+height+'). 忘れずに「変更を保存」を', 'success');
           const url = d.driveUrl || d.imagePath || ('images/articles/' + filename);
           insertImageAtCursor(url);
         } else {
-          toast(d.message || 'Upload failed', 'error');
+          toast(d.message || 'アップロードに失敗しました', 'error');
         }
       });
   }).catch(e => {
     console.error('Image upload error:', e);
-    toast('Image error: ' + e.message, 'error');
+    toast('画像の処理に失敗しました：' + e.message, 'error');
   }).finally(() => { window.articleImageUploading = false; });
 }
 
@@ -4486,8 +4486,8 @@ function syncArtistImagePos(){ syncImagePos('a'); }
    ============================================================== */
 function geocode(prefix) {
   const addr = document.getElementById(prefix+'-address').value.trim();
-  if (!addr) return toast('Address is empty','error');
-  toast('Geocoding...','info');
+  if (!addr) return toast('住所を入力してください','error');
+  toast('位置情報を検索中…','info');
   // OpenStreetMap Nominatim（APIキー不要・無料）。1秒1リクエストのポリシーに注意。
   fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&q='+encodeURIComponent(addr))
     .then(r=>r.json()).then(d=>{
@@ -4495,9 +4495,9 @@ function geocode(prefix) {
         document.getElementById(prefix+'-lat').value=parseFloat(d[0].lat).toFixed(4);
         document.getElementById(prefix+'-lng').value=parseFloat(d[0].lon).toFixed(4);
         updateLocationMap(prefix);
-        toast('Coordinates set','success');
-      } else toast('Geocoding failed: 該当なし','error');
-    }).catch(()=>toast('Geocoding error','error'));
+        toast('座標を設定しました','success');
+      } else toast('位置情報の検索に失敗しました：該当なし','error');
+    }).catch(()=>toast('位置情報の検索に失敗しました','error'));
 }
 
 /* LOCATION（施設名）から住所 + 緯度経度をまとめて取得する。
@@ -4611,11 +4611,11 @@ function geocodeFromLocation(prefix) {
       // Nominatim では最終的に当たらなかったが、AI住所は入れておく（座標は手動 Geocode 可）
       if (!addrEl.value.trim() && resolved.address) {
         addrEl.value = resolved.address;
-        toast('住所を推定しました。ADDRESS横の Geocode で座標を取得してください','info');
+    toast('住所を推定しました。ADDRESS横の「住所から座標」で座標を取得してください','info');
         return;
       }
     }
-    toast('施設名から見つかりませんでした。ADDRESSに住所を入れて Geocode を試してください','error');
+    toast('施設名から見つかりませんでした。ADDRESSに住所を入れて「住所から座標」を試してください','error');
   })();
 }
 
@@ -4752,7 +4752,7 @@ async function registerLineupArtist(prefix, tag){
   const name = String(tag).startsWith('?') ? String(tag).slice(1) : String(tag);
   const id = artistIdFromName(name);
   if(!id){
-    return toast('「'+name+'」から ID を作れません。Artists から手動で追加してください','error');
+    return toast('「'+name+'」から ID を作れません。アーティスト一覧から手動で追加してください','error');
   }
   if((ARTIST_DB||[]).some(a=>String(a.id)===id)){
     return toast('ID「'+id+'」は既にあります。候補から選ぶか、別の表記にしてください','error');
@@ -4761,7 +4761,7 @@ async function registerLineupArtist(prefix, tag){
   toast('登録中...','info');
   const r = await gasPostJson_({action:'add_artist', id, name});
   if(!(r && (r.status==='ok' || r.success))){
-    return toast('登録に失敗しました: '+((r&&r.message)||'unknown'),'error');
+    return toast('登録に失敗しました：'+((r&&r.message)||'不明'),'error');
   }
   ARTIST_DB.push({id,name});
   if(typeof ARTIST_LIST!=='undefined') ARTIST_LIST.push(id);
@@ -5081,16 +5081,16 @@ function uploadEditionFlyer(input,i){
   const file=input.files[0], ed=editions[i]; if(!file||!ed) return;
   const id=editionUploadId(ed); if(!id) return toast('開催年またはフェスIDを入力してください','error');
   const previewId='edition-flyer-preview-'+i, previewEl=document.getElementById(previewId);
-  toast('Compressing flyer...','info');
+  toast('フライヤーを圧縮中…','info');
   compressImage(file).then(({dataUrl,blob,width,height,mimeType,ext})=>{
     if(previewEl){previewEl.style.display='block';previewEl.innerHTML='<img src="'+dataUrl+'" alt="preview"><div class="preview-info">uploading...</div>';}
     return gasPostJson_({action:'upload_festival_image',imageData:dataUrl,mimeType,id,type:'festival-flyer',filename:id+'-flyer.'+ext}).then(d=>{
       if(d.status!=='ok'&&!d.success) throw new Error(d.message||'Upload failed');
       const path=d.imagePath||d.path||('images/festivals/'+id+'-flyer.'+ext);
       ed.flyer=path; rememberPendingImagePreview(path,blob); markFormDirty(); renderEditions();
-      toast('Flyer uploaded — Save Changesで保存してください','success');
+      toast('フライヤーをアップロードしました — 「変更を保存」で保存してください','success');
     });
-  }).catch(e=>{toast('Flyer upload error: '+e.message,'error');}).finally(()=>{try{input.value='';}catch(_){} });
+  }).catch(e=>{toast('フライヤーのアップロードに失敗しました：'+e.message,'error');}).finally(()=>{try{input.value='';}catch(_){} });
 }
 function uploadEditionFlyerFromUrl(i,button){
   const ed=editions[i], url=(document.getElementById('edition-flyer-url-'+i)?.value||'').trim();
@@ -5098,12 +5098,12 @@ function uploadEditionFlyerFromUrl(i,button){
   const id=editionUploadId(ed); if(!id) return toast('開催年またはフェスIDを入力してください','error');
   if(button) button.disabled=true;
   compressUrlAndUpload(url,'festival-flyer',id).then(r=>{
-    if(r){ed.flyer=r.path||('images/festivals/'+id+'-flyer.'+r.comp.ext);rememberPendingImagePreview(ed.flyer,r.comp.blob);markFormDirty();renderEditions();toast('Flyer uploaded — Save Changesで保存してください','success');return;}
+    if(r){ed.flyer=r.path||('images/festivals/'+id+'-flyer.'+r.comp.ext);rememberPendingImagePreview(ed.flyer,r.comp.blob);markFormDirty();renderEditions();toast('フライヤーをアップロードしました — 「変更を保存」で保存してください','success');return;}
     return gasPostJson_({action:'upload_from_url',imageUrl:url,type:'festival-flyer',id}).then(d=>{
       if(!d.success) throw new Error(d.error||'Upload failed');
-      ed.flyer=d.path||('images/festivals/'+id+'-flyer.jpg');markFormDirty();renderEditions();toast('Flyer uploaded — Save Changesで保存してください','success');
+      ed.flyer=d.path||('images/festivals/'+id+'-flyer.jpg');markFormDirty();renderEditions();toast('フライヤーをアップロードしました — 「変更を保存」で保存してください','success');
     });
-  }).catch(e=>toast('Flyer upload error: '+e.message,'error')).finally(()=>{if(button)button.disabled=false;});
+  }).catch(e=>toast('フライヤーのアップロードに失敗しました：'+e.message,'error')).finally(()=>{if(button)button.disabled=false;});
 }
 function renderEditions(){
   const host=document.getElementById('f-editions');
@@ -5437,7 +5437,7 @@ async function createNewsFlashDraft(){
     setVal('ar-status','draft');
     if (!g('ar-id')) setVal('ar-id',newsFlashSlug_(festival.id,kind,date));
     markFormDirty(); flushArticleEditorSync(); renderEnglishBodyAltEditor();
-    toast('速報の下書きをフォームへ入れました（STATUS は Draft）。確認してから手動で保存してください','success');
+    toast('速報の下書きをフォームへ入れました（ステータスは下書き）。確認してから手動で保存してください','success');
   } catch (error) { aiFail('速報下書きの生成', error.message || error); }
 }
 function newsFlashImagePath_(path){
@@ -5567,7 +5567,7 @@ async function useNewsFlashImage(){
   try {
     const blob=await new Promise((resolve,reject)=>canvas.toBlob(x=>x?resolve(x):reject(new Error('WebP変換に失敗しました')),'image/webp',.9));
     const file=new File([blob],'news-flash-'+Date.now()+'.webp',{type:'image/webp'});
-    if(error) error.textContent='TOP画像（Image Path）に設定しています。完了したら Save Changes →「画像を今すぐ同期」を押してください';
+    if(error) error.textContent='TOP画像（Image Path）に設定しています。完了したら「変更を保存」→「画像を今すぐ同期」を押してください';
     uploadImage({files:[file],value:''},'article','ar');
     document.getElementById('preview-ar-image')?.scrollIntoView({block:'center'});
   } catch(e) { if(error) error.textContent='画像を使えませんでした: '+e.message; }
@@ -5634,7 +5634,7 @@ function lineupKeepArtistId(matched, label, artist){
    ============================================================== */
 function fetchLineup(){
   const name=g('f-name'), url=g('f-url');
-  if(!name) return toast('Enter festival name first','error');
+  if(!name) return toast('先にフェス名を入れてください','error');
   const btn=document.getElementById('btn-fetch-lineup');
   btn.disabled=true; btn.innerHTML='Fetching<span class="spinner"></span>';
   const statusEl=document.getElementById('lineup-fetch-status');
@@ -5661,17 +5661,17 @@ function fetchLineup(){
         statusEl.style.display='block';
         statusEl.style.background='rgba(45,255,110,.1)';statusEl.style.borderLeft='3px solid var(--green)';statusEl.style.color='var(--green)';
         statusEl.textContent=d.artists.length+' artists fetched — '+matched+' matched, '+unmatched+' unregistered';
-        toast('Lineup fetched','success');
+        toast('出演者を取得しました','success');
       }else{
         statusEl.style.display='block';
         statusEl.style.background='rgba(255,45,45,.1)';statusEl.style.borderLeft='3px solid var(--accent)';statusEl.style.color='var(--accent)';
-        statusEl.textContent='No artists found'+(d.message?' — '+d.message:'');
-        toast('No lineup found','error');
+        statusEl.textContent='見つかりませんでした'+(d.message?' — '+d.message:'');
+        toast('出演者が見つかりませんでした','error');
       }
     })
     .catch(err=>{
       btn.disabled=false; btn.innerHTML=cmsButtonLabel_('ラインナップを取得','Fetch lineup (AI)');
-      toast('Fetch error: '+err.message,'error');
+      toast('取得に失敗しました：'+err.message,'error');
     });
 }
 
@@ -5685,9 +5685,9 @@ function toggleBulkLineup(){
 
 function processBulkLineup(){
   const text=document.getElementById('bulk-lineup-text').value;
-  if(!text.trim()) return toast('Enter artist names','error');
+  if(!text.trim()) return toast('出演者名を入力してください','error');
   const names=text.split(/[,\n]+/).map(s=>s.trim()).filter(Boolean);
-  toast('Processing '+names.length+' artists...','info');
+  toast(names.length+'組の出演者を処理中…','info');
   loadArtistDB().then(()=>{
     let matched=0, unmatched=0;
     names.forEach(name=>{
@@ -5713,10 +5713,10 @@ function processBulkLineup(){
       statusEl.textContent=names.length+' processed — '+matched+' matched, '+unmatched+' unregistered';
     }
     document.getElementById('bulk-lineup-text').value='';
-    toast('Added '+(matched+unmatched)+' artists','success');
+    toast((matched+unmatched)+'組の出演者を追加しました','success');
   }).catch(err=>{
     console.error('processBulkLineup error:',err);
-    toast('Error: '+(err.message||err),'error');
+    toast('処理に失敗しました：'+(err.message||err),'error');
   });
 }
 
@@ -5993,11 +5993,11 @@ function translateField(fieldId, direction){
   const el = document.getElementById(fieldId);
   if(!el) return;
   const text = el.value.trim();
-  if(!text) return toast('No text to translate','error');
+  if(!text) return toast('翻訳する文章を入力してください','error');
   const target = direction === 'en-to-jp' ? 'ja' : 'en';
   const btn = event && event.target;
   if(btn){btn.disabled=true;btn.dataset.orig=btn.textContent;btn.innerHTML='Translating<span class="spinner"></span>';}
-  toast('✨ 翻訳中...','info');
+  toast('✨ 翻訳中…','info');
   aiTranslate_(text, target, false)
     .then(d=>{
       if(btn){btn.disabled=false;btn.textContent=btn.dataset.orig||'Translate';}
@@ -6005,10 +6005,10 @@ function translateField(fieldId, direction){
         el.value=d.text.trim();
         markFormDirty();
         toast('翻訳しました — 内容を確認してください','success');
-      } else toast(d.message||'Translation failed','error');
+      } else toast(d.message||'翻訳に失敗しました','error');
     }).catch(e=>{
       if(btn){btn.disabled=false;btn.textContent=btn.dataset.orig||'Translate';}
-      toast('Translation error','error');
+      toast('翻訳に失敗しました','error');
     });
 }
 
@@ -6026,7 +6026,7 @@ function initKeyboardShortcuts(){
       // 編集モード中ならsaveEdit、フォームタブなら新規保存
       if(editState && editState[activeSection]) saveEdit(activeSection);
       else if(document.getElementById(activeSection+'-tab-form')?.classList.contains('active')) submitToSheet(activeSection);
-      else toast('Open a form first','info');
+      else toast('先にフォームを開いてください','info');
     }
     // Cmd+K: 検索フォーカス
     else if(cmd && e.key === 'k'){
@@ -6044,7 +6044,7 @@ function initKeyboardShortcuts(){
       }
       const activeSection = document.querySelector('.section.active')?.id?.replace('sec-','');
       if(activeSection && editState && editState[activeSection]){
-        if(confirm('Cancel editing?')) cancelEdit(activeSection);
+        if(confirm('編集中の内容をキャンセルしますか？')) cancelEdit(activeSection);
       }
     }
   });
@@ -6092,7 +6092,7 @@ function openRecent(idx){
   setTimeout(() => {
     const row = listCache[it.section]?.find(r => r._row === it.rowNum);
     if(row) editRow(it.section, it.rowNum);
-    else toast('Item not found (may have been deleted)', 'error');
+    else toast('項目が見つかりません（削除された可能性があります）', 'error');
   }, 1500);
 }
 
@@ -6422,7 +6422,7 @@ function uploadCompleteInfo(imagePath, details){
   return '<div class="preview-info" style="color:var(--yellow)">'
     +'<strong>✓ Driveへのアップロード完了</strong>'+(details||'')
     +(imagePath ? '<br>'+esc(imagePath) : '')
-    +'<br>「Save Changes」で画像パスを保存してください。'
+    +'<br>「変更を保存」で画像パスを保存してください。'
     +'<br>左メニューの「画像を今すぐ同期」を押すと、通常1〜3分で反映されます。</div>';
 }
 window.addEventListener('beforeunload',()=>{
@@ -6500,18 +6500,18 @@ function clearImageField(prefix, opts){
 function uploadImage(input,type,prefix){
   const file=input.files[0]; if(!file)return;
   const id=document.getElementById(prefix+'-id')?.value?.trim();
-  if(!id)return toast('Enter ID first','error');
+  if(!id)return toast('先にIDを入力してください','error');
   const origMB=(file.size/1024/1024).toFixed(1);
   const galleryMatch=String(type||'').match(/^venue-gallery-(2|3)$/);
   const previewId=galleryMatch ? 'preview-'+prefix+'-gallery-'+galleryMatch[1]
     : 'preview-'+prefix+'-'+(type==='festival-flyer'?'flyer':'image');
   const previewEl=document.getElementById(previewId);
 
-  toast('Compressing... ('+origMB+'MB)','info');
+  toast('圧縮中… ('+origMB+'MB)','info');
   compressImage(file).then(({dataUrl, blob, width, height, mimeType, ext})=>{
     const compMB=(blob.size/1024/1024).toFixed(2);
     const fmtLabel = mimeType === 'image/webp' ? 'WebP' : 'JPEG';
-    toast('Uploading... '+origMB+'MB → '+compMB+'MB ('+fmtLabel+')','info');
+    toast('アップロード中… '+origMB+'MB → '+compMB+'MB ('+fmtLabel+')','info');
     if(previewEl){
       previewEl.style.display='block';
       previewEl.innerHTML='<img src="'+dataUrl+'" alt="preview"><div class="preview-info">'+esc(file.name)+' — '+width+'×'+height+' ('+origMB+'MB → '+compMB+'MB '+fmtLabel+') uploading...</div>';
@@ -6529,7 +6529,7 @@ function uploadImage(input,type,prefix){
           renderUploadFailed(previewEl,'✗ '+error.message,prefix,type);
           return;
         }
-        toast('Driveへのアップロード完了 — Save Changes後に画像同期ボタンを押してください','success');
+        toast('Driveへのアップロード完了 — 「変更を保存」の後に画像同期ボタンを押してください','success');
         if(imagePath&&prefix){
           const target=galleryMatch ? prefix+'-gallery-'+galleryMatch[1]+'-path'
             : type==='festival-flyer'?prefix+'-flyer':prefix+'-image';
@@ -6545,13 +6545,13 @@ function uploadImage(input,type,prefix){
           if(info)info.outerHTML=uploadCompleteInfo(imagePath,' — '+width+'×'+height+' ('+compMB+'MB '+fmtLabel+')');
         }
       } else {
-        toast(d.message||'Upload failed','error');
+        toast(d.message||'アップロードに失敗しました','error');
         renderUploadFailed(previewEl,'✗ Upload failed: '+(d.message||''),prefix,type);
       }
     });
   }).catch(e=>{
     console.error('Compress/upload error:',e);
-    toast('Image error: '+e.message,'error');
+    toast('画像の処理に失敗しました：'+e.message,'error');
     renderUploadFailed(previewEl,'✗ '+(e.message||'error'),prefix,type);
   }).finally(()=>{
     // Always clear file input so re-selecting the same file fires onchange
@@ -6607,7 +6607,7 @@ function uploadFromUrl(prefix,type,pathFieldId,urlFieldId,previewId){
       renderUploadFailed(previewEl,'✗ '+error.message,prefix,type);
       return false;
     }
-    toast('Driveへのアップロード完了 — Save Changes後に画像同期ボタンを押してください','success');
+    toast('Driveへのアップロード完了 — 「変更を保存」の後に画像同期ボタンを押してください','success');
     document.getElementById(pathFieldId).value=path||'';
     if(/^venue-gallery-(2|3)$/.test(type)) syncGalleryValue();
     if(previewEl){
@@ -6627,7 +6627,7 @@ function uploadFromUrl(prefix,type,pathFieldId,urlFieldId,previewId){
       renderUploadFailed(previewEl,'✗ '+error.message,prefix,type);
       return false;
     }
-    toast('Driveへのアップロード完了 — Save Changes後に画像同期ボタンを押してください','warning');
+    toast('Driveへのアップロード完了 — 「変更を保存」の後に画像同期ボタンを押してください','warning');
     document.getElementById(pathFieldId).value=path||'';
     if(/^venue-gallery-(2|3)$/.test(type)) syncGalleryValue();
     if(previewEl){
@@ -6636,7 +6636,7 @@ function uploadFromUrl(prefix,type,pathFieldId,urlFieldId,previewId){
         +'<div class="preview-info" style="color:var(--yellow)">⚠ 原寸のままDriveに保存しました — '+esc(path||'')
         +'<br>配信元がCORSを許可していないため、ブラウザ側でwebp化できませんでした。'
         +'<br>webp変換は画像同期時に行われるため、<strong>サイトへの反映は即時ではありません</strong>。'
-        +'<br><strong>「Save Changes」で画像パスを保存してください。</strong>'
+        +'<br><strong>「変更を保存」で画像パスを保存してください。</strong>'
         +'<br>左メニューの「画像を今すぐ同期」を押すと、通常1〜3分で反映されます。</div>';
     }
   };
@@ -6672,17 +6672,17 @@ function aiGenerate(section){
     url=g('a-website');
     extraContext='genre: '+g('a-genre')+', country: '+g('a-country');
   }
-  if(!name)return toast('Enter name first','error');
-  toast('Generating...','info');
+  if(!name)return toast('先に名前を入力してください','error');
+  toast('生成中…','info');
   gasPostJson_({action:'aiGenerate',section,name,city,context:extraContext,url,instagram})
     .then(d=>{
       if(d.success){
         if(section==='venue'){if(d.desc)document.getElementById('v-desc').value=d.desc;if(d.capacity)document.getElementById('v-capacity').value=d.capacity}
         else if(section==='festival'){if(d.desc)document.getElementById('f-desc').value=d.desc}
         else if(section==='artist'){if(d.bio)document.getElementById('a-bio').value=d.bio}
-        toast('Generated','success');
-      }else toast(d.error||'Generation failed','error');
-    }).catch(()=>toast('Generation error','error'));
+        toast('生成しました','success');
+      }else toast(d.error||'生成に失敗しました','error');
+    }).catch(()=>toast('生成に失敗しました','error'));
 }
 
 /* ==============================================================
@@ -6852,8 +6852,8 @@ function loadList(section, opts){
         if(silent){ listCache[section] = d.rows; return; }
         applyLoadedRows(section, d.rows, container);
       }
-      else if(container){container.innerHTML='<div class="data-list-empty">Failed to load</div>';toast('Load failed','error')}
-    }).catch(err=>{if(container && !silent){container.innerHTML='<div class="data-list-empty">Error: '+err.message+'</div>';toast('Load error','error')}});
+      else if(container){container.innerHTML='<div class="data-list-empty">読み込みに失敗しました</div>';toast('読み込みに失敗しました','error')}
+    }).catch(err=>{if(container && !silent){container.innerHTML='<div class="data-list-empty">エラー: '+err.message+'</div>';toast('読み込みに失敗しました','error')}});
 }
 
 /* 日付セルは ISO ("2026-07-24" / "2026-07-24/2026-07-26") と
@@ -7140,7 +7140,7 @@ function sortFestivalList(key){
    ============================================================== */
 function editRow(section, rowNum){
   const row=listCache[section].find(r=>r._row===rowNum);
-  if(!row)return toast('Row not found','error');
+  if(!row)return toast('行が見つかりません','error');
   const loadSequence=++editLoadSequence;
   editState[section]={...row};
   clearFormDirty();
@@ -8250,7 +8250,7 @@ function openFindReplace(){
     </div>
     <div id="fr-results" style="margin-top:12px;max-height:240px;overflow-y:auto;font-size:.8rem"></div>
     <div class="btn-row" style="margin-top:16px;justify-content:flex-end">
-      <button class="btn btn-sm" onclick="this.closest('.dialog-overlay').remove()">Close</button>
+      <button class="btn btn-sm" onclick="this.closest('.dialog-overlay').remove()">閉じる</button>
       <button class="btn btn-sm btn-blue" onclick="findReplaceSearch()">Find</button>
       <button class="btn btn-sm btn-yellow" onclick="findReplaceExecute()">Replace All</button>
     </div>
@@ -8259,7 +8259,7 @@ function openFindReplace(){
 }
 async function findReplaceSearch(){
   const find=document.getElementById('fr-find').value;
-  if(!find) return toast('Enter search text','error');
+  if(!find) return toast('検索文字列を入力してください','error');
   const sectionSel=document.getElementById('fr-section').value;
   const caseSensitive=document.getElementById('fr-case').checked;
   const sections=sectionSel==='all'?['venue','festival','artist','event','article']:[sectionSel];
@@ -8296,11 +8296,11 @@ async function findReplaceSearch(){
   window._frResults=results;
 }
 async function findReplaceExecute(){
-  if(!window._frResults){toast('Search first','error');return findReplaceSearch();}
+  if(!window._frResults){toast('先に検索してください','error');return findReplaceSearch();}
   const find=document.getElementById('fr-find').value;
   const replace=document.getElementById('fr-replace').value;
   const caseSensitive=document.getElementById('fr-case').checked;
-  if(!find) return toast('Enter search text','error');
+  if(!find) return toast('検索文字列を入力してください','error');
   if(!confirm(`置換を実行しますか?\n${window._frResults.length}件 を "${find}" → "${replace}" に置換します。`)) return;
   // 行ごとにグループ化して update_row 呼び出し
   const byRow={};
@@ -8314,7 +8314,7 @@ async function findReplaceExecute(){
     byRow[key].workingRow[r.field]=val.replace(re, replace);
     byRow[key].patch[r.field]=byRow[key].workingRow[r.field];
   });
-  toast('Updating '+Object.keys(byRow).length+' items...','info');
+  toast(Object.keys(byRow).length+'件を更新中…','info');
   let done=0,errors=0;
   for(const k of Object.keys(byRow)){
     const {section,row}=byRow[k];
@@ -8323,7 +8323,7 @@ async function findReplaceExecute(){
       if(r.status==='ok'||r.success)done++; else errors++;
     } catch(e){errors++}
   }
-  toast(`Replaced: ${done} succeeded, ${errors} failed`,errors?'error':'success');
+  toast(`${done}件を置換しました（成功）。${errors}件は失敗しました`,errors?'error':'success');
   window._frResults=null;
   // 全シートのキャッシュクリア
   ['venue','festival','artist','event','article'].forEach(s=>{listCache[s]=null});
@@ -8549,7 +8549,7 @@ async function biDuplicate(){
   try {
     const res = await fetch(GAS_URL,{method:'POST',body:JSON.stringify(payload)}).then(x=>x.json());
     if(res && res.reason==='forbidden') aiFail('まとめて取り込み', 'この操作は管理者だけができます');
-    else if(res.success||res.status==='ok'){ biProg('✓ 下書きを作成しました: '+newId); invalidateSheetCache('festival'); toast('複製しました (draft)','success'); }
+    else if(res.success||res.status==='ok'){ biProg('✓ 下書きを作成しました: '+newId); invalidateSheetCache('festival'); toast('複製しました（下書き）','success'); }
     else biProg('失敗: '+(res.message||res.error||''));
   } catch(e){ biProg('通信エラー: '+e.message); }
 }
@@ -8730,7 +8730,7 @@ async function bulkGeoRun(section){
    HOME DASHBOARD
    ============================================================== */
 function openHomeDashboard(){
-  toast('Loading dashboard...','info');
+  toast('ダッシュボードを読み込み中…','info');
   fetchAllSheets(['VENUES','FESTIVALS','ARTISTS','EVENTS','ARTICLES']).then(d=>{
     const data={
       artist:d.ARTISTS||[],event:d.EVENTS||[],festival:d.FESTIVALS||[],
@@ -8738,7 +8738,7 @@ function openHomeDashboard(){
     };
     Object.assign(listCache, data);
     renderHomeDashboard(data);
-  }).catch(err=>toast('Dashboard error: '+err.message,'error'));
+  }).catch(err=>toast('ダッシュボードの読み込みに失敗しました：'+err.message,'error'));
 }
 
 /* キャッシュ＋batch 経由で複数シートを取得
@@ -8854,7 +8854,7 @@ function renderHomeDashboard(data){
         ${lowHtml}
       </div>
     </div>
-    <div class="btn-row" style="margin-top:20px"><button class="btn" onclick="this.closest('.dialog-overlay').remove()">Close</button></div>
+    <div class="btn-row" style="margin-top:20px"><button class="btn" onclick="this.closest('.dialog-overlay').remove()">閉じる</button></div>
   </div>`;
   document.body.appendChild(overlay);
 }
@@ -8924,7 +8924,7 @@ async function triggerImageSync(){
 }
 
 function openImageLibrary(){
-  toast('Loading images...','info');
+    toast('画像を読み込み中…','info');
   Promise.all([
     fetch(GAS_URL+'?action=get_images&type=venues').then(r=>r.json()),
     fetch(GAS_URL+'?action=get_images&type=festivals').then(r=>r.json()),
@@ -8936,7 +8936,7 @@ function openImageLibrary(){
       ...((a.images||[]).map(i=>({...i,type:'artists'})))
     ];
     renderImageLibrary(all);
-  }).catch(e=>toast('Image library error: '+e.message,'error'));
+  }).catch(e=>toast('画像一覧の読み込みに失敗しました：'+e.message,'error'));
 }
 function renderImageLibrary(images){
   const overlay=document.createElement('div');
@@ -8955,7 +8955,7 @@ function renderImageLibrary(images){
       </select>
     </div>
     <div id="img-lib-grid" style="overflow-y:auto;flex:1;display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;padding:8px"></div>
-    <div class="btn-row" style="margin-top:12px"><button class="btn btn-sm" onclick="this.closest('.dialog-overlay').remove()">Close</button></div>
+    <div class="btn-row" style="margin-top:12px"><button class="btn btn-sm" onclick="this.closest('.dialog-overlay').remove()">閉じる</button></div>
   </div>`;
   document.body.appendChild(overlay);
   window._imgLibAll = images;
@@ -8982,21 +8982,21 @@ function filterImageLibrary(){
 }
 function copyImagePath(path){
   navigator.clipboard.writeText(path).then(()=>{
-    toast('📋 Copied: '+path,'success');
-  }).catch(()=>toast('Copy failed','error'));
+    toast('📋 コピーしました：'+path,'success');
+  }).catch(()=>toast('コピーに失敗しました','error'));
 }
 
 /* ==============================================================
    STATS DASHBOARD
    ============================================================== */
 function openStats(){
-  toast('Loading stats...','info');
+  toast('統計を読み込み中…','info');
   fetchAllSheets(['VENUES','FESTIVALS','ARTISTS','EVENTS']).then(d=>{
     const stats = computeStats({
       artists: d.ARTISTS||[], events: d.EVENTS||[], festivals: d.FESTIVALS||[], venues: d.VENUES||[]
     });
     renderStatsDialog(stats);
-  }).catch(err => toast('Stats error: '+err.message,'error'));
+  }).catch(err => toast('統計の読み込みに失敗しました：'+err.message,'error'));
 }
 function computeStats(data){
   const byCity = {};
@@ -9088,7 +9088,7 @@ function renderStatsDialog(stats){
     ${section('FESTIVALS BY MONTH', Object.entries(stats.byMonth).sort())}
     ${section('BY YEAR', Object.entries(stats.byYear).sort().reverse().slice(0,5))}
     ${section('ARTISTS BY COUNTRY', topN(stats.byCountry, 5))}
-    <div class="btn-row" style="margin-top:24px"><button class="btn" onclick="this.closest('.dialog-overlay').remove()">Close</button></div>
+    <div class="btn-row" style="margin-top:24px"><button class="btn" onclick="this.closest('.dialog-overlay').remove()">閉じる</button></div>
   </div>`;
   document.body.appendChild(overlay);
 }
@@ -9199,7 +9199,7 @@ function submitToSheet(section){
       type:g('v-type'),subtype:g('v-subtype'),hours:g('v-hours'),hours_en:g('v-hours_en'),name_kana:g('v-name_kana'),access:g('v-access'),access_en:g('v-access_en'),charge:g('v-charge'),charge_en:g('v-charge_en'),features:getSelectedFeatures('v-features').join('; '),image:g('v-image'),imagePosition:g('v-imagePosition'),genre:getSelectedGenres('v-genre').join(', '),
       capacity:g('v-capacity'),address:g('v-address'),address_en:g('v-address_en'),lat:g('v-lat'),lng:g('v-lng'),
       url:g('v-url'),instagram:g('v-instagram'),desc:g('v-desc'),metaDescription:g('v-metaDescription'),metaDescription_en:g('v-metaDescription_en')};
-    if(!payload.id||!payload.name){ openVenueFormSectionForField(!payload.id?'v-id':'v-name'); return toast('ID and Name required','error'); }
+    if(!payload.id||!payload.name){ openVenueFormSectionForField(!payload.id?'v-id':'v-name'); return toast('IDと名前を入れてください','error'); }
   }
   else if(section==='festival'){
     promoteLatestEditionDateToFestivalForm();
@@ -9212,7 +9212,7 @@ function submitToSheet(section){
       genre:getSelectedGenres('f-genre').join(', '),image:g('f-image'),imagePosition:g('f-imagePosition'),flyer:g('f-flyer'),
       heroGradient:g('f-heroGradient'),desc:g('f-desc'),lineup:cleanLineup(lineups.f).join(', '),
       editions:festivalEditionsForSave()};
-    if(!payload.id||!payload.name){ openFormSectionForField(!payload.id?'f-id':'f-name'); return toast('ID and Name required','error'); }
+    if(!payload.id||!payload.name){ openFormSectionForField(!payload.id?'f-id':'f-name'); return toast('IDと名前を入れてください','error'); }
   }
   else if(section==='artist'){
     payload={action:'add_artist',id:g('a-id'),name:g('a-name'),city:g('a-city'),country:g('a-country'),
@@ -9220,12 +9220,12 @@ function submitToSheet(section){
       instagram:g('a-instagram'),soundcloud:g('a-soundcloud'),bandcamp:g('a-bandcamp'),website:g('a-website'),
       BOOKING_AGENCY:g('a-bookingAgency'),BOOKING_URL:g('a-bookingUrl'),BOOKING_TERRITORY:g('a-bookingTerritory'),
       BOOKING_ASIA_AGENCY:g('a-bookingAsiaAgency'),BOOKING_ASIA_URL:g('a-bookingAsiaUrl'),BOOKING_ASIA_TERRITORY:g('a-bookingAsiaTerritory'),BOOKING_CHECKED:g('a-bookingChecked')};
-    if(!payload.id||!payload.name){ openFormSectionForField(!payload.id?'a-id':'a-name'); return toast('ID and Name required','error'); }
+    if(!payload.id||!payload.name){ openFormSectionForField(!payload.id?'a-id':'a-name'); return toast('IDと名前を入れてください','error'); }
   }
   else if(section==='event'){
     payload={action:'add_event',name:g('e-name'),date:g('e-date'),venue:g('e-venue'),
       city:g('e-city'),time:g('e-time'),desc:g('e-desc'),lineup:lineups.e.join(', '),link:g('e-link')};
-    if(!payload.name){ openFormSectionForField('e-name'); return toast('Name required','error'); }
+    if(!payload.name){ openFormSectionForField('e-name'); return toast('名前を入れてください','error'); }
   }
   else if(section==='article'){
     payload={action:'add_article',id:g('ar-id'),title:g('ar-title'),category:g('ar-category'),
@@ -9243,7 +9243,7 @@ function submitToSheet(section){
   else if(section==='author'){
     payload={action:'add_author',id:g('au-id'),name:g('au-name'),bio:g('au-bio'),
       image:g('au-image'),instagram:g('au-instagram'),twitter:g('au-twitter'),website:g('au-website')};
-    if(!payload.id||!payload.name){ openFormSectionForField(!payload.id?'au-id':'au-name'); return toast('ID and Name required','error'); }
+    if(!payload.id||!payload.name){ openFormSectionForField(!payload.id?'au-id':'au-name'); return toast('IDと名前を入れてください','error'); }
   }
   // Publishing fields をマージ（author以外）
   if(section !== 'author') Object.assign(payload, getPubFields(section));
@@ -9366,7 +9366,7 @@ function openQuickAdd(section){
       <p style="margin-bottom:16px">最小情報で draft 保存。詳細はあとから追記できます。</p>
       ${fieldsHtml}
       <div class="btn-row" style="margin-top:16px">
-        <button class="btn btn-sm" onclick="closeQuickAdd()">Cancel</button>
+        <button class="btn btn-sm" onclick="closeQuickAdd()">キャンセル</button>
         <button class="btn btn-sm btn-yellow" onclick="submitQuickAdd('${section}', true)">保存して次を追加</button>
         <button class="btn btn-sm btn-accent" onclick="submitQuickAdd('${section}', false)">保存して閉じる</button>
       </div>
@@ -9415,12 +9415,12 @@ function submitQuickAdd(section, keepOpen){
   // 楽観的挿入 → リストに即表示、GAS応答は裏で
   applyOptimisticInsert(section, payload);
   rerenderListFromCache(section);
-  toast('保存中... (draft)', 'info');
+  toast('保存中…（下書き）', 'info');
 
   fetch(GAS_URL, { method: 'POST', body: JSON.stringify(payload) })
     .then(r => r.json()).then(r => {
       if (r.success || r.status === 'ok') {
-        toast('⚡ 追加しました (draft)', 'success');
+        toast('⚡ 追加しました（下書き）', 'success');
         loadList(section, { force: true });
       } else {
         toast('追加失敗: ' + (r.message || r.error || '') + ' — リストを再読込します', 'error');
@@ -9525,7 +9525,7 @@ function autoRegisterArtists(names){
           ARTIST_LIST.push(id);
         }
         if(done===targets.length){
-          toast(done+' artists auto-registered','success');
+          toast(done+'組の出演者を自動登録しました','success');
           // ?プレフィックスを除去してタグを更新
           lineups.f=lineups.f.map(a=>a.startsWith('?')?a.substring(1):a);
           renderLineupTags('f');
@@ -9543,7 +9543,7 @@ function autoRegisterArtists(names){
 function showArticleHistory(){
   const articleId = (document.getElementById('ar-id')?.value || '').trim();
   if (!articleId) return toast('IDが必要です（保存済み記事のみ履歴表示可能）', 'error');
-  toast('履歴を取得中...', 'info');
+  toast('履歴を取得中…', 'info');
   fetch(GAS_URL, {
     method: 'POST',
     body: JSON.stringify({ action: 'get_article_history', articleId: articleId })
@@ -9551,7 +9551,7 @@ function showArticleHistory(){
     if (d.status !== 'ok') return toast('履歴取得失敗: '+(d.message||''), 'error');
     if (!d.versions || !d.versions.length) return toast('この記事の履歴はまだありません', 'info');
     renderArticleHistoryModal(d.versions);
-  }).catch(e=>toast('History error: '+e.message, 'error'));
+  }).catch(e=>toast('履歴の取得に失敗しました：'+e.message, 'error'));
 }
 
 function renderArticleHistoryModal(versions){
@@ -9582,7 +9582,7 @@ function renderArticleHistoryModal(versions){
       setArticleBody(v.body || '');
       markFormDirty();
       modal.remove();
-      toast('履歴から復元しました（Save Changes でスプレッドシートに保存）', 'success');
+      toast('履歴から復元しました（「変更を保存」でスプレッドシートに保存）', 'success');
     };
     inner.appendChild(card);
   });
@@ -9835,7 +9835,7 @@ function aiSummarize(mode){
   const text = bodyHtml.replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/&[a-z]+;/g,' ').replace(/\s+/g,' ').trim();
   const targetId = mode === 'meta' ? 'ar-metaDescription' : 'ar-excerpt';
   const targetEl = document.getElementById(targetId);
-  if (!targetEl) return toast('Field not found: '+targetId, 'error');
+  if (!targetEl) return toast('入力欄が見つかりません：'+targetId, 'error');
 
   const btnLabel = mode === 'meta' ? 'AI Meta' : (mode === 'excerpt-en' ? 'AI Excerpt EN' : 'AI Excerpt');
   toast('✨ '+btnLabel+' 生成中...', 'info');
@@ -9866,8 +9866,8 @@ function aiSummarize(mode){
 function aiMetaGenerate(p, section){
   const descField = section === 'artist' ? 'bio' : 'desc';
   const text = (g(p+'-'+descField) || '').replace(/\s+/g,' ').trim();
-  if(!text) return toast('先に' + (section==='artist'?'Bio':'Description') + 'を入力してください','error');
-  toast('✨ AI Meta 生成中...','info');
+  if(!text) return toast('先に' + (section==='artist'?'プロフィール':'説明') + 'を入力してください','error');
+  toast('✨ AIメタ情報を生成中…','info');
   fetch(GAS_URL,{method:'POST',body:JSON.stringify({
     action:'ai_summarize', mode:'meta',
     title: g(p+'-name') || '',
@@ -10348,7 +10348,7 @@ function publishContentDiff_(liveText, newText){
 
 function exportDataJs(){
   if(!cmsIsAdmin_()) return toast('この操作は管理者だけができます','error');
-  toast('Exporting...','info');
+  toast('書き出し中…','info');
   fetchAllSheets(['VENUES','FESTIVALS','ARTISTS','EVENTS','ARTICLES'],{fresh:true,perSheet:true}).then(d=>Promise.all(
     ['EDITIONS','LINEUPS'].map(sheet => fetch(GAS_URL+'?action=get_sheet&sheet='+sheet).then(r=>r.json()).then(x => ({sheet, rows:x.status==='ok'&&Array.isArray(x.rows)?canonicalizeRows(x.rows):[]})).catch(() => ({sheet, rows:[]})))
   ).then(optional => { optional.forEach(x => { d[x.sheet] = x.rows; }); return d; })).then(d=>{
@@ -10358,8 +10358,8 @@ function exportDataJs(){
     const hubContent=buildHubDataJs(d);
     downloadFile('data.js',content);
     downloadFile('data-hub.js',hubContent);
-    toast('data.js exported','success');
-  }).catch(e=>toast('Export error: '+e.message,'error'));
+    toast('data.jsを書き出しました','success');
+  }).catch(e=>toast('書き出しに失敗しました：'+e.message,'error'));
 }
 
 /* ==============================================================
@@ -10377,7 +10377,7 @@ function unsavedEditWarning(){
   return '⚠️ 保存していない編集があります'
     + (section ? '\n対象: ' + section.toUpperCase() + (label ? ' / ' + label : '') : '')
     + '\n\nこのまま公開すると、この変更は本番に反映されません。'
-    + '\n先に「Save Changes」を押すことをおすすめします。'
+    + '\n先に「変更を保存」を押すことをおすすめします。'
     + '\n\nそれでも公開しますか?';
 }
 
@@ -10522,7 +10522,7 @@ function publishDataJs(opts){
   }).then(r=>{
     if (r.status === 'ok' || r.success) {
       const sha = (r.sha || '').slice(0,7);
-      toast('🚀 Published! ('+sha+') — 数分後に本番反映', 'success');
+      toast('🚀 公開しました（'+sha+'）— 数分後に本番反映', 'success');
       if (r.commitUrl) {
         // 通知トーストから commit を開けるようコンソールに出力
         console.log('Commit URL:', r.commitUrl);
@@ -10879,7 +10879,7 @@ function downloadFile(filename,content){
    ============================================================== */
 function submitVenue(){
   const d={id:g('v-id'),name:g('v-name'),city:g('v-city'),area:g('v-area'),type:g('v-type'),subtype:g('v-subtype'),name_kana:g('v-name_kana'),access:g('v-access'),access_en:g('v-access_en'),hours:g('v-hours'),hours_en:g('v-hours_en'),charge:g('v-charge'),charge_en:g('v-charge_en'),features:getSelectedFeatures('v-features'),image:g('v-image'),imagePosition:g('v-imagePosition'),gallery:getGalleryPaths(),galleryPosition:getGalleryPositions(),genre:getSelectedGenres('v-genre'),capacity:g('v-capacity'),address:g('v-address'),address_en:g('v-address_en'),lat:g('v-lat'),lng:g('v-lng'),url:g('v-url'),instagram:g('v-instagram'),desc:g('v-desc'),metaDescription:g('v-metaDescription'),metaDescription_en:g('v-metaDescription_en')};
-  if(!d.id||!d.name)return toast('ID and Name required','error');
+  if(!d.id||!d.name)return toast('IDと名前を入れてください','error');
   const genreStr=d.genre.map(g=>`"${g}"`).join(', ');
   const lines=[`  {`,`    id: "${d.id}",`,`    name: "${d.name}",`,`    city: "${d.city}",`,`    area: "${d.area}",`,`    type: "${d.type}",`,`    image: "${d.image}",`];
   if(d.imagePosition)lines.push(`    imagePosition: "${d.imagePosition}",`);
@@ -10902,7 +10902,7 @@ function submitVenue(){
   if(d.metaDescription)lines.push(`    metaDescription: "${d.metaDescription}",`);
   if(d.metaDescription_en)lines.push(`    metaDescription_en: "${d.metaDescription_en}",`);
   lines.push(`    desc: "${escDesc(d.desc)}"`);lines.push(`  },`);
-  showOutput('venue',lines.join('\n'));toast('Code generated','success');
+  showOutput('venue',lines.join('\n'));toast('コードを生成しました','success');
 }
 
 /* ==============================================================
@@ -10910,7 +10910,7 @@ function submitVenue(){
    ============================================================== */
 function submitFestival(){
   const d={id:g('f-id'),type:g('f-type'),name:g('f-name'),name_ja:g('f-name_ja'),city:g('f-city'),location:g('f-location'),location_ja:g('f-location_ja'),sound:g('f-sound'),url:g('f-url'),ticketUrl:g('f-ticketUrl'),instagram:g('f-instagram'),lat:g('f-lat'),lng:g('f-lng'),dateStart:g('f-dateStart'),dateEnd:g('f-dateEnd'),genre:getSelectedGenres('f-genre'),image:g('f-image'),imagePosition:g('f-imagePosition'),flyer:g('f-flyer'),heroGradient:g('f-heroGradient'),desc:g('f-desc'),lineup:cleanLineup(lineups.f),editions:editions.map(e=>({...e}))};
-  if(!d.id||!d.name)return toast('ID and Name required','error');
+  if(!d.id||!d.name)return toast('IDと名前を入れてください','error');
   const genreStr=d.genre.map(g=>`"${g}"`).join(', ');
   const lineupStr=d.lineup.map(a=>`"${a}"`).join(', ');
   const dateStr=d.dateStart&&d.dateEnd?d.dateStart+'/'+d.dateEnd:d.dateStart||'';
@@ -10928,7 +10928,7 @@ function submitFestival(){
   lines.push(`    ticketUrl: "${d.ticketUrl||''}",`,`    lineup: [${lineupStr}],`);
   if(d.editions.length){lines.push(`    editions: [`);d.editions.forEach(ed=>{const edL=ed.lineup.map(l=>`"${l}"`).join(', ');lines.push(`      { year: ${editionKeyParts(ed.editionKey || ed.year || ed.EDITION).year || 0}, editionKey: ${JSON.stringify(String(ed.editionKey || ed.year || ed.EDITION || ''))}, date: "${ed.date}", lineup: [${edL}] },`)});lines.push(`    ]`)}
   lines.push(`  },`);
-  showOutput('festival',lines.join('\n'));toast('Code generated','success');
+  showOutput('festival',lines.join('\n'));toast('コードを生成しました','success');
 }
 
 /* ==============================================================
@@ -10936,7 +10936,7 @@ function submitFestival(){
    ============================================================== */
 function submitArtist(){
   const d={id:g('a-id'),name:g('a-name'),city:g('a-city'),country:g('a-country'),genre:g('a-genre'),image:g('a-image'),imagePosition:g('a-imagePosition'),bio:g('a-bio'),venueIds:g('a-venueIds'),instagram:g('a-instagram'),soundcloud:g('a-soundcloud'),bandcamp:g('a-bandcamp'),website:g('a-website')};
-  if(!d.id||!d.name)return toast('ID and Name required','error');
+  if(!d.id||!d.name)return toast('IDと名前を入れてください','error');
   const lines=[`  {`,`    id: "${d.id}",`,`    name: "${d.name}",`,`    city: "${d.city}",`,`    country: "${d.country}",`,`    genre: "${d.genre}",`,`    image: "${d.image}",`];
   if(d.imagePosition) lines.push(`    imagePosition: "${d.imagePosition}",`);
   lines.push(`    bio: "${escDesc(d.bio)}",`);
@@ -10948,7 +10948,7 @@ function submitArtist(){
   if(d.website)links.push(`      website: "${d.website}",`);
   if(links.length){lines.push(`    links: {`);lines.push(...links);lines.push(`    }`)}
   lines.push(`  },`);
-  showOutput('artist',lines.join('\n'));toast('Code generated','success');
+  showOutput('artist',lines.join('\n'));toast('コードを生成しました','success');
 }
 
 /* ==============================================================
@@ -10956,7 +10956,7 @@ function submitArtist(){
    ============================================================== */
 function submitEvent(){
   const d={name:g('e-name'),date:g('e-date'),venue:g('e-venue'),city:g('e-city'),time:g('e-time'),desc:g('e-desc'),lineup:[...lineups.e],link:g('e-link')};
-  if(!d.name)return toast('Name required','error');
+  if(!d.name)return toast('名前を入れてください','error');
   const lineupStr=d.lineup.map(a=>`"${a}"`).join(', ');
   const lines=[`  {`,`    name: "${d.name}",`,`    date: "${d.date}",`,`    venue: "${d.venue}",`,`    city: "${d.city}",`];
   if(d.time)lines.push(`    time: "${d.time}",`);
@@ -10964,7 +10964,7 @@ function submitEvent(){
   if(d.lineup.length)lines.push(`    lineup: [${lineupStr}],`);
   if(d.link)lines.push(`    link: "${d.link}",`);
   lines.push(`  },`);
-  showOutput('event',lines.join('\n'));toast('Code generated','success');
+  showOutput('event',lines.join('\n'));toast('コードを生成しました','success');
 }
 
 /* ==============================================================
@@ -10977,7 +10977,7 @@ function submitArticle(){
     featured:g('ar-featured'),views:g('ar-views'),readTime:g('ar-readTime'),
     status:g('ar-status'),tags:g('ar-tags')
   };
-  if(!d.id||!d.title){ openFormSectionForField(!d.id?'ar-id':'ar-title'); return toast('ID and Title required','error'); }
+  if(!d.id||!d.title){ openFormSectionForField(!d.id?'ar-id':'ar-title'); return toast('IDとタイトルを入れてください','error'); }
   const normalizedPublishAt=normalizePublishAt(g('ar-publishAt'));
   if(String(d.status||'').trim().toLowerCase()==='scheduled' && !normalizedPublishAt){
     openFormSectionForField('ar-publishAt');
@@ -11005,7 +11005,7 @@ function submitArticle(){
     `    status: '${d.status||'published'}',`,
     `  },`
   );
-  showOutput('article',lines.join('\n'));toast('Code generated','success');
+  showOutput('article',lines.join('\n'));toast('コードを生成しました','success');
 }
 
 /* ==============================================================
@@ -11016,7 +11016,7 @@ function showOutput(section,code){
   codeEl.textContent=code;panel.classList.add('show');
   panel.scrollIntoView({behavior:'smooth',block:'nearest'});
 }
-function copyOutput(section){navigator.clipboard.writeText(document.getElementById('code-'+section).textContent).then(()=>toast('Copied!','success'))}
+function copyOutput(section){navigator.clipboard.writeText(document.getElementById('code-'+section).textContent).then(()=>toast('コピーしました','success'))}
 
 /* ==============================================================
    RESET
