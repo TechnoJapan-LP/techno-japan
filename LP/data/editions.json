@@ -1,6 +1,6 @@
 {
-  "_generatedAt": "2026-12-11T17:09:57.724Z",
-  "count": 279,
+  "_generatedAt": "2026-12-16T08:02:15.837Z",
+  "count": 284,
   "items": [
     {
       "EDITION_ID": "99flags-2026",
@@ -3615,6 +3615,76 @@
       "LAT": "34.718566",
       "LNG": "136.512168",
       "STATUS": "finished"
+    },
+    {
+      "EDITION_ID": "nu-festival-2027",
+      "FESTIVAL_ID": "nu-festival",
+      "EDITION": "2027",
+      "DATE_START": "2027-03-12",
+      "DATE_END": "2027-03-14",
+      "LOCATION": "Takanawa Gateway City",
+      "LOCATION_JA": "高輪ゲートウェイシティ",
+      "PREF": "Tokyo",
+      "ADDRESS": "東京都港区高輪二丁目",
+      "LAT": "35.6356",
+      "LNG": "139.7396",
+      "STATUS": "announced"
+    },
+    {
+      "EDITION_ID": "festival-de-frue-2027",
+      "FESTIVAL_ID": "festival-de-frue",
+      "EDITION": "2027",
+      "DATE_START": "2027-11-13",
+      "DATE_END": "2027-11-14",
+      "LOCATION": "TSUMAGOI RESORT SAINO SATO",
+      "LOCATION_JA": "つま恋リゾート 彩の郷",
+      "PREF": "Shizuoka",
+      "ADDRESS": "静岡県掛川市満水2000",
+      "LAT": "34.7645",
+      "LNG": "138.0415",
+      "STATUS": "announced"
+    },
+    {
+      "EDITION_ID": "festival-fruezinho-2027",
+      "FESTIVAL_ID": "festival-fruezinho",
+      "EDITION": "2027",
+      "DATE_START": "2027-06-12",
+      "DATE_END": "2027-06-12",
+      "LOCATION": "Tachikawa Stage Garden",
+      "LOCATION_JA": "立川ステージガーデン",
+      "PREF": "Tokyo",
+      "ADDRESS": "東京都立川市緑町3-3 N1",
+      "LAT": "35.7049",
+      "LNG": "139.4119",
+      "STATUS": "announced"
+    },
+    {
+      "EDITION_ID": "matricaria-2027",
+      "FESTIVAL_ID": "matricaria",
+      "EDITION": "2027",
+      "DATE_START": "2027-05-28",
+      "DATE_END": "2027-05-30",
+      "LOCATION": "Naeba Greenland",
+      "LOCATION_JA": "苗場グリーンランド",
+      "PREF": "Niigata",
+      "ADDRESS": "新潟県南魚沼郡湯沢町三国",
+      "LAT": "36.7938",
+      "LNG": "138.7885",
+      "STATUS": "announced"
+    },
+    {
+      "EDITION_ID": "paramount-2027",
+      "FESTIVAL_ID": "paramount",
+      "EDITION": "2027",
+      "DATE_START": "2027-05-22",
+      "DATE_END": "2027-05-23",
+      "LOCATION": "Gunma Cycle Sports Center",
+      "LOCATION_JA": "群馬サイクルスポーツセンター",
+      "PREF": "Gunma",
+      "ADDRESS": "群馬県利根郡みなかみ町新巻3853",
+      "LAT": "36.7118",
+      "LNG": "138.9056",
+      "STATUS": "announced"
     },
     {
       "EDITION_ID": "euphoria-2025",

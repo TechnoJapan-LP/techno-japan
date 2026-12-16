@@ -1,6 +1,6 @@
 {
-  "_generatedAt": "2026-12-15T14:12:22.115Z",
-  "count": 3994,
+  "_generatedAt": "2026-12-16T08:02:15.837Z",
+  "count": 3987,
   "items": [
     {
       "EDITION_ID": "waifu-2026",
@@ -789,48 +789,6 @@
       "ARTIST_ID": "gonno",
       "SET_TYPE": "dj",
       "SORT": "21"
-    },
-    {
-      "EDITION_ID": "festival-de-frue-2026",
-      "ARTIST_ID": "kiko-dinucci",
-      "SET_TYPE": "live",
-      "SORT": "1"
-    },
-    {
-      "EDITION_ID": "festival-de-frue-2026",
-      "ARTIST_ID": "the-master-musicians-of-joujouka",
-      "SET_TYPE": "live",
-      "SORT": "2"
-    },
-    {
-      "EDITION_ID": "festival-de-frue-2026",
-      "ARTIST_ID": "kuo-from-sunset-rollercoaster",
-      "SET_TYPE": "live",
-      "SORT": "3"
-    },
-    {
-      "EDITION_ID": "festival-de-frue-2026",
-      "ARTIST_ID": "sylvan-esso",
-      "SET_TYPE": "live",
-      "SORT": "4"
-    },
-    {
-      "EDITION_ID": "festival-de-frue-2026",
-      "ARTIST_ID": "acid-pauli",
-      "SET_TYPE": "live",
-      "SORT": "5"
-    },
-    {
-      "EDITION_ID": "festival-de-frue-2026",
-      "ARTIST_ID": "alabaster-deplume",
-      "SET_TYPE": "dj",
-      "SORT": "6"
-    },
-    {
-      "EDITION_ID": "festival-de-frue-2026",
-      "ARTIST_ID": "juana-molina",
-      "SET_TYPE": "live",
-      "SORT": "7"
     },
     {
       "EDITION_ID": "big-fun-2025",

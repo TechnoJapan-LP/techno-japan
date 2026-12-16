@@ -1,7 +1,7 @@
 {
   "source": "https://techno-japan.media/",
   "license": "データの出典として techno-japan.media へのリンクを求めます",
-  "count": 8,
+  "count": 13,
   "events": [
     {
       "name": "Snow Machine Japan 2027",
@@ -16,6 +16,22 @@
         "TECHNO",
         "HOUSE",
         "LIVE",
+        "OTHERS"
+      ]
+    },
+    {
+      "name": "NU FESTIVAL 2027",
+      "url": "https://techno-japan.media/festivals/nu-festival.html",
+      "start": "2027-03-12",
+      "end": "2027-03-14",
+      "venue": "Takanawa Gateway City",
+      "pref": "Tokyo",
+      "lat": 35.6356,
+      "lng": 139.7396,
+      "genres": [
+        "TECHNO",
+        "HOUSE",
+        "AMBIENT",
         "OTHERS"
       ]
     },
@@ -78,6 +94,48 @@
       ]
     },
     {
+      "name": "PARAMOUNT 2027",
+      "url": "https://techno-japan.media/festivals/paramount.html",
+      "start": "2027-05-22",
+      "end": "2027-05-23",
+      "venue": "Gunma Cycle Sports Center",
+      "pref": "Gunma",
+      "lat": 36.7118,
+      "lng": 138.9056,
+      "genres": [
+        "TECHNO"
+      ]
+    },
+    {
+      "name": "MATRICARIA 2027",
+      "url": "https://techno-japan.media/festivals/matricaria.html",
+      "start": "2027-05-28",
+      "end": "2027-05-30",
+      "venue": "Naeba Greenland",
+      "pref": "Niigata",
+      "lat": 36.7938,
+      "lng": 138.7885,
+      "genres": [
+        "TECHNO",
+        "HOUSE",
+        "AMBIENT"
+      ]
+    },
+    {
+      "name": "FESTIVAL FRUEZINHO 2027",
+      "url": "https://techno-japan.media/festivals/festival-fruezinho.html",
+      "start": "2027-06-12",
+      "end": "2027-06-12",
+      "venue": "Tachikawa Stage Garden",
+      "pref": "Tokyo",
+      "lat": 35.7049,
+      "lng": 139.4119,
+      "genres": [
+        "LIVE",
+        "OTHERS"
+      ]
+    },
+    {
       "name": "rural 2027",
       "url": "https://techno-japan.media/festivals/rural.html",
       "start": "2027-07-16",
@@ -121,6 +179,20 @@
       "genres": [
         "TECHNO",
         "OTHERS"
+      ]
+    },
+    {
+      "name": "FESTIVAL de FRUE 2027",
+      "url": "https://techno-japan.media/festivals/festival-de-frue.html",
+      "start": "2027-11-13",
+      "end": "2027-11-14",
+      "venue": "TSUMAGOI RESORT SAINO SATO",
+      "pref": "Shizuoka",
+      "lat": 34.7645,
+      "lng": 138.0415,
+      "genres": [
+        "HOUSE",
+        "LIVE"
       ]
     }
   ]

@@ -744,12 +744,12 @@
     "date": "2026-12-06"
   },
   "festival:festival-de-frue": {
-    "hash": "a093fc92861553802569eb835a778aee7236136e607354a930dbc275acaf8f8e",
-    "date": "2026-12-06"
+    "hash": "636b2fbaac15994530146f4e1e76809d8b30520948b97655ad45ea020261a72b",
+    "date": "2026-12-16"
   },
   "festival:festival-fruezinho": {
-    "hash": "5ebcb38c22aedf4995efbc30112cbcacfb71a3e7ce63e1719473d038ea273bd9",
-    "date": "2026-12-12"
+    "hash": "c0f36a21b5582e4b20b67cc1a308e0b0ddba3b282074a64d9021c2ec14e224fd",
+    "date": "2026-12-16"
   },
   "festival:ffkt": {
     "hash": "35d54de678c2f285acc5fc559980eb3591c550aa519a41a516b90e8e91955ccf",
@@ -824,8 +824,8 @@
     "date": "2026-12-06"
   },
   "festival:matricaria": {
-    "hash": "60e2555ed73ed184d973b2cfe34b3ed58fb680c1fa5e3779025f5a27f0eb3176",
-    "date": "2026-10-22"
+    "hash": "3fc990b329d241ffe095b5d8674ecf6cbab56defb081aa395cc023763255f922",
+    "date": "2026-12-16"
   },
   "festival:midnight-cult-rave": {
     "hash": "41a70edafae60ccbfc4cb10cd9101b6327462985f8dc50dabbcccb157330dbd2",
@@ -856,8 +856,8 @@
     "date": "2026-12-08"
   },
   "festival:nu-festival": {
-    "hash": "2c9ba84a06c60c1079757466c3c34961106755353cc7162cd8d3edff17551b4f",
-    "date": "2026-11-27"
+    "hash": "69b9212853348ae3737f6f6b2eb6d7b2d5b717996d0be309695b12322a52f322",
+    "date": "2026-12-16"
   },
   "festival:odyssey": {
     "hash": "342f86d9c0102dad4519d63a5e3dafd60754c49d586a1ec224f1e7f2ed15f4c9",
@@ -892,8 +892,8 @@
     "date": "2026-12-06"
   },
   "festival:paramount": {
-    "hash": "11ad4468784b4f5989527502fb485aed03332a349c51bc517fda3cb0ef1c5826",
-    "date": "2026-12-07"
+    "hash": "17b08777bd61988ea58df5daf93db74b19fe1a557c6432e9f298abe0f42c8800",
+    "date": "2026-12-16"
   },
   "festival:prox": {
     "hash": "2ed5b94c3644968877c5b94fb01eca2636a83047ab46878156a9a2500a818291",
@@ -1116,8 +1116,8 @@
     "date": "2026-12-12"
   },
   "venue:enter": {
-    "hash": "01a83ebd813d39d446014b9dc8061ca05a80a3a9fb3de2ed49ee7b582b9a010b",
-    "date": "2026-12-12"
+    "hash": "5d2fc38b9bf5d515307fa50c5d8aa469a7c2739a5ea18e0d10a43f7775e93937",
+    "date": "2026-12-16"
   },
   "venue:flo-soak-in": {
     "hash": "cf98d5be6768478c6d9b52107b4ec6096761e8511d09866b60ecd423eb9d1ffb",
@@ -1156,8 +1156,8 @@
     "date": "2026-12-10"
   },
   "venue:mago": {
-    "hash": "83dd4412acdc0e444b225cb91403be95dff51e90027a5790c1d4b5e4c508c247",
-    "date": "2026-12-12"
+    "hash": "f269c6b442dd596f9e548011fc856904638a4574bdcc6d2321f4b948a8cedad9",
+    "date": "2026-12-16"
   },
   "venue:meimei": {
     "hash": "b62781ffe9e29269c419fbbe4748ee83635c5e1cc5a764c19aefae53e2d844bc",
