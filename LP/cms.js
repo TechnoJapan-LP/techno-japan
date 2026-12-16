@@ -9120,12 +9120,13 @@ function scheduleTrashSync_(){
 }
 async function migrateLocalTrash_(){
   if(!cmsIsAdmin_())return;
-  let items=getTrash();
-  for(let i=0;i<items.length;i++){
-    const it=items[i], r=await gasPostJson_({action:'cms_trash_add',section:it.section,name:trashItemLabel_(it.row),item:{row:it.row,children:it.children||null,deletedAt:it.deletedAt}});
+  const queue=getTrash().slice();
+  let remaining=queue.slice();
+  for(const it of queue){
+    const r=await gasPostJson_({action:'cms_trash_add',section:it.section,name:trashItemLabel_(it.row),item:{row:it.row,children:it.children||null,deletedAt:it.deletedAt}});
     if(r&&r.status==='ok'){
-      items=items.filter(x=>x!==it);
-      if(items.length)localStorage.setItem(TRASH_KEY,JSON.stringify(items));else localStorage.removeItem(TRASH_KEY);
+      remaining=remaining.filter(x=>x!==it);
+      if(remaining.length)localStorage.setItem(TRASH_KEY,JSON.stringify(remaining));else localStorage.removeItem(TRASH_KEY);
     }
   }
 }
