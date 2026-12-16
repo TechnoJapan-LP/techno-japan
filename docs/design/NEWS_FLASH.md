@@ -7,10 +7,11 @@
 - 速報は既存の記事カテゴリ `NEWS` を使う（新カテゴリは作らない）。
 - **TOP の先頭（リードのカルーセル）に期限なしで載る。** リードは全記事の新しい順 4 本なので、新しい記事が出れば自然に後ろへ下がる（今の挙動のまま）。
 - TOP に「NEWS」の固定枠を新設し、最新の NEWS 5 本の見出しを並べる。
-- TOP の Stories（記事一覧）と Future 枠には NEWS を出さない。
-- NEWS ページ（news.html）: 「ALL」には NEWS を出さない。「NEWS」タブにだけ全件残る。
-- 記事ページ自体は残す（検索・Google ニュース）。他記事の「関連記事」にも NEWS は出さない。
+- TOP の Future 枠には NEWS を出さない。Stories（記事一覧）には NEWS を含める。
+- NEWS ページ（news.html）: 「ALL」に NEWS を含める。「NEWS」タブには全件残る。
+- 記事ページ自体は残す（検索・Google ニュース）。他記事の「関連記事」にも NEWS を含める。
 - **2026-12-07 改訂:** フェス・アーティスト・会場の詳細ページの記事欄には NEWS も出す。記事どうしの関連記事からは外したまま。
+- **2026-12-17 改訂:** NEWS を NEWS ハブの ALL、TOP Stories、記事ページの関連記事にも含める。TOP Future は従来どおり NEWS を除外する。
 - TOP 画像は、DB に既にあるフェスの素材（FESTIVALS.image / flyer、最新回の EDITIONS.FLYER）を背景にして、
   Techno Japan の文字組みを CMS の中で重ねて作る（外部の画像を新たに取り込まない）。
 - 英語版（title_en / excerpt_en / body_en）も同時に作る。
@@ -21,11 +22,11 @@
 |---|---|---|
 | TOP リード | LP/top-phase2.js | 変更なし（NEWS も新しい順で入る） |
 | TOP Future | LP/top-phase2.js | NEWS を除外 |
-| TOP Stories | LP/top-phase2.js | NEWS を除外 |
+| TOP Stories | LP/top-phase2.js | NEWS を含める（Future カード・リードは除外） |
 | TOP NEWS 枠（新設） | LP/index.html ＋ top-phase2.js | Stories の前に `#top2-news`。最新 NEWS 5 本: 日付・見出し・フェス名。0 本なら枠ごと非表示 |
-| NEWS ハブ | LP/news-phase3.js | category=ALL のとき NEWS を除外。NEWS タブでは全件 |
-| 関連記事 | scripts/build-detail-pages.mjs | 他記事の関連記事候補から NEWS を除外 |
-| フェス・アーティスト・会場の詳細ページの Stories | scripts/build-detail-pages.mjs | 2026-12-07 改訂: NEWS も表示。記事どうしの関連記事からは引き続き除外 |
+| NEWS ハブ | LP/news-phase3.js | category=ALL に NEWS を含める。NEWS タブでは全件 |
+| 関連記事 | scripts/build-detail-pages.mjs | 他記事の関連記事候補に NEWS を含める |
+| フェス・アーティスト・会場の詳細ページの Stories | scripts/build-detail-pages.mjs | 2026-12-07 改訂: NEWS も表示。記事どうしの関連記事も 2026-12-17 改訂で NEWS を含める |
 
 EN ハブは `enHubFromJa` が生成する（JA と同じ JS）。生成後に JA/EN の行数を比較する（AGENTS.md）。
 

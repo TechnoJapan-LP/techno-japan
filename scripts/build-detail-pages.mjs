@@ -1918,7 +1918,7 @@ function articlePage(a, resolveEntities, lang = 'ja', festivals = [], editionsBy
 
   const articleDateKey = (item) => String(item.publishedAt || item.date || '').trim();
   const publishedArticles = (articles || [])
-    .filter((item) => item && isArticleLive(item) && !isNewsArticle(item) && item.id && item.id !== a.id)
+    .filter((item) => item && isArticleLive(item) && item.id && item.id !== a.id)
     .sort((x, y) => articleDateKey(y).localeCompare(articleDateKey(x)));
   const relatedArticles = [];
   const addRelated = (items) => {

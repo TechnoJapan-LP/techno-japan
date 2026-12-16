@@ -47,7 +47,7 @@
   var future = nonNews.filter(function (a) { return a.featured === true || String(a.featured).toLowerCase() === 'true'; }).slice(0, 2); if (future.length < 2) future = future.concat(nonNews.filter(function (a) { return String(a.category || '').toUpperCase() === 'GUIDE' && future.indexOf(a) < 0; }).slice(0, 2 - future.length));
   var futureIds = new Set(future.map(function (a) { return a.id; }));
   var leads = articles.filter(function (a) { return !futureIds.has(a.id); }).slice(0, 4);
-  var stories = nonNews.filter(function (a) { return !futureIds.has(a.id) && leads.indexOf(a) < 0; }).slice(0, 6);
+  var stories = articles.filter(function (a) { return !futureIds.has(a.id) && leads.indexOf(a) < 0; }).slice(0, 6);
   var leadTrack = document.getElementById('top2-lead-track');
   leadTrack.innerHTML = leads.map(function (a, i) {
     return '<a class="top2-panel" href="' + detailHref('articles', a.id) + '"><div class="top2-panel-photo">'
