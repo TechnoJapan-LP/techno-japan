@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-15T14:19:50.138Z",
+  "generatedAt": "2026-12-16T08:43:36.568Z",
   "days": 30,
   "source": "ga4",
   "items": [
     {
       "id": "japan-festival-2026-october",
-      "views": 182
+      "views": 176
     },
     {
       "id": "dei-fest-2026-info",
@@ -13,11 +13,11 @@
     },
     {
       "id": "japan-festival-2026-november",
-      "views": 80
+      "views": 74
     },
     {
       "id": "mutek-jp-2026-info",
-      "views": 70
+      "views": 69
     },
     {
       "id": "resonance-2026-info",
@@ -25,23 +25,23 @@
     },
     {
       "id": "rdc-2027-lineup",
-      "views": 60
+      "views": 61
     },
     {
       "id": "rural-2027-lineup",
-      "views": 54
+      "views": 55
     },
     {
       "id": "labyrinth-2026-info",
-      "views": 50
+      "views": 51
     },
     {
       "id": "nippachi-2026-info",
-      "views": 37
+      "views": 38
     },
     {
       "id": "denki-bodhisattva-2026-info",
-      "views": 31
+      "views": 33
     },
     {
       "id": "asia-music-event-2026-news",
@@ -52,16 +52,20 @@
       "views": 26
     },
     {
+      "id": "asia-festival-2026-second",
+      "views": 25
+    },
+    {
       "id": "otsukimi-2026-info",
       "views": 25
     },
     {
-      "id": "asia-festival-2026-second",
-      "views": 24
-    },
-    {
       "id": "topia-2026-info",
       "views": 23
+    },
+    {
+      "id": "fly-to-the-moon-2026-info",
+      "views": 17
     },
     {
       "id": "forest-sound-camp-info",
@@ -72,16 +76,12 @@
       "views": 16
     },
     {
-      "id": "fly-to-the-moon-2026-info",
+      "id": "intergalactic-2026-info",
       "views": 15
     },
     {
-      "id": "intergalactic-2026-info",
-      "views": 14
-    },
-    {
       "id": "sawagi-festival-2026-info",
-      "views": 12
+      "views": 11
     },
     {
       "id": "treak-2026-info",
@@ -104,11 +104,11 @@
       "views": 6
     },
     {
-      "id": "loa-lost-paradise-2026-info",
-      "views": 5
+      "id": "bondisco-2026-info",
+      "views": 4
     },
     {
-      "id": "bondisco-2026-info",
+      "id": "loa-lost-paradise-2026-info",
       "views": 4
     },
     {
@@ -116,16 +116,20 @@
       "views": 4
     },
     {
-      "id": "post-20251120",
-      "views": 3
-    },
-    {
       "id": "synapse-2026-info",
-      "views": 3
+      "views": 4
     },
     {
       "id": "transcendence-2025-report",
       "views": 3
+    },
+    {
+      "id": "post-20251120",
+      "views": 2
+    },
+    {
+      "id": "querico-yoyaku-2026-info",
+      "views": 1
     },
     {
       "id": "shifumiz-2026-info",

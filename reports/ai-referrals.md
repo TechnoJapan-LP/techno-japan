@@ -1,25 +1,25 @@
 # AI経由の流入
 
-取得日時: 2026-12-15T14:19:52.077Z
+取得日時: 2026-12-16T08:43:38.257Z
 
 | 期間 | AIセッション | 全体セッション | AI割合 |
 |---|---:|---:|---:|
-| 直近28日（2026-11-18〜2026-12-15） | 138 | 2354 | 5.86% |
-| 前の28日（2026-10-21〜2026-11-17） | 0 | 0 | 0.00% |
+| 直近28日（2026-11-19〜2026-12-16） | 139 | 2311 | 6.01% |
+| 前の28日（2026-10-22〜2026-11-18） | 0 | 0 | 0.00% |
 
 ## 直近28日：参照元別
 
 | 参照元 | セッション | ユーザー |
 |---|---:|---:|
-| chatgpt.com | 130 | 125 |
+| chatgpt.com | 131 | 126 |
 | gemini.google.com | 8 | 8 |
 
 ### 直近28日：ランディングページ上位20
 
 | ランディングページ | セッション | ユーザー |
 |---|---:|---:|
-| / | 15 | 15 |
-| /en/articles/topia-2026-info.html | 13 | 13 |
+| / | 16 | 16 |
+| /en/articles/topia-2026-info.html | 10 | 10 |
 | /en/festivals/labyrinth.html | 9 | 7 |
 | /en/index.html | 8 | 6 |
 | /festivals/ala.html | 6 | 6 |
@@ -35,9 +35,9 @@
 | /en/venues.html?area=OSAKA | 3 | 3 |
 | /articles/dei-fest-2026-info.html | 2 | 2 |
 | /articles/japan-festival-2026-november.html | 2 | 2 |
+| /articles/rural-2027-lineup.html | 2 | 2 |
 | /en/ | 2 | 2 |
 | /en/articles/forest-sound-camp-info.html | 2 | 2 |
-| /en/articles/intergalactic-2026-info.html | 2 | 2 |
 
 ## 前の28日：参照元別
 
@@ -59,6 +59,7 @@
 | /articles/japan-festival-2026-october.html | 0 | 0 |
 | /articles/mutek-jp-2026-info.html | 0 | 0 |
 | /articles/resonance-2026-info.html | 0 | 0 |
+| /articles/rural-2027-lineup.html | 0 | 0 |
 | /articles/sawagi-festival-2026-info.html | 0 | 0 |
 | /articles/the-vault-denki-bodhisattva-2026-info.html | 0 | 0 |
 | /articles/transcendence-2025-report.html | 0 | 0 |
@@ -69,4 +70,3 @@
 | /en/articles/dei-fest-2026-info.html | 0 | 0 |
 | /en/articles/denki-bodhisattva-2026-info.html | 0 | 0 |
 | /en/articles/forest-sound-camp-info.html | 0 | 0 |
-| /en/articles/intergalactic-2026-info.html | 0 | 0 |

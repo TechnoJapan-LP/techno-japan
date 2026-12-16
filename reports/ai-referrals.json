@@ -1,27 +1,27 @@
 {
-  "generatedAt": "2026-12-15T14:19:52.077Z",
+  "generatedAt": "2026-12-16T08:43:38.257Z",
   "propertyId": "535755449",
   "periods": {
     "current": {
-      "startDate": "2026-11-18",
-      "endDate": "2026-12-15",
+      "startDate": "2026-11-19",
+      "endDate": "2026-12-16",
       "label": "直近28日"
     },
     "previous": {
-      "startDate": "2026-10-21",
-      "endDate": "2026-11-17",
+      "startDate": "2026-10-22",
+      "endDate": "2026-11-18",
       "label": "前の28日"
     }
   },
   "current": {
-    "sessions": 138,
-    "totalUsers": 133,
-    "share": 0.05862361937128292,
+    "sessions": 139,
+    "totalUsers": 134,
+    "share": 0.060147122457810474,
     "bySource": [
       {
         "source": "chatgpt.com",
-        "sessions": 130,
-        "totalUsers": 125
+        "sessions": 131,
+        "totalUsers": 126
       },
       {
         "source": "gemini.google.com",
@@ -32,13 +32,13 @@
     "topLandingPages": [
       {
         "landingPage": "/",
-        "sessions": 15,
-        "totalUsers": 15
+        "sessions": 16,
+        "totalUsers": 16
       },
       {
         "landingPage": "/en/articles/topia-2026-info.html",
-        "sessions": 13,
-        "totalUsers": 13
+        "sessions": 10,
+        "totalUsers": 10
       },
       {
         "landingPage": "/en/festivals/labyrinth.html",
@@ -116,6 +116,11 @@
         "totalUsers": 2
       },
       {
+        "landingPage": "/articles/rural-2027-lineup.html",
+        "sessions": 2,
+        "totalUsers": 2
+      },
+      {
         "landingPage": "/en/",
         "sessions": 2,
         "totalUsers": 2
@@ -124,15 +129,10 @@
         "landingPage": "/en/articles/forest-sound-camp-info.html",
         "sessions": 2,
         "totalUsers": 2
-      },
-      {
-        "landingPage": "/en/articles/intergalactic-2026-info.html",
-        "sessions": 2,
-        "totalUsers": 2
       }
     ],
-    "allSessions": 2354,
-    "allTotalUsers": 1837
+    "allSessions": 2311,
+    "allTotalUsers": 1809
   },
   "previous": {
     "sessions": 0,
@@ -197,6 +197,11 @@
         "totalUsers": 0
       },
       {
+        "landingPage": "/articles/rural-2027-lineup.html",
+        "sessions": 0,
+        "totalUsers": 0
+      },
+      {
         "landingPage": "/articles/sawagi-festival-2026-info.html",
         "sessions": 0,
         "totalUsers": 0
@@ -243,11 +248,6 @@
       },
       {
         "landingPage": "/en/articles/forest-sound-camp-info.html",
-        "sessions": 0,
-        "totalUsers": 0
-      },
-      {
-        "landingPage": "/en/articles/intergalactic-2026-info.html",
         "sessions": 0,
         "totalUsers": 0
       }
