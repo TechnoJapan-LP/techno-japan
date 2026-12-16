@@ -93,7 +93,7 @@ async function checkMobileNewsLayout() {
 
   try {
     let target;
-    for (let i = 0; i < 50 && !target; i++) {
+    for (let i = 0; i < 200 && !target; i++) {
       await delay(100);
       try { target = (await (await fetch(`http://127.0.0.1:${port + 1}/json`)).json()).find((item) => item.type === 'page'); } catch {}
     }

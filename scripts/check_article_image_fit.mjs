@@ -183,7 +183,7 @@ let ws;
 try {
   if (typeof WebSocket !== 'function') throw new Error('この Node.js には WebSocket がありません');
   let target;
-  for (let i = 0; i < 50 && !target; i++) {
+  for (let i = 0; i < 200 && !target; i++) {
     await new Promise(resolve => setTimeout(resolve, 100));
     try { target = (await (await fetch(`http://127.0.0.1:${port + 1}/json`)).json()).find(t => t.type === 'page'); } catch {}
   }

@@ -19996,3 +19996,24 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 ### 次の担当への注意・判断待ち
 - yamauto-2026（開催済み 2026/8/22–30、EDITIONS に抜け）はシート上 approved のまま。apply すると STATUS・FLYER が不適切になるので、CMS の「＋ 開催回を追加」で STATUS=finished・フライヤー込みで追加し、提案行は rejected か pending にする（ユーザー判断待ち）。
 - 開催済みの回を提案に載せる場合、現在の applyApproved は「これからの回」前提（STATUS=announced 固定・最新回への FLYER コピー）。過去回にも対応させるかは未判断。
+
+## 2026-12-16 実ブラウザ検査の Chrome 起動待ちを 5秒→20秒に
+
+### 実施
+- 上の handoff 追記を push する際、pre-push の preflight で「モバイル検索モーダル」「safe-area ヘッダー」が「Chrome DevTools のページに接続できません」で2回続けて失敗（単独実行では成功）。120件超を続けて回した後の Linux コンテナでは Chrome の起動が 5秒（100ms×50回）を超えることがあるため。
+- 同じ待ち方の7本（check_article_image_fit / check_mobile_language_toggles / check_news_flash / check_safe_area_header / check_search_modal / check_top_intro / check_venue_maps）で上限を 200回（20秒）に。成功時は従来どおり起動次第すぐ進むので、所要時間は変わらない。ユーザー了承（A）。
+
+### コミット
+- 本エントリを含む test コミット
+
+### 検証
+- 7本を単独実行し全て成功。preflight 全件は pre-push で実行。
+
+### 変更したパターン
+- 検査スクリプトの Chrome 起動待ちの上限（7本）。
+
+### 未確認の類似パターン
+- 待ち方が別の形（`attempt < N` 以外、Playwright 等）の検査は未確認。
+
+### 次の担当への注意・判断待ち
+- なし

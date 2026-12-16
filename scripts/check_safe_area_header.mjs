@@ -42,7 +42,7 @@ const chrome = spawn(chromePath(), ['--headless=new', '--no-sandbox', '--disable
 
 try {
   let target;
-  for (let i = 0; i < 50 && !target; i++) { await delay(100); try { target = (await (await fetch(`http://127.0.0.1:${port + 1}/json`)).json()).find(t => t.type === 'page'); } catch {} }
+  for (let i = 0; i < 200 && !target; i++) { await delay(100); try { target = (await (await fetch(`http://127.0.0.1:${port + 1}/json`)).json()).find(t => t.type === 'page'); } catch {} }
   if (!target) throw new Error('Chrome DevTools のページに接続できません');
   const ws = new WebSocket(target.webSocketDebuggerUrl);
   await new Promise((resolve, reject) => { ws.addEventListener('open', resolve); ws.addEventListener('error', reject); });
