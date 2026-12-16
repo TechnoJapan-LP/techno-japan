@@ -5,8 +5,8 @@
     <link>https://techno-japan.media</link>
     <description>Japan&apos;s underground techno and house music media platform.</description>
     <language>ja-JP</language>
-    <lastBuildDate>Tue, 15 Dec 2026 22:22:43 +0900</lastBuildDate>
-    <!-- items-hash: 99a73a2f500ab12d978f3172ce2bbddc6307264adf32d74c98e272db93f797b6 -->
+    <lastBuildDate>Thu, 17 Dec 2026 00:49:41 +0900</lastBuildDate>
+    <!-- items-hash: 35f905ad0b0e7b879899e49c034feb0c7e1457d95a0129dc2d95500f4e22784b -->
     <atom:link href="https://techno-japan.media/rss.xml" rel="self" type="application/rss+xml"/>
     <item>
       <title>Nippachi Festival</title>
@@ -89,14 +89,6 @@
       <description>Kanagawa — PROXは、畑をリニューアルして生まれた神奈川・大磯のDAN OISOで、昼から翌朝まで続く音楽フェス。日中のライブを経て、23時からは屋根付きのアーチ状ステージでDJが主役に。SUNGA、Dazzle Drums、カワムラユキらが音をつなぎ、朝5時まで踊り明かします。キャンプでも、夜からの参加でも。かつて農地だった場所で、音楽と土地、異なるシーンが交わる一夜です。</description>
     </item>
     <item>
-      <title>FESTIVAL de FRUE</title>
-      <link>https://techno-japan.media/festivals/festival-de-frue.html</link>
-      <guid isPermaLink="true">https://techno-japan.media/festivals/festival-de-frue.html</guid>
-      <pubDate>Sat, 31 Oct 2026 00:00:00 +0900</pubDate>
-      <category>Festival</category>
-      <description>Shizuoka — 「魂のふるえる音楽体験」を掲げ、2017年から静岡・掛川のつま恋リゾート 彩の郷で開かれてきたフェスティバル。ダンスミュージックの側からではなく、実験音楽とワールドミュージックの側から編まれたラインナップが特徴で、ジャズ、ブラジル音楽、テクノ、サイケデリック、ロックが同じ2日間に並ぶ。10回目の2026年は、モロッコのThe Master Musicians of Joujouka、Acid Pauli、Juana Molina、Sylvan Esso、Sam Gendel、坂本慎太郎、悪魔の沼ら23組が出演した。都市型の1日限りのスピンオフとして、東京・立川ステージガーデンでFESTIVAL FRUEZINHOも開かれている。</description>
-    </item>
-    <item>
       <title>PARALLEL WORLD</title>
       <link>https://techno-japan.media/festivals/parallel-world.html</link>
       <guid isPermaLink="true">https://techno-japan.media/festivals/parallel-world.html</guid>
@@ -151,38 +143,6 @@
       <pubDate>Sat, 17 Oct 2026 00:00:00 +0900</pubDate>
       <category>Festival</category>
       <description>Shizuoka — 静岡・浜松の山あい、標高600mの龍山秘密村で開かれるオープンエア。テクノ、プログレッシブ、トランスを軸にした2日間で、2026年はKEN ISHII、HIROSHI WATANABE aka KAITO、Shingo Nakamura、A.Mochi、Yebisu303ら50組を超えるアーティストが出演した。小川が流れるキャンプ場にテント村ができ、気に入った音の場所に構えて過ごせる。設置済みのレンタルテントや6人用ロッジ、浜松駅からのシャトル便も用意される。2025年に続き、同じ会場での開催となった。</description>
-    </item>
-    <item>
-      <title>Intergalactic Festival</title>
-      <link>https://techno-japan.media/festivals/intergalactic.html</link>
-      <guid isPermaLink="true">https://techno-japan.media/festivals/intergalactic.html</guid>
-      <pubDate>Fri, 16 Oct 2026 00:00:00 +0900</pubDate>
-      <category>Festival</category>
-      <description>Tokyo — INTERGALACTICは、東京を拠点に開催されるブティック型の没入型アート＆ミュージックフェスティバルです。音楽だけではなく、光、アート、空間そのものを含めてひとつの体験としてデザインすることをコンセプトに、毎回その会場の個性を活かしながら、カスタムのライトインスタレーション、レーザー、デジタルアート、ライブパフォーマンス、チルスペースなどを組み合わせ、会場全体を一時的な別世界へと変えていきます。音楽はテクノを軸にしながらもジャンルを限定せず、時間帯や空間に合わせて幅広くキュレーションしています。ダンスフロアだけではなく、アートを見たり、人と出会ったり、森の中を歩いたり、それぞれの過ごし方で楽しめる空間を目指しています。</description>
-    </item>
-    <item>
-      <title>Labyrinth</title>
-      <link>https://techno-japan.media/festivals/labyrinth.html</link>
-      <guid isPermaLink="true">https://techno-japan.media/festivals/labyrinth.html</guid>
-      <pubDate>Sat, 10 Oct 2026 00:00:00 +0900</pubDate>
-      <category>Festival</category>
-      <description>Gunma — The Labyrinthは、Mindgamesが主催する日本を代表する野外レイヴ。会場は群馬・みなかみ、標高1,000mの森にある宝台樹キャンプ場。サイケデリックなテクノ、アンビエント、ディープハウスを軸に、ひとつのフロアで3日間の音を途切れなく組み上げていく。昼の光、夕暮れ、深夜、夜明け。時間の移ろいに合わせて音が変わり、3日間がひとつの物語として構成される。サウンドシステムはFunktion-One。チケットには3泊分のキャンプが含まれ、森に泊まり込んで過ごすことを前提に設計されている。</description>
-    </item>
-    <item>
-      <title>TREKs</title>
-      <link>https://techno-japan.media/festivals/treks.html</link>
-      <guid isPermaLink="true">https://techno-japan.media/festivals/treks.html</guid>
-      <pubDate>Sat, 10 Oct 2026 00:00:00 +0900</pubDate>
-      <category>Festival</category>
-      <description>Kyoto — TREKsは、京都市左京区久多の大黒谷キャンプ場で開かれる野外フェスティバル。掲げるのは「Temporary Commune of Music, Art &amp; Nature」。杉やヒノキ、天然のブナ林に囲まれ、渓流が流れる森で、キャンプやハンモック、焚き火を楽しむ人、駆け回る子どもたち、朝まで踊る人が、それぞれの時間を過ごしながらひとつの空間を共有する。音楽は時代を超えて聴かれてきたクラシックスと、現在進行形のダンスミュージック。世界で培われた感性と日本各地のカルチャーが、この森で交差する。</description>
-    </item>
-    <item>
-      <title>EACH STORY</title>
-      <link>https://techno-japan.media/festivals/each-story.html</link>
-      <guid isPermaLink="true">https://techno-japan.media/festivals/each-story.html</guid>
-      <pubDate>Sat, 03 Oct 2026 00:00:00 +0900</pubDate>
-      <category>Festival</category>
-      <description>Nagano — 長野・野辺山高原、標高約1,350mの五光牧場オートキャンプ場で開かれるリスニングフェスティバル。2019年に始まり、大規模化を目指さず口コミで育ってきた。八ヶ岳を望む草原と森、ステージ前の池に音が揺らめく環境で、「深く聴く」ことを軸に据える。2026年は10カ国から25組が出演し、Fennesz、Alice Phoebe Lou、Goldmund、Jim O</description>
     </item>
     <item>
       <title>Transcendence | 野外テクノパーティで見た次世代ジェネレーションの可能性</title>
@@ -445,6 +405,14 @@
       <link>https://techno-japan.media/articles/querico-yoyaku-2026-info.html</link>
       <guid isPermaLink="true">https://techno-japan.media/articles/querico-yoyaku-2026-info.html</guid>
       <pubDate>Tue, 15 Dec 2026 00:00:00 +0900</pubDate>
+      <category>NEWS</category>
+      <description></description>
+    </item>
+    <item>
+      <title>KYOTOPHONIE 2027 | Thomas Bangalterが、京都の寺とホールとクラブで「時間」をめぐる1か月を組む</title>
+      <link>https://techno-japan.media/articles/kyotophonie-2027-info.html</link>
+      <guid isPermaLink="true">https://techno-japan.media/articles/kyotophonie-2027-info.html</guid>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 +0900</pubDate>
       <category>NEWS</category>
       <description></description>
     </item>
