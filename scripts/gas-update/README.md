@@ -158,6 +158,21 @@ var deny = cmsDenyForRole_(data, auth); if (deny) return buildResponse(deny);
 
 保存後、Apps Script の対象デプロイを「新バージョン」で再デプロイする。ロールバック時はこの1行を削除して再デプロイする（`Auth.gs` の追記は残っていても、呼び出されなければ拒否は発生しない）。
 
+## 共有ごみ箱（Trash.gs）
+
+**2026-12-16 バージョン71で反映済み（戻し先 v70）。**
+
+本番では新しいファイルを作らず、[`Trash.gs`](Trash.gs) の中身を `Auth.gs` の**末尾に追記**してある。
+あわせて `Auth.gs` の `CMS_ADMIN_ONLY_ACTIONS` に `cms_trash_add` / `cms_trash_list` / `cms_trash_remove` を追加。
+`コード.gs` の doPost では、`cmsDenyForRole_` の行と `cms_(users_|whoami)` の振り分け行の**後**に次の1行を入れた
+（編集者はまず `cmsDenyForRole_` で止まる）。
+
+```js
+if (String(data.action || '').indexOf('cms_trash_') === 0) return buildResponse(cmsTrashAction_(data, auth));
+```
+
+データはスプレッドシートの `CMS_TRASH` シート（初回に自動作成）。Publish はこのシートを読まない。
+
 ## ロールバック
 
 Auth.gs とコード.gsを元に戻し、同じ手順で新しいバージョンをデプロイします。貼り替え前のAuth.gsは次の内容です。

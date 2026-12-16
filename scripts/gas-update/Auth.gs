@@ -126,7 +126,7 @@ function cmsGuardedUpdateRow_(data) {
 }
 function cmsRevokeAllSessions_() { cmsWriteSessions_({}); }
 
-var CMS_ADMIN_ONLY_ACTIONS = ['publish_data_js', 'delete_row'];
+var CMS_ADMIN_ONLY_ACTIONS = ['publish_data_js', 'delete_row', 'cms_trash_add', 'cms_trash_list', 'cms_trash_remove'];
 function cmsDenyForRole_(data, auth) {
   var bulk = data && data.__bulk; if (data) delete data.__bulk;
   var role = auth && auth.user ? auth.user.role : 'admin';

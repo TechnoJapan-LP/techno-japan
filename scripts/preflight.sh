@@ -174,7 +174,9 @@ run "記事フォームの状態保持"            python3 scripts/check_cms_art
 run "CMS同時編集の上書き防止"            node scripts/check_cms_edit_conflict.mjs
 run "CMS同時編集の実ブラウザprobe"        node scripts/check_cms_edit_conflict_browser.mjs
 run "CMSメンバーの実ブラウザ操作"          node scripts/check_cms_members_real.mjs
+run "CMS共有ごみ箱の実ブラウザ操作"        node scripts/check_cms_trash_real.mjs
 run "GAS認証・メンバー・上書き防止"        node scripts/check_gas_auth_users.mjs
+run "GAS共有ごみ箱"                        node scripts/check_gas_trash.mjs
 run "CMSメンバーUI・ログインprobe"         node scripts/check_cms_members_browser.mjs
 run "CMS公開待ちの変更"                    node scripts/check_cms_pending_changes.mjs
 run "CMS公開待ちの変更（実ブラウザ）"         node scripts/check_cms_pending_changes_real.mjs

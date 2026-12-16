@@ -327,6 +327,7 @@ function applyCmsRoleUi_(){
     const parent=el.parentElement;
     if(parent?.parentElement?.classList.contains('sidebar') && parent.children.length===1 && parent.children[0]===el) parent.hidden=!admin;
   });
+  if(admin && AUTH_TOKEN) scheduleTrashSync_();
   return admin;
 }
 function initCmsMembers_(){
@@ -445,6 +446,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   organizeForm('author', AUTHOR_FORM_SPEC);
   renderRecentItems();
   renderTrashCount();
+  if(cmsIsAdmin_() && AUTH_TOKEN) scheduleTrashSync_();
   refreshImageSyncButton();
   initKeyboardShortcuts();
   loadAuthorsForDropdown();
@@ -8159,14 +8161,14 @@ function confirmDelete(section,rowNum,name){
     return toast('開催回データを読み込めていません。少し待ってからもう一度お試しください','error');
   }
   pendingDelete={section,rowNum};
-  document.getElementById('confirmTitle').textContent='DELETE';
+  document.getElementById('confirmTitle').textContent='削除確認';
   if(section==='festival'){
     const row=listCache.festival?.find(r=>String(r._row)===String(rowNum));
     const children=collectFestivalChildren_(row?.id||row?.ID||'');
     document.getElementById('confirmMsg').textContent=children.editions.length||children.lineups.length
-      ? '"'+name+'" を削除します。\n開催回 '+children.editions.length+'件 と 出演者 '+children.lineups.length+'件 も一緒に削除されます。\n元に戻せません。'
-      : '"'+name+'" will be permanently deleted. This cannot be undone.';
-  } else document.getElementById('confirmMsg').textContent='"'+name+'" will be permanently deleted. This cannot be undone.';
+      ? '「'+name+'」を削除します。\n開催回 '+children.editions.length+'件 と 出演者 '+children.lineups.length+'件 も一緒に削除されます。\nごみ箱から戻せるのはフェス本体だけで、開催回・出演者は戻せません。'
+      : '「'+name+'」を削除します。30日間は左メニューの「ごみ箱」から戻せます。';
+  } else document.getElementById('confirmMsg').textContent='「'+name+'」を削除します。30日間は左メニューの「ごみ箱」から戻せます。';
   document.getElementById('confirmOk').onclick=executeDelete;
   document.getElementById('confirmDialog').classList.add('show');
 }
@@ -8179,7 +8181,7 @@ function executeDelete(){
   const row = listCache[section]?.find(r => String(r._row) === String(rowNum));
   const children=section==='festival' ? collectFestivalChildren_(row?.id||row?.ID||'') : null;
   closeConfirm();
-  toast('Deleting...','info');
+  toast('削除中…','info');
   const targets=section==='festival'
     ? [
         ...children.lineups.map(r=>({sheet:'LINEUPS',row:Number(r._row),label:'LINEUPS'})),
@@ -8202,11 +8204,10 @@ function executeDelete(){
         if(!(d.status==='ok'||d.success)) throw new Error(target.label+' '+(d.message||'削除に失敗しました'));
         deleted.push(target.label+' '+target.row+'行');
       }
-      if(row) saveDeletedItem(section,row,children&&{editions:children.editions,lineups:children.lineups});
+      if(row) await saveDeletedItem(section,row,children&&{editions:children.editions,lineups:children.lineups});
       toast(section==='festival'&&children&&(children.editions.length||children.lineups.length)
-        ? '削除完了（開催回・出演者も削除）。Trashから戻せるのはフェス本体のみです'
-        : 'Deleted — undo via "Trash" in sidebar','success');
-      renderTrashCount();
+        ? '削除しました（開催回・出演者も削除）。ごみ箱から戻せるのはフェス本体だけです'
+        : '削除しました。左メニューの「ごみ箱」から戻せます','success');
       invalidateSheetCache(section);
       loadList(section, {force:true});
     }catch(e){
@@ -9095,83 +9096,96 @@ function renderStatsDialog(stats){
 
 /* ==============================================================
    TRASH / UNDO DELETE
-   削除した行を30日間localStorage保存 → 復元可能
+   共有ごみ箱はGAS、localStorageは旧版からの移行用だけに使う。
    ============================================================== */
 const TRASH_KEY = 'cms_trash_v1';
-const TRASH_TTL_MS = 30 * 24 * 60 * 60 * 1000;
+let trashCache = null;
+let trashStartupSyncStarted = false;
+const TRASH_SECTION_LABELS = {venue:'会場',festival:'フェス',artist:'アーティスト',event:'イベント',article:'記事',author:'書き手'};
+function trashItemLabel_(row){ return row && (row.name || row.title || row.id) || '(名前なし)'; }
 function getTrash(){
   try {
-    const items = JSON.parse(localStorage.getItem(TRASH_KEY) || '[]');
-    const now = Date.now();
-    return items.filter(i => (now - i.deletedAt) < TRASH_TTL_MS);
-  } catch(e) { return []; }
+    const items=JSON.parse(localStorage.getItem(TRASH_KEY)||'[]'), now=Date.now();
+    return items.filter(i=>now-Date.parse(i.deletedAt||'')<30*24*60*60*1000 || now-Number(i.deletedAt||0)<30*24*60*60*1000);
+  } catch(e){ return []; }
 }
-function saveDeletedItem(section, row, children){
-  const items = getTrash();
-  const item={ section, row: { ...row }, deletedAt: Date.now() };
-  if(children) item.children={editions:children.editions.map(r=>({...r})),lineups:children.lineups.map(r=>({...r}))};
-  items.unshift(item);
-  localStorage.setItem(TRASH_KEY, JSON.stringify(items.slice(0, 50)));
+async function loadTrash_(){
+  const r=await gasPostJson_({action:'cms_trash_list'});
+  if(r&&r.status==='ok'){trashCache=r.items||[];renderTrashCount();return trashCache;}
+  throw new Error(r&&r.message||'ごみ箱を読み込めませんでした');
+}
+function scheduleTrashSync_(){
+  if(trashStartupSyncStarted)return;
+  trashStartupSyncStarted=true;
+  migrateLocalTrash_().then(loadTrash_).catch(()=>{});
+}
+async function migrateLocalTrash_(){
+  if(!cmsIsAdmin_())return;
+  let items=getTrash();
+  for(let i=0;i<items.length;i++){
+    const it=items[i], r=await gasPostJson_({action:'cms_trash_add',section:it.section,name:trashItemLabel_(it.row),item:{row:it.row,children:it.children||null,deletedAt:it.deletedAt}});
+    if(r&&r.status==='ok'){
+      items=items.filter(x=>x!==it);
+      if(items.length)localStorage.setItem(TRASH_KEY,JSON.stringify(items));else localStorage.removeItem(TRASH_KEY);
+    }
+  }
+}
+async function saveDeletedItem(section,row,children){
+  const item={row:{...row},children:children?{editions:children.editions.map(r=>({...r})),lineups:children.lineups.map(r=>({...r}))}:null};
+  try{
+    const r=await gasPostJson_({action:'cms_trash_add',section,name:trashItemLabel_(row),item});
+    if(!r||r.status!=='ok')throw new Error(r&&r.message||'保存に失敗しました');
+    try{await loadTrash_();}catch(e){}
+  }catch(e){
+    const items=getTrash();items.unshift({section,row:{...row},children:item.children,deletedAt:Date.now()});
+    localStorage.setItem(TRASH_KEY,JSON.stringify(items.slice(0,50)));renderTrashCount();
+    toast('ごみ箱への保存に失敗したため、このパソコンだけに控えを残しました','error',6000);
+  }
 }
 function renderTrashCount(){
-  const el = document.getElementById('trash-count');
-  if(!el) return;
-  const n = getTrash().length;
-  el.textContent = n ? '('+n+')' : '';
+  const el=document.getElementById('trash-count');if(!el)return;
+  const n=trashCache===null?0:trashCache.length;el.textContent=n?'('+n+')':'';
 }
-function openTrash(){
-  if(!cmsIsAdmin_()) return toast('この操作は管理者だけができます','error');
-  const items = getTrash();
-  if(!items.length) return toast('Trash is empty','info');
-  const overlay = document.createElement('div');
-  overlay.className='dialog-overlay show';
-  overlay.style.zIndex=700;
-  overlay.innerHTML = `<div class="dialog-box" style="max-width:600px;max-height:80vh;overflow-y:auto">
-    <h3>🗑 Trash (${items.length})</h3>
-    <p>削除されたアイテム — 30日間保管。クリックで復元できます。</p>
-    <div id="trash-list">${items.map((it,i)=>{
-      const label = it.row.name || it.row.title || it.row.id || '(unnamed)';
-      const ago = Math.round((Date.now()-it.deletedAt)/1000/60);
-      const agoStr = ago<60?ago+'m ago':ago<1440?Math.round(ago/60)+'h ago':Math.round(ago/1440)+'d ago';
-      return `<div style="padding:10px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:10px">
-        <div><strong>${esc(label)}</strong><br><span style="color:var(--text3);font-size:.7rem">${esc(it.section)} · ${agoStr}</span></div>
-        <div style="display:flex;gap:6px">
-          <button class="btn btn-sm btn-green" onclick="restoreTrash(${i})">Restore</button>
-          <button class="btn btn-sm btn-accent" onclick="removeTrashPermanent(${i})">Delete</button>
-        </div>
-      </div>`;
-    }).join('')}</div>
-    <div class="btn-row" style="margin-top:16px"><button class="btn btn-sm" onclick="this.closest('.dialog-overlay').remove()">Close</button></div>
-  </div>`;
+function trashAgo_(value){
+  const minutes=Math.max(0,Math.floor((Date.now()-Date.parse(value))/60000));
+  return minutes<60?minutes+'分前':minutes<1440?Math.floor(minutes/60)+'時間前':Math.floor(minutes/1440)+'日前';
+}
+async function openTrash(){
+  if(!cmsIsAdmin_())return toast('この操作は管理者だけができます','error');
+  toast('ごみ箱を読み込み中…','info');
+  try{await migrateLocalTrash_();await loadTrash_();}catch(e){aiFail('ごみ箱',e.message);return;}
+  if(!trashCache.length)return toast('ごみ箱は空です','info');
+  const overlay=document.createElement('div');overlay.className='dialog-overlay show cms-trash-overlay';overlay.style.zIndex=700;
+  overlay.innerHTML=`<div class="dialog-box" style="max-width:min(600px,calc(100vw - 24px));max-height:80vh;overflow-y:auto;box-sizing:border-box">
+    <h3>${esc('🗑 ごみ箱（'+trashCache.length+'件）')}</h3><p>${esc('削除したデータを30日間保管します。どのパソコン・スマホから開いても同じ中身です。')}</p>
+    <div id="trash-list">${trashCache.map(it=>`<div data-trash-entry="${esc(it.id)}" style="padding:10px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+      <div style="min-width:0"><strong>${esc(it.name)}</strong><br><span style="color:var(--text3);font-size:.7rem">${esc(TRASH_SECTION_LABELS[it.section]||it.section)} · ${esc(trashAgo_(it.deletedAt))}${it.deletedBy?' · '+esc('削除: '+it.deletedBy):''}</span></div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn btn-sm btn-green" data-trash-id="${esc(it.id)}" data-trash-action="restore">${esc('元に戻す')}</button><button class="btn btn-sm btn-accent" data-trash-id="${esc(it.id)}" data-trash-action="remove">${esc('完全に消す')}</button></div>
+    </div>`).join('')}</div><div class="btn-row" style="margin-top:16px"><button class="btn btn-sm" data-trash-close="1">${esc('閉じる')}</button></div></div>`;
   document.body.appendChild(overlay);
+  overlay.querySelector('[data-trash-close]').addEventListener('click',()=>overlay.remove());
+  overlay.querySelectorAll('[data-trash-action="restore"]').forEach(b=>b.addEventListener('click',()=>restoreTrash(b.dataset.trashId)));
+  overlay.querySelectorAll('[data-trash-action="remove"]').forEach(b=>b.addEventListener('click',()=>removeTrashPermanent(b.dataset.trashId)));
 }
-function restoreTrash(idx){
-  const items = getTrash();
-  const it = items[idx];
-  if(!it) return;
-  const action = 'add_'+it.section;
-  const payload = { action, ...it.row };
-  delete payload._row;
-  toast('Restoring...','info');
-  fetch(GAS_URL,{method:'POST',body:JSON.stringify(payload)})
-    .then(r=>r.json()).then(d=>{
-      if(d.status==='ok'||d.success){
-        toast('Restored','success');
-        items.splice(idx,1);
-        localStorage.setItem(TRASH_KEY, JSON.stringify(items));
-        renderTrashCount();
-        document.querySelector('.dialog-overlay[style*="zIndex"]')?.remove();
-      } else toast('Restore failed: '+(d.message||''),'error');
-    }).catch(()=>toast('Restore error','error'));
+async function restoreTrash(id){
+  const it=(trashCache||[]).find(x=>String(x.id)===String(id));if(!it)return;
+  const entry=[...document.querySelectorAll('[data-trash-entry]')].find(el=>el.getAttribute('data-trash-entry')===String(id));
+  entry?.querySelectorAll('button').forEach(b=>b.disabled=true);
+  const payload={action:'add_'+it.section,...(it.item&&it.item.row||{})};delete payload._row;
+  try{
+    const added=await gasPostJson_(payload);if(!(added&&(added.status==='ok'||added.success)))throw new Error(added&&added.message||'復元に失敗しました');
+    const removed=await gasPostJson_({action:'cms_trash_remove',id});
+    if(!removed||removed.status!=='ok')toast('データは戻しましたが、ごみ箱から消せませんでした。ごみ箱を開き直して確認してください','error');
+    document.querySelector('.cms-trash-overlay')?.remove();invalidateSheetCache(it.section);
+    const active=document.querySelector('.section.active')?.id?.replace('sec-','');if(typeof loadList==='function'&&active===it.section)loadList(it.section,{force:true});
+    await loadTrash_();toast('元に戻しました','success');
+  }catch(e){aiFail('元に戻す',e.message);entry?.querySelectorAll('button').forEach(b=>b.disabled=false);}
 }
-function removeTrashPermanent(idx){
-  if(!confirm('完全に削除しますか？（復元できません）')) return;
-  const items = getTrash();
-  items.splice(idx,1);
-  localStorage.setItem(TRASH_KEY, JSON.stringify(items));
-  renderTrashCount();
-  document.querySelector('.dialog-overlay')?.remove();
-  openTrash();
+async function removeTrashPermanent(id){
+  if(!confirm('完全に消しますか？元に戻せなくなります'))return;
+  const r=await gasPostJson_({action:'cms_trash_remove',id});
+  if(!r||r.status!=='ok')return aiFail('ごみ箱',r&&r.message||'完全に消せませんでした');
+  await loadTrash_();document.querySelector('.cms-trash-overlay')?.remove();if(trashCache.length)openTrash();
 }
 
 /* ==============================================================
