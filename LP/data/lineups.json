@@ -1,6 +1,6 @@
 {
-  "_generatedAt": "2026-12-16T08:02:15.837Z",
-  "count": 3987,
+  "_generatedAt": "2026-12-16T11:20:28.189Z",
+  "count": 4769,
   "items": [
     {
       "EDITION_ID": "waifu-2026",
@@ -25531,17 +25531,4901 @@
       "SORT": "8"
     },
     {
-      "EDITION_ID": "signal-2026",
-      "ARTIST_ID": "mimu",
-      "ACT_LABEL": "Mimu",
+      "EDITION_ID": "annahme-2021",
+      "ARTIST_ID": "dj-yazi",
+      "ACT_LABEL": "DJ Yazi",
+      "SET_TYPE": "dj",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "annahme-2021",
+      "ACT_LABEL": "DJ Daisuke",
+      "SET_TYPE": "dj",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "annahme-2021",
+      "ACT_LABEL": "DJ TANAKA",
+      "SET_TYPE": "dj",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "annahme-2021",
+      "ACT_LABEL": "GATARI",
+      "SET_TYPE": "dj",
+      "SORT": "4"
+    },
+    {
+      "EDITION_ID": "annahme-2021",
+      "ACT_LABEL": "Hoppy",
+      "SET_TYPE": "dj",
+      "SORT": "5"
+    },
+    {
+      "EDITION_ID": "annahme-2021",
+      "ACT_LABEL": "Junya Yamamura",
+      "SET_TYPE": "dj",
+      "SORT": "6"
+    },
+    {
+      "EDITION_ID": "annahme-2021",
+      "ACT_LABEL": "MUKTA",
+      "SET_TYPE": "dj",
+      "SORT": "7"
+    },
+    {
+      "EDITION_ID": "annahme-2021",
+      "ARTIST_ID": "qmico",
+      "ACT_LABEL": "Qmico",
+      "SET_TYPE": "dj",
+      "SORT": "8"
+    },
+    {
+      "EDITION_ID": "annahme-2021",
+      "ACT_LABEL": "t0m0l0w",
       "SET_TYPE": "dj",
       "SORT": "9"
     },
     {
-      "EDITION_ID": "signal-2026",
-      "ACT_LABEL": "messyutaka",
+      "EDITION_ID": "annahme-2021",
+      "ACT_LABEL": "Toner",
       "SET_TYPE": "dj",
       "SORT": "10"
+    },
+    {
+      "EDITION_ID": "annahme-2021",
+      "ARTIST_ID": "tsutomu",
+      "ACT_LABEL": "Tsutomu",
+      "SET_TYPE": "dj",
+      "SORT": "11"
+    },
+    {
+      "EDITION_ID": "annahme-2021",
+      "ACT_LABEL": "Yuta Ushimado",
+      "SET_TYPE": "dj",
+      "SORT": "12"
+    },
+    {
+      "EDITION_ID": "festival-de-frue-2017",
+      "ARTIST_ID": "the-master-musicians-of-joujouka",
+      "ACT_LABEL": "The Master Musicians of Joujouka",
+      "SET_TYPE": "dj",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "festival-de-frue-2017",
+      "ARTIST_ID": "acid-pauli",
+      "ACT_LABEL": "Acid Pauli",
+      "SET_TYPE": "dj",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "festival-de-frue-2017",
+      "ACT_LABEL": "BaBaZuLa",
+      "SET_TYPE": "dj",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "festival-de-frue-2017",
+      "ACT_LABEL": "Vessel",
+      "SET_TYPE": "dj",
+      "SORT": "4"
+    },
+    {
+      "EDITION_ID": "festival-de-frue-2017",
+      "ARTIST_ID": "sunga",
+      "ACT_LABEL": "Sunga",
+      "SET_TYPE": "dj",
+      "SORT": "5"
+    },
+    {
+      "EDITION_ID": "festival-de-frue-2017",
+      "ACT_LABEL": "Mamazu",
+      "SET_TYPE": "dj",
+      "SORT": "6"
+    },
+    {
+      "EDITION_ID": "festival-de-frue-2017",
+      "ACT_LABEL": "YO.AN",
+      "SET_TYPE": "dj",
+      "SORT": "7"
+    },
+    {
+      "EDITION_ID": "festival-de-frue-2018",
+      "ACT_LABEL": "Nels Cline",
+      "SET_TYPE": "dj",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "festival-de-frue-2018",
+      "ACT_LABEL": "Theo Parrish",
+      "SET_TYPE": "dj",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "festival-de-frue-2018",
+      "ACT_LABEL": "Burnt Friedman",
+      "SET_TYPE": "dj",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "festival-de-frue-2018",
+      "ACT_LABEL": "Mohammad Reza Mortazavi",
+      "SET_TYPE": "dj",
+      "SORT": "4"
+    },
+    {
+      "EDITION_ID": "festival-de-frue-2018",
+      "ACT_LABEL": "Bruno Pernadas",
+      "SET_TYPE": "dj",
+      "SORT": "5"
+    },
+    {
+      "EDITION_ID": "festival-de-frue-2018",
+      "ACT_LABEL": "Sam Gendel",
+      "SET_TYPE": "dj",
+      "SORT": "6"
+    },
+    {
+      "EDITION_ID": "festival-de-frue-2018",
+      "ARTIST_ID": "powder",
+      "ACT_LABEL": "Powder",
+      "SET_TYPE": "dj",
+      "SORT": "7"
+    },
+    {
+      "EDITION_ID": "festival-de-frue-2018",
+      "ARTIST_ID": "compuma",
+      "ACT_LABEL": "Compuma",
+      "SET_TYPE": "dj",
+      "SORT": "8"
+    },
+    {
+      "EDITION_ID": "festival-de-frue-2018",
+      "ACT_LABEL": "Dr. Nishimura",
+      "SET_TYPE": "dj",
+      "SORT": "9"
+    },
+    {
+      "EDITION_ID": "festival-de-frue-2018",
+      "ACT_LABEL": "Yoshinori Hayashi",
+      "SET_TYPE": "dj",
+      "SORT": "10"
+    },
+    {
+      "EDITION_ID": "festival-de-frue-2018",
+      "ACT_LABEL": "Sugai Ken",
+      "SET_TYPE": "dj",
+      "SORT": "11"
+    },
+    {
+      "EDITION_ID": "festival-de-frue-2018",
+      "ARTIST_ID": "mars89",
+      "ACT_LABEL": "Mars89",
+      "SET_TYPE": "dj",
+      "SORT": "12"
+    },
+    {
+      "EDITION_ID": "festival-de-frue-2018",
+      "ARTIST_ID": "acid-pauli",
+      "ACT_LABEL": "Acid Pauli",
+      "SET_TYPE": "dj",
+      "SORT": "13"
+    },
+    {
+      "EDITION_ID": "festival-de-frue-2019",
+      "ACT_LABEL": "Tom Zé",
+      "SET_TYPE": "dj",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "festival-de-frue-2019",
+      "ARTIST_ID": "acid-pauli",
+      "ACT_LABEL": "Acid Pauli",
+      "SET_TYPE": "dj",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "festival-de-frue-2019",
+      "ACT_LABEL": "Geju",
+      "SET_TYPE": "dj",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "festival-de-frue-2019",
+      "ACT_LABEL": "Billy Martin",
+      "SET_TYPE": "dj",
+      "SORT": "4"
+    },
+    {
+      "EDITION_ID": "festival-de-frue-2019",
+      "ACT_LABEL": "Carlos Niño",
+      "SET_TYPE": "dj",
+      "SORT": "5"
+    },
+    {
+      "EDITION_ID": "festival-de-frue-2019",
+      "ACT_LABEL": "cero",
+      "SET_TYPE": "dj",
+      "SORT": "6"
+    },
+    {
+      "EDITION_ID": "festival-de-frue-2019",
+      "ACT_LABEL": "Daniel Santiago",
+      "SET_TYPE": "dj",
+      "SORT": "7"
+    },
+    {
+      "EDITION_ID": "festival-de-frue-2019",
+      "ACT_LABEL": "Pedro Martins",
+      "SET_TYPE": "dj",
+      "SORT": "8"
+    },
+    {
+      "EDITION_ID": "festival-de-frue-2019",
+      "ACT_LABEL": "Laraaji",
+      "SET_TYPE": "dj",
+      "SORT": "9"
+    },
+    {
+      "EDITION_ID": "festival-de-frue-2019",
+      "ACT_LABEL": "Marco Benevento",
+      "SET_TYPE": "dj",
+      "SORT": "10"
+    },
+    {
+      "EDITION_ID": "festival-de-frue-2019",
+      "ACT_LABEL": "Otomo Yoshihide",
+      "SET_TYPE": "dj",
+      "SORT": "11"
+    },
+    {
+      "EDITION_ID": "festival-de-frue-2019",
+      "ACT_LABEL": "Sam Gendel",
+      "SET_TYPE": "dj",
+      "SORT": "12"
+    },
+    {
+      "EDITION_ID": "festival-de-frue-2019",
+      "ACT_LABEL": "Svreca",
+      "SET_TYPE": "dj",
+      "SORT": "13"
+    },
+    {
+      "EDITION_ID": "festival-de-frue-2019",
+      "ACT_LABEL": "Vessel",
+      "SET_TYPE": "dj",
+      "SORT": "14"
+    },
+    {
+      "EDITION_ID": "festival-de-frue-2019",
+      "ARTIST_ID": "wata-igarashi",
+      "ACT_LABEL": "Wata Igarashi",
+      "SET_TYPE": "dj",
+      "SORT": "15"
+    },
+    {
+      "EDITION_ID": "festival-de-frue-2019",
+      "ARTIST_ID": "compuma",
+      "ACT_LABEL": "Compuma",
+      "SET_TYPE": "dj",
+      "SORT": "16"
+    },
+    {
+      "EDITION_ID": "festival-de-frue-2020",
+      "ACT_LABEL": "GEZAN",
+      "SET_TYPE": "dj",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "festival-de-frue-2020",
+      "ACT_LABEL": "OGRE YOU ASSHOLE",
+      "SET_TYPE": "dj",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "festival-de-frue-2020",
+      "ACT_LABEL": "Inoyamaland",
+      "SET_TYPE": "dj",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "festival-de-frue-2020",
+      "ARTIST_ID": "powder",
+      "ACT_LABEL": "Powder",
+      "SET_TYPE": "dj",
+      "SORT": "4"
+    },
+    {
+      "EDITION_ID": "festival-de-frue-2020",
+      "ACT_LABEL": "RAMZA",
+      "SET_TYPE": "dj",
+      "SORT": "5"
+    },
+    {
+      "EDITION_ID": "festival-de-frue-2020",
+      "ARTIST_ID": "akie",
+      "ACT_LABEL": "Akie",
+      "SET_TYPE": "dj",
+      "SORT": "6"
+    },
+    {
+      "EDITION_ID": "festival-de-frue-2020",
+      "ACT_LABEL": "Chee Shimizu",
+      "SET_TYPE": "dj",
+      "SORT": "7"
+    },
+    {
+      "EDITION_ID": "festival-de-frue-2020",
+      "ARTIST_ID": "kenji-takimi",
+      "ACT_LABEL": "Kenji Takimi",
+      "SET_TYPE": "dj",
+      "SORT": "8"
+    },
+    {
+      "EDITION_ID": "festival-de-frue-2020",
+      "ARTIST_ID": "moodman",
+      "ACT_LABEL": "Moodman",
+      "SET_TYPE": "dj",
+      "SORT": "9"
+    },
+    {
+      "EDITION_ID": "festival-de-frue-2020",
+      "ARTIST_ID": "suimin",
+      "ACT_LABEL": "suimin",
+      "SET_TYPE": "dj",
+      "SORT": "10"
+    },
+    {
+      "EDITION_ID": "festival-de-frue-2020",
+      "ACT_LABEL": "Terre Thaemlitz",
+      "SET_TYPE": "dj",
+      "SORT": "11"
+    },
+    {
+      "EDITION_ID": "festival-de-frue-2020",
+      "ARTIST_ID": "yamarchy",
+      "ACT_LABEL": "YAMARCHY",
+      "SET_TYPE": "dj",
+      "SORT": "12"
+    },
+    {
+      "EDITION_ID": "festival-de-frue-2020",
+      "ACT_LABEL": "Yoshinori Hayashi",
+      "SET_TYPE": "dj",
+      "SORT": "13"
+    },
+    {
+      "EDITION_ID": "festival-de-frue-2021",
+      "ACT_LABEL": "Fabiano do Nascimento",
+      "SET_TYPE": "dj",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "festival-de-frue-2021",
+      "ACT_LABEL": "Sam Amidon",
+      "SET_TYPE": "dj",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "festival-de-frue-2021",
+      "ACT_LABEL": "Sam Gendel",
+      "SET_TYPE": "dj",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "festival-de-frue-2021",
+      "ACT_LABEL": "TENO Afrika",
+      "SET_TYPE": "dj",
+      "SORT": "4"
+    },
+    {
+      "EDITION_ID": "festival-de-frue-2021",
+      "ACT_LABEL": "Awesome Tapes From Africa",
+      "SET_TYPE": "dj",
+      "SORT": "5"
+    },
+    {
+      "EDITION_ID": "festival-de-frue-2021",
+      "ACT_LABEL": "UNKNOWN ME",
+      "SET_TYPE": "dj",
+      "SORT": "6"
+    },
+    {
+      "EDITION_ID": "festival-de-frue-2022",
+      "ARTIST_ID": "acid-pauli",
+      "ACT_LABEL": "Acid Pauli",
+      "SET_TYPE": "dj",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "festival-de-frue-2022",
+      "ACT_LABEL": "Mutsumi Aragaki",
+      "SET_TYPE": "dj",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "festival-de-frue-2022",
+      "ACT_LABEL": "billy woods",
+      "SET_TYPE": "dj",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "festival-de-frue-2022",
+      "ACT_LABEL": "Deerhoof",
+      "SET_TYPE": "dj",
+      "SORT": "4"
+    },
+    {
+      "EDITION_ID": "festival-de-frue-2022",
+      "ACT_LABEL": "Manami Kakudo",
+      "SET_TYPE": "dj",
+      "SORT": "5"
+    },
+    {
+      "EDITION_ID": "festival-de-frue-2022",
+      "ACT_LABEL": "Pino Palladino",
+      "SET_TYPE": "dj",
+      "SORT": "6"
+    },
+    {
+      "EDITION_ID": "festival-de-frue-2022",
+      "ACT_LABEL": "Blake Mills",
+      "SET_TYPE": "dj",
+      "SORT": "7"
+    },
+    {
+      "EDITION_ID": "festival-de-frue-2022",
+      "ACT_LABEL": "Sam Gendel",
+      "SET_TYPE": "dj",
+      "SORT": "8"
+    },
+    {
+      "EDITION_ID": "festival-de-frue-2022",
+      "ACT_LABEL": "Salamanda",
+      "SET_TYPE": "dj",
+      "SORT": "9"
+    },
+    {
+      "EDITION_ID": "festival-de-frue-2022",
+      "ACT_LABEL": "Sam Amidon",
+      "SET_TYPE": "dj",
+      "SORT": "10"
+    },
+    {
+      "EDITION_ID": "festival-de-frue-2023",
+      "ACT_LABEL": "Hermeto Pascoal",
+      "SET_TYPE": "dj",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "festival-de-frue-2023",
+      "ARTIST_ID": "acid-pauli",
+      "ACT_LABEL": "Acid Pauli",
+      "SET_TYPE": "dj",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "festival-de-frue-2023",
+      "ACT_LABEL": "Viken Arman",
+      "SET_TYPE": "dj",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "festival-de-frue-2023",
+      "ACT_LABEL": "Angel Bat Dawid",
+      "SET_TYPE": "dj",
+      "SORT": "4"
+    },
+    {
+      "EDITION_ID": "festival-de-frue-2023",
+      "ACT_LABEL": "Blake Mills",
+      "SET_TYPE": "dj",
+      "SORT": "5"
+    },
+    {
+      "EDITION_ID": "festival-de-frue-2023",
+      "ACT_LABEL": "cero",
+      "SET_TYPE": "dj",
+      "SORT": "6"
+    },
+    {
+      "EDITION_ID": "festival-de-frue-2023",
+      "ACT_LABEL": "Chloé Juliette",
+      "SET_TYPE": "dj",
+      "SORT": "7"
+    },
+    {
+      "EDITION_ID": "festival-de-frue-2023",
+      "ACT_LABEL": "Clown Core",
+      "SET_TYPE": "dj",
+      "SORT": "8"
+    },
+    {
+      "EDITION_ID": "festival-de-frue-2023",
+      "ACT_LABEL": "DJ Olive",
+      "SET_TYPE": "dj",
+      "SORT": "9"
+    },
+    {
+      "EDITION_ID": "festival-de-frue-2023",
+      "ACT_LABEL": "E.O.U",
+      "SET_TYPE": "dj",
+      "SORT": "10"
+    },
+    {
+      "EDITION_ID": "festival-de-frue-2023",
+      "ACT_LABEL": "Fabiano do Nascimento",
+      "SET_TYPE": "dj",
+      "SORT": "11"
+    },
+    {
+      "EDITION_ID": "festival-de-frue-2023",
+      "ACT_LABEL": "Geju",
+      "SET_TYPE": "dj",
+      "SORT": "12"
+    },
+    {
+      "EDITION_ID": "festival-de-frue-2023",
+      "ACT_LABEL": "GEZAN",
+      "SET_TYPE": "dj",
+      "SORT": "13"
+    },
+    {
+      "EDITION_ID": "festival-de-frue-2023",
+      "ACT_LABEL": "Midori Takada",
+      "SET_TYPE": "dj",
+      "SORT": "14"
+    },
+    {
+      "EDITION_ID": "festival-de-frue-2023",
+      "ACT_LABEL": "Salamanda",
+      "SET_TYPE": "dj",
+      "SORT": "15"
+    },
+    {
+      "EDITION_ID": "festival-de-frue-2023",
+      "ACT_LABEL": "Sam Wilkes",
+      "SET_TYPE": "dj",
+      "SORT": "16"
+    },
+    {
+      "EDITION_ID": "festival-de-frue-2023",
+      "ACT_LABEL": "Tim Bernardes",
+      "SET_TYPE": "dj",
+      "SORT": "17"
+    },
+    {
+      "EDITION_ID": "festival-de-frue-2023",
+      "ARTIST_ID": "yamarchy",
+      "ACT_LABEL": "YAMARCHY",
+      "SET_TYPE": "dj",
+      "SORT": "18"
+    },
+    {
+      "EDITION_ID": "festival-de-frue-2024",
+      "ARTIST_ID": "acid-pauli",
+      "ACT_LABEL": "Acid Pauli",
+      "SET_TYPE": "dj",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "festival-de-frue-2024",
+      "ACT_LABEL": "Amaro Freitas",
+      "SET_TYPE": "dj",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "festival-de-frue-2024",
+      "ACT_LABEL": "Bruno Berle",
+      "SET_TYPE": "dj",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "festival-de-frue-2024",
+      "ACT_LABEL": "claire rousay",
+      "SET_TYPE": "dj",
+      "SORT": "4"
+    },
+    {
+      "EDITION_ID": "festival-de-frue-2024",
+      "ACT_LABEL": "DJ Olive",
+      "SET_TYPE": "dj",
+      "SORT": "5"
+    },
+    {
+      "EDITION_ID": "festival-de-frue-2024",
+      "ACT_LABEL": "kanekoayano",
+      "SET_TYPE": "dj",
+      "SORT": "6"
+    },
+    {
+      "EDITION_ID": "festival-de-frue-2024",
+      "ACT_LABEL": "Manami Kakudo",
+      "SET_TYPE": "dj",
+      "SORT": "7"
+    },
+    {
+      "EDITION_ID": "festival-de-frue-2024",
+      "ACT_LABEL": "O Terno",
+      "SET_TYPE": "dj",
+      "SORT": "8"
+    },
+    {
+      "EDITION_ID": "festival-de-frue-2024",
+      "ACT_LABEL": "Saeko Killy",
+      "SET_TYPE": "dj",
+      "SORT": "9"
+    },
+    {
+      "EDITION_ID": "festival-de-frue-2024",
+      "ACT_LABEL": "Sam Amidon",
+      "SET_TYPE": "dj",
+      "SORT": "10"
+    },
+    {
+      "EDITION_ID": "festival-de-frue-2024",
+      "ACT_LABEL": "Billy Martin",
+      "SET_TYPE": "dj",
+      "SORT": "11"
+    },
+    {
+      "EDITION_ID": "festival-de-frue-2024",
+      "ACT_LABEL": "Sam Gendel",
+      "SET_TYPE": "dj",
+      "SORT": "12"
+    },
+    {
+      "EDITION_ID": "festival-de-frue-2024",
+      "ACT_LABEL": "Sam Wilkes",
+      "SET_TYPE": "dj",
+      "SORT": "13"
+    },
+    {
+      "EDITION_ID": "festival-de-frue-2024",
+      "ACT_LABEL": "Shintaro Sakamoto",
+      "SET_TYPE": "dj",
+      "SORT": "14"
+    },
+    {
+      "EDITION_ID": "festival-de-frue-2024",
+      "ACT_LABEL": "Time Wharp",
+      "SET_TYPE": "dj",
+      "SORT": "15"
+    },
+    {
+      "EDITION_ID": "festival-de-frue-2024",
+      "ACT_LABEL": "Viken Arman",
+      "SET_TYPE": "dj",
+      "SORT": "16"
+    },
+    {
+      "EDITION_ID": "festival-de-frue-2024",
+      "ARTIST_ID": "yamarchy",
+      "ACT_LABEL": "YAMARCHY",
+      "SET_TYPE": "dj",
+      "SORT": "17"
+    },
+    {
+      "EDITION_ID": "festival-de-frue-2025",
+      "ACT_LABEL": "anaiis",
+      "SET_TYPE": "dj",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "festival-de-frue-2025",
+      "ACT_LABEL": "DOGO",
+      "SET_TYPE": "dj",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "festival-de-frue-2025",
+      "ACT_LABEL": "DJ Sotofett",
+      "SET_TYPE": "dj",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "festival-de-frue-2025",
+      "ACT_LABEL": "Enji",
+      "SET_TYPE": "dj",
+      "SORT": "4"
+    },
+    {
+      "EDITION_ID": "festival-de-frue-2025",
+      "ACT_LABEL": "GEZAN",
+      "SET_TYPE": "dj",
+      "SORT": "5"
+    },
+    {
+      "EDITION_ID": "festival-de-frue-2025",
+      "ACT_LABEL": "Matthew Herbert",
+      "SET_TYPE": "dj",
+      "SORT": "6"
+    },
+    {
+      "EDITION_ID": "festival-de-frue-2025",
+      "ACT_LABEL": "Nakibembe Embaire Group",
+      "SET_TYPE": "dj",
+      "SORT": "7"
+    },
+    {
+      "EDITION_ID": "festival-de-frue-2025",
+      "ACT_LABEL": "Solar",
+      "SET_TYPE": "dj",
+      "SORT": "8"
+    },
+    {
+      "EDITION_ID": "festival-de-frue-2025",
+      "ACT_LABEL": "7e",
+      "SET_TYPE": "dj",
+      "SORT": "9"
+    },
+    {
+      "EDITION_ID": "festival-de-frue-2025",
+      "ARTIST_ID": "akiram-en",
+      "ACT_LABEL": "AKIRAM EN",
+      "SET_TYPE": "dj",
+      "SORT": "10"
+    },
+    {
+      "EDITION_ID": "festival-de-frue-2025",
+      "ACT_LABEL": "E.O.U",
+      "SET_TYPE": "dj",
+      "SORT": "11"
+    },
+    {
+      "EDITION_ID": "festival-de-frue-2025",
+      "ARTIST_ID": "kyomi",
+      "ACT_LABEL": "Kyomi",
+      "SET_TYPE": "dj",
+      "SORT": "12"
+    },
+    {
+      "EDITION_ID": "festival-de-frue-2025",
+      "ARTIST_ID": "powder",
+      "ACT_LABEL": "Powder",
+      "SET_TYPE": "dj",
+      "SORT": "13"
+    },
+    {
+      "EDITION_ID": "festival-de-frue-2025",
+      "ARTIST_ID": "yamarchy",
+      "ACT_LABEL": "YAMARCHY",
+      "SET_TYPE": "dj",
+      "SORT": "14"
+    },
+    {
+      "EDITION_ID": "festival-de-frue-2025",
+      "ARTIST_ID": "chida",
+      "ACT_LABEL": "CHIDA",
+      "SET_TYPE": "dj",
+      "SORT": "15"
+    },
+    {
+      "EDITION_ID": "global-ark-2013",
+      "ARTIST_ID": "dj-miku",
+      "ACT_LABEL": "DJ MIKU",
+      "SET_TYPE": "dj",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "global-ark-2013",
+      "ACT_LABEL": "DJ Wada",
+      "SET_TYPE": "dj",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "global-ark-2013",
+      "ARTIST_ID": "dj-kensei",
+      "ACT_LABEL": "DJ Kensei",
+      "SET_TYPE": "dj",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "global-ark-2013",
+      "ACT_LABEL": "Hideo Kobayashi",
+      "SET_TYPE": "dj",
+      "SORT": "4"
+    },
+    {
+      "EDITION_ID": "global-ark-2013",
+      "ACT_LABEL": "Matsunami",
+      "SET_TYPE": "dj",
+      "SORT": "5"
+    },
+    {
+      "EDITION_ID": "global-ark-2013",
+      "ACT_LABEL": "Shigeto Takahashi",
+      "SET_TYPE": "dj",
+      "SORT": "6"
+    },
+    {
+      "EDITION_ID": "global-ark-2013",
+      "ACT_LABEL": "Sinsen",
+      "SET_TYPE": "dj",
+      "SORT": "7"
+    },
+    {
+      "EDITION_ID": "global-ark-2014",
+      "ARTIST_ID": "dj-miku",
+      "ACT_LABEL": "DJ MIKU",
+      "SET_TYPE": "dj",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "global-ark-2014",
+      "ACT_LABEL": "DJ Wada",
+      "SET_TYPE": "dj",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "global-ark-2014",
+      "ARTIST_ID": "dj-kensei",
+      "ACT_LABEL": "DJ Kensei",
+      "SET_TYPE": "dj",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "global-ark-2014",
+      "ARTIST_ID": "reek",
+      "ACT_LABEL": "Ree.K",
+      "SET_TYPE": "dj",
+      "SORT": "4"
+    },
+    {
+      "EDITION_ID": "global-ark-2014",
+      "ACT_LABEL": "Hideo Kobayashi",
+      "SET_TYPE": "dj",
+      "SORT": "5"
+    },
+    {
+      "EDITION_ID": "global-ark-2014",
+      "ACT_LABEL": "Dj Hiro",
+      "SET_TYPE": "dj",
+      "SORT": "6"
+    },
+    {
+      "EDITION_ID": "global-ark-2014",
+      "ACT_LABEL": "DJ Dante",
+      "SET_TYPE": "dj",
+      "SORT": "7"
+    },
+    {
+      "EDITION_ID": "global-ark-2014",
+      "ACT_LABEL": "Shigeto Takahashi",
+      "SET_TYPE": "dj",
+      "SORT": "8"
+    },
+    {
+      "EDITION_ID": "global-ark-2014",
+      "ACT_LABEL": "Sinsen",
+      "SET_TYPE": "dj",
+      "SORT": "9"
+    },
+    {
+      "EDITION_ID": "global-ark-2015",
+      "ACT_LABEL": "Eduardo de la Calle",
+      "SET_TYPE": "dj",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "global-ark-2015",
+      "ACT_LABEL": "MURF",
+      "SET_TYPE": "dj",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "global-ark-2015",
+      "ARTIST_ID": "dj-miku",
+      "ACT_LABEL": "DJ MIKU",
+      "SET_TYPE": "dj",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "global-ark-2015",
+      "ACT_LABEL": "DJ Wada",
+      "SET_TYPE": "dj",
+      "SORT": "4"
+    },
+    {
+      "EDITION_ID": "global-ark-2015",
+      "ACT_LABEL": "Kaoru Inoue",
+      "SET_TYPE": "dj",
+      "SORT": "5"
+    },
+    {
+      "EDITION_ID": "global-ark-2015",
+      "ACT_LABEL": "Hideo Kobayashi",
+      "SET_TYPE": "dj",
+      "SORT": "6"
+    },
+    {
+      "EDITION_ID": "global-ark-2015",
+      "ARTIST_ID": "dj-yogurt",
+      "ACT_LABEL": "DJ Yogurt",
+      "SET_TYPE": "dj",
+      "SORT": "7"
+    },
+    {
+      "EDITION_ID": "global-ark-2015",
+      "ACT_LABEL": "Tomo Hachiga",
+      "SET_TYPE": "dj",
+      "SORT": "8"
+    },
+    {
+      "EDITION_ID": "global-ark-2015",
+      "ACT_LABEL": "DJ Compufunk",
+      "SET_TYPE": "dj",
+      "SORT": "9"
+    },
+    {
+      "EDITION_ID": "global-ark-2015",
+      "ACT_LABEL": "Shigeto Takahashi",
+      "SET_TYPE": "dj",
+      "SORT": "10"
+    },
+    {
+      "EDITION_ID": "global-ark-2015",
+      "ACT_LABEL": "Dj Hiro",
+      "SET_TYPE": "dj",
+      "SORT": "11"
+    },
+    {
+      "EDITION_ID": "global-ark-2015",
+      "ACT_LABEL": "Sinsen",
+      "SET_TYPE": "dj",
+      "SORT": "12"
+    },
+    {
+      "EDITION_ID": "global-ark-2015",
+      "ACT_LABEL": "DJ BIN",
+      "SET_TYPE": "dj",
+      "SORT": "13"
+    },
+    {
+      "EDITION_ID": "global-ark-2015",
+      "ACT_LABEL": "Dante",
+      "SET_TYPE": "dj",
+      "SORT": "14"
+    },
+    {
+      "EDITION_ID": "global-ark-2016",
+      "ACT_LABEL": "Eduardo de la Calle",
+      "SET_TYPE": "dj",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "global-ark-2016",
+      "ACT_LABEL": "Nax_Acid",
+      "SET_TYPE": "dj",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "global-ark-2016",
+      "ACT_LABEL": "DJ K.U.D.O",
+      "SET_TYPE": "dj",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "global-ark-2016",
+      "ARTIST_ID": "dj-miku",
+      "ACT_LABEL": "DJ MIKU",
+      "SET_TYPE": "dj",
+      "SORT": "4"
+    },
+    {
+      "EDITION_ID": "global-ark-2016",
+      "ACT_LABEL": "Kaoru Inoue",
+      "SET_TYPE": "dj",
+      "SORT": "5"
+    },
+    {
+      "EDITION_ID": "global-ark-2016",
+      "ACT_LABEL": "Hideo Kobayashi",
+      "SET_TYPE": "dj",
+      "SORT": "6"
+    },
+    {
+      "EDITION_ID": "global-ark-2016",
+      "ACT_LABEL": "Go Hiyama",
+      "SET_TYPE": "dj",
+      "SORT": "7"
+    },
+    {
+      "EDITION_ID": "global-ark-2016",
+      "ACT_LABEL": "Tomo Hachiga",
+      "SET_TYPE": "dj",
+      "SORT": "8"
+    },
+    {
+      "EDITION_ID": "global-ark-2016",
+      "ACT_LABEL": "Matsunami",
+      "SET_TYPE": "dj",
+      "SORT": "9"
+    },
+    {
+      "EDITION_ID": "global-ark-2016",
+      "ACT_LABEL": "DJ Ageishi",
+      "SET_TYPE": "dj",
+      "SORT": "10"
+    },
+    {
+      "EDITION_ID": "global-ark-2016",
+      "ARTIST_ID": "dj-kensei",
+      "ACT_LABEL": "DJ Kensei",
+      "SET_TYPE": "dj",
+      "SORT": "11"
+    },
+    {
+      "EDITION_ID": "global-ark-2016",
+      "ACT_LABEL": "DJ BIN",
+      "SET_TYPE": "dj",
+      "SORT": "12"
+    },
+    {
+      "EDITION_ID": "global-ark-2016",
+      "ACT_LABEL": "DJ Dante",
+      "SET_TYPE": "dj",
+      "SORT": "13"
+    },
+    {
+      "EDITION_ID": "global-ark-2016",
+      "ACT_LABEL": "Bob Rogue",
+      "SET_TYPE": "dj",
+      "SORT": "14"
+    },
+    {
+      "EDITION_ID": "global-ark-2016",
+      "ACT_LABEL": "DJ MOCHIZUKI",
+      "SET_TYPE": "dj",
+      "SORT": "15"
+    },
+    {
+      "EDITION_ID": "global-ark-2016",
+      "ACT_LABEL": "Shigeto Takahashi",
+      "SET_TYPE": "dj",
+      "SORT": "16"
+    },
+    {
+      "EDITION_ID": "global-ark-2016",
+      "ACT_LABEL": "Kojiro",
+      "SET_TYPE": "dj",
+      "SORT": "17"
+    },
+    {
+      "EDITION_ID": "global-ark-2017",
+      "ACT_LABEL": "Akufen",
+      "SET_TYPE": "dj",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "global-ark-2017",
+      "ACT_LABEL": "Reeko",
+      "SET_TYPE": "dj",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "global-ark-2017",
+      "ACT_LABEL": "DJ K.U.D.O",
+      "SET_TYPE": "dj",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "global-ark-2017",
+      "ARTIST_ID": "dj-miku",
+      "ACT_LABEL": "DJ MIKU",
+      "SET_TYPE": "dj",
+      "SORT": "4"
+    },
+    {
+      "EDITION_ID": "global-ark-2017",
+      "ACT_LABEL": "Kaoru Inoue",
+      "SET_TYPE": "dj",
+      "SORT": "5"
+    },
+    {
+      "EDITION_ID": "global-ark-2017",
+      "ACT_LABEL": "J.A.K.A.M.",
+      "SET_TYPE": "dj",
+      "SORT": "6"
+    },
+    {
+      "EDITION_ID": "global-ark-2017",
+      "ARTIST_ID": "dj-sodeyama",
+      "ACT_LABEL": "DJ Sodeyama",
+      "SET_TYPE": "dj",
+      "SORT": "7"
+    },
+    {
+      "EDITION_ID": "global-ark-2017",
+      "ACT_LABEL": "Go Hiyama",
+      "SET_TYPE": "dj",
+      "SORT": "8"
+    },
+    {
+      "EDITION_ID": "global-ark-2017",
+      "ACT_LABEL": "Tomo Hachiga",
+      "SET_TYPE": "dj",
+      "SORT": "9"
+    },
+    {
+      "EDITION_ID": "global-ark-2017",
+      "ARTIST_ID": "dj-yogurt",
+      "ACT_LABEL": "DJ Yogurt",
+      "SET_TYPE": "dj",
+      "SORT": "10"
+    },
+    {
+      "EDITION_ID": "global-ark-2017",
+      "ACT_LABEL": "Mayuri",
+      "SET_TYPE": "dj",
+      "SORT": "11"
+    },
+    {
+      "EDITION_ID": "global-ark-2017",
+      "ACT_LABEL": "Sinsen",
+      "SET_TYPE": "dj",
+      "SORT": "12"
+    },
+    {
+      "EDITION_ID": "global-ark-2017",
+      "ACT_LABEL": "Matsunami",
+      "SET_TYPE": "dj",
+      "SORT": "13"
+    },
+    {
+      "EDITION_ID": "global-ark-2017",
+      "ACT_LABEL": "Bob Rogue",
+      "SET_TYPE": "dj",
+      "SORT": "14"
+    },
+    {
+      "EDITION_ID": "global-ark-2017",
+      "ACT_LABEL": "Katsu Arai",
+      "SET_TYPE": "dj",
+      "SORT": "15"
+    },
+    {
+      "EDITION_ID": "global-ark-2017",
+      "ACT_LABEL": "Mushic",
+      "SET_TYPE": "dj",
+      "SORT": "16"
+    },
+    {
+      "EDITION_ID": "global-ark-2017",
+      "ACT_LABEL": "Bryan Burton-Lewis",
+      "SET_TYPE": "dj",
+      "SORT": "17"
+    },
+    {
+      "EDITION_ID": "global-ark-2017",
+      "ACT_LABEL": "DJ BIN",
+      "SET_TYPE": "dj",
+      "SORT": "18"
+    },
+    {
+      "EDITION_ID": "global-ark-2017",
+      "ACT_LABEL": "DJ Dante",
+      "SET_TYPE": "dj",
+      "SORT": "19"
+    },
+    {
+      "EDITION_ID": "global-ark-2017",
+      "ACT_LABEL": "Kojiro",
+      "SET_TYPE": "dj",
+      "SORT": "20"
+    },
+    {
+      "EDITION_ID": "global-ark-2017",
+      "ARTIST_ID": "hidai",
+      "ACT_LABEL": "HIDAI",
+      "SET_TYPE": "dj",
+      "SORT": "21"
+    },
+    {
+      "EDITION_ID": "global-ark-2018",
+      "ACT_LABEL": "Jimpster",
+      "SET_TYPE": "dj",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "global-ark-2018",
+      "ACT_LABEL": "Whitesquare",
+      "SET_TYPE": "dj",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "global-ark-2018",
+      "ACT_LABEL": "DJ K.U.D.O",
+      "SET_TYPE": "dj",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "global-ark-2018",
+      "ARTIST_ID": "dj-miku",
+      "ACT_LABEL": "DJ MIKU",
+      "SET_TYPE": "dj",
+      "SORT": "4"
+    },
+    {
+      "EDITION_ID": "global-ark-2018",
+      "ACT_LABEL": "Kaoru Inoue",
+      "SET_TYPE": "dj",
+      "SORT": "5"
+    },
+    {
+      "EDITION_ID": "global-ark-2018",
+      "ACT_LABEL": "Mayuri",
+      "SET_TYPE": "dj",
+      "SORT": "6"
+    },
+    {
+      "EDITION_ID": "global-ark-2018",
+      "ARTIST_ID": "dj-sodeyama",
+      "ACT_LABEL": "DJ Sodeyama",
+      "SET_TYPE": "dj",
+      "SORT": "7"
+    },
+    {
+      "EDITION_ID": "global-ark-2018",
+      "ACT_LABEL": "Go Hiyama",
+      "SET_TYPE": "dj",
+      "SORT": "8"
+    },
+    {
+      "EDITION_ID": "global-ark-2018",
+      "ARTIST_ID": "dj-yazi",
+      "ACT_LABEL": "DJ Yazi",
+      "SET_TYPE": "dj",
+      "SORT": "9"
+    },
+    {
+      "EDITION_ID": "global-ark-2018",
+      "ACT_LABEL": "Do Shock Booze",
+      "SET_TYPE": "dj",
+      "SORT": "10"
+    },
+    {
+      "EDITION_ID": "global-ark-2018",
+      "ARTIST_ID": "hidai",
+      "ACT_LABEL": "HIDAI",
+      "SET_TYPE": "dj",
+      "SORT": "11"
+    },
+    {
+      "EDITION_ID": "global-ark-2018",
+      "ACT_LABEL": "Tatsuo Sunaga",
+      "SET_TYPE": "dj",
+      "SORT": "12"
+    },
+    {
+      "EDITION_ID": "global-ark-2018",
+      "ARTIST_ID": "dj-kensei",
+      "ACT_LABEL": "DJ Kensei",
+      "SET_TYPE": "dj",
+      "SORT": "13"
+    },
+    {
+      "EDITION_ID": "global-ark-2018",
+      "ACT_LABEL": "Hideo Kobayashi",
+      "SET_TYPE": "dj",
+      "SORT": "14"
+    },
+    {
+      "EDITION_ID": "global-ark-2018",
+      "ACT_LABEL": "Sinsen",
+      "SET_TYPE": "dj",
+      "SORT": "15"
+    },
+    {
+      "EDITION_ID": "global-ark-2018",
+      "ACT_LABEL": "Tomo Hachiga",
+      "SET_TYPE": "dj",
+      "SORT": "16"
+    },
+    {
+      "EDITION_ID": "global-ark-2018",
+      "ACT_LABEL": "Maria Fujioka",
+      "SET_TYPE": "dj",
+      "SORT": "17"
+    },
+    {
+      "EDITION_ID": "global-ark-2018",
+      "ACT_LABEL": "Matsunami",
+      "SET_TYPE": "dj",
+      "SORT": "18"
+    },
+    {
+      "EDITION_ID": "global-ark-2018",
+      "ACT_LABEL": "Mushic",
+      "SET_TYPE": "dj",
+      "SORT": "19"
+    },
+    {
+      "EDITION_ID": "global-ark-2018",
+      "ACT_LABEL": "Ayana JJ",
+      "SET_TYPE": "dj",
+      "SORT": "20"
+    },
+    {
+      "EDITION_ID": "global-ark-2018",
+      "ARTIST_ID": "tsutomu",
+      "ACT_LABEL": "Tsutomu",
+      "SET_TYPE": "dj",
+      "SORT": "21"
+    },
+    {
+      "EDITION_ID": "global-ark-2018",
+      "ACT_LABEL": "Atsushi Maeda",
+      "SET_TYPE": "dj",
+      "SORT": "22"
+    },
+    {
+      "EDITION_ID": "global-ark-2018",
+      "ACT_LABEL": "Bob Rogue",
+      "SET_TYPE": "dj",
+      "SORT": "23"
+    },
+    {
+      "EDITION_ID": "global-ark-2018",
+      "ACT_LABEL": "DJ Dante",
+      "SET_TYPE": "dj",
+      "SORT": "24"
+    },
+    {
+      "EDITION_ID": "global-ark-2018",
+      "ACT_LABEL": "Kojiro",
+      "SET_TYPE": "dj",
+      "SORT": "25"
+    },
+    {
+      "EDITION_ID": "global-ark-2020",
+      "ARTIST_ID": "dj-miku",
+      "ACT_LABEL": "DJ MIKU",
+      "SET_TYPE": "dj",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "global-ark-2020",
+      "ACT_LABEL": "Tatsuo Sunaga",
+      "SET_TYPE": "dj",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "global-ark-2020",
+      "ARTIST_ID": "dj-kensei",
+      "ACT_LABEL": "DJ Kensei",
+      "SET_TYPE": "dj",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "global-ark-2020",
+      "ACT_LABEL": "Kaoru Inoue",
+      "SET_TYPE": "dj",
+      "SORT": "4"
+    },
+    {
+      "EDITION_ID": "global-ark-2020",
+      "ACT_LABEL": "J.A.K.A.M.",
+      "SET_TYPE": "dj",
+      "SORT": "5"
+    },
+    {
+      "EDITION_ID": "global-ark-2020",
+      "ACT_LABEL": "Hideo Kobayashi",
+      "SET_TYPE": "dj",
+      "SORT": "6"
+    },
+    {
+      "EDITION_ID": "global-ark-2020",
+      "ACT_LABEL": "DJ Emma",
+      "SET_TYPE": "dj",
+      "SORT": "7"
+    },
+    {
+      "EDITION_ID": "global-ark-2020",
+      "ARTIST_ID": "ken-ishii",
+      "ACT_LABEL": "Ken Ishii",
+      "SET_TYPE": "dj",
+      "SORT": "8"
+    },
+    {
+      "EDITION_ID": "global-ark-2020",
+      "ACT_LABEL": "Kojiro",
+      "SET_TYPE": "dj",
+      "SORT": "9"
+    },
+    {
+      "EDITION_ID": "global-ark-2020",
+      "ARTIST_ID": "dj-yogurt",
+      "ACT_LABEL": "DJ Yogurt",
+      "SET_TYPE": "dj",
+      "SORT": "10"
+    },
+    {
+      "EDITION_ID": "global-ark-2020",
+      "ACT_LABEL": "Mayuri",
+      "SET_TYPE": "dj",
+      "SORT": "11"
+    },
+    {
+      "EDITION_ID": "global-ark-2020",
+      "ACT_LABEL": "Go Hiyama",
+      "SET_TYPE": "dj",
+      "SORT": "12"
+    },
+    {
+      "EDITION_ID": "global-ark-2020",
+      "ACT_LABEL": "A.Mochi",
+      "SET_TYPE": "dj",
+      "SORT": "13"
+    },
+    {
+      "EDITION_ID": "global-ark-2020",
+      "ACT_LABEL": "Mustache X",
+      "SET_TYPE": "dj",
+      "SORT": "14"
+    },
+    {
+      "EDITION_ID": "global-ark-2020",
+      "ACT_LABEL": "DJ BIN",
+      "SET_TYPE": "dj",
+      "SORT": "15"
+    },
+    {
+      "EDITION_ID": "global-ark-2020",
+      "ACT_LABEL": "Bob Rogue",
+      "SET_TYPE": "dj",
+      "SORT": "16"
+    },
+    {
+      "EDITION_ID": "global-ark-2020",
+      "ACT_LABEL": "DJ Dante",
+      "SET_TYPE": "dj",
+      "SORT": "17"
+    },
+    {
+      "EDITION_ID": "global-ark-2020",
+      "ARTIST_ID": "tsutomu",
+      "ACT_LABEL": "Tsutomu",
+      "SET_TYPE": "dj",
+      "SORT": "18"
+    },
+    {
+      "EDITION_ID": "global-ark-2020",
+      "ACT_LABEL": "TARZAN",
+      "SET_TYPE": "dj",
+      "SORT": "19"
+    },
+    {
+      "EDITION_ID": "global-ark-2020",
+      "ACT_LABEL": "KATIE SE7EN",
+      "SET_TYPE": "dj",
+      "SORT": "20"
+    },
+    {
+      "EDITION_ID": "global-ark-2020",
+      "ACT_LABEL": "Do Shock Booze",
+      "SET_TYPE": "dj",
+      "SORT": "21"
+    },
+    {
+      "EDITION_ID": "global-ark-2021",
+      "ARTIST_ID": "dj-miku",
+      "ACT_LABEL": "DJ MIKU",
+      "SET_TYPE": "dj",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "global-ark-2021",
+      "ACT_LABEL": "Tatsuo Sunaga",
+      "SET_TYPE": "dj",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "global-ark-2021",
+      "ARTIST_ID": "dj-kensei",
+      "ACT_LABEL": "DJ Kensei",
+      "SET_TYPE": "dj",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "global-ark-2021",
+      "ACT_LABEL": "Kaoru Inoue",
+      "SET_TYPE": "dj",
+      "SORT": "4"
+    },
+    {
+      "EDITION_ID": "global-ark-2021",
+      "ACT_LABEL": "J.A.K.A.M.",
+      "SET_TYPE": "dj",
+      "SORT": "5"
+    },
+    {
+      "EDITION_ID": "global-ark-2021",
+      "ACT_LABEL": "Hideo Kobayashi",
+      "SET_TYPE": "dj",
+      "SORT": "6"
+    },
+    {
+      "EDITION_ID": "global-ark-2021",
+      "ARTIST_ID": "dj-krush",
+      "ACT_LABEL": "DJ Krush",
+      "SET_TYPE": "dj",
+      "SORT": "7"
+    },
+    {
+      "EDITION_ID": "global-ark-2021",
+      "ARTIST_ID": "ken-ishii",
+      "ACT_LABEL": "Ken Ishii",
+      "SET_TYPE": "dj",
+      "SORT": "8"
+    },
+    {
+      "EDITION_ID": "global-ark-2021",
+      "ACT_LABEL": "Kojiro",
+      "SET_TYPE": "dj",
+      "SORT": "9"
+    },
+    {
+      "EDITION_ID": "global-ark-2021",
+      "ACT_LABEL": "Bob Rogue",
+      "SET_TYPE": "dj",
+      "SORT": "10"
+    },
+    {
+      "EDITION_ID": "global-ark-2021",
+      "ARTIST_ID": "dj-yogurt",
+      "ACT_LABEL": "DJ Yogurt",
+      "SET_TYPE": "dj",
+      "SORT": "11"
+    },
+    {
+      "EDITION_ID": "global-ark-2021",
+      "ACT_LABEL": "Mayuri",
+      "SET_TYPE": "dj",
+      "SORT": "12"
+    },
+    {
+      "EDITION_ID": "global-ark-2021",
+      "ACT_LABEL": "Drunken Kong",
+      "SET_TYPE": "dj",
+      "SORT": "13"
+    },
+    {
+      "EDITION_ID": "global-ark-2021",
+      "ARTIST_ID": "risa-taniguchi",
+      "ACT_LABEL": "Risa Taniguchi",
+      "SET_TYPE": "dj",
+      "SORT": "14"
+    },
+    {
+      "EDITION_ID": "global-ark-2021",
+      "ACT_LABEL": "Dani Savant",
+      "SET_TYPE": "dj",
+      "SORT": "15"
+    },
+    {
+      "EDITION_ID": "global-ark-2021",
+      "ACT_LABEL": "DJ BIN",
+      "SET_TYPE": "dj",
+      "SORT": "16"
+    },
+    {
+      "EDITION_ID": "global-ark-2021",
+      "ACT_LABEL": "DJ Dante",
+      "SET_TYPE": "dj",
+      "SORT": "17"
+    },
+    {
+      "EDITION_ID": "global-ark-2021",
+      "ACT_LABEL": "KATIE SE7EN",
+      "SET_TYPE": "dj",
+      "SORT": "18"
+    },
+    {
+      "EDITION_ID": "global-ark-2021",
+      "ARTIST_ID": "dj-maria",
+      "ACT_LABEL": "MARIA.",
+      "SET_TYPE": "dj",
+      "SORT": "19"
+    },
+    {
+      "EDITION_ID": "global-ark-2021",
+      "ARTIST_ID": "tsutomu",
+      "ACT_LABEL": "Tsutomu",
+      "SET_TYPE": "dj",
+      "SORT": "20"
+    },
+    {
+      "EDITION_ID": "global-ark-2021",
+      "ARTIST_ID": "taichi-kawahira",
+      "ACT_LABEL": "Taichi Kawahira",
+      "SET_TYPE": "dj",
+      "SORT": "21"
+    },
+    {
+      "EDITION_ID": "global-ark-2021",
+      "ACT_LABEL": "TARZAN",
+      "SET_TYPE": "dj",
+      "SORT": "22"
+    },
+    {
+      "EDITION_ID": "global-ark-2021",
+      "ACT_LABEL": "Do Shock Booze",
+      "SET_TYPE": "dj",
+      "SORT": "23"
+    },
+    {
+      "EDITION_ID": "global-ark-2022",
+      "ACT_LABEL": "Shifted",
+      "SET_TYPE": "dj",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "global-ark-2022",
+      "ACT_LABEL": "Arthur Robert",
+      "SET_TYPE": "dj",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "global-ark-2022",
+      "ARTIST_ID": "dj-miku",
+      "ACT_LABEL": "DJ MIKU",
+      "SET_TYPE": "dj",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "global-ark-2022",
+      "ACT_LABEL": "Tatsuo Sunaga",
+      "SET_TYPE": "dj",
+      "SORT": "4"
+    },
+    {
+      "EDITION_ID": "global-ark-2022",
+      "ARTIST_ID": "dj-kensei",
+      "ACT_LABEL": "DJ Kensei",
+      "SET_TYPE": "dj",
+      "SORT": "5"
+    },
+    {
+      "EDITION_ID": "global-ark-2022",
+      "ACT_LABEL": "Kaoru Inoue",
+      "SET_TYPE": "dj",
+      "SORT": "6"
+    },
+    {
+      "EDITION_ID": "global-ark-2022",
+      "ACT_LABEL": "J.A.K.A.M.",
+      "SET_TYPE": "dj",
+      "SORT": "7"
+    },
+    {
+      "EDITION_ID": "global-ark-2022",
+      "ACT_LABEL": "Hideo Kobayashi",
+      "SET_TYPE": "dj",
+      "SORT": "8"
+    },
+    {
+      "EDITION_ID": "global-ark-2022",
+      "ARTIST_ID": "ken-ishii",
+      "ACT_LABEL": "Ken Ishii",
+      "SET_TYPE": "dj",
+      "SORT": "9"
+    },
+    {
+      "EDITION_ID": "global-ark-2022",
+      "ACT_LABEL": "REO MATSUMOTO",
+      "SET_TYPE": "dj",
+      "SORT": "10"
+    },
+    {
+      "EDITION_ID": "global-ark-2022",
+      "ACT_LABEL": "Bob Rogue",
+      "SET_TYPE": "dj",
+      "SORT": "11"
+    },
+    {
+      "EDITION_ID": "global-ark-2022",
+      "ARTIST_ID": "dj-yogurt",
+      "ACT_LABEL": "DJ Yogurt",
+      "SET_TYPE": "dj",
+      "SORT": "12"
+    },
+    {
+      "EDITION_ID": "global-ark-2022",
+      "ACT_LABEL": "Dr. Nishimura",
+      "SET_TYPE": "dj",
+      "SORT": "13"
+    },
+    {
+      "EDITION_ID": "global-ark-2022",
+      "ACT_LABEL": "Mayuri",
+      "SET_TYPE": "dj",
+      "SORT": "14"
+    },
+    {
+      "EDITION_ID": "global-ark-2022",
+      "ACT_LABEL": "Drunken Kong",
+      "SET_TYPE": "dj",
+      "SORT": "15"
+    },
+    {
+      "EDITION_ID": "global-ark-2022",
+      "ARTIST_ID": "dj-maria",
+      "ACT_LABEL": "MARIA.",
+      "SET_TYPE": "dj",
+      "SORT": "16"
+    },
+    {
+      "EDITION_ID": "global-ark-2022",
+      "ACT_LABEL": "Matsunami",
+      "SET_TYPE": "dj",
+      "SORT": "17"
+    },
+    {
+      "EDITION_ID": "global-ark-2022",
+      "ACT_LABEL": "DJ BIN",
+      "SET_TYPE": "dj",
+      "SORT": "18"
+    },
+    {
+      "EDITION_ID": "global-ark-2022",
+      "ACT_LABEL": "Kojiro",
+      "SET_TYPE": "dj",
+      "SORT": "19"
+    },
+    {
+      "EDITION_ID": "global-ark-2022",
+      "ACT_LABEL": "AMG SAIMURA",
+      "SET_TYPE": "dj",
+      "SORT": "20"
+    },
+    {
+      "EDITION_ID": "global-ark-2022",
+      "ACT_LABEL": "DJ Dante",
+      "SET_TYPE": "dj",
+      "SORT": "21"
+    },
+    {
+      "EDITION_ID": "global-ark-2022",
+      "ACT_LABEL": "DANA NADA",
+      "SET_TYPE": "dj",
+      "SORT": "22"
+    },
+    {
+      "EDITION_ID": "global-ark-2022",
+      "ARTIST_ID": "taichi-kawahira",
+      "ACT_LABEL": "Taichi Kawahira",
+      "SET_TYPE": "dj",
+      "SORT": "23"
+    },
+    {
+      "EDITION_ID": "global-ark-2022",
+      "ARTIST_ID": "tsutomu",
+      "ACT_LABEL": "Tsutomu",
+      "SET_TYPE": "dj",
+      "SORT": "24"
+    },
+    {
+      "EDITION_ID": "global-ark-2022",
+      "ACT_LABEL": "TARZAN",
+      "SET_TYPE": "dj",
+      "SORT": "25"
+    },
+    {
+      "EDITION_ID": "global-ark-2022",
+      "ACT_LABEL": "DJ NABE",
+      "SET_TYPE": "dj",
+      "SORT": "26"
+    },
+    {
+      "EDITION_ID": "global-ark-2022",
+      "ACT_LABEL": "DJ EMOKEN",
+      "SET_TYPE": "dj",
+      "SORT": "27"
+    },
+    {
+      "EDITION_ID": "global-ark-2022",
+      "ACT_LABEL": "Toshiki",
+      "SET_TYPE": "dj",
+      "SORT": "28"
+    },
+    {
+      "EDITION_ID": "global-ark-2022",
+      "ACT_LABEL": "Do Shock Booze",
+      "SET_TYPE": "dj",
+      "SORT": "29"
+    },
+    {
+      "EDITION_ID": "labyrinth-2006",
+      "ACT_LABEL": "Mathew Jonson",
+      "SET_TYPE": "dj",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "labyrinth-2006",
+      "ACT_LABEL": "Audion",
+      "SET_TYPE": "dj",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "labyrinth-2006",
+      "ACT_LABEL": "Tony Rohr",
+      "SET_TYPE": "dj",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "labyrinth-2006",
+      "ACT_LABEL": "Donnacha Costello",
+      "SET_TYPE": "dj",
+      "SORT": "4"
+    },
+    {
+      "EDITION_ID": "labyrinth-2006",
+      "ACT_LABEL": "Pier Bucci",
+      "SET_TYPE": "dj",
+      "SORT": "5"
+    },
+    {
+      "EDITION_ID": "labyrinth-2006",
+      "ACT_LABEL": "D-Nox",
+      "SET_TYPE": "dj",
+      "SORT": "6"
+    },
+    {
+      "EDITION_ID": "labyrinth-2006",
+      "ACT_LABEL": "André Galluzzi",
+      "SET_TYPE": "dj",
+      "SORT": "7"
+    },
+    {
+      "EDITION_ID": "labyrinth-2006",
+      "ACT_LABEL": "Kasey Taylor",
+      "SET_TYPE": "dj",
+      "SORT": "8"
+    },
+    {
+      "EDITION_ID": "labyrinth-2006",
+      "ACT_LABEL": "Matthew Dear",
+      "SET_TYPE": "dj",
+      "SORT": "9"
+    },
+    {
+      "EDITION_ID": "labyrinth-2006",
+      "ACT_LABEL": "Minilogue",
+      "SET_TYPE": "dj",
+      "SORT": "10"
+    },
+    {
+      "EDITION_ID": "labyrinth-2006",
+      "ACT_LABEL": "Dave Mothersole",
+      "SET_TYPE": "dj",
+      "SORT": "11"
+    },
+    {
+      "EDITION_ID": "labyrinth-2006",
+      "ACT_LABEL": "DJ Three",
+      "SET_TYPE": "dj",
+      "SORT": "12"
+    },
+    {
+      "EDITION_ID": "labyrinth-2006",
+      "ACT_LABEL": "Ryan Elliott",
+      "SET_TYPE": "dj",
+      "SORT": "13"
+    },
+    {
+      "EDITION_ID": "labyrinth-2006",
+      "ACT_LABEL": "Alex Downey",
+      "SET_TYPE": "dj",
+      "SORT": "14"
+    },
+    {
+      "EDITION_ID": "labyrinth-2007",
+      "ACT_LABEL": "Minilogue",
+      "SET_TYPE": "dj",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "labyrinth-2007",
+      "ACT_LABEL": "Cobblestone Jazz",
+      "SET_TYPE": "dj",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "labyrinth-2007",
+      "ACT_LABEL": "Alex Smoke",
+      "SET_TYPE": "dj",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "labyrinth-2007",
+      "ACT_LABEL": "Aril Brikha",
+      "SET_TYPE": "dj",
+      "SORT": "4"
+    },
+    {
+      "EDITION_ID": "labyrinth-2007",
+      "ACT_LABEL": "Random Factor",
+      "SET_TYPE": "dj",
+      "SORT": "5"
+    },
+    {
+      "EDITION_ID": "labyrinth-2007",
+      "ACT_LABEL": "Adam Beyer",
+      "SET_TYPE": "dj",
+      "SORT": "6"
+    },
+    {
+      "EDITION_ID": "labyrinth-2007",
+      "ACT_LABEL": "DJ Three",
+      "SET_TYPE": "dj",
+      "SORT": "7"
+    },
+    {
+      "EDITION_ID": "labyrinth-2007",
+      "ACT_LABEL": "Ryan Elliott",
+      "SET_TYPE": "dj",
+      "SORT": "8"
+    },
+    {
+      "EDITION_ID": "labyrinth-2007",
+      "ACT_LABEL": "Surgeon",
+      "SET_TYPE": "dj",
+      "SORT": "9"
+    },
+    {
+      "EDITION_ID": "labyrinth-2007",
+      "ACT_LABEL": "Dave Mothersole",
+      "SET_TYPE": "dj",
+      "SORT": "10"
+    },
+    {
+      "EDITION_ID": "labyrinth-2007",
+      "ACT_LABEL": "D-Nox",
+      "SET_TYPE": "dj",
+      "SORT": "11"
+    },
+    {
+      "EDITION_ID": "labyrinth-2007",
+      "ARTIST_ID": "donato-dozzy",
+      "ACT_LABEL": "Donato Dozzy",
+      "SET_TYPE": "dj",
+      "SORT": "12"
+    },
+    {
+      "EDITION_ID": "labyrinth-2007",
+      "ACT_LABEL": "Ben Annand",
+      "SET_TYPE": "dj",
+      "SORT": "13"
+    },
+    {
+      "EDITION_ID": "labyrinth-2008",
+      "ACT_LABEL": "Substance",
+      "SET_TYPE": "dj",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "labyrinth-2008",
+      "ACT_LABEL": "Vainqueur",
+      "SET_TYPE": "dj",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "labyrinth-2008",
+      "ACT_LABEL": "DeepChord",
+      "SET_TYPE": "dj",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "labyrinth-2008",
+      "ACT_LABEL": "Echospace",
+      "SET_TYPE": "dj",
+      "SORT": "4"
+    },
+    {
+      "EDITION_ID": "labyrinth-2008",
+      "ACT_LABEL": "Convextion",
+      "SET_TYPE": "dj",
+      "SORT": "5"
+    },
+    {
+      "EDITION_ID": "labyrinth-2008",
+      "ACT_LABEL": "Pier Bucci",
+      "SET_TYPE": "dj",
+      "SORT": "6"
+    },
+    {
+      "EDITION_ID": "labyrinth-2008",
+      "ACT_LABEL": "Move D",
+      "SET_TYPE": "dj",
+      "SORT": "7"
+    },
+    {
+      "EDITION_ID": "labyrinth-2008",
+      "ACT_LABEL": "Pendle Coven",
+      "SET_TYPE": "dj",
+      "SORT": "8"
+    },
+    {
+      "EDITION_ID": "labyrinth-2008",
+      "ARTIST_ID": "peter-van-hoesen",
+      "ACT_LABEL": "Peter Van Hoesen",
+      "SET_TYPE": "dj",
+      "SORT": "9"
+    },
+    {
+      "EDITION_ID": "labyrinth-2008",
+      "ARTIST_ID": "donato-dozzy",
+      "ACT_LABEL": "Donato Dozzy",
+      "SET_TYPE": "dj",
+      "SORT": "10"
+    },
+    {
+      "EDITION_ID": "labyrinth-2008",
+      "ACT_LABEL": "Mathias Kaden",
+      "SET_TYPE": "dj",
+      "SORT": "11"
+    },
+    {
+      "EDITION_ID": "labyrinth-2008",
+      "ACT_LABEL": "Lee Burridge",
+      "SET_TYPE": "dj",
+      "SORT": "12"
+    },
+    {
+      "EDITION_ID": "labyrinth-2008",
+      "ACT_LABEL": "Tyrant",
+      "SET_TYPE": "dj",
+      "SORT": "13"
+    },
+    {
+      "EDITION_ID": "labyrinth-2008",
+      "ACT_LABEL": "Dave Mothersole",
+      "SET_TYPE": "dj",
+      "SORT": "14"
+    },
+    {
+      "EDITION_ID": "labyrinth-2008",
+      "ACT_LABEL": "Ben Annand",
+      "SET_TYPE": "dj",
+      "SORT": "15"
+    },
+    {
+      "EDITION_ID": "labyrinth-2008",
+      "ACT_LABEL": "Mike Parker",
+      "SET_TYPE": "dj",
+      "SORT": "16"
+    },
+    {
+      "EDITION_ID": "labyrinth-2008",
+      "ACT_LABEL": "Raudive",
+      "SET_TYPE": "dj",
+      "SORT": "17"
+    },
+    {
+      "EDITION_ID": "labyrinth-2008",
+      "ACT_LABEL": "Oliver Ho",
+      "SET_TYPE": "dj",
+      "SORT": "18"
+    },
+    {
+      "EDITION_ID": "labyrinth-2008",
+      "ACT_LABEL": "MLZ",
+      "SET_TYPE": "dj",
+      "SORT": "19"
+    },
+    {
+      "EDITION_ID": "labyrinth-2008",
+      "ACT_LABEL": "XDB",
+      "SET_TYPE": "dj",
+      "SORT": "20"
+    },
+    {
+      "EDITION_ID": "letus-music-camp-2021",
+      "ARTIST_ID": "dj-masda",
+      "ACT_LABEL": "DJ Masda",
+      "SET_TYPE": "dj",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "letus-music-camp-2021",
+      "ACT_LABEL": "KABUTO",
+      "SET_TYPE": "dj",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "letus-music-camp-2021",
+      "ARTIST_ID": "aoki-takamasa",
+      "ACT_LABEL": "AOKI takamasa",
+      "SET_TYPE": "dj",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "letus-music-camp-2021",
+      "ACT_LABEL": "SHIBAMASA",
+      "SET_TYPE": "dj",
+      "SORT": "4"
+    },
+    {
+      "EDITION_ID": "letus-music-camp-2021",
+      "ACT_LABEL": "Yukke",
+      "SET_TYPE": "dj",
+      "SORT": "5"
+    },
+    {
+      "EDITION_ID": "letus-music-camp-2021",
+      "ARTIST_ID": "timothy-really-lab",
+      "ACT_LABEL": "Timothy Really Lab.",
+      "SET_TYPE": "dj",
+      "SORT": "6"
+    },
+    {
+      "EDITION_ID": "letus-music-camp-2021",
+      "ACT_LABEL": "RYOKEI",
+      "SET_TYPE": "dj",
+      "SORT": "7"
+    },
+    {
+      "EDITION_ID": "letus-music-camp-2021",
+      "ACT_LABEL": "Zuyack",
+      "SET_TYPE": "dj",
+      "SORT": "8"
+    },
+    {
+      "EDITION_ID": "letus-music-camp-2021",
+      "ACT_LABEL": "Ryuji Suganuma",
+      "SET_TYPE": "dj",
+      "SORT": "9"
+    },
+    {
+      "EDITION_ID": "letus-music-camp-2021",
+      "ACT_LABEL": "Shingo",
+      "SET_TYPE": "dj",
+      "SORT": "10"
+    },
+    {
+      "EDITION_ID": "letus-music-camp-2021",
+      "ACT_LABEL": "Yoske",
+      "SET_TYPE": "dj",
+      "SORT": "11"
+    },
+    {
+      "EDITION_ID": "letus-music-camp-2021",
+      "ACT_LABEL": "DJ SPOT",
+      "SET_TYPE": "dj",
+      "SORT": "12"
+    },
+    {
+      "EDITION_ID": "letus-music-camp-2021",
+      "ACT_LABEL": "piper",
+      "SET_TYPE": "dj",
+      "SORT": "13"
+    },
+    {
+      "EDITION_ID": "letus-music-camp-2021",
+      "ACT_LABEL": "ALUCA",
+      "SET_TYPE": "dj",
+      "SORT": "14"
+    },
+    {
+      "EDITION_ID": "letus-music-camp-2021",
+      "ACT_LABEL": "Toshiki",
+      "SET_TYPE": "dj",
+      "SORT": "15"
+    },
+    {
+      "EDITION_ID": "letus-music-camp-2021",
+      "ACT_LABEL": "Venus News Network",
+      "SET_TYPE": "dj",
+      "SORT": "16"
+    },
+    {
+      "EDITION_ID": "letus-music-camp-2021",
+      "ACT_LABEL": "VIDEOBOY",
+      "SET_TYPE": "dj",
+      "SORT": "17"
+    },
+    {
+      "EDITION_ID": "letus-music-camp-2023",
+      "ACT_LABEL": "Lawrence",
+      "SET_TYPE": "dj",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "letus-music-camp-2023",
+      "ACT_LABEL": "Z@p",
+      "SET_TYPE": "dj",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "letus-music-camp-2023",
+      "ACT_LABEL": "KABUTO",
+      "SET_TYPE": "dj",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "letus-music-camp-2023",
+      "ARTIST_ID": "yama",
+      "ACT_LABEL": "yama'",
+      "SET_TYPE": "dj",
+      "SORT": "4"
+    },
+    {
+      "EDITION_ID": "letus-music-camp-2023",
+      "ARTIST_ID": "aoki-takamasa",
+      "ACT_LABEL": "AOKI takamasa",
+      "SET_TYPE": "dj",
+      "SORT": "5"
+    },
+    {
+      "EDITION_ID": "letus-music-camp-2023",
+      "ARTIST_ID": "kohei",
+      "ACT_LABEL": "Kohei",
+      "SET_TYPE": "dj",
+      "SORT": "6"
+    },
+    {
+      "EDITION_ID": "letus-music-camp-2023",
+      "ACT_LABEL": "DJ KAZUMA",
+      "SET_TYPE": "dj",
+      "SORT": "7"
+    },
+    {
+      "EDITION_ID": "letus-music-camp-2023",
+      "ACT_LABEL": "DJ SPOT",
+      "SET_TYPE": "dj",
+      "SORT": "8"
+    },
+    {
+      "EDITION_ID": "letus-music-camp-2023",
+      "ACT_LABEL": "Yoske",
+      "SET_TYPE": "dj",
+      "SORT": "9"
+    },
+    {
+      "EDITION_ID": "letus-music-camp-2023",
+      "ACT_LABEL": "Shingo",
+      "SET_TYPE": "dj",
+      "SORT": "10"
+    },
+    {
+      "EDITION_ID": "letus-music-camp-2023",
+      "ACT_LABEL": "Riku Sugimoto",
+      "SET_TYPE": "dj",
+      "SORT": "11"
+    },
+    {
+      "EDITION_ID": "letus-music-camp-2023",
+      "ACT_LABEL": "ALUCA",
+      "SET_TYPE": "dj",
+      "SORT": "12"
+    },
+    {
+      "EDITION_ID": "letus-music-camp-2023",
+      "ACT_LABEL": "RYOKEI",
+      "SET_TYPE": "dj",
+      "SORT": "13"
+    },
+    {
+      "EDITION_ID": "letus-music-camp-2023",
+      "ACT_LABEL": "MiTSUYAS",
+      "SET_TYPE": "dj",
+      "SORT": "14"
+    },
+    {
+      "EDITION_ID": "letus-music-camp-2024",
+      "ARTIST_ID": "aoki-takamasa",
+      "ACT_LABEL": "AOKI takamasa",
+      "SET_TYPE": "dj",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "letus-music-camp-2024",
+      "ACT_LABEL": "Junki Inoue",
+      "SET_TYPE": "dj",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "letus-music-camp-2024",
+      "ACT_LABEL": "Herodot",
+      "SET_TYPE": "dj",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "letus-music-camp-2024",
+      "ACT_LABEL": "Ryuji Suganuma",
+      "SET_TYPE": "dj",
+      "SORT": "4"
+    },
+    {
+      "EDITION_ID": "letus-music-camp-2024",
+      "ACT_LABEL": "Shiba",
+      "SET_TYPE": "dj",
+      "SORT": "5"
+    },
+    {
+      "EDITION_ID": "letus-music-camp-2024",
+      "ACT_LABEL": "Yuta Suzuki",
+      "SET_TYPE": "dj",
+      "SORT": "6"
+    },
+    {
+      "EDITION_ID": "letus-music-camp-2024",
+      "ACT_LABEL": "VIDEOBOY",
+      "SET_TYPE": "dj",
+      "SORT": "7"
+    },
+    {
+      "EDITION_ID": "letus-music-camp-2024",
+      "ARTIST_ID": "kohei",
+      "ACT_LABEL": "Kohei",
+      "SET_TYPE": "dj",
+      "SORT": "8"
+    },
+    {
+      "EDITION_ID": "letus-music-camp-2024",
+      "ACT_LABEL": "Shingo",
+      "SET_TYPE": "dj",
+      "SORT": "9"
+    },
+    {
+      "EDITION_ID": "letus-music-camp-2024",
+      "ACT_LABEL": "ONO",
+      "SET_TYPE": "dj",
+      "SORT": "10"
+    },
+    {
+      "EDITION_ID": "letus-music-camp-2024",
+      "ACT_LABEL": "DJ SPOT",
+      "SET_TYPE": "dj",
+      "SORT": "11"
+    },
+    {
+      "EDITION_ID": "letus-music-camp-2024",
+      "ACT_LABEL": "Yoske",
+      "SET_TYPE": "dj",
+      "SORT": "12"
+    },
+    {
+      "EDITION_ID": "letus-music-camp-2024",
+      "ACT_LABEL": "DJ Compufunk",
+      "SET_TYPE": "dj",
+      "SORT": "13"
+    },
+    {
+      "EDITION_ID": "letus-music-camp-2024",
+      "ACT_LABEL": "MiTSUYAS",
+      "SET_TYPE": "dj",
+      "SORT": "14"
+    },
+    {
+      "EDITION_ID": "letus-music-camp-2024",
+      "ACT_LABEL": "Yu Matsuura",
+      "SET_TYPE": "dj",
+      "SORT": "15"
+    },
+    {
+      "EDITION_ID": "letus-music-camp-2024",
+      "ACT_LABEL": "Jonathan Coe",
+      "SET_TYPE": "dj",
+      "SORT": "16"
+    },
+    {
+      "EDITION_ID": "letus-music-camp-2025",
+      "ARTIST_ID": "aoki-takamasa",
+      "ACT_LABEL": "AOKI takamasa",
+      "SET_TYPE": "dj",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "letus-music-camp-2025",
+      "ACT_LABEL": "Endurance",
+      "SET_TYPE": "dj",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "letus-music-camp-2025",
+      "ACT_LABEL": "DJ SPOT",
+      "SET_TYPE": "dj",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "letus-music-camp-2025",
+      "ARTIST_ID": "kohei",
+      "ACT_LABEL": "Kohei",
+      "SET_TYPE": "dj",
+      "SORT": "4"
+    },
+    {
+      "EDITION_ID": "letus-music-camp-2025",
+      "ACT_LABEL": "Lawrence",
+      "SET_TYPE": "dj",
+      "SORT": "5"
+    },
+    {
+      "EDITION_ID": "letus-music-camp-2025",
+      "ACT_LABEL": "Max Best",
+      "SET_TYPE": "dj",
+      "SORT": "6"
+    },
+    {
+      "EDITION_ID": "letus-music-camp-2025",
+      "ACT_LABEL": "MiTSUYAS",
+      "SET_TYPE": "dj",
+      "SORT": "7"
+    },
+    {
+      "EDITION_ID": "letus-music-camp-2025",
+      "ACT_LABEL": "Onirik",
+      "SET_TYPE": "dj",
+      "SORT": "8"
+    },
+    {
+      "EDITION_ID": "letus-music-camp-2025",
+      "ACT_LABEL": "ONO",
+      "SET_TYPE": "dj",
+      "SORT": "9"
+    },
+    {
+      "EDITION_ID": "letus-music-camp-2025",
+      "ACT_LABEL": "Shingo",
+      "SET_TYPE": "dj",
+      "SORT": "10"
+    },
+    {
+      "EDITION_ID": "letus-music-camp-2025",
+      "ACT_LABEL": "S.O.N.S",
+      "SET_TYPE": "dj",
+      "SORT": "11"
+    },
+    {
+      "EDITION_ID": "letus-music-camp-2025",
+      "ACT_LABEL": "Yoske",
+      "SET_TYPE": "dj",
+      "SORT": "12"
+    },
+    {
+      "EDITION_ID": "letus-music-camp-2025",
+      "ACT_LABEL": "Yuta Suzuki",
+      "SET_TYPE": "dj",
+      "SORT": "13"
+    },
+    {
+      "EDITION_ID": "letus-music-camp-2025",
+      "ACT_LABEL": "Z@p",
+      "SET_TYPE": "dj",
+      "SORT": "14"
+    },
+    {
+      "EDITION_ID": "paramount-2016",
+      "ACT_LABEL": "Ness",
+      "SET_TYPE": "dj",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "paramount-2016",
+      "ACT_LABEL": "Deepbass",
+      "SET_TYPE": "dj",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "paramount-2016",
+      "ACT_LABEL": "Chris Tietjen",
+      "SET_TYPE": "dj",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "paramount-2016",
+      "ACT_LABEL": "Kr!z",
+      "SET_TYPE": "dj",
+      "SORT": "4"
+    },
+    {
+      "EDITION_ID": "paramount-2016",
+      "ARTIST_ID": "hidai",
+      "ACT_LABEL": "HIDAI",
+      "SET_TYPE": "dj",
+      "SORT": "5"
+    },
+    {
+      "EDITION_ID": "paramount-2016",
+      "ARTIST_ID": "sunga",
+      "ACT_LABEL": "Sunga",
+      "SET_TYPE": "dj",
+      "SORT": "6"
+    },
+    {
+      "EDITION_ID": "paramount-2016",
+      "ARTIST_ID": "noco",
+      "ACT_LABEL": "NOCO",
+      "SET_TYPE": "dj",
+      "SORT": "7"
+    },
+    {
+      "EDITION_ID": "paramount-2017",
+      "ACT_LABEL": "Ness",
+      "SET_TYPE": "dj",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "paramount-2017",
+      "ACT_LABEL": "Luigi Tozzi",
+      "SET_TYPE": "dj",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "paramount-2017",
+      "ACT_LABEL": "Claudio PRC",
+      "SET_TYPE": "dj",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "paramount-2017",
+      "ACT_LABEL": "Deepbass",
+      "SET_TYPE": "dj",
+      "SORT": "4"
+    },
+    {
+      "EDITION_ID": "paramount-2017",
+      "ACT_LABEL": "The Gods Planet",
+      "SET_TYPE": "dj",
+      "SORT": "5"
+    },
+    {
+      "EDITION_ID": "paramount-2017",
+      "ARTIST_ID": "hidai",
+      "ACT_LABEL": "HIDAI",
+      "SET_TYPE": "dj",
+      "SORT": "6"
+    },
+    {
+      "EDITION_ID": "paramount-2017",
+      "ARTIST_ID": "noco",
+      "ACT_LABEL": "NOCO",
+      "SET_TYPE": "dj",
+      "SORT": "7"
+    },
+    {
+      "EDITION_ID": "paramount-2018",
+      "ACT_LABEL": "Steve Bicknell",
+      "SET_TYPE": "dj",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "paramount-2018",
+      "ARTIST_ID": "eric-cloutier",
+      "ACT_LABEL": "Eric Cloutier",
+      "SET_TYPE": "dj",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "paramount-2018",
+      "ACT_LABEL": "Dorisburg",
+      "SET_TYPE": "dj",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "paramount-2018",
+      "ACT_LABEL": "The Gods Planet",
+      "SET_TYPE": "dj",
+      "SORT": "4"
+    },
+    {
+      "EDITION_ID": "paramount-2018",
+      "ACT_LABEL": "Newa",
+      "SET_TYPE": "dj",
+      "SORT": "5"
+    },
+    {
+      "EDITION_ID": "paramount-2018",
+      "ACT_LABEL": "SINSENSA",
+      "SET_TYPE": "dj",
+      "SORT": "6"
+    },
+    {
+      "EDITION_ID": "paramount-2018",
+      "ACT_LABEL": "Hakobune",
+      "SET_TYPE": "dj",
+      "SORT": "7"
+    },
+    {
+      "EDITION_ID": "paramount-2018",
+      "ACT_LABEL": "Atsushi Maeda",
+      "SET_TYPE": "dj",
+      "SORT": "8"
+    },
+    {
+      "EDITION_ID": "paramount-2018",
+      "ACT_LABEL": "Lynne",
+      "SET_TYPE": "dj",
+      "SORT": "9"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2013",
+      "ARTIST_ID": "reek",
+      "ACT_LABEL": "Ree.K",
+      "SET_TYPE": "dj",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2013",
+      "ACT_LABEL": "MASA",
+      "SET_TYPE": "dj",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2013",
+      "ACT_LABEL": "Shpongle",
+      "SET_TYPE": "dj",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2013",
+      "ACT_LABEL": "Funky Gong",
+      "SET_TYPE": "dj",
+      "SORT": "4"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2013",
+      "ACT_LABEL": "Kihira Naoki",
+      "SET_TYPE": "dj",
+      "SORT": "5"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2013",
+      "ARTIST_ID": "hidai",
+      "ACT_LABEL": "HIDAI",
+      "SET_TYPE": "dj",
+      "SORT": "6"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2013",
+      "ACT_LABEL": "Aymjet",
+      "SET_TYPE": "dj",
+      "SORT": "7"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2013",
+      "ACT_LABEL": "Hataken",
+      "SET_TYPE": "dj",
+      "SORT": "8"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2013",
+      "ARTIST_ID": "shhhhh",
+      "ACT_LABEL": "Shhhhh",
+      "SET_TYPE": "dj",
+      "SORT": "9"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2013",
+      "ARTIST_ID": "dj-nobu",
+      "ACT_LABEL": "DJ Nobu",
+      "SET_TYPE": "dj",
+      "SORT": "10"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2013",
+      "ACT_LABEL": "Go Hiyama",
+      "SET_TYPE": "dj",
+      "SORT": "11"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2013",
+      "ACT_LABEL": "Conoley Ospovat",
+      "SET_TYPE": "dj",
+      "SORT": "12"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2013",
+      "ARTIST_ID": "wata-igarashi",
+      "ACT_LABEL": "Wata Igarashi",
+      "SET_TYPE": "dj",
+      "SORT": "13"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2014",
+      "ACT_LABEL": "Svreca",
+      "SET_TYPE": "dj",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2014",
+      "ACT_LABEL": "Xhin",
+      "SET_TYPE": "dj",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2014",
+      "ACT_LABEL": "Solead",
+      "SET_TYPE": "dj",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2014",
+      "ACT_LABEL": "Go Hiyama",
+      "SET_TYPE": "dj",
+      "SORT": "4"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2014",
+      "ACT_LABEL": "A.Mochi",
+      "SET_TYPE": "dj",
+      "SORT": "5"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2014",
+      "ARTIST_ID": "haruka",
+      "SET_TYPE": "dj",
+      "SORT": "6"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2014",
+      "ARTIST_ID": "wata-igarashi",
+      "ACT_LABEL": "Wata Igarashi",
+      "SET_TYPE": "dj",
+      "SORT": "7"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2014",
+      "ACT_LABEL": "Matsunami",
+      "SET_TYPE": "dj",
+      "SORT": "8"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2014",
+      "ACT_LABEL": "Bob Rogue",
+      "SET_TYPE": "dj",
+      "SORT": "9"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2014",
+      "ARTIST_ID": "reek",
+      "ACT_LABEL": "Ree.K",
+      "SET_TYPE": "dj",
+      "SORT": "10"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2014",
+      "ACT_LABEL": "Funky Gong",
+      "SET_TYPE": "dj",
+      "SORT": "11"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2014",
+      "ARTIST_ID": "kuniyuki",
+      "ACT_LABEL": "Kuniyuki",
+      "SET_TYPE": "dj",
+      "SORT": "12"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2014",
+      "ACT_LABEL": "HOBOBRAZIL",
+      "SET_TYPE": "dj",
+      "SORT": "13"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2015",
+      "ACT_LABEL": "Extrawelt",
+      "SET_TYPE": "dj",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2015",
+      "ARTIST_ID": "dj-krush",
+      "ACT_LABEL": "DJ Krush",
+      "SET_TYPE": "dj",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2015",
+      "ACT_LABEL": "Ajja",
+      "SET_TYPE": "dj",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2015",
+      "ACT_LABEL": "Tobias.",
+      "SET_TYPE": "dj",
+      "SORT": "4"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2015",
+      "ARTIST_ID": "dj-nobu",
+      "ACT_LABEL": "DJ Nobu",
+      "SET_TYPE": "dj",
+      "SORT": "5"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2015",
+      "ACT_LABEL": "Mixmaster Morris",
+      "SET_TYPE": "dj",
+      "SORT": "6"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2015",
+      "ACT_LABEL": "Drunken Kong",
+      "SET_TYPE": "dj",
+      "SORT": "7"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2015",
+      "ARTIST_ID": "gonno",
+      "SET_TYPE": "dj",
+      "SORT": "8"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2015",
+      "ACT_LABEL": "Katsu Arai",
+      "SET_TYPE": "dj",
+      "SORT": "9"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2015",
+      "ARTIST_ID": "reek",
+      "ACT_LABEL": "Ree.K",
+      "SET_TYPE": "dj",
+      "SORT": "10"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2015",
+      "ARTIST_ID": "goth-trad",
+      "ACT_LABEL": "Goth-Trad",
+      "SET_TYPE": "dj",
+      "SORT": "11"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2015",
+      "ARTIST_ID": "kuniyuki",
+      "ACT_LABEL": "Kuniyuki",
+      "SET_TYPE": "dj",
+      "SORT": "12"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2015",
+      "ACT_LABEL": "Funky Gong",
+      "SET_TYPE": "dj",
+      "SORT": "13"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2015",
+      "ACT_LABEL": "Tomo Hachiga",
+      "SET_TYPE": "dj",
+      "SORT": "14"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2015",
+      "ACT_LABEL": "7e",
+      "SET_TYPE": "dj",
+      "SORT": "15"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2015",
+      "ARTIST_ID": "shhhhh",
+      "ACT_LABEL": "Shhhhh",
+      "SET_TYPE": "dj",
+      "SORT": "16"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2016",
+      "ACT_LABEL": "X-Dream",
+      "SET_TYPE": "dj",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2016",
+      "ACT_LABEL": "Henning Baer",
+      "SET_TYPE": "dj",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2016",
+      "ACT_LABEL": "Robert Leiner",
+      "SET_TYPE": "dj",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2016",
+      "ACT_LABEL": "The Delta",
+      "SET_TYPE": "dj",
+      "SORT": "4"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2016",
+      "ACT_LABEL": "Knobs",
+      "SET_TYPE": "dj",
+      "SORT": "5"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2016",
+      "ARTIST_ID": "dj-miku",
+      "ACT_LABEL": "DJ MIKU",
+      "SET_TYPE": "dj",
+      "SORT": "6"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2016",
+      "ARTIST_ID": "dj-sodeyama",
+      "ACT_LABEL": "DJ Sodeyama",
+      "SET_TYPE": "dj",
+      "SORT": "7"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2016",
+      "ARTIST_ID": "dj-yogurt",
+      "ACT_LABEL": "DJ Yogurt",
+      "SET_TYPE": "dj",
+      "SORT": "8"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2016",
+      "ACT_LABEL": "DJ HIKARU",
+      "SET_TYPE": "dj",
+      "SORT": "9"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2016",
+      "ARTIST_ID": "reek",
+      "ACT_LABEL": "Ree.K",
+      "SET_TYPE": "dj",
+      "SORT": "10"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2017",
+      "ARTIST_ID": "petar-dundov",
+      "SET_TYPE": "dj",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2017",
+      "ACT_LABEL": "System 7",
+      "SET_TYPE": "dj",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2017",
+      "ACT_LABEL": "Minilogue",
+      "SET_TYPE": "dj",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2017",
+      "ACT_LABEL": "Marcus Henriksson",
+      "SET_TYPE": "dj",
+      "SORT": "4"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2017",
+      "ACT_LABEL": "A.Mochi",
+      "SET_TYPE": "dj",
+      "SORT": "5"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2017",
+      "ACT_LABEL": "Hiroshi Watanabe",
+      "SET_TYPE": "dj",
+      "SORT": "6"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2017",
+      "ARTIST_ID": "kuniyuki",
+      "ACT_LABEL": "Kuniyuki",
+      "SET_TYPE": "dj",
+      "SORT": "7"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2017",
+      "ARTIST_ID": "dj-miku",
+      "ACT_LABEL": "DJ MIKU",
+      "SET_TYPE": "dj",
+      "SORT": "8"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2017",
+      "ARTIST_ID": "reek",
+      "ACT_LABEL": "Ree.K",
+      "SET_TYPE": "dj",
+      "SORT": "9"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2017",
+      "ARTIST_ID": "shhhhh",
+      "ACT_LABEL": "Shhhhh",
+      "SET_TYPE": "dj",
+      "SORT": "10"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2017",
+      "ACT_LABEL": "Takaaki Itoh",
+      "SET_TYPE": "dj",
+      "SORT": "11"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2017",
+      "ARTIST_ID": "wata-igarashi",
+      "ACT_LABEL": "Wata Igarashi",
+      "SET_TYPE": "dj",
+      "SORT": "12"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2017",
+      "ACT_LABEL": "DJ Wada",
+      "SET_TYPE": "dj",
+      "SORT": "13"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2017",
+      "ARTIST_ID": "dj-yazi",
+      "ACT_LABEL": "DJ Yazi",
+      "SET_TYPE": "dj",
+      "SORT": "14"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2017",
+      "ACT_LABEL": "7e",
+      "SET_TYPE": "dj",
+      "SORT": "15"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2017",
+      "ACT_LABEL": "Bob Rogue",
+      "SET_TYPE": "dj",
+      "SORT": "16"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2017",
+      "ARTIST_ID": "hidai",
+      "ACT_LABEL": "HIDAI",
+      "SET_TYPE": "dj",
+      "SORT": "17"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2017",
+      "ACT_LABEL": "Mamazu",
+      "SET_TYPE": "dj",
+      "SORT": "18"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2019",
+      "ACT_LABEL": "Goa Gil",
+      "SET_TYPE": "dj",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2019",
+      "ACT_LABEL": "Tobias.",
+      "SET_TYPE": "dj",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2019",
+      "ACT_LABEL": "Secret Cinema",
+      "SET_TYPE": "dj",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2019",
+      "ACT_LABEL": "Luigi Tozzi",
+      "SET_TYPE": "dj",
+      "SORT": "4"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2019",
+      "ARTIST_ID": "akiram-en",
+      "ACT_LABEL": "AKIRAM EN",
+      "SET_TYPE": "dj",
+      "SORT": "5"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2019",
+      "ARTIST_ID": "compuma",
+      "ACT_LABEL": "Compuma",
+      "SET_TYPE": "dj",
+      "SORT": "6"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2019",
+      "ARTIST_ID": "gonno",
+      "SET_TYPE": "dj",
+      "SORT": "7"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2019",
+      "ACT_LABEL": "Hakobune",
+      "SET_TYPE": "dj",
+      "SORT": "8"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2019",
+      "ARTIST_ID": "hidai",
+      "ACT_LABEL": "HIDAI",
+      "SET_TYPE": "dj",
+      "SORT": "9"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2019",
+      "ACT_LABEL": "J.A.K.A.M.",
+      "SET_TYPE": "dj",
+      "SORT": "10"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2019",
+      "ACT_LABEL": "Mamazu",
+      "SET_TYPE": "dj",
+      "SORT": "11"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2019",
+      "ARTIST_ID": "reek",
+      "ACT_LABEL": "Ree.K",
+      "SET_TYPE": "dj",
+      "SORT": "12"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2019",
+      "ARTIST_ID": "shhhhh",
+      "ACT_LABEL": "Shhhhh",
+      "SET_TYPE": "dj",
+      "SORT": "13"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2019",
+      "ARTIST_ID": "suimin",
+      "ACT_LABEL": "suimin",
+      "SET_TYPE": "dj",
+      "SORT": "14"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2019",
+      "ARTIST_ID": "sunga",
+      "ACT_LABEL": "Sunga",
+      "SET_TYPE": "dj",
+      "SORT": "15"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2019",
+      "ARTIST_ID": "tsutomu",
+      "ACT_LABEL": "Tsutomu",
+      "SET_TYPE": "dj",
+      "SORT": "16"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2022",
+      "ACT_LABEL": "Perfect Stranger",
+      "SET_TYPE": "dj",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2022",
+      "ACT_LABEL": "Gaudi",
+      "SET_TYPE": "dj",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2022",
+      "ACT_LABEL": "Marcus Henriksson",
+      "SET_TYPE": "dj",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2022",
+      "ACT_LABEL": "Denise Rabe",
+      "SET_TYPE": "dj",
+      "SORT": "4"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2022",
+      "ACT_LABEL": "Black Asteroid",
+      "SET_TYPE": "dj",
+      "SORT": "5"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2022",
+      "ARTIST_ID": "dj-krush",
+      "ACT_LABEL": "DJ Krush",
+      "SET_TYPE": "dj",
+      "SORT": "6"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2022",
+      "ARTIST_ID": "reek",
+      "ACT_LABEL": "Ree.K",
+      "SET_TYPE": "dj",
+      "SORT": "7"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2022",
+      "ARTIST_ID": "kuniyuki",
+      "ACT_LABEL": "Kuniyuki",
+      "SET_TYPE": "dj",
+      "SORT": "8"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2024",
+      "ACT_LABEL": "Mathew Jonson",
+      "SET_TYPE": "dj",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2024",
+      "ACT_LABEL": "Sebastian Mullaert",
+      "SET_TYPE": "dj",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2024",
+      "ACT_LABEL": "X-Dream",
+      "SET_TYPE": "dj",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2024",
+      "ACT_LABEL": "Ø [Phase]",
+      "SET_TYPE": "dj",
+      "SORT": "4"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2024",
+      "ACT_LABEL": "DEKEL",
+      "SET_TYPE": "dj",
+      "SORT": "5"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2024",
+      "ACT_LABEL": "Linear System",
+      "SET_TYPE": "dj",
+      "SORT": "6"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2024",
+      "ACT_LABEL": "Hattori Hanzo",
+      "SET_TYPE": "dj",
+      "SORT": "7"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2024",
+      "ACT_LABEL": "Inner Lux",
+      "SET_TYPE": "dj",
+      "SORT": "8"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2024",
+      "ACT_LABEL": "Numa Gama",
+      "SET_TYPE": "dj",
+      "SORT": "9"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2024",
+      "ARTIST_ID": "dj-krush",
+      "ACT_LABEL": "DJ Krush",
+      "SET_TYPE": "dj",
+      "SORT": "10"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2024",
+      "ARTIST_ID": "ken-ishii",
+      "ACT_LABEL": "Ken Ishii",
+      "SET_TYPE": "dj",
+      "SORT": "11"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2024",
+      "ACT_LABEL": "GOCOO",
+      "SET_TYPE": "dj",
+      "SORT": "12"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2024",
+      "ACT_LABEL": "DANA NADA",
+      "SET_TYPE": "dj",
+      "SORT": "13"
+    },
+    {
+      "EDITION_ID": "sawagi-festival-2015",
+      "ARTIST_ID": "ken-ishii",
+      "ACT_LABEL": "Ken Ishii",
+      "SET_TYPE": "dj",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "sawagi-festival-2015",
+      "ARTIST_ID": "dj-sodeyama",
+      "ACT_LABEL": "DJ Sodeyama",
+      "SET_TYPE": "dj",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "sawagi-festival-2015",
+      "ACT_LABEL": "Tomo Hachiga",
+      "SET_TYPE": "dj",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "sawagi-festival-2015",
+      "ACT_LABEL": "U:ICHI",
+      "SET_TYPE": "dj",
+      "SORT": "4"
+    },
+    {
+      "EDITION_ID": "sawagi-festival-2015",
+      "ACT_LABEL": "A.Mochi",
+      "SET_TYPE": "dj",
+      "SORT": "5"
+    },
+    {
+      "EDITION_ID": "sawagi-festival-2015",
+      "ARTIST_ID": "tsutomu",
+      "ACT_LABEL": "Tsutomu",
+      "SET_TYPE": "dj",
+      "SORT": "6"
+    },
+    {
+      "EDITION_ID": "sawagi-festival-2016",
+      "ARTIST_ID": "ken-ishii",
+      "ACT_LABEL": "Ken Ishii",
+      "SET_TYPE": "dj",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "sawagi-festival-2016",
+      "ARTIST_ID": "dj-sodeyama",
+      "ACT_LABEL": "DJ Sodeyama",
+      "SET_TYPE": "dj",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "sawagi-festival-2016",
+      "ACT_LABEL": "Kaoru Inoue",
+      "SET_TYPE": "dj",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "sawagi-festival-2016",
+      "ACT_LABEL": "A.Mochi",
+      "SET_TYPE": "dj",
+      "SORT": "4"
+    },
+    {
+      "EDITION_ID": "sawagi-festival-2016",
+      "ARTIST_ID": "kuniyuki",
+      "ACT_LABEL": "Kuniyuki",
+      "SET_TYPE": "dj",
+      "SORT": "5"
+    },
+    {
+      "EDITION_ID": "sawagi-festival-2016",
+      "ARTIST_ID": "dj-yogurt",
+      "ACT_LABEL": "DJ Yogurt",
+      "SET_TYPE": "dj",
+      "SORT": "6"
+    },
+    {
+      "EDITION_ID": "sawagi-festival-2016",
+      "ACT_LABEL": "Drunken Kong",
+      "SET_TYPE": "dj",
+      "SORT": "7"
+    },
+    {
+      "EDITION_ID": "sawagi-festival-2016",
+      "ACT_LABEL": "Funky Gong",
+      "SET_TYPE": "dj",
+      "SORT": "8"
+    },
+    {
+      "EDITION_ID": "sawagi-festival-2016",
+      "ARTIST_ID": "haruka",
+      "SET_TYPE": "dj",
+      "SORT": "9"
+    },
+    {
+      "EDITION_ID": "sawagi-festival-2016",
+      "ACT_LABEL": "Monkey Timers",
+      "SET_TYPE": "dj",
+      "SORT": "10"
+    },
+    {
+      "EDITION_ID": "sawagi-festival-2016",
+      "ACT_LABEL": "Sho Yamamoto",
+      "SET_TYPE": "dj",
+      "SORT": "11"
+    },
+    {
+      "EDITION_ID": "sawagi-festival-2016",
+      "ACT_LABEL": "Tomo Hachiga",
+      "SET_TYPE": "dj",
+      "SORT": "12"
+    },
+    {
+      "EDITION_ID": "sawagi-festival-2016",
+      "ARTIST_ID": "tsutomu",
+      "ACT_LABEL": "Tsutomu",
+      "SET_TYPE": "dj",
+      "SORT": "13"
+    },
+    {
+      "EDITION_ID": "sawagi-festival-2016",
+      "ACT_LABEL": "U:ICHI",
+      "SET_TYPE": "dj",
+      "SORT": "14"
+    },
+    {
+      "EDITION_ID": "sawagi-festival-2017",
+      "ACT_LABEL": "Taapion Soundsystem",
+      "SET_TYPE": "dj",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "sawagi-festival-2017",
+      "ARTIST_ID": "ken-ishii",
+      "ACT_LABEL": "Ken Ishii",
+      "SET_TYPE": "dj",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "sawagi-festival-2017",
+      "ACT_LABEL": "DJ K.U.D.O",
+      "SET_TYPE": "dj",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "sawagi-festival-2017",
+      "ARTIST_ID": "kuniyuki",
+      "ACT_LABEL": "Kuniyuki",
+      "SET_TYPE": "dj",
+      "SORT": "4"
+    },
+    {
+      "EDITION_ID": "sawagi-festival-2017",
+      "ACT_LABEL": "J.A.K.A.M.",
+      "SET_TYPE": "dj",
+      "SORT": "5"
+    },
+    {
+      "EDITION_ID": "sawagi-festival-2017",
+      "ACT_LABEL": "HOBO BRAZIL",
+      "SET_TYPE": "dj",
+      "SORT": "6"
+    },
+    {
+      "EDITION_ID": "sawagi-festival-2017",
+      "ACT_LABEL": "A.Mochi",
+      "SET_TYPE": "dj",
+      "SORT": "7"
+    },
+    {
+      "EDITION_ID": "sawagi-festival-2017",
+      "ARTIST_ID": "dj-sodeyama",
+      "ACT_LABEL": "DJ Sodeyama",
+      "SET_TYPE": "dj",
+      "SORT": "8"
+    },
+    {
+      "EDITION_ID": "sawagi-festival-2017",
+      "ARTIST_ID": "reek",
+      "ACT_LABEL": "Ree.K",
+      "SET_TYPE": "dj",
+      "SORT": "9"
+    },
+    {
+      "EDITION_ID": "sawagi-festival-2017",
+      "ARTIST_ID": "shhhhh",
+      "ACT_LABEL": "Shhhhh",
+      "SET_TYPE": "dj",
+      "SORT": "10"
+    },
+    {
+      "EDITION_ID": "sawagi-festival-2017",
+      "ACT_LABEL": "Drunken Kong",
+      "SET_TYPE": "dj",
+      "SORT": "11"
+    },
+    {
+      "EDITION_ID": "sawagi-festival-2017",
+      "ACT_LABEL": "Mamazu",
+      "SET_TYPE": "dj",
+      "SORT": "12"
+    },
+    {
+      "EDITION_ID": "sawagi-festival-2017",
+      "ACT_LABEL": "Monkey Timers",
+      "SET_TYPE": "dj",
+      "SORT": "13"
+    },
+    {
+      "EDITION_ID": "sawagi-festival-2017",
+      "ACT_LABEL": "YO.AN",
+      "SET_TYPE": "dj",
+      "SORT": "14"
+    },
+    {
+      "EDITION_ID": "sawagi-festival-2017",
+      "ACT_LABEL": "Tomo Hachiga",
+      "SET_TYPE": "dj",
+      "SORT": "15"
+    },
+    {
+      "EDITION_ID": "sawagi-festival-2017",
+      "ACT_LABEL": "Kojiro",
+      "SET_TYPE": "dj",
+      "SORT": "16"
+    },
+    {
+      "EDITION_ID": "sawagi-festival-2017",
+      "ACT_LABEL": "U:ICHI",
+      "SET_TYPE": "dj",
+      "SORT": "17"
+    },
+    {
+      "EDITION_ID": "sawagi-festival-2017",
+      "ACT_LABEL": "Lamb",
+      "SET_TYPE": "dj",
+      "SORT": "18"
+    },
+    {
+      "EDITION_ID": "sawagi-festival-2017",
+      "ACT_LABEL": "Sakiko Osawa",
+      "SET_TYPE": "dj",
+      "SORT": "19"
+    },
+    {
+      "EDITION_ID": "sawagi-festival-2017",
+      "ACT_LABEL": "Sho Yamamoto",
+      "SET_TYPE": "dj",
+      "SORT": "20"
+    },
+    {
+      "EDITION_ID": "sawagi-festival-2017",
+      "ARTIST_ID": "tsutomu",
+      "ACT_LABEL": "Tsutomu",
+      "SET_TYPE": "dj",
+      "SORT": "21"
+    },
+    {
+      "EDITION_ID": "sawagi-festival-2023",
+      "ACT_LABEL": "adak7",
+      "SET_TYPE": "dj",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "sawagi-festival-2023",
+      "ACT_LABEL": "AHREUM",
+      "SET_TYPE": "dj",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "sawagi-festival-2023",
+      "ACT_LABEL": "Bushmind",
+      "SET_TYPE": "dj",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "sawagi-festival-2023",
+      "ACT_LABEL": "DANA NADA",
+      "SET_TYPE": "dj",
+      "SORT": "4"
+    },
+    {
+      "EDITION_ID": "sawagi-festival-2023",
+      "ACT_LABEL": "DANDAN",
+      "SET_TYPE": "dj",
+      "SORT": "5"
+    },
+    {
+      "EDITION_ID": "sawagi-festival-2023",
+      "ACT_LABEL": "DJ SHIGe",
+      "SET_TYPE": "dj",
+      "SORT": "6"
+    },
+    {
+      "EDITION_ID": "sawagi-festival-2023",
+      "ARTIST_ID": "dj-sodeyama",
+      "ACT_LABEL": "DJ Sodeyama",
+      "SET_TYPE": "dj",
+      "SORT": "7"
+    },
+    {
+      "EDITION_ID": "sawagi-festival-2023",
+      "ARTIST_ID": "dj-yazi",
+      "ACT_LABEL": "DJ Yazi",
+      "SET_TYPE": "dj",
+      "SORT": "8"
+    },
+    {
+      "EDITION_ID": "sawagi-festival-2023",
+      "ARTIST_ID": "dj-yogurt",
+      "ACT_LABEL": "DJ Yogurt",
+      "SET_TYPE": "dj",
+      "SORT": "9"
+    },
+    {
+      "EDITION_ID": "sawagi-festival-2023",
+      "ACT_LABEL": "Kojiro",
+      "SET_TYPE": "dj",
+      "SORT": "10"
+    },
+    {
+      "EDITION_ID": "sawagi-festival-2023",
+      "ACT_LABEL": "Mamazu",
+      "SET_TYPE": "dj",
+      "SORT": "11"
+    },
+    {
+      "EDITION_ID": "sawagi-festival-2023",
+      "ACT_LABEL": "Masafumi Take",
+      "SET_TYPE": "dj",
+      "SORT": "12"
+    },
+    {
+      "EDITION_ID": "sawagi-festival-2023",
+      "ACT_LABEL": "PILLGRIM",
+      "SET_TYPE": "dj",
+      "SORT": "13"
+    },
+    {
+      "EDITION_ID": "sawagi-festival-2023",
+      "ARTIST_ID": "reek",
+      "ACT_LABEL": "Ree.K",
+      "SET_TYPE": "dj",
+      "SORT": "14"
+    },
+    {
+      "EDITION_ID": "sawagi-festival-2023",
+      "ARTIST_ID": "sakuma",
+      "ACT_LABEL": "Sakuma",
+      "SET_TYPE": "dj",
+      "SORT": "15"
+    },
+    {
+      "EDITION_ID": "sawagi-festival-2023",
+      "ACT_LABEL": "Sho Yamamoto",
+      "SET_TYPE": "dj",
+      "SORT": "16"
+    },
+    {
+      "EDITION_ID": "sawagi-festival-2023",
+      "ARTIST_ID": "sunga",
+      "ACT_LABEL": "Sunga",
+      "SET_TYPE": "dj",
+      "SORT": "17"
+    },
+    {
+      "EDITION_ID": "sawagi-festival-2023",
+      "ARTIST_ID": "tsutomu",
+      "ACT_LABEL": "Tsutomu",
+      "SET_TYPE": "dj",
+      "SORT": "18"
+    },
+    {
+      "EDITION_ID": "sawagi-festival-2023",
+      "ACT_LABEL": "U:ICHI",
+      "SET_TYPE": "dj",
+      "SORT": "19"
+    },
+    {
+      "EDITION_ID": "sawagi-festival-2023",
+      "ARTIST_ID": "yama",
+      "ACT_LABEL": "YAMA",
+      "SET_TYPE": "dj",
+      "SORT": "20"
+    },
+    {
+      "EDITION_ID": "sawagi-festival-2023",
+      "ACT_LABEL": "YO.AN",
+      "SET_TYPE": "dj",
+      "SORT": "21"
+    },
+    {
+      "EDITION_ID": "sawagi-festival-2023",
+      "ACT_LABEL": "Yuri Nagahori",
+      "SET_TYPE": "dj",
+      "SORT": "22"
+    },
+    {
+      "EDITION_ID": "sawagi-festival-2024",
+      "ARTIST_ID": "akie",
+      "ACT_LABEL": "Akie",
+      "SET_TYPE": "dj",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "sawagi-festival-2024",
+      "ACT_LABEL": "Celter",
+      "SET_TYPE": "dj",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "sawagi-festival-2024",
+      "ARTIST_ID": "choko",
+      "ACT_LABEL": "CHOKO",
+      "SET_TYPE": "dj",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "sawagi-festival-2024",
+      "ACT_LABEL": "DJ FUMI",
+      "SET_TYPE": "dj",
+      "SORT": "4"
+    },
+    {
+      "EDITION_ID": "sawagi-festival-2024",
+      "ACT_LABEL": "DJ HIKARU",
+      "SET_TYPE": "dj",
+      "SORT": "5"
+    },
+    {
+      "EDITION_ID": "sawagi-festival-2024",
+      "ARTIST_ID": "dj-sodeyama",
+      "ACT_LABEL": "DJ Sodeyama",
+      "SET_TYPE": "dj",
+      "SORT": "6"
+    },
+    {
+      "EDITION_ID": "sawagi-festival-2024",
+      "ACT_LABEL": "Iori",
+      "SET_TYPE": "dj",
+      "SORT": "7"
+    },
+    {
+      "EDITION_ID": "sawagi-festival-2024",
+      "ACT_LABEL": "iYAMA",
+      "SET_TYPE": "dj",
+      "SORT": "8"
+    },
+    {
+      "EDITION_ID": "sawagi-festival-2024",
+      "ACT_LABEL": "Junya Yamamura",
+      "SET_TYPE": "dj",
+      "SORT": "9"
+    },
+    {
+      "EDITION_ID": "sawagi-festival-2024",
+      "ACT_LABEL": "KAZUMA",
+      "SET_TYPE": "dj",
+      "SORT": "10"
+    },
+    {
+      "EDITION_ID": "sawagi-festival-2024",
+      "ACT_LABEL": "Kojiro",
+      "SET_TYPE": "dj",
+      "SORT": "11"
+    },
+    {
+      "EDITION_ID": "sawagi-festival-2024",
+      "ACT_LABEL": "Koudai",
+      "SET_TYPE": "dj",
+      "SORT": "12"
+    },
+    {
+      "EDITION_ID": "sawagi-festival-2024",
+      "ACT_LABEL": "Lamb",
+      "SET_TYPE": "dj",
+      "SORT": "13"
+    },
+    {
+      "EDITION_ID": "sawagi-festival-2024",
+      "ARTIST_ID": "qmico",
+      "ACT_LABEL": "Qmico",
+      "SET_TYPE": "dj",
+      "SORT": "14"
+    },
+    {
+      "EDITION_ID": "sawagi-festival-2024",
+      "ARTIST_ID": "reek",
+      "ACT_LABEL": "Ree.K",
+      "SET_TYPE": "dj",
+      "SORT": "15"
+    },
+    {
+      "EDITION_ID": "sawagi-festival-2024",
+      "ACT_LABEL": "SAITO",
+      "SET_TYPE": "dj",
+      "SORT": "16"
+    },
+    {
+      "EDITION_ID": "sawagi-festival-2024",
+      "ACT_LABEL": "Satoshi Otsuki",
+      "SET_TYPE": "dj",
+      "SORT": "17"
+    },
+    {
+      "EDITION_ID": "sawagi-festival-2024",
+      "ACT_LABEL": "Shinsuke Goto",
+      "SET_TYPE": "dj",
+      "SORT": "18"
+    },
+    {
+      "EDITION_ID": "sawagi-festival-2024",
+      "ACT_LABEL": "Sho Yamamoto",
+      "SET_TYPE": "dj",
+      "SORT": "19"
+    },
+    {
+      "EDITION_ID": "sawagi-festival-2024",
+      "ACT_LABEL": "DJ SO",
+      "SET_TYPE": "dj",
+      "SORT": "20"
+    },
+    {
+      "EDITION_ID": "sawagi-festival-2024",
+      "ARTIST_ID": "sunga",
+      "ACT_LABEL": "Sunga",
+      "SET_TYPE": "dj",
+      "SORT": "21"
+    },
+    {
+      "EDITION_ID": "sawagi-festival-2024",
+      "ACT_LABEL": "Takaaki Itoh",
+      "SET_TYPE": "dj",
+      "SORT": "22"
+    },
+    {
+      "EDITION_ID": "sawagi-festival-2024",
+      "ARTIST_ID": "yama",
+      "ACT_LABEL": "YAMA",
+      "SET_TYPE": "dj",
+      "SORT": "23"
+    },
+    {
+      "EDITION_ID": "synapse-festival-2024",
+      "ACT_LABEL": "Calm",
+      "SET_TYPE": "dj",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "synapse-festival-2024",
+      "ARTIST_ID": "ground",
+      "ACT_LABEL": "Ground",
+      "SET_TYPE": "dj",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "synapse-festival-2024",
+      "ACT_LABEL": "koss aka kuniyuki",
+      "SET_TYPE": "dj",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "synapse-festival-2024",
+      "ACT_LABEL": "Masafumi Take",
+      "SET_TYPE": "dj",
+      "SORT": "4"
+    },
+    {
+      "EDITION_ID": "synapse-festival-2024",
+      "ARTIST_ID": "moodman",
+      "ACT_LABEL": "Moodman",
+      "SET_TYPE": "dj",
+      "SORT": "5"
+    },
+    {
+      "EDITION_ID": "synapse-festival-2024",
+      "ACT_LABEL": "DJ SO",
+      "SET_TYPE": "dj",
+      "SORT": "6"
+    },
+    {
+      "EDITION_ID": "synapse-festival-2024",
+      "ARTIST_ID": "ysk",
+      "ACT_LABEL": "YSK.",
+      "SET_TYPE": "dj",
+      "SORT": "7"
+    },
+    {
+      "EDITION_ID": "synapse-festival-2024",
+      "ACT_LABEL": "KAHO",
+      "SET_TYPE": "dj",
+      "SORT": "8"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2012",
+      "ACT_LABEL": "DJ Harvey",
+      "SET_TYPE": "dj",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2012",
+      "ACT_LABEL": "Emok",
+      "SET_TYPE": "dj",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2012",
+      "ACT_LABEL": "Stefan Goldmann",
+      "SET_TYPE": "dj",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2012",
+      "ARTIST_ID": "dj-nobu",
+      "ACT_LABEL": "DJ Nobu",
+      "SET_TYPE": "dj",
+      "SORT": "4"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2012",
+      "ARTIST_ID": "goth-trad",
+      "ACT_LABEL": "Goth-Trad",
+      "SET_TYPE": "dj",
+      "SORT": "5"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2012",
+      "ACT_LABEL": "A.Mochi",
+      "SET_TYPE": "dj",
+      "SORT": "6"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2012",
+      "ACT_LABEL": "Calm",
+      "SET_TYPE": "dj",
+      "SORT": "7"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2012",
+      "ARTIST_ID": "dj-sodeyama",
+      "ACT_LABEL": "DJ Sodeyama",
+      "SET_TYPE": "dj",
+      "SORT": "8"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2012",
+      "ACT_LABEL": "80KIDZ",
+      "SET_TYPE": "dj",
+      "SORT": "9"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2012",
+      "ARTIST_ID": "reek",
+      "ACT_LABEL": "Ree.K",
+      "SET_TYPE": "dj",
+      "SORT": "10"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2012",
+      "ACT_LABEL": "Baiyon",
+      "SET_TYPE": "dj",
+      "SORT": "11"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2013",
+      "ACT_LABEL": "Daddy G",
+      "SET_TYPE": "dj",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2013",
+      "ACT_LABEL": "DJ Koze",
+      "SET_TYPE": "dj",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2013",
+      "ACT_LABEL": "Function",
+      "SET_TYPE": "dj",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2013",
+      "ACT_LABEL": "Mark McGuire",
+      "SET_TYPE": "dj",
+      "SORT": "4"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2013",
+      "ARTIST_ID": "dj-krush",
+      "ACT_LABEL": "DJ Krush",
+      "SET_TYPE": "dj",
+      "SORT": "5"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2013",
+      "ACT_LABEL": "Neel",
+      "SET_TYPE": "dj",
+      "SORT": "6"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2013",
+      "ACT_LABEL": "Brando Lupi",
+      "SET_TYPE": "dj",
+      "SORT": "7"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2013",
+      "ACT_LABEL": "James Dean Brown",
+      "SET_TYPE": "dj",
+      "SORT": "8"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2013",
+      "ARTIST_ID": "dj-nobu",
+      "ACT_LABEL": "DJ Nobu",
+      "SET_TYPE": "dj",
+      "SORT": "9"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2013",
+      "ACT_LABEL": "Tomoki Tamura",
+      "SET_TYPE": "dj",
+      "SORT": "10"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2013",
+      "ACT_LABEL": "EYE",
+      "SET_TYPE": "dj",
+      "SORT": "11"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2013",
+      "ACT_LABEL": "Kaoru Inoue",
+      "SET_TYPE": "dj",
+      "SORT": "12"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2013",
+      "ARTIST_ID": "reek",
+      "ACT_LABEL": "Ree.K",
+      "SET_TYPE": "dj",
+      "SORT": "13"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2013",
+      "ACT_LABEL": "Bryan Burton-Lewis",
+      "SET_TYPE": "dj",
+      "SORT": "14"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2013",
+      "ACT_LABEL": "DJ KAZUMA",
+      "SET_TYPE": "dj",
+      "SORT": "15"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2013",
+      "ACT_LABEL": "Naoki Kihira",
+      "SET_TYPE": "dj",
+      "SORT": "16"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2014",
+      "ARTIST_ID": "aoki-takamasa",
+      "ACT_LABEL": "AOKI takamasa",
+      "SET_TYPE": "dj",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2014",
+      "ARTIST_ID": "dj-nobu",
+      "ACT_LABEL": "DJ Nobu",
+      "SET_TYPE": "dj",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2014",
+      "ACT_LABEL": "DJ Zinc",
+      "SET_TYPE": "dj",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2014",
+      "ACT_LABEL": "Fumiya Tanaka",
+      "SET_TYPE": "dj",
+      "SORT": "4"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2014",
+      "ARTIST_ID": "goth-trad",
+      "ACT_LABEL": "Goth-Trad",
+      "SET_TYPE": "dj",
+      "SORT": "5"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2014",
+      "ACT_LABEL": "metome",
+      "SET_TYPE": "dj",
+      "SORT": "6"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2014",
+      "ACT_LABEL": "Minilogue",
+      "SET_TYPE": "dj",
+      "SORT": "7"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2014",
+      "ACT_LABEL": "Mathew Jonson",
+      "SET_TYPE": "dj",
+      "SORT": "8"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2014",
+      "ACT_LABEL": "Nathan Fake",
+      "SET_TYPE": "dj",
+      "SORT": "9"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2014",
+      "ARTIST_ID": "peter-van-hoesen",
+      "ACT_LABEL": "Peter Van Hoesen",
+      "SET_TYPE": "dj",
+      "SORT": "10"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2014",
+      "ACT_LABEL": "Ricardo Tobar",
+      "SET_TYPE": "dj",
+      "SORT": "11"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2014",
+      "ACT_LABEL": "Sandrien",
+      "SET_TYPE": "dj",
+      "SORT": "12"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2014",
+      "ACT_LABEL": "Vakula",
+      "SET_TYPE": "dj",
+      "SORT": "13"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2014",
+      "ACT_LABEL": "Yoshihiro Okino",
+      "SET_TYPE": "dj",
+      "SORT": "14"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2015",
+      "ARTIST_ID": "peter-van-hoesen",
+      "ACT_LABEL": "Peter Van Hoesen",
+      "SET_TYPE": "dj",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2015",
+      "ACT_LABEL": "Marco Shuttle",
+      "SET_TYPE": "dj",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2015",
+      "ARTIST_ID": "dj-nobu",
+      "ACT_LABEL": "DJ Nobu",
+      "SET_TYPE": "dj",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2015",
+      "ACT_LABEL": "Squarepusher",
+      "SET_TYPE": "dj",
+      "SORT": "4"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2015",
+      "ACT_LABEL": "Zip",
+      "SET_TYPE": "dj",
+      "SORT": "5"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2015",
+      "ACT_LABEL": "Fumiya Tanaka",
+      "SET_TYPE": "dj",
+      "SORT": "6"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2015",
+      "ACT_LABEL": "Sebastian Mullaert",
+      "SET_TYPE": "dj",
+      "SORT": "7"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2015",
+      "ACT_LABEL": "Ulf Eriksson",
+      "SET_TYPE": "dj",
+      "SORT": "8"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2015",
+      "ACT_LABEL": "Calm",
+      "SET_TYPE": "dj",
+      "SORT": "9"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2015",
+      "ACT_LABEL": "DJ Koze",
+      "SET_TYPE": "dj",
+      "SORT": "10"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2015",
+      "ACT_LABEL": "Lawrence",
+      "SET_TYPE": "dj",
+      "SORT": "11"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2015",
+      "ACT_LABEL": "Axel Boman",
+      "SET_TYPE": "dj",
+      "SORT": "12"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2015",
+      "ARTIST_ID": "kenji-takimi",
+      "ACT_LABEL": "Kenji Takimi",
+      "SET_TYPE": "dj",
+      "SORT": "13"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2016",
+      "ARTIST_ID": "aoki-takamasa",
+      "ACT_LABEL": "AOKI takamasa",
+      "SET_TYPE": "dj",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2016",
+      "ACT_LABEL": "Avalon Emerson",
+      "SET_TYPE": "dj",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2016",
+      "ACT_LABEL": "Darren Emerson",
+      "SET_TYPE": "dj",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2016",
+      "ACT_LABEL": "D.J.Fulltono",
+      "SET_TYPE": "dj",
+      "SORT": "4"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2016",
+      "ARTIST_ID": "dj-krush",
+      "ACT_LABEL": "DJ Krush",
+      "SET_TYPE": "dj",
+      "SORT": "5"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2016",
+      "ARTIST_ID": "dj-nobu",
+      "ACT_LABEL": "DJ Nobu",
+      "SET_TYPE": "dj",
+      "SORT": "6"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2016",
+      "ACT_LABEL": "dOP",
+      "SET_TYPE": "dj",
+      "SORT": "7"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2016",
+      "ACT_LABEL": "Fumiya Tanaka",
+      "SET_TYPE": "dj",
+      "SORT": "8"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2016",
+      "ACT_LABEL": "Licaxxx",
+      "SET_TYPE": "dj",
+      "SORT": "9"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2016",
+      "ACT_LABEL": "Move D",
+      "SET_TYPE": "dj",
+      "SORT": "10"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2016",
+      "ACT_LABEL": "Mumdance",
+      "SET_TYPE": "dj",
+      "SORT": "11"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2016",
+      "ACT_LABEL": "Pinch",
+      "SET_TYPE": "dj",
+      "SORT": "12"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2016",
+      "ACT_LABEL": "Seiho",
+      "SET_TYPE": "dj",
+      "SORT": "13"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2016",
+      "ACT_LABEL": "Tomoki Tamura",
+      "SET_TYPE": "dj",
+      "SORT": "14"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2017",
+      "ACT_LABEL": "DJ Shadow",
+      "SET_TYPE": "dj",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2017",
+      "ACT_LABEL": "Fumiya Tanaka",
+      "SET_TYPE": "dj",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2017",
+      "ACT_LABEL": "Zip",
+      "SET_TYPE": "dj",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2017",
+      "ACT_LABEL": "DJ Marky",
+      "SET_TYPE": "dj",
+      "SORT": "4"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2017",
+      "ACT_LABEL": "Nathan Fake",
+      "SET_TYPE": "dj",
+      "SORT": "5"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2017",
+      "ACT_LABEL": "Clap! Clap!",
+      "SET_TYPE": "dj",
+      "SORT": "6"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2017",
+      "ARTIST_ID": "dj-nobu",
+      "ACT_LABEL": "DJ Nobu",
+      "SET_TYPE": "dj",
+      "SORT": "7"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2017",
+      "ACT_LABEL": "Kassem Mosse",
+      "SET_TYPE": "dj",
+      "SORT": "8"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2017",
+      "ARTIST_ID": "peggy-gou",
+      "ACT_LABEL": "Peggy Gou",
+      "SET_TYPE": "dj",
+      "SORT": "9"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2017",
+      "ACT_LABEL": "Sola",
+      "SET_TYPE": "dj",
+      "SORT": "10"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2018",
+      "ACT_LABEL": "Fumiya Tanaka",
+      "SET_TYPE": "dj",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2018",
+      "ACT_LABEL": "Zip",
+      "SET_TYPE": "dj",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2018",
+      "ACT_LABEL": "Jimmy Edgar",
+      "SET_TYPE": "dj",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2018",
+      "ACT_LABEL": "Shigeto",
+      "SET_TYPE": "dj",
+      "SORT": "4"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2018",
+      "ACT_LABEL": "Talaboman",
+      "SET_TYPE": "dj",
+      "SORT": "5"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2018",
+      "ACT_LABEL": "Axel Boman",
+      "SET_TYPE": "dj",
+      "SORT": "6"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2018",
+      "ACT_LABEL": "Mathew Jonson",
+      "SET_TYPE": "dj",
+      "SORT": "7"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2018",
+      "ACT_LABEL": "Florian Kupfer",
+      "SET_TYPE": "dj",
+      "SORT": "8"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2018",
+      "ACT_LABEL": "Soichi Terada",
+      "SET_TYPE": "dj",
+      "SORT": "9"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2018",
+      "ACT_LABEL": "Shinichiro Yokota",
+      "SET_TYPE": "dj",
+      "SORT": "10"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2018",
+      "ACT_LABEL": "Patife",
+      "SET_TYPE": "dj",
+      "SORT": "11"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2018",
+      "ACT_LABEL": "Calm",
+      "SET_TYPE": "dj",
+      "SORT": "12"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2018",
+      "ACT_LABEL": "Ikonika",
+      "SET_TYPE": "dj",
+      "SORT": "13"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2018",
+      "ACT_LABEL": "Ivy Lab",
+      "SET_TYPE": "dj",
+      "SORT": "14"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2018",
+      "ACT_LABEL": "metome",
+      "SET_TYPE": "dj",
+      "SORT": "15"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2019",
+      "ARTIST_ID": "aoki-takamasa",
+      "ACT_LABEL": "AOKI takamasa",
+      "SET_TYPE": "dj",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2019",
+      "ACT_LABEL": "Daniel Wang",
+      "SET_TYPE": "dj",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2019",
+      "ACT_LABEL": "Dayzero",
+      "SET_TYPE": "dj",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2019",
+      "ACT_LABEL": "DJ Lee",
+      "SET_TYPE": "dj",
+      "SORT": "4"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2019",
+      "ACT_LABEL": "Dub Phizix",
+      "SET_TYPE": "dj",
+      "SORT": "5"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2019",
+      "ACT_LABEL": "Fred P",
+      "SET_TYPE": "dj",
+      "SORT": "6"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2019",
+      "ACT_LABEL": "Fumiya Tanaka",
+      "SET_TYPE": "dj",
+      "SORT": "7"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2019",
+      "ACT_LABEL": "Marcel Dettmann",
+      "SET_TYPE": "dj",
+      "SORT": "8"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2019",
+      "ACT_LABEL": "Or:la",
+      "SET_TYPE": "dj",
+      "SORT": "9"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2019",
+      "ARTIST_ID": "powder",
+      "ACT_LABEL": "Powder",
+      "SET_TYPE": "dj",
+      "SORT": "10"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2019",
+      "ACT_LABEL": "Shackleton",
+      "SET_TYPE": "dj",
+      "SORT": "11"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2019",
+      "ARTIST_ID": "foodman",
+      "ACT_LABEL": "Foodman",
+      "SET_TYPE": "dj",
+      "SORT": "12"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2019",
+      "ACT_LABEL": "Keita Kawakami",
+      "SET_TYPE": "dj",
+      "SORT": "13"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2019",
+      "ACT_LABEL": "Torei",
+      "SET_TYPE": "dj",
+      "SORT": "14"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2020",
+      "ACT_LABEL": "Fumiya Tanaka",
+      "SET_TYPE": "dj",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2020",
+      "ARTIST_ID": "dj-nobu",
+      "ACT_LABEL": "DJ Nobu",
+      "SET_TYPE": "dj",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2020",
+      "ARTIST_ID": "dj-krush",
+      "ACT_LABEL": "DJ Krush",
+      "SET_TYPE": "dj",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2020",
+      "ACT_LABEL": "Soichi Terada",
+      "SET_TYPE": "dj",
+      "SORT": "4"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2020",
+      "ARTIST_ID": "aoki-takamasa",
+      "ACT_LABEL": "AOKI takamasa",
+      "SET_TYPE": "dj",
+      "SORT": "5"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2020",
+      "ARTIST_ID": "okadada",
+      "ACT_LABEL": "okadada",
+      "SET_TYPE": "dj",
+      "SORT": "6"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2020",
+      "ACT_LABEL": "KABUTO",
+      "SET_TYPE": "dj",
+      "SORT": "7"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2020",
+      "ACT_LABEL": "Licaxxx",
+      "SET_TYPE": "dj",
+      "SORT": "8"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2021",
+      "ACT_LABEL": "Fumiya Tanaka",
+      "SET_TYPE": "dj",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2022",
+      "ARTIST_ID": "aoki-takamasa",
+      "ACT_LABEL": "AOKI takamasa",
+      "SET_TYPE": "dj",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2022",
+      "ACT_LABEL": "Kaoru Inoue",
+      "SET_TYPE": "dj",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2022",
+      "ARTIST_ID": "kohei",
+      "ACT_LABEL": "Kohei",
+      "SET_TYPE": "dj",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2022",
+      "ARTIST_ID": "okadada",
+      "ACT_LABEL": "okadada",
+      "SET_TYPE": "dj",
+      "SORT": "4"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2022",
+      "ACT_LABEL": "Mathew Jonson",
+      "SET_TYPE": "dj",
+      "SORT": "5"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2022",
+      "ACT_LABEL": "Mr. Ties",
+      "SET_TYPE": "dj",
+      "SORT": "6"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2022",
+      "ACT_LABEL": "Lomax",
+      "SET_TYPE": "dj",
+      "SORT": "7"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2022",
+      "ACT_LABEL": "Soichi Terada",
+      "SET_TYPE": "dj",
+      "SORT": "8"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2022",
+      "ACT_LABEL": "ASTRYD",
+      "SET_TYPE": "dj",
+      "SORT": "9"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2022",
+      "ARTIST_ID": "nasthug",
+      "ACT_LABEL": "nasthug",
+      "SET_TYPE": "dj",
+      "SORT": "10"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2022",
+      "ACT_LABEL": "RAMZA",
+      "SET_TYPE": "dj",
+      "SORT": "11"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2023",
+      "ACT_LABEL": "Goldie",
+      "SET_TYPE": "dj",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2023",
+      "ACT_LABEL": "Fumiya Tanaka",
+      "SET_TYPE": "dj",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2023",
+      "ACT_LABEL": "Kuedo",
+      "SET_TYPE": "dj",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2023",
+      "ACT_LABEL": "Move D",
+      "SET_TYPE": "dj",
+      "SORT": "4"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2023",
+      "ACT_LABEL": "object blue",
+      "SET_TYPE": "dj",
+      "SORT": "5"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2023",
+      "ACT_LABEL": "µ-Ziq",
+      "SET_TYPE": "dj",
+      "SORT": "6"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2023",
+      "ACT_LABEL": "Marcel Fengler",
+      "SET_TYPE": "dj",
+      "SORT": "7"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2023",
+      "ACT_LABEL": "Nosaj Thing",
+      "SET_TYPE": "dj",
+      "SORT": "8"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2023",
+      "ACT_LABEL": "Marc Houle",
+      "SET_TYPE": "dj",
+      "SORT": "9"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2023",
+      "ACT_LABEL": "Sinjin Hawke",
+      "SET_TYPE": "dj",
+      "SORT": "10"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2023",
+      "ACT_LABEL": "Zora Jones",
+      "SET_TYPE": "dj",
+      "SORT": "11"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2024",
+      "ARTIST_ID": "craig-richards",
+      "ACT_LABEL": "Craig Richards",
+      "SET_TYPE": "dj",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2024",
+      "ACT_LABEL": "Fumiya Tanaka",
+      "SET_TYPE": "dj",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2024",
+      "ACT_LABEL": "DJ Marky",
+      "SET_TYPE": "dj",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2024",
+      "ACT_LABEL": "Stamina MC",
+      "SET_TYPE": "dj",
+      "SORT": "4"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2024",
+      "ARTIST_ID": "dj-masda",
+      "ACT_LABEL": "DJ Masda",
+      "SET_TYPE": "dj",
+      "SORT": "5"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2024",
+      "ACT_LABEL": "Dubrunner",
+      "SET_TYPE": "dj",
+      "SORT": "6"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2024",
+      "ARTIST_ID": "lady-shaka",
+      "ACT_LABEL": "Lady Shaka",
+      "SET_TYPE": "dj",
+      "SORT": "7"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2024",
+      "ACT_LABEL": "Lomax",
+      "SET_TYPE": "dj",
+      "SORT": "8"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2024",
+      "ACT_LABEL": "Loraine James",
+      "SET_TYPE": "dj",
+      "SORT": "9"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2024",
+      "ACT_LABEL": "ryota dj",
+      "SET_TYPE": "dj",
+      "SORT": "10"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2024",
+      "ACT_LABEL": "SAMO",
+      "SET_TYPE": "dj",
+      "SORT": "11"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2024",
+      "ACT_LABEL": "Stones Taro",
+      "SET_TYPE": "dj",
+      "SORT": "12"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2024",
+      "ACT_LABEL": "Zip",
+      "SET_TYPE": "dj",
+      "SORT": "13"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2025",
+      "ACT_LABEL": "Interplanetary Criminal",
+      "SET_TYPE": "dj",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2025",
+      "ACT_LABEL": "Binh",
+      "SET_TYPE": "dj",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2025",
+      "ARTIST_ID": "dj-masda",
+      "ACT_LABEL": "DJ Masda",
+      "SET_TYPE": "dj",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2025",
+      "ACT_LABEL": "Nicolas Lutz",
+      "SET_TYPE": "dj",
+      "SORT": "4"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2025",
+      "ACT_LABEL": "DJ Storm",
+      "SET_TYPE": "dj",
+      "SORT": "5"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2025",
+      "ACT_LABEL": "Lena Willikens",
+      "SET_TYPE": "dj",
+      "SORT": "6"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2025",
+      "ARTIST_ID": "okadada",
+      "ACT_LABEL": "okadada",
+      "SET_TYPE": "dj",
+      "SORT": "7"
+    },
+    {
+      "EDITION_ID": "the-star-festival-2025",
+      "ACT_LABEL": "Soichi Terada",
+      "SET_TYPE": "dj",
+      "SORT": "8"
     }
   ]
 }
