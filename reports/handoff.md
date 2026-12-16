@@ -20107,3 +20107,28 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
   先に列を足すと、古い CMS の保存で列が空になる。
 - タブ作成後、「ウェブに公開」に含まれるか確認し、`GIDS.PROGRAMS` に gid を入れて `gh workflow run "Publish pipeline"`。
 - 実データ（MUTEK・Wonderfruit の PROGRAMS 行）は別途 Claude 側で用意する（指示書の「やらないこと」）。
+
+## 2026-12-17 Claude: PROGRAMS の本番反映（シート準備・gid 設定）
+
+### 実施
+- 169b5448c を push（pre-push の省略なし preflight 合格）。Deploy 成功後、`gh workflow run "Publish pipeline"` → success（生成コミット cdafd26dd は空の `LP/data/programs.json` のみ。詳細ページの差分 0）。
+- 本番 CMS を headless Chrome で `?cb=` 付きで開き、`cms.js?v=285` / `festival-programs.js?v=1` の読込と例外 0 件を確認（ログイン前の画面まで）。
+- ユーザーの了承後、スプレッドシート「LP」を変更: `EDITIONS!Q1=PROGRAM_LAYOUT`、`LINEUPS!J1=PROGRAM_ID`（どちらも列全体が空であることを確認してから）、
+  新タブ `PROGRAMS`（gid 266328884、見出し22列、1行目固定）。ウェブ公開 CSV に3つとも出ることを確認。
+- `scripts/fetch-data.mjs` の `GIDS.PROGRAMS` を `266328884` に設定（Codex）。
+
+### コミット
+- このエントリを含むコミット（chore: PROGRAMS の gid を設定）。
+
+### 検証
+- `node scripts/fetch-data.mjs`（本番 CSV）: PROGRAMS 0 行・エラー 0、`LP/data` の差分 0。
+- push 時の pre-push で省略なし preflight を再実行。
+
+### 変更したパターン
+- スプレッドシートの見出し3か所（既存列・既存データは無変更）、`GIDS.PROGRAMS` 1行。
+
+### 未確認の類似パターン
+- **ログイン後の本番 CMS での入力→保存→再表示は未確認**（Chrome 拡張に接続できず）。PROGRAMS へ実データを1件入れたときの Publish → 詳細ページ表示も未確認。
+
+### 次の担当への注意・判断待ち
+- 実データ（MUTEK・Wonderfruit）を入れる際は CMS から行い、保存後に `get_sheet` で読み直す。初回は Publish 後に `#programs` を実ブラウザで確認すること。
