@@ -109,14 +109,14 @@ if (window.self === window.top) {
   <div style="padding:12px;display:flex;flex-direction:column;gap:6px">
     <button id="btn-publish-now" class="btn btn-sm btn-accent" style="width:100%;font-size:.7rem" onclick="publishDataJs()">🚀 <span class="lbl-ja">サイトに公開</span><span class="lbl-en">Publish now</span></button>
     <button id="btn-pending-view" class="btn btn-sm" style="width:100%;font-size:.7rem" onclick="viewPendingChanges()">📋 <span class="lbl-ja">公開待ちを見る</span><span class="lbl-en">Pending changes</span></button>
-    <button class="btn btn-sm" style="width:100%;font-size:.7rem" onclick="exportDataJs()">⬇ <span class="lbl-ja">data.js を書き出す</span><span class="lbl-en">Export</span></button>
+    <button id="btn-export-data" class="btn btn-sm" style="width:100%;font-size:.7rem" onclick="exportDataJs()">⬇ <span class="lbl-ja">data.js を書き出す</span><span class="lbl-en">Export</span></button>
   </div>
   <div style="padding:0 12px 8px"><button class="btn btn-sm" style="width:100%;font-size:.7rem" onclick="openImageLibrary()">🖼 <span class="lbl-ja">画像一覧</span><span class="lbl-en">Images</span></button></div>
   <div style="padding:0 12px 8px">
     <button id="btn-sync-images" class="btn btn-sm" style="width:100%;font-size:.7rem" onclick="triggerImageSync()">↻ 画像を今すぐ同期</button>
     <div id="image-sync-status" style="display:none;margin-top:5px;font-family:var(--font-mono);font-size:.58rem;line-height:1.45;color:var(--yellow)"></div>
   </div>
-  <div style="padding:0 12px 8px"><button class="btn btn-sm" style="width:100%;font-size:.7rem" onclick="openTrash()">🗑 <span class="lbl-ja">ごみ箱</span><span class="lbl-en">Trash</span> <span id="trash-count" style="opacity:.6"></span></button></div>
+  <div style="padding:0 12px 8px"><button id="btn-open-trash" class="btn btn-sm" style="width:100%;font-size:.7rem" onclick="openTrash()">🗑 <span class="lbl-ja">ごみ箱</span><span class="lbl-en">Trash</span> <span id="trash-count" style="opacity:.6"></span></button></div>
   <div style="padding:0 12px 8px"><button class="btn btn-sm" style="width:100%;font-size:.7rem" onclick="openStats()">📊 <span class="lbl-ja">集計</span><span class="lbl-en">Stats</span></button></div>
   <div style="padding:0 12px 8px"><button class="btn btn-sm" style="width:100%;font-size:.7rem" onclick="openHomeDashboard()">🏠 <span class="lbl-ja">ホーム</span><span class="lbl-en">Home</span></button></div>
   <div style="padding:0 12px 8px"><button id="btn-bulk-assist" class="btn btn-sm" style="width:100%;font-size:.7rem" onclick="openBulkAssist()">⚡ <span class="lbl-ja">まとめて補完</span><span class="lbl-en">Bulk assist</span></button></div>
@@ -742,6 +742,6 @@ if (window.self === window.top) {
 </div>
 
 <script type="module" src="article-shortcodes.js?v=12"></script>
-<script src="cms.js?v=276" defer></script>
+<script src="cms.js?v=277" defer></script>
 </body>
 </html>

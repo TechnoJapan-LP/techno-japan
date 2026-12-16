@@ -321,7 +321,7 @@ function cmsIsAdmin_(){ const u=cmsCurrentUser_(); return !u || u.role==='admin'
 async function cmsUsersRequest_(action, extra={}){ return gasPostJson_({action,...extra}); }
 function applyCmsRoleUi_(){
   const admin=cmsIsAdmin_();
-  ['btn-publish-now','btn-bulk-assist','btn-bulk-import','btn-find-replace'].forEach(id=>{
+  ['btn-publish-now','btn-bulk-assist','btn-bulk-import','btn-find-replace','btn-export-data','btn-open-trash'].forEach(id=>{
     const el=document.getElementById(id); if(!el) return;
     el.hidden=!admin;
     const parent=el.parentElement;
@@ -9120,6 +9120,7 @@ function renderTrashCount(){
   el.textContent = n ? '('+n+')' : '';
 }
 function openTrash(){
+  if(!cmsIsAdmin_()) return toast('この操作は管理者だけができます','error');
   const items = getTrash();
   if(!items.length) return toast('Trash is empty','info');
   const overlay = document.createElement('div');
@@ -10332,6 +10333,7 @@ function publishContentDiff_(liveText, newText){
 }
 
 function exportDataJs(){
+  if(!cmsIsAdmin_()) return toast('この操作は管理者だけができます','error');
   toast('Exporting...','info');
   fetchAllSheets(['VENUES','FESTIVALS','ARTISTS','EVENTS','ARTICLES'],{fresh:true,perSheet:true}).then(d=>Promise.all(
     ['EDITIONS','LINEUPS'].map(sheet => fetch(GAS_URL+'?action=get_sheet&sheet='+sheet).then(r=>r.json()).then(x => ({sheet, rows:x.status==='ok'&&Array.isArray(x.rows)?canonicalizeRows(x.rows):[]})).catch(() => ({sheet, rows:[]})))
