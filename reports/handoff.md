@@ -19971,3 +19971,28 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 - **変更したパターン**: サイドバーの管理者専用ボタン（`applyCmsRoleUi_` のIDリスト）に2件追加。関数入口の `cmsIsAdmin_()` ガードを2関数に追加。
 - **未確認の類似パターン**: 本番の編集者アカウントでの見え方は**実機未確認**（擬似GASの実ブラウザ検査のみ）。「画像を今すぐ同期」「Quick 追加」「集計」は編集者にも必要と判断して残した（Quick 追加は `__bulk` を付けないので GAS で拒否されない＝確認済み）。
 - **次の担当への注意・判断待ち**: ユーザーに改善3（ごみ箱を端末間で共有＝GAS 変更が必要）を進めるか判断待ち。
+
+## 2026-12-16 Edition apply の初回実行（次回開催5件を反映）
+
+### 実施
+- PR #41 マージ後、`Edition apply` を dry-run（run 49577796780）→ approved 6件を表示。うち yamauto-2026 は「開催済みで EDITIONS に抜けている回」で、apply すると STATUS=announced で登録され、FESTIVALS.FLYER が yamauto-2025 行へコピーされるため、ユーザー判断（A）で除外。
+- execute（run 49748769262、only=nu-festival-2027,festival-de-frue-2027,festival-fruezinho-2027,matricaria-2027,paramount-2027）→ 5件 applied（読み直し照合あり・error 0）。
+- Publish pipeline（run 49749168758）success。
+
+### コミット
+- 本エントリのみ（docs）
+
+### 検証
+- 本番 https://techno-japan.media/festivals/{nu-festival,festival-de-frue,festival-fruezinho,matricaria,paramount}.html に 2027 の日程（3/12–14、11/13–14、6/12、5/28–30、5/22–23）が出ていることを curl で確認。
+- 本番の記事ページが article-fx.css?v=26（100cqw 版）を読み、cms.html が cms.js?v=277 を読むことを確認。
+- **未確認**: CMS を開いての記事プレビュー操作（ユーザーに Cmd+Shift+R を依頼）。
+
+### 変更したパターン
+- なし（データ反映のみ）
+
+### 未確認の類似パターン
+- apply-proposals.mjs の事前表示で、日付が `Fri Mar 12 2027 00:00:00 GMT+0900 …` 形式で出る（シートが Date 型で返すため。反映処理は parseDate で ISO に直しており、書き込み値は正常）。表示だけの問題で未修正。
+
+### 次の担当への注意・判断待ち
+- yamauto-2026（開催済み 2026/8/22–30、EDITIONS に抜け）はシート上 approved のまま。apply すると STATUS・FLYER が不適切になるので、CMS の「＋ 開催回を追加」で STATUS=finished・フライヤー込みで追加し、提案行は rejected か pending にする（ユーザー判断待ち）。
+- 開催済みの回を提案に載せる場合、現在の applyApproved は「これからの回」前提（STATUS=announced 固定・最新回への FLYER コピー）。過去回にも対応させるかは未判断。
