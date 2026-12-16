@@ -104,7 +104,7 @@ function validIntroGeometry(value) {
 
 try {
   let target;
-  for (let attempt = 0; attempt < 50 && !target; attempt += 1) {
+  for (let attempt = 0; attempt < 200 && !target; attempt += 1) {
     await wait(100);
     try { target = (await (await fetch(`http://127.0.0.1:${port + 1}/json`)).json()).find((item) => item.type === 'page'); } catch {}
   }
