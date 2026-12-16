@@ -19962,3 +19962,12 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 - 本番 `https://techno-japan.media/cms.html?cb=8831207`（Chrome、1307px）: 「📋 公開待ちを見る」→ 14 秒で表示、POST 送信 0、「公開中の内容と同じです」、下書き欄に会場 IPPEN（editor 12/12 02:01）。「閉じる」でボタン復帰。保存後案内の文言も新しいもの。QUERICO 記事は 12/15 22:06 に published へ変更・23:11 に公開済みのため下書き欄に出ないのが正しい。
 - Publish pipeline が最後の「Deploy to Cloudflare (production)」で3回続けて失敗（Cloudflare API `/workers/scripts/techno-japan/deployments` が unknown error, code 10013。run 49610126655 と再実行、49613829190）。同じ設定の deploy-pages を手動実行（49616003536）は成功、Cloudflare Status に該当障害の掲示なし。4回目の Publish（49617445891）は成功。**一時的な Cloudflare 側の失敗と判断**（原因は未特定）。再発したら Publish を再実行し、続くなら wrangler の更新（4.20.0）と API トークンの権限を確認する。
 - 未確認: 本番で管理者が「サイトに公開」を押し、新しい確認画面から公開まで通すこと（実際に公開されるため行っていない。ユーザーの次回公開時に確認を依頼）。
+
+## 2026-12-16 CMS: 権限で隠す要素の総点検（改善2）／編集者に「data.js を書き出す」「ごみ箱」を出さない
+
+- **実施**: 管理者・編集者 × 1440px・390px（メニュー展開）× 6画面で、`[hidden]` なのに実際に表示されている要素を計測（computed display と高さ）→ **0件**。編集者のサイドバーに残っていた管理用ボタン2つ（data.js を書き出す / ごみ箱）を隠し、`exportDataJs` / `openTrash` に管理者チェックを追加。cms.js v277。
+- **コミット**: 620586c47（実装・テスト）／本エントリ
+- **検証**: preflight 全124件成功。`check_cms_members_real.mjs` に2ボタンを追加し、編集者で非表示・管理者で表示・編集者の `openTrash()` でパネルが出ないことを計測。壊す検査（隠すリストから2つを外す）で3件失敗することを確認。deploy-pages 成功、Publish pipeline を手動実行し success。本番 `cms.html?cb=` で cms.js?v=277、管理者ログインの実ブラウザ（1440px）で2ボタン表示・`applyCmsRoleUi_` に新IDが入っていることを確認（書き込みなし）。
+- **変更したパターン**: サイドバーの管理者専用ボタン（`applyCmsRoleUi_` のIDリスト）に2件追加。関数入口の `cmsIsAdmin_()` ガードを2関数に追加。
+- **未確認の類似パターン**: 本番の編集者アカウントでの見え方は**実機未確認**（擬似GASの実ブラウザ検査のみ）。「画像を今すぐ同期」「Quick 追加」「集計」は編集者にも必要と判断して残した（Quick 追加は `__bulk` を付けないので GAS で拒否されない＝確認済み）。
+- **次の担当への注意・判断待ち**: ユーザーに改善3（ごみ箱を端末間で共有＝GAS 変更が必要）を進めるか判断待ち。
