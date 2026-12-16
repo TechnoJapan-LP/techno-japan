@@ -20132,3 +20132,11 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 
 ### 次の担当への注意・判断待ち
 - 実データ（MUTEK・Wonderfruit）を入れる際は CMS から行い、保存後に `get_sheet` で読み直す。初回は Publish 後に `#programs` を実ブラウザで確認すること。
+
+## 2026-12-17 CMS 本文の画像設定パネルを簡潔にする（cms.js v286 / css v86）
+- **実施**: ユーザー依頼で `#ar-image-layout-tools` を整理。説明文2つ（「自動は本番で全幅…」「目の見えない方の読み上げ…」）を削除、「トリミングなし」を1行目（配置の隣）へ、「2枚セット（50:50）」→「2枚セット」・「3枚セット（3列）」→「3枚セット」（cms.js の textContent 再設定・使い方ヘルプも）、「画像に適用」を3枚セットの隣へ。並行セッションの TIMETABLE/PROGRAMS（v285）と衝突したため v286/v86 に上げ直し。
+- **コミット**: a0fe7808a 相当（rebase 後 e3393b776 まで）、テスト修正 ec944f215 相当。
+- **検証**: 新設 `scripts/check_cms_image_tools_compact.mjs`（1440px で並び・文言・高さ < 150px、390px dpr2 で横はみ出し無し）。パネル高さ 175px → 149px（同じ手順で変更前後を撮影して比較）。check_cms_image_layouts / focus_mode / layout / programs も緑。preflight 全132件成功で push、deploy-pages success、Publish pipeline success、本番 cms.html は v286/v86 で旧文言0件（curl）。
+- **変更したパターン**: CMS 本文画像パネルの文言・並び。あわせて `check_cms_recent_changes_real.mjs` の「今日」の期待値を日本時間0時基準に（0〜2時に流すと失敗していた。製品の不具合ではない）。
+- **未確認の類似パターン**: **本番 CMS を Chrome で開いての目視は未確認**（拡張が未接続）。headless のローカル検査と本番 HTML の curl でのみ確認。preflight の一時失敗（記事見出しの折り返し=CDP タイムアウト、全ページのスクロール=EN記事1枚）は単独再実行で緑、並行 preflight による負荷と判断。
+- **次の担当への注意・判断待ち**: ユーザーに Cmd+Shift+R を案内済み。並行セッションが頻繁に push しており、15分の preflight 中に main が進んで push 拒否が3回あった。
