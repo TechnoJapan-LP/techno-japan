@@ -1,6 +1,6 @@
 {
-  "_generatedAt": "2026-12-16T11:20:28.189Z",
-  "count": 366,
+  "_generatedAt": "2026-12-16T13:41:15.226Z",
+  "count": 372,
   "items": [
     {
       "EDITION_ID": "99flags-2026",
@@ -3696,6 +3696,8 @@
       "LOCATION_JA": "グリーンパークほどのお祭り広場",
       "PREF": "Kochi",
       "ADDRESS": "高知県吾川郡いの町清水上分",
+      "LAT": "33.6491",
+      "LNG": "133.2201",
       "STATUS": "finished"
     },
     {
@@ -3708,6 +3710,8 @@
       "LOCATION_JA": "つま恋リゾート 彩の郷",
       "PREF": "Shizuoka",
       "ADDRESS": "静岡県掛川市満水2000",
+      "LAT": "34.7645",
+      "LNG": "138.0415",
       "STATUS": "finished"
     },
     {
@@ -3720,6 +3724,8 @@
       "LOCATION_JA": "つま恋リゾート 彩の郷",
       "PREF": "Shizuoka",
       "ADDRESS": "静岡県掛川市満水2000",
+      "LAT": "34.7645",
+      "LNG": "138.0415",
       "STATUS": "finished"
     },
     {
@@ -3732,6 +3738,8 @@
       "LOCATION_JA": "つま恋リゾート 彩の郷",
       "PREF": "Shizuoka",
       "ADDRESS": "静岡県掛川市満水2000",
+      "LAT": "34.7645",
+      "LNG": "138.0415",
       "STATUS": "finished"
     },
     {
@@ -3744,6 +3752,8 @@
       "LOCATION_JA": "つま恋リゾート 彩の郷",
       "PREF": "Shizuoka",
       "ADDRESS": "静岡県掛川市満水2000",
+      "LAT": "34.7645",
+      "LNG": "138.0415",
       "STATUS": "finished"
     },
     {
@@ -3756,6 +3766,8 @@
       "LOCATION_JA": "つま恋リゾート 彩の郷",
       "PREF": "Shizuoka",
       "ADDRESS": "静岡県掛川市満水2000",
+      "LAT": "34.7645",
+      "LNG": "138.0415",
       "STATUS": "finished"
     },
     {
@@ -3768,6 +3780,8 @@
       "LOCATION_JA": "つま恋リゾート 彩の郷",
       "PREF": "Shizuoka",
       "ADDRESS": "静岡県掛川市満水2000",
+      "LAT": "34.7645",
+      "LNG": "138.0415",
       "STATUS": "finished"
     },
     {
@@ -3780,6 +3794,8 @@
       "LOCATION_JA": "つま恋リゾート 彩の郷",
       "PREF": "Shizuoka",
       "ADDRESS": "静岡県掛川市満水2000",
+      "LAT": "34.7645",
+      "LNG": "138.0415",
       "STATUS": "finished"
     },
     {
@@ -3792,6 +3808,8 @@
       "LOCATION_JA": "つま恋リゾート 彩の郷",
       "PREF": "Shizuoka",
       "ADDRESS": "静岡県掛川市満水2000",
+      "LAT": "34.7645",
+      "LNG": "138.0415",
       "STATUS": "finished"
     },
     {
@@ -3804,6 +3822,8 @@
       "LOCATION_JA": "つま恋リゾート 彩の郷",
       "PREF": "Shizuoka",
       "ADDRESS": "静岡県掛川市満水2000",
+      "LAT": "34.7645",
+      "LNG": "138.0415",
       "STATUS": "finished"
     },
     {
@@ -3816,6 +3836,8 @@
       "LOCATION_JA": "さがざわキャンプ場",
       "PREF": "Yamanashi",
       "ADDRESS": "山梨県上野原市秋山8788",
+      "LAT": "35.5756",
+      "LNG": "139.07",
       "STATUS": "finished"
     },
     {
@@ -3828,6 +3850,8 @@
       "LOCATION_JA": "さがざわキャンプ場",
       "PREF": "Yamanashi",
       "ADDRESS": "山梨県上野原市秋山8788",
+      "LAT": "35.5756",
+      "LNG": "139.07",
       "STATUS": "finished"
     },
     {
@@ -3840,6 +3864,8 @@
       "LOCATION_JA": "玉川キャンプ村",
       "PREF": "Yamanashi",
       "ADDRESS": "山梨県北都留郡小菅村2202",
+      "LAT": "35.7596",
+      "LNG": "138.9797",
       "STATUS": "finished"
     },
     {
@@ -3852,6 +3878,8 @@
       "LOCATION_JA": "玉川キャンプ村",
       "PREF": "Yamanashi",
       "ADDRESS": "山梨県北都留郡小菅村2202",
+      "LAT": "35.7596",
+      "LNG": "138.9797",
       "STATUS": "finished"
     },
     {
@@ -3864,6 +3892,8 @@
       "LOCATION_JA": "八ヶ岳美し森ロッジ",
       "PREF": "Yamanashi",
       "ADDRESS": "山梨県北杜市大泉町西井出8240-1",
+      "LAT": "35.9384",
+      "LNG": "138.4215",
       "STATUS": "finished"
     },
     {
@@ -3876,6 +3906,8 @@
       "LOCATION_JA": "菅沼キャンプ村",
       "PREF": "Gunma",
       "ADDRESS": "群馬県利根郡片品村東小川4655-17",
+      "LAT": "36.8229",
+      "LNG": "139.38",
       "STATUS": "finished"
     },
     {
@@ -3888,6 +3920,8 @@
       "LOCATION_JA": "菅沼キャンプ村",
       "PREF": "Gunma",
       "ADDRESS": "群馬県利根郡片品村東小川4655-17",
+      "LAT": "36.8229",
+      "LNG": "139.38",
       "STATUS": "finished"
     },
     {
@@ -3900,6 +3934,8 @@
       "LOCATION_JA": "尾瀬高原ほたか牧場キャンプ場",
       "PREF": "Gunma",
       "ADDRESS": "群馬県利根郡片品村花咲2797-2",
+      "LAT": "36.8091",
+      "LNG": "139.1912",
       "STATUS": "finished"
     },
     {
@@ -3912,6 +3948,8 @@
       "LOCATION_JA": "乗鞍BASE",
       "PREF": "Nagano",
       "ADDRESS": "長野県松本市安曇3394-21",
+      "LAT": "36.1188",
+      "LNG": "137.642",
       "STATUS": "finished"
     },
     {
@@ -3924,6 +3962,8 @@
       "LOCATION_JA": "おおばキャンプ村",
       "PREF": "Tokyo",
       "ADDRESS": "東京都西多摩郡日の出町大久野3741",
+      "LAT": "35.7533",
+      "LNG": "139.2081",
       "STATUS": "finished"
     },
     {
@@ -3936,6 +3976,8 @@
       "LOCATION_JA": "川場キャンプ場",
       "PREF": "Gunma",
       "ADDRESS": "群馬県利根郡川場村",
+      "LAT": "36.6892",
+      "LNG": "139.1049",
       "STATUS": "finished"
     },
     {
@@ -3948,6 +3990,8 @@
       "LOCATION_JA": "川場キャンプ場",
       "PREF": "Gunma",
       "ADDRESS": "群馬県利根郡川場村",
+      "LAT": "36.6892",
+      "LNG": "139.1049",
       "STATUS": "finished"
     },
     {
@@ -3960,6 +4004,8 @@
       "LOCATION_JA": "川場キャンプ場",
       "PREF": "Gunma",
       "ADDRESS": "群馬県利根郡川場村",
+      "LAT": "36.6892",
+      "LNG": "139.1049",
       "STATUS": "finished"
     },
     {
@@ -3972,6 +4018,8 @@
       "LOCATION_JA": "川場キャンプ場",
       "PREF": "Gunma",
       "ADDRESS": "群馬県利根郡川場村",
+      "LAT": "36.6892",
+      "LNG": "139.1049",
       "STATUS": "finished"
     },
     {
@@ -3984,6 +4032,8 @@
       "LOCATION_JA": "ザ・キャニオン マウンテンキャンプ",
       "PREF": "Hyogo",
       "ADDRESS": "兵庫県多可郡多可町加美区山口663-1",
+      "LAT": "35.1474",
+      "LNG": "134.9298",
       "STATUS": "finished"
     },
     {
@@ -3996,6 +4046,8 @@
       "LOCATION_JA": "栗脇農園",
       "PREF": "Hyogo",
       "ADDRESS": "兵庫県淡路市野島常盤1288-3",
+      "LAT": "34.5694",
+      "LNG": "134.9818",
       "STATUS": "finished"
     },
     {
@@ -4008,6 +4060,8 @@
       "LOCATION_JA": "栗脇農園",
       "PREF": "Hyogo",
       "ADDRESS": "兵庫県淡路市野島常盤1288-3",
+      "LAT": "34.5694",
+      "LNG": "134.9818",
       "STATUS": "finished"
     },
     {
@@ -4020,6 +4074,8 @@
       "LOCATION_JA": "栗脇農園",
       "PREF": "Hyogo",
       "ADDRESS": "兵庫県淡路市野島常盤1288-3",
+      "LAT": "34.5694",
+      "LNG": "134.9818",
       "STATUS": "finished"
     },
     {
@@ -4032,6 +4088,8 @@
       "LOCATION_JA": "龍山秘密村",
       "PREF": "Shizuoka",
       "ADDRESS": "静岡県浜松市天竜区龍山町大嶺1371-2",
+      "LAT": "35.0747",
+      "LNG": "137.8286",
       "STATUS": "finished"
     },
     {
@@ -4044,6 +4102,8 @@
       "LOCATION_JA": "龍山秘密村",
       "PREF": "Shizuoka",
       "ADDRESS": "静岡県浜松市天竜区龍山町大嶺1371-2",
+      "LAT": "35.0747",
+      "LNG": "137.8286",
       "STATUS": "finished"
     },
     {
@@ -4056,6 +4116,8 @@
       "LOCATION_JA": "龍山秘密村",
       "PREF": "Shizuoka",
       "ADDRESS": "静岡県浜松市天竜区龍山町大嶺1371-2",
+      "LAT": "35.0747",
+      "LNG": "137.8286",
       "STATUS": "finished"
     },
     {
@@ -4068,6 +4130,8 @@
       "LOCATION_JA": "龍山秘密村",
       "PREF": "Shizuoka",
       "ADDRESS": "静岡県浜松市天竜区龍山町大嶺1371-2",
+      "LAT": "35.0747",
+      "LNG": "137.8286",
       "STATUS": "finished"
     },
     {
@@ -4079,6 +4143,9 @@
       "LOCATION": "Torikabuto Seikatsu Kagaku Kenkyujo",
       "LOCATION_JA": "とりかぶと生活科学研究所",
       "PREF": "Nagasaki",
+      "ADDRESS": "長崎県大村市中岳町302",
+      "LAT": "32.9619",
+      "LNG": "130.0376",
       "STATUS": "finished"
     },
     {
@@ -4090,6 +4157,9 @@
       "LOCATION": "Shibuya WWW / WWW X / Red Bull Studios Tokyo",
       "LOCATION_JA": "渋谷WWW／WWW X／Red Bull Studios Tokyo",
       "PREF": "Tokyo",
+      "ADDRESS": "東京都渋谷区",
+      "LAT": "35.6615",
+      "LNG": "139.6987",
       "STATUS": "finished"
     },
     {
@@ -4101,6 +4171,9 @@
       "LOCATION": "Miraikan / WOMB",
       "LOCATION_JA": "日本科学未来館／WOMB",
       "PREF": "Tokyo",
+      "ADDRESS": "東京都江東区青海2-3-6",
+      "LAT": "35.6192",
+      "LNG": "139.7767",
       "STATUS": "finished"
     },
     {
@@ -4112,6 +4185,9 @@
       "LOCATION": "Miraikan / Shibuya WWW / WWW X / Daikanyama UNIT",
       "LOCATION_JA": "日本科学未来館／渋谷WWW／WWW X／代官山UNIT",
       "PREF": "Tokyo",
+      "ADDRESS": "東京都江東区青海2-3-6",
+      "LAT": "35.6192",
+      "LNG": "139.7767",
       "STATUS": "finished"
     },
     {
@@ -4123,6 +4199,9 @@
       "LOCATION": "LINE CUBE SHIBUYA / Shibuya Stream Hall / Shibuya Hikarie Hall ほか",
       "LOCATION_JA": "LINE CUBE SHIBUYA／渋谷ストリームホール／渋谷ヒカリエホール ほか",
       "PREF": "Tokyo",
+      "ADDRESS": "東京都渋谷区",
+      "LAT": "35.6641",
+      "LNG": "139.6985",
       "STATUS": "finished"
     },
     {
@@ -4134,6 +4213,9 @@
       "LOCATION": "Shibuya Stream Hall",
       "LOCATION_JA": "渋谷ストリームホール",
       "PREF": "Tokyo",
+      "ADDRESS": "東京都渋谷区",
+      "LAT": "35.6572",
+      "LNG": "139.7031",
       "STATUS": "finished"
     },
     {
@@ -4145,6 +4227,9 @@
       "LOCATION": "LINE CUBE SHIBUYA / Shibuya Stream Hall / WOMB / Miraikan",
       "LOCATION_JA": "LINE CUBE SHIBUYA／渋谷ストリームホール／WOMB／日本科学未来館",
       "PREF": "Tokyo",
+      "ADDRESS": "東京都渋谷区",
+      "LAT": "35.6641",
+      "LNG": "139.6985",
       "STATUS": "finished"
     },
     {
@@ -4156,6 +4241,9 @@
       "LOCATION": "LINE CUBE SHIBUYA / Shibuya Stream Hall / Spotify O-EAST / WOMB",
       "LOCATION_JA": "LINE CUBE SHIBUYA／渋谷ストリームホール／Spotify O-EAST／WOMB",
       "PREF": "Tokyo",
+      "ADDRESS": "東京都渋谷区",
+      "LAT": "35.6641",
+      "LNG": "139.6985",
       "STATUS": "finished"
     },
     {
@@ -4167,6 +4255,9 @@
       "LOCATION": "Spotify O-EAST / WOMB / Shibuya Stream Hall",
       "LOCATION_JA": "Spotify O-EAST／WOMB／渋谷ストリームホール",
       "PREF": "Tokyo",
+      "ADDRESS": "東京都渋谷区",
+      "LAT": "35.6586",
+      "LNG": "139.6955",
       "STATUS": "finished"
     },
     {
@@ -4178,6 +4269,9 @@
       "LOCATION": "Spotify O-EAST / WOMB / Shibuya Hikarie Hall B",
       "LOCATION_JA": "Spotify O-EAST／WOMB／渋谷ヒカリエホールB",
       "PREF": "Tokyo",
+      "ADDRESS": "東京都渋谷区",
+      "LAT": "35.6586",
+      "LNG": "139.6955",
       "STATUS": "finished"
     },
     {
@@ -4189,7 +4283,9 @@
       "LOCATION": "Sanda Athletic",
       "LOCATION_JA": "三田アスレチック",
       "PREF": "Hyogo",
-      "ADDRESS": "兵庫県三田市",
+      "ADDRESS": "兵庫県三田市波豆川282-1",
+      "LAT": "34.9197",
+      "LNG": "135.2892",
       "STATUS": "finished"
     },
     {
@@ -4202,6 +4298,8 @@
       "LOCATION_JA": "玉川キャンプ村",
       "PREF": "Yamanashi",
       "ADDRESS": "山梨県北都留郡小菅村2202",
+      "LAT": "35.7596",
+      "LNG": "138.9797",
       "STATUS": "finished"
     },
     {
@@ -4214,6 +4312,8 @@
       "LOCATION_JA": "玉川キャンプ村",
       "PREF": "Yamanashi",
       "ADDRESS": "山梨県北都留郡小菅村2202",
+      "LAT": "35.7596",
+      "LNG": "138.9797",
       "STATUS": "finished"
     },
     {
@@ -4225,7 +4325,9 @@
       "LOCATION": "Autocamp Ginga",
       "LOCATION_JA": "オートキャンプ銀河",
       "PREF": "Shizuoka",
-      "ADDRESS": "静岡県賀茂郡西伊豆町",
+      "ADDRESS": "静岡県賀茂郡西伊豆町一色1986-1",
+      "LAT": "34.8033",
+      "LNG": "138.7953",
       "STATUS": "finished"
     },
     {
@@ -4238,6 +4340,8 @@
       "LOCATION_JA": "千葉県立富津公園",
       "PREF": "Chiba",
       "ADDRESS": "千葉県富津市富津2280",
+      "LAT": "35.3129",
+      "LNG": "139.8084",
       "STATUS": "finished"
     },
     {
@@ -4250,6 +4354,8 @@
       "LOCATION_JA": "千葉県立富津公園",
       "PREF": "Chiba",
       "ADDRESS": "千葉県富津市富津2280",
+      "LAT": "35.3129",
+      "LNG": "139.8084",
       "STATUS": "finished"
     },
     {
@@ -4262,6 +4368,8 @@
       "LOCATION_JA": "千葉県立富津公園",
       "PREF": "Chiba",
       "ADDRESS": "千葉県富津市富津2280",
+      "LAT": "35.3129",
+      "LNG": "139.8084",
       "STATUS": "finished"
     },
     {
@@ -4284,6 +4392,8 @@
       "LOCATION": "Nokogiriyama former quarry",
       "LOCATION_JA": "鋸山採石場跡地",
       "PREF": "Chiba",
+      "LAT": "35.1603",
+      "LNG": "139.841",
       "STATUS": "finished"
     },
     {
@@ -4295,6 +4405,8 @@
       "LOCATION": "Nokogiriyama former quarry",
       "LOCATION_JA": "鋸山採石場跡地",
       "PREF": "Chiba",
+      "LAT": "35.1603",
+      "LNG": "139.841",
       "STATUS": "finished"
     },
     {
@@ -4307,6 +4419,8 @@
       "LOCATION_JA": "パルコール嬬恋リゾート",
       "PREF": "Gunma",
       "ADDRESS": "群馬県吾妻郡嬬恋村干俣バラギ高原",
+      "LAT": "36.5566",
+      "LNG": "138.456",
       "STATUS": "finished"
     },
     {
@@ -4319,6 +4433,8 @@
       "LOCATION_JA": "車山高原SKYPARKリゾート",
       "PREF": "Nagano",
       "ADDRESS": "長野県茅野市北山3413",
+      "LAT": "36.1021",
+      "LNG": "138.2084",
       "STATUS": "finished"
     },
     {
@@ -4330,7 +4446,9 @@
       "LOCATION": "Bugakuso Campground",
       "LOCATION_JA": "撫岳荘キャンプ場",
       "PREF": "Yamanashi",
-      "ADDRESS": "山梨県南都留郡山中湖村",
+      "ADDRESS": "山梨県南都留郡山中湖村平野508-114",
+      "LAT": "35.4142",
+      "LNG": "138.8953",
       "STATUS": "finished"
     },
     {
@@ -4343,6 +4461,8 @@
       "LOCATION_JA": "撫岳荘キャンプ場",
       "PREF": "Yamanashi",
       "ADDRESS": "山梨県南都留郡山中湖村平野508-114",
+      "LAT": "35.4142",
+      "LNG": "138.8953",
       "STATUS": "finished"
     },
     {
@@ -4355,6 +4475,8 @@
       "LOCATION_JA": "THE SOUTHERN PENINSULA",
       "PREF": "Shizuoka",
       "ADDRESS": "静岡県賀茂郡南伊豆町加納1008",
+      "LAT": "34.6462",
+      "LNG": "138.8534",
       "STATUS": "finished"
     },
     {
@@ -4367,6 +4489,8 @@
       "LOCATION_JA": "ヴィレッヂ白州",
       "PREF": "Yamanashi",
       "ADDRESS": "山梨県北杜市白州町上教来石平久保2124",
+      "LAT": "35.8484",
+      "LNG": "138.2662",
       "STATUS": "finished"
     },
     {
@@ -4379,6 +4503,8 @@
       "LOCATION_JA": "ヴィレッヂ白州",
       "PREF": "Yamanashi",
       "ADDRESS": "山梨県北杜市白州町上教来石平久保2124",
+      "LAT": "35.8484",
+      "LNG": "138.2662",
       "STATUS": "finished"
     },
     {
@@ -4391,6 +4517,8 @@
       "LOCATION_JA": "能古島キャンプ場",
       "PREF": "Fukuoka",
       "ADDRESS": "福岡県福岡市西区能古島",
+      "LAT": "33.6262",
+      "LNG": "130.3015",
       "STATUS": "finished"
     },
     {
@@ -4403,6 +4531,8 @@
       "LOCATION_JA": "府民の森ひよし",
       "PREF": "Kyoto",
       "ADDRESS": "京都府南丹市日吉町天若上ノ所25",
+      "LAT": "35.1581",
+      "LNG": "135.5398",
       "STATUS": "finished"
     },
     {
@@ -4415,6 +4545,8 @@
       "LOCATION_JA": "府民の森ひよし",
       "PREF": "Kyoto",
       "ADDRESS": "京都府南丹市日吉町天若上ノ所25",
+      "LAT": "35.1581",
+      "LNG": "135.5398",
       "STATUS": "finished"
     },
     {
@@ -4427,6 +4559,8 @@
       "LOCATION_JA": "府民の森ひよし",
       "PREF": "Kyoto",
       "ADDRESS": "京都府南丹市日吉町天若上ノ所25",
+      "LAT": "35.1581",
+      "LNG": "135.5398",
       "STATUS": "finished"
     },
     {
@@ -4439,6 +4573,8 @@
       "LOCATION_JA": "府民の森ひよし",
       "PREF": "Kyoto",
       "ADDRESS": "京都府南丹市日吉町天若上ノ所25",
+      "LAT": "35.1581",
+      "LNG": "135.5398",
       "STATUS": "finished"
     },
     {
@@ -4451,6 +4587,8 @@
       "LOCATION_JA": "府民の森ひよし",
       "PREF": "Kyoto",
       "ADDRESS": "京都府南丹市日吉町天若上ノ所25",
+      "LAT": "35.1581",
+      "LNG": "135.5398",
       "STATUS": "finished"
     },
     {
@@ -4463,6 +4601,8 @@
       "LOCATION_JA": "府民の森ひよし",
       "PREF": "Kyoto",
       "ADDRESS": "京都府南丹市日吉町天若上ノ所25",
+      "LAT": "35.1581",
+      "LNG": "135.5398",
       "STATUS": "finished"
     },
     {
@@ -4475,6 +4615,8 @@
       "LOCATION_JA": "府民の森ひよし",
       "PREF": "Kyoto",
       "ADDRESS": "京都府南丹市日吉町天若上ノ所25",
+      "LAT": "35.1581",
+      "LNG": "135.5398",
       "STATUS": "finished"
     },
     {
@@ -4487,6 +4629,8 @@
       "LOCATION_JA": "府民の森ひよし",
       "PREF": "Kyoto",
       "ADDRESS": "京都府南丹市日吉町天若上ノ所25",
+      "LAT": "35.1581",
+      "LNG": "135.5398",
       "STATUS": "finished"
     },
     {
@@ -4499,6 +4643,8 @@
       "LOCATION_JA": "府民の森ひよし",
       "PREF": "Kyoto",
       "ADDRESS": "京都府南丹市日吉町天若上ノ所25",
+      "LAT": "35.1581",
+      "LNG": "135.5398",
       "STATUS": "finished"
     },
     {
@@ -4511,6 +4657,8 @@
       "LOCATION_JA": "府民の森ひよし",
       "PREF": "Kyoto",
       "ADDRESS": "京都府南丹市日吉町天若上ノ所25",
+      "LAT": "35.1581",
+      "LNG": "135.5398",
       "STATUS": "finished"
     },
     {
@@ -4523,6 +4671,8 @@
       "LOCATION_JA": "府民の森ひよし",
       "PREF": "Kyoto",
       "ADDRESS": "京都府南丹市日吉町天若上ノ所25",
+      "LAT": "35.1581",
+      "LNG": "135.5398",
       "STATUS": "finished"
     },
     {
@@ -4535,6 +4685,8 @@
       "LOCATION_JA": "府民の森ひよし",
       "PREF": "Kyoto",
       "ADDRESS": "京都府南丹市日吉町天若上ノ所25",
+      "LAT": "35.1581",
+      "LNG": "135.5398",
       "STATUS": "finished"
     },
     {
@@ -4547,6 +4699,8 @@
       "LOCATION_JA": "府民の森ひよし",
       "PREF": "Kyoto",
       "ADDRESS": "京都府南丹市日吉町天若上ノ所25",
+      "LAT": "35.1581",
+      "LNG": "135.5398",
       "STATUS": "finished"
     },
     {
@@ -4559,6 +4713,8 @@
       "LOCATION_JA": "府民の森ひよし",
       "PREF": "Kyoto",
       "ADDRESS": "京都府南丹市日吉町天若上ノ所25",
+      "LAT": "35.1581",
+      "LNG": "135.5398",
       "STATUS": "finished"
     },
     {
@@ -4571,6 +4727,8 @@
       "LOCATION_JA": "大黒谷キャンプ場",
       "PREF": "Kyoto",
       "ADDRESS": "京都府京都市左京区久多下の町27",
+      "LAT": "35.2656",
+      "LNG": "135.8239",
       "STATUS": "finished"
     },
     {
@@ -4583,6 +4741,8 @@
       "LOCATION_JA": "大黒谷キャンプ場",
       "PREF": "Kyoto",
       "ADDRESS": "京都府京都市左京区久多下の町27",
+      "LAT": "35.2656",
+      "LNG": "135.8239",
       "STATUS": "finished"
     },
     {
@@ -4595,18 +4755,19 @@
       "LOCATION_JA": "大黒谷キャンプ場",
       "PREF": "Kyoto",
       "ADDRESS": "京都府京都市左京区久多下の町27",
+      "LAT": "35.2656",
+      "LNG": "135.8239",
       "STATUS": "finished"
     },
     {
       "EDITION_ID": "treks-2022",
       "FESTIVAL_ID": "treks",
       "EDITION": "2022",
-      "DATE_START": "2022-10-01",
-      "DATE_END": "2022-10-02",
-      "LOCATION": "Oogurodani Camping Field",
-      "LOCATION_JA": "大黒谷キャンプ場",
-      "PREF": "Kyoto",
-      "ADDRESS": "京都府京都市左京区久多下の町27",
+      "DATE_START": "2022-04-30",
+      "DATE_END": "2022-05-01",
+      "LOCATION": "Tenku",
+      "LOCATION_JA": "天空",
+      "PREF": "Shiga",
       "STATUS": "finished"
     },
     {
@@ -4619,6 +4780,8 @@
       "LOCATION_JA": "大黒谷キャンプ場",
       "PREF": "Kyoto",
       "ADDRESS": "京都府京都市左京区久多下の町27",
+      "LAT": "35.2656",
+      "LNG": "135.8239",
       "STATUS": "finished"
     },
     {
@@ -4631,6 +4794,8 @@
       "LOCATION_JA": "山水人エコビレッジ",
       "PREF": "Shiga",
       "ADDRESS": "滋賀県高島市朽木生杉",
+      "LAT": "35.3587",
+      "LNG": "135.7912",
       "STATUS": "finished"
     },
     {
@@ -4643,6 +4808,8 @@
       "LOCATION_JA": "山水人エコビレッジ",
       "PREF": "Shiga",
       "ADDRESS": "滋賀県高島市朽木生杉",
+      "LAT": "35.3587",
+      "LNG": "135.7912",
       "STATUS": "finished"
     },
     {
@@ -4655,6 +4822,88 @@
       "LOCATION_JA": "山水人エコビレッジ",
       "PREF": "Shiga",
       "ADDRESS": "滋賀県高島市朽木生杉",
+      "LAT": "35.3587",
+      "LNG": "135.7912",
+      "STATUS": "finished"
+    },
+    {
+      "EDITION_ID": "treks-2022-2",
+      "FESTIVAL_ID": "treks",
+      "EDITION": "2022",
+      "DATE_START": "2022-10-01",
+      "DATE_END": "2022-10-02",
+      "LOCATION": "Oogurodani Camping Field",
+      "LOCATION_JA": "大黒谷キャンプ場",
+      "PREF": "Kyoto",
+      "ADDRESS": "京都府京都市左京区久多下の町27",
+      "LAT": "35.2656",
+      "LNG": "135.8239",
+      "STATUS": "finished"
+    },
+    {
+      "EDITION_ID": "treks-2013",
+      "FESTIVAL_ID": "treks",
+      "EDITION": "2013",
+      "DATE_START": "2013-10-12",
+      "DATE_END": "2013-10-13",
+      "LOCATION": "Oogurodani Camping Field",
+      "LOCATION_JA": "大黒谷キャンプ場",
+      "PREF": "Kyoto",
+      "ADDRESS": "京都府京都市左京区久多下の町27",
+      "LAT": "35.2656",
+      "LNG": "135.8239",
+      "STATUS": "finished"
+    },
+    {
+      "EDITION_ID": "treks-2014",
+      "FESTIVAL_ID": "treks",
+      "EDITION": "2014",
+      "DATE_START": "2014-08-30",
+      "DATE_END": "2014-08-31",
+      "LOCATION": "Oogurodani Camping Field",
+      "LOCATION_JA": "大黒谷キャンプ場",
+      "PREF": "Kyoto",
+      "ADDRESS": "京都府京都市左京区久多下の町27",
+      "LAT": "35.2656",
+      "LNG": "135.8239",
+      "STATUS": "finished"
+    },
+    {
+      "EDITION_ID": "treks-2015",
+      "FESTIVAL_ID": "treks",
+      "EDITION": "2015",
+      "DATE_START": "2015-08-15",
+      "DATE_END": "2015-08-16",
+      "LOCATION": "Electric Cottage (Oogurodani Camping Field)",
+      "LOCATION_JA": "ELECTRIC COTTAGE（大黒谷キャンプ場）",
+      "PREF": "Kyoto",
+      "ADDRESS": "京都府京都市左京区久多下の町27",
+      "LAT": "35.2656",
+      "LNG": "135.8239",
+      "STATUS": "finished"
+    },
+    {
+      "EDITION_ID": "lost-find-2024",
+      "FESTIVAL_ID": "lost-find",
+      "EDITION": "2024",
+      "DATE_START": "2024-10-19",
+      "DATE_END": "2024-10-20",
+      "LOCATION": "Tatsuyama Himitsumura",
+      "LOCATION_JA": "龍山秘密村",
+      "PREF": "Shizuoka",
+      "ADDRESS": "静岡県浜松市天竜区龍山町大嶺1371-2",
+      "LAT": "35.0747",
+      "LNG": "137.8286",
+      "STATUS": "finished"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2021",
+      "FESTIVAL_ID": "re-birth-festival",
+      "EDITION": "2021",
+      "DATE_START": "2021-10-15",
+      "DATE_END": "2021-10-17",
+      "LOCATION": "Secret location, North Kanto",
+      "LOCATION_JA": "北関東（非公開会場）",
       "STATUS": "finished"
     },
     {

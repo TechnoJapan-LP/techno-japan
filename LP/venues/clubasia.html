@@ -104,7 +104,16 @@
 
     </section>
     </section>
-
+    <section class="venue-events" data-venue-events data-venue-event-default="past">
+      <div class="festival-section-heading"><h2 class="disp">Upcoming at CLUBASIA</h2><div class="venue-event-tabs"><button class="chip" type="button" data-venue-event-toggle="upcoming" aria-pressed="false">Upcoming</button><button class="chip is-active" type="button" data-venue-event-toggle="past" aria-pressed="true">Past</button></div></div>
+      <div class="venue-event-columns row mono"><span>Date</span><span>Event</span><span class="hide">Lineup</span><span>Status</span></div>
+      <a class="venue-event-row row" href="/festivals/mutek.html" data-venue-event-row data-venue-event-status="past">
+        <span class="venue-event-date"><span class="disp">11.22–24</span><span class="mono">2024</span></span>
+        <span class="venue-event-name">Mutek</span>
+        <span class="venue-event-lineup hide">Caterina Barbieri · Ruben Spini · Grand River</span>
+        <span class="mono">PAST</span>
+      </a>
+    </section>
     <section class="venue-nearby">
       <div class="festival-section-heading"><h2 class="disp">Nearby · 東京</h2><a class="mono" href="/venues.html">All venues →</a></div>
       <div class="venue-nearby-grid"><a class="venue-nearby-card card" href="/venues/o-east.html">
@@ -197,6 +206,30 @@
 <script src="/common.js?v=24" defer></script>
 <script src="/search.js?v=11" defer data-hub-src="/data-hub.js?v=11"></script>
 <script src="/lang-toggle.js?v=4" defer></script>
+<script>
+(function() {
+  'use strict';
+  document.querySelectorAll('[data-venue-events]').forEach(function(section) {
+    var buttons = Array.prototype.slice.call(section.querySelectorAll('[data-venue-event-toggle]'));
+    var rows = Array.prototype.slice.call(section.querySelectorAll('[data-venue-event-row]'));
+    if (!buttons.length || !rows.length) return;
+    function apply(status) {
+      buttons.forEach(function(button) {
+        var selected = button.getAttribute('data-venue-event-toggle') === status;
+        button.setAttribute('aria-pressed', selected ? 'true' : 'false');
+        button.classList.toggle('is-active', selected);
+      });
+      rows.forEach(function(row) {
+        row.hidden = row.getAttribute('data-venue-event-status') !== status;
+      });
+    }
+    buttons.forEach(function(button) {
+      button.addEventListener('click', function() { apply(button.getAttribute('data-venue-event-toggle')); });
+    });
+    apply(section.getAttribute('data-venue-event-default') || 'upcoming');
+  });
+}());
+</script>
 <script src="/detail.js?v=5" defer></script>
 </body>
 </html>

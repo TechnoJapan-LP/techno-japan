@@ -1,6 +1,6 @@
 {
-  "_generatedAt": "2026-12-16T11:20:28.189Z",
-  "count": 4769,
+  "_generatedAt": "2026-12-16T13:41:15.226Z",
+  "count": 5247,
   "items": [
     {
       "EDITION_ID": "waifu-2026",
@@ -30426,6 +30426,2999 @@
       "ACT_LABEL": "Soichi Terada",
       "SET_TYPE": "dj",
       "SORT": "8"
+    },
+    {
+      "EDITION_ID": "lost-find-2023",
+      "ACT_LABEL": "HIROSHI WATANABE aka KAITO",
+      "SET_TYPE": "dj",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "lost-find-2023",
+      "ACT_LABEL": "SATOSHI FUMI",
+      "SET_TYPE": "dj",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "lost-find-2023",
+      "ACT_LABEL": "Lycoriscoris",
+      "SET_TYPE": "dj",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "lost-find-2023",
+      "ACT_LABEL": "Yumi Kobayashi",
+      "SET_TYPE": "dj",
+      "SORT": "4"
+    },
+    {
+      "EDITION_ID": "lost-find-2023",
+      "ACT_LABEL": "U:ICHI",
+      "SET_TYPE": "dj",
+      "SORT": "5"
+    },
+    {
+      "EDITION_ID": "lost-find-2023",
+      "ACT_LABEL": "Yuji Ono & Masaya",
+      "SET_TYPE": "dj",
+      "SORT": "6"
+    },
+    {
+      "EDITION_ID": "lost-find-2023",
+      "ACT_LABEL": "SHIGe",
+      "SET_TYPE": "dj",
+      "SORT": "7"
+    },
+    {
+      "EDITION_ID": "lost-find-2023",
+      "ACT_LABEL": "SONARUM",
+      "SET_TYPE": "dj",
+      "SORT": "8"
+    },
+    {
+      "EDITION_ID": "lost-find-2023",
+      "ACT_LABEL": "TUNE aka FUKUI",
+      "SET_TYPE": "dj",
+      "SORT": "9"
+    },
+    {
+      "EDITION_ID": "lost-find-2023",
+      "ACT_LABEL": "VINO",
+      "SET_TYPE": "dj",
+      "SORT": "10"
+    },
+    {
+      "EDITION_ID": "lost-find-2023",
+      "ACT_LABEL": "CONURES & DJ NECO",
+      "SET_TYPE": "dj",
+      "SORT": "11"
+    },
+    {
+      "EDITION_ID": "lost-find-2023",
+      "ACT_LABEL": "LUTA",
+      "SET_TYPE": "dj",
+      "SORT": "12"
+    },
+    {
+      "EDITION_ID": "lost-find-2023",
+      "ACT_LABEL": "KAMEKAWA",
+      "SET_TYPE": "dj",
+      "SORT": "13"
+    },
+    {
+      "EDITION_ID": "lost-find-2023",
+      "ACT_LABEL": "TAKUYA",
+      "SET_TYPE": "dj",
+      "SORT": "14"
+    },
+    {
+      "EDITION_ID": "lost-find-2023",
+      "ACT_LABEL": "KUME",
+      "SET_TYPE": "dj",
+      "SORT": "15"
+    },
+    {
+      "EDITION_ID": "mirrorball-village-2024",
+      "ARTIST_ID": "dj-nobu",
+      "ACT_LABEL": "DJ NOBU",
+      "SET_TYPE": "dj",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "mirrorball-village-2024",
+      "ARTIST_ID": "gonno",
+      "SET_TYPE": "dj",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "mirrorball-village-2024",
+      "ACT_LABEL": "DJ FUMI",
+      "SET_TYPE": "dj",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "mirrorball-village-2024",
+      "ACT_LABEL": "Don-Tabasco",
+      "SET_TYPE": "dj",
+      "SORT": "4"
+    },
+    {
+      "EDITION_ID": "mirrorball-village-2024",
+      "ACT_LABEL": "Fumiya",
+      "SET_TYPE": "dj",
+      "SORT": "5"
+    },
+    {
+      "EDITION_ID": "mirrorball-village-2024",
+      "ACT_LABEL": "IWAKIRI",
+      "SET_TYPE": "dj",
+      "SORT": "6"
+    },
+    {
+      "EDITION_ID": "mirrorball-village-2024",
+      "ACT_LABEL": "KAEDE",
+      "SET_TYPE": "dj",
+      "SORT": "7"
+    },
+    {
+      "EDITION_ID": "mirrorball-village-2024",
+      "ACT_LABEL": "Mitsu",
+      "SET_TYPE": "dj",
+      "SORT": "8"
+    },
+    {
+      "EDITION_ID": "mirrorball-village-2024",
+      "ACT_LABEL": "NOB",
+      "SET_TYPE": "dj",
+      "SORT": "9"
+    },
+    {
+      "EDITION_ID": "mirrorball-village-2024",
+      "ACT_LABEL": "RYO",
+      "SET_TYPE": "dj",
+      "SORT": "10"
+    },
+    {
+      "EDITION_ID": "mirrorball-village-2024",
+      "ACT_LABEL": "Shiori",
+      "SET_TYPE": "dj",
+      "SORT": "11"
+    },
+    {
+      "EDITION_ID": "mirrorball-village-2024",
+      "ACT_LABEL": "STARKARMEN",
+      "SET_TYPE": "dj",
+      "SORT": "12"
+    },
+    {
+      "EDITION_ID": "mirrorball-village-2024",
+      "ACT_LABEL": "Tatsuoki",
+      "SET_TYPE": "dj",
+      "SORT": "13"
+    },
+    {
+      "EDITION_ID": "mirrorball-village-2024",
+      "ACT_LABEL": "T.B.",
+      "SET_TYPE": "dj",
+      "SORT": "14"
+    },
+    {
+      "EDITION_ID": "mirrorball-village-2024",
+      "ACT_LABEL": "z_O_e",
+      "SET_TYPE": "dj",
+      "SORT": "15"
+    },
+    {
+      "EDITION_ID": "treks-2018",
+      "ACT_LABEL": "KIHIRA NAOKI",
+      "SET_TYPE": "dj",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "treks-2018",
+      "ACT_LABEL": "DJ MAMEZUKA",
+      "SET_TYPE": "dj",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "treks-2018",
+      "ACT_LABEL": "KAZUMA",
+      "SET_TYPE": "dj",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "treks-2018",
+      "ACT_LABEL": "masato.m",
+      "SET_TYPE": "dj",
+      "SORT": "4"
+    },
+    {
+      "EDITION_ID": "treks-2018",
+      "ACT_LABEL": "Shu",
+      "SET_TYPE": "dj",
+      "SORT": "5"
+    },
+    {
+      "EDITION_ID": "treks-2018",
+      "ACT_LABEL": "sota",
+      "SET_TYPE": "dj",
+      "SORT": "6"
+    },
+    {
+      "EDITION_ID": "treks-2018",
+      "ACT_LABEL": "NAO NOMURA",
+      "SET_TYPE": "dj",
+      "SORT": "7"
+    },
+    {
+      "EDITION_ID": "treks-2018",
+      "ACT_LABEL": "SHI",
+      "SET_TYPE": "dj",
+      "SORT": "8"
+    },
+    {
+      "EDITION_ID": "treks-2018",
+      "ACT_LABEL": "HIRAMATSU TOSHIYUKI",
+      "SET_TYPE": "dj",
+      "SORT": "9"
+    },
+    {
+      "EDITION_ID": "treks-2018",
+      "ACT_LABEL": "DJ Shungo",
+      "SET_TYPE": "dj",
+      "SORT": "10"
+    },
+    {
+      "EDITION_ID": "treks-2018",
+      "ACT_LABEL": "DJ UNAGI",
+      "SET_TYPE": "dj",
+      "SORT": "11"
+    },
+    {
+      "EDITION_ID": "treks-2018",
+      "ACT_LABEL": "AKIRA a.k.a Dj A.Bpm",
+      "SET_TYPE": "dj",
+      "SORT": "12"
+    },
+    {
+      "EDITION_ID": "treks-2018",
+      "ACT_LABEL": "PTBK",
+      "SET_TYPE": "dj",
+      "SORT": "13"
+    },
+    {
+      "EDITION_ID": "treks-2018",
+      "ACT_LABEL": "23Q",
+      "SET_TYPE": "dj",
+      "SORT": "14"
+    },
+    {
+      "EDITION_ID": "treks-2018",
+      "ACT_LABEL": "Yoshizo K.",
+      "SET_TYPE": "dj",
+      "SORT": "15"
+    },
+    {
+      "EDITION_ID": "treks-2018",
+      "ACT_LABEL": "dsk",
+      "SET_TYPE": "dj",
+      "SORT": "16"
+    },
+    {
+      "EDITION_ID": "treks-2017",
+      "ACT_LABEL": "Kihira Naoki",
+      "SET_TYPE": "dj",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "treks-2017",
+      "ACT_LABEL": "DJ MAMEZUKA",
+      "SET_TYPE": "dj",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "treks-2017",
+      "ACT_LABEL": "KAZUMA",
+      "SET_TYPE": "dj",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "treks-2017",
+      "ACT_LABEL": "masato.m",
+      "SET_TYPE": "dj",
+      "SORT": "4"
+    },
+    {
+      "EDITION_ID": "treks-2017",
+      "ACT_LABEL": "NAO NOMURA",
+      "SET_TYPE": "dj",
+      "SORT": "5"
+    },
+    {
+      "EDITION_ID": "treks-2017",
+      "ACT_LABEL": "Shu",
+      "SET_TYPE": "dj",
+      "SORT": "6"
+    },
+    {
+      "EDITION_ID": "treks-2017",
+      "ACT_LABEL": "DJ Shungo",
+      "SET_TYPE": "dj",
+      "SORT": "7"
+    },
+    {
+      "EDITION_ID": "treks-2017",
+      "ACT_LABEL": "PTBK",
+      "SET_TYPE": "dj",
+      "SORT": "8"
+    },
+    {
+      "EDITION_ID": "treks-2017",
+      "ACT_LABEL": "DJ Unagi",
+      "SET_TYPE": "dj",
+      "SORT": "9"
+    },
+    {
+      "EDITION_ID": "treks-2017",
+      "ACT_LABEL": "HIRAMATSU TOSHIYUKI",
+      "SET_TYPE": "dj",
+      "SORT": "10"
+    },
+    {
+      "EDITION_ID": "treks-2017",
+      "ACT_LABEL": "23Q",
+      "SET_TYPE": "dj",
+      "SORT": "11"
+    },
+    {
+      "EDITION_ID": "treks-2017",
+      "ACT_LABEL": "sota",
+      "SET_TYPE": "dj",
+      "SORT": "12"
+    },
+    {
+      "EDITION_ID": "treks-2017",
+      "ACT_LABEL": "DJ SUNDY",
+      "SET_TYPE": "dj",
+      "SORT": "13"
+    },
+    {
+      "EDITION_ID": "treks-2017",
+      "ACT_LABEL": "Yoshizo K.",
+      "SET_TYPE": "dj",
+      "SORT": "14"
+    },
+    {
+      "EDITION_ID": "treks-2017",
+      "ACT_LABEL": "SHIVA",
+      "SET_TYPE": "dj",
+      "SORT": "15"
+    },
+    {
+      "EDITION_ID": "treks-2017",
+      "ACT_LABEL": "Mamoru Hamada",
+      "SET_TYPE": "dj",
+      "SORT": "16"
+    },
+    {
+      "EDITION_ID": "treks-2017",
+      "ACT_LABEL": "dsk",
+      "SET_TYPE": "dj",
+      "SORT": "17"
+    },
+    {
+      "EDITION_ID": "mutek-2016",
+      "ACT_LABEL": "Alva Noto",
+      "SET_TYPE": "dj",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "mutek-2016",
+      "ACT_LABEL": "Anne-James Chaton",
+      "SET_TYPE": "dj",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "mutek-2016",
+      "ACT_LABEL": "Byetone",
+      "SET_TYPE": "dj",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "mutek-2016",
+      "ACT_LABEL": "Dasha Rush",
+      "SET_TYPE": "dj",
+      "SORT": "4"
+    },
+    {
+      "EDITION_ID": "mutek-2016",
+      "ACT_LABEL": "DBKN",
+      "SET_TYPE": "dj",
+      "SORT": "5"
+    },
+    {
+      "EDITION_ID": "mutek-2016",
+      "ACT_LABEL": "DIAGRAF",
+      "SET_TYPE": "dj",
+      "SORT": "6"
+    },
+    {
+      "EDITION_ID": "mutek-2016",
+      "ACT_LABEL": "ENA",
+      "SET_TYPE": "dj",
+      "SORT": "7"
+    },
+    {
+      "EDITION_ID": "mutek-2016",
+      "ACT_LABEL": "Junk-E-Cat",
+      "SET_TYPE": "dj",
+      "SORT": "8"
+    },
+    {
+      "EDITION_ID": "mutek-2016",
+      "ACT_LABEL": "Herman Kolgen",
+      "SET_TYPE": "dj",
+      "SORT": "9"
+    },
+    {
+      "EDITION_ID": "mutek-2016",
+      "ACT_LABEL": "Intercity Express",
+      "SET_TYPE": "dj",
+      "SORT": "10"
+    },
+    {
+      "EDITION_ID": "mutek-2016",
+      "ACT_LABEL": "Maotik & Metameric",
+      "SET_TYPE": "dj",
+      "SORT": "11"
+    },
+    {
+      "EDITION_ID": "mutek-2016",
+      "ACT_LABEL": "Martin Messier",
+      "SET_TYPE": "dj",
+      "SORT": "12"
+    },
+    {
+      "EDITION_ID": "mutek-2016",
+      "ARTIST_ID": "max-cooper",
+      "SET_TYPE": "dj",
+      "SORT": "13"
+    },
+    {
+      "EDITION_ID": "mutek-2016",
+      "ACT_LABEL": "Midnight Operator",
+      "SET_TYPE": "dj",
+      "SORT": "14"
+    },
+    {
+      "EDITION_ID": "mutek-2016",
+      "ACT_LABEL": "Pheek",
+      "SET_TYPE": "dj",
+      "SORT": "15"
+    },
+    {
+      "EDITION_ID": "mutek-2016",
+      "ACT_LABEL": "Realrockdesign",
+      "SET_TYPE": "dj",
+      "SORT": "16"
+    },
+    {
+      "EDITION_ID": "mutek-2016",
+      "ACT_LABEL": "Robert Lippok",
+      "SET_TYPE": "dj",
+      "SORT": "17"
+    },
+    {
+      "EDITION_ID": "mutek-2016",
+      "ACT_LABEL": "Robin Fox",
+      "SET_TYPE": "dj",
+      "SORT": "18"
+    },
+    {
+      "EDITION_ID": "mutek-2016",
+      "ACT_LABEL": "Shingo Shibamoto × MMM",
+      "SET_TYPE": "dj",
+      "SORT": "19"
+    },
+    {
+      "EDITION_ID": "mutek-2016",
+      "ACT_LABEL": "Ueno Massaki",
+      "SET_TYPE": "dj",
+      "SORT": "20"
+    },
+    {
+      "EDITION_ID": "mutek-2017",
+      "ACT_LABEL": "Aalko aka Akiko Kiyama",
+      "SET_TYPE": "dj",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "mutek-2017",
+      "ACT_LABEL": "Daito Manabe & Nosaj Thing",
+      "ACT_PARTS": [
+        {
+          "name": "Daito Manabe",
+          "id": "daito-manabe"
+        },
+        {
+          "name": "Nosaj Thing",
+          "id": ""
+        }
+      ],
+      "ACT_JOINS": [
+        "&"
+      ],
+      "SET_TYPE": "dj",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "mutek-2017",
+      "ACT_LABEL": "DTMP",
+      "SET_TYPE": "dj",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "mutek-2017",
+      "ACT_LABEL": "DE DE MOUSE",
+      "SET_TYPE": "dj",
+      "SORT": "4"
+    },
+    {
+      "EDITION_ID": "mutek-2017",
+      "ACT_LABEL": "DUB SQUAD",
+      "SET_TYPE": "dj",
+      "SORT": "5"
+    },
+    {
+      "EDITION_ID": "mutek-2017",
+      "ACT_LABEL": "Francesco Tristano",
+      "SET_TYPE": "dj",
+      "SORT": "6"
+    },
+    {
+      "EDITION_ID": "mutek-2017",
+      "ACT_LABEL": "Galcid",
+      "SET_TYPE": "dj",
+      "SORT": "7"
+    },
+    {
+      "EDITION_ID": "mutek-2017",
+      "ACT_LABEL": "Guillaume & The Coutu Dumonts",
+      "SET_TYPE": "dj",
+      "SORT": "8"
+    },
+    {
+      "EDITION_ID": "mutek-2017",
+      "ACT_LABEL": "Hatis Noit & Nobumichi Asai",
+      "SET_TYPE": "dj",
+      "SORT": "9"
+    },
+    {
+      "EDITION_ID": "mutek-2017",
+      "ACT_LABEL": "HIFANA",
+      "SET_TYPE": "dj",
+      "SORT": "10"
+    },
+    {
+      "EDITION_ID": "mutek-2017",
+      "ACT_LABEL": "HVOB",
+      "SET_TYPE": "dj",
+      "SORT": "11"
+    },
+    {
+      "EDITION_ID": "mutek-2017",
+      "ACT_LABEL": "Intercity Express & Synichi Yamamoto",
+      "SET_TYPE": "dj",
+      "SORT": "12"
+    },
+    {
+      "EDITION_ID": "mutek-2017",
+      "ACT_LABEL": "James Holden and the Animal Spirits",
+      "SET_TYPE": "dj",
+      "SORT": "13"
+    },
+    {
+      "EDITION_ID": "mutek-2017",
+      "ACT_LABEL": "Kazuya Nagaya & Metametric",
+      "SET_TYPE": "dj",
+      "SORT": "14"
+    },
+    {
+      "EDITION_ID": "mutek-2017",
+      "ACT_LABEL": "Kenji Williams",
+      "SET_TYPE": "dj",
+      "SORT": "15"
+    },
+    {
+      "EDITION_ID": "mutek-2017",
+      "ARTIST_ID": "kuniyuki",
+      "ACT_LABEL": "Kuniyuki",
+      "SET_TYPE": "dj",
+      "SORT": "16"
+    },
+    {
+      "EDITION_ID": "mutek-2017",
+      "ACT_LABEL": "Monolake",
+      "SET_TYPE": "dj",
+      "SORT": "17"
+    },
+    {
+      "EDITION_ID": "mutek-2017",
+      "ACT_LABEL": "Mother Tereco",
+      "SET_TYPE": "dj",
+      "SORT": "18"
+    },
+    {
+      "EDITION_ID": "mutek-2017",
+      "ACT_LABEL": "Myriam Bleau",
+      "SET_TYPE": "dj",
+      "SORT": "19"
+    },
+    {
+      "EDITION_ID": "mutek-2017",
+      "ACT_LABEL": "Nicolas Bernier",
+      "SET_TYPE": "dj",
+      "SORT": "20"
+    },
+    {
+      "EDITION_ID": "mutek-2017",
+      "ACT_LABEL": "Nonotak",
+      "SET_TYPE": "dj",
+      "SORT": "21"
+    },
+    {
+      "EDITION_ID": "mutek-2017",
+      "ACT_LABEL": "Maotik",
+      "SET_TYPE": "dj",
+      "SORT": "22"
+    },
+    {
+      "EDITION_ID": "mutek-2017",
+      "ACT_LABEL": "PI-GE",
+      "SET_TYPE": "dj",
+      "SORT": "23"
+    },
+    {
+      "EDITION_ID": "mutek-2017",
+      "ACT_LABEL": "Qosmo",
+      "SET_TYPE": "dj",
+      "SORT": "24"
+    },
+    {
+      "EDITION_ID": "mutek-2017",
+      "ACT_LABEL": "Rival Consoles",
+      "SET_TYPE": "dj",
+      "SORT": "25"
+    },
+    {
+      "EDITION_ID": "mutek-2017",
+      "ACT_LABEL": "Shigeo",
+      "SET_TYPE": "dj",
+      "SORT": "26"
+    },
+    {
+      "EDITION_ID": "mutek-2017",
+      "ACT_LABEL": "TAEJI Sawai",
+      "SET_TYPE": "dj",
+      "SORT": "27"
+    },
+    {
+      "EDITION_ID": "mutek-2017",
+      "ACT_LABEL": "Tetsuya Komuro & Akira Wakita",
+      "SET_TYPE": "dj",
+      "SORT": "28"
+    },
+    {
+      "EDITION_ID": "mutek-2017",
+      "ACT_LABEL": "Tetsuya Mizuguchi x Ken Ishii",
+      "ACT_PARTS": [
+        {
+          "name": "Tetsuya Mizuguchi",
+          "id": ""
+        },
+        {
+          "name": "Ken Ishii",
+          "id": "ken-ishii"
+        }
+      ],
+      "ACT_JOINS": [
+        "x"
+      ],
+      "SET_TYPE": "dj",
+      "SORT": "29"
+    },
+    {
+      "EDITION_ID": "mutek-2017",
+      "ACT_LABEL": "VJ MANAMI",
+      "SET_TYPE": "dj",
+      "SORT": "30"
+    },
+    {
+      "EDITION_ID": "mutek-2017",
+      "ACT_LABEL": "Woulg & Push 1 Stop",
+      "SET_TYPE": "dj",
+      "SORT": "31"
+    },
+    {
+      "EDITION_ID": "mutek-2017",
+      "ACT_LABEL": "Young Juvenile Youth",
+      "SET_TYPE": "dj",
+      "SORT": "32"
+    },
+    {
+      "EDITION_ID": "mutek-2017",
+      "ACT_LABEL": "Yoshinori Sunahara",
+      "SET_TYPE": "dj",
+      "SORT": "33"
+    },
+    {
+      "EDITION_ID": "mutek-2017",
+      "ACT_LABEL": "Yuseok Bak",
+      "SET_TYPE": "dj",
+      "SORT": "34"
+    },
+    {
+      "EDITION_ID": "mutek-2017",
+      "ACT_LABEL": "100LDK",
+      "SET_TYPE": "dj",
+      "SORT": "35"
+    },
+    {
+      "EDITION_ID": "mutek-2018",
+      "ACT_LABEL": "Aïsha Devi",
+      "SET_TYPE": "dj",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "mutek-2018",
+      "ACT_LABEL": "Alexandre Burton & Julien Roy (artificiel)",
+      "SET_TYPE": "dj",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "mutek-2018",
+      "ACT_LABEL": "Atsushi Tadokoro",
+      "SET_TYPE": "dj",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "mutek-2018",
+      "ACT_LABEL": "Ben Frost & MFO",
+      "SET_TYPE": "dj",
+      "SORT": "4"
+    },
+    {
+      "EDITION_ID": "mutek-2018",
+      "ACT_LABEL": "Betty Apple",
+      "SET_TYPE": "dj",
+      "SORT": "5"
+    },
+    {
+      "EDITION_ID": "mutek-2018",
+      "ACT_LABEL": "Colleen",
+      "SET_TYPE": "dj",
+      "SORT": "6"
+    },
+    {
+      "EDITION_ID": "mutek-2018",
+      "ACT_LABEL": "Can Büyükberber",
+      "SET_TYPE": "dj",
+      "SORT": "7"
+    },
+    {
+      "EDITION_ID": "mutek-2018",
+      "ACT_LABEL": "Cornelius",
+      "SET_TYPE": "dj",
+      "SORT": "8"
+    },
+    {
+      "EDITION_ID": "mutek-2018",
+      "ACT_LABEL": "Daisuke Tanabe & Nobumichi Asai",
+      "SET_TYPE": "dj",
+      "SORT": "9"
+    },
+    {
+      "EDITION_ID": "mutek-2018",
+      "ACT_LABEL": "Daito Manabe & Satoshi Horii (Rhizomatiks Research)",
+      "SET_TYPE": "dj",
+      "SORT": "10"
+    },
+    {
+      "EDITION_ID": "mutek-2018",
+      "ACT_LABEL": "Electric Indigo",
+      "SET_TYPE": "dj",
+      "SORT": "11"
+    },
+    {
+      "EDITION_ID": "mutek-2018",
+      "ACT_LABEL": "ELLLL",
+      "SET_TYPE": "dj",
+      "SORT": "12"
+    },
+    {
+      "EDITION_ID": "mutek-2018",
+      "ACT_LABEL": "Evala",
+      "SET_TYPE": "dj",
+      "SORT": "13"
+    },
+    {
+      "EDITION_ID": "mutek-2018",
+      "ACT_LABEL": "erica",
+      "SET_TYPE": "dj",
+      "SORT": "14"
+    },
+    {
+      "EDITION_ID": "mutek-2018",
+      "ACT_LABEL": "Still Be Here ft. Hatsune Miku",
+      "SET_TYPE": "dj",
+      "SORT": "15"
+    },
+    {
+      "EDITION_ID": "mutek-2018",
+      "ACT_LABEL": "Fatima Al Qadiri",
+      "SET_TYPE": "dj",
+      "SORT": "16"
+    },
+    {
+      "EDITION_ID": "mutek-2018",
+      "ACT_LABEL": "Filastine & Nova",
+      "SET_TYPE": "dj",
+      "SORT": "17"
+    },
+    {
+      "EDITION_ID": "mutek-2018",
+      "ACT_LABEL": "Hiroaki Umeda",
+      "SET_TYPE": "dj",
+      "SORT": "18"
+    },
+    {
+      "EDITION_ID": "mutek-2018",
+      "ACT_LABEL": "Intercity-Express",
+      "SET_TYPE": "dj",
+      "SORT": "19"
+    },
+    {
+      "EDITION_ID": "mutek-2018",
+      "ACT_LABEL": "Iori",
+      "SET_TYPE": "dj",
+      "SORT": "20"
+    },
+    {
+      "EDITION_ID": "mutek-2018",
+      "ACT_LABEL": "Jan and Naomi",
+      "SET_TYPE": "dj",
+      "SORT": "21"
+    },
+    {
+      "EDITION_ID": "mutek-2018",
+      "ACT_LABEL": "Joanie Lemercier & James Ginzburg",
+      "SET_TYPE": "dj",
+      "SORT": "22"
+    },
+    {
+      "EDITION_ID": "mutek-2018",
+      "ACT_LABEL": "Kazuya Nagaya & Ali Demirel",
+      "SET_TYPE": "dj",
+      "SORT": "23"
+    },
+    {
+      "EDITION_ID": "mutek-2018",
+      "ACT_LABEL": "Kyoka",
+      "SET_TYPE": "dj",
+      "SORT": "24"
+    },
+    {
+      "EDITION_ID": "mutek-2018",
+      "ACT_LABEL": "Laurel Halo",
+      "SET_TYPE": "dj",
+      "SORT": "25"
+    },
+    {
+      "EDITION_ID": "mutek-2018",
+      "ACT_LABEL": "Lemna",
+      "SET_TYPE": "dj",
+      "SORT": "26"
+    },
+    {
+      "EDITION_ID": "mutek-2018",
+      "ACT_LABEL": "machìna & Shohei Fujimoto",
+      "SET_TYPE": "dj",
+      "SORT": "27"
+    },
+    {
+      "EDITION_ID": "mutek-2018",
+      "ACT_LABEL": "Martin Messier & YRO",
+      "SET_TYPE": "dj",
+      "SORT": "28"
+    },
+    {
+      "EDITION_ID": "mutek-2018",
+      "ACT_LABEL": "Masayoshi Fujita",
+      "SET_TYPE": "dj",
+      "SORT": "29"
+    },
+    {
+      "EDITION_ID": "mutek-2018",
+      "ACT_LABEL": "Michela Pelusio",
+      "SET_TYPE": "dj",
+      "SORT": "30"
+    },
+    {
+      "EDITION_ID": "mutek-2018",
+      "ACT_LABEL": "Mold",
+      "SET_TYPE": "dj",
+      "SORT": "31"
+    },
+    {
+      "EDITION_ID": "mutek-2018",
+      "ACT_LABEL": "Naoto Tsujita",
+      "SET_TYPE": "dj",
+      "SORT": "32"
+    },
+    {
+      "EDITION_ID": "mutek-2018",
+      "ACT_LABEL": "Nicola Cruz",
+      "SET_TYPE": "dj",
+      "SORT": "33"
+    },
+    {
+      "EDITION_ID": "mutek-2018",
+      "ACT_LABEL": "NONOTAK",
+      "SET_TYPE": "dj",
+      "SORT": "34"
+    },
+    {
+      "EDITION_ID": "mutek-2018",
+      "ACT_LABEL": "Paul Jebanasam & Tarik Barri",
+      "SET_TYPE": "dj",
+      "SORT": "35"
+    },
+    {
+      "EDITION_ID": "mutek-2018",
+      "ACT_LABEL": "Pepe Mogt",
+      "SET_TYPE": "dj",
+      "SORT": "36"
+    },
+    {
+      "EDITION_ID": "mutek-2018",
+      "ACT_LABEL": "Rashad Becker & Ena",
+      "SET_TYPE": "dj",
+      "SORT": "37"
+    },
+    {
+      "EDITION_ID": "mutek-2018",
+      "ACT_LABEL": "REALROCKDESIGN",
+      "SET_TYPE": "dj",
+      "SORT": "38"
+    },
+    {
+      "EDITION_ID": "mutek-2018",
+      "ACT_LABEL": "Ryo Murakami & Tatsuya Fujimoto",
+      "SET_TYPE": "dj",
+      "SORT": "39"
+    },
+    {
+      "EDITION_ID": "mutek-2018",
+      "ACT_LABEL": "Satoshi Otsuki",
+      "SET_TYPE": "dj",
+      "SORT": "40"
+    },
+    {
+      "EDITION_ID": "mutek-2018",
+      "ARTIST_ID": "sapphire-slows",
+      "SET_TYPE": "dj",
+      "SORT": "41"
+    },
+    {
+      "EDITION_ID": "mutek-2018",
+      "ACT_LABEL": "SCHARRØNE",
+      "SET_TYPE": "dj",
+      "SORT": "42"
+    },
+    {
+      "EDITION_ID": "mutek-2018",
+      "ACT_LABEL": "SIT (Cristi Cons & Vlad Caia)",
+      "SET_TYPE": "dj",
+      "SORT": "43"
+    },
+    {
+      "EDITION_ID": "mutek-2018",
+      "ARTIST_ID": "so",
+      "SET_TYPE": "dj",
+      "SORT": "44"
+    },
+    {
+      "EDITION_ID": "mutek-2018",
+      "ACT_LABEL": "Sofheso",
+      "SET_TYPE": "dj",
+      "SORT": "45"
+    },
+    {
+      "EDITION_ID": "mutek-2018",
+      "ACT_LABEL": "Sol del Rio",
+      "SET_TYPE": "dj",
+      "SORT": "46"
+    },
+    {
+      "EDITION_ID": "mutek-2018",
+      "ACT_LABEL": "Sonja Moonear",
+      "SET_TYPE": "dj",
+      "SORT": "47"
+    },
+    {
+      "EDITION_ID": "mutek-2018",
+      "ACT_LABEL": "Sugai Ken",
+      "SET_TYPE": "dj",
+      "SORT": "48"
+    },
+    {
+      "EDITION_ID": "mutek-2018",
+      "ACT_LABEL": "Synichi Yamamoto + Seiichi Sega & Intercity-Express",
+      "SET_TYPE": "dj",
+      "SORT": "49"
+    },
+    {
+      "EDITION_ID": "mutek-2018",
+      "ACT_LABEL": "Synth Sisters",
+      "SET_TYPE": "dj",
+      "SORT": "50"
+    },
+    {
+      "EDITION_ID": "mutek-2018",
+      "ACT_LABEL": "toe on net",
+      "SET_TYPE": "dj",
+      "SORT": "51"
+    },
+    {
+      "EDITION_ID": "mutek-2018",
+      "ACT_LABEL": "Unknown Me",
+      "SET_TYPE": "dj",
+      "SORT": "52"
+    },
+    {
+      "EDITION_ID": "mutek-2018",
+      "ACT_LABEL": "VJ Manami",
+      "SET_TYPE": "dj",
+      "SORT": "53"
+    },
+    {
+      "EDITION_ID": "mutek-2018",
+      "ACT_LABEL": "X-102 (Jeff Mills & Mike Banks)",
+      "SET_TYPE": "dj",
+      "SORT": "54"
+    },
+    {
+      "EDITION_ID": "mutek-2018",
+      "ACT_LABEL": "Yone Ko",
+      "SET_TYPE": "dj",
+      "SORT": "55"
+    },
+    {
+      "EDITION_ID": "mutek-2018",
+      "ACT_LABEL": "ZVIZMO",
+      "SET_TYPE": "dj",
+      "SORT": "56"
+    },
+    {
+      "EDITION_ID": "mutek-2019",
+      "ACT_LABEL": "Akiko Nakayama",
+      "SET_TYPE": "dj",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "mutek-2019",
+      "ACT_LABEL": "Alexis Langevin-Tétrault",
+      "SET_TYPE": "dj",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "mutek-2019",
+      "ACT_LABEL": "Alternative Machine",
+      "SET_TYPE": "dj",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "mutek-2019",
+      "ACT_LABEL": "CD HATA x Koyas",
+      "SET_TYPE": "dj",
+      "SORT": "4"
+    },
+    {
+      "EDITION_ID": "mutek-2019",
+      "ACT_LABEL": "Chloé Juliette",
+      "SET_TYPE": "dj",
+      "SORT": "5"
+    },
+    {
+      "EDITION_ID": "mutek-2019",
+      "ACT_LABEL": "Daito Manabe + Kamitani Lab",
+      "SET_TYPE": "dj",
+      "SORT": "6"
+    },
+    {
+      "EDITION_ID": "mutek-2019",
+      "ACT_LABEL": "Dramian",
+      "SET_TYPE": "dj",
+      "SORT": "7"
+    },
+    {
+      "EDITION_ID": "mutek-2019",
+      "ACT_LABEL": "Fake Eyes Productions",
+      "SET_TYPE": "dj",
+      "SORT": "8"
+    },
+    {
+      "EDITION_ID": "mutek-2019",
+      "ACT_LABEL": "Falaises",
+      "SET_TYPE": "dj",
+      "SORT": "9"
+    },
+    {
+      "EDITION_ID": "mutek-2019",
+      "ACT_LABEL": "gadara",
+      "SET_TYPE": "dj",
+      "SORT": "10"
+    },
+    {
+      "EDITION_ID": "mutek-2019",
+      "ACT_LABEL": "Hiroaki Umeda",
+      "SET_TYPE": "dj",
+      "SORT": "11"
+    },
+    {
+      "EDITION_ID": "mutek-2019",
+      "ACT_LABEL": "Intercity-Express & Push 1 stop",
+      "SET_TYPE": "dj",
+      "SORT": "12"
+    },
+    {
+      "EDITION_ID": "mutek-2019",
+      "ACT_LABEL": "KATIMI AI",
+      "SET_TYPE": "dj",
+      "SORT": "13"
+    },
+    {
+      "EDITION_ID": "mutek-2019",
+      "ACT_LABEL": "Ken Furudate",
+      "SET_TYPE": "dj",
+      "SORT": "14"
+    },
+    {
+      "EDITION_ID": "mutek-2019",
+      "ACT_LABEL": "Kode 9 & Koji Morimoto",
+      "SET_TYPE": "dj",
+      "SORT": "15"
+    },
+    {
+      "EDITION_ID": "mutek-2019",
+      "ACT_LABEL": "Konx-om-Pax",
+      "SET_TYPE": "dj",
+      "SORT": "16"
+    },
+    {
+      "EDITION_ID": "mutek-2019",
+      "ACT_LABEL": "Kuniyuki x Soichi Terada x Sauce81",
+      "ACT_PARTS": [
+        {
+          "name": "Kuniyuki",
+          "id": "kuniyuki"
+        },
+        {
+          "name": "Soichi Terada",
+          "id": ""
+        },
+        {
+          "name": "Sauce81",
+          "id": ""
+        }
+      ],
+      "ACT_JOINS": [
+        "x",
+        "x"
+      ],
+      "SET_TYPE": "dj",
+      "SORT": "17"
+    },
+    {
+      "EDITION_ID": "mutek-2019",
+      "ACT_LABEL": "LADA (Dasha Rush & Lars Hemmerling)",
+      "SET_TYPE": "dj",
+      "SORT": "18"
+    },
+    {
+      "EDITION_ID": "mutek-2019",
+      "ACT_LABEL": "Line Katcho",
+      "SET_TYPE": "dj",
+      "SORT": "19"
+    },
+    {
+      "EDITION_ID": "mutek-2019",
+      "ACT_LABEL": "Mari Sakurai",
+      "SET_TYPE": "dj",
+      "SORT": "20"
+    },
+    {
+      "EDITION_ID": "mutek-2019",
+      "ACT_LABEL": "Masashi Hirao x Saskiatokyo",
+      "SET_TYPE": "dj",
+      "SORT": "21"
+    },
+    {
+      "EDITION_ID": "mutek-2019",
+      "ACT_LABEL": "Mayu Amano",
+      "SET_TYPE": "dj",
+      "SORT": "22"
+    },
+    {
+      "EDITION_ID": "mutek-2019",
+      "ACT_LABEL": "Myriam Bleau",
+      "SET_TYPE": "dj",
+      "SORT": "23"
+    },
+    {
+      "EDITION_ID": "mutek-2019",
+      "ACT_LABEL": "nor",
+      "SET_TYPE": "dj",
+      "SORT": "24"
+    },
+    {
+      "EDITION_ID": "mutek-2019",
+      "ACT_LABEL": "Norimichi Hirakawa",
+      "SET_TYPE": "dj",
+      "SORT": "25"
+    },
+    {
+      "EDITION_ID": "mutek-2019",
+      "ACT_LABEL": "Oslon",
+      "SET_TYPE": "dj",
+      "SORT": "26"
+    },
+    {
+      "EDITION_ID": "mutek-2019",
+      "ACT_LABEL": "Öspiel",
+      "SET_TYPE": "dj",
+      "SORT": "27"
+    },
+    {
+      "EDITION_ID": "mutek-2019",
+      "ACT_LABEL": "Peter Kirn",
+      "SET_TYPE": "dj",
+      "SORT": "28"
+    },
+    {
+      "EDITION_ID": "mutek-2019",
+      "ACT_LABEL": "Push 1 stop & Wiklow",
+      "SET_TYPE": "dj",
+      "SORT": "29"
+    },
+    {
+      "EDITION_ID": "mutek-2019",
+      "ACT_LABEL": "RAMZi",
+      "SET_TYPE": "dj",
+      "SORT": "30"
+    },
+    {
+      "EDITION_ID": "mutek-2019",
+      "ACT_LABEL": "Rhizomatiks Research × ELEVENPLAY × Kyle McDonald",
+      "SET_TYPE": "dj",
+      "SORT": "31"
+    },
+    {
+      "EDITION_ID": "mutek-2019",
+      "ARTIST_ID": "risa-taniguchi",
+      "ACT_LABEL": "Risa Taniguchi",
+      "SET_TYPE": "dj",
+      "SORT": "32"
+    },
+    {
+      "EDITION_ID": "mutek-2019",
+      "ACT_LABEL": "Robert Henke",
+      "SET_TYPE": "dj",
+      "SORT": "33"
+    },
+    {
+      "EDITION_ID": "mutek-2019",
+      "ARTIST_ID": "rrose",
+      "SET_TYPE": "dj",
+      "SORT": "34"
+    },
+    {
+      "EDITION_ID": "mutek-2019",
+      "ACT_LABEL": "rubi",
+      "SET_TYPE": "dj",
+      "SORT": "35"
+    },
+    {
+      "EDITION_ID": "mutek-2019",
+      "ACT_LABEL": "Rutger Muller",
+      "SET_TYPE": "dj",
+      "SORT": "36"
+    },
+    {
+      "EDITION_ID": "mutek-2019",
+      "ACT_LABEL": "Ryoichi Kurokawa",
+      "SET_TYPE": "dj",
+      "SORT": "37"
+    },
+    {
+      "EDITION_ID": "mutek-2019",
+      "ACT_LABEL": "Sakura Tsuruta & asagi",
+      "SET_TYPE": "dj",
+      "SORT": "38"
+    },
+    {
+      "EDITION_ID": "mutek-2019",
+      "ACT_LABEL": "Saskiatokyo",
+      "SET_TYPE": "dj",
+      "SORT": "39"
+    },
+    {
+      "EDITION_ID": "mutek-2019",
+      "ACT_LABEL": "Sebu Hiroko",
+      "SET_TYPE": "dj",
+      "SORT": "40"
+    },
+    {
+      "EDITION_ID": "mutek-2019",
+      "ACT_LABEL": "Seiho",
+      "SET_TYPE": "dj",
+      "SORT": "41"
+    },
+    {
+      "EDITION_ID": "mutek-2019",
+      "ARTIST_ID": "so",
+      "SET_TYPE": "dj",
+      "SORT": "42"
+    },
+    {
+      "EDITION_ID": "mutek-2019",
+      "ACT_LABEL": "Toe on net",
+      "SET_TYPE": "dj",
+      "SORT": "43"
+    },
+    {
+      "EDITION_ID": "mutek-2019",
+      "ACT_LABEL": "Veronica Vasicka",
+      "SET_TYPE": "dj",
+      "SORT": "44"
+    },
+    {
+      "EDITION_ID": "mutek-2019",
+      "ACT_LABEL": "VJ Manami",
+      "SET_TYPE": "dj",
+      "SORT": "45"
+    },
+    {
+      "EDITION_ID": "mutek-2019",
+      "ACT_LABEL": "vōx",
+      "SET_TYPE": "dj",
+      "SORT": "46"
+    },
+    {
+      "EDITION_ID": "mutek-2019",
+      "ACT_LABEL": "Yosi Horikawa",
+      "SET_TYPE": "dj",
+      "SORT": "47"
+    },
+    {
+      "EDITION_ID": "mutek-2019",
+      "ACT_LABEL": "Yuzo Koshiro & Motohiro Kawashima",
+      "SET_TYPE": "dj",
+      "SORT": "48"
+    },
+    {
+      "EDITION_ID": "mutek-2020",
+      "ACT_LABEL": "ALTER the android KAGURA",
+      "SET_TYPE": "dj",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "mutek-2020",
+      "ACT_LABEL": "Corey Fuller + Break Ensemble x Synichi Yamamoto",
+      "SET_TYPE": "dj",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "mutek-2020",
+      "ARTIST_ID": "daito-manabe",
+      "SET_TYPE": "dj",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "mutek-2020",
+      "ACT_LABEL": "Eiko Ishibashi & Jim O'Rourke",
+      "SET_TYPE": "dj",
+      "SORT": "4"
+    },
+    {
+      "EDITION_ID": "mutek-2020",
+      "ACT_LABEL": "Eiichi Sawado & Akiko Nakayama",
+      "SET_TYPE": "dj",
+      "SORT": "5"
+    },
+    {
+      "EDITION_ID": "mutek-2020",
+      "ACT_LABEL": "Kafuka & Kezzardrix",
+      "SET_TYPE": "dj",
+      "SORT": "6"
+    },
+    {
+      "EDITION_ID": "mutek-2020",
+      "ACT_LABEL": "Kyoka & Shohei Fujimoto",
+      "SET_TYPE": "dj",
+      "SORT": "7"
+    },
+    {
+      "EDITION_ID": "mutek-2020",
+      "ACT_LABEL": "machìna",
+      "SET_TYPE": "dj",
+      "SORT": "8"
+    },
+    {
+      "EDITION_ID": "mutek-2020",
+      "ACT_LABEL": "Maika Loubté",
+      "SET_TYPE": "dj",
+      "SORT": "9"
+    },
+    {
+      "EDITION_ID": "mutek-2020",
+      "ACT_LABEL": "Neutral (Fumitake Tamura & AOKI takamasa)",
+      "SET_TYPE": "dj",
+      "SORT": "10"
+    },
+    {
+      "EDITION_ID": "mutek-2020",
+      "ACT_LABEL": "Open Reel Ensemble",
+      "SET_TYPE": "dj",
+      "SORT": "11"
+    },
+    {
+      "EDITION_ID": "mutek-2020",
+      "ACT_LABEL": "Yuri Urano & Manami Sakamoto",
+      "SET_TYPE": "dj",
+      "SORT": "12"
+    },
+    {
+      "EDITION_ID": "mutek-2021",
+      "ACT_LABEL": "Synichi Yamamoto + Seiichi Sega & Intercity-Express",
+      "SET_TYPE": "dj",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "mutek-2021",
+      "ACT_LABEL": "Marihiko Hara & Ryo Shiraki",
+      "SET_TYPE": "dj",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "mutek-2021",
+      "ACT_LABEL": "Antibodies Collective",
+      "SET_TYPE": "dj",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "mutek-2021",
+      "ACT_LABEL": "JACKSON kaki",
+      "SET_TYPE": "dj",
+      "SORT": "4"
+    },
+    {
+      "EDITION_ID": "mutek-2021",
+      "ACT_LABEL": "Lemna & Kaori Yasunaga",
+      "SET_TYPE": "dj",
+      "SORT": "5"
+    },
+    {
+      "EDITION_ID": "mutek-2021",
+      "ARTIST_ID": "wata-igarashi",
+      "ACT_LABEL": "Wata Igarashi",
+      "SET_TYPE": "dj",
+      "SORT": "6"
+    },
+    {
+      "EDITION_ID": "mutek-2021",
+      "ACT_LABEL": "YPY",
+      "SET_TYPE": "dj",
+      "SORT": "7"
+    },
+    {
+      "EDITION_ID": "mutek-2021",
+      "ACT_LABEL": "NTsKi & Saeko Ehara",
+      "ACT_PARTS": [
+        {
+          "name": "NTsKi",
+          "id": "ntski"
+        },
+        {
+          "name": "Saeko Ehara",
+          "id": ""
+        }
+      ],
+      "ACT_JOINS": [
+        "&"
+      ],
+      "SET_TYPE": "dj",
+      "SORT": "8"
+    },
+    {
+      "EDITION_ID": "mutek-2021",
+      "ACT_LABEL": "dhrma & Yuki Ishida",
+      "SET_TYPE": "dj",
+      "SORT": "9"
+    },
+    {
+      "EDITION_ID": "mutek-2021",
+      "ACT_LABEL": "Masayuki Azegami & komakinex",
+      "SET_TYPE": "dj",
+      "SORT": "10"
+    },
+    {
+      "EDITION_ID": "mutek-2021",
+      "ACT_LABEL": "Masayoshi Fujita",
+      "SET_TYPE": "dj",
+      "SORT": "11"
+    },
+    {
+      "EDITION_ID": "mutek-2021",
+      "ACT_LABEL": "Chihei Hatakeyama & Seiichi Sega",
+      "SET_TYPE": "dj",
+      "SORT": "12"
+    },
+    {
+      "EDITION_ID": "mutek-2021",
+      "ACT_LABEL": "Phew",
+      "SET_TYPE": "dj",
+      "SORT": "13"
+    },
+    {
+      "EDITION_ID": "mutek-2021",
+      "ACT_LABEL": "Aalko aka Akiko Kiyama",
+      "SET_TYPE": "dj",
+      "SORT": "14"
+    },
+    {
+      "EDITION_ID": "mutek-2021",
+      "ACT_LABEL": "Kuniyuki & sauce81",
+      "ACT_PARTS": [
+        {
+          "name": "Kuniyuki",
+          "id": "kuniyuki"
+        },
+        {
+          "name": "sauce81",
+          "id": ""
+        }
+      ],
+      "ACT_JOINS": [
+        "&"
+      ],
+      "SET_TYPE": "dj",
+      "SORT": "15"
+    },
+    {
+      "EDITION_ID": "mutek-2021",
+      "ACT_LABEL": "Risa Taniguchi & LUDO TAKEBE",
+      "ACT_PARTS": [
+        {
+          "name": "Risa Taniguchi",
+          "id": "risa-taniguchi"
+        },
+        {
+          "name": "LUDO TAKEBE",
+          "id": ""
+        }
+      ],
+      "ACT_JOINS": [
+        "&"
+      ],
+      "SET_TYPE": "dj",
+      "SORT": "16"
+    },
+    {
+      "EDITION_ID": "mutek-2021",
+      "ACT_LABEL": "Sapphire Slows & Santa Naruse",
+      "ACT_PARTS": [
+        {
+          "name": "Sapphire Slows",
+          "id": "sapphire-slows"
+        },
+        {
+          "name": "Santa Naruse",
+          "id": ""
+        }
+      ],
+      "ACT_JOINS": [
+        "&"
+      ],
+      "SET_TYPE": "dj",
+      "SORT": "17"
+    },
+    {
+      "EDITION_ID": "mutek-2021",
+      "ACT_LABEL": "Satoshi Otsuki",
+      "SET_TYPE": "dj",
+      "SORT": "18"
+    },
+    {
+      "EDITION_ID": "mutek-2021",
+      "ACT_LABEL": "Manami Sakamoto",
+      "SET_TYPE": "dj",
+      "SORT": "19"
+    },
+    {
+      "EDITION_ID": "mutek-2021",
+      "ACT_LABEL": "AIBA",
+      "SET_TYPE": "dj",
+      "SORT": "20"
+    },
+    {
+      "EDITION_ID": "mutek-2023",
+      "ACT_LABEL": "tamanaramen",
+      "SET_TYPE": "dj",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "mutek-2023",
+      "ACT_LABEL": "KUTIN & Patrik Lechner",
+      "SET_TYPE": "dj",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "mutek-2023",
+      "ACT_LABEL": "YPY & Kodo + Seiichi Sega",
+      "SET_TYPE": "dj",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "mutek-2023",
+      "ARTIST_ID": "daito-manabe",
+      "SET_TYPE": "dj",
+      "SORT": "4"
+    },
+    {
+      "EDITION_ID": "mutek-2023",
+      "ACT_LABEL": "SPIME.IM",
+      "SET_TYPE": "dj",
+      "SORT": "5"
+    },
+    {
+      "EDITION_ID": "mutek-2023",
+      "ACT_LABEL": "Friday Night Plans + Leo Iizuka",
+      "SET_TYPE": "dj",
+      "SORT": "6"
+    },
+    {
+      "EDITION_ID": "mutek-2023",
+      "ACT_LABEL": "Scotch Rolex & Shackleton + Pedro Maia",
+      "SET_TYPE": "dj",
+      "SORT": "7"
+    },
+    {
+      "EDITION_ID": "mutek-2023",
+      "ACT_LABEL": "Foodman & Ramza + Kezzardrix",
+      "ACT_PARTS": [
+        {
+          "name": "Foodman",
+          "id": "foodman"
+        },
+        {
+          "name": "Ramza + Kezzardrix",
+          "id": ""
+        }
+      ],
+      "ACT_JOINS": [
+        "&"
+      ],
+      "SET_TYPE": "dj",
+      "SORT": "8"
+    },
+    {
+      "EDITION_ID": "mutek-2023",
+      "ACT_LABEL": "Sinjin Hawke & Zora Jones",
+      "SET_TYPE": "dj",
+      "SORT": "9"
+    },
+    {
+      "EDITION_ID": "mutek-2023",
+      "ACT_LABEL": "Black Boboi + Yanneek",
+      "SET_TYPE": "dj",
+      "SORT": "10"
+    },
+    {
+      "EDITION_ID": "mutek-2023",
+      "ACT_LABEL": "Ida Toninato & Pierre-Luc Lecours",
+      "SET_TYPE": "dj",
+      "SORT": "11"
+    },
+    {
+      "EDITION_ID": "mutek-2023",
+      "ACT_LABEL": "Phew & Oren Ambarchi + Akiko Nakayama",
+      "SET_TYPE": "dj",
+      "SORT": "12"
+    },
+    {
+      "EDITION_ID": "mutek-2023",
+      "ACT_LABEL": "404.zero",
+      "SET_TYPE": "dj",
+      "SORT": "13"
+    },
+    {
+      "EDITION_ID": "mutek-2023",
+      "ARTIST_ID": "haruka",
+      "SET_TYPE": "dj",
+      "SORT": "14"
+    },
+    {
+      "EDITION_ID": "mutek-2023",
+      "ACT_LABEL": "Sodeyama",
+      "SET_TYPE": "dj",
+      "SORT": "15"
+    },
+    {
+      "EDITION_ID": "mutek-2023",
+      "ARTIST_ID": "jane-fitz",
+      "SET_TYPE": "dj",
+      "SORT": "16"
+    },
+    {
+      "EDITION_ID": "mutek-2023",
+      "ACT_LABEL": "Manami Sakamoto",
+      "SET_TYPE": "dj",
+      "SORT": "17"
+    },
+    {
+      "EDITION_ID": "mutek-2023",
+      "ACT_LABEL": "Hugo LX",
+      "SET_TYPE": "dj",
+      "SORT": "18"
+    },
+    {
+      "EDITION_ID": "mutek-2023",
+      "ACT_LABEL": "Aoi Kuhihara",
+      "SET_TYPE": "dj",
+      "SORT": "19"
+    },
+    {
+      "EDITION_ID": "mutek-2023",
+      "ACT_LABEL": "Terax",
+      "SET_TYPE": "dj",
+      "SORT": "20"
+    },
+    {
+      "EDITION_ID": "mutek-2023",
+      "ACT_LABEL": "Itti & HAIOKA + strings VY",
+      "SET_TYPE": "dj",
+      "SORT": "21"
+    },
+    {
+      "EDITION_ID": "mutek-2023",
+      "ACT_LABEL": "Shackleton",
+      "SET_TYPE": "dj",
+      "SORT": "22"
+    },
+    {
+      "EDITION_ID": "mutek-2023",
+      "ACT_LABEL": "dBridge",
+      "SET_TYPE": "dj",
+      "SORT": "23"
+    },
+    {
+      "EDITION_ID": "mutek-2023",
+      "ACT_LABEL": "Lynne",
+      "SET_TYPE": "dj",
+      "SORT": "24"
+    },
+    {
+      "EDITION_ID": "mutek-2023",
+      "ACT_LABEL": "SO IN THE HOUSE",
+      "SET_TYPE": "dj",
+      "SORT": "25"
+    },
+    {
+      "EDITION_ID": "mutek-2023",
+      "ACT_LABEL": "100LDK",
+      "SET_TYPE": "dj",
+      "SORT": "26"
+    },
+    {
+      "EDITION_ID": "mutek-2023",
+      "ACT_LABEL": "Koki",
+      "SET_TYPE": "dj",
+      "SORT": "27"
+    },
+    {
+      "EDITION_ID": "mutek-2023",
+      "ACT_LABEL": "scrab",
+      "SET_TYPE": "dj",
+      "SORT": "28"
+    },
+    {
+      "EDITION_ID": "mutek-2023",
+      "ACT_LABEL": "Block Univers",
+      "SET_TYPE": "dj",
+      "SORT": "29"
+    },
+    {
+      "EDITION_ID": "mutek-2022",
+      "ACT_LABEL": "Ryoji Ikeda",
+      "SET_TYPE": "dj",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "mutek-2022",
+      "ACT_LABEL": "Sougwen Chung",
+      "SET_TYPE": "dj",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "mutek-2022",
+      "ACT_LABEL": "Montreal Life Support & Woulg",
+      "SET_TYPE": "dj",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "mutek-2022",
+      "ACT_LABEL": "Myriam Bleau",
+      "SET_TYPE": "dj",
+      "SORT": "4"
+    },
+    {
+      "EDITION_ID": "mutek-2022",
+      "ACT_LABEL": "Nao Tokui",
+      "SET_TYPE": "dj",
+      "SORT": "5"
+    },
+    {
+      "EDITION_ID": "mutek-2022",
+      "ACT_LABEL": "France Jobin",
+      "SET_TYPE": "dj",
+      "SORT": "6"
+    },
+    {
+      "EDITION_ID": "mutek-2022",
+      "ACT_LABEL": "Markus Heckmann",
+      "SET_TYPE": "dj",
+      "SORT": "7"
+    },
+    {
+      "EDITION_ID": "mutek-2022",
+      "ACT_LABEL": "Myriam Boucher",
+      "SET_TYPE": "dj",
+      "SORT": "8"
+    },
+    {
+      "EDITION_ID": "mutek-2022",
+      "ARTIST_ID": "mars89",
+      "ACT_LABEL": "Mars89",
+      "SET_TYPE": "dj",
+      "SORT": "9"
+    },
+    {
+      "EDITION_ID": "mutek-2022",
+      "ACT_LABEL": "Hexpixels",
+      "SET_TYPE": "dj",
+      "SORT": "10"
+    },
+    {
+      "EDITION_ID": "mutek-2022",
+      "ACT_LABEL": "YOSHIROTTEN",
+      "SET_TYPE": "dj",
+      "SORT": "11"
+    },
+    {
+      "EDITION_ID": "mutek-2022",
+      "ACT_LABEL": "TAKAKAHN",
+      "SET_TYPE": "dj",
+      "SORT": "12"
+    },
+    {
+      "EDITION_ID": "mutek-2022",
+      "ACT_LABEL": "Byetone",
+      "SET_TYPE": "dj",
+      "SORT": "13"
+    },
+    {
+      "EDITION_ID": "mutek-2022",
+      "ACT_LABEL": "Mieko Suzuki",
+      "SET_TYPE": "dj",
+      "SORT": "14"
+    },
+    {
+      "EDITION_ID": "mutek-2022",
+      "ACT_LABEL": "Claudia Rohrmoser",
+      "SET_TYPE": "dj",
+      "SORT": "15"
+    },
+    {
+      "EDITION_ID": "mutek-2022",
+      "ACT_LABEL": "NSDOS",
+      "SET_TYPE": "dj",
+      "SORT": "16"
+    },
+    {
+      "EDITION_ID": "mutek-2022",
+      "ACT_LABEL": "Priori",
+      "SET_TYPE": "dj",
+      "SORT": "17"
+    },
+    {
+      "EDITION_ID": "mutek-2022",
+      "ARTIST_ID": "occa",
+      "SET_TYPE": "dj",
+      "SORT": "18"
+    },
+    {
+      "EDITION_ID": "mutek-2022",
+      "ARTIST_ID": "risa-taniguchi",
+      "ACT_LABEL": "Risa Taniguchi",
+      "SET_TYPE": "dj",
+      "SORT": "19"
+    },
+    {
+      "EDITION_ID": "mutek-2022",
+      "ACT_LABEL": "laced",
+      "SET_TYPE": "dj",
+      "SORT": "20"
+    },
+    {
+      "EDITION_ID": "mutek-2022",
+      "ACT_LABEL": "LCL_Stream",
+      "SET_TYPE": "dj",
+      "SORT": "21"
+    },
+    {
+      "EDITION_ID": "mutek-2022",
+      "ACT_LABEL": "Hatis Noit",
+      "SET_TYPE": "dj",
+      "SORT": "22"
+    },
+    {
+      "EDITION_ID": "mutek-2022",
+      "ACT_LABEL": "Yuma Kishi",
+      "SET_TYPE": "dj",
+      "SORT": "23"
+    },
+    {
+      "EDITION_ID": "mutek-2022",
+      "ACT_LABEL": "Pantha du Prince",
+      "SET_TYPE": "dj",
+      "SORT": "24"
+    },
+    {
+      "EDITION_ID": "mutek-2024",
+      "ACT_LABEL": "Caterina Barbieri",
+      "SET_TYPE": "dj",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "mutek-2024",
+      "ACT_LABEL": "Ruben Spini",
+      "SET_TYPE": "dj",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "mutek-2024",
+      "ACT_LABEL": "Grand River",
+      "SET_TYPE": "dj",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "mutek-2024",
+      "ACT_LABEL": "Kara-Lis Coverdale",
+      "SET_TYPE": "dj",
+      "SORT": "4"
+    },
+    {
+      "EDITION_ID": "mutek-2024",
+      "ACT_LABEL": "Maher Daniel",
+      "SET_TYPE": "dj",
+      "SORT": "5"
+    },
+    {
+      "EDITION_ID": "mutek-2024",
+      "ACT_LABEL": "Margaret Dygas",
+      "SET_TYPE": "dj",
+      "SORT": "6"
+    },
+    {
+      "EDITION_ID": "mutek-2024",
+      "ACT_LABEL": "Aho Ssan",
+      "SET_TYPE": "dj",
+      "SORT": "7"
+    },
+    {
+      "EDITION_ID": "mutek-2024",
+      "ACT_LABEL": "Sevi Iko Dømochevsky",
+      "SET_TYPE": "dj",
+      "SORT": "8"
+    },
+    {
+      "EDITION_ID": "mutek-2024",
+      "ACT_LABEL": "Meuko! Meuko!",
+      "SET_TYPE": "dj",
+      "SORT": "9"
+    },
+    {
+      "EDITION_ID": "mutek-2024",
+      "ACT_LABEL": "NONEYE",
+      "SET_TYPE": "dj",
+      "SORT": "10"
+    },
+    {
+      "EDITION_ID": "mutek-2024",
+      "ACT_LABEL": "Hiroshi Watanabe",
+      "SET_TYPE": "dj",
+      "SORT": "11"
+    },
+    {
+      "EDITION_ID": "mutek-2024",
+      "ARTIST_ID": "sapphire-slows",
+      "SET_TYPE": "dj",
+      "SORT": "12"
+    },
+    {
+      "EDITION_ID": "mutek-2024",
+      "ACT_LABEL": "Myriam Boucher",
+      "SET_TYPE": "dj",
+      "SORT": "13"
+    },
+    {
+      "EDITION_ID": "mutek-2024",
+      "ARTIST_ID": "risa-taniguchi",
+      "ACT_LABEL": "Risa Taniguchi",
+      "SET_TYPE": "dj",
+      "SORT": "14"
+    },
+    {
+      "EDITION_ID": "mutek-2024",
+      "ACT_LABEL": "H2KGRAPHICS",
+      "SET_TYPE": "dj",
+      "SORT": "15"
+    },
+    {
+      "EDITION_ID": "mutek-2024",
+      "ACT_LABEL": "Yuko Araki",
+      "SET_TYPE": "dj",
+      "SORT": "16"
+    },
+    {
+      "EDITION_ID": "mutek-2024",
+      "ACT_LABEL": "Masayoshi Fujita",
+      "SET_TYPE": "dj",
+      "SORT": "17"
+    },
+    {
+      "EDITION_ID": "one-music-camp-2022",
+      "ACT_LABEL": "Afro Begue",
+      "SET_TYPE": "dj",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "one-music-camp-2022",
+      "ACT_LABEL": "Bellemaintz",
+      "SET_TYPE": "dj",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "one-music-camp-2022",
+      "ACT_LABEL": "DENIMS",
+      "SET_TYPE": "dj",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "one-music-camp-2022",
+      "ACT_LABEL": "Domico",
+      "SET_TYPE": "dj",
+      "SORT": "4"
+    },
+    {
+      "EDITION_ID": "one-music-camp-2022",
+      "ACT_LABEL": "Dos Monos",
+      "SET_TYPE": "dj",
+      "SORT": "5"
+    },
+    {
+      "EDITION_ID": "one-music-camp-2022",
+      "ACT_LABEL": "downt",
+      "SET_TYPE": "dj",
+      "SORT": "6"
+    },
+    {
+      "EDITION_ID": "one-music-camp-2022",
+      "ACT_LABEL": "downy",
+      "SET_TYPE": "dj",
+      "SORT": "7"
+    },
+    {
+      "EDITION_ID": "one-music-camp-2022",
+      "ACT_LABEL": "KiX Sound System",
+      "SET_TYPE": "dj",
+      "SORT": "8"
+    },
+    {
+      "EDITION_ID": "one-music-camp-2022",
+      "ACT_LABEL": "Roman Kakumei",
+      "SET_TYPE": "dj",
+      "SORT": "9"
+    },
+    {
+      "EDITION_ID": "one-music-camp-2022",
+      "ACT_LABEL": "SHU",
+      "SET_TYPE": "dj",
+      "SORT": "10"
+    },
+    {
+      "EDITION_ID": "one-music-camp-2022",
+      "ACT_LABEL": "Subway Daydream",
+      "SET_TYPE": "dj",
+      "SORT": "11"
+    },
+    {
+      "EDITION_ID": "one-music-camp-2022",
+      "ACT_LABEL": "Wednesday Campanella",
+      "SET_TYPE": "dj",
+      "SORT": "12"
+    },
+    {
+      "EDITION_ID": "one-music-camp-2022",
+      "ACT_LABEL": "Sunny Day Service",
+      "SET_TYPE": "dj",
+      "SORT": "13"
+    },
+    {
+      "EDITION_ID": "one-music-camp-2022",
+      "ACT_LABEL": "the band apart",
+      "SET_TYPE": "dj",
+      "SORT": "14"
+    },
+    {
+      "EDITION_ID": "one-music-camp-2022",
+      "ACT_LABEL": "WANG GUNG BAND",
+      "SET_TYPE": "dj",
+      "SORT": "15"
+    },
+    {
+      "EDITION_ID": "one-music-camp-2022",
+      "ACT_LABEL": "YONLAPA",
+      "SET_TYPE": "dj",
+      "SORT": "16"
+    },
+    {
+      "EDITION_ID": "one-music-camp-2022",
+      "ACT_LABEL": "bonobos",
+      "SET_TYPE": "dj",
+      "SORT": "17"
+    },
+    {
+      "EDITION_ID": "one-music-camp-2022",
+      "ACT_LABEL": "CHAI",
+      "SET_TYPE": "dj",
+      "SORT": "18"
+    },
+    {
+      "EDITION_ID": "one-music-camp-2022",
+      "ACT_LABEL": "Chameleon Lime Whoopiepie",
+      "SET_TYPE": "dj",
+      "SORT": "19"
+    },
+    {
+      "EDITION_ID": "one-music-camp-2022",
+      "ACT_LABEL": "DYGL",
+      "SET_TYPE": "dj",
+      "SORT": "20"
+    },
+    {
+      "EDITION_ID": "one-music-camp-2022",
+      "ACT_LABEL": "ego apartment",
+      "SET_TYPE": "dj",
+      "SORT": "21"
+    },
+    {
+      "EDITION_ID": "one-music-camp-2022",
+      "ACT_LABEL": "Sahanji Harada to Sori",
+      "SET_TYPE": "dj",
+      "SORT": "22"
+    },
+    {
+      "EDITION_ID": "one-music-camp-2022",
+      "ACT_LABEL": "Shuta Hasunuma & U-zhaan",
+      "SET_TYPE": "dj",
+      "SORT": "23"
+    },
+    {
+      "EDITION_ID": "one-music-camp-2022",
+      "ACT_LABEL": "Jam Fuzz Kid",
+      "SET_TYPE": "dj",
+      "SORT": "24"
+    },
+    {
+      "EDITION_ID": "one-music-camp-2022",
+      "ACT_LABEL": "jizue",
+      "SET_TYPE": "dj",
+      "SORT": "25"
+    },
+    {
+      "EDITION_ID": "one-music-camp-2022",
+      "ACT_LABEL": "Reitaro Kimyo",
+      "SET_TYPE": "dj",
+      "SORT": "26"
+    },
+    {
+      "EDITION_ID": "one-music-camp-2022",
+      "ACT_LABEL": "Raisan",
+      "SET_TYPE": "dj",
+      "SORT": "27"
+    },
+    {
+      "EDITION_ID": "one-music-camp-2022",
+      "ACT_LABEL": "SuiseiNoboAz",
+      "SET_TYPE": "dj",
+      "SORT": "28"
+    },
+    {
+      "EDITION_ID": "one-music-camp-2022",
+      "ACT_LABEL": "TENDOUJI",
+      "SET_TYPE": "dj",
+      "SORT": "29"
+    },
+    {
+      "EDITION_ID": "treks-2022",
+      "ACT_LABEL": "DJ MAMEZUKA",
+      "SET_TYPE": "dj",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "treks-2022",
+      "ACT_LABEL": "TOMOKI TAMURA",
+      "SET_TYPE": "dj",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "treks-2022",
+      "ACT_LABEL": "KAZUMA",
+      "SET_TYPE": "dj",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "treks-2022",
+      "ACT_LABEL": "Iris",
+      "SET_TYPE": "dj",
+      "SORT": "4"
+    },
+    {
+      "EDITION_ID": "treks-2022",
+      "ACT_LABEL": "DROBUNE",
+      "SET_TYPE": "dj",
+      "SORT": "5"
+    },
+    {
+      "EDITION_ID": "treks-2022",
+      "ACT_LABEL": "Crux aka Muuta",
+      "SET_TYPE": "dj",
+      "SORT": "6"
+    },
+    {
+      "EDITION_ID": "treks-2022",
+      "ACT_LABEL": "Tamtam",
+      "SET_TYPE": "dj",
+      "SORT": "7"
+    },
+    {
+      "EDITION_ID": "treks-2022",
+      "ACT_LABEL": "masato.m",
+      "SET_TYPE": "dj",
+      "SORT": "8"
+    },
+    {
+      "EDITION_ID": "treks-2022",
+      "ACT_LABEL": "dsk",
+      "SET_TYPE": "dj",
+      "SORT": "9"
+    },
+    {
+      "EDITION_ID": "treks-2022-2",
+      "ACT_LABEL": "KIHIRA NAOKI",
+      "SET_TYPE": "dj",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "treks-2022-2",
+      "ACT_LABEL": "DJ MAMEZUKA",
+      "SET_TYPE": "dj",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "treks-2022-2",
+      "ACT_LABEL": "KAZUMA",
+      "SET_TYPE": "dj",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "treks-2022-2",
+      "ARTIST_ID": "dj-hi-c",
+      "SET_TYPE": "dj",
+      "SORT": "4"
+    },
+    {
+      "EDITION_ID": "treks-2022-2",
+      "ACT_LABEL": "TOMY",
+      "SET_TYPE": "dj",
+      "SORT": "5"
+    },
+    {
+      "EDITION_ID": "treks-2022-2",
+      "ACT_LABEL": "Gizmo",
+      "SET_TYPE": "dj",
+      "SORT": "6"
+    },
+    {
+      "EDITION_ID": "treks-2022-2",
+      "ACT_LABEL": "Hammock",
+      "SET_TYPE": "dj",
+      "SORT": "7"
+    },
+    {
+      "EDITION_ID": "treks-2022-2",
+      "ACT_LABEL": "Crux aka Muuta",
+      "SET_TYPE": "dj",
+      "SORT": "8"
+    },
+    {
+      "EDITION_ID": "treks-2022-2",
+      "ACT_LABEL": "Tamtam",
+      "SET_TYPE": "dj",
+      "SORT": "9"
+    },
+    {
+      "EDITION_ID": "treks-2022-2",
+      "ACT_LABEL": "masato.m",
+      "SET_TYPE": "dj",
+      "SORT": "10"
+    },
+    {
+      "EDITION_ID": "treks-2022-2",
+      "ACT_LABEL": "dsk",
+      "SET_TYPE": "dj",
+      "SORT": "11"
+    },
+    {
+      "EDITION_ID": "treks-2023",
+      "ACT_LABEL": "KIHIRA NAOKI",
+      "SET_TYPE": "dj",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "treks-2023",
+      "ACT_LABEL": "DJ MAMEZUKA",
+      "SET_TYPE": "dj",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "treks-2023",
+      "ACT_LABEL": "TOMOKI TAMURA",
+      "SET_TYPE": "dj",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "treks-2023",
+      "ACT_LABEL": "KAZUMA",
+      "SET_TYPE": "dj",
+      "SORT": "4"
+    },
+    {
+      "EDITION_ID": "treks-2023",
+      "ACT_LABEL": "H.U.T.",
+      "SET_TYPE": "dj",
+      "SORT": "5"
+    },
+    {
+      "EDITION_ID": "treks-2023",
+      "ACT_LABEL": "KE-TA",
+      "SET_TYPE": "dj",
+      "SORT": "6"
+    },
+    {
+      "EDITION_ID": "treks-2023",
+      "ACT_LABEL": "STEW",
+      "SET_TYPE": "dj",
+      "SORT": "7"
+    },
+    {
+      "EDITION_ID": "treks-2023",
+      "ACT_LABEL": "DROBUNE",
+      "SET_TYPE": "dj",
+      "SORT": "8"
+    },
+    {
+      "EDITION_ID": "treks-2023",
+      "ACT_LABEL": "DJ TOMY",
+      "SET_TYPE": "dj",
+      "SORT": "9"
+    },
+    {
+      "EDITION_ID": "treks-2023",
+      "ACT_LABEL": "AQUILA a.k.a FLY",
+      "SET_TYPE": "dj",
+      "SORT": "10"
+    },
+    {
+      "EDITION_ID": "treks-2023",
+      "ACT_LABEL": "Yoshizo Kit",
+      "SET_TYPE": "dj",
+      "SORT": "11"
+    },
+    {
+      "EDITION_ID": "treks-2023",
+      "ACT_LABEL": "23Q",
+      "SET_TYPE": "dj",
+      "SORT": "12"
+    },
+    {
+      "EDITION_ID": "treks-2023",
+      "ACT_LABEL": "Hisayuki_Toyota",
+      "SET_TYPE": "dj",
+      "SORT": "13"
+    },
+    {
+      "EDITION_ID": "treks-2023",
+      "ACT_LABEL": "Leo Atzori",
+      "SET_TYPE": "dj",
+      "SORT": "14"
+    },
+    {
+      "EDITION_ID": "treks-2023",
+      "ACT_LABEL": "hammock",
+      "SET_TYPE": "dj",
+      "SORT": "15"
+    },
+    {
+      "EDITION_ID": "treks-2023",
+      "ACT_LABEL": "charu",
+      "SET_TYPE": "dj",
+      "SORT": "16"
+    },
+    {
+      "EDITION_ID": "treks-2023",
+      "ACT_LABEL": "Crux aka Muuta",
+      "SET_TYPE": "dj",
+      "SORT": "17"
+    },
+    {
+      "EDITION_ID": "treks-2023",
+      "ACT_LABEL": "DJ Tamtam",
+      "SET_TYPE": "dj",
+      "SORT": "18"
+    },
+    {
+      "EDITION_ID": "treks-2023",
+      "ACT_LABEL": "masato.m",
+      "SET_TYPE": "dj",
+      "SORT": "19"
+    },
+    {
+      "EDITION_ID": "treks-2023",
+      "ACT_LABEL": "dsk",
+      "SET_TYPE": "dj",
+      "SORT": "20"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2021",
+      "ARTIST_ID": "akiram-en",
+      "ACT_LABEL": "AKIRAM EN",
+      "SET_TYPE": "dj",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2021",
+      "ACT_LABEL": "Artman aka DJ K.U.D.O.",
+      "SET_TYPE": "dj",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2021",
+      "ACT_LABEL": "AYUMI",
+      "SET_TYPE": "dj",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2021",
+      "ARTIST_ID": "calpiss",
+      "SET_TYPE": "dj",
+      "SORT": "4"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2021",
+      "ACT_LABEL": "Cinn",
+      "SET_TYPE": "dj",
+      "SORT": "5"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2021",
+      "ACT_LABEL": "Dani Savant",
+      "SET_TYPE": "dj",
+      "SORT": "6"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2021",
+      "ACT_LABEL": "G.A.S",
+      "SET_TYPE": "dj",
+      "SORT": "7"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2021",
+      "ACT_LABEL": "Hairstylistics × Go Max Goda",
+      "SET_TYPE": "dj",
+      "SORT": "8"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2021",
+      "ACT_LABEL": "Igacorosass",
+      "SET_TYPE": "dj",
+      "SORT": "9"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2021",
+      "ACT_LABEL": "iYAMA",
+      "SET_TYPE": "dj",
+      "SORT": "10"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2021",
+      "ACT_LABEL": "Junya Yamamura",
+      "SET_TYPE": "dj",
+      "SORT": "11"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2021",
+      "ACT_LABEL": "Keita",
+      "SET_TYPE": "dj",
+      "SORT": "12"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2021",
+      "ACT_LABEL": "Kojiro",
+      "SET_TYPE": "dj",
+      "SORT": "13"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2021",
+      "ARTIST_ID": "kuniyuki",
+      "ACT_LABEL": "Kuniyuki",
+      "SET_TYPE": "dj",
+      "SORT": "14"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2021",
+      "ARTIST_ID": "dj-kuri",
+      "SET_TYPE": "dj",
+      "SORT": "15"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2021",
+      "ACT_LABEL": "Kurusu",
+      "SET_TYPE": "dj",
+      "SORT": "16"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2021",
+      "ACT_LABEL": "KYOKA",
+      "SET_TYPE": "dj",
+      "SORT": "17"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2021",
+      "ACT_LABEL": "Lotus 2021",
+      "SET_TYPE": "dj",
+      "SORT": "18"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2021",
+      "ACT_LABEL": "Mamazu",
+      "SET_TYPE": "dj",
+      "SORT": "19"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2021",
+      "ACT_LABEL": "Mari Sakurai",
+      "SET_TYPE": "dj",
+      "SORT": "20"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2021",
+      "ARTIST_ID": "occa",
+      "SET_TYPE": "dj",
+      "SORT": "21"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2021",
+      "ACT_LABEL": "RAW",
+      "SET_TYPE": "dj",
+      "SORT": "22"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2021",
+      "ACT_LABEL": "Sancho Meiso Chaya",
+      "SET_TYPE": "dj",
+      "SORT": "23"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2021",
+      "ARTIST_ID": "shhhhh",
+      "ACT_LABEL": "Shhhhh",
+      "SET_TYPE": "dj",
+      "SORT": "24"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2021",
+      "ARTIST_ID": "dj-sodeyama",
+      "ACT_LABEL": "DJ Sodeyama",
+      "SET_TYPE": "dj",
+      "SORT": "25"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2021",
+      "ACT_LABEL": "SuperUser",
+      "SET_TYPE": "dj",
+      "SORT": "26"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2021",
+      "ACT_LABEL": "TAKAAKI ITOH",
+      "SET_TYPE": "dj",
+      "SORT": "27"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2021",
+      "ARTIST_ID": "tsutomu",
+      "ACT_LABEL": "Tsutomu",
+      "SET_TYPE": "dj",
+      "SORT": "28"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2021",
+      "ARTIST_ID": "dj-yazi",
+      "ACT_LABEL": "DJ Yazi",
+      "SET_TYPE": "dj",
+      "SORT": "29"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2021",
+      "ACT_LABEL": "Yoshitaka Shirakura",
+      "SET_TYPE": "dj",
+      "SORT": "30"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2021",
+      "ACT_LABEL": "YPY",
+      "SET_TYPE": "dj",
+      "SORT": "31"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2021",
+      "ARTIST_ID": "yukimasa",
+      "SET_TYPE": "dj",
+      "SORT": "32"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2021",
+      "ACT_LABEL": "Yukaremix",
+      "SET_TYPE": "dj",
+      "SORT": "33"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2021",
+      "ACT_LABEL": "AMG SAIMURA",
+      "SET_TYPE": "dj",
+      "SORT": "34"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2021",
+      "ACT_LABEL": "aTs",
+      "SET_TYPE": "dj",
+      "SORT": "35"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2021",
+      "ACT_LABEL": "Beatsex",
+      "SET_TYPE": "dj",
+      "SORT": "36"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2021",
+      "ACT_LABEL": "Bucket Drummer Masa",
+      "SET_TYPE": "dj",
+      "SORT": "37"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2021",
+      "ACT_LABEL": "Disk Junky",
+      "SET_TYPE": "dj",
+      "SORT": "38"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2021",
+      "ACT_LABEL": "DJ G.",
+      "SET_TYPE": "dj",
+      "SORT": "39"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2021",
+      "ACT_LABEL": "Do Shock Booze",
+      "SET_TYPE": "dj",
+      "SORT": "40"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2021",
+      "ACT_LABEL": "Drunken Kong",
+      "SET_TYPE": "dj",
+      "SORT": "41"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2021",
+      "ACT_LABEL": "Eikiller",
+      "SET_TYPE": "dj",
+      "SORT": "42"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2021",
+      "ACT_LABEL": "Eki-Oneir-0",
+      "SET_TYPE": "dj",
+      "SORT": "43"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2021",
+      "ACT_LABEL": "Emiri",
+      "SET_TYPE": "dj",
+      "SORT": "44"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2021",
+      "ACT_LABEL": "Erimiya",
+      "SET_TYPE": "dj",
+      "SORT": "45"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2021",
+      "ACT_LABEL": "EXPE",
+      "SET_TYPE": "dj",
+      "SORT": "46"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2021",
+      "ACT_LABEL": "HENTAICAMERAMAN & YOU THE ROCK★",
+      "SET_TYPE": "dj",
+      "SORT": "47"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2021",
+      "ACT_LABEL": "Hisa",
+      "SET_TYPE": "dj",
+      "SORT": "48"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2021",
+      "ACT_LABEL": "HOBOBRAZIL",
+      "SET_TYPE": "dj",
+      "SORT": "49"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2021",
+      "ACT_LABEL": "KAZU-P",
+      "SET_TYPE": "dj",
+      "SORT": "50"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2021",
+      "ACT_LABEL": "Lonparis",
+      "SET_TYPE": "dj",
+      "SORT": "51"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2021",
+      "ACT_LABEL": "MIYABI",
+      "SET_TYPE": "dj",
+      "SORT": "52"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2021",
+      "ACT_LABEL": "Moo-tala's",
+      "SET_TYPE": "dj",
+      "SORT": "53"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2021",
+      "ACT_LABEL": "Morrieo",
+      "SET_TYPE": "dj",
+      "SORT": "54"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2021",
+      "ACT_LABEL": "miffrino & re os - REO MATSUMOTO",
+      "SET_TYPE": "dj",
+      "SORT": "55"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2021",
+      "ARTIST_ID": "reek",
+      "ACT_LABEL": "Ree.K",
+      "SET_TYPE": "dj",
+      "SORT": "56"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2021",
+      "ACT_LABEL": "Ryooky",
+      "SET_TYPE": "dj",
+      "SORT": "57"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2021",
+      "ACT_LABEL": "Ryu-Guu",
+      "SET_TYPE": "dj",
+      "SORT": "58"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2021",
+      "ACT_LABEL": "Slum",
+      "SET_TYPE": "dj",
+      "SORT": "59"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2021",
+      "ARTIST_ID": "taichi-kawahira",
+      "ACT_LABEL": "Taichi Kawahira",
+      "SET_TYPE": "dj",
+      "SORT": "60"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2021",
+      "ACT_LABEL": "Tarzan",
+      "SET_TYPE": "dj",
+      "SORT": "61"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2021",
+      "ACT_LABEL": "TEA YOUNG DAY",
+      "SET_TYPE": "dj",
+      "SORT": "62"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2021",
+      "ACT_LABEL": "Toshiki",
+      "SET_TYPE": "dj",
+      "SORT": "63"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2021",
+      "ACT_LABEL": "Tsuyoshi Suzuki",
+      "SET_TYPE": "dj",
+      "SORT": "64"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2021",
+      "ACT_LABEL": "Xipe Totecs",
+      "SET_TYPE": "dj",
+      "SORT": "65"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2021",
+      "ACT_LABEL": "Yuji Ledesma",
+      "SET_TYPE": "dj",
+      "SORT": "66"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2021",
+      "ACT_LABEL": "Yuya",
+      "SET_TYPE": "dj",
+      "SORT": "67"
+    },
+    {
+      "EDITION_ID": "re-birth-festival-2021",
+      "ACT_LABEL": "ZEN○",
+      "SET_TYPE": "dj",
+      "SORT": "68"
+    },
+    {
+      "EDITION_ID": "grow-the-culture-open-air-2024",
+      "ACT_LABEL": "7e",
+      "SET_TYPE": "dj",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "grow-the-culture-open-air-2024",
+      "ACT_LABEL": "Amaretto",
+      "SET_TYPE": "dj",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "grow-the-culture-open-air-2024",
+      "ACT_LABEL": "ankokushinwa",
+      "SET_TYPE": "dj",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "grow-the-culture-open-air-2024",
+      "ACT_LABEL": "Denham Audio",
+      "SET_TYPE": "dj",
+      "SORT": "4"
+    },
+    {
+      "EDITION_ID": "grow-the-culture-open-air-2024",
+      "ACT_LABEL": "Dx",
+      "SET_TYPE": "dj",
+      "SORT": "5"
+    },
+    {
+      "EDITION_ID": "grow-the-culture-open-air-2024",
+      "ACT_LABEL": "Follow The Shadows",
+      "SET_TYPE": "dj",
+      "SORT": "6"
+    },
+    {
+      "EDITION_ID": "grow-the-culture-open-air-2024",
+      "ACT_LABEL": "Frankie $",
+      "SET_TYPE": "dj",
+      "SORT": "7"
+    },
+    {
+      "EDITION_ID": "grow-the-culture-open-air-2024",
+      "ACT_LABEL": "Jacotanu",
+      "SET_TYPE": "dj",
+      "SORT": "8"
+    },
+    {
+      "EDITION_ID": "grow-the-culture-open-air-2024",
+      "ACT_LABEL": "Lil Mofo",
+      "SET_TYPE": "dj",
+      "SORT": "9"
+    },
+    {
+      "EDITION_ID": "grow-the-culture-open-air-2024",
+      "ACT_LABEL": "maidable",
+      "SET_TYPE": "dj",
+      "SORT": "10"
+    },
+    {
+      "EDITION_ID": "grow-the-culture-open-air-2024",
+      "ACT_LABEL": "Mani Festo",
+      "SET_TYPE": "dj",
+      "SORT": "11"
+    },
+    {
+      "EDITION_ID": "grow-the-culture-open-air-2024",
+      "ARTIST_ID": "mars89",
+      "ACT_LABEL": "Mars89",
+      "SET_TYPE": "dj",
+      "SORT": "12"
+    },
+    {
+      "EDITION_ID": "grow-the-culture-open-air-2024",
+      "ACT_LABEL": "Hisaki",
+      "SET_TYPE": "dj",
+      "SORT": "13"
+    },
+    {
+      "EDITION_ID": "grow-the-culture-open-air-2024",
+      "ACT_LABEL": "nø¡R",
+      "SET_TYPE": "dj",
+      "SORT": "14"
+    },
+    {
+      "EDITION_ID": "grow-the-culture-open-air-2024",
+      "ACT_LABEL": "T5UMUT5UMU",
+      "SET_TYPE": "dj",
+      "SORT": "15"
+    },
+    {
+      "EDITION_ID": "grow-the-culture-open-air-2024",
+      "ACT_LABEL": "Velocity",
+      "SET_TYPE": "dj",
+      "SORT": "16"
+    },
+    {
+      "EDITION_ID": "grow-the-culture-open-air-2024",
+      "ACT_LABEL": "Wada Yosuke",
+      "SET_TYPE": "dj",
+      "SORT": "17"
     }
   ]
 }
