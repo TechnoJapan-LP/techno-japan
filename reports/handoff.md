@@ -20058,3 +20058,52 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 - 本エントリの push で preflight「EN画面の可視日本語」が失敗（artists/rrose・so の EN ページに「…Shibuya Hikarie Hall ほか」）。原因は EDITIONS `mutek-2019` の LOCATION（英語用の列）に「ほか」が入っていたこと（同日 20:27 頃追加の MUTEK 過去回データ。CMS の変更とは無関係）。
 - ユーザー許可（「直して良い」）を得て、Google Sheets で EDITIONS!F324 の1マスだけを「LINE CUBE SHIBUYA / Shibuya Stream Hall / Shibuya Hikarie Hall and more」に変更（前後の行・他列は不変を読み直しで確認、LOCATION_JA は「ほか」のまま）。Publish pipeline 成功、`LP/en/artists/rrose.html` で「ほか」0件・「and more」1件。
 - 未確認の類似パターン: 他の EDITIONS の LOCATION に日本語が混ざっていないかの全件点検は未実施（今回の検査で検出されたのは1件のみ）。
+
+## 2026-12-17 Claude（設計・検証）＋ Codex（実装）: フェス詳細に TIMETABLE / PROGRAMS 表示を追加
+
+### 実施
+- 指示書 `codex-festival-programs.md`（見本 PDF「複数プログラム型フェスの表示案」）を実装。Codex に7回に分けて実装させ、Claude が毎回レビューと実ブラウザ確認を行った。
+- データ: 新シート `PROGRAMS`（22列）、`LINEUPS.PROGRAM_ID`、`EDITIONS.PROGRAM_LAYOUT`（空=自動 / timetable / programs / journey / off）。
+  `fetch-data.mjs` が `LP/data/programs.json` を出力。`GIDS.PROGRAMS` は**空のまま**（タブ作成後に gid を入れる。空の間は取得せず警告のみ）。
+  PROGRAM_ID 重複はエラー、参照切れは警告。値が空のときは editions/lineups.json にキーを出さない（既存出力は不変）。
+- 表示: 共有レンダラー `LP/festival-programs.js`（UMD。ビルドと CMS プレビューの両方が使う）＋ `LP/festival-programs.css`。
+  新しい表示のあるページだけがこの2ファイルを読む。`detail.css` / `detail.js` / `festival-map.js` は**変更していない**（他ページを1文字も変えないため）。
+  A=日程×空間グリッド（期間もの・日程未定は帯、HIGHLIGHT 赤枠、900px 以下は日ごとのカード）、B=Lineup をプログラム／ステージ単位にまとめて絞り込み、
+  C=journey（場所カード＋複数ピンと点線の地図。ResizeObserver で表示されてから初期化）。Facts に Programs/Stages のマス（7列）、
+  JSON-LD は現在の開催回の subEvent の中に programs。アーティストの出演履歴にプログラム名。
+- CMS: 開催回に「表示タイプ」、プログラム欄（追加・並べ替え・削除・PROGRAM_ID 自動提案／保存済みは変更不可）、
+  出演者ごとの詳細表（PROGRAM / STAGE / DAY / START / END）、プレビュー反映、保存前検査（ID 重複・形式・削除済みプログラム参照）。
+  PROGRAMS の保存は LINEUPS と同じ「上書き＋余り行は全列空白化＋シート全体の末尾＋1へ追記」（delete_row 不使用）。
+  Publish / 公開待ち / 書き出しは PROGRAMS を**任意取得**（シートが無くても止まらず、その間 data.js は今と同一）。cms.js v285、cms.css v85（並行セッションの v84 の後）。
+- 検査: `scripts/check_festival_programs.mjs`（判定規則・全プログラム描画・JA/EN・スマホ構造など）、`scripts/check_cms_programs.mjs`（送信内容）を preflight に追加。
+
+### コミット
+- このエントリを含むコミット（feat: フェス詳細の TIMETABLE / PROGRAMS 表示）。
+
+### 検証
+- 試しのデータ（MUTEK 2026=programs 9件、Wonderfruit Kyoto 2026=journey 4か所、RDC 2027=STAGE と DAY のみ）を入れた**複製サイト**を
+  `TJ_LP_DIR` でビルドし、headless Chrome で確認（本番の LP は不変を確認）。
+  PC 1280px / スマホ 390px（CDP エミュレーション）、JA / EN、`#programs` `#lineup` `#timetable` を開いて撮影・目視。
+  journey 地図は `data-map-status=ready`、ピン3・点線あり。日付は `11.20 FRI` 形式、日の列は昇順。
+- CMS: cms.js の GAS を模擬して実ブラウザで操作（入力→プレビュー→保存の送信内容を記録）。
+  新規出演者の PROGRAM/START が保存されること、表で消した値が空で送られること、新規プログラムが 22 列で末尾+1（行100）に書かれること、
+  削除済みプログラム参照で1本も送らず止まること、PROGRAMS シート不在で Publish が止まらないことを確認。
+- 本番データでのビルド: festivals / artists のページ差分 0 件（今の開催回で STAGE/START/PROGRAMS を持つフェスは無い）。
+- `bash scripts/preflight.sh`（省略なし）: 129件中127件成功。失敗2件＝cms.css の ?v 上げ忘れ（修正済み。rebase 後は v85、check_asset_versions 成功）と
+  `check_venue_maps` の時間切れ（負荷によるもの。単独実行で22秒・全項目成功）。push 時の pre-push で再度全件を通す。
+
+### 変更したパターン
+- 新規ファイル: `LP/festival-programs.{js,css}`、`scripts/check_festival_programs.mjs`、`scripts/check_cms_programs.mjs`、`scripts/fixtures/festival-programs/`。
+- 変更: `scripts/fetch-data.mjs`、`scripts/build-detail-pages.mjs`（`TJ_LP_DIR` / `TJ_SKIP_IMAGE_DIMENSIONS` の切替を追加。既定は不変）、
+  `scripts/check_festival_lineup_render.mjs`（新しい Lineup パネルの数え方を追加。既存の数え方は不変）、`LP/cms.{js,html,css}`、`docs/DATA_SCHEMA.md`、`scripts/preflight.sh`。
+
+### 未確認の類似パターン
+- **実機未確認**: 本番 CMS（ログイン後）での入力→保存→再表示、Publish pipeline の実行、PROGRAMS タブを作った後の fetch（gid 未設定）。
+- iPhone 実機（Safari）での表示は未確認（headless のスマホ模擬のみ）。
+- CMS プレビューの Facts の数字（Lineup / Programs / Editions）は「—」表示。Lineup / Editions は変更前から同じ挙動（プレビューでは計算しない）。
+
+### 次の担当への注意・判断待ち
+- **順番を守ること**: 新しい CMS を公開 → ユーザーが Cmd+Shift+R → その後で PROGRAMS タブ作成・`LINEUPS.PROGRAM_ID`・`EDITIONS.PROGRAM_LAYOUT` を**右端に**追加。
+  先に列を足すと、古い CMS の保存で列が空になる。
+- タブ作成後、「ウェブに公開」に含まれるか確認し、`GIDS.PROGRAMS` に gid を入れて `gh workflow run "Publish pipeline"`。
+- 実データ（MUTEK・Wonderfruit の PROGRAMS 行）は別途 Claude 側で用意する（指示書の「やらないこと」）。

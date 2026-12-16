@@ -22,6 +22,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
+import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { imageSizeAttrs } from './lib/image-size.mjs';
 import { addHeadingPhraseBreaks, clauseBreaks } from './lib/phrase-breaks.mjs';
@@ -36,9 +37,19 @@ import { normalizeArticleHeadingLevels } from './lib/article-heading-levels.mjs'
 import { buildNow, isArticleLive, parsePublishAt } from './article-visibility.mjs';
 import { pickFlyer as selectFlyer } from './pick-flyer.mjs';
 import { normalizeLineupMarkersInData } from './lineup-label-resolution.mjs';
+const require = createRequire(import.meta.url);
+let FestivalPrograms;
+try { FestivalPrograms = require('../LP/festival-programs.js'); } catch { FestivalPrograms = null; }
+if (!FestivalPrograms || !FestivalPrograms.resolveLayout) {
+  const moduleShim = { exports: {} };
+  vm.runInNewContext(fs.readFileSync(fileURLToPath(new URL('../LP/festival-programs.js', import.meta.url)), 'utf8'), { module: moduleShim, exports: moduleShim.exports, globalThis: {} });
+  FestivalPrograms = moduleShim.exports;
+}
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const LP_DIR = path.join(__dirname, '..', 'LP');
+const LP_DIR = process.env.TJ_LP_DIR
+  ? path.resolve(process.env.TJ_LP_DIR)
+  : path.join(__dirname, '..', 'LP');
 const DATA_PATH = path.join(LP_DIR, 'data.js');
 
 /* ==============================================================
@@ -93,8 +104,11 @@ const MAGAZINE_JS_VERSION = 8;   // 2026-10-28 preferred source link in newslett
 const FAVORITES_JS_VERSION = 5;
 const MAP_TILES_JS_VERSION = 2;
 const FESTIVAL_MAP_JS_VERSION = 2;
+const FESTIVAL_PROGRAMS_CSS_VERSION = 1;
+const FESTIVAL_PROGRAMS_JS_VERSION = 1;
 const EDITIONS_PATH = path.join(LP_DIR, 'data', 'editions.json');
 const LINEUPS_PATH = path.join(LP_DIR, 'data', 'lineups.json');
+const PROGRAMS_PATH = path.join(LP_DIR, 'data', 'programs.json');
 const ARTISTS_PATH = path.join(LP_DIR, 'data', 'artists.json');
 const AUTHORS_PATH = path.join(LP_DIR, 'data', 'authors.json');
 const IMAGE_DIMENSIONS_PATH = path.join(LP_DIR, 'image-dimensions.json');
@@ -455,6 +469,7 @@ let IMAGE_DIMENSIONS = {};
 function dimensionAttrs(source) {
   const key = String(source || '').split(/[?#]/)[0].replace(/^\/+/, '');
   const size = IMAGE_DIMENSIONS[String(source || '').split(/[?#]/)[0]] || IMAGE_DIMENSIONS[key];
+  if (process.env.TJ_SKIP_IMAGE_DIMENSIONS) return size ? `width="${size[0]}" height="${size[1]}"` : '';
   return size ? `width="${size[0]}" height="${size[1]}"` : imageSizeAttrs(LP_DIR, source);
 }
 /* CMS の Image Position を style に落とす。
@@ -1307,7 +1322,7 @@ const STATIC_GA = `<!-- Google Analytics 4 -->
 
 
 
-function page({ title, desc, canonical, image, ogType = 'article', jsonLd, body, lang = 'ja', altHref = null, currentKey = '', extraScripts = '', backgroundLayer = false, robots = 'max-image-preview:large' }) {
+function page({ title, desc, canonical, image, ogType = 'article', jsonLd, body, lang = 'ja', altHref = null, currentKey = '', extraScripts = '', extraStyles = '', backgroundLayer = false, robots = 'max-image-preview:large' }) {
   /* 検索結果に出る長さは言語で違う。日本語は全角のため PC で約120字、
      英語は約155字で切られる。160 固定だと日本語の135ページが途中で切れていた
      （2026-09-15 実測: JA 275件中120字超が135件）。 */
@@ -1360,7 +1375,7 @@ ${ogImageDimensions}
 
 ${FONT_HEAD}
 <link rel="stylesheet" href="/common.css?v=${COMMON_CSS_VERSION}">
-<link rel="stylesheet" href="/detail.css?v=${DETAIL_CSS_VERSION}">
+<link rel="stylesheet" href="/detail.css?v=${DETAIL_CSS_VERSION}">${extraStyles ? '\n' + extraStyles : ''}
 <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
 </head>
 <body>
@@ -2703,7 +2718,7 @@ function storyEditionDateText(edition) {
   return sy === ey ? `${sy}.${sm}.${sd} – ${em}.${ed}` : `${sy}.${sm}.${sd} – ${ey}.${em}.${ed}`;
 }
 
-function festivalPageV2Body({ f, editions, lineupsByEdition, artistsById, allArtistsById, lang, name, canonical, summary, faqItems, relatedHtml, relatedArticles, lineupEdition, ended, endedNotice, allFestivals, editionsByFestival, modified }) {
+function festivalPageV2Body({ f, editions, lineupsByEdition, programs = [], artistsById, allArtistsById, lang, name, canonical, summary, faqItems, relatedHtml, relatedArticles, lineupEdition, ended, endedNotice, allFestivals, editionsByFestival, modified, programResolution: resolvedProgramLayout = null }) {
   const prefix = lang === 'en' ? '/en' : '';
   const hubHref = `${prefix}/festivals.html`;
   const currentEdition = lineupEdition || editions[0];
@@ -2743,6 +2758,19 @@ function festivalPageV2Body({ f, editions, lineupsByEdition, artistsById, allArt
     ? `<a class="btn2 festival-social-link" href="${esc(safeUrl(f.instagram))}" target="_blank" rel="noopener" aria-label="Instagram">Instagram</a>`
     : '';
   const lineupRows = currentEdition ? (lineupsByEdition.get(currentEdition.EDITION_ID) || []) : [];
+  const programResolution = resolvedProgramLayout || (currentEdition ? FestivalPrograms.resolveLayout({ edition: currentEdition, programs, lineups: lineupRows }) : { layout: null, warnings: [] });
+  const programLayout = programResolution.layout;
+  programResolution.warnings.forEach((warning) => console.warn(`⚠️ ${name}: ${warning}`));
+  const programModel = programLayout ? FestivalPrograms.buildModel({ layout: programLayout, edition: currentEdition, programs, lineups: lineupRows, lang }) : null;
+  const programHelpers = {
+    esc,
+    lang,
+    slotHtml: (row) => lineupSlotHtml(row, artistsById, allArtistsById, lang),
+    gridSlotHtml: (row) => lineupSlotHtml(row, artistsById, allArtistsById, lang).replace(/ data-lineup-slot(?![\w-])/g, ''),
+    thumbHtml: (row) => lineupArtistImageHtml(row, artistsById, allArtistsById),
+    artistHref: (id) => `${lang === 'en' ? '/en' : ''}/artists/${encodeURIComponent(id)}.html`,
+    t: (key) => key,
+  };
   const lineupCount = lineupRows.length;
   const firstYear = editions.map((edition) => editionKeyParts(editionIdentifier(edition)).year).filter(Boolean).sort((a, b) => a - b)[0] || '';
   const flyerPick = pickFlyer(f, currentEdition, editions);
@@ -2775,12 +2803,19 @@ function festivalPageV2Body({ f, editions, lineupsByEdition, artistsById, allArt
   const statusLabel = ended ? 'ARCHIVE' : 'UPCOMING';
   const statusClass = ended ? '' : 'red';
   const typeLabel = f.type === 'rave' ? 'RAVE' : 'FESTIVAL';
-  const festivalFactsHtml = `<section class="festival-facts facts" aria-label="Festival facts">
+  const programFact = programModel ? FestivalPrograms.renderFactCell(programModel, programHelpers) : '';
+  const journeyPlaces = programModel && programLayout === 'journey' ? [...new Set(programModel.programs.map(p => String(p.PLACE || '').trim()).filter(Boolean))] : [];
+  const journeyLocation = journeyPlaces.length
+    ? (lang === 'en'
+      ? `${placeEn(currentEdition?.PREF || f.city)} (${journeyPlaces.length} places)`
+      : `${placeJa(currentEdition?.PREF || f.city)}（${journeyPlaces.length}か所）`)
+    : '';
+  const festivalFactsHtml = `<section class="festival-facts facts${programFact ? ' has-program-fact' : ''}" aria-label="Festival facts">
         <div class="fact"><span class="mono">Date</span><span class="disp fact-big fact-date">${esc(shortDate)}</span><span class="mono">${esc(String(currentEdition?.DATE_START || '').slice(0, 4))}</span></div>
-        <div class="fact"><span class="mono">Location</span><b>${locationName ? clauseBreaks(locationName) : '—'}</b>${mapUrl ? `<a class="mono red" href="${esc(safeUrl(mapUrl))}" target="_blank" rel="noopener">Map ↗</a>` : ''}</div>
+        <div class="fact"><span class="mono">Location</span><b>${programLayout === 'journey' && journeyLocation ? esc(journeyLocation) : (locationName ? clauseBreaks(locationName) : '—')}</b>${mapUrl ? `<a class="mono red" href="${esc(safeUrl(mapUrl))}" target="_blank" rel="noopener">Map ↗</a>` : ''}</div>
         <div class="fact"><span class="mono">Prefecture</span><b>${esc(locationRegion || '—')}</b><span class="mono">Japan</span></div>
         <div class="fact"><span class="mono">Genre</span><b>${esc(genres.join(' / ') || '—')}</b></div>
-        <div class="fact"><span class="mono">Lineup</span><span class="disp fact-big">${lineupCount}</span><span class="mono">artists</span></div>
+        <div class="fact"><span class="mono">Lineup</span><span class="disp fact-big">${lineupCount}</span><span class="mono">artists</span></div>${programFact ? `\n        ${programFact}` : ''}
         <div class="fact"><span class="mono">Editions</span><span class="disp fact-big">${editions.length}</span><span class="mono">since ${esc(String(firstYear || '—'))}</span></div>
       </section>`;
   const festivalSpecRows = [
@@ -2806,10 +2841,18 @@ function festivalPageV2Body({ f, editions, lineupsByEdition, artistsById, allArt
       <script src="/map-tiles.js?v=${MAP_TILES_JS_VERSION}" defer></script>
       <script src="/festival-map.js?v=${FESTIVAL_MAP_JS_VERSION}" defer></script>`
     : '';
-  const currentLineupPanel = `<section class="festival-tab-panel festival-program-section" id="lineup" data-festival-panel="lineup" role="tabpanel" aria-labelledby="festival-tab-lineup">
-      <div class="festival-panel-heading"><h2 class="disp">Lineup</h2><span class="mono">${esc(editionLabel(editionIdentifier(currentEdition)) || '')}</span></div>
-      ${lineupGroups || `<p class="festival-empty mono">${lang === 'en' ? 'Lineup information is not available.' : '出演者情報はありません。'}</p>`}
+  const lineupHeadingMeta = programModel
+    ? `${esc(editionLabel(editionIdentifier(currentEdition)) || '')} · ${programModel.lineups.length} ACTS · ${programLayout === 'timetable' ? `${new Set(programModel.groups.map((group) => group.stage).filter(Boolean)).size} STAGES` : `${programModel.programs.filter((program) => String(program.TYPE || '').toLowerCase() === 'show').length} SHOWS`}`
+    : esc(editionLabel(editionIdentifier(currentEdition)) || '');
+  const lineupEditionAttr = programModel ? ` data-edition-id="${esc(currentEdition?.EDITION_ID || '')}"` : '';
+  const currentLineupPanel = `<section class="festival-tab-panel festival-program-section" id="lineup"${lineupEditionAttr} data-festival-panel="lineup" role="tabpanel" aria-labelledby="festival-tab-lineup">
+      <div class="festival-panel-heading"><h2 class="disp">Lineup</h2><span class="mono">${lineupHeadingMeta}</span></div>
+      ${programModel ? FestivalPrograms.renderLineupGroups(programModel, programHelpers) : (lineupGroups || `<p class="festival-empty mono">${lang === 'en' ? 'Lineup information is not available.' : '出演者情報はありません。'}</p>`)}
     </section>`;
+  const programHeadingMeta = programLayout === 'journey'
+    ? `${esc(FestivalPrograms.formatDateRange({ DATE: currentEdition?.DATE_START, DATE_END: currentEdition?.DATE_END }) || '')} · ${esc(lang === 'en' ? placeEn(currentEdition?.PREF || f.city) : placeJa(currentEdition?.PREF || f.city))} · ${journeyPlaces.length} PLACES`
+    : `${lang === 'en' ? 'Days' : '日程'} × ${programLayout === 'timetable' ? (lang === 'en' ? 'stages' : 'ステージ') : (lang === 'en' ? 'spaces' : '空間')} · ${esc(editionLabel(editionIdentifier(currentEdition)) || '')}`;
+  const programPanel = programModel ? `<section class="festival-tab-panel festival-program-section" id="${programLayout === 'timetable' ? 'timetable' : 'programs'}" data-festival-panel="${programLayout === 'timetable' ? 'timetable' : 'programs'}" role="tabpanel" aria-labelledby="festival-tab-${programLayout === 'timetable' ? 'timetable' : 'programs'}"><div class="festival-panel-heading"><h2 class="disp">${programLayout === 'timetable' ? 'Timetable' : 'Programs'}</h2><span class="mono">${programHeadingMeta}</span></div>${FestivalPrograms.renderProgramsPanel(programModel, programHelpers)}</section>` : '';
   const editionsPanel = `<section class="festival-tab-panel festival-editions-v2" id="editions" data-festival-panel="editions" role="tabpanel" aria-labelledby="festival-tab-editions">
       <div class="festival-panel-heading"><h2 class="disp">Editions</h2><span class="mono">${editions.length} ${lang === 'en' ? 'indexed' : '開催回'}</span></div>
       <div class="festival-edition-rows">${editions.map((edition) => {
@@ -2842,7 +2885,7 @@ function festivalPageV2Body({ f, editions, lineupsByEdition, artistsById, allArt
       <div class="festival-actions"><div class="festival-action-buttons">${actionButtons}</div>${relatedArticles.length ? `<span class="mono festival-shared">Shared by ${relatedArticles.length} ${relatedArticles.length === 1 ? 'story' : 'stories'} on Techno Japan</span>` : ''}</div>
 
       <nav class="tabs festival-tabs" role="tablist" aria-label="Festival details">
-        <button class="tab is-active" id="festival-tab-overview" type="button" role="tab" data-festival-tab="overview" aria-controls="overview" aria-selected="true" tabindex="0">Overview</button>
+        <button class="tab is-active" id="festival-tab-overview" type="button" role="tab" data-festival-tab="overview" aria-controls="overview" aria-selected="true" tabindex="0">Overview</button>${programModel ? `\n        <button class="tab" id="festival-tab-${programLayout === 'timetable' ? 'timetable' : 'programs'}" type="button" role="tab" data-festival-tab="${programLayout === 'timetable' ? 'timetable' : 'programs'}" aria-controls="${programLayout === 'timetable' ? 'timetable' : 'programs'}" aria-selected="false" tabindex="-1">${programLayout === 'timetable' ? 'Timetable' : 'Programs'}</button>` : ''}
         <button class="tab" id="festival-tab-lineup" type="button" role="tab" data-festival-tab="lineup" aria-controls="lineup" aria-selected="false" tabindex="-1">Lineup</button>
         <button class="tab" id="festival-tab-editions" type="button" role="tab" data-festival-tab="editions" aria-controls="editions" aria-selected="false" tabindex="-1">Editions</button>
         ${relatedHtml ? '<button class="tab" id="festival-tab-stories" type="button" role="tab" data-festival-tab="stories" aria-controls="stories" aria-selected="false" tabindex="-1">Stories</button>' : ''}
@@ -2854,7 +2897,7 @@ function festivalPageV2Body({ f, editions, lineupsByEdition, artistsById, allArt
           <aside class="festival-access"><div class="festival-panel-heading"><h2 class="mono red">Access</h2></div>${locationMapHtml}<span class="mono">${esc(location || '—')}</span>${featureStoryHtml}</aside>
         </div>
         ${faqDetailsHtml || ''}
-      </section>
+      </section>${programPanel ? `\n      ${programPanel}` : ''}
       ${currentLineupPanel}
       ${editionsPanel}
       ${storiesPanel}
@@ -2870,7 +2913,11 @@ function festivalPageV2Body({ f, editions, lineupsByEdition, artistsById, allArt
 </article>`;
 }
 
-function festivalPage(f, festivalEditions, lineupsByEdition, artistsById, allArtistsById, articles, allFestivals = [], editionsByFestival = new Map(), lang = 'ja') {
+function programResolutionForEdition(programs, edition, lineupsByEdition) {
+  return FestivalPrograms.resolveLayout({ edition, programs, lineups: lineupsByEdition.get(edition?.EDITION_ID) || [] }).layout;
+}
+
+function festivalPage(f, festivalEditions, lineupsByEdition, artistsById, allArtistsById, articles, allFestivals = [], editionsByFestival = new Map(), lang = 'ja', programs = []) {
   const prefix = lang === 'en' ? '/en' : '';
   const altHref = (lang === 'ja' ? '/en' : '') + `/festivals/${f.id}.html`;
   const name = lang === 'en' ? (f.name_en || f.name) : f.name;
@@ -3023,7 +3070,21 @@ function festivalPage(f, festivalEditions, lineupsByEdition, artistsById, allArt
   const parentTicketUrl = [currentEdition?.TICKETURL, f.ticketUrl, f.ticket_url, f.tickets]
     .map((value) => String(value || '').trim()).find(Boolean) || '';
   const parentOfficialUrl = safeUrl(f.url);
+  const currentProgramResolution = currentEdition
+    ? FestivalPrograms.resolveLayout({
+      edition: currentEdition,
+      programs,
+      lineups: lineupsByEdition.get(currentEdition.EDITION_ID) || [],
+    })
+    : { layout: null, warnings: [] };
+  const programLayoutForPage = currentProgramResolution.layout;
 
+  const programByEdition = new Map();
+  programs.filter((p) => String(p.EDITION_ID || '') === String(currentEdition?.EDITION_ID || '')).forEach((p) => {
+    const list = programByEdition.get(currentEdition.EDITION_ID) || [];
+    list.push({ '@type': 'Event', name: lang === 'en' ? (p.NAME || '') : (p.NAME_JA || p.NAME || ''), ...(ISO_DATE.test(String(p.DATE || '')) ? { startDate: p.DATE } : {}), ...(ISO_DATE.test(String(p.DATE_END || p.DATE || '')) ? { endDate: p.DATE_END || p.DATE } : {}), ...(p.PLACE || p.ROOM ? { location: { '@type': 'Place', name: p.PLACE || p.ROOM } } : {}) });
+    programByEdition.set(currentEdition.EDITION_ID, list);
+  });
   const subEvents = editions.map((ed) => ({
     edition: ed,
     event: editionEventLd({
@@ -3049,6 +3110,11 @@ function festivalPage(f, festivalEditions, lineupsByEdition, artistsById, allArt
        全件 Offline で事実として正しい。2026-08-15 追加（AUDIT §9-90）。 */
     eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
     ...(ed.TICKETURL ? { offers: { '@type': 'Offer', url: ed.TICKETURL } } : {}),
+    ...(ed.EDITION_ID === currentEdition?.EDITION_ID
+      && programByEdition.get(ed.EDITION_ID)?.length
+      && ['programs', 'journey'].includes(programLayoutForPage)
+      ? { subEvent: programByEdition.get(ed.EDITION_ID) }
+      : {}),
   }));
 
   const jsonLd = {
@@ -3075,7 +3141,7 @@ function festivalPage(f, festivalEditions, lineupsByEdition, artistsById, allArt
   };
 
   const endedNotice = ended ? (lang === 'en' ? "The next edition hasn't been announced yet. We'll update this page." : '次回の開催は未発表です。決まり次第このページで更新します。') : '';
-  const body = festivalPageV2Body({ f, editions, lineupsByEdition, artistsById, allArtistsById, lang, name, canonical, summary, faqItems, relatedHtml, relatedArticles: related, lineupEdition, ended, endedNotice, allFestivals, editionsByFestival, modified });
+  const body = festivalPageV2Body({ f, editions, lineupsByEdition, programs, artistsById, allArtistsById, lang, name, canonical, summary, faqItems, relatedHtml, relatedArticles: related, lineupEdition, ended, endedNotice, allFestivals, editionsByFestival, modified, programResolution: currentProgramResolution });
   const faqLd = faqItems.length ? {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
@@ -3085,7 +3151,10 @@ function festivalPage(f, festivalEditions, lineupsByEdition, artistsById, allArt
       acceptedAnswer: { '@type': 'Answer', text: item.answer },
     })),
   } : null;
-  return { file: path.join(LP_DIR, ...(lang === 'en' ? ['en', 'festivals'] : ['festivals']), `${f.id}.html`), html: page({ title, desc: metaDesc, canonical, image, ogType: 'website', jsonLd: [jsonLd, breadcrumbLd('FESTIVALS', '/festivals.html', name, canonical), ...(faqLd ? [faqLd] : [])], body, lang, altHref, currentKey: 'festivals', extraScripts: LANG_TOGGLE_SCRIPT + `\n<script src="/magazine.js?v=${MAGAZINE_JS_VERSION}"></script>\n<script src="/favorites.js?v=${FAVORITES_JS_VERSION}"></script>`, backgroundLayer: true }) };
+  const programScripts = programLayoutForPage
+    ? `${programLayoutForPage === 'journey' ? `\n<script src="/map-tiles.js?v=${MAP_TILES_JS_VERSION}" defer></script>` : ''}\n<script src="/festival-programs.js?v=${FESTIVAL_PROGRAMS_JS_VERSION}"></script>`
+    : '';
+  return { file: path.join(LP_DIR, ...(lang === 'en' ? ['en', 'festivals'] : ['festivals']), `${f.id}.html`), html: page({ title, desc: metaDesc, canonical, image, ogType: 'website', jsonLd: [jsonLd, breadcrumbLd('FESTIVALS', '/festivals.html', name, canonical), ...(faqLd ? [faqLd] : [])], body, lang, altHref, currentKey: 'festivals', extraStyles: programLayoutForPage ? `<link rel="stylesheet" href="/festival-programs.css?v=${FESTIVAL_PROGRAMS_CSS_VERSION}">` : '', extraScripts: LANG_TOGGLE_SCRIPT + `\n<script src="/magazine.js?v=${MAGAZINE_JS_VERSION}"></script>\n<script src="/favorites.js?v=${FAVORITES_JS_VERSION}"></script>${programScripts}`, backgroundLayer: true }) };
 }
 
 /* ---------- アーティストページ ---------- */
@@ -3135,7 +3204,7 @@ function artistStableHash(left, right) {
   return hash >>> 0;
 }
 
-function artistPage(a, artistsById, lang = 'ja', artistAppearances = new Map(), editionsByFestival = new Map(), articles = [], venues = []) {
+function artistPage(a, artistsById, lang = 'ja', artistAppearances = new Map(), editionsByFestival = new Map(), articles = [], venues = [], programs = []) {
   const hubHref = `${lang === 'en' ? '/en' : ''}/artists.html`;
   const prefix = lang === 'en' ? '/en' : '';
   const altHref = (lang === 'ja' ? '/en' : '') + `/artists/${a.id}.html`;
@@ -3221,8 +3290,9 @@ function artistPage(a, artistsById, lang = 'ja', artistAppearances = new Map(), 
   const pastByFestival = new Map();
   for (const item of appearances.filter((entry) => !entry.upcoming)) {
     const key = String(item.festival.id);
-    if (!pastByFestival.has(key)) pastByFestival.set(key, { festival: item.festival, editions: [] });
+    if (!pastByFestival.has(key)) pastByFestival.set(key, { festival: item.festival, editions: [], programIds: [] });
     const group = pastByFestival.get(key);
+    for (const id of item.programIds || []) if (!group.programIds.includes(id)) group.programIds.push(id);
     const editionKey = String(item.edition.EDITION_ID || editionIdentifier(item.edition));
     if (!group.editions.some((edition) => String(edition.EDITION_ID || editionIdentifier(edition)) === editionKey)) group.editions.push(item.edition);
   }
@@ -3230,10 +3300,11 @@ function artistPage(a, artistsById, lang = 'ja', artistAppearances = new Map(), 
     editionLocationName(edition, lang),
     lang === 'en' ? placeEn(edition.PREF) : placeJa(edition.PREF),
   ].filter(Boolean).join(' · ');
-  const appearanceRow = ({ festival, edition, upcoming: isUpcoming, yearLabels = null, editionIds = [] }) => {
+  const appearanceRow = ({ festival, edition, upcoming: isUpcoming, yearLabels = null, editionIds = [], programIds = [] }) => {
     const festivalName = lang === 'en' ? (festival.name_en || festival.name) : festival.name;
     const date = festivalShortDateText(edition, lang) || '—';
-    const yearLine = yearLabels || editionLabel(editionIdentifier(edition));
+    const programNames = [...new Set(programIds.map(id => programs.find(p => String(p.PROGRAM_ID) === String(id))).filter(Boolean).map(p => lang === 'en' ? (p.NAME || '') : (p.NAME_JA || p.NAME || '')).filter(Boolean))];
+    const yearLine = (yearLabels || editionLabel(editionIdentifier(edition))) + (programNames.length ? ` · ${programNames.join(' / ')}` : '');
     const ids = editionIds.length ? editionIds : [edition.EDITION_ID || editionIdentifier(edition)];
     return `<a class="artist-appearance-row row" href="${prefix}/festivals/${encodeURIComponent(festival.id)}.html" data-edition-id="${esc(ids.join(','))}" data-date="${esc(String(edition.DATE_START || ''))}" data-status="${isUpcoming ? 'upcoming' : 'archive'}">
       <span class="artist-appearance-date"><span class="disp">${esc(date)}</span><span class="mono">${esc(yearLine || '—')}</span></span>
@@ -3246,11 +3317,11 @@ function artistPage(a, artistsById, lang = 'ja', artistAppearances = new Map(), 
   const pastGroups = [...pastByFestival.values()]
     .map((group) => ({ ...group, editions: [...group.editions].sort((x, y) => String(y.DATE_START || '').localeCompare(String(x.DATE_START || ''))) }))
     .sort((x, y) => String(y.editions[0]?.DATE_START || '').localeCompare(String(x.editions[0]?.DATE_START || '')));
-  const pastRows = pastGroups.map(({ festival, editions }) => {
+  const pastRows = pastGroups.map(({ festival, editions, programIds }) => {
     const latest = editions[0];
     const years = editions.map((edition) => editionLabel(editionIdentifier(edition))).filter(Boolean).join(' · ');
     const ids = editions.map((edition) => edition.EDITION_ID || editionIdentifier(edition));
-    return appearanceRow({ festival, edition: latest, upcoming: false, yearLabels: years, editionIds: ids });
+    return appearanceRow({ festival, edition: latest, upcoming: false, yearLabels: years, editionIds: ids, programIds });
   }).join('');
   const upcomingBlock = upcomingRows ? `\n      <div class="artist-upcoming">${upcomingRows}</div>` : '';
   const pastBlock = pastRows ? `\n      <div class="artist-past">${pastRows}</div>` : '';
@@ -4625,6 +4696,7 @@ function main() {
   const { ARTISTS = [], FESTIVALS = [], VENUES = [], ARTICLES = [] } = data;
   console.log(`Hub data: ${writeHubDataJs(data) ? 'updated' : 'unchanged'}`);
   const EDITIONS = loadItems(EDITIONS_PATH, 'editions.json');
+  const PROGRAMS = loadOptionalItems(PROGRAMS_PATH, 'programs.json');
   const LINEUPS = normalized.LINEUPS;
   const ALL_ARTISTS = loadItems(ARTISTS_PATH, 'artists.json');
 
@@ -4730,11 +4802,16 @@ function main() {
     if (!artistAppearances.has(artistId)) artistAppearances.set(artistId, []);
     const appearanceKey = `${artistId}\u0000${String(edition.EDITION_ID)}`;
     const existingAppearances = artistAppearances.get(artistId);
-    if (existingAppearances.some((item) => item.key === appearanceKey)) continue;
+    const existingAppearance = existingAppearances.find((item) => item.key === appearanceKey);
+    if (existingAppearance) {
+      if (row.PROGRAM_ID && !existingAppearance.programIds.includes(String(row.PROGRAM_ID))) existingAppearance.programIds.push(String(row.PROGRAM_ID));
+      continue;
+    }
     existingAppearances.push({
       key: appearanceKey,
       festival,
       edition,
+      programIds: row.PROGRAM_ID ? [String(row.PROGRAM_ID)] : [],
       upcoming: !ISO_DATE.test(String(edition.DATE_END || '')) || String(edition.DATE_END || '') >= jstToday(),
     });
     }
@@ -4805,15 +4882,15 @@ ${FAVICON_TAGS}
 
   const counts = {
     articles: writeAll(pubArticles.map((a) => articlePage(a, resolveEntities, 'ja', pubFests, editionsByFestival, pubVenues, festivalData, ARTICLES, ARTISTS, authorIndex, lineupsByEdition, ALL_ARTISTS)).concat(redirectStubs('articles', liveArticleIds)), 'articles'),
-    festivals: writeAll(pubFests.map((f) => festivalPage(f, editionsByFestival.get(f.id) || [], lineupsByEdition, artistsById, allArtistsById, ARTICLES, pubFests, editionsByFestival, 'ja')).concat(redirectStubs('festivals', liveFestivalIds)), 'festivals'),
-    artists: writeAll(pubArtists.map((a) => artistPage(a, artistsById, 'ja', artistAppearances, editionsByFestival, pubArticles, pubVenues)).concat(redirectStubs('artists', liveArtistIds)), 'artists'),
+    festivals: writeAll(pubFests.map((f) => festivalPage(f, editionsByFestival.get(f.id) || [], lineupsByEdition, artistsById, allArtistsById, ARTICLES, pubFests, editionsByFestival, 'ja', PROGRAMS)).concat(redirectStubs('festivals', liveFestivalIds)), 'festivals'),
+    artists: writeAll(pubArtists.map((a) => artistPage(a, artistsById, 'ja', artistAppearances, editionsByFestival, pubArticles, pubVenues, PROGRAMS)).concat(redirectStubs('artists', liveArtistIds)), 'artists'),
     venues: writeAll(pubVenues.map((v) => venuePage(v, 'ja', pubFests, editionsByFestival, pubArticles, lineupsByEdition, artistsById, allArtistsById)), 'venues'),
     writers: writeAll(pubAuthors.map((author) => writerPage(author, 'ja', authorIndex)), 'writers'),
     // 英語版（/en/…）。未翻訳フィールドは articlePage 内で元データへ
     // フォールバックし、EN ハブの通常遷移先を必ず実在させる。
     'en/articles': writeAll(pubArticles.map((a) => articlePage(a, resolveEntities, 'en', pubFests, editionsByFestival, pubVenues, festivalData, ARTICLES, ARTISTS, authorIndex, lineupsByEdition, ALL_ARTISTS)), 'en/articles'),
-    'en/festivals': writeAll(pubFests.map((f) => festivalPage(f, editionsByFestival.get(f.id) || [], lineupsByEdition, artistsById, allArtistsById, ARTICLES, pubFests, editionsByFestival, 'en')).concat(redirectStubs('en/festivals', liveFestivalIds)), 'en/festivals'),
-    'en/artists': writeAll(pubArtists.map((a) => artistPage(a, artistsById, 'en', artistAppearances, editionsByFestival, pubArticles, pubVenues)).concat(redirectStubs('en/artists', liveArtistIds)), 'en/artists'),
+    'en/festivals': writeAll(pubFests.map((f) => festivalPage(f, editionsByFestival.get(f.id) || [], lineupsByEdition, artistsById, allArtistsById, ARTICLES, pubFests, editionsByFestival, 'en', PROGRAMS)).concat(redirectStubs('en/festivals', liveFestivalIds)), 'en/festivals'),
+    'en/artists': writeAll(pubArtists.map((a) => artistPage(a, artistsById, 'en', artistAppearances, editionsByFestival, pubArticles, pubVenues, PROGRAMS)).concat(redirectStubs('en/artists', liveArtistIds)), 'en/artists'),
     'en/venues': writeAll(pubVenues.map((v) => venuePage(v, 'en', pubFests, editionsByFestival, pubArticles, lineupsByEdition, artistsById, allArtistsById)), 'en/venues'),
     'en/writers': writeAll(pubAuthors.map((author) => writerPage(author, 'en', authorIndex)), 'en/writers'),
   };

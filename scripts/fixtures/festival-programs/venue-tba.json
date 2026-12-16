@@ -1,0 +1,8 @@
+{
+  "festivalId": "snow-machine-japan",
+  "edition": {"EDITION_ID":"venue-tba-2026","FESTIVAL_ID":"snow-machine-japan","EDITION":"2026","PROGRAM_LAYOUT":"programs"},
+  "programs": [
+    {"PROGRAM_ID":"venue-tba-2026-secret-show","EDITION_ID":"venue-tba-2026","NAME":"Secret Show","TYPE":"show","DATE":"2026-08-08","STATUS":"published"}
+  ],
+  "lineups": []
+}

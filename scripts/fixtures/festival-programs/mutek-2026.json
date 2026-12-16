@@ -1,0 +1,41 @@
+{
+  "festivalId": "snow-machine-japan",
+  "edition": {
+    "EDITION_ID": "mutek-2026",
+    "FESTIVAL_ID": "snow-machine-japan",
+    "EDITION": "2026",
+    "DATE_START": "2026-11-20",
+    "DATE_END": "2026-11-23",
+    "PREF": "Tokyo",
+    "PROGRAM_LAYOUT": "programs"
+  },
+  "programs": [
+    {"PROGRAM_ID":"mutek-2026-av1","EDITION_ID":"mutek-2026","NAME":"A/Visions 1","SERIES":"A/Visions","TYPE":"show","DATE":"2026-11-20","START":"20:00","END":"22:00","ROOM":"Box1000","DESC":"A/Visions series.","DESC_EN":"A/Visions series."},
+    {"PROGRAM_ID":"mutek-2026-av2","EDITION_ID":"mutek-2026","NAME":"A/Visions 2","SERIES":"A/Visions","TYPE":"show","DATE":"2026-11-21","START":"20:00","END":"22:00","ROOM":"Box1000"},
+    {"PROGRAM_ID":"mutek-2026-av3","EDITION_ID":"mutek-2026","NAME":"A/Visions 3","SERIES":"A/Visions","TYPE":"show","DATE":"2026-11-22","START":"20:00","END":"22:00","ROOM":"Box1000"},
+    {"PROGRAM_ID":"mutek-2026-plastikman","EDITION_ID":"mutek-2026","NAME":"PLASTIKMAN","SERIES":"SPECIAL","TYPE":"show","DATE":"2026-11-23","START":"21:00","END":"23:00","ROOM":"Box1000","HIGHLIGHT":"1","TICKET":"WORLD PREMIERE"},
+    {"PROGRAM_ID":"mutek-2026-play1","EDITION_ID":"mutek-2026","NAME":"Play 1","SERIES":"Play","TYPE":"show","DATE":"2026-11-20","START":"18:00","ROOM":"Box300"},
+    {"PROGRAM_ID":"mutek-2026-play2","EDITION_ID":"mutek-2026","NAME":"Play 2","SERIES":"Play","TYPE":"show","DATE":"2026-11-21","START":"18:00","ROOM":"Box300"},
+    {"PROGRAM_ID":"mutek-2026-play3","EDITION_ID":"mutek-2026","NAME":"Play 3","SERIES":"Play","TYPE":"show","DATE":"2026-11-22","START":"18:00","ROOM":"Box300"},
+    {"PROGRAM_ID":"mutek-2026-conference","EDITION_ID":"mutek-2026","NAME":"Conference","SERIES":"Talks","TYPE":"conference","DATE":"2026-11-20","DATE_END":"2026-11-23","ROOM":"1F Park Terrace","DESC":"Talks and ideas.","TICKET":"Free"},
+    {"PROGRAM_ID":"mutek-2026-exhibition","EDITION_ID":"mutek-2026","NAME":"Exhibition","SERIES":"Exhibition","TYPE":"exhibition","ROOM":"2F–4F"}
+  ],
+  "lineups": [
+    {"EDITION_ID":"mutek-2026","PROGRAM_ID":"mutek-2026-av1","ACT_LABEL":"Act 01","START":"20:00","SORT":"1"},
+    {"EDITION_ID":"mutek-2026","PROGRAM_ID":"mutek-2026-av2","ACT_LABEL":"Act 02","START":"20:00","SORT":"2"},
+    {"EDITION_ID":"mutek-2026","PROGRAM_ID":"mutek-2026-av3","ACT_LABEL":"Act 03","START":"20:00","SORT":"3"},
+    {"EDITION_ID":"mutek-2026","PROGRAM_ID":"mutek-2026-plastikman","ACT_LABEL":"PLASTIKMAN","START":"21:00","SORT":"4"},
+    {"EDITION_ID":"mutek-2026","PROGRAM_ID":"mutek-2026-play1","ACT_LABEL":"Act 05","START":"18:00","SORT":"5"},
+    {"EDITION_ID":"mutek-2026","PROGRAM_ID":"mutek-2026-play2","ACT_LABEL":"Act 06","START":"18:00","SORT":"6"},
+    {"EDITION_ID":"mutek-2026","PROGRAM_ID":"mutek-2026-play3","ACT_LABEL":"Act 07","START":"18:00","SORT":"7"},
+    {"EDITION_ID":"mutek-2026","PROGRAM_ID":"mutek-2026-av1","ACT_LABEL":"Act 08","START":"20:30","SORT":"8"},
+    {"EDITION_ID":"mutek-2026","PROGRAM_ID":"mutek-2026-av2","ACT_LABEL":"Act 09","START":"20:30","SORT":"9"},
+    {"EDITION_ID":"mutek-2026","PROGRAM_ID":"mutek-2026-av3","ACT_LABEL":"Act 10","START":"20:30","SORT":"10"},
+    {"EDITION_ID":"mutek-2026","PROGRAM_ID":"mutek-2026-plastikman","ACT_LABEL":"Act 11","START":"21:30","SORT":"11"},
+    {"EDITION_ID":"mutek-2026","PROGRAM_ID":"mutek-2026-play1","ACT_LABEL":"Act 12","START":"18:30","SORT":"12"},
+    {"EDITION_ID":"mutek-2026","PROGRAM_ID":"mutek-2026-play2","ACT_LABEL":"Act 13","START":"18:30","SORT":"13"},
+    {"EDITION_ID":"mutek-2026","PROGRAM_ID":"mutek-2026-play3","ACT_LABEL":"Act 14","START":"18:30","SORT":"14"},
+    {"EDITION_ID":"mutek-2026","PROGRAM_ID":"mutek-2026-av1","ACT_LABEL":"Act 15","START":"21:00","SORT":"15"},
+    {"EDITION_ID":"mutek-2026","ACT_LABEL":"その他","SORT":"16"}
+  ]
+}

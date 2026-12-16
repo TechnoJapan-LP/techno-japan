@@ -122,6 +122,7 @@ run "NEWS速報の表示回帰"                  node scripts/check_news_flash.m
 run "ハブ用データの整合"                  node scripts/check_data_hub.mjs
 run "LINEUP ACT_LABELの解決"             node scripts/check_lineup_label_resolution.mjs
 run "LINEUP 非公開アーティストの参照判定" node scripts/check_lineup_draft_refs.mjs
+run "フェス PROGRAMS 共有レンダラー"       node scripts/check_festival_programs.mjs
 run "EDITIONS欠落フェスの公開補完"        node scripts/check_fetch_data_editions.mjs
 run "次回開催の提案と反映（模擬GAS）"       node scripts/test_edition_proposals.mjs
 run "開催回フライヤー選択"                  node scripts/test_pick_flyer.mjs
@@ -161,6 +162,7 @@ run "著者の候補表示"                    node scripts/check_cms_authors.mj
 run "CMS 関連アーティストの一括入力"     node scripts/check_cms_artist_bulk.mjs
 run "認証切れの自動復帰"                node scripts/check_cms_auth_retry.mjs
 run "LINEUP の入力"                     node scripts/check_cms_lineup.mjs
+run "PROGRAMS の入力・同期"              node scripts/check_cms_programs.mjs
 run "座標の取得"                        node scripts/check_cms_geocode.mjs
 run "AI が本文を読む前に確定させる"     node scripts/check_cms_ai_body.mjs
 run "Publish 前の関門"                  node scripts/check_cms_publish_guard.mjs

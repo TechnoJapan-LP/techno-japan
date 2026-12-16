@@ -43,6 +43,16 @@ function renderedCounts(directory) {
       const displayedCount = (sectionBody.match(/\bdata-lineup-slot\b/g) || []).length;
       counts.set(editionId, (counts.get(editionId) || 0) + displayedCount);
     }
+
+    const currentSections = html.matchAll(
+      /<section\b[^>]*\bdata-festival-panel\s*=\s*["']lineup["'][^>]*data-edition-id\s*=\s*["']([^"']+)["'][^>]*>([\s\S]*?)\n\s{4}<\/section>/gi,
+    );
+    for (const match of currentSections) {
+      const editionId = match[1];
+      if (!editionId || !match[2].includes('data-lineup-group')) continue;
+      const displayedCount = (match[2].match(/\bdata-lineup-slot\b/g) || []).length;
+      counts.set(editionId, (counts.get(editionId) || 0) + displayedCount);
+    }
   }
 
   return counts;

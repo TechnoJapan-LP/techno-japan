@@ -64,6 +64,7 @@ const GIDS = {
   EVENTS: '959929754',
   EDITIONS: '1765363054',
   LINEUPS: '580984930',
+  PROGRAMS: '',
 };
 const AUTHORS_CSV_URL = 'https://docs.google.com/spreadsheets/d/1DqBbvxhuDh1f1eZibaBfllaVGiMaqO7IjD3Mm-yIZIA/gviz/tq?tqx=out:csv&sheet=AUTHORS';
 
@@ -74,6 +75,7 @@ const GENRE_ALLOWED = new Set([
   'PSYTRANCE', 'PSYCHEDELIC', 'HARDCORE', 'DOWNTEMPO', 'LEFTFIELD',
   'MIX', 'OTHERS', 'DRUM & BASS', 'DUBSTEP', 'HIPHOP',
 ]);
+const TYPES_ALLOWED = new Set(['show', 'conference', 'exhibition', 'ceremony', 'other']);
 
 // ---------- RFC 4180 準拠の最小 CSV パーサ（依存ゼロ）----------
 function parseCSV(text) {
@@ -259,7 +261,11 @@ async function main() {
   console.log(`fetch-data.mjs — ${OFFLINE ? 'OFFLINE' : 'LIVE'}${DRY ? ' (dry-run)' : ''}`);
 
   const raw = {};
-  const fetched = await Promise.all(Object.keys(GIDS).map(async name => [name, await fetchSheet(name)]));
+  const fetched = await Promise.all(Object.keys(GIDS).filter(name => name !== 'PROGRAMS' || GIDS[name]).map(async name => {
+    try { return [name, await fetchSheet(name)]; }
+    catch (error) { if (name === 'PROGRAMS') { warnings.push(`PROGRAMS取得失敗: ${error.message}`); return [name, []]; } throw error; }
+  }));
+  if (!GIDS.PROGRAMS) { raw.PROGRAMS = []; warnings.push('PROGRAMS の gid 未設定'); }
   for (const [name, rows] of fetched) {
     raw[name] = rows;
     console.log(`  ${name}: ${rows.length} 行`);
@@ -409,6 +415,7 @@ async function main() {
 
   const seenE = new Map();
   const editions = [];
+  const programs = [];
   const lineups = [];
   if (EDITIONS_FROM_SHEET) {
     // 正式ソース: EDITIONS / LINEUPS。FESTIVALSから消えた過去回も保持する。
@@ -440,10 +447,35 @@ async function main() {
         LOCATION:r.LOCATION || '', LOCATION_JA:r.LOCATION_JA || '', VENUE_ID:r.VENUE_ID || '',
         PREF:r.PREF || '', ADDRESS:r.ADDRESS || '', LAT:normalizeCoordinate('EDITIONS', id, 'LAT', r.LAT), LNG:normalizeCoordinate('EDITIONS', id, 'LNG', r.LNG),
         TICKETURL:r.TICKETURL || '', FLYER:r.FLYER || '', STATUS:r.STATUS || '',
+        ...(String(r.PROGRAM_LAYOUT || '').trim() ? { PROGRAM_LAYOUT: String(r.PROGRAM_LAYOUT).trim().toLowerCase() } : {}),
       }));
     }
     synthesizeMissingFestivalEditions({ festivals, editions, warnings });
     const editionIds = new Set(editions.map(e => e.EDITION_ID));
+    const programHeaders = ['PROGRAM_ID','EDITION_ID','NAME','NAME_JA','SERIES','TYPE','DATE','DATE_END','START','END','ROOM','PLACE','VENUE_ID','LAT','LNG','TICKET','DESC','DESC_EN','URL','HIGHLIGHT','SORT','STATUS'];
+    const programKey = (row, key) => {
+      const found = Object.keys(row || {}).find(k => k.trim().toUpperCase() === key);
+      return String(found ? row[found] : '').trim();
+    };
+    const seenPrograms = new Map();
+    for (const r of (raw.PROGRAMS || [])) {
+      const id = programKey(r, 'PROGRAM_ID');
+      const pub = isPublished({ STATUS: programKey(r, 'STATUS') });
+      validateId('PROGRAMS', id, seenPrograms, pub, r._row);
+      if (!pub) continue;
+      const eid = programKey(r, 'EDITION_ID');
+      if (!editionIds.has(eid)) { warnings.push(`PROGRAMS ${id}: EDITION_ID参照切れ "${eid}"`); continue; }
+      const typeRaw = programKey(r, 'TYPE').toLowerCase();
+      const type = TYPES_ALLOWED.has(typeRaw) ? typeRaw : (typeRaw ? (warnings.push(`PROGRAMS ${id}: TYPE不正 "${typeRaw}"`), 'other') : 'other');
+      const time = key => { const v = programKey(r, key); if (!v) return ''; if (/^\d{2}:\d{2}$/.test(v)) return v; warnings.push(`PROGRAMS ${id}: ${key}形式不正 "${v}"`); return ''; };
+      programs.push(stripMeta({ PROGRAM_ID:id, EDITION_ID:eid, NAME:programKey(r,'NAME'), NAME_JA:programKey(r,'NAME_JA'), SERIES:programKey(r,'SERIES'), TYPE:type,
+        DATE:normalizeDate('PROGRAMS', id, programKey(r,'DATE')), DATE_END:normalizeDate('PROGRAMS', id, programKey(r,'DATE_END')),
+        START:time('START'), END:time('END'), ROOM:programKey(r,'ROOM'), PLACE:programKey(r,'PLACE'), VENUE_ID:programKey(r,'VENUE_ID'),
+        LAT:normalizeCoordinate('PROGRAMS', id, 'LAT', programKey(r,'LAT')), LNG:normalizeCoordinate('PROGRAMS', id, 'LNG', programKey(r,'LNG')),
+        TICKET:programKey(r,'TICKET'), DESC:programKey(r,'DESC'), DESC_EN:programKey(r,'DESC_EN'), URL:programKey(r,'URL'), HIGHLIGHT:programKey(r,'HIGHLIGHT') === '1' ? '1' : '', SORT:programKey(r,'SORT'), STATUS:programKey(r,'STATUS') }));
+    }
+    const programIds = new Set(programs.map(p => p.PROGRAM_ID));
+    for (const ed of editions) if (ed.PROGRAM_LAYOUT && !['timetable','programs','journey','off'].includes(ed.PROGRAM_LAYOUT)) { warnings.push(`EDITIONS ${ed.EDITION_ID}: PROGRAM_LAYOUT不正 "${ed.PROGRAM_LAYOUT}"`); delete ed.PROGRAM_LAYOUT; }
     // 公開されるアーティストの ID と、draft も含む ID→表示名。
     const artistNameById = new Map(
       raw.ARTISTS.map(a => [String(a.ID || '').trim(), String(a.NAME || '').trim()]).filter(([id]) => id));
@@ -526,7 +558,9 @@ async function main() {
         ...(composite ? { ACT_PARTS: composite.parts, ACT_JOINS: composite.joins } : {}),
         SET_TYPE:normalizedRow.SET_TYPE || 'dj', STAGE:normalizedRow.STAGE || '', DAY:normalizedRow.DAY || '',
         START:normalizedRow.START || '', END:normalizedRow.END || '', SORT:normalizedRow.SORT || '',
+        ...(String(normalizedRow.PROGRAM_ID || '').trim() && programIds.has(String(normalizedRow.PROGRAM_ID).trim()) ? { PROGRAM_ID:String(normalizedRow.PROGRAM_ID).trim() } : {}),
       }));
+      if (String(normalizedRow.PROGRAM_ID || '').trim() && !programIds.has(String(normalizedRow.PROGRAM_ID).trim())) warnings.push(`LINEUPS ${editionId}: PROGRAM_ID参照切れ "${normalizedRow.PROGRAM_ID}"`);
     }
   } else {
     // 互換モード: 旧FESTIVALS行から1開催回とLINEUPを導出する。
@@ -681,7 +715,7 @@ async function main() {
     const seenLineup = new Set();
     const deduped = [];
     for (const l of lineups) {
-      const key = [l.EDITION_ID, l.ARTIST_ID, l.ACT_LABEL, l.SET_TYPE, l.STAGE || '', l.DAY || '', l.START || '', l.END || '', l.SORT].join('\u0000');
+      const key = [l.EDITION_ID, l.ARTIST_ID, l.ACT_LABEL, l.SET_TYPE, l.STAGE || '', l.DAY || '', l.START || '', l.END || '', l.PROGRAM_ID || '', l.SORT].join('\u0000');
       if (seenLineup.has(key)) {
         warnings.push(`LINEUPS ${l.EDITION_ID}: 完全重複行を除去 "${l.ARTIST_ID || l.ACT_LABEL}"（SORT ${l.SORT}）`);
         continue;
@@ -706,6 +740,7 @@ async function main() {
     'editions.json': { _generatedAt: gen, count: editions.length, items: editions },
     'lineups.json': { _generatedAt: gen, count: lineups.length, items: lineups },
     'events.json': { _generatedAt: gen, count: events.length, items: events },
+    'programs.json': { _generatedAt: gen, count: programs.length, items: programs },
   };
   if (authors) files['authors.json'] = { _generatedAt: gen, count: authors.length, items: authors };
   for (const [f, data] of Object.entries(files)) {

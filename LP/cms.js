@@ -258,6 +258,9 @@ function isArticleLiveCms(article, now=buildNowCms()){
    ============================================================== */
 const lineups = { f:[], e:[] };
 const editions = [];
+let programSheetRows = [];
+let programSheetAvailable = false;
+let programSheetMaxRow = 0;
 // シート読込前の暫定開催回。読込中にユーザーが変更した値だけを判定するために使う。
 let editionsProvisionalSnapshot = new Map();
 let selectedEditionIndex = 0;
@@ -1307,6 +1310,7 @@ function cmsVenueInstagramHandle_(url){ const m=String(url||'').match(/instagram
 function cmsVenuePreviewNode_(doc,html){ const holder=doc.createElement('div'); holder.innerHTML=html.trim(); return holder.firstElementChild; }
 function renderFestivalTemplatePreview_(){
   const doc=detailPreviewTemplateDoc;
+  if(doc?.head && !doc.head.querySelector('link[data-festival-programs-css]')){ const link=doc.createElement('link'); link.rel='stylesheet'; link.href='/festival-programs.css?v=1'; link.dataset.festivalProgramsCss=''; doc.head.appendChild(link); }
   const page=doc?.querySelector('.festival-detail-page.festival-design-v2');
   const hero=page?.querySelector('.festival-detail-hero');
   if(!page || !hero) throw new Error('フェスティバルテンプレートが不正です');
@@ -1355,6 +1359,23 @@ function renderFestivalTemplatePreview_(){
     page.querySelectorAll('.festival-tab-panel:not(.festival-overview-panel),.festival-tabs,.festival-access,.festival-faq,.festival-more-festivals,.festival-related-stories-v2,.related-festivals').forEach(el=>el.remove());
     const note=doc.createElement('p'); note.className='festival-preview-template-note'; note.style.cssText='font:10px/1.5 monospace;color:#999;text-align:center;margin:32px 0 8px'; note.textContent='LINEUP・開催回・FAQ は公開時に自動で表示されます';
     (page.querySelector('.festival-content')||page).appendChild(note);
+  }
+  try {
+    doc.querySelectorAll('[data-cms-program-preview]').forEach(el=>el.remove());
+    const fp=window.TJFestivalPrograms, programs=(current?.programs||[]).map(p=>({...p,EDITION_ID:current._editionId||p.EDITION_ID}));
+    const counts={}, lineups=(current?.lineup||[]).map((name,index)=>{const key=lineupArtistKey(name),occ=counts[key]||0;counts[key]=occ+1;const meta=getLineupMeta_(current,name,occ);const artist=lineupArtistByLabel(name);return {ACT_LABEL:artist?.name||name,ARTIST_ID:artist?.id||'',PROGRAM_ID:meta.PROGRAM_ID||'',STAGE:meta.STAGE||'',DAY:meta.DAY||'',START:meta.START||'',END:meta.END||'',SORT:String(index+1),STATUS:'published'};});
+    if(fp){ const edition={EDITION_ID:current?._editionId||'',PROGRAM_LAYOUT:current?.programLayout||'',DATE_START:start}; const resolved=fp.resolveLayout({edition,programs,lineups});
+      if(resolved.layout){ const model=fp.buildModel({layout:resolved.layout,edition,programs,lineups,lang:'ja'}); const helper={esc,lang:'ja',thumbHtml:()=>'',slotHtml:(row)=>{const a=lineupArtistByLabel(row.ACT_LABEL);return a?.id?`<a class="lineup-item" href="/artists/${esc(a.id)}.html">${esc(row.ACT_LABEL)}</a>`:`<span class="lineup-item">${esc(row.ACT_LABEL)}</span>`;},gridSlotHtml:(row)=>{const a=lineupArtistByLabel(row.ACT_LABEL);return a?.id?`<a href="/artists/${esc(a.id)}.html">${esc(row.ACT_LABEL)}</a>`:esc(row.ACT_LABEL)}};
+        const content=fp.renderProgramsPanel(model,helper), lineup=fp.renderLineupGroups(model,helper), panelId=resolved.layout==='timetable'?'timetable':'programs';
+        const wrap=doc.createElement('section'); wrap.dataset.cmsProgramPreview='1'; wrap.className='festival-tab-panel festival-program-section'; wrap.id=panelId; wrap.setAttribute('data-festival-panel',panelId); wrap.innerHTML=`<div class="festival-panel-heading"><h2 class="disp">${resolved.layout==='timetable'?'Timetable':'Programs'}</h2></div>${content}`;
+        const overviewPanel=page.querySelector('.festival-overview-panel'); (overviewPanel||page.querySelector('.festival-content')||page).appendChild(wrap);
+        const lineupPanel=page.querySelector('#lineup,[data-festival-panel="lineup"]'); if(lineupPanel){lineupPanel.querySelector('.festival-lineup-groups,.festival-lineup-filters,.festival-empty')?.remove(); const holder=doc.createElement('div'); holder.dataset.cmsProgramPreview='1'; holder.innerHTML=lineup; lineupPanel.appendChild(holder);}
+        const tabs=page.querySelector('.festival-tabs'); if(tabs&&!tabs.querySelector(`[data-festival-tab="${panelId}"]`)){const b=doc.createElement('button');b.type='button';b.className='festival-tab';b.dataset.festivalTab=panelId;b.textContent=panelId==='timetable'?'Timetable':'Programs';tabs.appendChild(b);}
+        const facts=page.querySelector('.festival-facts:not(.festival-specs)'); if(facts&&!facts.querySelector('.has-program-fact')){const fact=doc.createElement('div');fact.className='fact festival-program-fact has-program-fact';fact.innerHTML=fp.renderFactCell(model,helper);facts.querySelector('dl')?.appendChild(fact);}
+      }
+    }
+  } catch(error) {
+    const message=doc.createElement('p'); message.dataset.cmsProgramPreview='1'; message.className='festival-program-preview-error'; message.textContent='プログラムのプレビューを作れませんでした'; (page.querySelector('.festival-content')||page).appendChild(message); console.warn('[CMS program preview]',error);
   }
   const iframe=document.querySelector('.artist-preview-frame'); if(iframe) iframe.srcdoc='<!doctype html>'+doc.documentElement.outerHTML;
 }
@@ -4926,9 +4947,21 @@ function selectEdition(i){
 }
 function updateEditionField(i, key, value){
   if(!editions[i]) return;
+  if(key==='year'){
+    const oldId=editions[i]._editionId, oldYear=String(editions[i].year||'').trim(), newYear=String(value).trim();
+    const newId=oldId ? (oldYear && String(oldId).endsWith('-'+oldYear) ? String(oldId).slice(0,-oldYear.length)+newYear : String(oldId).replace(/-[^-]+$/, '-'+newYear)) : '';
+    if(newId && oldId && newId!==oldId) (editions[i].programs||[]).forEach(p=>{p.EDITION_ID=newId;});
+    if(newId) editions[i]._editionId=newId;
+  }
   editions[i][key] = value;
+  if(key==='lineup') updateLineupMetaFromRows_(editions[i]);
   markFormDirty();
   refreshDetailPreviewSafely_();
+}
+function updateLineupMetaFromRows_(ed){
+  const previous=ed.lineupMeta||{}, next={}, counts={};
+  (ed.lineup||[]).forEach((name)=>{const key=lineupArtistKey(name), index=counts[key]||0;counts[key]=index+1;const old=Array.isArray(previous[key])?previous[key][index]:(index===0?previous[key]:null);next[key]=next[key]||[];next[key][index]={...(old||{})};});
+  ed.lineupMeta=next;
 }
 function parseEditionLineupText(value){
   return String(value||'').split(/[\n,]+/).map(s=>s.trim()).filter(Boolean);
@@ -5060,6 +5093,7 @@ function lineupPreviewPanelWithIdHtml_(index,value,artistDB,loading=false){
 function updateEditionLineupPreview_(textarea,index){
   const panel=document.getElementById('edition-lineup-preview-'+index);
   if(panel) panel.innerHTML=lineupPreviewPanelContentHtml_(textarea.value,ARTIST_DB);
+  const ed=editions[index]; if(ed){ ed.lineup=parseEditionLineupText(textarea.value); updateLineupMetaFromRows_(ed); const host=textarea.closest('.edition-lineup-label')?.querySelector('.edition-lineup-meta'); if(host){ const holder=document.createElement('div'); holder.innerHTML=renderEditionLineupMetaHtml_(index,ed); host.replaceWith(holder.firstElementChild); } markFormDirty(); refreshDetailPreviewSafely_(); }
 }
 function refreshEditionLineupPreviews_(){
   editions.forEach((_,index)=>{
@@ -5133,6 +5167,7 @@ function renderEditions(){
         <label>回数<input type="text" placeholder="例: 3" value="${val('edition')}" onchange="updateEditionField(${i},'edition',this.value)"></label>
         <label>Date range<input type="text" placeholder="YYYY-MM-DD/YYYY-MM-DD" value="${val('date')}" onchange="updateEditionField(${i},'date',this.value)"></label>
         <label>Status<select onchange="updateEditionField(${i},'status',this.value)">${['announced','on-sale','soldout','finished','cancelled'].map(s=>`<option ${ed.status===s?'selected':''}>${s}</option>`).join('')}</select></label>
+        <label>表示タイプ<select onchange="updateEditionField(${i},'programLayout',this.value)">${[['','自動'],['timetable','タイムテーブル'],['programs','プログラム'],['journey','場所を巡る'],['off','使わない']].map(([v,l])=>`<option value="${v}" ${ed.programLayout===v?'selected':''}>${l}</option>`).join('')}</select></label>
       </div>
       <div class="edition-fields">
         <label>Location<input type="text" value="${val('location')}" onchange="updateEditionField(${i},'location',this.value)"></label>
@@ -5148,15 +5183,188 @@ function renderEditions(){
       </div>
       <div class="edition-flyer-tools"><input type="url" id="edition-flyer-url-${i}" placeholder="Flyer image URL"><button type="button" class="btn btn-sm btn-accent" onclick="uploadEditionFlyerFromUrl(${i},this)">UPLOAD URL</button><label class="btn btn-sm">Upload Flyer<input type="file" accept="image/*" style="display:none" onchange="uploadEditionFlyer(this,${i})"></label></div>
       ${editionFlyerPreview(i,ed)}
+      ${renderEditionProgramsHtml_(i,ed)}
       <label class="edition-lineup-label">Lineup (1組1行 / comma-separated)
         <textarea id="edition-lineup-input-${i}" rows="5" placeholder="1組1行、またはカンマ区切りで貼り付け" oninput="updateEditionLineupPreview_(this,${i})" onchange="updateEditionField(${i},'lineup',parseEditionLineupText(this.value))">${esc((ed.lineup||[]).join('\n'))}</textarea>
         ${lineupPreviewPanelWithIdHtml_(i,(ed.lineup||[]).join('\n'),ARTIST_DB,!artistDbLoaded)}
+        ${renderEditionLineupMetaHtml_(i,ed)}
         <button type="button" class="btn btn-sm" onclick="clearEditionLineup(${i})" style="margin-top:6px">🗑 この回のLINEUPを全部クリア</button>
       </label>
     </div>`;
   if(!artistDbLoaded&&typeof loadArtistDB==='function'){
     loadArtistDB().then(refreshEditionLineupPreviews_);
   }
+}
+
+const PROGRAM_COLUMNS=['PROGRAM_ID','EDITION_ID','NAME','NAME_JA','SERIES','TYPE','DATE','DATE_END','START','END','ROOM','PLACE','VENUE_ID','LAT','LNG','TICKET','DESC','DESC_EN','URL','HIGHLIGHT','SORT','STATUS'];
+const PROGRAM_TYPES=['show','conference','exhibition','ceremony','other'];
+const PROGRAM_STATUSES=['published','draft'];
+function editionProgramId_(ed){ return String(ed?._editionId||ed?.__editionId||'').trim() || (ed?.year ? String(detailPreviewValue_('f-id')||'').trim()+'-'+String(ed.year).trim() : ''); }
+function programSlugSuggestion_(name, eid, index){ const slug=slugify(name).slice(0,24).replace(/-+$/,''); return eid+'-'+(slug||('p'+(index+1))); }
+function programValue_(p,k){ return String(p?.[k]??'').trim(); }
+function renderEditionProgramsHtml_(i,ed){
+  if(!programSheetAvailable){
+    return '<div class="edition-program-unavailable">PROGRAMS シートがまだありません。シートを作るまで入力できません</div>';
+  }
+  const rows=Array.isArray(ed.programs)?ed.programs:[];
+  const editors=rows.map((p,n)=>renderProgramEditorHtml_(i,n,p)).join('');
+  return '<div class="edition-programs">'
+    + '<h3 class="mono red">プログラム（PROGRAMS）</h3>'
+    + editors
+    + `<button type="button" class="btn btn-sm" onclick="addEditionProgram(${i})">＋ プログラムを追加</button>`
+    + '</div>';
+}
+function renderProgramEditorHtml_(ei,pi,p){
+  const eid=editionProgramId_(editions[ei]);
+  const field=(key,label,extra='')=>'<label>'+label
+    + `<input data-program-field="1" data-program-index="${pi}" value="${esc(programValue_(p,key))}" ${extra}`
+    + ` oninput="updateProgramField(${ei},${pi},'${key}',this.value)"></label>`;
+  const select=(key,label,values)=>'<label>'+label
+    + `<select onchange="updateProgramField(${ei},${pi},'${key}',this.value)">`
+    + values.map(v=>`<option value="${esc(v)}" ${programValue_(p,key)===v?'selected':''}>${esc(v||'—')}</option>`).join('')
+    + '</select></label>';
+  const title=`${pi+1} · ${programValue_(p,'NAME')||'NAME未入力'}`;
+  const mainFields=[
+    field('NAME','NAME'), field('SERIES','SERIES'), select('TYPE','TYPE',PROGRAM_TYPES),
+    field('DATE','DATE'), field('START','START'), field('END','END'),
+    field('ROOM','ROOM'), field('PLACE','PLACE'),
+  ].join('');
+  const detailFields=[
+    field('NAME_JA','NAME_JA'), field('DATE_END','DATE_END'), field('LAT','LAT'),
+    field('LNG','LNG'), field('TICKET','TICKET'), field('URL','URL'),
+    field('DESC','DESC'), field('DESC_EN','DESC_EN'),
+    `<label>HIGHLIGHT<input type="checkbox" ${programValue_(p,'HIGHLIGHT')==='1'?'checked':''}`
+      + ` onchange="updateProgramField(${ei},${pi},'HIGHLIGHT',this.checked?'1':'')"></label>`,
+    field('PROGRAM_ID','PROGRAM_ID',p._row?'readonly':''),
+    select('STATUS','STATUS',PROGRAM_STATUSES),
+  ].join('');
+  const actions='<div class="edition-program-actions"><b>'+esc(title)+'</b><span>'
+    + `<button type="button" class="btn btn-sm" onclick="moveEditionProgram(${ei},${pi},-1)">↑</button>`
+    + `<button type="button" class="btn btn-sm" onclick="moveEditionProgram(${ei},${pi},1)">↓</button>`
+    + `<button type="button" class="btn btn-sm" onclick="removeEditionProgram(${ei},${pi})">削除</button>`
+    + '</span></div>';
+  return `<div class="edition-program-row" data-program-row="${pi}">`
+    + actions
+    + `<div class="edition-fields edition-program-fields">${mainFields}</div>`
+    + `<details><summary>詳しく</summary><div class="edition-fields">${detailFields}</div></details>`
+    + '</div>';
+}
+function getLineupMeta_(ed,label,index){
+  const key=lineupArtistKey(label);
+  const bucket=ed.lineupMeta?.[key];
+  return Array.isArray(bucket) ? (bucket[index]||{}) : ((index===0&&bucket)||{});
+}
+function renderEditionLineupMetaHtml_(ei,ed){
+  const labels=parseEditionLineupText((ed.lineup||[]).join('\n'));
+  if(!labels.length) return '';
+  const counts={};
+  const rows=labels.map((name,index)=>{
+    const key=lineupArtistKey(name);
+    const occurrence=counts[key]||0;
+    counts[key]=occurrence+1;
+    const meta=getLineupMeta_(ed,name,occurrence);
+    const opts=[['','—'],...(ed.programs||[]).map(p=>[
+      programValue_(p,'PROGRAM_ID'),
+      programValue_(p,'NAME')||programValue_(p,'PROGRAM_ID'),
+    ])];
+    const options=opts.map(([v,l])=>{
+      const selected=String(meta.PROGRAM_ID||'')===v?'selected':'';
+      return `<option value="${esc(v)}" ${selected}>${esc(l)}</option>`;
+    }).join('');
+    return `<tr><td>${esc(name)}</td>`
+      + `<td><select onchange="updateLineupMetaField(${ei},${index},'PROGRAM_ID',this.value)">${options}</select></td>`
+      + `<td><input value="${esc(meta.STAGE||'')}" onchange="updateLineupMetaField(${ei},${index},'STAGE',this.value)"></td>`
+      + `<td><input value="${esc(meta.DAY||'')}" onchange="updateLineupMetaField(${ei},${index},'DAY',this.value)"></td>`
+      + `<td><input value="${esc(meta.START||'')}" onchange="updateLineupMetaField(${ei},${index},'START',this.value)"></td>`
+      + `<td><input value="${esc(meta.END||'')}" onchange="updateLineupMetaField(${ei},${index},'END',this.value)"></td></tr>`;
+  }).join('');
+  const open=labels.length?' open':'';
+  return `<details class="edition-lineup-meta"${open}>`
+    + '<summary>出演者ごとの詳細（プログラム・ステージ・時間）</summary>'
+    + '<table><thead><tr><th>名前</th><th>PROGRAM</th><th>STAGE</th>'
+    + '<th>DAY</th><th>START</th><th>END</th></tr></thead>'
+    + `<tbody>${rows}</tbody></table></details>`;
+}
+function updateProgramField(ei,pi,key,value){
+  const ed=editions[ei];
+  const p=ed?.programs?.[pi];
+  if(!p) return;
+  p[key]=value;
+  if(key==='NAME'&&!p._row){
+    const id=programSlugSuggestion_(value,editionProgramId_(ed),pi);
+    if(!p.PROGRAM_ID||/^.+-p\d+$/.test(p.PROGRAM_ID)){
+      p.PROGRAM_ID=id;
+      const row=document.querySelector(`[data-program-row="${pi}"]`);
+      const input=row?.querySelector('input[oninput*="PROGRAM_ID"]');
+      if(input) input.value=id;
+    }
+  }
+  markFormDirty();
+  refreshDetailPreviewSafely_();
+}
+function addEditionProgram(ei){
+  const ed=editions[ei];
+  if(!ed) return;
+  ed.programs=ed.programs||[];
+  const p={
+    _row:null, EDITION_ID:editionProgramId_(ed), NAME:'', NAME_JA:'', SERIES:'',
+    TYPE:'show', DATE:'', DATE_END:'', START:'', END:'', ROOM:'', PLACE:'',
+    VENUE_ID:'', LAT:'', LNG:'', TICKET:'', DESC:'', DESC_EN:'', URL:'',
+    HIGHLIGHT:'', SORT:'', STATUS:'published',
+  };
+  p.PROGRAM_ID=programSlugSuggestion_('',editionProgramId_(ed),ed.programs.length);
+  ed.programs.push(p);
+  markFormDirty();
+  renderEditions();
+  toast('プログラムを追加しました','info');
+}
+function moveEditionProgram(ei,pi,delta){
+  const list=editions[ei]?.programs||[];
+  const to=pi+delta;
+  if(to<0||to>=list.length) return;
+  [list[pi],list[to]]=[list[to],list[pi]];
+  markFormDirty();
+  renderEditions();
+}
+function removeEditionProgram(ei,pi){
+  const ed=editions[ei];
+  if(!ed?.programs) return;
+  const removedId=programValue_(ed.programs[pi],'PROGRAM_ID');
+  let cleared=0;
+  Object.values(ed.lineupMeta||{}).forEach(bucket=>{
+    const rows=Array.isArray(bucket)?bucket:[bucket];
+    rows.forEach(meta=>{
+      if(removedId&&meta&&String(meta.PROGRAM_ID||'').trim()===removedId){
+        meta.PROGRAM_ID='';
+        cleared++;
+      }
+    });
+  });
+  ed.programs.splice(pi,1);
+  markFormDirty();
+  renderEditions();
+  toast(cleared ? `${cleared}組のプログラム指定を外しました` : '削除しました。保存で反映されます', cleared ? 'warning' : 'info');
+}
+function updateLineupMetaField(ei,rowIndex,key,value){
+  const ed=editions[ei];
+  if(!ed) return;
+  const labels=ed.lineup||[];
+  const counts={};
+  let target;
+  labels.forEach((name,index)=>{
+    const k=lineupArtistKey(name);
+    const occurrence=counts[k]||0;
+    counts[k]=occurrence+1;
+    if(index===rowIndex) target={k,occurrence};
+  });
+  if(!target) return;
+  ed.lineupMeta=ed.lineupMeta||{};
+  const current=ed.lineupMeta[target.k];
+  const bucket=Array.isArray(current)?current:(current?[current]:[]);
+  bucket[target.occurrence]={...(bucket[target.occurrence]||{}),[key]:value};
+  ed.lineupMeta[target.k]=bucket;
+  markFormDirty();
+  refreshDetailPreviewSafely_();
 }
 
 // EDITIONS / LINEUPS シートを優先して開催回を読み込む。GASが未接続の場合は
@@ -5179,13 +5387,18 @@ async function loadEditionsFromSheet(festivalId){
   try{
     const results=await Promise.all([
       fetch(GAS_URL+'?action=get_sheet&sheet=EDITIONS').then(r=>r.json()),
-      fetch(GAS_URL+'?action=get_sheet&sheet=LINEUPS').then(r=>r.json())
+      fetch(GAS_URL+'?action=get_sheet&sheet=LINEUPS').then(r=>r.json()),
+      fetch(GAS_URL+'?action=get_sheet&sheet=PROGRAMS').then(r=>r.json()).catch(()=>({status:'error'}))
     ]);
-    const er=results[0], lr=results[1];
+    const er=results[0], lr=results[1], pr=results[2];
     /* get_sheet は列名を小文字で返す（EDITION_ID→edition_id）。
        正規化しないと以降の照合が全滅する（§9-97 の根本原因）。 */
     if(er&&Array.isArray(er.rows)) er.rows=canonicalizeRows(er.rows);
     if(lr&&Array.isArray(lr.rows)) lr.rows=canonicalizeRows(lr.rows);
+    if(pr&&Array.isArray(pr.rows)) pr.rows=canonicalizeRows(pr.rows);
+    programSheetAvailable=pr?.status==='ok'&&Array.isArray(pr.rows);
+    programSheetRows=programSheetAvailable?pr.rows:[];
+    programSheetMaxRow=Math.max(1,...programSheetRows.map(r=>Number(r._row)||0));
     if(er.status!=='ok'||!Array.isArray(er.rows)){
       /* 黙って抜けると、開催回が「シートのどの行か」を失ったまま残る。
          その状態で保存すると全部が新規扱いになり、末尾に重複が積まれる。
@@ -5231,7 +5444,9 @@ async function loadEditionsFromSheet(festivalId){
         .sort((a,b)=>(Number(a.SORT)||0)-(Number(b.SORT)||0))
         .map(x=>lineupDisplayLabel(x)).filter(Boolean);
       const lrRaw=lineupSheetRows.filter(x=>String(x.EDITION_ID||'').trim()===eid).sort((a,b)=>(Number(a.SORT)||0)-(Number(b.SORT)||0));
-      const loaded={_row:row._row,_editionId:eid,_sheetRow:{...row},_lineupRows:lrRaw,year:row.EDITION||'',edition:'',date:[row.DATE_START,row.DATE_END].filter(Boolean).map(fmtDate).filter(Boolean).join('/'),location:row.LOCATION||'',location_ja:row.LOCATION_JA||'',pref:row.PREF||'',venueId:row.VENUE_ID||'',address:row.ADDRESS||'',lat:row.LAT||'',lng:row.LNG||'',ticketUrl:row.TICKETURL||'',flyer:row.FLYER||'',status:row.STATUS||'announced',lineup:lrRows};
+      const programs=programSheetRows.filter(x=>String(x.EDITION_ID||'').trim()===eid).sort((a,b)=>(Number(a.SORT)||0)-(Number(b.SORT)||0)).map(x=>({_row:x._row,...x}));
+      const lineupMeta={}; const metaCounts={}; lrRaw.forEach(x=>{const name=lineupDisplayLabel(x),key=lineupArtistKey(name),idx=metaCounts[key]||0;metaCounts[key]=idx+1;lineupMeta[key]=lineupMeta[key]||[];lineupMeta[key][idx]={PROGRAM_ID:x.PROGRAM_ID||'',STAGE:x.STAGE||'',DAY:x.DAY||'',START:x.START||'',END:x.END||''};});
+      const loaded={_row:row._row,_editionId:eid,_sheetRow:{...row},_lineupRows:lrRaw,programs,lineupMeta,year:row.EDITION||'',edition:'',date:[row.DATE_START,row.DATE_END].filter(Boolean).map(fmtDate).filter(Boolean).join('/'),location:row.LOCATION||'',location_ja:row.LOCATION_JA||'',pref:row.PREF||'',venueId:row.VENUE_ID||'',address:row.ADDRESS||'',lat:row.LAT||'',lng:row.LNG||'',ticketUrl:row.TICKETURL||'',flyer:row.FLYER||'',status:row.STATUS||'announced',programLayout:row.PROGRAM_LAYOUT||'',lineup:lrRows};
       const pending=pendingByYear.get(String(loaded.year));
       if(pending){
         const snapshot=editionsProvisionalSnapshot.get(String(loaded.year));
@@ -6746,7 +6961,7 @@ const SHEET_FIELD_NAMES = [
      §9-66 の EDITIONS 重複ガードも同じ理由で空振りしていた（8/17・8/23 再発）。 */
   'EDITION_ID','FESTIVAL_ID','EDITION','DATE_START','DATE_END','LOCATION','LOCATION_JA',
   'PREF','VENUE_ID','ADDRESS','LAT','LNG','TICKETURL','FLYER','STATUS',
-  'ARTIST_ID','ACT_LABEL','SET_TYPE','STAGE','DAY','START','END','SORT',
+  'ARTIST_ID','ACT_LABEL','SET_TYPE','STAGE','DAY','START','END','SORT','PROGRAM_ID','PROGRAM_LAYOUT','NAME','NAME_JA','SERIES','TYPE','DATE','DATE_END','ROOM','PLACE','TICKET','DESC','DESC_EN','URL','HIGHLIGHT',
   'BOOKING_AGENCY','BOOKING_URL','BOOKING_TERRITORY','BOOKING_ASIA_AGENCY','BOOKING_ASIA_URL','BOOKING_ASIA_TERRITORY','BOOKING_CHECKED',
 ];
 /* 同じ列に複数の正しい綴り（editionId と EDITION_ID）があるため、配列で持つ。 */
@@ -7634,7 +7849,7 @@ function festivalEditionsForSave(sourceEditions=editions){
      同じ画面でもう一度保存しても増殖しない
    ・既存行に重複が積まれていた場合も、この同期が余り行を空白化するので
      **保存するだけで自然に掃除される** */
-function syncLineupRowsForEdition(eid, labels, existingRows, requests){
+function syncLineupRowsForEdition(eid, labels, existingRows, requests, metaFor){
   const rows=[...(existingRows||[])]
     .filter(lr=>Number.isInteger(Number(lr._row))&&Number(lr._row)>=2)
     .sort((a,b)=>Number(a._row)-Number(b._row));
@@ -7642,12 +7857,16 @@ function syncLineupRowsForEdition(eid, labels, existingRows, requests){
   const used=new Set();
   const written=[];
   const count=Math.max(rows.length, clean.length);
+  const occurrences={};
   for(let i=0;i<count;i++){
     const inputLabel=clean[i]||'';
+    const inputKey=lineupArtistKey(inputLabel);
+    const occurrence=occurrences[inputKey]||0;
+    occurrences[inputKey]=occurrence+1;
+    const meta=metaFor ? (metaFor(inputLabel,occurrence)||{}) : {};
     if(i<rows.length){
       const rowNumber=Number(rows[i]._row);
       if(inputLabel){
-        const inputKey=lineupArtistKey(inputLabel);
         const resolved=lineupResolvedLabel(inputLabel);
         const matchIndex=rows.findIndex((candidate,index)=>!used.has(index)
           && lineupRowKeys(candidate).has(inputKey));
@@ -7661,11 +7880,23 @@ function syncLineupRowsForEdition(eid, labels, existingRows, requests){
         const source=matched||{};
         /* 送るのは正規の列名だけ。行オブジェクトを丸ごとスプレッドすると、
            get_sheet 由来の小文字キー（edition_id）と大文字キーが二重に載る。 */
-        const payload={action:'update_row',sheet:'LINEUPS',row:rowNumber,EDITION_ID:eid,ACT_LABEL:actLabel,ARTIST_ID:keepId,SET_TYPE:source.SET_TYPE||'dj',STAGE:source.STAGE||'',DAY:source.DAY||'',START:source.START||'',END:source.END||'',SORT:String(i+1)};
+        const value=(key,fallback)=>Object.prototype.hasOwnProperty.call(meta,key)
+          ? String(meta[key]??'') : String(fallback??'');
+        const payload={
+          action:'update_row', sheet:'LINEUPS', row:rowNumber, EDITION_ID:eid,
+          ACT_LABEL:actLabel, ARTIST_ID:keepId, SET_TYPE:source.SET_TYPE||'dj',
+          STAGE:value('STAGE',source.STAGE), DAY:value('DAY',source.DAY),
+          START:value('START',source.START), END:value('END',source.END),
+          PROGRAM_ID:value('PROGRAM_ID',source.PROGRAM_ID), SORT:String(i+1),
+        };
         queueGasWrite(requests, payload, actLabel);
-        written.push({_row:rowNumber,EDITION_ID:eid,ACT_LABEL:actLabel,ARTIST_ID:keepId,SET_TYPE:source.SET_TYPE||'dj',STAGE:source.STAGE||'',DAY:source.DAY||'',START:source.START||'',END:source.END||'',SORT:String(i+1)});
+        written.push({...payload,_row:rowNumber});
       } else {
-        queueGasWrite(requests, {action:'update_row',sheet:'LINEUPS',row:rowNumber,EDITION_ID:'',ARTIST_ID:'',ACT_LABEL:'',SET_TYPE:'',STAGE:'',DAY:'',START:'',END:'',SORT:''}, '行'+rowNumber);
+        queueGasWrite(requests, {
+          action:'update_row', sheet:'LINEUPS', row:rowNumber, EDITION_ID:'',
+          ARTIST_ID:'', ACT_LABEL:'', SET_TYPE:'', STAGE:'', DAY:'', START:'',
+          END:'', PROGRAM_ID:'', SORT:'',
+        }, '行'+rowNumber);
       }
     } else {
       const rowNumber=++lineupSheetMaxRow;
@@ -7680,15 +7911,107 @@ function syncLineupRowsForEdition(eid, labels, existingRows, requests){
       const source=matched||{};
       const actLabel=artist && lineupArtistKey(artist.id)===lineupArtistKey(inputLabel)
         ? (artist.name||artist.id) : inputLabel;
-      const payload={action:'update_row',sheet:'LINEUPS',row:rowNumber,EDITION_ID:eid,ARTIST_ID:keepId,ACT_LABEL:actLabel,SET_TYPE:source.SET_TYPE||'dj',STAGE:source.STAGE||'',DAY:source.DAY||'',START:source.START||'',END:source.END||'',SORT:String(i+1)};
+      const value=(key,fallback)=>Object.prototype.hasOwnProperty.call(meta,key)
+        ? String(meta[key]??'') : String(fallback??'');
+      const payload={
+        action:'update_row', sheet:'LINEUPS', row:rowNumber, EDITION_ID:eid,
+        ARTIST_ID:keepId, ACT_LABEL:actLabel, SET_TYPE:source.SET_TYPE||'dj',
+        STAGE:value('STAGE',source.STAGE), DAY:value('DAY',source.DAY),
+        START:value('START',source.START), END:value('END',source.END),
+        PROGRAM_ID:value('PROGRAM_ID',source.PROGRAM_ID), SORT:String(i+1),
+      };
       queueGasWrite(requests, payload, actLabel);
-      written.push({_row:rowNumber,EDITION_ID:eid,ACT_LABEL:actLabel,ARTIST_ID:keepId,SET_TYPE:source.SET_TYPE||'dj',STAGE:source.STAGE||'',DAY:source.DAY||'',START:source.START||'',END:source.END||'',SORT:String(i+1)});
+      written.push({...payload,_row:rowNumber});
     }
   }
   lineupSheetRows=lineupSheetRows.filter(x=>String(x.EDITION_ID||'').trim()!==String(eid).trim()).concat(written);
   return written;
 }
 
+function programValidationErrors_(eid, programs){
+  const errors=[];
+  const idRe=/^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+  const dateRe=/^\d{4}-\d{2}-\d{2}$/;
+  const timeRe=/^\d{2}:\d{2}$/;
+  const seen=new Set();
+  const existing=new Map();
+  programSheetRows.forEach(r=>{
+    const id=String(r.PROGRAM_ID||'').trim();
+    if(id) existing.set(id,(existing.get(id)||0)+1);
+  });
+  (programs||[]).forEach((p,i)=>{
+    const label='PROGRAMS '+(i+1)+'行目';
+    const id=programValue_(p,'PROGRAM_ID');
+    const date=programValue_(p,'DATE');
+    const end=programValue_(p,'DATE_END');
+    const start=programValue_(p,'START');
+    const finish=programValue_(p,'END');
+    const lat=programValue_(p,'LAT');
+    const lng=programValue_(p,'LNG');
+    if(!id) errors.push(label+'のPROGRAM_IDが空です');
+    else if(!idRe.test(id)) errors.push(label+'のPROGRAM_IDが形式違反です: '+id);
+    else if(seen.has(id)||existing.get(id)>1
+      ||(existing.has(id)&&!(p._row&&(programs||[]).some(item=>Number(item._row)===Number(p._row))))){
+      errors.push(label+'のPROGRAM_IDがシート全体で重複しています: '+id);
+    } else seen.add(id);
+    if(!programValue_(p,'NAME')) errors.push(label+'のNAMEが空です');
+    if(date&&!dateRe.test(date)) errors.push(label+'のDATEが不正です: '+date);
+    if(end&&!dateRe.test(end)) errors.push(label+'のDATE_ENDが不正です: '+end);
+    if(start&&!timeRe.test(start)) errors.push(label+'のSTARTが不正です: '+start);
+    if(finish&&!timeRe.test(finish)) errors.push(label+'のENDが不正です: '+finish);
+    if(lat&&!/^[-+]?\d+(?:\.\d+)?$/.test(lat)) errors.push(label+'のLATが不正です: '+lat);
+    if(lng&&!/^[-+]?\d+(?:\.\d+)?$/.test(lng)) errors.push(label+'のLNGが不正です: '+lng);
+  });
+  return errors;
+}
+function lineupProgramValidationErrors_(eid, labels, programs, metaFor){
+  const valid=new Set((programs||[]).map(p=>programValue_(p,'PROGRAM_ID')).filter(Boolean));
+  const errors=[];
+  const occurrences={};
+  (labels||[]).forEach(label=>{
+    const name=String(label||'').trim();
+    if(!name) return;
+    const key=lineupArtistKey(name);
+    const occurrence=occurrences[key]||0;
+    occurrences[key]=occurrence+1;
+    const meta=metaFor ? (metaFor(name,occurrence)||{}) : {};
+    const programId=String(meta.PROGRAM_ID||'').trim();
+    if(programId&&!valid.has(programId)){
+      errors.push(`出演者「${name}」のプログラム（${programId}）は削除されています。選び直してください`);
+    }
+  });
+  return errors;
+}
+function syncProgramRowsForEdition(eid, programs, existingRows, requests){
+  const errors=programValidationErrors_(eid,programs);
+  if(errors.length) throw new Error(errors.join('\n'));
+  const rows=[...(existingRows||[])].filter(r=>Number.isInteger(Number(r._row))&&Number(r._row)>=2)
+    .sort((a,b)=>Number(a._row)-Number(b._row));
+  const items=programs||[];
+  const count=Math.max(rows.length,items.length);
+  const written=[];
+  for(let i=0;i<count;i++){
+    const p=items[i];
+    const rowNumber=i<rows.length?Number(rows[i]._row):++programSheetMaxRow;
+    const payload={action:'update_row',sheet:'PROGRAMS',row:rowNumber};
+    PROGRAM_COLUMNS.forEach(key=>{
+      payload[key]=p?String(key==='SORT'?i+1:(p[key]??'')):'';
+    });
+    const label=p?'PROGRAM '+(p.NAME||p.PROGRAM_ID):'行'+rowNumber;
+    queueGasWrite(requests,payload,label,'program');
+    if(p){
+      p._row=rowNumber;
+      p.EDITION_ID=eid;
+      written.push({_row:rowNumber,...PROGRAM_COLUMNS.reduce((out,key)=>{
+        out[key]=payload[key];
+        return out;
+      },{})});
+    }
+  }
+  programSheetRows=programSheetRows.filter(r=>String(r.EDITION_ID||'').trim()!==String(eid).trim())
+    .concat(written);
+  return written;
+}
 function syncExistingEditionRows(festivalId, sourceEditions=editions){
   const rows=sourceEditions.filter(e=>e._row&&e._editionId);
   if(!rows.length) return Promise.resolve();
@@ -7702,14 +8025,16 @@ function syncExistingEditionRows(festivalId, sourceEditions=editions){
     queueGasWrite(requests, {action:'update_row',sheet:'EDITIONS',row:rowNumber,...base,
       EDITION_ID:e._editionId,FESTIVAL_ID:festivalId,EDITION:e.year||'',DATE_START:parts[0]||'',DATE_END:parts[1]||parts[0]||'',
       LOCATION:e.location||'',LOCATION_JA:e.location_ja||'',PREF:e.pref||(e._sheetRow||{}).PREF||'',ADDRESS:e.address||'',LAT:e.lat||'',LNG:e.lng||'',
-      TICKETURL:e.ticketUrl||'',FLYER:e.flyer||'',STATUS:e.status||''}, 'EDITION '+e._editionId, 'edition');
+        TICKETURL:e.ticketUrl||'',FLYER:e.flyer||'',STATUS:e.status||'',PROGRAM_LAYOUT:e.programLayout||''}, 'EDITION '+e._editionId, 'edition');
     (e._lineupRows||[]).forEach(lr=>{
       const lineupRowNumber=Number(lr._row);
       if(!Number.isInteger(lineupRowNumber)||lineupRowNumber<2) throw new Error('LINEUPSの行番号が不正です: '+lr._row);
     });
     /* 以前は「行数が同じ」前提の1:1上書きだった。アーティストを追加すると
        黙って消え、削除すると古い行が残った。増減両対応の同期に置き換える。 */
-    e._lineupRows=syncLineupRowsForEdition(e._editionId, e.lineup, e._lineupRows, requests);
+    if(programSheetAvailable) e.programs=syncProgramRowsForEdition(e._editionId,e.programs||[],e.programs||[],requests);
+    const metaFor=(label,occurrence)=>getLineupMeta_(e,label,occurrence);
+    e._lineupRows=syncLineupRowsForEdition(e._editionId, e.lineup, e._lineupRows||[], requests, metaFor);
   });
   return runGasWrites(requests);
 }
@@ -7744,13 +8069,15 @@ function syncNewEditionRows(festivalId, sourceEditions=editions){
     if(!existingRow) usedRows.add(targetRow);
     // GASの既存 update_row は指定行が末尾の次でも追記できるため、
     // 新規専用ハンドラを要求せず同じ認証・ヘッダー写像を使う。
-    queueGasWrite(requests, {action:'update_row',sheet:'EDITIONS',row:targetRow,EDITION_ID:eid,FESTIVAL_ID:festivalId,EDITION:e.year,DATE_START:parts[0]||'',DATE_END:parts[1]||parts[0]||'',LOCATION:e.location||'',LOCATION_JA:e.location_ja||'',VENUE_ID:e.venueId||'',PREF:e.pref||festivalPrefFallback(),ADDRESS:e.address||'',LAT:e.lat||'',LNG:e.lng||'',TICKETURL:e.ticketUrl||'',FLYER:e.flyer||'',STATUS:e.status||''}, 'EDITION '+eid, 'edition');
+    queueGasWrite(requests, {action:'update_row',sheet:'EDITIONS',row:targetRow,EDITION_ID:eid,FESTIVAL_ID:festivalId,EDITION:e.year,DATE_START:parts[0]||'',DATE_END:parts[1]||parts[0]||'',LOCATION:e.location||'',LOCATION_JA:e.location_ja||'',VENUE_ID:e.venueId||'',PREF:e.pref||festivalPrefFallback(),ADDRESS:e.address||'',LAT:e.lat||'',LNG:e.lng||'',TICKETURL:e.ticketUrl||'',FLYER:e.flyer||'',STATUS:e.status||'',PROGRAM_LAYOUT:e.programLayout||''}, 'EDITION '+eid, 'edition');
     /* LINEUPS も EDITIONS と同じく upsert。以前はここが無条件の末尾追記で、
        保存のたびに全ラインナップが積み上がった（重複事故の本体）。
        この開催回の既存行はセッション台帳（lineupSheetRows）から引く。
        真に新規なら空配列 = 全行追記になる。 */
+    if(programSheetAvailable) e.programs=syncProgramRowsForEdition(eid,e.programs||[],programSheetRows.filter(x=>String(x.EDITION_ID||'').trim()===eid),requests);
+    const metaFor=(label,occurrence)=>getLineupMeta_(e,label,occurrence);
     e._lineupRows=syncLineupRowsForEdition(eid, e.lineup,
-      lineupSheetRows.filter(x=>String(x.EDITION_ID||'').trim()===eid), requests);
+      lineupSheetRows.filter(x=>String(x.EDITION_ID||'').trim()===eid), requests, metaFor);
     /* 保存後は「既存の開催回」として扱う。これが無かったため、同じ画面での
        再保存が毎回「新規」扱いになり、追記が繰り返された。 */
     e._row=targetRow;
@@ -7802,6 +8129,11 @@ function validateEditionSyncBeforeSave(festivalId, sourceEditions=editions){
     const existingRow=editionRowById.get(eid);
     if(e._row && existingRow && Number(e._row)!==Number(existingRow)){
       errors.push('EDITIONSの行番号が変わっています: '+eid+'（再読み込みしてから保存してください）');
+    }
+    if(programSheetAvailable){
+      errors.push(...programValidationErrors_(eid,e.programs||[]));
+      const metaFor=(label,occurrence)=>getLineupMeta_(e,label,occurrence);
+      errors.push(...lineupProgramValidationErrors_(eid,e.lineup||[],e.programs||[],metaFor));
     }
   });
   return [...new Set(errors)];
@@ -8746,7 +9078,7 @@ function openHomeDashboard(){
    2026-07-23 のフェス全ページ消失事故の再発防止: 欠落・失敗を握りつぶさない） */
 function fetchAllSheets(sheetNames, opts){
   opts = opts || {};
-  const SECTION_BY_SHEET = {VENUES:'venue',FESTIVALS:'festival',ARTISTS:'artist',EVENTS:'event',ARTICLES:'article',AUTHORS:'author',EDITIONS:null,LINEUPS:null};
+  const SECTION_BY_SHEET = {VENUES:'venue',FESTIVALS:'festival',ARTISTS:'artist',EVENTS:'event',ARTICLES:'article',AUTHORS:'author',EDITIONS:null,LINEUPS:null,PROGRAMS:null};
   const result = {};
   const missing = [];
   sheetNames.forEach(s => {
@@ -8812,6 +9144,28 @@ function fetchAllSheets(sheetNames, opts){
       }
       return result;
     });
+}
+
+/* 公開経路で使う任意シート。未作成・一時的な取得失敗では処理を止めず、
+   配列として取得できたときだけ data に載せる。呼び出し側から順番に呼ぶことで
+   GAS への GET を同時実行しない。 */
+function fetchOptionalSheetInto(data, sheet, opts){
+  opts = opts || {};
+  return fetch(GAS_URL+'?action=get_sheet&sheet='+sheet).then(r=>r.json()).then(x=>{
+    if(x.status==='ok' && Array.isArray(x.rows)) data[sheet] = canonicalizeRows(x.rows);
+    else if(opts.warn) console.warn('PROGRAMS を取得できませんでした（シート未作成なら正常）');
+    else if(opts.fallback) data[sheet] = opts.fallback;
+    return data;
+  }).catch(()=>{
+    if(opts.warn) console.warn('PROGRAMS を取得できませんでした（シート未作成なら正常）');
+    else if(opts.fallback) data[sheet] = opts.fallback;
+    return data;
+  });
+}
+
+function fetchOptionalSheetsInto(data, sheets){
+  return sheets.reduce((chain, item) => chain.then(() =>
+    fetchOptionalSheetInto(data, item.sheet, item.opts)), Promise.resolve(data));
 }
 function renderHomeDashboard(data){
   const overlay=document.createElement('div');
@@ -9931,6 +10285,7 @@ function buildFullDataJs(d){
   lines.push(buildFestivalsJs(d.FESTIVALS||[]));
   lines.push(buildVenuesJs(d.VENUES||[]));
   lines.push(buildArticlesJs(d.ARTICLES||[]));
+  if(Array.isArray(d.PROGRAMS)) lines.push(buildProgramsJs(d.PROGRAMS));
   return lines.join('\n\n');
 }
 
@@ -10097,6 +10452,12 @@ function publishSanityCheck(d){
       +(dupIssues.length>10?'\n  …他 '+(dupIssues.length-10)+' 件':'');
     return {ok:false, message:'⛔ 同じ ID の行が重複しています。このまま公開すると必ず失敗します。\n'
       +detail+'\n\nスプレッドシートで、どちらか一方の行を削除してから再実行してください。'};
+  }
+  if(Array.isArray(d.PROGRAMS)){
+    const seenPrograms=new Map(), dupPrograms=[];
+    d.PROGRAMS.forEach(r=>{ const id=String(r.PROGRAM_ID||'').trim(); if(!id || String(r.STATUS||'').toLowerCase()==='draft' || String(r.STATUS||'').toLowerCase()==='archived') return; if(!seenPrograms.has(id)) seenPrograms.set(id,[]); seenPrograms.get(id).push(Number(r._row)||0); });
+    seenPrograms.forEach((rows,id)=>{ if(rows.length>1) dupPrograms.push({id,rows}); });
+    if(dupPrograms.length){ const detail=dupPrograms.slice(0,10).map(x=>'  ・PROGRAMS "'+x.id+'" — '+x.rows.filter(Boolean).map(r=>r+'行目').join(' と ')).join('\n'); return {ok:false,message:'⛔ PROGRAM_ID が重複しています。\n'+detail}; }
   }
 
   /* EDITIONS の FESTIVAL_ID 参照。
@@ -10389,9 +10750,12 @@ function publishContentDiff_(liveText, newText){
 function exportDataJs(){
   if(!cmsIsAdmin_()) return toast('この操作は管理者だけができます','error');
   toast('書き出し中…','info');
-  fetchAllSheets(['VENUES','FESTIVALS','ARTISTS','EVENTS','ARTICLES'],{fresh:true,perSheet:true}).then(d=>Promise.all(
-    ['EDITIONS','LINEUPS'].map(sheet => fetch(GAS_URL+'?action=get_sheet&sheet='+sheet).then(r=>r.json()).then(x => ({sheet, rows:x.status==='ok'&&Array.isArray(x.rows)?canonicalizeRows(x.rows):[]})).catch(() => ({sheet, rows:[]})))
-  ).then(optional => { optional.forEach(x => { d[x.sheet] = x.rows; }); return d; })).then(d=>{
+  fetchAllSheets(['VENUES','FESTIVALS','ARTISTS','EVENTS','ARTICLES'],{fresh:true,perSheet:true})
+  .then(d=>fetchOptionalSheetsInto(d,[
+    {sheet:'EDITIONS',opts:{fallback:[]}},
+    {sheet:'LINEUPS',opts:{fallback:[]}},
+    {sheet:'PROGRAMS',opts:{warn:true}},
+  ])).then(d=>{
     const sane = publishSanityCheck(d);
     if(!sane.ok) return toast(sane.message,'error');
     const content=buildFullDataJs(d);
@@ -10506,6 +10870,7 @@ function viewPendingChanges(){
   const btn=document.getElementById('btn-pending-view');
   if(btn){btn.disabled=true;btn.dataset.originalText=btn.innerHTML;btn.innerHTML='確認中…';}
   fetchAllSheets(['VENUES','FESTIVALS','ARTISTS','EVENTS','ARTICLES'],{fresh:true,perSheet:true})
+    .then(d=>fetchOptionalSheetInto(d,'PROGRAMS',{warn:true}))
     .then(d=>{const sane=publishSanityCheck(d);if(!sane.ok)throw new Error(sane.message);const content=buildFullDataJs(d);return fetchPublishedDataJs().then(live=>({d,content,live}));})
     .then(({d,content,live})=>showPendingChanges_(buildPendingChanges_(live,content,d),content,false,live))
     .catch(e=>{console.error('Pending changes error:',e);aiFail('公開待ちの確認',e.message);})
@@ -10525,9 +10890,10 @@ function publishDataJs(opts){
      公開処理が必ず失敗する**ため、押す前に見る必要がある（§9-66）。
      取れなかった場合は d.EDITIONS が未定義になり、重複検査は黙って飛ばす。 */
   fetchAllSheets(['VENUES','FESTIVALS','ARTISTS','EVENTS','ARTICLES'],{fresh:true,perSheet:true})
-    .then(d => fetch(GAS_URL+'?action=get_sheet&sheet=EDITIONS').then(r=>r.json())
-      .then(x => { if(x.status==='ok' && Array.isArray(x.rows)) d.EDITIONS = canonicalizeRows(x.rows); return d; })
-      .catch(() => d))
+    .then(d => fetchOptionalSheetsInto(d,[
+      {sheet:'EDITIONS'},
+      {sheet:'PROGRAMS',opts:{warn:true}},
+    ]))
     .then(d=>{
     const sane = publishSanityCheck(d);
     if(!sane.ok) throw new Error(sane.message);
@@ -10791,6 +11157,11 @@ function buildFestivalsJs(rows){
     return l.join('\n');
   });
   return 'const FESTIVALS = [\n'+items.join('\n')+'\n];';
+}
+function buildProgramsJs(rows){
+  const fields=['PROGRAM_ID','EDITION_ID','NAME','NAME_JA','SERIES','TYPE','DATE','DATE_END','START','END','ROOM','PLACE','VENUE_ID','LAT','LNG','TICKET','DESC','DESC_EN','URL','HIGHLIGHT','SORT','STATUS'];
+  const items=(rows||[]).filter(r=>{const s=String(r.STATUS||'').toLowerCase();return String(r.PROGRAM_ID||'').trim()&&s!=='draft'&&s!=='archived';}).map(r=>{const out={};fields.forEach(k=>{if(r[k]!==undefined&&r[k]!=='' )out[k]=r[k];});return JSON.stringify(out);});
+  return 'const PROGRAMS = ['+items.join(',')+'];';
 }
 function buildVenuesJs(rows){
   // draft と id 無し行は公開しない（ARTICLES と同じルール）

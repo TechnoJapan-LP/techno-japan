@@ -103,6 +103,10 @@ input,select,textarea,button{font-family:var(--font-body);font-size:.9rem;color:
 .edition-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:10px}
 .edition-fields label,.edition-lineup-label{display:flex;flex-direction:column;gap:5px;font-family:var(--font-mono);font-size:.62rem;letter-spacing:.04em;color:var(--text3)}
 .edition-fields input,.edition-lineup-label input,.edition-lineup-label textarea{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:8px 10px;font-size:.85rem;color:var(--text);min-width:0;font-family:inherit;resize:vertical}
+.edition-program-row{border:1px solid var(--border);border-radius:var(--radius);padding:12px;margin-bottom:12px}
+.edition-program-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.edition-program-actions span{display:flex;gap:6px}
+.edition-program-fields{grid-template-columns:repeat(4,minmax(0,1fr))}
 .edition-lineup-label{margin-top:4px}
 .lineup-link-preview{margin-top:2px;border:1px solid var(--border);border-radius:var(--radius);background:var(--bg2);padding:8px 10px;display:flex;flex-direction:column;gap:5px;min-width:0;overflow-wrap:anywhere;text-transform:none;letter-spacing:normal}
 .lineup-link-preview-summary{font-family:var(--font-mono);font-size:.68rem;color:var(--text2);line-height:1.45}
@@ -124,6 +128,7 @@ input,select,textarea,button{font-family:var(--font-body);font-size:.9rem;color:
 .edition-add-input[hidden]{display:none}
 .edition-add-input label{display:flex;flex-direction:column;gap:4px;font-family:var(--font-mono);font-size:.65rem;color:var(--text3)}
 .edition-add-input input{width:110px;background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:8px 10px;color:var(--text);font-size:.85rem}
+@media(max-width:900px){.edition-program-fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.edition-fields{grid-template-columns:1fr}.edition-selector-row{flex-wrap:wrap}}
 .gradient-presets{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
 .gradient-swatch{width:40px;height:26px;border-radius:4px;cursor:pointer;border:2px solid transparent;transition:.2s}

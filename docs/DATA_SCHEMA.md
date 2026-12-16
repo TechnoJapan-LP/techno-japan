@@ -289,7 +289,21 @@ ID 規約違反7件の是正(§1.1)ではリダイレクトを設けたが、そ
 
 > 移行済み: 既存の開催回は EDITIONS シートへ投入済み。NAME内の年と開催回の年が食い違う行は要確認リストとして扱う。
 
-### 2.4 LINEUPS ★正式入力元（このプロジェクトの核）
+### 2.4 PROGRAMS
+
+フェス開催回に属するプログラム、ショー、展示、会場を持つ表示単位。`PROGRAM_ID` は公開行で一意、`EDITION_ID` は EDITIONS を参照する。`TYPE` は `show` / `conference` / `exhibition` / `ceremony` / `other`、`START` / `END` は `HH:MM`、`LAT` / `LNG` は数値。`STATUS` は他シートと同じ公開規則に従う。
+
+`PROGRAM_LAYOUT` が空欄なら PROGRAMS が2件以上で `programs`、それ以外で LINEUPS に STAGE または START があれば `timetable`。`journey` は自動選択せず、EDITIONS で明示する。`off` は表示しない。指定レイアウトに必要なデータが無い場合は警告して従来表示へ戻す。
+
+### 2.5 EDITIONS / PROGRAM_LAYOUT
+
+EDITIONS の末尾列。値は空欄（自動）/ `timetable` / `programs` / `journey` / `off`。開催回の表示タイプを選ぶ。
+
+### 2.6 LINEUPS の PROGRAM_ID
+
+LINEUPS の末尾列。PROGRAMS の `PROGRAM_ID` を参照し、出演者をプログラム単位にまとめる。空欄は従来の出演者表示とする。参照切れは警告として PROGRAM_ID を空にする。
+
+### 2.7 LINEUPS ★正式入力元（このプロジェクトの核）
 
 フェス開催回 × アーティストの中間テーブル。「探すアプリ」のフィルタ、アーティストページの出演歴、フェス単体アプリのタイムテーブルすべての土台。
 

@@ -1,0 +1,10 @@
+{
+  "festivalId": "snow-machine-japan",
+  "edition": {"EDITION_ID":"stage-only-2026","FESTIVAL_ID":"snow-machine-japan","EDITION":"2026","DATE_START":"2026-07-01","DATE_END":"2026-07-02"},
+  "programs": [],
+  "lineups": [
+    {"EDITION_ID":"stage-only-2026","STAGE":"Main","DAY":"2026-07-01","START":"20:00","ACT_LABEL":"A","SORT":"1"},
+    {"EDITION_ID":"stage-only-2026","STAGE":"Side","DAY":"2026-07-01","START":"21:00","ACT_LABEL":"B","SORT":"2"},
+    {"EDITION_ID":"stage-only-2026","STAGE":"Main","DAY":"2026-07-02","START":"20:00","ACT_LABEL":"C","SORT":"3"}
+  ]
+}

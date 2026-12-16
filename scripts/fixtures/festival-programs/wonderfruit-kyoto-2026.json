@@ -1,0 +1,11 @@
+{
+  "festivalId": "snow-machine-japan",
+  "edition": {"EDITION_ID":"wonderfruit-kyoto-2026","FESTIVAL_ID":"snow-machine-japan","EDITION":"2026","DATE_START":"2026-10-22","DATE_END":"2026-10-25","PREF":"Kyoto","PROGRAM_LAYOUT":"journey"},
+  "programs": [
+    {"PROGRAM_ID":"wonderfruit-kyoto-2026-open","EDITION_ID":"wonderfruit-kyoto-2026","NAME":"Higashiyama","NAME_JA":"東山","SERIES":"OPENING","TYPE":"show","DATE":"2026-10-22","PLACE":"東山","LAT":"35.003","LNG":"135.780","DESC":"Opening route."},
+    {"PROGRAM_ID":"wonderfruit-kyoto-2026-oda","EDITION_ID":"wonderfruit-kyoto-2026","NAME":"Ohara Sanso","NAME_JA":"大原山荘","SERIES":"MIDDLE","TYPE":"other","PLACE":"大原山荘","LAT":"35.118","LNG":"135.819"},
+    {"PROGRAM_ID":"wonderfruit-kyoto-2026-acg","EDITION_ID":"wonderfruit-kyoto-2026","NAME":"ACG Villa Kyoto / Ochill TeaRoom","NAME_JA":"ACG Villa Kyoto / Ochill TeaRoom","SERIES":"MIDDLE","TYPE":"other","PLACE":"ACG Villa Kyoto / Ochill TeaRoom","LAT":"35.016","LNG":"135.768"},
+    {"PROGRAM_ID":"wonderfruit-kyoto-2026-kurama","EDITION_ID":"wonderfruit-kyoto-2026","NAME":"Kurama","NAME_JA":"鞍馬","SERIES":"CLOSING","TYPE":"show","PLACE":"鞍馬"}
+  ],
+  "lineups": []
+}

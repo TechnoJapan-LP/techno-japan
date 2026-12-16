@@ -1,0 +1,8 @@
+{
+  "festivalId": "snow-machine-japan",
+  "edition": {"EDITION_ID":"undated-program-2026","FESTIVAL_ID":"snow-machine-japan","EDITION":"2026","PROGRAM_LAYOUT":"programs"},
+  "programs": [
+    {"PROGRAM_ID":"undated-program-2026-night-walk","EDITION_ID":"undated-program-2026","NAME":"Night Walk","TYPE":"show","STATUS":"published"}
+  ],
+  "lineups": []
+}
