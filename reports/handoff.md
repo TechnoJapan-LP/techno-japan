@@ -20328,3 +20328,4 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 - **変更したパターン**: ごみ箱の日時表示2か所（openTrash / buildRecentChanges_）、preflight のロック取得。
 - **未確認の類似パターン**: 本番 CMS のごみ箱を Chrome で目視は未実施（拡張未接続）。BIG FUN 2007 の英語会場名は 12/18 の Publish pipeline 成功後、本番 /en/festivals/big-fun.html に反映済み（curl で確認）。
 - **次の担当への注意・判断待ち**: preflight は並行実行すると後から来た側が「ほかの preflight の終了を待っています…」と出して待つ（最大60分）。待たずに即失敗させたい用途があれば相談。
+- **追記（同日）**: ユーザー報告で本文の画像パネルを再調整（css v87）。パネル幅 約640px で「画像に適用」が3行目に落ちていた → スライダー固定72px・ボタン詰め・行間4px で2行目に収めた（640px で高さ 185 → 115、前後を同じ手順で撮影）。check_cms_image_tools_compact.mjs に 600px 幅の検査を追加。
