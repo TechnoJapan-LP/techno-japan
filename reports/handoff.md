@@ -20155,7 +20155,7 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 - ユーザー判断「Festival の基本スペックはなくてもよい」により、フェス詳細ページ（JA/EN）の `festival-specs`（所在地・チケット・公式サイトの3行表）を削除した。2026-12-10 の cbbf7cd35 / f9c7fe405 で足したもの。
 - 会場ページの基本スペック表（`venue-facts basic-specs`）は残した。上部の Facts 帯（Date/Location/Prefecture/Genre/Lineup/Editions）も残した。
 - チケット・公式サイトへのリンクは、従来どおり Facts 帯の下のボタン（`festival-ticket-link` / `festival-official-link`）にある。
-- 実装は Codex（build-detail-pages.mjs / cms.js のプレビュー / detail.css / check_cms_detail_preview.mjs）。cms.js v287、detail.css v111。
+- 実装は Codex（build-detail-pages.mjs / cms.js のプレビュー / detail.css / check_cms_detail_preview.mjs）。cms.js v288（途中で v287 から上げ直し）、detail.css v111。
 
 ### コミット
 - このエントリを含むコミット（feat: フェス詳細の基本スペック表を削除）。
