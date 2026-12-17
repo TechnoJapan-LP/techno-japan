@@ -75,7 +75,7 @@ const DATA_PATH = path.join(LP_DIR, 'data.js');
    次に共通ルールを触ったときは 226ページに新CSSが届かない。
    呼び出し側で上書きできる引数にしておくと同じことが起きるので定数にする。
    CSS を変更したら、ここを上げて全詳細ページを再生成する。AUDIT §9-44。 */
-const DETAIL_CSS_VERSION = 110;
+const DETAIL_CSS_VERSION = 111;
 
 /* 記事ページの演出アセット。**べた書きしないこと。**
 
@@ -2818,15 +2818,6 @@ function festivalPageV2Body({ f, editions, lineupsByEdition, programs = [], arti
         <div class="fact"><span class="mono">Lineup</span><span class="disp fact-big">${lineupCount}</span><span class="mono">artists</span></div>${programFact ? `\n        ${programFact}` : ''}
         <div class="fact"><span class="mono">Editions</span><span class="disp fact-big">${editions.length}</span><span class="mono">since ${esc(String(firstYear || '—'))}</span></div>
       </section>`;
-  const festivalSpecRows = [
-    [lang === 'en' ? 'Location' : DETAIL_SPEC_LABELS_JA.festivalLocation, lang === 'en' ? currentEdition?.ADDRESS_EN : currentEdition?.ADDRESS],
-    [lang === 'en' ? 'Tickets' : DETAIL_SPEC_LABELS_JA.festivalTickets, currentEdition?.TICKETURL, true],
-    [lang === 'en' ? 'Official site' : DETAIL_SPEC_LABELS_JA.festivalOfficial, f.url, true],
-  ].filter(([, value]) => String(value || '').trim());
-  const festivalSpecsHtml = `<section class="festival-facts facts basic-specs festival-specs" aria-label="${lang === 'en' ? 'Basic information' : DETAIL_SPEC_LABELS_JA.heading}">
-      <h2 class="mono red venue-facts-heading">${lang === 'en' ? 'Basic information' : DETAIL_SPEC_LABELS_JA.heading}</h2>
-      <dl>${festivalSpecRows.map(([label, value, isUrl], index) => `<div class="fact venue-fact${index === 0 ? ' venue-fact-first' : ''}"><dt class="mono">${label}</dt><dd>${isUrl ? `<a class="mono red" href="${esc(safeUrl(value))}" target="_blank" rel="noopener">${label} ↗</a>` : esc(value)}</dd></div>`).join('')}</dl>
-    </section>`;
   const locationMapHtml = hasGeo
     ? `<div class="festival-map tj-map" data-lat="${esc(String(Number(currentEdition.LAT)))}" data-lng="${esc(String(Number(currentEdition.LNG)))}" data-map-label="${esc(location || name)}" data-map-status="loading" aria-label="${esc(lang === 'en' ? 'Map for ' + (location || name) : (location || name) + ' の地図')}">
         <div class="festival-map-surface"></div>
@@ -2879,7 +2870,6 @@ function festivalPageV2Body({ f, editions, lineupsByEdition, programs = [], arti
 
     <div class="wrap festival-content">
       ${festivalFactsHtml}
-      ${festivalSpecsHtml}
 
       ${endedNotice ? `<p class="festival-ended-notice mono">${esc(endedNotice)}</p>` : ''}
       <div class="festival-actions"><div class="festival-action-buttons">${actionButtons}</div>${relatedArticles.length ? `<span class="mono festival-shared">Shared by ${relatedArticles.length} ${relatedArticles.length === 1 ? 'story' : 'stories'} on Techno Japan</span>` : ''}</div>

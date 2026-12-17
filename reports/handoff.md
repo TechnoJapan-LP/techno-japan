@@ -20148,3 +20148,32 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 - **変更したパターン**: NEWS 除外条件3か所（news-phase3.js filteredArticles / top-phase2.js stories / build-detail-pages.mjs 関連記事の publishedArticles）。
 - **未確認の類似パターン**: 執筆者ページ（buildAuthorIndex）は意図的に除外のまま。本番を Chrome で目視は未実施（curl とローカル headless のみ）。
 - **次の担当への注意・判断待ち**: 直後の Publish pipeline（run 49946401361）は失敗したが原因は本変更ではなく、kyotophonie が LP/data.js の FESTIVALS に未反映で EDITIONS が参照切れになったため。並行セッション（PROGRAMS 担当）が対応中で、ユーザーが CMS で「サイトに公開」を押せば解消する見込み。
+
+## 2026-12-17 フェス詳細ページの「基本スペック」表を削除
+
+### 実施
+- ユーザー判断「Festival の基本スペックはなくてもよい」により、フェス詳細ページ（JA/EN）の `festival-specs`（所在地・チケット・公式サイトの3行表）を削除した。2026-12-10 の cbbf7cd35 / f9c7fe405 で足したもの。
+- 会場ページの基本スペック表（`venue-facts basic-specs`）は残した。上部の Facts 帯（Date/Location/Prefecture/Genre/Lineup/Editions）も残した。
+- チケット・公式サイトへのリンクは、従来どおり Facts 帯の下のボタン（`festival-ticket-link` / `festival-official-link`）にある。
+- 実装は Codex（build-detail-pages.mjs / cms.js のプレビュー / detail.css / check_cms_detail_preview.mjs）。cms.js v287、detail.css v111。
+
+### コミット
+- このエントリを含むコミット（feat: フェス詳細の基本スペック表を削除）。
+
+### 検証
+- `node scripts/check_cms_detail_preview.mjs` / `python3 scripts/check_asset_versions.py` / `node --check LP/cms.js` は成功。
+- 再生成後、festival-specs を含むフェスページは JA/EN で 0 件。basic-specs を含む会場ページは 71 件（維持）。
+- headless Chrome（ローカル配信）で rainbow-disco-club（JA/EN）と mutek を表示した。幅 1280（dpr1）と 390（mobile, dpr3, CDP エミュレーション）で、表が無いこと、Facts 帯が1つ、横はみ出し無し、例外 0、チケット/公式ボタンありを確認した。
+- 未確認: CMS 実機のフェスプレビューと、Publish pipeline の成功（Kyotophonie の data.js 未反映により現在 pipeline が失敗中。ユーザーの「サイトに公開」待ち。その後 `gh workflow run "Publish pipeline"` で確認すること）。
+
+### 変更したパターン
+- build-detail-pages.mjs の `festivalSpecRows` / `festivalSpecsHtml` を削除。
+- cms.js のフェスプレビューの festival-specs 生成を削除し、残っていれば除去するようにした。
+- detail.css の `.festival-specs` 専用ルールを削除。
+
+### 未確認の類似パターン
+- 会場ページの基本スペック表: ユーザー指示の対象外のため維持（確認済み・変更なし）。
+- アーティストページ: 基本スペック表は無い（確認済み・0件）。
+
+### 次の担当への注意・判断待ち
+- `DETAIL_SPEC_LABELS_JA` のフェス用ラベル（festivalLocation 等）は cms.js との一致検査の都合で残っている。未使用だが害は無い。

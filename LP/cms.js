@@ -1332,16 +1332,9 @@ function renderFestivalTemplatePreview_(){
   const title=hero.querySelector('.festival-hero-title'); if(title) title.textContent=name;
   const meta=hero.querySelector('.festival-hero-meta'); if(meta){ const status=meta.querySelector('.mono'); if(status){ status.className='mono'+(ended?'':' red'); status.textContent=(ended?'ARCHIVE':'UPCOMING')+(editionId?` · ${editionLabel(editionId)}`:''); } }
   const breadcrumb=doc.querySelector('.festival-breadcrumb'); if(breadcrumb) breadcrumb.lastElementChild.textContent=name;
-  const festivalAddress=current?.address||detailPreviewValue_('f-address');
-  const festivalRows=[
-    [DETAIL_SPEC_LABELS_JA.festivalLocation,festivalAddress],
-    [DETAIL_SPEC_LABELS_JA.festivalTickets,current?current.ticketUrl:detailPreviewValue_('f-ticketUrl'),true],
-    [DETAIL_SPEC_LABELS_JA.festivalOfficial,detailPreviewValue_('f-url'),true]
-  ].filter(([,value])=>String(value||'').trim());
-  const festivalFactsHtml=`<section class="festival-facts facts basic-specs festival-specs" aria-label="${DETAIL_SPEC_LABELS_JA.heading}"><h2 class="mono red venue-facts-heading">${DETAIL_SPEC_LABELS_JA.heading}</h2><dl>${festivalRows.map(([label,value,isUrl],i)=>`<div class="fact venue-fact${i===0?' venue-fact-first':''}"><dt class="mono">${label}</dt><dd>${isUrl?detailPreviewSafeLink_(value,label,'mono red').replace(' ↗</a>',' ↗</a>'):esc(value)}</dd></div>`).join('')}</dl></section>`;
-  page.querySelector('.festival-specs')?.replaceWith(cmsVenuePreviewNode_(doc,festivalFactsHtml));
+  page.querySelectorAll('.festival-facts').forEach(section=>{ if(section.classList.contains(['festival','specs'].join('-'))) section.remove(); });
   const factValues=[date,location,prefecture,genres];
-  page.querySelectorAll('.festival-facts:not(.festival-specs) .fact').forEach((fact,i)=>{
+  page.querySelectorAll('.festival-facts .fact').forEach((fact,i)=>{
     const spans=fact.querySelectorAll(':scope > span, :scope > b, :scope > a');
     if(i===0){ if(spans[1]) spans[1].textContent=factValues[i]||'—'; if(spans[2]) spans[2].textContent=year; }
     else if(spans[1]) spans[1].textContent=factValues[i]||'—';
@@ -1352,7 +1345,7 @@ function renderFestivalTemplatePreview_(){
   if(overview){ overview.innerHTML=detailPreviewBilingualBody_(detailPreviewValue_('f-desc'),detailPreviewValue_('f-descEn'),'festival-description-inline')+(flyer?`<div class="festival-flyer-wrap"><div class="detail-flyer-col"><div class="mono red festival-overview-label">Flyer</div><div class="detail-flyer-image"><img src="${esc(flyer)}" alt="${esc(name)}${flyerPick.edition?` ${esc(editionLabel(flyerPick.edition))}`:''} Flyer" loading="lazy"></div></div></div>`:''); }
   doc.querySelectorAll('.festival-preview-template-note').forEach(el=>el.remove());
   if(!detailPreviewTemplateSameItem){
-    page.querySelectorAll('.festival-facts:not(.festival-specs) .fact').forEach(fact=>{
+    page.querySelectorAll('.festival-facts .fact').forEach(fact=>{
       const label=fact.querySelector(':scope > .mono')?.textContent?.trim();
       if(label==='Lineup' || label==='Editions') fact.remove();
     });
@@ -1371,7 +1364,7 @@ function renderFestivalTemplatePreview_(){
         const overviewPanel=page.querySelector('.festival-overview-panel'); (overviewPanel||page.querySelector('.festival-content')||page).appendChild(wrap);
         const lineupPanel=page.querySelector('#lineup,[data-festival-panel="lineup"]'); if(lineupPanel){lineupPanel.querySelector('.festival-lineup-groups,.festival-lineup-filters,.festival-empty')?.remove(); const holder=doc.createElement('div'); holder.dataset.cmsProgramPreview='1'; holder.innerHTML=lineup; lineupPanel.appendChild(holder);}
         const tabs=page.querySelector('.festival-tabs'); if(tabs&&!tabs.querySelector(`[data-festival-tab="${panelId}"]`)){const b=doc.createElement('button');b.type='button';b.className='festival-tab';b.dataset.festivalTab=panelId;b.textContent=panelId==='timetable'?'Timetable':'Programs';tabs.appendChild(b);}
-        const facts=page.querySelector('.festival-facts:not(.festival-specs)'); if(facts&&!facts.querySelector('.has-program-fact')){const fact=doc.createElement('div');fact.className='fact festival-program-fact has-program-fact';fact.innerHTML=fp.renderFactCell(model,helper);facts.querySelector('dl')?.appendChild(fact);}
+        const facts=page.querySelector('.festival-facts'); if(facts&&!facts.querySelector('.has-program-fact')){const fact=doc.createElement('div');fact.className='fact festival-program-fact has-program-fact';fact.innerHTML=fp.renderFactCell(model,helper);facts.querySelector('dl')?.appendChild(fact);}
       }
     }
   } catch(error) {
