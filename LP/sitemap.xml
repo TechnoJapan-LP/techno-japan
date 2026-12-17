@@ -2,11 +2,11 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://techno-japan.media/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://techno-japan.media/festivals.html</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://techno-japan.media/artists.html</loc>
@@ -17,7 +17,7 @@
   </url>
   <url>
     <loc>https://techno-japan.media/news.html</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://techno-japan.media/about.html</loc>
@@ -36,11 +36,11 @@
   </url>
   <url>
     <loc>https://techno-japan.media/en/index.html</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://techno-japan.media/en/festivals.html</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://techno-japan.media/en/artists.html</loc>
@@ -51,7 +51,7 @@
   </url>
   <url>
     <loc>https://techno-japan.media/en/news.html</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://techno-japan.media/en/about.html</loc>
@@ -427,6 +427,10 @@
   <url>
     <loc>https://techno-japan.media/festivals/nippachi.html</loc>
     <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
+    <loc>https://techno-japan.media/festivals/kyotophonie.html</loc>
+    <lastmod>2026-12-18</lastmod>
   </url>
   <url>
     <loc>https://techno-japan.media/artists/dj-nobu.html</loc>
@@ -1476,6 +1480,10 @@
     <lastmod>2026-09-21</lastmod>
   </url>
   <url>
+    <loc>https://techno-japan.media/en/articles/synthasia-chamber-matricaria-2026-info.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
     <loc>https://techno-japan.media/en/articles/the-vault-denki-bodhisattva-2026-info.html</loc>
     <lastmod>2026-12-07</lastmod>
   </url>
@@ -2292,6 +2300,10 @@
     <lastmod>2026-12-06</lastmod>
   </url>
   <url>
+    <loc>https://techno-japan.media/en/festivals/kyotophonie.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
     <loc>https://techno-japan.media/en/festivals/lab.html</loc>
     <lastmod>2026-12-06</lastmod>
   </url>
@@ -2909,6 +2921,10 @@
   <url>
     <loc>https://techno-japan.media/articles/synapse-2026-info.html</loc>
     <lastmod>2026-09-21</lastmod>
+  </url>
+  <url>
+    <loc>https://techno-japan.media/articles/synthasia-chamber-matricaria-2026-info.html</loc>
+    <lastmod>2026-12-18</lastmod>
   </url>
   <url>
     <loc>https://techno-japan.media/articles/the-vault-denki-bodhisattva-2026-info.html</loc>

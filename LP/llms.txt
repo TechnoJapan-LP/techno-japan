@@ -1,7 +1,7 @@
 # TECHNO JAPAN
 
-> 日本のテクノ / ハウスの独立メディア。フェスティバル93件・
-> アーティスト160名・会場71件・記事34本を日英で掲載し、
+> 日本のテクノ / ハウスの独立メディア。フェスティバル94件・
+> アーティスト160名・会場71件・記事35本を日英で掲載し、
 > 開催日・場所・出演者を構造化データ（schema.org）付きで公開している。
 
 ## 今後の開催予定（13件）
@@ -30,6 +30,7 @@
 
 ## 最新記事
 
+- 2026-12-18: [SYNTHASIA CHAMBER: MATRICARIA | 韓国のSYNTHASIAと日本のMATRICARIAが、ソウルの工場跡で一夜をつくる](https://techno-japan.media/articles/synthasia-chamber-matricaria-2026-info.html) — ソウル発の電子音楽ブランドSYNTHASIAと、新潟のオープンエア・フェスティバルMATRICARIAが、12月19日にソウル・文来洞の新会場で一夜を共にする。2つのフロアに、日本からの4名を含む8組が出演。 / [EN](https://techno-japan.media/en/articles/synthasia-chamber-matricaria-2026-info.html)
 - 2026-12-16: [KYOTOPHONIE 2027 | Thomas Bangalterが、京都の寺とホールとクラブで「時間」をめぐる1か月を組む](https://techno-japan.media/articles/kyotophonie-2027-info.html) — 京都の音楽祭KYOTOPHONIEの2027年版に、Daft Punkの元メンバーThomas Bangalterが招かれた。会期は4月17日から5月16日。禅寺、国際会館、コンサートホール、CLUB METROを舞台に「時間」の三部作を組む。 / [EN](https://techno-japan.media/en/articles/kyotophonie-2027-info.html)
 - 2026-12-15: [QUERICO × YOYAKU | パリ発のレコードカルチャーYOYAKUが、大阪と東京へ](https://techno-japan.media/articles/querico-yoyaku-2026-info.html) — パリのレコードカルチャーYOYAKUがワールドツアーで来日。東京のコレクティブQUERICOとともに、12月18日はCIRCUS OSAKA、19日はVENTで2夜を開く。ゲストはGarrett DavidとTomoki Tamura。 / [EN](https://techno-japan.media/en/articles/querico-yoyaku-2026-info.html)
 - 2026-12-10: [Fly To The Moon | 5日間、6ステージ。タイの島Koh Makで迎える2027年](https://techno-japan.media/articles/fly-to-the-moon-2026-info.html) — 12月29日から1月2日、タイの島Koh Makで年越しフェスティバル「Fly To The Moon」が開催。5日間で島内6つのステージを巡り、日本からSUNGA、Tomoki Tamura、Tonboら全28組が出演する。 / [EN](https://techno-japan.media/en/articles/fly-to-the-moon-2026-info.html)
@@ -49,7 +50,6 @@
 - 2026-10-14: [INTERGALACTIC | 東京・日の出町の森が、光とアートと音楽の別世界に変わる](https://techno-japan.media/articles/intergalactic-2026-info.html) — 東京を拠点とするブティック型の没入型アート＆ミュージックフェスティバルが、日の出町のおおばキャンプ村へ。2つのステージでハウスからテクノ、サイケデリックトランスへ。森にはライトインスタレーションとレーザーが点在する。 / [EN](https://techno-japan.media/en/articles/intergalactic-2026-info.html)
 - 2026-10-10: [TREKs | 京都・久多の森が、3日間だけ"commune"になる](https://techno-japan.media/articles/treak-2026-info.html) — 10月10日の正午から12日の夕方まで。京都市左京区久多、渓流に沿って広がる大黒谷キャンプ場でTREKsが開かれる。ポルトガルからFlow Recordsを主宰するPenaを迎え、京都と各地のローカルシーンから27組。音楽のためだけではない3日間だ。 / [EN](https://techno-japan.media/en/articles/treak-2026-info.html)
 - 2026-10-09: [The Labyrinth | 標高1,000mの森で、日本を代表する野外レイヴが3日間の物語を組む。](https://techno-japan.media/articles/labyrinth-2026-info.html) — 10月10日の正午に始まり、12日まで。群馬・みなかみの宝台樹キャンプ場で、Mindgamesが主催するThe Labyrinthが開かれる。今年はARCHITECTURAL（REEKO）がふたつのセットを連続で、ATOM™ & TOBIAS.が初めて最終日のクロージングを務める。Petar Dundovのライブは10年ぶり。チケットはすでに完売している。 / [EN](https://techno-japan.media/en/articles/labyrinth-2026-info.html)
-- 2026-10-01: [ONDO LAND | 10月12日に大阪駅5F「時空の広場」でテクノレイヴ！](https://techno-japan.media/articles/ondoland1012-2026-info.html) — 10月12日、月曜の祝日。JR大阪駅のホームを跨ぐ橋上駅舎の屋上、大阪ステーションシティ5F「時空の広場」が、18時から4時間だけフロアになる。出演はDaito Manabe、食品まつり a.k.a. Foodman、Kuniyuki Takahashi、machìnaの4組。うち3組がLIVE SETで臨む。営業中の駅の、最も人が行き交う場所で開かれるテクノレイヴだ。 / [EN](https://techno-japan.media/en/articles/ondoland1012-2026-info.html)
 
 ## 機械可読データ
 
