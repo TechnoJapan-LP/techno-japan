@@ -174,9 +174,6 @@ function editionIdentifier(ed) {
   return ed?.EDITION || ed?.editionKey || (ed?.EDITION_ID ? '' : ed?.year) || '';
 }
 
-// 詳細ページとハブのJSテンプレートが同じ最新寸法を参照できるよう、
-// ページ生成のたびに実画像から派生メタデータを先に再生成する。
-await import('./build-image-dimensions.mjs');
 // ブランドロゴ（Organization.logo 用）と OGP フォールバック画像は役割が違うので分ける。
 // ロゴは正方形のブランド識別子、OGP は SNS カード向けの横長ビジュアル。
 // ロゴを差し替えるときはこのパスのファイルを置き換えるだけでよい（URL は変えない）。
@@ -2158,10 +2155,41 @@ function eventLdShared({ festival, edition, editions = [], lang }) {
   };
 }
 
+// 画面には日程未定のプログラムも残す。JSON-LD は開催回と同じく日付単位で出す。
+function programEventLd(program, parent, lang) {
+  const startDate = String(program.DATE || '');
+  const name = localizedValue(program.NAME, program.NAME_JA, '', lang);
+  if (!ISO_DATE.test(startDate) || !name) return null;
+
+  const place = String(program.PLACE || '').trim() || String(program.ROOM || '').trim();
+  let location = parent.location;
+  if (place) {
+    location = { '@type': 'Place', name: place };
+    const lat = String(program.LAT ?? '').trim();
+    const lng = String(program.LNG ?? '').trim();
+    if (lat && lng && Number.isFinite(Number(lat)) && Number.isFinite(Number(lng))) {
+      location.geo = { '@type': 'GeoCoordinates', latitude: Number(lat), longitude: Number(lng) };
+    }
+  }
+  if (!location) return null;
+
+  const url = safeUrl(program.URL);
+  return {
+    '@type': 'Event',
+    name,
+    startDate,
+    endDate: ISO_DATE.test(String(program.DATE_END || '')) ? program.DATE_END : startDate,
+    eventStatus: parent.eventStatus || 'https://schema.org/EventScheduled',
+    eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+    location,
+    ...(url ? { url } : {}),
+  };
+}
+
 /* 開催回を参照するページ（フェス・アーティスト・会場）で共用する
    最小のイベントノード。開催回の実データが不足している場合は、
    検索エンジンに不完全な Event を渡さない。 */
-function editionEventLd({ festival, edition, editions = [], lang, idSuffix = '#festival', includeUrl = true }) {
+function editionEventLd({ festival, edition, editions = [], lang, idSuffix = '#festival', includeUrl = true, programs = [] }) {
   const startDate = String(edition?.DATE_START || '');
   const locationAvailable = [
     edition?.LOCATION, edition?.LOCATION_JA, edition?.LOCATION_EN,
@@ -2171,7 +2199,7 @@ function editionEventLd({ festival, edition, editions = [], lang, idSuffix = '#f
 
   const festivalName = lang === 'en' ? (festival.name_en || festival.name) : festival.name;
   const festivalPath = `${lang === 'en' ? '/en' : ''}/festivals/${encodeURIComponent(festival.id)}.html`;
-  return {
+  const event = {
     '@type': 'Festival',
     '@id': `${BASE}/festivals/${encodeURIComponent(festival.id)}.html${idSuffix}`,
     name: `${festivalName || ''} ${editionLabel(editionIdentifier(edition))}`.trim(),
@@ -2181,6 +2209,12 @@ function editionEventLd({ festival, edition, editions = [], lang, idSuffix = '#f
     location: editionLocationLd(edition, lang),
     ...(includeUrl ? { url: `${BASE}${festivalPath}` } : {}),
   };
+  const subEvents = programs
+    .filter((p) => p.EDITION_ID === edition.EDITION_ID)
+    .map((p) => programEventLd(p, event, lang))
+    .filter(Boolean);
+  if (subEvents.length) event.subEvent = subEvents;
+  return event;
 }
 
 function editionDateHtml(ed, lang) {
@@ -3069,12 +3103,6 @@ function festivalPage(f, festivalEditions, lineupsByEdition, artistsById, allArt
     : { layout: null, warnings: [] };
   const programLayoutForPage = currentProgramResolution.layout;
 
-  const programByEdition = new Map();
-  programs.filter((p) => String(p.EDITION_ID || '') === String(currentEdition?.EDITION_ID || '')).forEach((p) => {
-    const list = programByEdition.get(currentEdition.EDITION_ID) || [];
-    list.push({ '@type': 'Event', name: lang === 'en' ? (p.NAME || '') : (p.NAME_JA || p.NAME || ''), ...(ISO_DATE.test(String(p.DATE || '')) ? { startDate: p.DATE } : {}), ...(ISO_DATE.test(String(p.DATE_END || p.DATE || '')) ? { endDate: p.DATE_END || p.DATE } : {}), ...(p.PLACE || p.ROOM ? { location: { '@type': 'Place', name: p.PLACE || p.ROOM } } : {}) });
-    programByEdition.set(currentEdition.EDITION_ID, list);
-  });
   const subEvents = editions.map((ed) => ({
     edition: ed,
     event: editionEventLd({
@@ -3084,6 +3112,8 @@ function festivalPage(f, festivalEditions, lineupsByEdition, artistsById, allArt
       lang,
       idSuffix: `#edition-${encodeURIComponent(ed.EDITION_ID)}`,
       includeUrl: false,
+      programs: ed.EDITION_ID === currentEdition?.EDITION_ID && ['programs', 'journey'].includes(programLayoutForPage)
+        ? programs : [],
     }),
   })).filter(({ event }) => event).map(({ edition: ed, event }) => ({
     ...event,
@@ -3100,11 +3130,6 @@ function festivalPage(f, festivalEditions, lineupsByEdition, artistsById, allArt
        全件 Offline で事実として正しい。2026-08-15 追加（AUDIT §9-90）。 */
     eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
     ...(ed.TICKETURL ? { offers: { '@type': 'Offer', url: ed.TICKETURL } } : {}),
-    ...(ed.EDITION_ID === currentEdition?.EDITION_ID
-      && programByEdition.get(ed.EDITION_ID)?.length
-      && ['programs', 'journey'].includes(programLayoutForPage)
-      ? { subEvent: programByEdition.get(ed.EDITION_ID) }
-      : {}),
   }));
 
   const jsonLd = {
@@ -5010,6 +5035,10 @@ ${FAVICON_TAGS}
   }
 }
 
-export { venueMetaDescriptionHasCapacity, venueMetaDescription, venueIntroHasCapacity, venueGeneratedDescription, artistBookingHtml };
+export { venueMetaDescriptionHasCapacity, venueMetaDescription, venueIntroHasCapacity, venueGeneratedDescription, artistBookingHtml, editionEventLd };
 
-if (path.basename(process.argv[1] || '') === 'build-detail-pages.mjs') main();
+if (path.basename(process.argv[1] || '') === 'build-detail-pages.mjs') {
+  // 詳細ページとハブが同じ最新寸法を参照できるよう、ページ生成時だけ先に再生成する。
+  await import('./build-image-dimensions.mjs');
+  main();
+}

@@ -20255,3 +20255,47 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 ### 次の担当への注意・判断待ち
 - 埋め込みを禁止している動画（公式 MV に多い）は、サイト上でも「再生できません」と出る。CMS の判定では事前に分からない。
 - 重さを抑えたい場合は「押すまで読み込まない方式」に切り替える案がある（未実施）。
+
+## 2026-12-18 / Codex / フェス詳細のプログラム subEvent
+
+### 実施
+- `scripts/build-detail-pages.mjs` で、対象の開催回にだけプログラムの Event を追加。表示用データは変更なし。`scripts/check_festival_programs.mjs` から生成関数を直接検査できるよう、画像寸法の再生成はビルド本体の実行時に限定した。
+
+### コミット
+- 依頼により Git 操作なし。未コミット。本番データへの書き込みなし。
+
+### 検証
+- `node scripts/check_festival_programs.mjs` と `node --check scripts/build-detail-pages.mjs` が成功。JA・EN 各言語で MUTEK 8/9件、Wonderfruit Kyoto 1/4件を出力。日程未定のみの場合はキーなし。画面用 HTML には日程未定の項目が残った。
+- 会場の継承、中止ステータス、終了日補完、座標、URL を確認。追加のメモリ内検査で危険な URL・不正座標の除外と緯度 0 の保持を確認。UI 変更なし、実ブラウザ確認は未実施。
+
+### 変更したパターン
+- 現在回の programs / journey で ISO 形式の DATE、名前、会場がそろうものだけを出力。日付は親と同じ日単位。PLACE / ROOM がなければ親の location を継承し、eventStatus も親に合わせる。
+
+### 未確認の類似パターン
+- Kyotophonie を含む実データでの生成後の HTML、`check_jsonld.mjs`、本番 Publish は未確認。
+
+### 次の担当への注意・判断待ち
+- 再生成と `check_jsonld.mjs` は依頼どおり Claude が担当。確認時のローカル `LP/data/programs.json` は 0 件なので、実データでの検証時は PROGRAMS が入っていることを確認する。
+
+## 2026-12-18 / Claude / プログラムの JSON-LD 修正の検証
+
+### 実施
+- ユーザーの「サイトに公開」（f2cd648e1、Kyotophonie が data.js に入った）の後、Publish pipeline 50141165595 が check_jsonld で失敗した。原因はプログラム subEvent の startDate / endDate / eventStatus の欠落。Codex が上のとおり直した。
+
+### コミット
+- このエントリを含むコミット（fix: プログラムの JSON-LD subEvent）。
+
+### 検証
+- ローカルで fetch-data（実データ。PROGRAMS 35 件）→ build-detail-pages → `node scripts/check_jsonld.mjs` を実行した。Event の startDate・location 欠落 0、endDate 欠落 0、eventStatus 欠落 0 で、本番で失敗した3件は解消した。`check_festival_programs.mjs` も成功。
+- headless Chrome で mutek / kyotophonie / wonderfruit-kyoto（JA）と wonderfruit-kyoto（EN）の PROGRAMS タブを、1280 と 390（mobile）で表示した。日程×会場の表、journey のカード12件、地図のピンと順路を確認し、横はみ出し無し、例外 0。
+- 検証に使ったローカルの LP/data と生成ページは破棄した（Publish pipeline が再生成する）。
+- 未確認: 修正を push した後の Publish pipeline の成功と本番ページ。続けて確認する。
+
+### 変更したパターン
+- 日程未定のプログラムは JSON-LD に出さない（画面には出す）。会場名が無いプログラムは親開催回の location を使う。
+
+### 未確認の類似パターン
+- アーティスト・会場ページの Event（editionEventLd を共用）は programs を渡さないので変化なし（確認済み・0件）。
+
+### 次の担当への注意・判断待ち
+- preflight ではこの不具合を検出できなかった。ローカルの LP/data/programs.json が空だったため。fixtures で再現する検査を check_festival_programs.mjs に追加済み。

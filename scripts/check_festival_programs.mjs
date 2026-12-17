@@ -6,6 +6,7 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
+import { editionEventLd } from './build-detail-pages.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const modulePath = path.join(root, 'LP', 'festival-programs.js');
@@ -126,6 +127,71 @@ function testModels() {
   console.log('check_festival_programs: model/render PASS');
 }
 
+function testProgramJsonLd() {
+  const mutek = fixtures['mutek-2026.json'];
+  const wonderfruit = fixtures['wonderfruit-kyoto-2026.json'];
+  const undated = fixtures['undated-program.json'];
+  const venueTba = fixtures['venue-tba.json'];
+  const festival = { id: mutek.festivalId, name: 'Fixture Festival' };
+  const programs = Object.values(fixtures).flatMap((fixture) => fixture.programs);
+
+  for (const lang of ['ja', 'en']) {
+    for (const [fixture, count] of [[mutek, 8], [wonderfruit, 1]]) {
+      const parent = editionEventLd({ festival, edition: fixture.edition, lang, programs });
+      const dated = fixture.programs.filter((p) => /^\d{4}-\d{2}-\d{2}$/.test(p.DATE));
+      assert.equal(parent.subEvent?.length, count, `${fixture.edition.EDITION_ID} (${lang})`);
+      for (const [i, event] of parent.subEvent.entries()) {
+        const p = dated[i];
+        assert.equal(event['@type'], 'Event');
+        assert.ok(event.name && event.startDate && event.endDate && event.location && event.eventStatus, p.PROGRAM_ID);
+        assert.equal(event.name, lang === 'ja' && p.NAME_JA ? p.NAME_JA : p.NAME);
+        assert.equal(event.startDate, p.DATE);
+        assert.equal(event.endDate, p.DATE_END || p.DATE);
+        assert.equal(event.location['@type'], 'Place');
+        assert.equal(event.location.name, p.PLACE || p.ROOM);
+        assert.equal(event.eventStatus, 'https://schema.org/EventScheduled');
+        assert.equal(event.eventAttendanceMode, 'https://schema.org/OfflineEventAttendanceMode');
+        assert.ok(!Object.hasOwn(event, 'url'));
+        if (p.LAT && p.LNG) {
+          assert.deepEqual(event.location.geo, {
+            '@type': 'GeoCoordinates', latitude: Number(p.LAT), longitude: Number(p.LNG),
+          });
+        }
+      }
+    }
+
+    // 親自体が除外されないよう開催回だけに日程・会場を補う。
+    const edition = { ...undated.edition, DATE_START: '2026-08-08', LOCATION: 'Main Hall' };
+    const noEvents = editionEventLd({
+      festival, edition, lang,
+      programs: [
+        ...undated.programs,
+        { ...undated.programs[0], DATE: 'TBA', DATE_END: edition.DATE_START },
+        { ...undated.programs[0], DATE: edition.DATE_START, NAME: ' ' },
+      ],
+    });
+    assert.ok(!Object.hasOwn(noEvents, 'subEvent'));
+
+    const url = 'https://example.org/program';
+    const cancelled = editionEventLd({
+      festival, lang,
+      edition: {
+        ...venueTba.edition, DATE_START: venueTba.programs[0].DATE, STATUS: 'cancelled',
+        LOCATION: 'Main Hall', LOCATION_JA: '大ホール', ADDRESS: 'Kyoto', LAT: '35', LNG: '135',
+      },
+      programs: [{ ...venueTba.programs[0], DATE_END: 'TBA', URL: url }],
+    });
+    const [show] = cancelled.subEvent;
+    assert.strictEqual(show.location, cancelled.location);
+    assert.equal(show.endDate, show.startDate);
+    assert.equal(show.eventStatus, 'https://schema.org/EventCancelled');
+    assert.equal(show.url, url);
+    const noVenue = { ...venueTba.edition, DATE_START: show.startDate };
+    assert.equal(editionEventLd({ festival, edition: noVenue, lang, programs }), null);
+  }
+  console.log('check_festival_programs: program subEvent JSON-LD PASS');
+}
+
 function writeData(file, items) {
   fs.writeFileSync(file, JSON.stringify({ _generatedAt: 'fixture', count: items.length, items }, null, 2) + '\n');
 }
@@ -166,6 +232,7 @@ function buildFixture(output) {
 }
 
 testModels();
+testProgramJsonLd();
 const buildIndex = process.argv.indexOf('--build-fixture');
 if (buildIndex >= 0) {
   const output = process.argv[buildIndex + 1] || fs.mkdtempSync(path.join(os.tmpdir(), 'tj-festival-programs-'));
