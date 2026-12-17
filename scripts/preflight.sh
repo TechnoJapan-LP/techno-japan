@@ -192,6 +192,7 @@ echo "▸ 実際に描画して見るもの"
 if [ "$FAST" = "1" ]; then
   skip "ハブページが JS 込みで描ける"
   skip "CMS フォームの重なり"
+  skip "CMS動画・音源の埋め込み"
   skip "地図が全国の会場を出す"
   skip "会場一覧の地図が全都市を出す"
   skip "モバイルの言語切替"
@@ -206,6 +207,7 @@ else
   run "CMS 集中モード"                  node scripts/check_cms_focus_mode.mjs
   run "CMS 記事画像レイアウト"           node scripts/check_cms_image_layouts.mjs
   run "CMS本文画像の設定パネル（簡潔表示）" node scripts/check_cms_image_tools_compact.mjs
+  run "CMS動画・音源の埋め込み"  node scripts/check_cms_embed_real.mjs
   run "VENUES 種別フィルタ"              node scripts/check_venue_type_filters.mjs
 run "VENUES 詳細ページ"                 node scripts/check_venue_details.mjs
 run "アーティストのBOOKING欄"             node scripts/check_artist_booking.mjs

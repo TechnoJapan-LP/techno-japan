@@ -20177,3 +20177,81 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 
 ### 次の担当への注意・判断待ち
 - `DETAIL_SPEC_LABELS_JA` のフェス用ラベル（festivalLocation 等）は cms.js との一致検査の都合で残っている。未使用だが害は無い。
+
+## 2026-12-18 / Codex / 記事本文の動画・音源埋め込み（未公開）
+
+### 実施
+- `LP/article-shortcodes.js` に `[[embed|URL]]`、`parseEmbedUrl`、`renderEmbed`、`embeds` 件数を追加。既存の本文解決経路から JA/EN と CMS で共有する。
+- `LP/cms.html`・`LP/cms.js` に「▶ 動画・音源」、入力判定、挿入、使い方を追加。HTML タブでは現在のソースをプレビューに使う。`LP/detail.css` と `LP/cms.css` にプレーヤーの枠とキャプションを追加。
+- `scripts/build-detail-pages.mjs` と CMS の frame-src を更新。既存詳細 HTML 718 件は detail.css の参照だけを v111 → v112 に更新し、うち記事テンプレート 68 件は別窓プレビューにも使うため frame-src も同期。記事の再生成は行っていない。
+- `scripts/generate-rss.py` の rss.xml は desc / description、articles.xml は excerpt 等のみ。本文が入らないため変更なし。
+
+### コミット
+- ユーザー指定で Git 操作なし。コミット・push・Publish・スプレッドシート書き込みなし。
+
+### 検証
+- `scripts/check_article_shortcodes.mjs` に 4 サービスの src、危険な URL、Quill、段落分割、JA/EN、詳細・CMS の frame-src の検査を追加。これを含む関連検査 18 本と `node --check` 3 本が成功。CMS の記事本番表示、詳細プレビュー、記事状態、公開前ガード、データハブ、フィード、アセット参照を含む。data-hub.js の容量と古い News sitemap の警告は残る。
+- Git を呼ばない `check_asset_versions.py` の scan / external_cms_scripts でクエリ欠落・外部 CMS JS は 0 件。cms.js 290、cms.css 87、article-shortcodes.js 13、detail.css 112 と参照の一致、既存記事 68 件の CSP と生成側の一致、5 ハブの JA/EN 行数一致を確認。
+- 外部通信なしの Node VM で CMS の無効入力、キャンセル、Bandcamp コード抽出、HTML 途中への挿入、同一画面の再表示、別窓用本文の変換、模擬下書き保存を確認。6 種類とも前後の本文と画像を保持。Quill API の模擬で行頭・途中・末尾・空行への挿入を確認。既存本文 34 件 × JA/EN にメモリ上でプレーヤーを足し、追加部分以外に差がないことを確認した。
+- **実機未確認**。実ブラウザで使用できた URL・画面幅はなし。予定はローカルの `/cms.html?cb=<乱数>`、`/articles/feature-yuta.html` と英語版、1440px / 390px。入力→挿入→プレビューを閉じて再表示→別窓→下書き保存で本文・画像・リンクの保持、6 種類の寸法と操作性を確認する想定。`check_cms_layout.mjs` と `check_cms_article_form_layout.mjs` は localhost の bind が EPERM。Chrome の起動と WebKit の接続も失敗し、権限申請は approval request failed。ブラウザ接続ホストも利用不可。
+
+### 変更したパターン
+- YouTube の通常動画・短縮・ライブ・埋め込み・開始秒・プレイリスト・Shorts、SoundCloud 曲 / sets、Mixcloud 番組、Bandcamp の album / track。外部 iframe の属性は取り込まず、検証した URL から再構成する。非対応の HTTP(S) はリンク、その他はエスケープした文字列。記事演出の figure.fx-img には該当しない。
+
+### 未確認の類似パターン
+- 実ブラウザの通常・集中・別窓プレビュー、実際の動画・音声の再生、iPhone Safari の寸法、認証済み CMS の保存・Publish は未確認。Git 履歴を使う版検査、再生成を含む preflight は未実行。
+
+### 次の担当への注意・判断待ち
+- 詳細ページ再生成はユーザー指定で Claude 側の担当。公開前に通常の版検査と全 preflight、ブラウザ操作、Publish 経路の検証が必要。CMS は反映後に Cmd+Shift+R で強制リロードする。
+
+## 2026-12-18 / Codex / CMS「▶ 動画・音源」の実ブラウザ検査
+
+### 実施
+- `scripts/check_cms_embed_real.mjs` を追加し、`scripts/preflight.sh` の画像設定パネル検査の直後と `--fast` の省略一覧に登録。CMS 本体の変更なし。
+
+### コミット
+- ユーザー指定で Git 操作なし。未コミット。
+
+### 検証
+- `node --check scripts/check_cms_embed_real.mjs` 成功。実ブラウザと preflight は未実行。使用 URL・画面幅・実測結果はなし。
+
+### 変更したパターン
+- 検査予定はローカルの `http://127.0.0.1:<port>/cms.html?cb=embed-<時刻>`。1440×1200 DPR 1 で模擬ログイン後、非対応入力3件の案内、4サービスの挿入、通常プレビューの開閉・再表示、本文保持、別窓の iframe、3秒後の frame-src 違反がないことを確認する。390×844 DPR 2 ではダイアログを開き、横幅と挿入ボタンの位置を確認する。
+
+### 未確認の類似パターン
+- 上記の実ブラウザ動作は未確認。集中モード、実際の音源・動画再生、実データへの保存は検査対象外。
+
+### 次の担当への注意・判断待ち
+- 実行はユーザー指定で Claude が担当。Chrome がない場合は検査全体をスキップし、別窓を開けない場合は結果の `desktop.popup.skipped` に理由を出す。
+
+## 2026-12-18 / Claude / 動画・音源埋め込みの実ブラウザ検証
+
+### 実施
+- 上の Codex のエントリ（記事本文の埋め込み）の実ブラウザ検証と、詳細ページの再生成。CMS の実ブラウザ検査 `scripts/check_cms_embed_real.mjs` を Codex に書かせて preflight に追加した。
+
+### コミット
+- このエントリを含むコミット（feat: 記事本文に YouTube / SoundCloud / Mixcloud / Bandcamp のプレーヤーを埋め込む）。
+
+### 検証
+- 記事ページ: ローカル配信で feature-yuta.html の本文を差し替えたテストページを headless Chrome で表示した。幅 1280（dpr1）と 390（mobile, dpr1/dpr3）。
+  - 4 サービスと Shorts の iframe がすべて読み込まれ、CSP 違反は 0。figure は p の外にある。横はみ出し無し。
+  - 再生ボタンが出ることを画像で確認した。YouTube の dQw4w9WgXcQ は持ち主が埋め込みを禁止しているため「再生できません」が出る。M7lc1UVf-VE は正常に再生できた。
+  - dpr3 のスクリーンショットでは iframe の中身が縮んで写った。DOM の寸法は正しく、dpr1 では正常なので、撮影方法の問題と判断した。
+  - 非対応 URL（evil.example）は通常のリンクになった。
+- 重さ（390 dpr3、全フレームの通信を CDP で合計）:
+  - 最初の画面: 元 1603KB → 埋め込み2つあり 1604KB（遅延読み込みが効いている）。
+  - 最後までスクロール: 2211KB → 5004KB。YouTube 約1.1MB、SoundCloud 約1.3MB は、読者がその位置まで来たときだけ読み込む。
+- CMS: `node scripts/check_cms_embed_real.mjs` が成功した（✗ 0）。
+  - 確認したこと: 無効な URL・Bandcamp のページ URL・SoundCloud の短縮 URL では挿入できないこと、4 サービスの挿入、前後の段落が残ること、プレビューに4つ出ること、閉じて再表示しても残ること、別窓プレビュー、CSP 違反 0、390px で横はみ出し無し。
+- 未確認: 認証済みの本番 CMS での保存と Publish、iPhone 実機（Safari）での表示と再生。
+
+### 変更したパターン
+- 上の Codex エントリのとおり。CSP の frame-src に w.soundcloud.com / player-widget.mixcloud.com / www.mixcloud.com / bandcamp.com を追加した（詳細ページ・ハブ・CMS）。
+
+### 未確認の類似パターン
+- RSS とフィードに本文は入らない（Codex が確認済み・0件）。
+- アーティストの BIO など、記事以外の本文に `[[embed]]` は無い（確認済み・対象外）。
+
+### 次の担当への注意・判断待ち
+- 埋め込みを禁止している動画（公式 MV に多い）は、サイト上でも「再生できません」と出る。CMS の判定では事前に分からない。
+- 重さを抑えたい場合は「押すまで読み込まない方式」に切り替える案がある（未実施）。
