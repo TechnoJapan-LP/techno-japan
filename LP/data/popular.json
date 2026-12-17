@@ -1,23 +1,23 @@
 {
-  "generatedAt": "2026-12-16T08:43:36.568Z",
+  "generatedAt": "2026-12-17T00:23:06.903Z",
   "days": 30,
   "source": "ga4",
   "items": [
     {
       "id": "japan-festival-2026-october",
-      "views": 176
+      "views": 169
     },
     {
       "id": "dei-fest-2026-info",
       "views": 92
     },
     {
-      "id": "japan-festival-2026-november",
-      "views": 74
+      "id": "mutek-jp-2026-info",
+      "views": 73
     },
     {
-      "id": "mutek-jp-2026-info",
-      "views": 69
+      "id": "japan-festival-2026-november",
+      "views": 72
     },
     {
       "id": "resonance-2026-info",
@@ -29,19 +29,19 @@
     },
     {
       "id": "rural-2027-lineup",
-      "views": 55
+      "views": 58
     },
     {
       "id": "labyrinth-2026-info",
-      "views": 51
+      "views": 45
     },
     {
       "id": "nippachi-2026-info",
-      "views": 38
+      "views": 39
     },
     {
       "id": "denki-bodhisattva-2026-info",
-      "views": 33
+      "views": 32
     },
     {
       "id": "asia-music-event-2026-news",
@@ -52,12 +52,12 @@
       "views": 26
     },
     {
-      "id": "asia-festival-2026-second",
+      "id": "otsukimi-2026-info",
       "views": 25
     },
     {
-      "id": "otsukimi-2026-info",
-      "views": 25
+      "id": "asia-festival-2026-second",
+      "views": 23
     },
     {
       "id": "topia-2026-info",
@@ -65,7 +65,7 @@
     },
     {
       "id": "fly-to-the-moon-2026-info",
-      "views": 17
+      "views": 20
     },
     {
       "id": "forest-sound-camp-info",
@@ -73,6 +73,10 @@
     },
     {
       "id": "the-vault-denki-bodhisattva-2026-info",
+      "views": 17
+    },
+    {
+      "id": "snow-mashine-2027-info",
       "views": 16
     },
     {
@@ -85,15 +89,11 @@
     },
     {
       "id": "treak-2026-info",
-      "views": 11
-    },
-    {
-      "id": "snow-mashine-2027-info",
       "views": 10
     },
     {
       "id": "japan-festival-2026-september",
-      "views": 8
+      "views": 9
     },
     {
       "id": "odyssey-2026-info",
@@ -101,7 +101,7 @@
     },
     {
       "id": "rebirth-2026-info",
-      "views": 6
+      "views": 8
     },
     {
       "id": "bondisco-2026-info",
@@ -116,23 +116,23 @@
       "views": 4
     },
     {
-      "id": "synapse-2026-info",
-      "views": 4
-    },
-    {
-      "id": "transcendence-2025-report",
-      "views": 3
-    },
-    {
       "id": "post-20251120",
       "views": 2
     },
     {
-      "id": "querico-yoyaku-2026-info",
-      "views": 1
+      "id": "shifumiz-2026-info",
+      "views": 2
     },
     {
-      "id": "shifumiz-2026-info",
+      "id": "synapse-2026-info",
+      "views": 2
+    },
+    {
+      "id": "transcendence-2025-report",
+      "views": 2
+    },
+    {
+      "id": "querico-yoyaku-2026-info",
       "views": 1
     }
   ]
