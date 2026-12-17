@@ -38,33 +38,21 @@
 set -uo pipefail
 cd "$(dirname "$0")/.."
 
-CHECK_TIMEOUT="${PREFLIGHT_CHECK_TIMEOUT:-240}"
-LOCK_ROOT="${TMPDIR:-/tmp}/techno-japan-preflight.lock"
-LOCK_PID="${LOCK_ROOT}/pid"
-if ! mkdir "$LOCK_ROOT" 2>/dev/null; then
-  old_pid="$(cat "$LOCK_PID" 2>/dev/null || true)"
-  if [ -n "$old_pid" ] && kill -0 "$old_pid" 2>/dev/null; then
-    echo "preflight is already running (PID $old_pid); exiting." >&2
-    exit 2
-  fi
-  rm -f "$LOCK_PID"
-  rmdir "$LOCK_ROOT" 2>/dev/null || { echo "preflight lock is busy; exiting." >&2; exit 2; }
-  mkdir "$LOCK_ROOT" 2>/dev/null || { echo "preflight lock is busy; exiting." >&2; exit 2; }
-fi
-echo "$$" > "$LOCK_PID"
+source scripts/lib/preflight-lock.sh || exit 1
+trap preflight_lock_release EXIT
+trap 'exit 130' INT
+trap 'exit 143' TERM
+preflight_lock_acquire || exit 1
 
+CHECK_TIMEOUT="${PREFLIGHT_CHECK_TIMEOUT:-240}"
 source scripts/lib/preflight_runner.sh
 
 cleanup() {
   kill_headless_children
   bash scripts/clean_headless_profiles.sh || true
-  if [ "$(cat "$LOCK_PID" 2>/dev/null || true)" = "$$" ]; then
-    rm -f "$LOCK_PID"
-    rmdir "$LOCK_ROOT" 2>/dev/null || true
-  fi
+  preflight_lock_release
 }
 trap cleanup EXIT
-trap 'exit 130' INT
 
 FAST=0
 [ "${1:-}" = "--fast" ] && FAST=1
@@ -127,6 +115,7 @@ run "EDITIONS欠落フェスの公開補完"        node scripts/check_fetch_dat
 run "次回開催の提案と反映（模擬GAS）"       node scripts/test_edition_proposals.mjs
 run "開催回フライヤー選択"                  node scripts/test_pick_flyer.mjs
 run "preflight runner 自己テスト"             bash scripts/test_preflight_runner.sh
+run "preflight の同時実行ロック" bash scripts/check_preflight_lock.sh
 
 echo
 echo "▸ キャッシュと配信"
