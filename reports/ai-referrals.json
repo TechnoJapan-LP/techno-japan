@@ -1,27 +1,27 @@
 {
-  "generatedAt": "2026-12-17T00:23:09.106Z",
+  "generatedAt": "2026-12-17T22:26:05.742Z",
   "propertyId": "535755449",
   "periods": {
     "current": {
-      "startDate": "2026-11-20",
-      "endDate": "2026-12-17",
+      "startDate": "2026-11-21",
+      "endDate": "2026-12-18",
       "label": "直近28日"
     },
     "previous": {
-      "startDate": "2026-10-23",
-      "endDate": "2026-11-19",
+      "startDate": "2026-10-24",
+      "endDate": "2026-11-20",
       "label": "前の28日"
     }
   },
   "current": {
-    "sessions": 140,
-    "totalUsers": 135,
-    "share": 0.06011163589523401,
+    "sessions": 142,
+    "totalUsers": 137,
+    "share": 0.0613126079447323,
     "bySource": [
       {
         "source": "chatgpt.com",
-        "sessions": 131,
-        "totalUsers": 126
+        "sessions": 133,
+        "totalUsers": 128
       },
       {
         "source": "gemini.google.com",
@@ -32,8 +32,8 @@
     "topLandingPages": [
       {
         "landingPage": "/",
-        "sessions": 16,
-        "totalUsers": 16
+        "sessions": 15,
+        "totalUsers": 15
       },
       {
         "landingPage": "/en/articles/topia-2026-info.html",
@@ -64,11 +64,6 @@
         "landingPage": "(not set)",
         "sessions": 5,
         "totalUsers": 5
-      },
-      {
-        "landingPage": "/en/articles/denki-bodhisattva-2026-info.html",
-        "sessions": 4,
-        "totalUsers": 4
       },
       {
         "landingPage": "/en/articles/japan-festival-2026-november.html",
@@ -126,13 +121,18 @@
         "totalUsers": 2
       },
       {
+        "landingPage": "/en/articles/denki-bodhisattva-2026-info.html",
+        "sessions": 2,
+        "totalUsers": 2
+      },
+      {
         "landingPage": "/en/articles/forest-sound-camp-info.html",
         "sessions": 2,
         "totalUsers": 2
       }
     ],
-    "allSessions": 2329,
-    "allTotalUsers": 1840
+    "allSessions": 2316,
+    "allTotalUsers": 1824
   },
   "previous": {
     "sessions": 0,
@@ -192,6 +192,11 @@
         "totalUsers": 0
       },
       {
+        "landingPage": "/articles/querico-yoyaku-2026-info.html",
+        "sessions": 0,
+        "totalUsers": 0
+      },
+      {
         "landingPage": "/articles/resonance-2026-info.html",
         "sessions": 0,
         "totalUsers": 0
@@ -243,11 +248,6 @@
       },
       {
         "landingPage": "/en/articles/denki-bodhisattva-2026-info.html",
-        "sessions": 0,
-        "totalUsers": 0
-      },
-      {
-        "landingPage": "/en/articles/forest-sound-camp-info.html",
         "sessions": 0,
         "totalUsers": 0
       }

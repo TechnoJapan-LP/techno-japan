@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-17T00:23:06.903Z",
+  "generatedAt": "2026-12-17T22:26:03.434Z",
   "days": 30,
   "source": "ga4",
   "items": [
     {
       "id": "japan-festival-2026-october",
-      "views": 169
+      "views": 163
     },
     {
       "id": "dei-fest-2026-info",
@@ -13,11 +13,11 @@
     },
     {
       "id": "mutek-jp-2026-info",
-      "views": 73
+      "views": 71
     },
     {
       "id": "japan-festival-2026-november",
-      "views": 72
+      "views": 69
     },
     {
       "id": "resonance-2026-info",
@@ -33,7 +33,7 @@
     },
     {
       "id": "labyrinth-2026-info",
-      "views": 45
+      "views": 43
     },
     {
       "id": "nippachi-2026-info",
@@ -41,11 +41,11 @@
     },
     {
       "id": "denki-bodhisattva-2026-info",
-      "views": 32
+      "views": 31
     },
     {
       "id": "asia-music-event-2026-news",
-      "views": 28
+      "views": 29
     },
     {
       "id": "feature-yuta",
@@ -56,12 +56,16 @@
       "views": 25
     },
     {
-      "id": "asia-festival-2026-second",
+      "id": "topia-2026-info",
       "views": 23
     },
     {
-      "id": "topia-2026-info",
-      "views": 23
+      "id": "asia-festival-2026-second",
+      "views": 22
+    },
+    {
+      "id": "the-vault-denki-bodhisattva-2026-info",
+      "views": 21
     },
     {
       "id": "fly-to-the-moon-2026-info",
@@ -72,20 +76,16 @@
       "views": 17
     },
     {
-      "id": "the-vault-denki-bodhisattva-2026-info",
-      "views": 17
-    },
-    {
       "id": "snow-mashine-2027-info",
       "views": 16
     },
     {
       "id": "intergalactic-2026-info",
-      "views": 15
+      "views": 14
     },
     {
       "id": "sawagi-festival-2026-info",
-      "views": 11
+      "views": 10
     },
     {
       "id": "treak-2026-info",
@@ -97,11 +97,15 @@
     },
     {
       "id": "odyssey-2026-info",
-      "views": 8
+      "views": 7
     },
     {
       "id": "rebirth-2026-info",
-      "views": 8
+      "views": 7
+    },
+    {
+      "id": "kyotophonie-2027-info",
+      "views": 5
     },
     {
       "id": "bondisco-2026-info",
@@ -114,6 +118,10 @@
     {
       "id": "ondoland1012-2026-info",
       "views": 4
+    },
+    {
+      "id": "querico-yoyaku-2026-info",
+      "views": 3
     },
     {
       "id": "post-20251120",
@@ -130,10 +138,6 @@
     {
       "id": "transcendence-2025-report",
       "views": 2
-    },
-    {
-      "id": "querico-yoyaku-2026-info",
-      "views": 1
     }
   ]
 }

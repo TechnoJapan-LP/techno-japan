@@ -1,31 +1,30 @@
 # AI経由の流入
 
-取得日時: 2026-12-17T00:23:09.106Z
+取得日時: 2026-12-17T22:26:05.742Z
 
 | 期間 | AIセッション | 全体セッション | AI割合 |
 |---|---:|---:|---:|
-| 直近28日（2026-11-20〜2026-12-17） | 140 | 2329 | 6.01% |
-| 前の28日（2026-10-23〜2026-11-19） | 0 | 0 | 0.00% |
+| 直近28日（2026-11-21〜2026-12-18） | 142 | 2316 | 6.13% |
+| 前の28日（2026-10-24〜2026-11-20） | 0 | 0 | 0.00% |
 
 ## 直近28日：参照元別
 
 | 参照元 | セッション | ユーザー |
 |---|---:|---:|
-| chatgpt.com | 131 | 126 |
+| chatgpt.com | 133 | 128 |
 | gemini.google.com | 9 | 9 |
 
 ### 直近28日：ランディングページ上位20
 
 | ランディングページ | セッション | ユーザー |
 |---|---:|---:|
-| / | 16 | 16 |
+| / | 15 | 15 |
 | /en/articles/topia-2026-info.html | 10 | 10 |
 | /en/festivals/labyrinth.html | 9 | 7 |
 | /en/index.html | 8 | 6 |
 | /festivals/ala.html | 6 | 6 |
 | /festivals/raptvana.html | 6 | 6 |
 | (not set) | 5 | 5 |
-| /en/articles/denki-bodhisattva-2026-info.html | 4 | 4 |
 | /en/articles/japan-festival-2026-november.html | 4 | 4 |
 | /en/venues/dj-bar-steam.html | 4 | 3 |
 | /articles/feature-yuta.html | 3 | 3 |
@@ -37,6 +36,7 @@
 | /articles/japan-festival-2026-november.html | 2 | 2 |
 | /articles/rural-2027-lineup.html | 2 | 2 |
 | /en/ | 2 | 2 |
+| /en/articles/denki-bodhisattva-2026-info.html | 2 | 2 |
 | /en/articles/forest-sound-camp-info.html | 2 | 2 |
 
 ## 前の28日：参照元別
@@ -58,6 +58,7 @@
 | /articles/japan-festival-2026-november.html | 0 | 0 |
 | /articles/japan-festival-2026-october.html | 0 | 0 |
 | /articles/mutek-jp-2026-info.html | 0 | 0 |
+| /articles/querico-yoyaku-2026-info.html | 0 | 0 |
 | /articles/resonance-2026-info.html | 0 | 0 |
 | /articles/rural-2027-lineup.html | 0 | 0 |
 | /articles/sawagi-festival-2026-info.html | 0 | 0 |
@@ -69,4 +70,3 @@
 | /en/articles/asia-music-event-2026-news.html | 0 | 0 |
 | /en/articles/dei-fest-2026-info.html | 0 | 0 |
 | /en/articles/denki-bodhisattva-2026-info.html | 0 | 0 |
-| /en/articles/forest-sound-camp-info.html | 0 | 0 |
