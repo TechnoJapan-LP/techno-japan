@@ -9455,9 +9455,19 @@ function getTrash(){
     return items.filter(i=>now-Date.parse(i.deletedAt||'')<30*24*60*60*1000 || now-Number(i.deletedAt||0)<30*24*60*60*1000);
   } catch(e){ return []; }
 }
+function normalizeTrashItem_(it){
+  // 旧ごみ箱では削除日時だけが残り、シートの日時と担当者は移行時の記録。
+  const raw=it?.item?.deletedAt;
+  const original=typeof raw==='string'?Number(raw):raw;
+  if(Number.isFinite(original)&&original>0&&original<Date.parse(it.deletedAt)){
+    return {...it,movedAt:it.deletedAt,movedBy:it.deletedBy,migrated:true,
+      deletedAt:new Date(original).toISOString(),deletedBy:''};
+  }
+  return it;
+}
 async function loadTrash_(){
   const r=await gasPostJson_({action:'cms_trash_list'});
-  if(r&&r.status==='ok'){trashCache=r.items||[];renderTrashCount();return trashCache;}
+  if(r&&r.status==='ok'){trashCache=(r.items||[]).map(normalizeTrashItem_);renderTrashCount();return trashCache;}
   throw new Error(r&&r.message||'ごみ箱を読み込めませんでした');
 }
 function scheduleTrashSync_(){
@@ -9506,7 +9516,7 @@ async function openTrash(){
   overlay.innerHTML=`<div class="dialog-box" style="max-width:min(600px,calc(100vw - 24px));max-height:80vh;overflow-y:auto;box-sizing:border-box">
     <h3>${esc('🗑 ごみ箱（'+trashCache.length+'件）')}</h3><p>${esc('削除したデータを30日間保管します。どのパソコン・スマホから開いても同じ中身です。')}</p>
     <div id="trash-list">${trashCache.map(it=>`<div data-trash-entry="${esc(it.id)}" style="padding:10px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
-      <div style="min-width:0"><strong>${esc(it.name)}</strong><br><span style="color:var(--text3);font-size:.7rem">${esc(TRASH_SECTION_LABELS[it.section]||it.section)} · ${esc(trashAgo_(it.deletedAt))}${it.deletedBy?' · '+esc('削除: '+it.deletedBy):''}</span></div>
+      <div style="min-width:0"><strong>${esc(it.name)}</strong><br><span style="color:var(--text3);font-size:.7rem">${esc(TRASH_SECTION_LABELS[it.section]||it.section)} · ${esc(trashAgo_(it.deletedAt))}${it.migrated?' · このパソコンの控えから移したもの（削除した人の記録なし）':it.deletedBy?' · '+esc('削除: '+it.deletedBy):''}</span></div>
       <div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn btn-sm btn-green" data-trash-id="${esc(it.id)}" data-trash-action="restore">${esc('元に戻す')}</button><button class="btn btn-sm btn-accent" data-trash-id="${esc(it.id)}" data-trash-action="remove">${esc('完全に消す')}</button></div>
     </div>`).join('')}</div><div class="btn-row" style="margin-top:16px"><button class="btn btn-sm" data-trash-close="1">${esc('閉じる')}</button></div></div>`;
   document.body.appendChild(overlay);
@@ -10593,7 +10603,8 @@ function buildRecentChanges_(sheets, trashItems, nowMs){
     const section=map[String(item?.sheet||'').toUpperCase()]||String(item?.section||''); if(!map[item?.section?.toUpperCase()]&&!['article','festival','artist','venue','event'].includes(section))return;
     const row=item?.item?.row||item?.row||null, id=String(pendingRowValue_(row,'id')||item?.id||'').trim();
     const label=item?.name||item?.title||pendingRowValue_(row,'title')||pendingRowValue_(row,'name')||id;
-    out.push({section,sheet:String(section).toUpperCase()+'S',id,label:String(label||id),status:'',by:String(item?.deletedBy||item?.by||'').trim(),at:String(rawAt),atMs,kind:'remove',row:null});
+    const by=item.migrated?'':String(item.deletedBy||item.by||'').trim();
+    out.push({section,sheet:String(section).toUpperCase()+'S',id,label:String(label||id),status:'',by,migrated:!!item.migrated,at:String(rawAt),atMs,kind:'remove',row:null});
   });
   return out.sort((a,b)=>b.atMs-a.atMs).filter((x,i,a)=>a.findIndex(y=>y.kind===x.kind&&y.section===x.section&&y.id===x.id)===i).slice(0,200);
 }
@@ -10609,7 +10620,7 @@ function renderRecentChanges_(items,admin,trashError){
     +(trashError?'<p class="cms-recent-note">削除の記録は読み込めませんでした</p>':'')
     +'<div class="cms-recent-filters"><label>期間 <select id="cms-recent-period"><option value="today">今日</option><option value="7" selected>7日</option><option value="30">30日</option></select></label><label>人 <select id="cms-recent-person"><option value="">すべて</option>'+names.map(n=>'<option value="'+esc(n)+'">'+esc(n)+'</option>').join('')+(items.some(x=>!x.by)?'<option value="__none">名前なし</option>':'')+'</select></label><label>区分 <select id="cms-recent-section"><option value="">すべて</option>'+Object.entries(RECENT_SECTION_LABELS_).map(([k,v])=>'<option value="'+k+'">'+esc(v)+'</option>').join('')+'</select></label>'
     +(admin?'<label><input id="cms-recent-trash" type="checkbox" checked> 削除も表示</label>':'')+'</div><div id="cms-recent-results"></div>';
-  const render=()=>{const now=Date.now(),period=document.getElementById('cms-recent-period').value, since=period==='today'?recentJstMidnight_(now):now-(Number(period)||7)*86400000,person=document.getElementById('cms-recent-person').value,section=document.getElementById('cms-recent-section').value,showTrash=!admin||document.getElementById('cms-recent-trash').checked;const filtered=items.filter(x=>x.atMs>=since&&(!person||(person==='__none'?!x.by:x.by===person))&&(!section||x.section===section)&&(showTrash||x.kind!=='remove'));const result=document.getElementById('cms-recent-results');const count='<p class="cms-recent-count">'+filtered.length+'件（期間・条件に合うもの）</p>';if(!filtered.length){result.innerHTML=count+'<p class="cms-pending-empty">この条件の変更はありません</p>';return;}result.innerHTML=count+'<div class="cms-recent-table-wrap"><table class="cms-pending-table cms-recent-table"><thead><tr><th>日時</th><th>人</th><th>区分</th><th>名前</th><th>状態</th><th></th></tr></thead><tbody>'+filtered.map(x=>'<tr><td>'+esc(pendingDate_(x.at)||'—')+'<br><span class="cms-recent-count">'+esc(recentRelative_(x.atMs,now))+'</span></td><td>'+esc(x.by||'—')+'</td><td>'+esc(RECENT_SECTION_LABELS_[x.section]||x.section)+'</td><td>'+esc(x.label)+'</td><td class="'+(x.kind==='remove'?'cms-pending-kind-remove':'')+'">'+esc(recentStatusLabel_(x.status,x.kind))+'</td><td>'+(x.kind==='remove'?'<button class="btn btn-sm" data-recent-trash>ごみ箱で見る</button>':'<button class="btn btn-sm btn-blue" data-recent-open="'+esc(x.section)+'" data-recent-id="'+esc(x.id)+'">開く</button>')+'</td></tr>').join('')+'</tbody></table></div>';result.querySelectorAll('[data-recent-trash]').forEach(b=>b.addEventListener('click',()=>{closeRecentChanges();openTrash();}));result.querySelectorAll('[data-recent-open]').forEach(b=>b.addEventListener('click',()=>openRecentRow_(b.dataset.recentOpen,b.dataset.recentId)));};
+  const render=()=>{const now=Date.now(),period=document.getElementById('cms-recent-period').value, since=period==='today'?recentJstMidnight_(now):now-(Number(period)||7)*86400000,person=document.getElementById('cms-recent-person').value,section=document.getElementById('cms-recent-section').value,showTrash=!admin||document.getElementById('cms-recent-trash').checked;const filtered=items.filter(x=>x.atMs>=since&&(!person||(person==='__none'?!x.by:x.by===person))&&(!section||x.section===section)&&(showTrash||x.kind!=='remove'));const result=document.getElementById('cms-recent-results');const count='<p class="cms-recent-count">'+filtered.length+'件（期間・条件に合うもの）</p>';if(!filtered.length){result.innerHTML=count+'<p class="cms-pending-empty">この条件の変更はありません</p>';return;}result.innerHTML=count+'<div class="cms-recent-table-wrap"><table class="cms-pending-table cms-recent-table"><thead><tr><th>日時</th><th>人</th><th>区分</th><th>名前</th><th>状態</th><th></th></tr></thead><tbody>'+filtered.map(x=>'<tr><td>'+esc(pendingDate_(x.at)||'—')+'<br><span class="cms-recent-count">'+esc(recentRelative_(x.atMs,now))+'</span></td><td>'+esc(x.by||(x.migrated?'名前なし':'—'))+'</td><td>'+esc(RECENT_SECTION_LABELS_[x.section]||x.section)+'</td><td>'+esc(x.label)+'</td><td class="'+(x.kind==='remove'?'cms-pending-kind-remove':'')+'">'+esc(recentStatusLabel_(x.status,x.kind))+'</td><td>'+(x.kind==='remove'?'<button class="btn btn-sm" data-recent-trash>ごみ箱で見る</button>':'<button class="btn btn-sm btn-blue" data-recent-open="'+esc(x.section)+'" data-recent-id="'+esc(x.id)+'">開く</button>')+'</td></tr>').join('')+'</tbody></table></div>';result.querySelectorAll('[data-recent-trash]').forEach(b=>b.addEventListener('click',()=>{closeRecentChanges();openTrash();}));result.querySelectorAll('[data-recent-open]').forEach(b=>b.addEventListener('click',()=>openRecentRow_(b.dataset.recentOpen,b.dataset.recentId)));};
   ['cms-recent-period','cms-recent-person','cms-recent-section','cms-recent-trash'].forEach(id=>document.getElementById(id)?.addEventListener('change',render));render();
 }
 function openRecentRow_(section,id){closeRecentChanges();const btn=[...document.querySelectorAll('.sidebar nav button')].find(b=>String(b.getAttribute('onclick')||'').includes("switchSection('"+section+"'"));if(btn)btn.click();loadList(section,{force:true,silent:true});const end=Date.now()+10000;(function poll(){const row=(listCache[section]||[]).find(r=>String(pendingRowValue_(r,'id')).trim().toLowerCase()===String(id).trim().toLowerCase());if(row){editRow(section,row._row);return;}if(Date.now()<end){setTimeout(poll,100);}else toast('見つかりませんでした（削除された可能性があります）','error');})();}
