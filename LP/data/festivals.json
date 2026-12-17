@@ -1,6 +1,6 @@
 {
-  "_generatedAt": "2026-12-16T08:02:15.837Z",
-  "count": 93,
+  "_generatedAt": "2026-12-17T21:54:39.415Z",
+  "count": 94,
   "items": [
     {
       "ID": "snow-machine-japan",
@@ -2061,6 +2061,29 @@
       "location_ja": "神田明神文化交流館",
       "COUNTRY": "JP",
       "name_ja": "ニッパチ祭"
+    },
+    {
+      "ID": "kyotophonie",
+      "TYPE": "festival",
+      "NAME": "KYOTOPHONIE",
+      "DATE": "2027-04-17/2027-05-16",
+      "LOCATION": "Kyoto (Ryosoku-in / Kyoto International Conference Center / Kyoto Concert Hall / ROHM Theatre Kyoto / CLUB METRO)",
+      "CITY": "Kyoto",
+      "ADDRESS": "京都府京都市東山区小松町584（両足院）",
+      "LAT": "35.001129",
+      "LNG": "135.773956",
+      "GENRE": "LIVE, OTHERS",
+      "DESC": "京都国際写真祭KYOTOGRAPHIEを創設したLucille Reybozと仲西祐介が、2023年に始めた音楽祭。ジャンルや国境を越えて国内外のアーティストを招き、寺や能楽堂、劇場、コンサートホールなど京都の各所を会場にする。春は写真祭と会期を重ね、CLUB METROで合同のパーティーを開いてきた。これまでにSalif Keita、Gilberto Gil、Soundwalk Collective & Patti Smithらが出演し、2023年秋には天橋立の浜でも開かれた。5回目の2027年は、Daft Punkの元メンバーThomas Bangalterを招き、「時間」をめぐる三部作を組む。禅寺の両足院でのサウンドインスタレーションから、国立京都国際会館での公演、京都コンサートホールでのMYTHOLOGIESまで、4月17日から1か月続く。",
+      "URL": "https://kyotophonie.jp/en/",
+      "TICKETURL": "https://kyotophonie.jp/tickets/",
+      "INSTAGRAM": "https://www.instagram.com/kyotophonie_/",
+      "LINEUP": "Thomas Bangalter, Pedro Winter, Electronicos Fantasticos!, U-zhaan, Jocelyn Mienniel, Akiko Nakayama, Ken Furudate, Koki Nakano, Minoshiro Yoshida, Yannick Paget, N'SO KYOTO, Mayuko Ishigami",
+      "STATUS": "published",
+      "metaDescription": "写真祭KYOTOGRAPHIEから2023年に始まった京都の音楽祭。5回目の2027年はThomas Bangalterを招き、両足院、国立京都国際会館、京都コンサートホール、CLUB METROで「時間」の三部作を組む。",
+      "name_en": "KYOTOPHONIE",
+      "DESC_EN": "A music festival founded in Kyoto in 2023 by Lucille Reyboz and Yusuke Nakanishi, the pair behind the KYOTOGRAPHIE International Photography Festival. It brings artists from Japan and abroad, across genres and borders, into temples, a noh theatre, theatres and concert halls around the city. Its spring editions run alongside the photo festival, with joint parties at CLUB METRO, Kyoto's long-running club. Past guests include Salif Keita, Gilberto Gil and Soundwalk Collective with Patti Smith, and in autumn 2023 it moved to the beaches of Amanohashidate on the Sea of Japan coast. For its fifth edition in 2027 it invites Thomas Bangalter, formerly of Daft Punk, to build a trilogy on time: a sound installation at the Zen temple Ryosoku-in, a performance at the Kyoto International Conference Center and MYTHOLOGIES at Kyoto Concert Hall, over a month from 17 April.",
+      "location_ja": "両足院 / 国立京都国際会館 / 京都コンサートホール / ロームシアター京都 / CLUB METRO",
+      "name_ja": "キョートフォニー"
     }
   ]
 }

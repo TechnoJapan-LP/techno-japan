@@ -4,12 +4,13 @@
 > アーティスト160名・会場71件・記事35本を日英で掲載し、
 > 開催日・場所・出演者を構造化データ（schema.org）付きで公開している。
 
-## 今後の開催予定（13件）
+## 今後の開催予定（14件）
 
 - 2027-03-02〜2027-03-07: [Snow Machine Japan 2027](https://techno-japan.media/festivals/snow-machine-japan.html) — HAKUBA VALLEY, Nagano
 - 2027-03-12〜2027-03-14: [NU FESTIVAL 2027](https://techno-japan.media/festivals/nu-festival.html) — Takanawa Gateway City, Tokyo
 - 2027-03-27〜2027-03-28: [SPRING LOVE 春風 2027](https://techno-japan.media/festivals/spring-love-harukaze.html) — Yoyogi Event Plaza, Tokyo
 - 2027-04-16〜2027-04-18: [Rainbow Disco Club 2027](https://techno-japan.media/festivals/rainbow-disco-club.html) — Higashiizu Cross Country Course, Shizuoka
+- 2027-04-17〜2027-05-16: [KYOTOPHONIE 2027](https://techno-japan.media/festivals/kyotophonie.html) — Kyoto (Ryosoku-in / Kyoto International Conference Center / Kyoto Concert Hall / ROHM Theatre Kyoto / CLUB METRO), Kyoto
 - 2027-04-24〜2027-04-25: [ALA 2027](https://techno-japan.media/festivals/ala.html) — Toriki Tsuribori Cafe & Campground, Chiba
 - 2027-05-08〜2027-05-10: [Transcendence 2027](https://techno-japan.media/festivals/transcendence.html) — Choujya no Mori, Nagano
 - 2027-05-22〜2027-05-23: [PARAMOUNT 2027](https://techno-japan.media/festivals/paramount.html) — Gunma Cycle Sports Center, Gunma
