@@ -20140,3 +20140,11 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 - **変更したパターン**: CMS 本文画像パネルの文言・並び。あわせて `check_cms_recent_changes_real.mjs` の「今日」の期待値を日本時間0時基準に（0〜2時に流すと失敗していた。製品の不具合ではない）。
 - **未確認の類似パターン**: **本番 CMS を Chrome で開いての目視は未確認**（拡張が未接続）。headless のローカル検査と本番 HTML の curl でのみ確認。preflight の一時失敗（記事見出しの折り返し=CDP タイムアウト、全ページのスクロール=EN記事1枚）は単独再実行で緑、並行 preflight による負荷と判断。
 - **次の担当への注意・判断待ち**: ユーザーに Cmd+Shift+R を案内済み。並行セッションが頻繁に push しており、15分の preflight 中に main が進んで push 拒否が3回あった。
+
+## 2026-12-17 NEWS 記事を出す場所を増やす（news-phase3.js v10 / top-phase2.js v15）
+- **実施**: ユーザー決定で NEWS を (1) NEWS ハブの「ALL」 (2) TOP の Stories (3) 記事ページの関連記事 にも出す。TOP の Future・執筆者ページは従来どおり除外、TOP の NEWS 枠はそのまま。docs/design/NEWS_FLASH.md に 2026-12-17 改訂を追記。
+- **コミット**: 656484a1a
+- **検証**: check_news_flash.mjs を新挙動に更新＋実ブラウザ検査（ハブ ALL に NEWS 4件・TOP Stories に NEWS 2件）。手元ビルドで NEWS 3本が他記事の関連記事 11か所に入ることを確認（生成物は捨て、CI の再生成に任せた）。preflight 全132件成功、deploy success。本番 curl: news.html は v10、index は v15、transcendence-2025-report / feature-yuta / rural-2027-lineup の関連記事に querico-yoyaku-2026-info（NEWS）が入っている。
+- **変更したパターン**: NEWS 除外条件3か所（news-phase3.js filteredArticles / top-phase2.js stories / build-detail-pages.mjs 関連記事の publishedArticles）。
+- **未確認の類似パターン**: 執筆者ページ（buildAuthorIndex）は意図的に除外のまま。本番を Chrome で目視は未実施（curl とローカル headless のみ）。
+- **次の担当への注意・判断待ち**: 直後の Publish pipeline（run 49946401361）は失敗したが原因は本変更ではなく、kyotophonie が LP/data.js の FESTIVALS に未反映で EDITIONS が参照切れになったため。並行セッション（PROGRAMS 担当）が対応中で、ユーザーが CMS で「サイトに公開」を押せば解消する見込み。
