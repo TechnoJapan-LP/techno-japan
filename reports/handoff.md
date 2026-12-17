@@ -20316,3 +20316,15 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 - **変更したパターン**　プログラム表示は `data-festival-panel="lineup"` と `data-edition-id` を持つパネル内の `a[data-lineup-slot]` と `span[data-lineup-slot]` を数える。共演は1枠、同名の別出演は別枠。グリッド・旅程カードは属性なし。MUTEK の全310枠は現在回19枠と過去9回291枠。PROGRAM_ID が未解決の行もテストデータで「その他／Others」に残ることを確認した。
 - **未確認の類似パターン**　`node scripts/check_festival_access_map.mjs` の静的検査は座標あり146・なし42ページで成功。続く 127.0.0.1 の待ち受けが `listen EPERM` で停止し、権限申請も `approval request failed`。実ブラウザでの JA・EN の `/festivals/labyrinth.html` の地図初期化と操作（1440／1280／390px）、座標なしページの地図通信の有無は未確認。UI 変更なし。
 - **次の担当への注意・判断待ち**　ACCESS 地図検査は localhost を利用できる環境で再実行すること。別件として `stage-one-day.json` の2行目の STAGE をメモリ上で空にすると、`LP/festival-programs.js` の `buildTimetableGroups` が先頭ステージと「その他／Others」に同じ行を出し、JA・EN とも2行が3枠になる。今回の実データには該当なし。JS アセットは依頼範囲外のため未修正。検査はこの二重表示を不一致として扱う。
+
+## 2026-12-18 ごみ箱の元の削除日・preflight の順番待ち・BIG FUN 2007 の英語会場名・CMS 使い方の更新
+- **実施**:
+  1. EDITIONS の英語側の会場名を全件点検（LOCATION に日本語＝0件、英語空で JA のみ＝1件）。ユーザー許可を得て EDITIONS!F146（big-fun-2007）に「Sapporo Art Park (special venue below the Outdoor Stage)」を入力（読み直しで他列不変を確認）。
+  2. アーティファクト「TECHNO JAPAN CMS の使い方」を更新（最近の変更・公開待ち・ごみ箱の章、本文の画像パネル、公開の手順、編集者/管理者表）。左メニューの写真は12月上旬のままで、キャプションで補足。
+  3. cms.js v289: 旧ごみ箱から移した品は `item.deletedAt`（元の削除日時）を表示に使い、削除者は「このパソコンの控えから移したもの（削除した人の記録なし）」と表示（`normalizeTrashItem_`）。「最近の変更」の削除行も元の日時。GAS は変更なし（30日の期限はシートの日時＝移し替え日のまま）。
+  4. preflight のロックを `$TMPDIR` → git-common-dir（全 worktree 共通）へ移し、先行実行中は即終了（exit 2）ではなく最大60分待つ。死んだプロセスのロックは自動回収（scripts/lib/preflight-lock.sh、check_preflight_lock.sh）。
+- **コミット**: bf62136e9（ごみ箱）、f3debd44b（preflight ロック）
+- **検証**: ごみ箱は check_cms_trash_real.mjs に移し替え品を追加し、正規化を外すと「1日前 · 削除: admin」で失敗することを確認（壊して検査）。本番 cms.js?v=289 に normalizeTrashItem_ を curl で確認。ロックは自己テスト（待機10秒・古いロック回収・解放）。preflight 全132/133件成功。1回目のロック push は機械の高負荷（load avg 22）で build 系4件が時間切れ → 負荷低下後に全件成功。
+- **変更したパターン**: ごみ箱の日時表示2か所（openTrash / buildRecentChanges_）、preflight のロック取得。
+- **未確認の類似パターン**: 本番 CMS のごみ箱を Chrome で目視は未実施（拡張未接続）。BIG FUN 2007 の英語会場名は 12/18 の Publish pipeline 成功後、本番 /en/festivals/big-fun.html に反映済み（curl で確認）。
+- **次の担当への注意・判断待ち**: preflight は並行実行すると後から来た側が「ほかの preflight の終了を待っています…」と出して待つ（最大60分）。待たずに即失敗させたい用途があれば相談。
