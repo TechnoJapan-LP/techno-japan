@@ -2891,7 +2891,7 @@ function festivalPageV2Body({ f, editions, lineupsByEdition, programs = [], arti
     </section>`;
   const storiesPanel = relatedHtml ? `<section class="festival-tab-panel festival-stories-panel" id="stories" data-festival-panel="stories" role="tabpanel" aria-labelledby="festival-tab-stories"><div class="festival-panel-heading"><h2 class="disp">Stories</h2><span class="mono">${relatedArticles.length}</span></div>${relatedHtml}</section>` : '';
 
-  return `<article class="festival-detail-page festival-design-v2">
+  const body = `<article class="festival-detail-page festival-design-v2">
   <div class="festival-detail-inner">
     <header class="festival-detail-hero">
       ${heroHtml}
@@ -2935,6 +2935,9 @@ function festivalPageV2Body({ f, editions, lineupsByEdition, programs = [], arti
     </div>
   </div>
 </article>`;
+  // ACCESS があればタイル用スクリプトは読み込み済み。経路の全地点が座標未定なら地図自体がない。
+  const needsRouteTiles = programLayout === 'journey' && !hasGeo && programPanel.includes('class="festival-route-map tj-map"');
+  return { body, needsRouteTiles };
 }
 
 function programResolutionForEdition(programs, edition, lineupsByEdition) {
@@ -3156,7 +3159,7 @@ function festivalPage(f, festivalEditions, lineupsByEdition, artistsById, allArt
   };
 
   const endedNotice = ended ? (lang === 'en' ? "The next edition hasn't been announced yet. We'll update this page." : '次回の開催は未発表です。決まり次第このページで更新します。') : '';
-  const body = festivalPageV2Body({ f, editions, lineupsByEdition, programs, artistsById, allArtistsById, lang, name, canonical, summary, faqItems, relatedHtml, relatedArticles: related, lineupEdition, ended, endedNotice, allFestivals, editionsByFestival, modified, programResolution: currentProgramResolution });
+  const { body, needsRouteTiles } = festivalPageV2Body({ f, editions, lineupsByEdition, programs, artistsById, allArtistsById, lang, name, canonical, summary, faqItems, relatedHtml, relatedArticles: related, lineupEdition, ended, endedNotice, allFestivals, editionsByFestival, modified, programResolution: currentProgramResolution });
   const faqLd = faqItems.length ? {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
@@ -3167,7 +3170,7 @@ function festivalPage(f, festivalEditions, lineupsByEdition, artistsById, allArt
     })),
   } : null;
   const programScripts = programLayoutForPage
-    ? `${programLayoutForPage === 'journey' ? `\n<script src="/map-tiles.js?v=${MAP_TILES_JS_VERSION}" defer></script>` : ''}\n<script src="/festival-programs.js?v=${FESTIVAL_PROGRAMS_JS_VERSION}"></script>`
+    ? `${needsRouteTiles ? `\n<script src="/map-tiles.js?v=${MAP_TILES_JS_VERSION}" defer></script>` : ''}\n<script src="/festival-programs.js?v=${FESTIVAL_PROGRAMS_JS_VERSION}"></script>`
     : '';
   return { file: path.join(LP_DIR, ...(lang === 'en' ? ['en', 'festivals'] : ['festivals']), `${f.id}.html`), html: page({ title, desc: metaDesc, canonical, image, ogType: 'website', jsonLd: [jsonLd, breadcrumbLd('FESTIVALS', '/festivals.html', name, canonical), ...(faqLd ? [faqLd] : [])], body, lang, altHref, currentKey: 'festivals', extraStyles: programLayoutForPage ? `<link rel="stylesheet" href="/festival-programs.css?v=${FESTIVAL_PROGRAMS_CSS_VERSION}">` : '', extraScripts: LANG_TOGGLE_SCRIPT + `\n<script src="/magazine.js?v=${MAGAZINE_JS_VERSION}"></script>\n<script src="/favorites.js?v=${FAVORITES_JS_VERSION}"></script>${programScripts}`, backgroundLayer: true }) };
 }
@@ -5035,7 +5038,7 @@ ${FAVICON_TAGS}
   }
 }
 
-export { venueMetaDescriptionHasCapacity, venueMetaDescription, venueIntroHasCapacity, venueGeneratedDescription, artistBookingHtml, editionEventLd };
+export { venueMetaDescriptionHasCapacity, venueMetaDescription, venueIntroHasCapacity, venueGeneratedDescription, artistBookingHtml, editionEventLd, festivalPage, prepareContentDateSnapshots };
 
 if (path.basename(process.argv[1] || '') === 'build-detail-pages.mjs') {
   // 詳細ページとハブが同じ最新寸法を参照できるよう、ページ生成時だけ先に再生成する。

@@ -20299,3 +20299,11 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 
 ### 次の担当への注意・判断待ち
 - preflight ではこの不具合を検出できなかった。ローカルの LP/data/programs.json が空だったため。fixtures で再現する検査を check_festival_programs.mjs に追加済み。
+
+## 2026-12-18 Claude: ジャーニー型の経路地図で ACCESS 地図検査が落ちる件
+- 実施: 座標なし＋journey（wonderfruit-kyoto）で map-tiles.js を出すのは正しいが、check_festival_access_map.mjs が座標なしページの map script を全面禁止していたため preflight が全 push を止めていた（techno-japan-f0 から報告）。検査は「経路地図があるときだけ defer 付き map-tiles 1本」を許可。ビルドは ACCESS 地図が無く経路地図があるときだけ map-tiles を足す（座標あり＋journey での二重読み込みを防止）。実装は Codex。
+- コミット: このエントリと同じコミット
+- 検証: check_festival_access_map.mjs（Chrome 含む、ready 6件・座標なし axiom で地図通信なし）PASS / check_festival_programs.mjs（journey map scripts 4構成）PASS
+- 変更したパターン: programScripts の map-tiles 出力条件、ACCESS 検査の座標なし分岐
+- 未確認の類似パターン: 座標あり＋journey の実データは現在0件（フィクスチャでのみ確認）
+- 次の担当への注意・判断待ち: なし

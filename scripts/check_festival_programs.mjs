@@ -6,7 +6,7 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
-import { editionEventLd } from './build-detail-pages.mjs';
+import { editionEventLd, festivalPage, prepareContentDateSnapshots } from './build-detail-pages.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const modulePath = path.join(root, 'LP', 'festival-programs.js');
@@ -127,6 +127,38 @@ function testModels() {
   console.log('check_festival_programs: model/render PASS');
 }
 
+function testJourneyMapScripts() {
+  const fixture = fixtures['wonderfruit-kyoto-2026.json'];
+  const festival = { id: fixture.festivalId, name: 'Fixture Festival' };
+  const lineupsByEdition = new Map([[fixture.edition.EDITION_ID, fixture.lineups]]);
+  const noPoints = fixture.programs.map((program) => ({ ...program, LAT: '', LNG: '' }));
+  for (const [hasGeo, hasRoute, expected] of [
+    [false, true, ['map-tiles']],
+    [true, true, ['festival-map', 'map-tiles']],
+    [false, false, []],
+    [true, false, ['festival-map', 'map-tiles']],
+  ]) {
+    const coords = hasGeo ? { LAT: '35', LNG: '135' } : { LAT: '', LNG: '' };
+    const programs = hasRoute ? fixture.programs : noPoints;
+    const editions = [{ ...fixture.edition, ...coords }];
+    const editionsByFestival = new Map([[festival.id, editions]]);
+    prepareContentDateSnapshots({ pubFests: [festival], pubArtists: [], pubVenues: [], editionsByFestival, lineupsByEdition });
+    for (const lang of ['ja', 'en']) {
+      const { html } = festivalPage(festival, editions, lineupsByEdition, new Map(), new Map(), [], [festival], editionsByFestival, lang, programs);
+      const label = `${lang} journey: ACCESS=${hasGeo}, route=${hasRoute}`;
+      assert.equal(html.includes('class="festival-route-map tj-map"'), hasRoute, label);
+      assert.equal(html.includes('class="festival-map tj-map"'), hasGeo, label);
+      const scripts = [...html.matchAll(/<script\b[^>]*\ssrc="\/(map-tiles|festival-map)\.js[^"]*"[^>]*>/g)];
+      assert.deepEqual(scripts.map((match) => match[1]).sort(), expected, label);
+      for (const [tag] of scripts) {
+        assert.match(tag, /\.js\?v=\d+"/, label);
+        assert.match(tag, /\sdefer(?:\s|>)/, label);
+      }
+    }
+  }
+  console.log('check_festival_programs: journey map scripts PASS');
+}
+
 function testProgramJsonLd() {
   const mutek = fixtures['mutek-2026.json'];
   const wonderfruit = fixtures['wonderfruit-kyoto-2026.json'];
@@ -232,6 +264,7 @@ function buildFixture(output) {
 }
 
 testModels();
+testJourneyMapScripts();
 testProgramJsonLd();
 const buildIndex = process.argv.indexOf('--build-fixture');
 if (buildIndex >= 0) {
