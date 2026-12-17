@@ -20307,3 +20307,12 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 - 変更したパターン: programScripts の map-tiles 出力条件、ACCESS 検査の座標なし分岐
 - 未確認の類似パターン: 座標あり＋journey の実データは現在0件（フィクスチャでのみ確認）
 - 次の担当への注意・判断待ち: なし
+
+## 2026-12-18 / Codex / プログラム表示の LINEUP 件数検査
+
+- **実施**　`scripts/check_festival_lineup_render.mjs` で LINEUP パネルの開始タグから開催回 ID を属性順に依存せず取得し、入れ子の section の深さで対象範囲を限定した。通常表示・過去回の集計、ビルド、LP 以下は変更なし。
+- **コミット**　依頼により Git 操作なし。未コミット、未公開。
+- **検証**　`node scripts/check_festival_lineup_render.mjs` は修正前の JA・EN 計6件の不一致が解消し、303開催回・ACT_PARTS 53行が成功。ソース行数／JA件数／EN件数は kyotophonie-2027 が 14／14／14、mutek-2026 が 19／19／19、wonderfruit-kyoto-2026 が 31／31／31。各プログラムの出演名を重複回数も含めて別途 HTML パーサーで照合し、欠落・余分な表示は0件。残る300開催回は両言語とも変更前と一致した。メモリ上で MUTEK の属性順を逆にしても改行を取り除いても19件。Grand River を削除・複製するとそれぞれ18件・20件で両言語とも検査が終了コード1になった。`node scripts/check_festival_programs.mjs` も全項目成功。
+- **変更したパターン**　プログラム表示は `data-festival-panel="lineup"` と `data-edition-id` を持つパネル内の `a[data-lineup-slot]` と `span[data-lineup-slot]` を数える。共演は1枠、同名の別出演は別枠。グリッド・旅程カードは属性なし。MUTEK の全310枠は現在回19枠と過去9回291枠。PROGRAM_ID が未解決の行もテストデータで「その他／Others」に残ることを確認した。
+- **未確認の類似パターン**　`node scripts/check_festival_access_map.mjs` の静的検査は座標あり146・なし42ページで成功。続く 127.0.0.1 の待ち受けが `listen EPERM` で停止し、権限申請も `approval request failed`。実ブラウザでの JA・EN の `/festivals/labyrinth.html` の地図初期化と操作（1440／1280／390px）、座標なしページの地図通信の有無は未確認。UI 変更なし。
+- **次の担当への注意・判断待ち**　ACCESS 地図検査は localhost を利用できる環境で再実行すること。別件として `stage-one-day.json` の2行目の STAGE をメモリ上で空にすると、`LP/festival-programs.js` の `buildTimetableGroups` が先頭ステージと「その他／Others」に同じ行を出し、JA・EN とも2行が3枠になる。今回の実データには該当なし。JS アセットは依頼範囲外のため未修正。検査はこの二重表示を不一致として扱う。
