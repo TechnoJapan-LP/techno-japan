@@ -5,8 +5,8 @@
     <link>https://techno-japan.media</link>
     <description>Japan&apos;s underground techno and house music media platform.</description>
     <language>ja-JP</language>
-    <lastBuildDate>Thu, 17 Dec 2026 00:49:41 +0900</lastBuildDate>
-    <!-- items-hash: 35f905ad0b0e7b879899e49c034feb0c7e1457d95a0129dc2d95500f4e22784b -->
+    <lastBuildDate>Fri, 18 Dec 2026 06:07:52 +0900</lastBuildDate>
+    <!-- items-hash: ea75076d2ef017df04c245093bc75d73080ac6492a677537908be98b929d46d8 -->
     <atom:link href="https://techno-japan.media/rss.xml" rel="self" type="application/rss+xml"/>
     <item>
       <title>Nippachi Festival</title>
@@ -135,14 +135,6 @@
       <pubDate>Sat, 17 Oct 2026 00:00:00 +0900</pubDate>
       <category>Festival</category>
       <description>Kochi — 高知県いの町の山間、グリーンパークほどので開かれる野外パーティ。名前はドイツ語で「受容」を意味し、音楽、自然、人が互いをそのまま受け入れ合う場をコンセプトに掲げる。四国のまんなかに位置する標高の高いキャンプ場で、晴れた夜には満天の星が広がり、周囲には100mを超えて連続する西滝や、仁淀ブルーで知られるにこ淵がある。2025年に続き2026年も同じ会場で開かれ、四国のローカルシーンがこの山の上に集まる。</description>
-    </item>
-    <item>
-      <title>Lost&amp;Find</title>
-      <link>https://techno-japan.media/festivals/lost-find.html</link>
-      <guid isPermaLink="true">https://techno-japan.media/festivals/lost-find.html</guid>
-      <pubDate>Sat, 17 Oct 2026 00:00:00 +0900</pubDate>
-      <category>Festival</category>
-      <description>Shizuoka — 静岡・浜松の山あい、標高600mの龍山秘密村で開かれるオープンエア。テクノ、プログレッシブ、トランスを軸にした2日間で、2026年はKEN ISHII、HIROSHI WATANABE aka KAITO、Shingo Nakamura、A.Mochi、Yebisu303ら50組を超えるアーティストが出演した。小川が流れるキャンプ場にテント村ができ、気に入った音の場所に構えて過ごせる。設置済みのレンタルテントや6人用ロッジ、浜松駅からのシャトル便も用意される。2025年に続き、同じ会場での開催となった。</description>
     </item>
     <item>
       <title>Transcendence | 野外テクノパーティで見た次世代ジェネレーションの可能性</title>
@@ -413,6 +405,14 @@
       <link>https://techno-japan.media/articles/kyotophonie-2027-info.html</link>
       <guid isPermaLink="true">https://techno-japan.media/articles/kyotophonie-2027-info.html</guid>
       <pubDate>Wed, 16 Dec 2026 00:00:00 +0900</pubDate>
+      <category>NEWS</category>
+      <description></description>
+    </item>
+    <item>
+      <title>SYNTHASIA CHAMBER: MATRICARIA | 韓国のSYNTHASIAと日本のMATRICARIAが、ソウルの工場跡で一夜をつくる</title>
+      <link>https://techno-japan.media/articles/synthasia-chamber-matricaria-2026-info.html</link>
+      <guid isPermaLink="true">https://techno-japan.media/articles/synthasia-chamber-matricaria-2026-info.html</guid>
+      <pubDate>Fri, 18 Dec 2026 00:00:00 +0900</pubDate>
       <category>NEWS</category>
       <description></description>
     </item>
