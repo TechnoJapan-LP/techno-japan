@@ -367,7 +367,8 @@ label .req-star{color:var(--accent);margin-left:4px}
    従来は #ar-body-editor が min-height:380px で、実測は537pxだった
    （親の高さに引き伸ばされていた副作用）。その広さを明示的に持たせる。 */
 .ar-editor-wrap:not(.focus-mode) #ar-body-editor{min-height:540px}
-.article-image-layout-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0;padding:8px 10px;border:1px solid var(--border);background:var(--bg3);font-size:.7rem}
+.article-image-layout-tools{display:flex;align-items:center;gap:4px 8px;flex-wrap:wrap;margin:8px 0;padding:6px 10px;border:1px solid var(--border);background:var(--bg3);font-size:.7rem}
+.article-image-layout-tools .btn{padding:4px 9px}
 .article-image-layout-tools select{background:var(--bg2);border:1px solid var(--border);color:var(--text);padding:5px 8px;font-size:.72rem}
 .article-image-layout-tools[hidden]{display:none}
 .ar-editor-wrap.focus-mode:not(.image-selected) .article-image-layout-tools{display:none}
@@ -376,8 +377,8 @@ label .req-star{color:var(--accent);margin-left:4px}
   box-shadow:0 -8px 18px rgba(0,0,0,.18);margin:8px 0 0;
 }
 .article-image-layout-tools select:disabled,.article-image-layout-tools button:disabled{opacity:.45;cursor:not-allowed}
-.article-crop-control{display:inline-flex;align-items:center;gap:4px;color:var(--text3);white-space:nowrap}
-.article-crop-control input[type=range]{width:110px;min-width:70px;flex:1 1 90px;accent-color:var(--accent)}
+.article-crop-control{display:inline-flex;align-items:center;gap:3px;color:var(--text3);white-space:nowrap}
+.article-crop-control input[type=range]{width:72px;min-width:56px;flex:0 1 72px;padding:0;accent-color:var(--accent)}
 .article-image-tools-break{flex-basis:100%;height:0}
 .ql-editor img.tj-image-selected{outline:2px solid var(--accent);outline-offset:4px}
 .ql-editor img[data-crop="16:10"]{aspect-ratio:16/10;height:auto;object-fit:cover;border:1px dashed var(--yellow)}
