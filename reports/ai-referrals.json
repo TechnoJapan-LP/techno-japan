@@ -1,27 +1,27 @@
 {
-  "generatedAt": "2026-12-17T22:26:05.742Z",
+  "generatedAt": "2026-12-18T22:20:25.284Z",
   "propertyId": "535755449",
   "periods": {
     "current": {
-      "startDate": "2026-11-21",
-      "endDate": "2026-12-18",
+      "startDate": "2026-11-22",
+      "endDate": "2026-12-19",
       "label": "直近28日"
     },
     "previous": {
-      "startDate": "2026-10-24",
-      "endDate": "2026-11-20",
+      "startDate": "2026-10-25",
+      "endDate": "2026-11-21",
       "label": "前の28日"
     }
   },
   "current": {
-    "sessions": 142,
-    "totalUsers": 137,
-    "share": 0.0613126079447323,
+    "sessions": 140,
+    "totalUsers": 135,
+    "share": 0.06052745352356247,
     "bySource": [
       {
         "source": "chatgpt.com",
-        "sessions": 133,
-        "totalUsers": 128
+        "sessions": 131,
+        "totalUsers": 126
       },
       {
         "source": "gemini.google.com",
@@ -32,13 +32,13 @@
     "topLandingPages": [
       {
         "landingPage": "/",
-        "sessions": 15,
-        "totalUsers": 15
+        "sessions": 14,
+        "totalUsers": 14
       },
       {
         "landingPage": "/en/articles/topia-2026-info.html",
-        "sessions": 10,
-        "totalUsers": 10
+        "sessions": 9,
+        "totalUsers": 9
       },
       {
         "landingPage": "/en/festivals/labyrinth.html",
@@ -131,8 +131,8 @@
         "totalUsers": 2
       }
     ],
-    "allSessions": 2316,
-    "allTotalUsers": 1824
+    "allSessions": 2313,
+    "allTotalUsers": 1826
   },
   "previous": {
     "sessions": 0,
