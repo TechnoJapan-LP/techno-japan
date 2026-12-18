@@ -20373,3 +20373,27 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
   - `docs/MEMBER_GUIDE.md` を写し方式に書き直した（Fork → clone → `upstream` 登録 → ブランチ → 自分の写しへ push → 元の main 宛てに PR。写しの Actions は有効にしない。初回 PR は承認まで自動検査が始まらない）。
   - 未確認: メンバーのパソコンで preflight が全件通るか（Node・Python・Chrome が要る。本番の鍵が無い環境での実行は未検証）。写しからの PR で `regression-check` が動くことも、実際の PR が来るまで未確認。
 - **追記2（同日・ユーザー依頼）**: 「画面を変えたプルリクエストには、変更前後のスクリーンショット（PC 幅・スマホ幅、必要なら日英、撮った URL）を貼る」決まりを `docs/MEMBER_GUIDE.md` の「5. 作業が終わったら」に追加。秘密の情報が写り込まないことの確認も明記。
+
+## 2026-12-18 Claude: 編集メンバーの参加方法を「編集権つきの招待」に戻す（docs/MEMBER_GUIDE.md）
+
+### 実施
+- ユーザー決定「今回のメンバーには編集権を与えたい」により、koheiaihonbu を write 権限で再招待した（招待 id 352482384、2026-12-18 17:47 JST、期限7日）。
+- `docs/MEMBER_GUIDE.md` を写し（フォーク）方式から招待方式へ書き直した。書き込み権限があるため main に直接送れてしまうこと、GitHub 側で止まるのは強制上書きと削除だけであることを冒頭に明記。ルールに「Actions の自動処理を手動で動かさない」「Merge は柴田が押す」を追加。スクリーンショットの決まりは維持。
+
+### コミット
+- このエントリを含むコミット（docs: 編集メンバーの参加方法を編集権つきの招待に戻す）。ブランチ `docs/member-guide-invite`、プルリクエストで提出。
+
+### 検証
+- push 時の pre-push で省略なしの `bash scripts/preflight.sh`（結果はプルリクエストに記載）。
+- 文書内に「写し」「Fork」「upstream」の記述が残っていないことを grep で確認（0件）。
+
+### 変更したパターン
+- `docs/MEMBER_GUIDE.md` の参加手順・ルール・最新版の取り込み方・プルリクエストの出し方・困ったときの5か所。`LP/`・検査・ワークフローは変更なし。
+
+### 未確認の類似パターン
+- 招待の承認はまだ（承認後に `gh api repos/.../collaborators` で write を確認できる）。
+- メンバーのパソコンで preflight が全件通るかは未確認（本番の鍵が無い環境）。
+
+### 次の担当への注意・判断待ち
+- **main への直接 push は技術的に止まっていない。** ルールセット「main: 強制上書きと削除を禁止」（id 29879761）のみ。プルリクエスト必須にするには、`GITHUB_TOKEN` で main に push する4本（deploy-pages / publish-pipeline / edition-proposals / generate-meta）を管理者の鍵（`GH_TOKEN`）に切り替える作業が先に要る（個人アカウントでは Actions を例外にできないため）。未着手・ユーザー判断待ち。
+- write 権限のメンバーは Actions の手動実行（Publish pipeline 等）もできる。文書で禁止しているが、技術的な制限ではない。
