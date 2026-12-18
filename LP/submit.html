@@ -37,7 +37,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/common.css?v=62">
+<link rel="stylesheet" href="/common.css?v=64">
 <style>
 *,*::before,*::after{box-sizing:border-box}
 body{overflow-x:hidden}
@@ -45,36 +45,36 @@ body{overflow-x:hidden}
 .apply-page::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:repeating-linear-gradient(90deg,var(--text-a03) 0 1px,transparent 1px 80px),repeating-linear-gradient(0deg,var(--text-a03) 0 1px,transparent 1px 80px)}
 .apply-wrap{position:relative;width:100%;max-width:1360px;margin:0 auto;padding:0 40px}
 .disp{font-family:var(--font-display);font-weight:400;line-height:.95;text-transform:uppercase;margin:0}
-.mono{font-family:var(--font-mono);font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--text-a62)}
-.red{color:var(--accent)}
+.mono{font-family:var(--font-mono);font-size:12px;letter-spacing:.15em;text-transform:uppercase;color:var(--meta)}
+.red{color:var(--accent-ink)}
 .apply-head{padding-top:56px;display:flex;flex-direction:column;gap:28px}
 .apply-page h1{font-size:clamp(88px,12vw,168px);letter-spacing:-.01em}
-.apply-lead{max-width:760px;margin:0;color:var(--text-a90);font-size:20px;line-height:1.9}
+.apply-lead{max-width:760px;margin:0;color:var(--text);font-size:20px;line-height:1.9}
 .apply-head-actions{display:flex;gap:10px;justify-self:end;flex-wrap:wrap}
 .apply-head-grid{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:48px}
-.btn{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 28px;border:0;background:var(--text);color:var(--bg);font:11px var(--font-mono);letter-spacing:.2em;text-transform:uppercase;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 28px;border:0;background:var(--text);color:var(--bg);font:12px var(--font-mono);letter-spacing:.2em;text-transform:uppercase;cursor:pointer}
 .btn:hover{background:var(--accent);color:var(--text)}
-.btn2{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 24px;border:1px solid var(--text-a40);background:none;color:var(--text);font:11px var(--font-mono);letter-spacing:.2em;text-transform:uppercase;cursor:pointer}
-.btn2:hover{border-color:var(--accent);color:var(--accent)}
+.btn2{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 24px;border:1px solid var(--text-a40);background:none;color:var(--text);font:12px var(--font-mono);letter-spacing:.2em;text-transform:uppercase;cursor:pointer}
+.btn2:hover{border-color:var(--accent);color:var(--accent-ink)}
 .apply-section{padding-top:96px}
 .apply-section-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px}
 .apply-sec{border-top:1px solid var(--text-a14);padding-top:18px}
 .apply-sec-head{display:flex;flex-direction:column;gap:16px}
 .apply-sec h2{font-size:clamp(40px,5vw,72px)}
-.apply-body{max-width:640px;margin:0;color:var(--text-a85);font-size:16px;line-height:1.95}
+.apply-body{max-width:640px;margin:0;color:var(--text);font-size:16px;line-height:1.95}
 .apply-list{display:flex;flex-direction:column}
-.apply-list-item{display:grid;grid-template-columns:40px 1fr;gap:16px;padding:18px 0;border-top:1px solid var(--text-a10);font-size:15px;line-height:1.7;color:var(--text-a90)}
+.apply-list-item{display:grid;grid-template-columns:40px 1fr;gap:16px;padding:18px 0;border-top:1px solid var(--text-a10);font-size:15px;line-height:1.7;color:var(--text)}
 .apply-list-item:last-child{border-bottom:1px solid var(--text-a10)}
-.apply-list-item .mono{padding-top:4px;color:var(--accent)}
+.apply-list-item .mono{padding-top:4px;color:var(--accent-ink)}
 .apply-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
-.chip{min-height:36px;padding:8px 14px;border:1px solid var(--text-a18);background:none;color:var(--text-a62);font:10px var(--font-mono);letter-spacing:.15em;text-transform:uppercase}
-.chip.on{border-color:var(--accent);color:var(--accent)}
+.chip{min-height:36px;padding:8px 14px;border:1px solid var(--text-a18);background:none;color:var(--meta);font:12px var(--font-mono);letter-spacing:.15em;text-transform:uppercase}
+.chip.on{border-color:var(--accent);color:var(--accent-ink)}
 .apply-form-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:32px}
 .apply-form-head > .mono{max-width:520px;line-height:1.7;text-align:right}
 .apply-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 40px;max-width:960px}
 .apply-field{display:flex;flex-direction:column;gap:8px;min-width:0}
 .apply-field.full{grid-column:1 / -1}
-.apply-field label,.apply-field legend{color:var(--text-a62);font:10px var(--font-mono);letter-spacing:.2em;text-transform:uppercase}
+.apply-field label,.apply-field legend{color:var(--meta);font:12px var(--font-mono);letter-spacing:.2em;text-transform:uppercase}
 .apply-field input,.apply-field textarea,.apply-field select{width:100%;height:48px;padding:0;border:0;border-bottom:1px solid var(--text-a30);border-radius:0;outline:none;background:transparent;color:var(--text);font:15px var(--font-body);-webkit-appearance:none;appearance:none}
 .apply-field textarea{height:auto;min-height:140px;padding:12px 0;resize:vertical}
 .apply-field select option{background:var(--bg);color:var(--text)}
@@ -82,23 +82,23 @@ body{overflow-x:hidden}
 .apply-field fieldset{margin:0;padding:0;border:0}
 .apply-field.checkbox-group{gap:12px}
 .apply-options{display:flex;gap:8px;flex-wrap:wrap}
-.apply-option{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:8px 12px;border:1px solid var(--text-a18);color:var(--text-a85);font:11px var(--font-mono);cursor:pointer}
-.apply-option:has(input:checked){border-color:var(--accent);color:var(--accent)}
+.apply-option{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:8px 12px;border:1px solid var(--text-a18);color:var(--text);font:12px var(--font-mono);cursor:pointer}
+.apply-option:has(input:checked){border-color:var(--accent);color:var(--accent-ink)}
 .apply-option input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
 .apply-honeypot{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
-.apply-field-note{margin:0;color:var(--text-a62);font-size:12px;line-height:1.7}
-.apply-error{margin:0;color:#ff7777;font-size:12px;line-height:1.6}
+.apply-field-note{margin:0;color:var(--meta);font-size:12px;line-height:1.7}
+.apply-error{margin:0;color:var(--accent-ink);font-size:12px;line-height:1.6}
 .apply-page [hidden]{display:none !important}
 :lang(ja) .apply-page h1,
 :lang(ja) .apply-page h2,
 :lang(ja) .apply-page h3{word-break:keep-all}
-.apply-invalid input,.apply-invalid textarea,.apply-invalid select{border-bottom-color:#ff7777}
+.apply-invalid input,.apply-invalid textarea,.apply-invalid select{border-bottom-color:var(--accent-ink)}
 .apply-invalid .apply-option{border-color:rgba(255,119,119,.45)}
 .apply-form-actions{grid-column:1 / -1;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .apply-form-actions .mono{line-height:1.7}
-.apply-fallback{margin:20px 0 0;color:var(--text-a62);font-size:12px;line-height:1.7}
+.apply-fallback{margin:20px 0 0;color:var(--meta);font-size:12px;line-height:1.7}
 .apply-fallback a{color:var(--text);text-decoration:underline;text-underline-offset:3px}
-.apply-received{max-width:960px;border:1px solid var(--accent);padding:18px 20px;font-size:15px;line-height:1.8;color:var(--text-a90)}
+.apply-received{max-width:960px;border:1px solid var(--accent);padding:18px 20px;font-size:15px;line-height:1.8;color:var(--text)}
 .apply-received .mono{display:block;margin-bottom:8px}
 .apply-recent-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:24px}
 .apply-recent-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
@@ -107,8 +107,8 @@ body{overflow-x:hidden}
 .apply-card-image img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
 .apply-card:hover .apply-card-image img{transform:scale(1.04)}
 .apply-card-title{font-size:28px}
-.apply-card:hover .apply-card-title{color:var(--accent)}
-.apply-card-meta{font:10px var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--text-a62)}
+.apply-card:hover .apply-card-title{color:var(--accent-ink)}
+.apply-card-meta{font:12px var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--meta)}
 @media(max-width:900px){.apply-wrap{padding:0 16px}.apply-head-grid,.apply-section-grid,.apply-form{grid-template-columns:1fr}.apply-head-actions{justify-self:start}.apply-sec h2{font-size:56px}.apply-form .full{grid-column:auto}.apply-form-actions{grid-column:auto}.apply-recent-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 16px}.apply-recent-head{align-items:flex-start;flex-direction:column}.apply-form-head .mono{text-align:left}.apply-page h1{font-size:88px}}
 @media(max-width:560px){.apply-page h1{font-size:64px}.apply-lead{font-size:17px}.apply-section{padding-top:72px}.apply-form{gap:24px}.apply-recent-grid{grid-template-columns:1fr 1fr}.apply-card-title{font-size:22px}.apply-head-actions .btn,.apply-head-actions .btn2{width:100%}.apply-head-actions{width:100%}}
 </style>
@@ -138,30 +138,29 @@ body{overflow-x:hidden}
 <nav>
   <a href="/" class="logo"><img src="/images/logo-wordmark.png?v=1" alt="TECHNO JAPAN" width="158" height="13" decoding="async"></a>
   <div class="nav-links">
-    <a href="/">TOP</a>
-    <a href="/news.html">NEWS</a>
-    <a href="/festivals.html">FESTIVALS</a>
-    <a href="/artists.html">ARTISTS</a>
-    <a href="/venues.html">VENUES</a>
-    <a href="/about.html">ABOUT</a>
-    <button class="gs-trigger" type="button" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.35-4.35M11 19a8 8 0 1 1 0-16 8 8 0 0 1 0 16Z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>SEARCH</span></button>
+    <a href="/news.html"><span class="nav-ja">ニュース</span><span class="nav-en">NEWS</span></a>
+    <a href="/festivals.html"><span class="nav-ja">フェス・レイヴ</span><span class="nav-en">FESTIVALS</span></a>
+    <a href="/artists.html"><span class="nav-ja">アーティスト</span><span class="nav-en">ARTISTS</span></a>
+    <a href="/venues.html"><span class="nav-ja">会場</span><span class="nav-en">VENUES</span></a>
+    <a href="/about.html"><span class="nav-ja">私たちについて</span><span class="nav-en">ABOUT</span></a>
+    <button class="gs-trigger" type="button" aria-label="検索"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.35-4.35M11 19a8 8 0 1 1 0-16 8 8 0 0 1 0 16Z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span class="nav-gs-label"><span class="nav-ja">検索</span><span class="nav-en">SEARCH</span></span></button>
     <span class="nav-lang"><span class="nav-lang-cur">JA</span><span class="nav-lang-sep">/</span><a href="/en/submit.html">EN</a></span>
   </div>
-  <button class="nav-hamburger" aria-label="Open menu"><span></span><span></span><span></span></button>
+  <button class="nav-hamburger" aria-label="メニューを開く"><span></span><span></span><span></span></button>
 </nav>
 <div class="nav-overlay" role="dialog" aria-modal="true" aria-label="Menu">
   <div class="nav-ov-top"><a href="/" class="nav-ov-logo" aria-label="TECHNO JAPAN"><img src="/images/logo-wordmark.png?v=1" alt="TECHNO JAPAN" width="158" height="13"></a><button class="nav-close" type="button" aria-label="メニューを閉じる"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15"/></svg></button></div>
   <button class="nav-search-link" type="button"><svg class="nav-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><span>フェス、アーティスト、会場、都市…</span></button>
   <nav class="nav-ov-main" aria-label="Main">
-    <a href="/" class="nav-ov-item" style="animation-delay:0.06s"><span class="nav-ov-num">01</span><span class="nav-ov-label">Top</span><span class="nav-ov-note">トップ</span></a>
-    <a href="/news.html" class="nav-ov-item" style="animation-delay:0.12s"><span class="nav-ov-num">02</span><span class="nav-ov-label">News</span><span class="nav-ov-note">ニュース・記事</span></a>
-    <a href="/festivals.html" class="nav-ov-item" style="animation-delay:0.18s"><span class="nav-ov-num">03</span><span class="nav-ov-label">Festivals</span><span class="nav-ov-note">フェス一覧</span></a>
-    <a href="/artists.html" class="nav-ov-item" style="animation-delay:0.24s"><span class="nav-ov-num">04</span><span class="nav-ov-label">Artists</span><span class="nav-ov-note">アーティスト</span></a>
-    <a href="/venues.html" class="nav-ov-item" style="animation-delay:0.30s"><span class="nav-ov-num">05</span><span class="nav-ov-label">Venues</span><span class="nav-ov-note">クラブ・会場</span></a>
-    <a href="/about.html" class="nav-ov-item" style="animation-delay:0.36s"><span class="nav-ov-num">06</span><span class="nav-ov-label">About</span><span class="nav-ov-note">テクノジャパンについて</span></a>
+    <a href="/" class="nav-ov-item" style="animation-delay:0.06s"><span class="nav-ov-num">01</span><span class="nav-ov-label nav-ov-label-ja">トップ</span><span class="nav-ov-note">TOP</span></a>
+    <a href="/news.html" class="nav-ov-item" style="animation-delay:0.12s"><span class="nav-ov-num">02</span><span class="nav-ov-label nav-ov-label-ja">ニュース</span><span class="nav-ov-note">NEWS</span></a>
+    <a href="/festivals.html" class="nav-ov-item" style="animation-delay:0.18s"><span class="nav-ov-num">03</span><span class="nav-ov-label nav-ov-label-ja">フェス・レイヴ</span><span class="nav-ov-note">FESTIVALS</span></a>
+    <a href="/artists.html" class="nav-ov-item" style="animation-delay:0.24s"><span class="nav-ov-num">04</span><span class="nav-ov-label nav-ov-label-ja">アーティスト</span><span class="nav-ov-note">ARTISTS</span></a>
+    <a href="/venues.html" class="nav-ov-item" style="animation-delay:0.30s"><span class="nav-ov-num">05</span><span class="nav-ov-label nav-ov-label-ja">会場</span><span class="nav-ov-note">VENUES</span></a>
+    <a href="/about.html" class="nav-ov-item" style="animation-delay:0.36s"><span class="nav-ov-num">06</span><span class="nav-ov-label nav-ov-label-ja">私たちについて</span><span class="nav-ov-note">ABOUT</span></a>
   </nav>
   <div class="nav-ov-foot">
-    <div class="nav-ov-sub"><a href="/submit.html">掲載申請</a><a href="/writers.html">ライター募集</a><a href="/favorites.html">Favorites</a></div>
+    <div class="nav-ov-sub"><a href="/submit.html">掲載申請</a><a href="/writers.html">ライター募集</a><a href="/favorites.html">お気に入り</a></div>
     <div class="nav-ov-row"><div class="nav-lang" role="group" aria-label="Language"><span class="nav-ov-lang-current" aria-current="true">JA</span><a href="/en/submit.html" class="nav-ov-lang">EN</a></div><div class="nav-ov-social"><a href="https://www.instagram.com/techno.japan_/" target="_blank" rel="noopener">Instagram</a><a href="https://www.threads.net/@techno.japan_" target="_blank" rel="noopener">Threads</a></div></div>
     <span class="nav-ov-tag">日本のアンダーグラウンドを、キュレーションする。</span>
   </div>
@@ -289,24 +288,24 @@ body{overflow-x:hidden}
     <div class="footer-logo"><img src="/images/logo-wordmark.png?v=1" alt="TECHNO JAPAN" width="158" height="13" loading="lazy" decoding="async"></div>
     <div class="footer-link-group">
       <div class="footer-links">
-        <a href="/news.html">NEWS</a>
-        <a href="/festivals.html">FESTIVALS</a>
-        <a href="/artists.html">ARTISTS</a>
-        <a href="/venues.html">VENUES</a>
-        <a href="/about.html">ABOUT</a>
-        <a href="/submit.html">APPLY</a>
-        <a href="/writers.html">WRITER</a>
-        <a href="/favorites.html">FAVORITES</a>
+        <a href="/news.html">ニュース</a>
+        <a href="/festivals.html">フェス・レイヴ</a>
+        <a href="/artists.html">アーティスト</a>
+        <a href="/venues.html">会場</a>
+        <a href="/about.html">私たちについて</a>
+        <a href="/submit.html">掲載申請</a>
+        <a href="/writers.html">ライター募集</a>
+        <a href="/favorites.html">お気に入り</a>
       </div>
       <a class="preferred-source preferred-source-footer" href="https://www.google.com/preferences/source?q=techno-japan.media" target="_blank" rel="noopener">Google で TECHNO JAPAN を優先ソースに追加 ↗</a>
     </div>
-    <span class="footer-social"><a href="https://www.instagram.com/techno.japan_/" target="_blank" rel="noopener">INSTAGRAM</a><a href="https://www.threads.net/@techno.japan_" target="_blank" rel="noopener">THREADS</a></span>
+    <span class="footer-social"><a href="https://www.instagram.com/techno.japan_/" target="_blank" rel="noopener">Instagram</a><a href="https://www.threads.net/@techno.japan_" target="_blank" rel="noopener">Threads</a></span>
   </div>
   <div class="footer-copy"><span>&copy; 2026 Techno Japan</span><span>Japan's Underground, Curated.</span></div>
 </footer>
 <!-- tj:footer:end -->
 
-<script src="/common.js?v=24" defer></script>
+<script src="/common.js?v=25" defer></script>
 <script src="/data-hub.js?v=11"></script>
 <script src="/submit-form.js?v=4"></script>
 <script>
@@ -331,6 +330,6 @@ body{overflow-x:hidden}
     }).join('');
   })();
 </script>
-<script src="/search.js?v=11" defer></script>
+<script src="/search.js?v=13" defer></script>
 </body>
 </html>

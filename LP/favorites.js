@@ -92,7 +92,7 @@
       .tj-fav-heart {
         background: rgba(8,8,8,0.6); border: 1px solid rgba(240,237,232,0.15);
         width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center;
-        cursor: pointer; padding: 0; color: var(--text); opacity: 0.55;
+        cursor: pointer; padding: 0; color: #f0ede8; opacity: 0.55; /* 2026-12: 自前の黒い地の上なので白に固定（明るいページで --text が黒になっても消えない） */
         transition: opacity 0.25s ease, color 0.25s ease, background 0.25s ease, border-color 0.25s ease;
       }
       .tj-fav-heart svg { width: 14px; height: 14px; }

@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/common.css?v=62">
+<link rel="stylesheet" href="/common.css?v=64">
 <style>
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -51,9 +51,9 @@
 @keyframes drift { to { background-position: 80px 80px; } }
 .notfound-eyebrow {
   position: relative; z-index: 1;
-  font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.3em;
-  text-transform: uppercase; opacity: 0.4; margin-bottom: 24px;
-  color: var(--accent, #ff2d2d);
+  font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.3em;
+  text-transform: uppercase; margin-bottom: 24px;
+  color: var(--accent-ink);
 }
 .notfound-num {
   position: relative; z-index: 1;
@@ -72,8 +72,8 @@
 }
 .notfound-msg {
   position: relative; z-index: 1;
-  font-family: var(--font-body); font-weight: 200;
-  font-size: 14px; line-height: 1.7; opacity: 0.55;
+  font-family: var(--font-body); font-weight: 400;
+  font-size: 14px; line-height: 1.7; color: var(--meta);
   max-width: 520px; margin: 0 auto 48px;
 }
 .notfound-actions {
@@ -83,14 +83,14 @@
 .notfound-btn {
   display: inline-flex; align-items: center; justify-content: center;
   min-height: 44px; padding: 14px 32px; min-width: 200px;
-  font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.2em;
+  font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.2em;
   text-transform: uppercase;
   background: transparent; color: var(--text);
   border: 1px solid rgba(240,237,232,0.2);
   cursor: none;
   transition: border-color 0.3s ease, background 0.3s ease;
 }
-.notfound-btn:hover { border-color: rgba(240,237,232,0.5); background: rgba(240,237,232,0.04); }
+.notfound-btn:hover { border-color: var(--line-strong); background: rgba(240,237,232,0.04); }
 .notfound-btn.primary { background: var(--text); color: var(--bg); border-color: var(--text); }
 .notfound-btn.primary:hover { opacity: 0.85; }
 
@@ -108,13 +108,12 @@
 <nav>
   <a href="/en/index.html" class="logo"><img src="/images/logo-wordmark.png?v=1" alt="TECHNO JAPAN" width="158" height="13" decoding="async"></a>
   <div class="nav-links">
-    <a href="/en/index.html">TOP</a>
-    <a href="/en/news.html">NEWS</a>
-    <a href="/en/festivals.html">FESTIVALS</a>
-    <a href="/en/artists.html">ARTISTS</a>
-    <a href="/en/venues.html">VENUES</a>
-    <a href="/en/about.html">ABOUT</a>
-    <button class="gs-trigger" type="button" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.35-4.35M11 19a8 8 0 1 1 0-16 8 8 0 0 1 0 16Z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>SEARCH</span></button>
+    <a href="/en/news.html">News</a>
+    <a href="/en/festivals.html">Festivals</a>
+    <a href="/en/artists.html">Artists</a>
+    <a href="/en/venues.html">Venues</a>
+    <a href="/en/about.html">About</a>
+    <button class="gs-trigger" type="button" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.35-4.35M11 19a8 8 0 1 1 0-16 8 8 0 0 1 0 16Z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>Search</span></button>
     <span class="nav-lang"><a href="/">JA</a><span class="nav-lang-sep">/</span><span class="nav-lang-cur">EN</span></span>
   </div>
   <button class="nav-hamburger" aria-label="Open menu"><span></span><span></span><span></span></button>
@@ -149,26 +148,26 @@
   </div>
 </main>
 
-<script src="/common.js?v=24" defer></script>
-<script src="/search.js?v=11" defer data-hub-src="/data-hub.js?v=11"></script>
+<script src="/common.js?v=25" defer></script>
+<script src="/search.js?v=13" defer data-hub-src="/data-hub.js?v=11"></script>
 <!-- tj:footer:start -->
 <footer>
   <div class="footer-top">
     <div class="footer-logo"><img src="/images/logo-wordmark.png?v=1" alt="TECHNO JAPAN" width="158" height="13" loading="lazy" decoding="async"></div>
     <div class="footer-link-group">
       <div class="footer-links">
-        <a href="/en/news.html">NEWS</a>
-        <a href="/en/festivals.html">FESTIVALS</a>
-        <a href="/en/artists.html">ARTISTS</a>
-        <a href="/en/venues.html">VENUES</a>
-        <a href="/en/about.html">ABOUT</a>
-        <a href="/en/submit.html">APPLY</a>
-        <a href="/en/writers.html">WRITER</a>
-        <a href="/en/favorites.html">FAVORITES</a>
+        <a href="/en/news.html">News</a>
+        <a href="/en/festivals.html">Festivals</a>
+        <a href="/en/artists.html">Artists</a>
+        <a href="/en/venues.html">Venues</a>
+        <a href="/en/about.html">About</a>
+        <a href="/en/submit.html">Apply</a>
+        <a href="/en/writers.html">Writers</a>
+        <a href="/en/favorites.html">Favorites</a>
       </div>
       <a class="preferred-source preferred-source-footer" href="https://www.google.com/preferences/source?q=techno-japan.media" target="_blank" rel="noopener">Add TECHNO JAPAN as a preferred source on Google ↗</a>
     </div>
-    <span class="footer-social"><a href="https://www.instagram.com/techno.japan_/" target="_blank" rel="noopener">INSTAGRAM</a><a href="https://www.threads.net/@techno.japan_" target="_blank" rel="noopener">THREADS</a></span>
+    <span class="footer-social"><a href="https://www.instagram.com/techno.japan_/" target="_blank" rel="noopener">Instagram</a><a href="https://www.threads.net/@techno.japan_" target="_blank" rel="noopener">Threads</a></span>
   </div>
   <div class="footer-copy"><span>&copy; 2026 Techno Japan</span><span>Japan's Underground, Curated.</span></div>
 </footer>

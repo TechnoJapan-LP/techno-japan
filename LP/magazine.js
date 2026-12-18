@@ -18,6 +18,33 @@
     return now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
   };
 
+  /* 日本時間（UTC+9、夏時間なし）の「今日」。tjMagToday() は見ている人の端末の時計なので、
+     海外から見ると1日ずれる事がある。トップの時期の絞り込み（今週末・今月・来月）はこちらを使う。
+     tjMagToday() を全部差し替えるかは別に判断する（広く効くため。2026-12 読みやすさ改修）。 */
+  window.tjMagTodayJst = function () {
+    return new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10);
+  };
+
+  /* 時期の範囲（日本時間の日付 YYYY-MM-DD で数える）。
+     weekend: 月〜木に見た時はその週の金〜日、金〜日に見た時は今日〜その日曜。
+     month: 今日〜その月の末日。next-month: 翌月の1日〜末日。 */
+  window.tjMagPeriodRange = function (kind, today) {
+    var date = isoDate(today);
+    if (!date) return null;
+    var parts = date.split('-').map(Number);
+    var base = new Date(Date.UTC(parts[0], parts[1] - 1, parts[2]));
+    var iso = function (value) { return value.toISOString().slice(0, 10); };
+    var plus = function (days) { var value = new Date(base.getTime()); value.setUTCDate(value.getUTCDate() + days); return iso(value); };
+    if (kind === 'weekend') {
+      var dow = base.getUTCDay();
+      if (dow >= 1 && dow <= 4) return { start: plus(5 - dow), end: plus(7 - dow) };
+      return { start: date, end: plus(dow === 0 ? 0 : 7 - dow) };
+    }
+    if (kind === 'month') return { start: date, end: iso(new Date(Date.UTC(parts[0], parts[1], 0))) };
+    if (kind === 'next-month') return { start: iso(new Date(Date.UTC(parts[0], parts[1], 1))), end: iso(new Date(Date.UTC(parts[0], parts[1] + 1, 0))) };
+    return null;
+  };
+
   window.tjMagRange = function (dateStr) {
     var parts = String(dateStr || '').split('/');
     if (parts.length > 2) return null;
@@ -103,7 +130,7 @@
     root.innerHTML = '<div class="mag-newsletter">'
       + '<div class="mag-newsletter-copy">'
       + '<p class="mag-newsletter-meta">Newsletter · <span>' + month.replace('-', '.') + '</span></p>'
-      + '<h2><span lang="ja">日本の野外フェスの<br>情報を受け取る</span><span lang="en">Get updates from<br>Japan\'s outdoor festivals</span></h2>'
+      + '<h2><span lang="ja">日本の野外フェスの<br>情報を受け取る</span><span lang="en">Get updates from<br>Japan\'s open-air festivals</span></h2>'
       + '<p><span lang="ja">来月の開催予定と新着記事をまとめてメールで届けます。無料、いつでも解除できます。</span><span lang="en">A monthly digest of upcoming festivals and new stories from Japan.</span></p>'
       + '</div>'
       + '<form class="newsletter-form" action="https://buttondown.com/api/emails/embed-subscribe/technojapan" method="POST">'

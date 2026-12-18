@@ -1,10 +1,16 @@
 #!/usr/bin/env node
-/* TOP phase 2 の Playing soon が出演予定を優先し、品切れ時も補充できるか検査する。 */
+/* TOP の件数の1行（「掲載中 フェス N・アーティスト N・会場 N」）を確かめる。
+   2026-12 読みやすさ改修で仕様変更。前はトップのアーティストの欄（Playing soon・6人・Shuffle）が
+   出演予定を優先し、品切れ時も補充できるかを見ていた。運営の決定（決定事項.md §2）でアーティストと会場の欄を
+   トップから外し、件数の1行から各一覧へ行く形にしたので、次を確かめる形に書き換えた。
+   1. アーティストの数が data-hub.js の ARTISTS の数と同じで、/artists.html（英語は /en/artists.html）へリンクしている。
+   2. フェス・会場の数も FESTIVALS・VENUES の数と同じで、それぞれの一覧へリンクしている。
+   3. 数は手で書かず、データから数えている（データを3人に減らした模擬で 3 と出る。index.html の欄は空）。 */
 import fs from 'node:fs';
 import vm from 'node:vm';
 
 const failures = [];
-const html = fs.readFileSync('LP/top-phase2.js', 'utf8');
+const top = fs.readFileSync('LP/top-phase2.js', 'utf8');
 const dataSource = fs.readFileSync('LP/data-hub.js', 'utf8');
 const magazineSource = fs.readFileSync('LP/magazine.js', 'utf8');
 function jsonConstant(name) {
@@ -14,59 +20,53 @@ function jsonConstant(name) {
 }
 const artists = jsonConstant('ARTISTS');
 const festivals = jsonConstant('FESTIVALS');
-function sourceWithFestivals(value) {
-  const prefix = 'const FESTIVALS = ';
+const venues = jsonConstant('VENUES');
+function sourceWith(name, value) {
+  const prefix = `const ${name} = `;
   return dataSource.split('\n').map((line) => line.startsWith(prefix) ? `${prefix}${JSON.stringify(value)};` : line).join('\n');
 }
-function fixedDate(iso) {
-  const RealDate = Date;
-  return class FixedDate extends RealDate {
-    constructor(...args) { super(...(args.length ? args : [iso])); }
-    static now() { return new RealDate(iso).getTime(); }
-  };
-}
-function runScenario(name, scenarioFestivals, today) {
-  const rendered = {};
-  function element(selector) {
-    return {dataset: {filter: 'all'}, classList: {add() {}, remove() {}}, style: {setProperty() {}, transform: ''}, addEventListener() {}, querySelectorAll() { return []; }, querySelector() { return element(selector); }, set innerHTML(value) { rendered[selector] = String(value); }, get innerHTML() { return rendered[selector] || ''; }, textContent: ''};
+function render(lang, source) {
+  const elements = new Map();
+  function element(key) {
+    if (!elements.has(key)) {
+      const node = {key, innerHTML: '', textContent: '', hidden: false, dataset: {}, classList: {add() {}, remove() {}}, style: {},
+        addEventListener() {}, setAttribute() {}, getAttribute() { return null; },
+        querySelector(selector) { return element(selector); }, querySelectorAll() { return []; }};
+      elements.set(key, node);
+    }
+    return elements.get(key);
   }
-  const root = element('#top-phase2');
-  root.querySelector = (selector) => element(selector);
-  root.querySelectorAll = () => [];
-  const document = {documentElement: {lang: 'ja'}, getElementById(id) { return id === 'top-phase2' ? root : element('#' + id); }, querySelector(selector) { return element(selector); }};
-  const window = {matchMedia() { return {matches: true}; }, addEventListener() {}, requestAnimationFrame() {}, IntersectionObserver: function () { this.observe = () => {}; }};
+  const document = {documentElement: {lang}, getElementById(id) { return element('#' + id); }, querySelector(selector) { return element(selector); }, querySelectorAll() { return []; }};
+  const window = {TJ_LANG: lang, matchMedia() { return {matches: false}; }, addEventListener() {}};
   window.window = window;
-  const IntersectionObserver = function () { this.observe = () => {}; this.unobserve = () => {}; };
-  const context = vm.createContext({console, document, window, IntersectionObserver, Set, Map, Date: fixedDate(today), Math, String, Object, Array, encodeURIComponent});
-  vm.runInContext(sourceWithFestivals(scenarioFestivals), context, {filename: 'LP/data-hub.js'});
+  const context = vm.createContext({console, document, window, Set, Map, Date, Math, String, Object, Array, Number, JSON, encodeURIComponent});
+  vm.runInContext(source, context, {filename: 'LP/data-hub.js'});
   vm.runInContext(magazineSource, context, {filename: 'LP/magazine.js'});
-  vm.runInContext(html, context, {filename: 'LP/top-phase2.js'});
-  const markup = rendered['.top2-artist-grid'] || '';
-  const cards = [...markup.matchAll(/<a class="top2-card top2-artist-card[\s\S]*?<h3>([^<]+)<\/h3><p>([^<]*)<\/p><\/a>/g)].map((match) => ({name: match[1], sub: match[2]}));
-  const expected = Math.min(6, artists.filter((artist) => artist.image).length);
-  if (cards.length !== expected) failures.push(`${name}: 描画カードが${cards.length}人（期待値${expected}人）`);
-  if (new Set(cards.map((card) => card.name)).size !== cards.length) failures.push(`${name}: カード名が重複`);
-  if (!cards.every((card) => card.name)) failures.push(`${name}: カード名が空`);
-  return {cards};
+  vm.runInContext(top, context, {filename: 'LP/top-phase2.js'});
+  return element('#top2-counts').innerHTML;
 }
-const sceneA = runScenario('場面A', festivals, '2026-11-10');
-console.log(`✅ 場面A: 実データで${sceneA.cards.length}人を描画（重複なし・名前あり）`);
-const sceneB = runScenario('場面B', [], '2026-11-10');
-const festivalNames = festivals.map((festival) => String(festival.name || '')).filter(Boolean);
-if (sceneB.cards.some((card) => festivalNames.some((name) => card.sub.includes(name)) || /\d{4}[.\-]\d{2}[.\-]\d{2}/.test(card.sub))) failures.push('場面B: 補充カードのサブテキストにフェス名または日付がある');
-console.log(`✅ 場面B: 出演予定0人でも${sceneB.cards.length}人を描画（フェス名・日付なし）`);
-const plannedArtists = artists.filter((artist) => artist.image).slice(0, 5);
-const plannedFestival = [{id: 'checker-festival', name: 'Checker Festival', date: '2027-01-01', lineup: plannedArtists.map((artist) => artist.id)}];
-const sceneC = runScenario('場面C', plannedFestival, '2026-11-10');
-const sceneCNames = new Set(sceneC.cards.map((card) => card.name));
-const missing = plannedArtists.filter((artist) => !sceneCNames.has(artist.name));
-if (missing.length) failures.push(`場面C: 出演予定アーティストが欠落（${missing.map((artist) => artist.name).join('、')}）`);
-console.log(`✅ 場面C: 出演予定${plannedArtists.length}人を全員含めて${sceneC.cards.length}人を描画（優先）`);
-if (!html.includes('slice(0, 12)')) failures.push('次の出演順12人のプールがない');
-if (!html.includes('function shuffle(list)')) failures.push('訪問ごとのシャッフルがない');
-if (!html.includes('top2-shuffle')) failures.push('Shuffle操作がない');
+function check(label, html, lang, counts) {
+  const p = lang === 'en' ? '/en' : '';
+  const expected = lang === 'en'
+    ? [[`${p}/festivals.html`, `${counts.f} festival${counts.f === 1 ? '' : 's'}`], [`${p}/artists.html`, `${counts.a} artist${counts.a === 1 ? '' : 's'}`], [`${p}/venues.html`, `${counts.v} venue${counts.v === 1 ? '' : 's'}`]]
+    : [['/festivals.html', `フェス ${counts.f}`], ['/artists.html', `アーティスト ${counts.a}`], ['/venues.html', `会場 ${counts.v}`]];
+  const links = [...html.matchAll(/<a href="([^"]+)">([^<]+)<\/a>/g)].map((match) => [match[1], match[2]]);
+  if (JSON.stringify(links) !== JSON.stringify(expected)) failures.push(`${label}: ${JSON.stringify(links)} / 期待 ${JSON.stringify(expected)}`);
+  if (!html.includes(lang === 'en' ? 'Listed' : '掲載中')) failures.push(`${label}: 「${lang === 'en' ? 'Listed' : '掲載中'}」が無い`);
+}
+const real = {f: festivals.length, a: artists.length, v: venues.length};
+check('実データ JA', render('ja', dataSource), 'ja', real);
+check('実データ EN', render('en', dataSource), 'en', real);
+check('アーティスト3人の模擬', render('ja', sourceWith('ARTISTS', artists.slice(0, 3))), 'ja', {...real, a: 3});
+check('アーティスト1人の模擬 EN', render('en', sourceWith('ARTISTS', artists.slice(0, 1))), 'en', {...real, a: 1});
+for (const file of ['LP/index.html', 'LP/en/index.html']) {
+  const html = fs.readFileSync(file, 'utf8');
+  if (!html.includes('<p class="top2-counts" id="top2-counts"></p>')) failures.push(`${file}: 件数の欄が空の入れ物になっていない（数を手で書かない）`);
+  if (html.includes('top2-artist-grid') || html.includes('top2-shuffle')) failures.push(`${file}: 外したアーティストの欄が残っている`);
+}
 if (failures.length) {
-  console.error('TOP ARTISTSに問題があります:');
+  console.error('TOP の件数の1行に問題があります:');
   failures.forEach((failure) => console.error(`  ✗ ${failure}`));
   process.exit(1);
 }
+console.log(`✅ TOP 件数の1行: フェス ${real.f}・アーティスト ${real.a}・会場 ${real.v}（JA/EN、各一覧へのリンク、データを減らした模擬でも数が追従）`);

@@ -75,7 +75,7 @@ const DATA_PATH = path.join(LP_DIR, 'data.js');
    次に共通ルールを触ったときは 226ページに新CSSが届かない。
    呼び出し側で上書きできる引数にしておくと同じことが起きるので定数にする。
    CSS を変更したら、ここを上げて全詳細ページを再生成する。AUDIT §9-44。 */
-const DETAIL_CSS_VERSION = 111;
+const DETAIL_CSS_VERSION = 113;   // 2026-12-18 読みやすさ改修（明るい地・12px の下限・本文の色の打ち消し）。113: 検収の直し（写真の上の区画の地・縦書きの幕・赤い面のボタン・メニューの言語の切替）
 
 /* 記事ページの演出アセット。**べた書きしないこと。**
 
@@ -88,23 +88,23 @@ const DETAIL_CSS_VERSION = 111;
 
    article-fx.js / article-fx.css を変更したら、ここを上げる。 */
 const ARTICLE_FX_JS_VERSION = 20;
-const ARTICLE_FX_CSS_VERSION = 26;
+const ARTICLE_FX_CSS_VERSION = 27;
 
 /* 全ページ共通アセットの版。ここも同じ理由でべた書きしない
    （変更しても次のビルドで戻り、直したつもりが直らない）。 */
-const COMMON_JS_VERSION = 24;   // 2026-12-08 story image loader
-const COMMON_CSS_VERSION = 62;   // 2026-11-19 move shared font faces to common.css
-const DETAIL_JS_VERSION = 5;     // 2026-12-08 copy feedback
+const COMMON_JS_VERSION = 25;   // 2026-12-18 言語の切替で絞り込みを引き継ぐ
+const COMMON_CSS_VERSION = 64;   // 2026-12-18 読みやすさ改修（外枠は黒・中は明るい）。64: 入力欄の薄い字を --meta に（検収の直し）
+const DETAIL_JS_VERSION = 6;     // 2026-12-18 share-sheet.css の版
 const DATA_HUB_VERSION = 11;
-const SEARCH_JS_VERSION = 11;
+const SEARCH_JS_VERSION = 13;
 const LANG_TOGGLE_VERSION = 4;
 const SUBMIT_FORM_VERSION = 4;
 const WRITER_FORM_VERSION = 1;
-const MAGAZINE_JS_VERSION = 8;   // 2026-10-28 preferred source link in newsletter blocks
-const FAVORITES_JS_VERSION = 5;
+const MAGAZINE_JS_VERSION = 9;   // 2026-12 日本時間の今日（tjMagTodayJst）と時期の範囲（tjMagPeriodRange）
+const FAVORITES_JS_VERSION = 6;   // 2026-12-18 ハートの色を白に固定
 const MAP_TILES_JS_VERSION = 2;
 const FESTIVAL_MAP_JS_VERSION = 2;
-const FESTIVAL_PROGRAMS_CSS_VERSION = 1;
+const FESTIVAL_PROGRAMS_CSS_VERSION = 2;
 const FESTIVAL_PROGRAMS_JS_VERSION = 1;
 const EDITIONS_PATH = path.join(LP_DIR, 'data', 'editions.json');
 const LINEUPS_PATH = path.join(LP_DIR, 'data', 'lineups.json');
@@ -1114,14 +1114,36 @@ function navLink(lang, page) {
   return (lang === 'en' && EN_PAGES.has(page)) ? `/en/${page}` : `/${page}`;
 }
 
+/* 上のメニュー・携帯のメニュー・フッターの言葉（2026-12 読みやすさ改修）。
+   運営が選んだ見本（サイト改修_20261218/見本_方向3案/build.mjs 201行）に合わせる。
+   日本語ページは日本語を大きく、英字を小さく添える（決定事項 §1）。英語ページは英語だけ。
+   上のメニューに「トップ」は出さない（ロゴがトップへのリンク）。携帯のメニューには残す。 */
+const NAV_ITEMS = [
+  // [key, 日本語, 添える英字, 英語ページの言葉, ファイル]
+  ['news', 'ニュース', 'NEWS', 'News', 'news.html'],
+  ['festivals', 'フェス・レイヴ', 'FESTIVALS', 'Festivals', 'festivals.html'],
+  ['artists', 'アーティスト', 'ARTISTS', 'Artists', 'artists.html'],
+  ['venues', '会場', 'VENUES', 'Venues', 'venues.html'],
+  ['tour', 'ツアー', 'TOUR', 'Tour', 'tour.html'],
+  ['about', '私たちについて', 'ABOUT', 'About', 'about.html'],
+];
+/* ツアー（/tour.html）はユニット6で作る。ページができるまで、メニュー・携帯のメニュー・
+   フッターに出さない（出すとリンク切れの検査が落ち続けて他の失敗が隠れる）。
+   ページを作った時に true にする。 */
+const SHOW_TOUR_NAV = false;
+function navItems() {
+  return NAV_ITEMS.filter(([key]) => key !== 'tour' || SHOW_TOUR_NAV);
+}
+
 function menuOverlayHtml(lang, currentKey = '', altHref = null) {
   const en = lang === 'en';
   const prefix = en ? '/en' : '';
-  const labels = en
-    ? [['top', 'Top', '', 'index.html'], ['news', 'News', 'Stories', 'news.html'], ['festivals', 'Festivals', 'Index', 'festivals.html'], ['artists', 'Artists', 'Database', 'artists.html'], ['venues', 'Venues', 'Clubs & sites', 'venues.html'], ['about', 'About', '', 'about.html']]
-    : [['top', 'Top', 'トップ', 'index.html'], ['news', 'News', 'ニュース・記事', 'news.html'], ['festivals', 'Festivals', 'フェス一覧', 'festivals.html'], ['artists', 'Artists', 'アーティスト', 'artists.html'], ['venues', 'Venues', 'クラブ・会場', 'venues.html'], ['about', 'About', 'テクノジャパンについて', 'about.html']];
-  const href = (file) => file === 'index.html' ? (en ? '/en/index.html' : '/') : `${prefix}/${file}`;
-  const items = labels.map(([key, label, note, file], i) => `    <a href="${href(file)}" class="nav-ov-item" style="animation-delay:${(0.06 + i * 0.06).toFixed(2)}s"${key === currentKey ? ' aria-current="page"' : ''}><span class="nav-ov-num">${String(i + 1).padStart(2, '0')}</span><span class="nav-ov-label">${label}</span><span class="nav-ov-note">${note}</span></a>`).join('\n');
+  const enNotes = { top: '', news: 'Stories', festivals: 'Index', artists: 'Database', venues: 'Clubs & sites', tour: '', about: '' };
+  const labels = [['top', 'トップ', 'TOP', 'Top', 'index.html'], ...navItems()]
+    .map(([key, ja, jaEn, enLabel, file]) => (en ? [key, enLabel, enNotes[key] || '', file] : [key, ja, jaEn, file]));
+  const href = (file) => file === 'index.html' ? (en ? '/en/index.html' : '/') : navLink(lang, file);
+  const labelClass = en ? 'nav-ov-label' : 'nav-ov-label nav-ov-label-ja';
+  const items = labels.map(([key, label, note, file], i) => `    <a href="${href(file)}" class="nav-ov-item" style="animation-delay:${(0.06 + i * 0.06).toFixed(2)}s"${key === currentKey ? ' aria-current="page"' : ''}><span class="nav-ov-num">${String(i + 1).padStart(2, '0')}</span><span class="${labelClass}">${label}</span><span class="nav-ov-note">${note}</span></a>`).join('\n');
   const language = altHref
     ? (en
       ? `<a href="${altHref}" class="nav-ov-lang">JA</a><span class="nav-ov-lang-current" aria-current="true">EN</span>`
@@ -1134,40 +1156,50 @@ function menuOverlayHtml(lang, currentKey = '', altHref = null) {
 ${items}
   </nav>
   <div class="nav-ov-foot">
-    <div class="nav-ov-sub"><a href="${prefix}/submit.html">${en ? 'Apply' : '掲載申請'}</a><a href="${prefix}/writers.html">${en ? 'Writer' : 'ライター募集'}</a><a href="${en ? '/en/favorites.html' : '/favorites.html'}">Favorites</a></div>
+    <div class="nav-ov-sub"><a href="${prefix}/submit.html">${en ? 'Apply' : '掲載申請'}</a><a href="${prefix}/writers.html">${en ? 'Writer' : 'ライター募集'}</a><a href="${en ? '/en/favorites.html' : '/favorites.html'}">${en ? 'Favorites' : 'お気に入り'}</a></div>
     <div class="nav-ov-row">${altHref ? `<div class="nav-lang" role="group" aria-label="Language">${language}</div>` : ''}<div class="nav-ov-social"><a href="https://www.instagram.com/techno.japan_/" target="_blank" rel="noopener">Instagram</a><a href="https://www.threads.net/@techno.japan_" target="_blank" rel="noopener">Threads</a></div></div>
     <span class="nav-ov-tag">${en ? "Japan's Underground, Curated." : '日本のアンダーグラウンドを、キュレーションする。'}</span>
   </div>
 </div>`;
 }
 
-function navHtml(lang, altHref, currentKey = '') {
+/* 上のメニュー（<nav> の部分だけ）。携帯のメニューは menuOverlayHtml。
+   enHubFromJa はこの関数の日本語版の文字列を英語版に差し替えるので、
+   日英で行数を同じに保つこと（1項目1行）。 */
+function navBarHtml(lang, altHref, currentKey = '') {
+  const en = lang === 'en';
   // 言語トグル: 対になるページがある時だけ JA / EN を出す
   const toggle = altHref
     ? (lang === 'ja'
         ? `<span class="nav-lang"><span class="nav-lang-cur">JA</span><span class="nav-lang-sep">/</span><a href="${altHref}">EN</a></span>`
         : `<span class="nav-lang"><a href="${altHref}">JA</a><span class="nav-lang-sep">/</span><span class="nav-lang-cur">EN</span></span>`)
     : '';
+  const items = navItems().map(([key, ja, jaEn, enLabel, file]) => {
+    const current = key === currentKey ? ' aria-current="page"' : '';
+    const label = en ? enLabel : `<span class="nav-ja">${ja}</span><span class="nav-en">${jaEn}</span>`;
+    return `    <a href="${navLink(lang, file)}"${current}>${label}</a>`;
+  }).join('\n');
+  const searchLabel = en ? '<span>Search</span>' : '<span class="nav-gs-label"><span class="nav-ja">検索</span><span class="nav-en">SEARCH</span></span>';
   return `<nav>
   <a href="${navLink(lang, 'index.html')}" class="logo"><img src="/images/logo-wordmark.png?v=1" alt="TECHNO JAPAN" width="158" height="13" decoding="async"></a>
   <div class="nav-links">
-    <a href="${navLink(lang, 'index.html')}">TOP</a>
-    <a href="${navLink(lang, 'news.html')}">NEWS</a>
-    <a href="${navLink(lang, 'festivals.html')}">FESTIVALS</a>
-    <a href="${navLink(lang, 'artists.html')}">ARTISTS</a>
-    <a href="${navLink(lang, 'venues.html')}">VENUES</a>
-    <a href="${navLink(lang, 'about.html')}">ABOUT</a>
-    <button class="gs-trigger" type="button" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.35-4.35M11 19a8 8 0 1 1 0-16 8 8 0 0 1 0 16Z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>SEARCH</span></button>
+${items}
+    <button class="gs-trigger" type="button" aria-label="${en ? 'Search' : '検索'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.35-4.35M11 19a8 8 0 1 1 0-16 8 8 0 0 1 0 16Z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>${searchLabel}</button>
     ${toggle}
   </div>
-  <button class="nav-hamburger" aria-label="Open menu"><span></span><span></span><span></span></button>
-</nav>
+  <button class="nav-hamburger" aria-label="${en ? 'Open menu' : 'メニューを開く'}"><span></span><span></span><span></span></button>
+</nav>`;
+}
+
+function navHtml(lang, altHref, currentKey = '') {
+  return `${navBarHtml(lang, altHref, currentKey)}
 ${menuOverlayHtml(lang, currentKey, altHref)}`;
 }
 
 function footerHtml(lang) {
   const submissionHref = lang === 'en' ? '/en/submit.html' : '/submit.html';
-  const submissionLabel = 'APPLY';
+  const en = lang === 'en';
+  const submissionLabel = en ? 'Apply' : '掲載申請';
   const favoritesHref = lang === 'en' ? '/en/favorites.html' : '/favorites.html';
   const preferredSourceLabel = lang === 'en'
     ? 'Add TECHNO JAPAN as a preferred source on Google'
@@ -1178,18 +1210,14 @@ function footerHtml(lang) {
     <div class="footer-logo"><img src="/images/logo-wordmark.png?v=1" alt="TECHNO JAPAN" width="158" height="13" loading="lazy" decoding="async"></div>
     <div class="footer-link-group">
       <div class="footer-links">
-        <a href="${navLink(lang, 'news.html')}">NEWS</a>
-        <a href="${navLink(lang, 'festivals.html')}">FESTIVALS</a>
-        <a href="${navLink(lang, 'artists.html')}">ARTISTS</a>
-        <a href="${navLink(lang, 'venues.html')}">VENUES</a>
-        <a href="${navLink(lang, 'about.html')}">ABOUT</a>
+${navItems().map(([, ja, , enLabel, file]) => `        <a href="${navLink(lang, file)}">${en ? enLabel : ja}</a>`).join('\n')}
         <a href="${submissionHref}">${submissionLabel}</a>
-        <a href="${lang === 'en' ? '/en/writers.html' : '/writers.html'}">WRITER</a>
-        <a href="${favoritesHref}">FAVORITES</a>
+        <a href="${en ? '/en/writers.html' : '/writers.html'}">${en ? 'Writers' : 'ライター募集'}</a>
+        <a href="${favoritesHref}">${en ? 'Favorites' : 'お気に入り'}</a>
       </div>
       <a class="preferred-source preferred-source-footer" href="${PREFERRED_SOURCE_URL}" target="_blank" rel="noopener">${preferredSourceLabel} ↗</a>
     </div>
-    <span class="footer-social"><a href="https://www.instagram.com/techno.japan_/" target="_blank" rel="noopener">INSTAGRAM</a><a href="https://www.threads.net/@techno.japan_" target="_blank" rel="noopener">THREADS</a></span>
+    <span class="footer-social"><a href="https://www.instagram.com/techno.japan_/" target="_blank" rel="noopener">Instagram</a><a href="https://www.threads.net/@techno.japan_" target="_blank" rel="noopener">Threads</a></span>
   </div>
   <div class="footer-copy"><span>&copy; 2026 Techno Japan</span><span>Japan's Underground, Curated.</span></div>
 </footer>
@@ -1221,7 +1249,7 @@ function normalizeStaticChrome(fileName, lang) {
   const file = path.join(LP_DIR, fileName);
   if (!fs.existsSync(file)) throw new Error(`${fileName}: 静的ページがありません`);
   const before = fs.readFileSync(file, 'utf8');
-  const currentKey = ({ 'index.html': 'top', 'news.html': 'news', 'festivals.html': 'festivals', 'artists.html': 'artists', 'venues.html': 'venues', 'about.html': 'about', 'favorites.html': 'favorites' })[path.basename(fileName)] || '';
+  const currentKey = ({ 'index.html': 'top', 'news.html': 'news', 'festivals.html': 'festivals', 'artists.html': 'artists', 'venues.html': 'venues', 'tour.html': 'tour', 'about.html': 'about', 'favorites.html': 'favorites' })[path.basename(fileName)] || '';
   const is404 = path.basename(fileName) === '404.html';
   const altHref = is404
     ? (lang === 'en' ? '/' : '/en/index.html')
@@ -4058,7 +4086,7 @@ const EN_HUB_DESC = {
   'artists.html': "DJs and artists shaping Japan's underground techno and house scene. Profiles, genres and festival appearances.",
   'venues.html': "Clubs, warehouses and music bars across Japan. The venues that define the country's underground electronic music scene.",
   'news.html': "Stories, interviews and reports from Japan's underground techno and house scene.",
-  'index.html': "Japan's underground techno & house — stories, festivals, artists, venues.",
+  'index.html': "Techno and house festivals, raves, clubs and artists in Japan, in English and Japanese. Previews, line-up news and reports from the floor.",
   'about.html': "About TECHNO JAPAN — a selective media for Japan's underground dance music scene. AUTHENTIC / SELECTIVE / BORDERLESS / INDEPENDENT.",
   'favorites.html': "Your saved festivals, artists, and venues from Japan's underground scene.",
 };
@@ -4076,8 +4104,27 @@ const EN_HUB_TEXT = [
 ];
 
 const EN_PAGE_TEXT = {
+  // 2026-12 読みやすさ改修（ユニット2）: トップの演出をやめて見える h1 と日本語の見出しにした。
+  // 日本語ページの文を変えたら、ここの対訳も必ず変える（1件だけ一致しないとビルドが止まる）。
+  // JS が描く文（件数・ボタン・カード）は top-phase2.js の中で TJ_LANG で出し分ける。
   'index.html': [
-    ['TECHNO JAPAN — 日本のテクノ・アンダーグラウンド音楽フェスとクラブのメディア', "TECHNO JAPAN — Japan's techno and underground music festivals, artists and clubs"],
+    ['<title>TECHNO JAPAN｜日本のテクノ・ハウスのフェス、クラブ、アーティスト</title>', '<title>TECHNO JAPAN | Techno, Festivals and Clubs in Japan</title>'],
+    ['<meta property="og:title" content="TECHNO JAPAN｜日本のテクノ・ハウスのフェス、クラブ、アーティスト">', '<meta property="og:title" content="TECHNO JAPAN | Techno, Festivals and Clubs in Japan">'],
+    ['<meta name="twitter:title" content="TECHNO JAPAN｜日本のテクノ・ハウスのフェス、クラブ、アーティスト">', '<meta name="twitter:title" content="TECHNO JAPAN | Techno, Festivals and Clubs in Japan">'],
+    ['<h1 class="top2-title">日本のテクノ・ハウスのフェス、クラブ、アーティストを伝えるメディア</h1>', '<h1 class="top2-title">A media guide to techno and house festivals, clubs and artists in Japan</h1>'],
+    ['<h2>新着記事 <span class="top2-en">LATEST</span></h2>', '<h2>Latest</h2>'],
+    ['">すべて見る</a>', '">See all</a>'],
+    ['<h2>これからのフェス・レイヴ <span class="top2-en">UPCOMING</span></h2>', '<h2>Upcoming festivals and raves</h2>'],
+    ['aria-label="時期"', 'aria-label="When"'],
+    ['">フェス・レイヴをすべて見る</a>', '">All festivals and raves</a>'],
+    ['<span class="top2-sponsor-label">協賛</span>', '<span class="top2-sponsor-label">Sponsored</span>'],
+    ['<h2>読み物 <span class="top2-en">STORIES</span></h2>', '<h2>Stories</h2>'],
+    ['">記事をすべて見る</a>', '">All stories</a>'],
+    ['<h2>日本で遊ぶ <span class="top2-en">VISITING JAPAN</span></h2>', '<h2>Visiting Japan</h2>'],
+    ['TECHNO JAPAN の案内役と少人数で、東京のテクノとハウスのパーティを2〜3軒回る夜。', 'Spend the night at two or three techno and house parties in Tokyo with a small group and a Techno Japan guide.'],
+    ['1人 US$80（各店の入場料は別）<br>最初のツアーは2027年1月後半から', 'US$80 per person. Club entry not included.<br>First tours from late January 2027'],
+    ['>ツアーを見る<', '>See the tour<'],
+    ['>街から探す<', '>Explore by city<'],
   ],
   'news.html': [
     ['並べ替え', 'Sort'],
@@ -4238,11 +4285,21 @@ const ABOUT_EN_TEXT = [
 function enHubFromJa(html, page) {
   let s = html;
   const abs = (p) => `${BASE}/${p === 'index.html' ? '' : p}`;
-  const menuKey = ({ 'index.html': 'top', 'news.html': 'news', 'festivals.html': 'festivals', 'artists.html': 'artists', 'venues.html': 'venues', 'about.html': 'about', 'favorites.html': 'favorites' })[page] || '';
+  const menuKey = ({ 'index.html': 'top', 'news.html': 'news', 'festivals.html': 'festivals', 'artists.html': 'artists', 'venues.html': 'venues', 'tour.html': 'tour', 'about.html': 'about', 'favorites.html': 'favorites' })[page] || '';
+  /* JA へ戻るリンクは、下の「内部リンクを /en/ へ」の置換に巻き込まれないよう、
+     一時的な印（/__ja-top__・/__ja__/）で作って最後に戻す。
+     2026-12 まで携帯のメニューの JA は `/${page}` で作っていたため、置換で
+     /en/${page}（自分自身）に変わり、英語の一覧8枚で携帯から日本語に戻れなかった。 */
+  const jaAlt = page === 'index.html' ? '/__ja-top__' : `/__ja__/${page}`;
   const jaMenu = menuOverlayHtml('ja', menuKey, `/en/${page}`);
-  const enMenu = menuOverlayHtml('en', menuKey, page === 'index.html' ? '/__ja-top__' : `/${page}`);
+  const enMenu = menuOverlayHtml('en', menuKey, jaAlt);
   if (!s.includes(jaMenu)) throw new Error(`${page}: JAメニューが見つからない（生成と不整合）`);
   s = s.split(jaMenu).join(enMenu);
+  // 上のメニュー（<nav>）も日本語版の固定文字列を英語版へ。正規表現で <nav> を切らない（AGENTS.md）。
+  const jaBar = navBarHtml('ja', `/en/${page}`, menuKey);
+  const jaBarCount = s.split(jaBar).length - 1;
+  if (jaBarCount !== 1) throw new Error(`${page}: JA の上のメニューの出現数が${jaBarCount}件（1件必須）`);
+  s = s.replace(jaBar, navBarHtml('en', jaAlt, menuKey));
   const jaFooter = footerHtml('ja');
   if (!s.includes(jaFooter)) throw new Error(`${page}: JAフッターが見つからない（生成と不整合）`);
   s = s.split(jaFooter).join(footerHtml('en'));
@@ -4288,6 +4345,7 @@ function enHubFromJa(html, page) {
   // EN メニュー内の JA 切替だけは後でルートへ戻すため一時的な印を使う。
   s = s.replace(/href="\/"/g, 'href="/en/index.html"');
   s = s.replace(/href="\/__ja-top__"/g, 'href="/"');
+  s = s.replace(/href="\/__ja__\//g, 'href="/');
   s = s.replace(/href="\/index\.html"/g, 'href="/"');
 
   // JA ハブは共有アセットを相対パスで読んでいる。/en/ に置くと /en/data-hub.js を
@@ -4338,10 +4396,13 @@ function enHubFromJa(html, page) {
   // nav-lang 内には </span></span> が現れないため 10KB 先まで走り、
   // 詳細ビューのマークアップ152行を巻き込んで消す事故を起こした。
   // 実際に生成される固定文字列だけを対象にする。
+  // 2026-12: 上のメニューは navBarHtml('en') で丸ごと差し替えるので、ここでは置換でなく
+  // 「JA の印が残っていない」「EN の印が1つある」を確かめるだけにする。
   const jaToggle = `<span class="nav-lang"><span class="nav-lang-cur">JA</span><span class="nav-lang-sep">/</span><a href="/en/${page}">EN</a></span>`;
   const enToggle = `<span class="nav-lang"><a href="${page === 'index.html' ? '/' : `/${page}`}">JA</a><span class="nav-lang-sep">/</span><span class="nav-lang-cur">EN</span></span>`;
-  if (!s.includes(jaToggle)) throw new Error(`${page}: 言語トグルが見つからない（JA 側の生成と不整合）`);
-  s = s.split(jaToggle).join(enToggle);
+  if (s.includes(jaToggle)) throw new Error(`${page}: JA の言語トグルが英語版に残っている`);
+  if (s.split(enToggle).length - 1 !== 1) throw new Error(`${page}: 英語版の言語トグルが1つではない（生成と不整合）`);
+  if (s.includes('/__ja__/') || s.includes('/__ja-top__')) throw new Error(`${page}: JA へ戻るリンクの一時的な印が残っている`);
 
   return s;
 }

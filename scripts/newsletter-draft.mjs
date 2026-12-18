@@ -5,8 +5,9 @@ import path from 'node:path';
 import vm from 'node:vm';
 import { spawnSync } from 'node:child_process';
 import { buildNow, isArticleLive } from './article-visibility.mjs';
+import { fileURLToPath } from 'node:url';
 
-const ROOT = path.resolve(new URL('..', import.meta.url).pathname);
+const ROOT = path.resolve(fileURLToPath(new URL('..', import.meta.url)));
 const BASE = 'https://techno-japan.media';
 const PREFERRED_SOURCE_URL = 'https://www.google.com/preferences/source?q=techno-japan.media';
 const BUTTONDOWN_API = process.env.BUTTONDOWN_API_URL || 'https://api.buttondown.com/v1/emails';

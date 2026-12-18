@@ -3,6 +3,7 @@ import { setTimeout as delay } from 'node:timers/promises';
 import { createServer } from 'node:net';
 import path from 'node:path';
 import fs from 'node:fs';
+import { fileURLToPath } from 'node:url';
 
 /* 実ブラウザ a11y / 重量監査（2026-09-24 定量診断で使用）
  * 使い方:
@@ -17,7 +18,7 @@ function freePort(){return new Promise((res,rej)=>{const s=createServer();s.once
 function chromePath(){for(const p of ['/Applications/Google Chrome.app/Contents/MacOS/Google Chrome','google-chrome','chromium']){try{execFileSync(p,['--version'],{stdio:'ignore'});return p;}catch{}}throw new Error('no chrome');}
 async function cdp(ws,m,p={}){const id=++cdp.nextId;ws.send(JSON.stringify({id,method:m,params:p}));return new Promise((res,rej)=>{const on=(e)=>{const x=JSON.parse(e.data);if(x.id!==id)return;ws.removeEventListener('message',on);x.error?rej(new Error(JSON.stringify(x.error))):res(x.result);};ws.addEventListener('message',on);});}
 cdp.nextId=0;
-const LP_DIR = path.resolve(new URL('..', import.meta.url).pathname, 'LP');
+const LP_DIR = path.resolve(fileURLToPath(new URL('..', import.meta.url)), 'LP');
 const localPort = LOCAL ? await freePort() : 0;
 const httpServer = LOCAL ? spawn(process.execPath, ['-e', `require('http').createServer((q,r)=>{const u=(q.url||'/').split('?')[0].replace(/^\\/+/,'')||'index.html'; require('fs').createReadStream(require('path').join(${JSON.stringify(LP_DIR)},u)).on('error',()=>{r.statusCode=404;r.end()}).pipe(r)}).listen(${localPort},'127.0.0.1')`], { stdio: 'ignore' }) : null;
 const DEBUG_PORT = LOCAL ? localPort + 7 : 9347;

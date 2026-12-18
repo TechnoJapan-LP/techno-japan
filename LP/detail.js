@@ -79,7 +79,7 @@
         button.disabled = true;
         try {
           if (!document.querySelector('link[data-share-sheet-css]')) {
-            var css = document.createElement('link'); css.rel = 'stylesheet'; css.href = '/share-sheet.css?v=3'; css.dataset.shareSheetCss = 'true'; document.head.appendChild(css);
+            var css = document.createElement('link'); css.rel = 'stylesheet'; css.href = '/share-sheet.css?v=4'; css.dataset.shareSheetCss = 'true'; document.head.appendChild(css);
           }
           var module = await import('/share-sheet.js?v=5');
           module.openShareSheet({ title: button.dataset.shareTitle, excerpt: button.dataset.shareExcerpt, category: button.dataset.shareCategory, date: button.dataset.shareDate, image: button.dataset.shareImage, url: button.dataset.shareUrl, kind: button.dataset.shareKind || 'article', lang: document.documentElement.lang === 'en' ? 'en' : 'ja' });

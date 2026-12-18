@@ -16,7 +16,7 @@
  *   順序を守れているかは scripts/check_sw_routing.mjs が検査する。
  */
 
-const VERSION = 'v1.16.0';
+const VERSION = 'v1.17.0';
 const STATIC_CACHE = `tj-static-${VERSION}`;
 const DYNAMIC_CACHE = `tj-dynamic-${VERSION}`;
 

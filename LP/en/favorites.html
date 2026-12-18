@@ -53,7 +53,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/common.css?v=62">
+<link rel="stylesheet" href="/common.css?v=64">
 
 <!-- Google Analytics 4 -->
 <script>
@@ -82,7 +82,7 @@ nav .nav-links { align-items: center; }
 /* PAGE HEADER */
 .page-header { padding: 160px 40px 60px; border-bottom: 1px solid rgba(240,237,232,0.08); }
 .page-title { font-family: var(--font-display); font-size: clamp(64px, 12vw, 180px); line-height: 0.9; text-transform: uppercase; opacity: 0; animation: fadeSlideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards; animation-delay: 0.2s; }
-.page-subtitle { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.2em; opacity: 0; animation: fadeSlideUp 0.6s ease forwards; animation-delay: 0.4s; color: rgba(240,237,232,0.5); margin-top: 16px; }
+.page-subtitle { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.2em; opacity: 0; animation: fadeSlideUp 0.6s ease forwards; animation-delay: 0.4s; color: var(--meta); margin-top: 16px; }
 
 /* SECTIONS */
 .fav-main { max-width: 1400px; margin: 0 auto; padding: 60px 40px 120px; }
@@ -96,7 +96,7 @@ nav .nav-links { align-items: center; }
   text-transform: uppercase; line-height: 1;
 }
 .fav-section-count {
-  font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.15em;
+  font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.15em;
   opacity: 0.4;
 }
 
@@ -115,7 +115,7 @@ nav .nav-links { align-items: center; }
   transition: border-color 0.3s ease, transform 0.3s ease;
   display: block;
 }
-.fav-card:hover { border-color: rgba(240,237,232,0.2); transform: translateY(-4px); }
+.fav-card:hover { border-color: var(--line); transform: translateY(-4px); }
 .fav-card-img {
   position: absolute; inset: 0;
   background-size: cover; background-position: center;
@@ -129,7 +129,7 @@ nav .nav-links { align-items: center; }
   padding: 20px;
 }
 .fav-card-meta {
-  font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.2em;
+  font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.2em;
   text-transform: uppercase; opacity: 0.5; margin-bottom: 6px;
 }
 .fav-card-name {
@@ -144,7 +144,7 @@ nav .nav-links { align-items: center; }
 /* EMPTY STATE */
 .fav-empty {
   text-align: center; padding: 80px 20px;
-  font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.15em;
+  font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.15em;
   opacity: 0.3; text-transform: uppercase;
 }
 .fav-empty a {
@@ -157,20 +157,20 @@ nav .nav-links { align-items: center; }
 }
 .fav-totals-empty-title {
   font-family: var(--font-display); font-size: clamp(36px, 5vw, 64px);
-  text-transform: uppercase; margin-bottom: 16px; opacity: 0.4;
+  text-transform: uppercase; margin-bottom: 16px; color: var(--meta);
 }
 .fav-totals-empty-desc {
-  font-family: var(--font-body); font-weight: 200; font-size: 14px;
-  line-height: 1.8; opacity: 0.4; max-width: 400px; margin: 0 auto 32px;
+  font-family: var(--font-body); font-weight: 400; font-size: 14px;
+  line-height: 1.8; color: var(--meta); max-width: 400px; margin: 0 auto 32px;
 }
 .fav-totals-empty-cta {
   display: inline-block;
-  font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.2em;
+  font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.2em;
   text-transform: uppercase; padding: 14px 28px;
   border: 1px solid rgba(240,237,232,0.3); transition: border-color 0.3s ease, opacity 0.3s ease;
   opacity: 0.7;
 }
-.fav-totals-empty-cta:hover { border-color: rgba(240,237,232,0.6); opacity: 1; }
+.fav-totals-empty-cta:hover { border-color: var(--line-strong); opacity: 1; }
 
 /* FOOTER (page-specific overrides) */
 .footer-top { gap: 32px; flex-wrap: wrap; margin-bottom: 0; }
@@ -207,13 +207,12 @@ nav .nav-links { align-items: center; }
 <nav>
   <a href="/en/index.html" class="logo"><img src="/images/logo-wordmark.png?v=1" alt="TECHNO JAPAN" width="158" height="13" decoding="async"></a>
   <div class="nav-links">
-    <a href="/en/index.html">TOP</a>
-    <a href="/en/news.html">NEWS</a>
-    <a href="/en/festivals.html">FESTIVALS</a>
-    <a href="/en/artists.html">ARTISTS</a>
-    <a href="/en/venues.html">VENUES</a>
-    <a href="/en/about.html">ABOUT</a>
-    <button class="gs-trigger" type="button" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.35-4.35M11 19a8 8 0 1 1 0-16 8 8 0 0 1 0 16Z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>SEARCH</span></button>
+    <a href="/en/news.html">News</a>
+    <a href="/en/festivals.html">Festivals</a>
+    <a href="/en/artists.html">Artists</a>
+    <a href="/en/venues.html">Venues</a>
+    <a href="/en/about.html">About</a>
+    <button class="gs-trigger" type="button" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.35-4.35M11 19a8 8 0 1 1 0-16 8 8 0 0 1 0 16Z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>Search</span></button>
     <span class="nav-lang"><a href="/favorites.html">JA</a><span class="nav-lang-sep">/</span><span class="nav-lang-cur">EN</span></span>
   </div>
   <button class="nav-hamburger" aria-label="Open menu"><span></span><span></span><span></span></button>
@@ -235,7 +234,7 @@ nav .nav-links { align-items: center; }
   </nav>
   <div class="nav-ov-foot">
     <div class="nav-ov-sub"><a href="/en/submit.html">Apply</a><a href="/en/writers.html">Writer</a><a href="/en/favorites.html">Favorites</a></div>
-    <div class="nav-ov-row"><div class="nav-lang" role="group" aria-label="Language"><a href="/en/favorites.html" class="nav-ov-lang">JA</a><span class="nav-ov-lang-current" aria-current="true">EN</span></div><div class="nav-ov-social"><a href="https://www.instagram.com/techno.japan_/" target="_blank" rel="noopener">Instagram</a><a href="https://www.threads.net/@techno.japan_" target="_blank" rel="noopener">Threads</a></div></div>
+    <div class="nav-ov-row"><div class="nav-lang" role="group" aria-label="Language"><a href="/favorites.html" class="nav-ov-lang">JA</a><span class="nav-ov-lang-current" aria-current="true">EN</span></div><div class="nav-ov-social"><a href="https://www.instagram.com/techno.japan_/" target="_blank" rel="noopener">Instagram</a><a href="https://www.threads.net/@techno.japan_" target="_blank" rel="noopener">Threads</a></div></div>
     <span class="nav-ov-tag">Japan's Underground, Curated.</span>
   </div>
 </div>
@@ -246,27 +245,27 @@ nav .nav-links { align-items: center; }
     <div class="footer-logo"><img src="/images/logo-wordmark.png?v=1" alt="TECHNO JAPAN" width="158" height="13" loading="lazy" decoding="async"></div>
     <div class="footer-link-group">
       <div class="footer-links">
-        <a href="/en/news.html">NEWS</a>
-        <a href="/en/festivals.html">FESTIVALS</a>
-        <a href="/en/artists.html">ARTISTS</a>
-        <a href="/en/venues.html">VENUES</a>
-        <a href="/en/about.html">ABOUT</a>
-        <a href="/en/submit.html">APPLY</a>
-        <a href="/en/writers.html">WRITER</a>
-        <a href="/en/favorites.html">FAVORITES</a>
+        <a href="/en/news.html">News</a>
+        <a href="/en/festivals.html">Festivals</a>
+        <a href="/en/artists.html">Artists</a>
+        <a href="/en/venues.html">Venues</a>
+        <a href="/en/about.html">About</a>
+        <a href="/en/submit.html">Apply</a>
+        <a href="/en/writers.html">Writers</a>
+        <a href="/en/favorites.html">Favorites</a>
       </div>
       <a class="preferred-source preferred-source-footer" href="https://www.google.com/preferences/source?q=techno-japan.media" target="_blank" rel="noopener">Add TECHNO JAPAN as a preferred source on Google ↗</a>
     </div>
-    <span class="footer-social"><a href="https://www.instagram.com/techno.japan_/" target="_blank" rel="noopener">INSTAGRAM</a><a href="https://www.threads.net/@techno.japan_" target="_blank" rel="noopener">THREADS</a></span>
+    <span class="footer-social"><a href="https://www.instagram.com/techno.japan_/" target="_blank" rel="noopener">Instagram</a><a href="https://www.threads.net/@techno.japan_" target="_blank" rel="noopener">Threads</a></span>
   </div>
   <div class="footer-copy"><span>&copy; 2026 Techno Japan</span><span>Japan's Underground, Curated.</span></div>
 </footer>
 <!-- tj:footer:end -->
 
-<script src="/common.js?v=24" defer></script>
+<script src="/common.js?v=25" defer></script>
 <script src="/data-hub.js?v=11"></script>
-<script src="/favorites.js?v=5"></script>
-<script src="/search.js?v=11" defer></script>
+<script src="/favorites.js?v=6"></script>
+<script src="/search.js?v=13" defer></script>
 <script>
 const gradients = [
   'linear-gradient(135deg, #1a0533 0%, #4a1942 40%, #c2185b 100%)',

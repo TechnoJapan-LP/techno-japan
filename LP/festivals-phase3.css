@@ -30,8 +30,9 @@
   flex-wrap: nowrap;
   transition: background-color .2s ease;
 }
+/* 止まった帯の地は .95。下を黒い写真が通っても札の字の比 4.5 以上（.85 では 4.3 前後。2026-12 検収2回目） */
 .festivals-phase3 .phase3-main-filters.is-stuck {
-  background: var(--bg-a85);
+  background: var(--bg-a95);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
 }
@@ -80,7 +81,7 @@
 }
 .festivals-phase3 .phase3-desc {
   margin: 0;
-  color: var(--text-a72);
+  color: var(--text);
   font-size: 14px;
   line-height: 1.8;
   display: -webkit-box;
@@ -119,20 +120,20 @@
   flex: 0 1 auto;
 }
 .festivals-phase3 .phase3-card-status {
-  font: 9px var(--font-mono);
+  font: 12px var(--font-mono);
   letter-spacing: .14em;
-  color: var(--accent);
+  color: var(--accent-ink);
   margin-left: auto;
   white-space: nowrap;
 }
 .festivals-phase3 .phase3-card-status.is-archive {
-  color: var(--text-a50);
+  color: var(--meta);
 }
 .festivals-phase3 .phase3-card-name {
   font-size: 26px;
 }
 .festivals-phase3 .phase3-card-meta {
-  color: var(--text-a62);
+  color: var(--meta);
 }
 .festivals-phase3 .phase3-heart {
   position: absolute;
@@ -151,7 +152,7 @@
 }
 .festivals-phase3 .phase3-list-head {
   padding-bottom: 12px;
-  color: var(--text-a50);
+  color: var(--meta);
 }
 .festivals-phase3 .phase3-list-row {
   padding: 16px 0;
@@ -160,7 +161,7 @@
   position: relative;
 }
 .festivals-phase3 .phase3-list-row:hover .phase3-list-name {
-  color: var(--accent-soft);
+  color: var(--accent-ink);
 }
 .festivals-phase3 .phase3-list-name {
   font-size: 26px;
@@ -169,10 +170,10 @@
   white-space: nowrap;
 }
 .festivals-phase3 .phase3-list-status {
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 .festivals-phase3 .phase3-list-status.is-archive {
-  color: var(--text-a50);
+  color: var(--meta);
 }
 .festivals-phase3 .phase3-results {
   display: flex;
@@ -227,7 +228,7 @@ html.tj-festivals-hydrating:not(.tj-festivals-rendered) #festival-phase3-results
     min-width: 0;
     padding: 8px 8px;
     letter-spacing: .08em;
-    font-size: 9px;
+    font-size: 12px;
     white-space: nowrap;
   }
   .festivals-phase3 .phase3-main-filters .phase3-filter-group {
@@ -269,7 +270,7 @@ html.tj-festivals-hydrating:not(.tj-festivals-rendered) #festival-phase3-results
     grid-column: 1;
     grid-row: 1;
     min-width: 0;
-    font-size: 11px;
+    font-size: 12px;
     white-space: nowrap;
   }
   .festivals-phase3 .phase3-list-row .phase3-list-name {
@@ -287,7 +288,7 @@ html.tj-festivals-hydrating:not(.tj-festivals-rendered) #festival-phase3-results
   }
   .festivals-phase3 .phase3-list-row .phase3-list-status::before {
     content: attr(data-city) ' · ';
-    color: var(--text-a62);
+    color: var(--meta);
   }
   .festivals-phase3 .phase3-list-row .phase3-list-status[data-city=""]::before {
     content: '';

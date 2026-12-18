@@ -1310,7 +1310,7 @@ function cmsVenueInstagramHandle_(url){ const m=String(url||'').match(/instagram
 function cmsVenuePreviewNode_(doc,html){ const holder=doc.createElement('div'); holder.innerHTML=html.trim(); return holder.firstElementChild; }
 function renderFestivalTemplatePreview_(){
   const doc=detailPreviewTemplateDoc;
-  if(doc?.head && !doc.head.querySelector('link[data-festival-programs-css]')){ const link=doc.createElement('link'); link.rel='stylesheet'; link.href='/festival-programs.css?v=1'; link.dataset.festivalProgramsCss=''; doc.head.appendChild(link); }
+  if(doc?.head && !doc.head.querySelector('link[data-festival-programs-css]')){ const link=doc.createElement('link'); link.rel='stylesheet'; link.href='/festival-programs.css?v=2'; link.dataset.festivalProgramsCss=''; doc.head.appendChild(link); }
   const page=doc?.querySelector('.festival-detail-page.festival-design-v2');
   const hero=page?.querySelector('.festival-detail-hero');
   if(!page || !hero) throw new Error('フェスティバルテンプレートが不正です');
@@ -3042,7 +3042,7 @@ function previewRenderBody_(body){
 function writeArticleSimplePreview_(win, title, body){
   const safeBody = String(body || '').replace(/<script/gi, '&lt;script');
   win.document.open();
-      win.document.write(`<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title><link rel="stylesheet" href="/common.css?v=62"><link rel="stylesheet" href="/detail.css?v=111"><link rel="stylesheet" href="/article-fx.css?v=26"><style>/* フォールバックでは common.js を読まないためネイティブカーソルに戻す */*{cursor:auto !important}a,button,[role="button"],summary{cursor:pointer !important}</style></head><body><main class="article-detail"><div class="article-detail-inner"><div class="article-meta-top"><span class="cat-pill">ARTICLE PREVIEW</span></div><h1>${esc(title)}</h1><div class="article-body">${safeBody}</div></div></main><script src="/article-fx.js?v=20"><\/script></body></html>`);
+      win.document.write(`<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title><link rel="stylesheet" href="/common.css?v=64"><link rel="stylesheet" href="/detail.css?v=113"><link rel="stylesheet" href="/article-fx.css?v=27"><style>/* フォールバックでは common.js を読まないためネイティブカーソルに戻す */*{cursor:auto !important}a,button,[role="button"],summary{cursor:pointer !important}</style></head><body><main class="article-detail"><div class="article-detail-inner"><div class="article-meta-top"><span class="cat-pill">ARTICLE PREVIEW</span></div><h1>${esc(title)}</h1><div class="article-body">${safeBody}</div></div></main><script src="/article-fx.js?v=20"><\/script></body></html>`);
   win.document.close();
 }
 async function openArticleGeneratedPreview(){

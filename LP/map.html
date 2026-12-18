@@ -60,7 +60,7 @@
 </script>
 <link rel="preload" as="font" type="font/woff2" href="/fonts/dm-sans-v17-latin.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="/fonts/bebas-neue-v16-latin.woff2" crossorigin>
-<link rel="stylesheet" href="/common.css?v=62">
+<link rel="stylesheet" href="/common.css?v=64">
 <style>
 /* common.js を読まないページなので、common.css の cursor: none を打ち消して普通のカーソルを表示する。 */
 body {
@@ -94,7 +94,7 @@ body { background: var(--bg); color: var(--text); font-family: var(--font-body);
   background: rgba(8,8,8,0.9); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
   border-bottom: 1px solid rgba(240,237,232,0.08);
 }
-.header-logo { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.25em; text-transform: uppercase; }
+.header-logo { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.25em; text-transform: uppercase; }
 .header-logo a { color: var(--text); text-decoration: none; }
 /* h1 にしても見た目を変えないため、既定の余白と太さを打ち消す。
        2026-08-15 まで div で、地図ページだけ h1 が0個だった。 */
@@ -102,9 +102,9 @@ body { background: var(--bg); color: var(--text); font-family: var(--font-body);
       margin: 0; font-weight: inherit; line-height: inherit; }
 .header-right { display: flex; align-items: center; gap: 28px; }
 .header-nav { display: flex; gap: 20px; }
-.header-nav-link { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(240,237,232,0.5); text-decoration: none; transition: color 0.2s ease; }
+.header-nav-link { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(240,237,232,0.5); text-decoration: none; transition: color 0.2s ease; }
 .header-nav-link:hover { color: var(--text); }
-.header-count { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.15em; color: var(--red); }
+.header-count { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.15em; color: var(--red); }
 
 /* FILTER BAR */
 .filter-bar {
@@ -117,7 +117,7 @@ body { background: var(--bg); color: var(--text); font-family: var(--font-body);
 }
 .filter-bar::-webkit-scrollbar { display: none; }
 .filter-pill {
-  font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase;
+  font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase;
   padding: 6px 16px; border: 1px solid rgba(240,237,232,0.2); border-radius: 0;
   background: transparent; color: rgba(240,237,232,0.5); cursor: pointer;
   transition: all 0.3s ease; white-space: nowrap; flex-shrink: 0;
@@ -162,8 +162,8 @@ body { background: var(--bg); color: var(--text); font-family: var(--font-body);
 
 /* AREA LABELS */
 .area-label {
-  font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.25em;
-  color: rgba(240,237,232,0.2); text-transform: uppercase;
+  font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.25em;
+  color: var(--meta); text-transform: uppercase;
   white-space: nowrap; pointer-events: none;
 }
 
@@ -179,25 +179,25 @@ body { background: var(--bg); color: var(--text); font-family: var(--font-body);
 .info-card.visible { opacity: 1; transform: translateY(0); pointer-events: auto; }
 .info-card-close {
   position: absolute; top: 16px; right: 16px;
-  font-family: var(--font-mono); font-size: 11px; color: rgba(240,237,232,0.4);
+  font-family: var(--font-mono); font-size: 12px; color: var(--meta);
   cursor: pointer; background: none; border: none; padding: 4px 6px;
   transition: color 0.2s ease; line-height: 1;
 }
 .info-card-close:hover { color: var(--text); }
-.info-card-area { font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.2em; color: var(--red); text-transform: uppercase; }
+.info-card-area { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.2em; color: var(--red); text-transform: uppercase; }
 .info-card-name { font-family: var(--font-display); font-size: 32px; color: var(--text); line-height: 1; margin-top: 6px; }
 .info-card-genres { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
 .info-card-genre {
-  font-family: var(--font-mono); font-size: 8px; letter-spacing: 0.1em; text-transform: uppercase;
+  font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase;
   padding: 3px 8px; border: 1px solid rgba(240,237,232,0.15); color: rgba(240,237,232,0.5);
 }
 .info-card-divider { height: 1px; background: rgba(240,237,232,0.08); margin: 16px 0; }
-.info-card-desc { font-family: var(--font-body); font-size: 13px; font-weight: 200; line-height: 1.8; color: rgba(240,237,232,0.65); }
-.info-card-capacity { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.1em; color: rgba(240,237,232,0.4); margin-top: 12px; text-transform: uppercase; }
-.info-card-address { font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.05em; color: rgba(240,237,232,0.35); margin-top: 6px; }
+.info-card-desc { font-family: var(--font-body); font-size: 13px; font-weight: 400; line-height: 1.8; color: rgba(240,237,232,0.65); }
+.info-card-capacity { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.1em; color: var(--meta); margin-top: 12px; text-transform: uppercase; }
+.info-card-address { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.05em; color: var(--meta); margin-top: 6px; }
 .info-card-link {
   display: inline-block; margin-top: 14px;
-  font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.15em; text-transform: uppercase;
+  font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.15em; text-transform: uppercase;
   color: var(--red); text-decoration: none; opacity: 0.7; transition: opacity 0.2s ease;
 }
 .info-card-link:hover { opacity: 1; }
@@ -206,8 +206,8 @@ body { background: var(--bg); color: var(--text); font-family: var(--font-body);
 .map-legend {
   position: fixed; bottom: 48px; right: 24px; z-index: 1050;
   display: flex; flex-direction: column; gap: 10px;
-  font-family: var(--font-mono); font-size: 8px; letter-spacing: 0.15em;
-  text-transform: uppercase; color: rgba(240,237,232,0.35);
+  font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.15em;
+  text-transform: uppercase; color: var(--meta);
 }
 .legend-item { display: flex; align-items: center; gap: 10px; }
 .legend-icon-club {
@@ -222,14 +222,14 @@ body { background: var(--bg); color: var(--text); font-family: var(--font-body);
 /* HINT STRIP */
 .hint-strip {
   position: fixed; bottom: 16px; right: 24px; z-index: 1050;
-  font-family: var(--font-mono); font-size: 8px; letter-spacing: 0.15em;
-  color: rgba(240,237,232,0.2); text-transform: uppercase;
+  font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.15em;
+  color: var(--meta); text-transform: uppercase;
   transition: opacity 1s ease; pointer-events: none;
 }
 .hint-strip.hidden { opacity: 0; }
 
 /* LEAFLET OVERRIDES */
-.leaflet-control-attribution { background: rgba(8,8,8,.7) !important; color: rgba(240,237,232,.6) !important; font-family: var(--font-mono); font-size: 9px; letter-spacing: .04em; padding: 2px 6px; }
+.leaflet-control-attribution { background: rgba(8,8,8,.7) !important; color: rgba(240,237,232,.6) !important; font-family: var(--font-mono); font-size: 12px; letter-spacing: .04em; padding: 2px 6px; }
 .leaflet-control-attribution a { color: rgba(240,237,232,.8) !important; }
 .leaflet-control-zoom { display: none !important; }
 .leaflet-container { background: var(--bg) !important; }
@@ -239,7 +239,7 @@ body { background: var(--bg); color: var(--text); font-family: var(--font-body);
   .header { padding: 0 16px; }
   .header-title { font-size: 14px; }
   .filter-bar { padding: 0 16px; gap: 8px; }
-  .filter-pill { font-size: 8px; padding: 5px 12px; }
+  .filter-pill { font-size: 12px; padding: 5px 12px; }
   .info-card {
     left: 0; right: 0; bottom: 0; width: 100%;
     border-left: none; border-top: 3px solid var(--red);
@@ -249,7 +249,7 @@ body { background: var(--bg); color: var(--text); font-family: var(--font-body);
 }
 </style>
 </head>
-<body>
+<body class="tj-dark">
 
 <!-- CARTO が読めないときの OSM を、CARTO の配色（陸 #0e0e0e・海 #2c353c）に寄せる。
      B−R で水域だけを明るくする色行列。CARTO のタイルには適用しない。 -->

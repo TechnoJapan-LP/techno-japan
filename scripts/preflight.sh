@@ -228,9 +228,9 @@ run "VENUES CMSエクスポート"             python3 scripts/check_venue_expor
 run "ARTICLE本番表示プレビュー"          node scripts/check_cms_article_generated_preview.mjs
   run "記事シェアボタンの描画サイズ"          node scripts/check_article_share.mjs
   run_timeout 120 "記事見出しの折り返し"        node scripts/check_article_heading_breaks.mjs
-  run_timeout 120 "TOP THIS WEEK"             node scripts/check_top_this_week.mjs
-run "TOP ARTISTSランダム表示"             node scripts/check_top_artists.mjs
-  run "TOP オープニング"                  node scripts/check_top_intro.mjs
+  run_timeout 120 "TOP これからのフェス・レイヴ" node scripts/check_top_this_week.mjs   # 2026-12 ボタンが今週末・今月・来月に（前は「TOP THIS WEEK」）
+run "TOP 件数の1行"                       node scripts/check_top_artists.mjs   # 2026-12 アーティストの欄を外したので中身と名前を変えた（前は「TOP ARTISTSランダム表示」）
+  run "TOP 最初の画面"                    node scripts/check_top_intro.mjs   # 2026-12 演出をやめたので名前を変えた（前は「TOP オープニング」）
   run "フェス詳細の行動計測"                node scripts/check_festival_tracking.mjs
   run "地図が全国の会場を出す"          node scripts/check_map_nationwide.mjs
   run "会場一覧の地図が全都市を出す"    node scripts/check_venue_maps.mjs
@@ -243,6 +243,11 @@ run "TOP ARTISTSランダム表示"             node scripts/check_top_artists.m
     && run "モバイル検索モーダル"         node scripts/check_search_modal.mjs
   [ -f scripts/check_safe_area_header.mjs ] \
     && run "safe-area ヘッダー"            node scripts/check_safe_area_header.mjs
+  # 2026-12 読みやすさ改修: 2段の日本語のメニューがロゴと重ならず1行に収まるか、マウスの印が白の引き算か
+  run_timeout 300 "上のメニューの収まり"       node scripts/check_nav_fit.mjs
+  # 2026-12 読みやすさ改修: 102ページ × 幅2（1366・390）で、明るい地と黒い地の文字の比（4.5 / 大きい字 3）と
+  # 12px 未満の文字を数える。1回 約2分（実測 1分50秒前後）。重いので FAST では省き、時間切れは 600 秒にした。
+  run_timeout 600 "文字と地の色の比（全ページ）"  node scripts/check_contrast_theme.mjs
 fi
 
 echo

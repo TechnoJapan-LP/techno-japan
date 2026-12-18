@@ -31,3 +31,6 @@ data/migration/
 
 # 非公開バックアップリポジトリへ移行したため、公開リポジトリには保存しない。
 backups/
+
+# 2026-12 読みやすさ改修: check_contrast_theme.mjs が毎回書く結果（走らせるたびに変わる）
+reports/contrast-theme.json

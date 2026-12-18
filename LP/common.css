@@ -13,17 +13,24 @@
 
 /* ===================== ROOT / RESET ===================== */
 :root {
-  --bg: #080808;
-  --text: #f0ede8;
+  /* 2026-12 読みやすさ改修: 中は明るい地（#f4f2ed）に黒い文字。外枠（上のメニュー・
+     携帯のメニュー・フッター・写真の上の題）は下の「黒い区画」の塊で黒に戻す。
+     見本: サイト改修_20261218/見本_方向3案/build.mjs の theme b。 */
+  --bg: #f4f2ed;
+  --text: #151515;
   --accent: #ff2d2d;          /* sharp neon — small accents, dots, active states */
   --accent-soft: #a82f31;     /* editorial wine — warmer hovers, section tints */
-  --ink: #f0ede8;
-  --meta: rgba(240, 237, 232, .62);
-  --line: rgba(240, 237, 232, .12);
-  --line-strong: rgba(240, 237, 232, .3);
+  --ink: #151515;
+  --meta: #5b5953;
+  --line: rgba(21, 21, 21, .16);
+  --line-strong: rgba(21, 21, 21, .32);
+  --surface: #fff;
+  /* 赤い文字。#ff2d2d は明るい地で比 3.31 で読めないので、明るい地では #a82f31（比 6.02）。
+     赤い点と線は今までどおり --accent（#ff2d2d）。 */
+  --accent-ink: #a82f31;
   /* Design tokens: preserve existing rendered values while making the next
      visual system changeable from one place. */
-  --bg-rgb: 8, 8, 8; --text-rgb: 240, 237, 232;
+  --bg-rgb: 244, 242, 237; --text-rgb: 21, 21, 21;
   --accent-rgb: 255, 45, 45; --accent-soft-rgb: 168, 47, 49;
   --black: #000; --white: #fff;
   --text-a01: rgba(var(--text-rgb), .01); --text-a02: rgba(var(--text-rgb), .02); --text-a025: rgba(var(--text-rgb), .025); --text-a03: rgba(var(--text-rgb), .03); --text-a035: rgba(var(--text-rgb), .035); --text-a04: rgba(var(--text-rgb), .04); --text-a05: rgba(var(--text-rgb), .05); --text-a06: rgba(var(--text-rgb), .06); --text-a065: rgba(var(--text-rgb), .065); --text-a075: rgba(var(--text-rgb), .075); --text-a08: rgba(var(--text-rgb), .08); --text-a10: rgba(var(--text-rgb), .1); --text-a11: rgba(var(--text-rgb), .11); --text-a12: rgba(var(--text-rgb), .12); --text-a14: rgba(var(--text-rgb), .14); --text-a15: rgba(var(--text-rgb), .15); --text-a16: rgba(var(--text-rgb), .16); --text-a18: rgba(var(--text-rgb), .18); --text-a20: rgba(var(--text-rgb), .2); --text-a22: rgba(var(--text-rgb), .22); --text-a25: rgba(var(--text-rgb), .25); --text-a28: rgba(var(--text-rgb), .28); --text-a30: rgba(var(--text-rgb), .3); --text-a35: rgba(var(--text-rgb), .35); --text-a40: rgba(var(--text-rgb), .4); --text-a45: rgba(var(--text-rgb), .45); --text-a48: rgba(var(--text-rgb), .48); --text-a50: rgba(var(--text-rgb), .5); --text-a55: rgba(var(--text-rgb), .55); --text-a60: rgba(var(--text-rgb), .6); --text-a62: rgba(var(--text-rgb), .62); --text-a72: rgba(var(--text-rgb), .72); --text-a75: rgba(var(--text-rgb), .75); --text-a78: rgba(var(--text-rgb), .78); --text-a80: rgba(var(--text-rgb), .8); --text-a85: rgba(var(--text-rgb), .85); --text-a90: rgba(var(--text-rgb), .9);
@@ -46,6 +53,24 @@
   --safe-r: env(safe-area-inset-right, 0px);
 }
 
+/* ===================== 黒い区画（外枠） =====================
+   2026-12 読みやすさ改修。黒い区画はここに1か所でまとめる。境目が増えたら、ここと
+   scripts/check_contrast_theme.mjs の DARK の両方に足す。
+   ⚠ 派生の変数（--text-a85 など）は :root で中身が決まり、決まった色のまま子に
+   受け継がれる。--text-rgb だけ置き直しても黒い区画で明るい地用の色が残るので、
+   :root と同じ並びの派生の宣言をここでもう一度書く（片方だけ足さないこと）。 */
+.tj-dark, body > nav, .nav-overlay, footer,
+.article-hero, .festival-detail-hero, .tj-map, .festival-map, .venue-map {
+  --bg: #080808; --bg-rgb: 8, 8, 8; --text: #f0ede8; --text-rgb: 240, 237, 232; --ink: #f0ede8;
+  --meta: #b7b3ab; --line: rgba(240, 237, 232, .18); --line-strong: rgba(240, 237, 232, .3); --accent-ink: #ff2d2d;
+  --surface: #141414;
+  --text-a01: rgba(var(--text-rgb), .01); --text-a02: rgba(var(--text-rgb), .02); --text-a025: rgba(var(--text-rgb), .025); --text-a03: rgba(var(--text-rgb), .03); --text-a035: rgba(var(--text-rgb), .035); --text-a04: rgba(var(--text-rgb), .04); --text-a05: rgba(var(--text-rgb), .05); --text-a06: rgba(var(--text-rgb), .06); --text-a065: rgba(var(--text-rgb), .065); --text-a075: rgba(var(--text-rgb), .075); --text-a08: rgba(var(--text-rgb), .08); --text-a10: rgba(var(--text-rgb), .1); --text-a11: rgba(var(--text-rgb), .11); --text-a12: rgba(var(--text-rgb), .12); --text-a14: rgba(var(--text-rgb), .14); --text-a15: rgba(var(--text-rgb), .15); --text-a16: rgba(var(--text-rgb), .16); --text-a18: rgba(var(--text-rgb), .18); --text-a20: rgba(var(--text-rgb), .2); --text-a22: rgba(var(--text-rgb), .22); --text-a25: rgba(var(--text-rgb), .25); --text-a28: rgba(var(--text-rgb), .28); --text-a30: rgba(var(--text-rgb), .3); --text-a35: rgba(var(--text-rgb), .35); --text-a40: rgba(var(--text-rgb), .4); --text-a45: rgba(var(--text-rgb), .45); --text-a48: rgba(var(--text-rgb), .48); --text-a50: rgba(var(--text-rgb), .5); --text-a55: rgba(var(--text-rgb), .55); --text-a60: rgba(var(--text-rgb), .6); --text-a62: rgba(var(--text-rgb), .62); --text-a72: rgba(var(--text-rgb), .72); --text-a75: rgba(var(--text-rgb), .75); --text-a78: rgba(var(--text-rgb), .78); --text-a80: rgba(var(--text-rgb), .8); --text-a85: rgba(var(--text-rgb), .85); --text-a90: rgba(var(--text-rgb), .9);
+  --text-a65: rgba(var(--text-rgb), .65); --text-a92: rgba(var(--text-rgb), .92);
+  --bg-a02: rgba(var(--bg-rgb), .02); --bg-a06: rgba(var(--bg-rgb), .06); --bg-a10: rgba(var(--bg-rgb), .1); --bg-a12: rgba(var(--bg-rgb), .12); --bg-a18: rgba(var(--bg-rgb), .18); --bg-a30: rgba(var(--bg-rgb), .3); --bg-a34: rgba(var(--bg-rgb), .34); --bg-a40: rgba(var(--bg-rgb), .4); --bg-a55: rgba(var(--bg-rgb), .55); --bg-a58: rgba(var(--bg-rgb), .58); --bg-a62: rgba(var(--bg-rgb), .62); --bg-a70: rgba(var(--bg-rgb), .7); --bg-a78: rgba(var(--bg-rgb), .78); --bg-a80: rgba(var(--bg-rgb), .8); --bg-a82: rgba(var(--bg-rgb), .82); --bg-a85: rgba(var(--bg-rgb), .85); --bg-a90: rgba(var(--bg-rgb), .9); --bg-a92: rgba(var(--bg-rgb), .92); --bg-a95: rgba(var(--bg-rgb), .95); --bg-a97: rgba(var(--bg-rgb), .97);
+  background-color: var(--bg);
+  color: var(--text);
+}
+
 /* Magazine primitives. */
 .chip {
   display: inline-flex;
@@ -54,14 +79,14 @@
   padding: 0 14px;
   border: 1px solid var(--text-a18);
   background: transparent;
-  color: var(--text-a62);
-  font: 10px var(--font-mono);
+  color: var(--meta);
+  font: 12px var(--font-mono);
   letter-spacing: .15em;
   text-transform: uppercase;
   cursor: pointer;
 }
 .chip:hover { border-color: var(--accent-soft); color: var(--text); }
-.chip.is-active, .chip[aria-pressed="true"], .chip[aria-selected="true"] { border-color: var(--accent); color: var(--accent); }
+.chip.is-active, .chip[aria-pressed="true"], .chip[aria-selected="true"] { border-color: var(--accent); color: var(--accent-ink); }
 .pill {
   display: inline-flex;
   align-items: center;
@@ -69,18 +94,18 @@
   padding: 5px 12px;
   border: 1px solid var(--text-a35);
   color: var(--text);
-  font: 10px var(--font-mono);
+  font: 12px var(--font-mono);
   letter-spacing: .12em;
   text-transform: uppercase;
 }
 .pill::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
 .wrap { max-width: 1360px; margin: 0 auto; padding: 0 40px; box-sizing: border-box; }
 .disp { font-family: var(--font-display); font-weight: 400; text-transform: uppercase; line-height: .95; margin: 0; }
-.mono { font-family: var(--font-mono); font-size: 10px; letter-spacing: .15em; text-transform: uppercase; }
-.red { color: var(--accent); }
+.mono { font-family: var(--font-mono); font-size: 12px; letter-spacing: .15em; text-transform: uppercase; }
+.red { color: var(--accent-ink); }
 .rule { border-top: 1px solid var(--text-a12); }
 .pagehead { font-size: 168px; }
-.btn2 { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 28px; border: 1px solid var(--text-a40); color: var(--text); background: none; font: 11px var(--font-mono); letter-spacing: .2em; text-transform: uppercase; cursor: pointer; }
+.btn2 { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 28px; border: 1px solid var(--text-a40); color: var(--text); background: none; font: 12px var(--font-mono); letter-spacing: .2em; text-transform: uppercase; cursor: pointer; }
 .btn2:hover { border-color: var(--accent-soft); color: var(--text); }
 
 /* Shared marquee component for TOP and magazine pages.
@@ -106,7 +131,7 @@
 }
 .top2-marquee span { padding: 0 28px; }
 .top2-marquee b {
-  color: var(--accent);
+  color: var(--accent-ink);
   font-weight: 400;
 }
 @keyframes top2mq {
@@ -139,7 +164,7 @@ html { scroll-behavior: smooth; }
   z-index: 100000;
   padding: 12px 18px;
   background: var(--text); color: var(--bg);
-  font-family: var(--font-mono); font-size: 11px;
+  font-family: var(--font-mono); font-size: 12px;
   letter-spacing: 0.2em; text-transform: uppercase;
   border: none; text-decoration: none;
   transform: translateY(-200%);
@@ -156,7 +181,8 @@ html { scroll-behavior: smooth; }
 body {
   margin: 0;
   position: relative;
-  background: radial-gradient(circle at 85vw 15vw, rgba(255,45,45,.07) 0, transparent 21vw) no-repeat, var(--bg);
+  /* 2026-12: 明るい地では赤いにじみが汚れに見えるので外した（赤は点と線だけ）。 */
+  background: var(--bg);
   color: var(--text);
   font-family: var(--font-body);
   overflow-x: hidden;
@@ -209,22 +235,29 @@ button:not(:disabled):active,
   box-sizing: border-box;
   border-radius: 50%;
   pointer-events: none;
-  z-index: 99999;
+  /* 上のメニュー（z-index 100000）と携帯のメニューより上に置く。2026-12 にメニューを不透明な黒にしたら、
+     下に潜った印がメニューの上で全く見えなくなった（前は半透明の地ごしに薄く見えていた）。 */
+  z-index: 100001;
   mix-blend-mode: difference;
 }
 .cursor-dot {
   width: 6px; height: 6px;
-  background: var(--text);
+  /* 引き算（difference）で描くので白に固定。変数にしない。--text を黒にすると
+     明るい地でも黒いメニューでも地とほぼ同じ色になり、印が見えなくなる（2026-12）。 */
+  background: #fff;
   transform: translate(-50%, -50%);
   transition: transform 0.1s ease;
 }
 .cursor-ring {
   width: 36px; height: 36px;
-  border: 1px solid var(--text);
+  border: 1px solid #fff; /* 引き算で描くので白に固定。変数にしない（上と同じ理由） */
   transform: translate(-50%, -50%);
   transition: transform 0.15s ease-out, width 0.3s ease, height 0.3s ease;
 }
 body:hover .cursor-dot, body:hover .cursor-ring { opacity: 1; }
+/* マウスが動く前は印が左上（0,0）に居る。メニューの下に潜っていた頃は隠れていたが、メニューより上に
+   出したので、最初に動くまでは隠す（common.js が html に tj-cursor-on を付ける。2026-12）。 */
+html:not(.tj-cursor-on) .cursor-dot, html:not(.tj-cursor-on) .cursor-ring { visibility: hidden; }
 
 /* ===================== NAV ===================== */
 body > nav {
@@ -240,7 +273,7 @@ body > nav {
 }
 body > nav .logo {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.25em;
   text-transform: uppercase;
   /* 中身が <img> になっても行の高さで隙間が出ないように */
@@ -299,7 +332,7 @@ body > nav .nav-links .nav-lang .nav-lang-cur { color: var(--text); opacity: 1; 
 body > nav .nav-links .nav-lang .nav-lang-sep { opacity: 0.4; }
 body > nav .nav-links a {
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.15em;
   text-transform: uppercase;
   opacity: 0.6;
@@ -336,9 +369,9 @@ body > nav .nav-links .nav-social .gs-trigger:hover,
 body > nav .nav-links .nav-social .tj-fav-nav:hover { opacity: 1; }
 body > nav .nav-links .nav-social .gs-trigger svg,
 body > nav .nav-links .nav-social .tj-fav-nav svg { width: 16px; height: 16px; display: block; }
-body > nav .nav-links .nav-social .tj-fav-nav.has-favorites { color: var(--accent, #ff2d2d); opacity: 1; }
+body > nav .nav-links .nav-social .tj-fav-nav.has-favorites { color: var(--accent-ink); opacity: 1; }
 body > nav .nav-links .nav-social .tj-fav-count {
-  font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.05em;
+  font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.05em;
 }
 
 /* social icons in footer */
@@ -354,14 +387,14 @@ footer .footer-social a {
   min-width: 44px;
   min-height: 44px;
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: .15em;
   text-transform: uppercase;
-  color: var(--text-a62);
+  color: var(--meta);
   opacity: 1;
   transition: opacity 0.3s ease;
 }
-footer .footer-social a:hover { color: var(--accent-soft); opacity: 1; }
+footer .footer-social a:hover { color: var(--accent-ink); opacity: 1; }
 /* ===================== HAMBURGER ===================== */
 .nav-hamburger {
   display: none;
@@ -393,7 +426,7 @@ footer .footer-social a:hover { color: var(--accent-soft); opacity: 1; }
 .nav-hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(4px, -5px); }
 
 /* ===================== NAV OVERLAY ===================== */
-.nav-overlay{position:fixed;inset:0;z-index:100000;display:flex;flex-direction:column;overflow-y:auto;overflow-x:hidden;background:var(--bg);background-image:repeating-linear-gradient(90deg,var(--text-a03) 0 1px,transparent 1px 80px),repeating-linear-gradient(0deg,var(--text-a03) 0 1px,transparent 1px 80px);color:var(--text);font-family:var(--font-body);font-weight:300;text-align:left;opacity:0;visibility:hidden;transition:opacity .3s cubic-bezier(.22,.61,.36,1),visibility 0s .3s}
+.nav-overlay{position:fixed;inset:0;z-index:100000;display:flex;flex-direction:column;overflow-y:auto;overflow-x:hidden;background:var(--bg);background-image:repeating-linear-gradient(90deg,var(--text-a03) 0 1px,transparent 1px 80px),repeating-linear-gradient(0deg,var(--text-a03) 0 1px,transparent 1px 80px);color:var(--text);font-family:var(--font-body);font-weight: 400;text-align:left;opacity:0;visibility:hidden;transition:opacity .3s cubic-bezier(.22,.61,.36,1),visibility 0s .3s}
 .nav-overlay.active{opacity:1;visibility:visible;transition-delay:0s}
 .nav-overlay::before{content:"";position:absolute;z-index:0;bottom:-30vw;right:-30vw;width:90vw;height:90vw;border-radius:50%;background:radial-gradient(circle,rgba(var(--accent-rgb),.10) 0,transparent 60%);filter:blur(40px);pointer-events:none}
 .nav-overlay > *{position:relative;z-index:1}
@@ -401,9 +434,9 @@ footer .footer-social a:hover { color: var(--accent-soft); opacity: 1; }
 .nav-ov-top img{height:15px;width:auto;display:block}
 .nav-overlay .nav-close{position:static;display:flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;background:none;border:1px solid var(--text-a25);color:var(--text);cursor:pointer}
 .nav-overlay .nav-close svg{width:18px;height:18px;display:block}
-.nav-overlay .nav-close:hover{border-color:var(--accent);color:var(--accent)}
+.nav-overlay .nav-close:hover{border-color:var(--accent);color:var(--accent-ink)}
 .nav-overlay .nav-search-link{
-  position:relative;display:flex;align-items:center;flex:0 0 auto;gap:12px;width:calc(100% - 32px);height:56px;margin:20px 16px 0;padding:0 16px;box-sizing:border-box;background:var(--text-a04);border:1px solid var(--text-a18);color:var(--text-a60);font-family:var(--font-body);font-size:15px;font-weight:300;letter-spacing:0;text-transform:none;text-align:left;cursor:pointer
+  position:relative;display:flex;align-items:center;flex:0 0 auto;gap:12px;width:calc(100% - 32px);height:56px;margin:20px 16px 0;padding:0 16px;box-sizing:border-box;background:var(--text-a04);border:1px solid var(--text-a18);color:var(--meta);font-family:var(--font-body);font-size:15px;font-weight: 400;letter-spacing:0;text-transform:none;text-align:left;cursor:pointer
 }
 .nav-overlay .nav-search-link .nav-search-icon{width:16px;height:16px;min-width:16px;flex:0 0 16px;display:block;fill:none;stroke:currentColor;stroke-width:1.8}
 .nav-overlay .nav-search-link span{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
@@ -413,23 +446,25 @@ footer .footer-social a:hover { color: var(--accent-soft); opacity: 1; }
 .nav-overlay.active .nav-ov-item:nth-child(1){animation-delay:.06s}.nav-overlay.active .nav-ov-item:nth-child(2){animation-delay:.11s}.nav-overlay.active .nav-ov-item:nth-child(3){animation-delay:.16s}.nav-overlay.active .nav-ov-item:nth-child(4){animation-delay:.21s}.nav-overlay.active .nav-ov-item:nth-child(5){animation-delay:.26s}.nav-overlay.active .nav-ov-item:nth-child(6){animation-delay:.31s}
 @keyframes tjmUp{to{opacity:1;transform:none}}
 .nav-ov-item > span:first-child{display:flex;align-items:baseline;gap:14px}
-.nav-ov-num{font-family:var(--font-mono);font-size:10px;letter-spacing:.15em;color:var(--text-a40);width:22px;flex:0 0 22px}
+.nav-ov-num{font-family:var(--font-mono);font-size:12px;letter-spacing:.15em;color:var(--meta);width:22px;flex:0 0 22px}
 .nav-ov-label{font-family:var(--font-display);font-size:52px;line-height:.95;letter-spacing:.01em;text-transform:uppercase;color:var(--text)}
-.nav-ov-item[aria-current="page"] .nav-ov-label{color:var(--accent)}
-.nav-ov-item:hover .nav-ov-label{color:var(--accent-soft)}
-.nav-ov-note{margin-left:auto;font-family:var(--font-mono);font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--text-a50);text-align:right}
+/* 2026-12: 日本語ページの携帯のメニューは日本語を大きく（Bebas に和字が無いので本文の書体で）。 */
+.nav-ov-label.nav-ov-label-ja{font:700 30px/1.2 var(--font-body);letter-spacing:0;text-transform:none}
+.nav-ov-item[aria-current="page"] .nav-ov-label{color:var(--accent-ink)}
+.nav-ov-item:hover .nav-ov-label{color:var(--accent-ink)}
+.nav-ov-note{margin-left:auto;font-family:var(--font-mono);font-size:12px;letter-spacing:.15em;text-transform:uppercase;color:var(--meta);text-align:right}
 .nav-ov-foot{position:relative;margin-top:auto;padding:32px 16px calc(28px + var(--safe-b));display:flex;flex-direction:column;gap:20px;opacity:0}
 .nav-overlay.active .nav-ov-foot{animation:tjmIn .5s .4s both}
 @keyframes tjmIn{from{opacity:0}to{opacity:1}}
 .nav-ov-sub{display:flex;gap:24px;flex-wrap:wrap;justify-content:flex-start}
-.nav-ov-sub a{display:flex;align-items:center;min-height:44px;font-family:var(--font-mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--text);text-decoration:none}
+.nav-ov-sub a{display:flex;align-items:center;min-height:44px;font-family:var(--font-mono);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--text);text-decoration:none}
 .nav-ov-row{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--text-a12);padding-top:18px}
 .nav-ov-row .nav-lang{display:flex;border:1px solid var(--text-a25);box-sizing:border-box}
-.nav-ov-row .nav-ov-lang,.nav-ov-row .nav-ov-lang-current{display:flex;align-items:center;justify-content:center;height:44px;min-width:44px;padding:0 14px;box-sizing:border-box;font-family:var(--font-mono);font-size:10px;letter-spacing:.15em;color:var(--text);background:none;text-decoration:none}
+.nav-ov-row .nav-ov-lang,.nav-ov-row .nav-ov-lang-current{display:flex;align-items:center;justify-content:center;height:44px;min-width:44px;padding:0 14px;box-sizing:border-box;font-family:var(--font-mono);font-size:12px;letter-spacing:.15em;color:var(--text);background:none;text-decoration:none}
 .nav-ov-row .nav-ov-lang-current{background:var(--text);color:var(--bg)}
 .nav-ov-social{display:flex;gap:20px}
-.nav-ov-social a{display:flex;align-items:center;min-height:44px;font-family:var(--font-mono);font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--text-a62);text-decoration:none}
-.nav-ov-tag{font-family:var(--font-mono);font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--text-a40)}
+.nav-ov-social a{display:flex;align-items:center;min-height:44px;font-family:var(--font-mono);font-size:12px;letter-spacing:.15em;text-transform:uppercase;color:var(--meta);text-decoration:none}
+.nav-ov-tag{font-family:var(--font-mono);font-size:12px;letter-spacing:.15em;text-transform:uppercase;color:var(--meta)}
 @media (prefers-reduced-motion:reduce){.nav-overlay,.nav-ov-item,.nav-ov-foot{animation:none!important;transition:none!important;opacity:1;transform:none}.nav-overlay:not(.active){visibility:hidden}}
 html.nav-open .fx-progress, body.nav-open .fx-progress { visibility: hidden !important; opacity: 0 !important; }
 
@@ -448,7 +483,7 @@ footer {
 }
 .footer-logo {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.25em;
   text-transform: uppercase;
   display: flex;
@@ -483,7 +518,7 @@ footer {
   align-items: center;
   min-height: 48px; /* 文字は 10px のまま、当たり判定だけ 48px */
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.15em;
   text-transform: uppercase;
   opacity: 0.62;
@@ -493,7 +528,7 @@ footer {
 .footer-copy { white-space: nowrap; flex-shrink: 0; }
 .footer-links a:hover { opacity: 1; }
 .preferred-source {
-  color: var(--text-a50);
+  color: var(--meta);
   font-family: var(--font-mono);
   letter-spacing: .06em;
   line-height: 1.6;
@@ -510,7 +545,7 @@ footer {
   max-width: 100%;
   color: inherit;
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: .16em;
   text-transform: uppercase;
   opacity: .62;
@@ -530,9 +565,9 @@ footer {
   border-top: 1px solid var(--text-a10);
 }
 .preferred-source-label {
-  color: var(--accent);
+  color: var(--accent-ink);
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: .16em;
   text-transform: uppercase;
 }
@@ -543,7 +578,7 @@ footer {
   min-width: 0;
   max-width: 100%;
   box-sizing: border-box;
-  color: var(--text-a80);
+  color: var(--text);
   font-family: var(--font-body);
   font-size: 13px;
   letter-spacing: 0;
@@ -556,7 +591,7 @@ footer {
 
 .footer-copy {
   font-family: var(--font-mono);
-  font-size: 9px;
+  font-size: 12px;
   letter-spacing: 0.1em;
   opacity: 0.62;
 }
@@ -571,8 +606,8 @@ footer {
   background: radial-gradient(120% 140% at 50% 100%, var(--accent-soft-a08) 0%, transparent 60%);
 }
 .newsletter-eyebrow {
-  font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.25em;
-  text-transform: uppercase; color: var(--text-a72); opacity: 1; margin-bottom: 16px;
+  font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.25em;
+  text-transform: uppercase; color: var(--text); opacity: 1; margin-bottom: 16px;
 }
 
 .footer-submit { display: inline-flex; align-items: center; min-height: 44px; }
@@ -582,8 +617,8 @@ footer {
   text-transform: uppercase; line-height: 1; margin-bottom: 16px;
 }
 .newsletter-desc {
-  font-family: var(--font-body); font-weight: 200;
-  font-size: 14px; line-height: 1.8; opacity: 0.5;
+  font-family: var(--font-body); font-weight: 400;
+  font-size: 14px; line-height: 1.8; color: var(--meta);
   max-width: 480px; margin: 0 auto 32px;
 }
 .newsletter-form {
@@ -594,13 +629,15 @@ footer {
 .newsletter-form input {
   flex: 1; min-width: 0;
   background: transparent; border: none; outline: none;
-  font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em;
+  font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.1em;
   color: var(--text); padding: 14px 20px;
 }
-.newsletter-form input::placeholder { color: var(--text-a30); }
+.newsletter-form input::placeholder { color: var(--meta); }
+/* 入力欄の薄い字。ブラウザの決まりの #757575 は明るい地で比 4.12 なので、地に合わせた --meta にする（明るい地 6.26・黒い地 9.58。2026-12 検収） */
+input::placeholder, textarea::placeholder { color: var(--meta); opacity: 1; }
 .newsletter-form button {
   background: var(--text); color: var(--bg); border: none;
-  font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.2em;
+  font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.2em;
   text-transform: uppercase; padding: 14px 24px; min-height: 48px; cursor: pointer;
   transition: opacity 0.3s ease;
 }
@@ -612,7 +649,7 @@ footer {
 .event-signup-label {
   margin-bottom: 12px;
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.12em;
   text-align: center;
 }
@@ -651,9 +688,9 @@ html[lang="en"] .event-signup-label [lang="en"] { display: inline; }
 }
 .mag-newsletter-meta {
   margin: 0 0 16px;
-  font: 10px var(--font-mono);
+  font: 12px var(--font-mono);
   letter-spacing: .15em;
-  color: var(--accent);
+  color: var(--accent-ink);
   text-transform: uppercase;
 }
 .mag-newsletter-copy {
@@ -674,7 +711,7 @@ html[lang="en"] .event-signup-label [lang="en"] { display: inline; }
   margin: 0;
   font-size: 15px;
   line-height: 1.5;
-  color: var(--text-a78);
+  color: var(--text);
 }
 .mag-newsletter [lang="en"] {
   display: none;
@@ -709,7 +746,7 @@ html[lang="en"] .event-signup-label [lang="en"] { display: inline; }
   background: var(--text);
   color: var(--bg);
   border: 1px solid var(--text);
-  font: 11px var(--font-mono);
+  font: 12px var(--font-mono);
   letter-spacing: .15em;
   cursor: pointer;
 }
@@ -721,8 +758,8 @@ html[lang="en"] .event-signup-label [lang="en"] { display: inline; }
 .mag-newsletter-preferred-source {
   grid-column: 2;
   margin: -20px 0 0;
-  color: var(--text-a50);
-  font: 9px/1.6 var(--font-mono);
+  color: var(--meta);
+  font: 12px/1.6 var(--font-mono);
   letter-spacing: .06em;
   text-align: right;
 }
@@ -822,12 +859,12 @@ html[lang="en"] .mag-newsletter [lang="en"] {
 @media (max-width: 640px) {
   /* Mobile legibility floor. Keep hidden honeypots out of the tap/layout rules. */
   .side-card-tag, .feed-card-tag, .venue-mini-area, .artist-card-genre,
-  .detail-tag { font-size: 10px !important; }
+  .detail-tag { font-size: 12px !important; }
   .next-festival-lineup, .artist-mini-num, .footer-copy, .detail-chip,
   .detail-section-label, .related-story-meta, .related-card-date,
   .related-card-loc, .tj-event-lineup-label, .tj-event-link,
   .share-buttons-label, .article-tag, .area-nav-map,
-  label, .section-label, .footer-submit { font-size: 10.5px !important; }
+  label, .section-label, .footer-submit { font-size: 12px !important; }
 
   .footer-links a { min-height: 44px; }
   footer { padding: 40px 20px 24px; }
@@ -877,6 +914,9 @@ footer         { contain-intrinsic-size: auto 320px; }
    モック実測は黒地（#080808）に平均輝度14.1・ばらつき3.8。
    ========================================================== */
 .tj-bg {
+  /* 2026-12: 明るい地の上では出さない（格子が黒い線になり、赤い光が面で漂うため。
+     赤は点と線だけの決まり）。印は生成物に残っているが、ここで止める。 */
+  display: none;
   position: fixed;
   inset: 0;
   z-index: 0;
@@ -998,7 +1038,7 @@ body > div:not(.tj-bg):not(.cursor-dot):not(.cursor-ring):not(.nav-overlay) {
 .ssr-link-list a:hover,
 .ssr-link-list a:focus-visible {
   background: var(--text-a05);
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 /* 見出し内の英字固有名詞を改行で割らない（localize.js の tjNoBreakNames が付与） */
 .tj-nobr { white-space: nowrap; }
@@ -1045,8 +1085,9 @@ body > nav {
   height: var(--tj-nav-height);
   box-sizing: border-box;
   padding: var(--safe-t) calc(40px + var(--safe-r)) 0 calc(40px + var(--safe-l)) !important;
-  background: rgba(var(--bg-rgb), .72) !important;
-  border-bottom: 1px solid var(--text-a08);
+  /* 2026-12: 不透明の黒。明るい地の上で半透明だと、下の文字が透けてメニューの文字が沈む。 */
+  background: #080808 !important;
+  border-bottom: 1px solid var(--line);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   mix-blend-mode: normal !important;
@@ -1054,37 +1095,59 @@ body > nav {
   animation: none !important;
 }
 body > nav .logo, body > nav .logo img { flex-shrink: 0; }
-body > nav .nav-links { gap: 28px; }
-body > nav .nav-links > a, body > nav .nav-links > .nav-lang > *, body > nav .nav-links > .nav-lang,
-body > nav .gs-trigger { font-family: var(--font-mono); font-size: 10px; letter-spacing: .2em; }
-body > nav .nav-links > a { opacity: .62; }
-body > nav .nav-links > a[aria-current="page"] { color: var(--accent); opacity: 1; }
+body > nav .nav-links { gap: 20px; }
+/* 2026-12 読みやすさ改修: 日本語ページは日本語 14px 500 の下に英字 10px（.nav-en）。
+   英語ページは英語だけ 14px 500。見本 build.mjs 70〜72行。高さ 64px に収まる
+   （14 + 間 5 + 10 + 上下 8）。今いるページは下に赤い 2px の線。 */
+body > nav .nav-links > a {
+  display: flex; flex-direction: column; justify-content: center; gap: 5px; padding: 8px 0;
+  font: 500 14px/1 var(--font-body); letter-spacing: 0; text-transform: none; white-space: nowrap;
+  color: var(--text); opacity: 1;
+}
+body > nav .nav-links > a:hover { color: var(--text); opacity: 1; box-shadow: inset 0 -2px 0 var(--line-strong); }
+body > nav .nav-links > a[aria-current="page"] { color: var(--text); opacity: 1; box-shadow: inset 0 -2px 0 var(--accent); }
+body > nav .nav-en { display: block; font: 400 10px/1 var(--font-mono); letter-spacing: .12em; color: var(--meta); }
+body > nav .nav-ja { display: block; }
+body > nav .nav-links > .nav-lang > *, body > nav .nav-links > .nav-lang { font-family: var(--font-mono); font-size: 12px; letter-spacing: .12em; }
+body > nav .nav-links .nav-lang a { color: var(--meta); }
 body > nav .nav-social { display: none !important; }
 body > nav .gs-trigger {
   display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 14px;
-  color: var(--text); background: transparent; border: 1px solid var(--text-a18);
-  cursor: pointer; opacity: .8;
+  color: var(--text); background: transparent; border: 1px solid var(--line);
+  cursor: pointer; opacity: 1; font: 500 14px/1 var(--font-body); letter-spacing: 0; white-space: nowrap;
 }
+body > nav .gs-trigger .nav-gs-label { display: flex; flex-direction: column; gap: 5px; text-align: left; }
 body > nav .gs-trigger svg { width: 15px; height: 15px; }
-body > nav .gs-trigger:hover { opacity: 1; border-color: var(--text-a35); }
+body > nav .gs-trigger:hover { opacity: 1; border-color: var(--line-strong); }
 
 html.nav-open body { overflow: hidden; }
 
 footer { padding: 52px 40px 28px !important; border-top-color: var(--text-a08); }
 .footer-top { align-items: center; margin-bottom: 52px; }
 .footer-links { gap: 18px; flex-wrap: wrap; }
-.footer-links a { min-height: 32px; font-size: 10px; letter-spacing: .16em; }
+.footer-links a { min-height: 32px; font: 400 13px/1.4 var(--font-body); letter-spacing: 0; text-transform: none; opacity: .78; } /* 2026-12: 10px の英字 → 13px（日本語ページは日本語だけ） */
+footer .footer-social a, .preferred-source-footer { font-size: 12px; }
 .footer-copy { display: flex; gap: 12px; align-items: center; opacity: .62; }
-footer .footer-copy { justify-content: space-between; opacity: 1; font-size: 10px; }
-footer .footer-copy span:first-child { color: var(--text-a62); }
+footer .footer-copy { justify-content: space-between; opacity: 1; font-size: 12px; }
+footer .footer-copy span:first-child { color: var(--meta); }
 footer .footer-copy span:last-child { color: var(--text); }
 
-@media (max-width: 900px) {
+/* 三本線に切り替える幅。2026-12-18 に日本語の2段のメニュー（ツアーを含む6項目＋検索＋言語）を
+   901〜1401px で 20px 刻みに描いて測った（node scripts/check_nav_fit.mjs --sweep）。
+   ロゴとの間 16px 以上で収まる一番狭い幅は 961px（英語ページは 901px）。余裕を 60px ほど取り、
+   1024px（横向きのタブレット）からメニューを出す。フッターの崩れ方は 900px のまま。 */
+@media (max-width: 1023px) {
   body > nav { padding: var(--safe-t) calc(16px + var(--safe-r)) 0 calc(16px + var(--safe-l)) !important; }
   body > nav .nav-links { display: none; }
   .nav-hamburger { display: flex; }
+}
+@media (max-width: 900px) {
   .footer-top { flex-direction: column; gap: 22px; margin-bottom: 32px; }
   .footer-link-group { align-items: center; width: 100%; }
   .footer-links { gap: 4px 14px; }
   footer { padding: 42px 16px 24px !important; }
 }
+
+/* 2026-12: 上のメニューの言語の切替は薄くしすぎない（黒い地で比 4.5 以上）。 */
+body > nav .nav-links .nav-lang a, body > nav .nav-links .nav-lang .nav-lang-sep { opacity: 1; color: var(--meta); }
+body > nav .nav-links .nav-lang .nav-lang-cur { opacity: 1; color: var(--text); }

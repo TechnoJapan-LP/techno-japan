@@ -2,6 +2,13 @@
 /* Mobile language-toggle smoke guard.
  * Opens the hamburger menu at phone widths and checks the rendered toggle,
  * rather than merely looking for its markup in the source.
+ *
+ * 2026-12 読みやすさ改修で仕様を足した。前は「見えて押せるか」だけを見ていた。
+ * 2026-12-18 に全種類のページで切替を試したら、英語の一覧（news / festivals / artists /
+ * venues / about / submit / writers / favorites）の携帯のメニューの「JA」が英語の自分自身を
+ * 指していた。見えて押せても行き先が違えば切替にならないので、行き先も見る:
+ *   - 相手の言語の同じページ（/x.html ⇔ /en/x.html、トップは / ⇔ /en/index.html）を指す
+ *   - 絞り込み付きのアドレス（?category= 等）で開いた時は、その ?… を引き継ぐ（common.js）
  */
 import { spawn } from 'node:child_process';
 import { createServer } from 'node:net';
@@ -9,8 +16,9 @@ import { setTimeout as delay } from 'node:timers/promises';
 import { execFileSync } from 'node:child_process';
 import path from 'node:path';
 import process from 'node:process';
+import { fileURLToPath } from 'node:url';
 
-const root = path.resolve(new URL('..', import.meta.url).pathname);
+const root = path.resolve(fileURLToPath(new URL('..', import.meta.url)));
 const widths = [375, 390];
 const pages = [
   '/', '/news.html', '/festivals.html', '/artists.html', '/venues.html',
@@ -18,7 +26,18 @@ const pages = [
   '/festivals/matricaria.html',
   '/en/index.html', '/en/news.html', '/en/festivals.html', '/en/artists.html',
   '/en/venues.html', '/en/festivals/matricaria.html',
+  '/news.html?category=festival', '/en/festivals.html?season=summer',
 ];
+const pathOnly = (p) => p.split(/[?#]/)[0];
+const queryOf = (p) => { const i = p.indexOf('?'); return i < 0 ? '' : p.slice(i); };
+/* 相手の言語の同じページのパス */
+function otherLangPath(p) {
+  const bare = pathOnly(p);
+  if (bare === '/' || bare === '/index.html') return '/en/index.html';
+  if (bare === '/en/index.html' || bare === '/en/') return '/';
+  if (bare.startsWith('/en/')) return bare.slice(3);
+  return '/en' + bare;
+}
 
 function chromePath() {
   for (const p of [
@@ -106,7 +125,7 @@ try {
     await cdp(ws, 'Emulation.setDeviceMetricsOverride', { width, height: 800, deviceScaleFactor: 1, mobile: true });
     for (const page of pages) {
       await cdp(ws, 'Page.navigate', { url: `http://127.0.0.1:${port}${page}` });
-      const loaded = await waitForPageReady(ws, page);
+      const loaded = await waitForPageReady(ws, pathOnly(page));
       if (!loaded.ok) {
         const { pathname, readyState, hamburger } = loaded.last;
         failures.push(`${width}px ${page}: page not loaded (pathname=${pathname}, readyState=${readyState}, hamburger=${hamburger})`);
@@ -155,6 +174,12 @@ try {
         continue;
       }
       const value = out.result?.value || { ok: false, reason: 'no result' };
+      if (value.ok) {
+        const want = otherLangPath(page) + queryOf(page);
+        const got = String(value.href || '').replace(/^https?:\/\/[^/]+/, '');
+        const norm = (h) => h.replace(/^\/index\.html(?=$|[?#])/, '/');
+        if (norm(got) !== norm(want)) { value.ok = false; value.reason = `toggle points to ${got || '(none)'} (want ${want})`; }
+      }
       if (value.ok) passed++; else failures.push(`${width}px ${page}: ${value.reason}`);
     }
   }

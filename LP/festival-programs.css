@@ -70,7 +70,7 @@
 .festival-design-v2 .festival-program-grid a.lineup-item:hover,
 .festival-design-v2 .festival-program-card a.lineup-item:hover,
 .festival-design-v2 .festival-program-mobile a.lineup-item:hover {
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 
 .festival-design-v2 .festival-program-cell:last-child {
@@ -141,7 +141,7 @@
 
 .festival-design-v2 .festival-lineup-filters button.is-active {
   border-color: var(--accent);
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 
 .festival-design-v2 .festival-lineup-group {
@@ -211,7 +211,7 @@
 }
 
 .festival-design-v2 .festival-lineup-name a.lineup-item:hover {
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 
 .festival-design-v2 .festival-lineup-thumb img {
