@@ -20406,3 +20406,47 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 - 10月からのクリック減は、終わったフェス名での検索が減ったため（順位は落ちていない）。「レイヴ 日本」系は順位が上がっている。
 - 月次の取得は `--gsc --news --gnews --discover --health --range=28d` で1回にまとめられる。
 - 検索流入の診断と改善計画（採点 47 点）は別途ユーザーへ報告済み。実装はユーザーが選んでから進める。
+
+## 2026-12-18 Claude: 予約公開した記事の公開日時を、実際の公開時刻にそろえる（未マージ / PR）
+
+### 実施
+- 予約公開した記事6本で、ページの公開日が実際の公開より早く出ていた（5本は1〜2日、1本は同日で時刻なし）。CMS の `date` は原稿を作った日のままで、実際に本番へ出た時刻（記事ページの最初のコミット時刻）は `publishAt` と一致していた。ユーザーに確認し、「実際の公開日時にそろえる」と決まった。
+- `scripts/lib/article-published.mjs`（新規）の `withPublishedTime()` が、`publishAt` のある記事の `date` を `publishAt` の日本時間の暦日に読み替え、時刻を `publishedAt` / `publishedTime` に持たせる。`build-detail-pages.mjs` は data-hub.js を書いた後にこれを通す。
+- 記事ページ: PUBLISHED 欄を `<time datetime="2026-12-11T12:00:00+09:00">2026.12.11 12:00 JST</time>` に。写真の上の縦書きの欄（Published）にも時刻。JSON-LD の `datePublished` / `dateModified`、関連記事・フェス・アーティスト・会場ページの記事日付、`llms.txt` も同じ日付になる。
+- `publishAt` の無い記事は日付だけのまま（推定の時刻は入れない）。日付だけの `publishAt` も時刻を出さない。
+- 公開日以前の `updatedAt` は「更新」として出さない。`dateModified` は `datePublished` より前にならない。
+- ハブ: `LP/news-phase3.js`（v10→11）と `LP/top-phase2.js`（v15→16）が、描画前に同じ規則で `date` を読み替える。**data-hub.js と data.js の中身は変えていない**（CMS の Publish が送るものと同じまま）。
+- `generate-rss.py`: 記事フィード `articles.xml` が `publishAt` を見ておらず 0:00 のままだったのを修正。並べ替えの比較で日付だけの値と時刻つきの値が混ざると落ちるのも直した。
+- `generate-sitemap.py`: 記事の lastmod を「公開日（publishAt 優先）と updatedAt の遅い方」に。
+- `check_article_links.mjs`: `datePublished` の一致、`dateModified >= datePublished`、`publishAt` の文字列との直接の突き合わせ、画面の時刻表示を検査に追加。
+
+### コミット
+- このエントリを含むコミット（ブランチ `feat/article-publish-time`）。
+
+### 検証
+- 対象6本の変更前→変更後（ページ・JSON-LD）: resonance 11.20→11.20 16:00 / rdc-2027-lineup 12.01→12.02 22:00 / nippachi 12.01→12.03 15:00 / rural 12.04→12.05 12:00 / the-vault 12.07→12.08 12:00 / fly-to-the-moon 12.10→12.11 12:00。git の最初のコミット時刻（JST）と同じ日であることを確認。
+- `articles.xml` の pubDate: fly-to-the-moon `Thu, 10 Dec 2026 00:00:00` → `Fri, 11 Dec 2026 12:00:00 +0900`。
+- 個別実行で成功: `check_data_hub.mjs` / `check_article_links.mjs` / `check_jsonld.mjs` / `check_feeds.mjs` / `check_article_data_integrity.mjs` / `test_article_visibility.mjs` / `check_article_share_card.mjs` / `audit_spa_vs_static.py --after`。JA と EN の行数は news 233/233、index 275/275 で一致。
+- 実ブラウザ（アプリ内ブラウザ、`http://127.0.0.1` で作業場所の LP を配信）:
+  - 記事 JA `fly-to-the-moon-2026-info` 幅1024: PUBLISHED「2026.12.11 12:00 JST」、はみ出し・横スクロール無し。
+  - 記事 JA `rdc-2027-lineup` 幅1024: 「2026.12.02 22:00 JST 更新: 2026.12.05」が2行で収まる。
+  - 記事 JA `fly-to-the-moon` / EN `rdc-2027-lineup` 幅375: 縦書きの欄に「Published 2026.12.11 12:00 JST」。欄の下端 295px、カテゴリ札の上端 389px で重ならない。横スクロール無し。
+  - `news.html` 幅1024 / `en/news.html` 幅375: 対象6本が新しい日付、並び順も公開順。`index.html` 幅375 / `en/index.html` 幅1024: `<time datetime>` が新しい日付。
+- push 時のフックで preflight 全件が走る。
+
+### 変更したパターン
+- 記事の「公開日」の出どころ（`date` だけ → `publishAt` があればその日本時間の日時）。詳細ページ、JSON-LD、関連記事、記事フィード、サイトマップ、ニュース一覧、トップ。
+- 記事ページの公開日の表記（文字だけ → `<time datetime>`、予約記事は時刻つき）。
+- 150ページほどの内容が変わるため、`sitemap-dates.json` の lastmod がそれらで今日の日付になる。
+
+### 未確認の類似パターン
+- **Publish の実機確認は未実施**（マージ前のため）。`cms.js` / `fetch-data.mjs` / GAS / workflow は触っていないが、Publish が作るファイルの中身が変わるので、マージ後に `gh workflow run "Publish pipeline"` を流して success を確認すること。
+- CMS のプレビューと CMS の記事一覧は `date` のまま（未変更）。CMS 上の日付と公開後の日付が違って見える。
+- `LP/search.js` の記事検索結果、`writers.html` は日付を出していないことを grep で確認（0件）。
+- 記事のシェア用カード画像（`data-share-date`）は詳細ページと同じ値になることを差分で確認。画像そのものの見た目は未確認。
+- 同じ読み替えの規則が3か所にある: `scripts/lib/article-published.mjs` / `LP/news-phase3.js` / `LP/top-phase2.js`。片方だけ直さないこと。
+- ローカル配信で「An unknown error occurred when fetching the script」がコンソールに出た。変更前からのものかは未調査。
+
+### 次の担当への注意・判断待ち
+- 予約せずに公開した記事は時刻が分からないので日付だけ。全記事に時刻を出したい場合は、CMS で公開した時刻を保存する変更（Publish の経路）が別に必要。ユーザーの判断待ち。
+- CMS の `date` が `publishAt` と違う日のまま保存される理由（入力時の初期値か、手入力か）は未調査。データは直していない。
