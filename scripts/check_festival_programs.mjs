@@ -127,6 +127,46 @@ function testModels() {
   console.log('check_festival_programs: model/render PASS');
 }
 
+function testBlankTimetableStages() {
+  const oneDay = fixtures['stage-one-day.json'];
+  const twoDays = fixtures['stage-only.json'];
+  const { DATE_START: first, DATE_END: second } = twoDays.edition;
+  const withStart = { ...oneDay, edition: { ...oneDay.edition, DATE_START: first } };
+  const partialDay = { ...oneDay, lineups: [{ ...oneDay.lineups[0], DAY: first }, oneDay.lineups[1]] };
+  for (const lang of ['ja', 'en']) {
+    const others = lang === 'en' ? 'Others' : 'その他';
+    const undated = lang === 'en' ? 'TBA' : '日程未定';
+    for (const [fixture, blankIndexes, expectedGroups] of [
+      [oneDay, [1], [['', 'Main', ['A']], ['', others, ['B']]]],
+      [oneDay, [0, 1], [['', others, ['A', 'B']]]],
+      [withStart, [1], [[first, 'Main', ['A']], [first, others, ['B']]]],
+      [partialDay, [1], [[first, 'Main', ['A']], [undated, others, ['B']]]],
+      [twoDays, [1, 2], [[first, 'Main', ['A']], [first, others, ['B']], [second, others, ['C']]]],
+      [twoDays, [0, 1, 2], [[first, others, ['A', 'B']], [second, others, ['C']]]],
+    ]) {
+      const lineups = fixture.lineups.map((row, i) => blankIndexes.includes(i) ? { ...row, STAGE: '' } : row);
+      const { model, lineup, html } = render({ ...fixture, lineups }, 'timetable', lang);
+      const message = `${lang} ${fixture.edition.EDITION_ID} blank STAGE: ${blankIndexes}`;
+      const expected = lineups.map((row) => row.ACT_LABEL).sort();
+      const slots = Array.from(lineup.matchAll(/<a data-lineup-slot>([^<]+)<\/a>/g), (m) => m[1]);
+      assert.deepEqual(slots.sort(), expected, message);
+      assert.deepEqual(Array.from(model.groups, (group) => [
+        group.day, group.label, group.rows.map((row) => row.ACT_LABEL),
+      ]), expectedGroups, message);
+      const multiDay = new Set(expectedGroups.map(([day]) => day)).size > 1;
+      assert.deepEqual(Array.from(model.groups, (group) => group.filterKey),
+        expectedGroups.map(([day, label]) => multiDay ? day : label), message);
+      const grids = html.split('<div class="festival-program-mobile">');
+      assert.equal(grids.length, 2, message);
+      for (const grid of grids) {
+        const names = Array.from(grid.matchAll(/<a>([^<]+)<\/a>/g), (m) => m[1]);
+        assert.deepEqual(names.sort(), expected, message);
+      }
+    }
+  }
+  console.log('check_festival_programs: blank timetable stages (JA/EN) PASS');
+}
+
 function testJourneyMapScripts() {
   const fixture = fixtures['wonderfruit-kyoto-2026.json'];
   const festival = { id: fixture.festivalId, name: 'Fixture Festival' };
@@ -264,6 +304,7 @@ function buildFixture(output) {
 }
 
 testModels();
+testBlankTimetableStages();
 testJourneyMapScripts();
 testProgramJsonLd();
 const buildIndex = process.argv.indexOf('--build-fixture');

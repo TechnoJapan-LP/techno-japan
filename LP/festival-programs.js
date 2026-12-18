@@ -93,36 +93,33 @@
 
   function buildTimetableGroups(lineups, edition, lang) {
     const rows = lineups.slice().sort(lineupSort);
-    const rawDays = unique(rows.map((row) => value(row, 'DAY') || value(edition, 'DATE_START')));
+    // 全行が日付なしなら従来どおり1日扱い。日付のある行と混ざっても未定分を落とさない。
+    const undated = lang === 'en' ? 'TBA' : '日程未定';
+    const fallbackDay = value(edition, 'DATE_START') || (rows.some((row) => value(row, 'DAY')) ? undated : '');
+    const dayOf = (row) => value(row, 'DAY') || fallbackDay;
+    const rawDays = unique(rows.map(dayOf));
     const days = rawDays.filter(isIsoDate).sort((a, b) => a.localeCompare(b)).concat(rawDays.filter((day) => !isIsoDate(day)));
     const stages = unique(rows.map((row) => value(row, 'STAGE')));
+    const others = lang === 'en' ? 'Others' : 'その他';
+    const stageKeys = [...stages, ''];
     const groups = [];
-    const labels = stages.length ? stages : [lang === 'en' ? 'Others' : 'その他'];
     for (const day of (days.length ? days : [''])) {
-      for (const stage of labels) {
-        const groupRows = rows
-          .filter((row) => (value(row, 'DAY') || value(edition, 'DATE_START')) === day)
-          .filter((row) => (value(row, 'STAGE') || labels[0]) === stage);
-        if (groupRows.length) {
-          groups.push({
-            key: `${day}\u0000${stage}`,
-            filterKey: days.length > 1 ? day : stage,
-            label: stage,
-            day,
-            stage,
-            rows: groupRows,
-          });
-        }
+      const dayRows = rows.filter((row) => dayOf(row) === day);
+      // 空欄も独立したキーとして扱い、各日の最後に一度だけ表示する。
+      for (const stage of stageKeys) {
+        const groupRows = dayRows.filter((row) => value(row, 'STAGE') === stage);
+        if (!groupRows.length) continue;
+        const label = stage || others;
+        groups.push({
+          key: `${day}\u0000${stage}`,
+          filterKey: days.length > 1 ? day : label,
+          label,
+          day,
+          // 実在ステージがあるときは「その他」をステージ数に加えない。
+          stage: stages.length ? stage : label,
+          rows: groupRows,
+        });
       }
-    }
-    const others = rows.filter((row) => !value(row, 'STAGE'));
-    if (others.length) {
-      groups.push({
-        key: 'others',
-        filterKey: lang === 'en' ? 'Others' : 'その他',
-        label: lang === 'en' ? 'Others' : 'その他',
-        rows: others,
-      });
     }
     return { groups, days };
   }
@@ -282,11 +279,31 @@
       + '</div></div>';
   }
 
+  function gridSpaces(model) {
+    if (model.layout === 'timetable') {
+      const stages = unique(model.groups.map((group) => group.stage));
+      const others = model.groups.find((group) => !group.stage);
+      if (others && !stages.includes(others.label)) stages.push(others.label);
+      return stages;
+    }
+    return unique(model.programs.filter((program) => !isPeriodProgram(program))
+      .map((program) => programSpace(program, model.lang)));
+  }
+
+  function gridRows(model, day, space, oneDay) {
+    if (model.layout === 'timetable') {
+      return model.groups.filter((group) => (oneDay || group.day === day) && group.label === space)
+        .flatMap((group) => group.rows);
+    }
+    return model.programs.filter((program) => !isPeriodProgram(program)
+      && (oneDay || dateValue(program) === day)
+      && programSpace(program, model.lang) === space);
+  }
+
   function renderGrid(model, helpers = {}) {
     const esc = helpers.esc;
     const oneDay = model.days.length <= 1;
-    const spaces = unique(model.programs.filter((program) => !isPeriodProgram(program)).map((program) => programSpace(program, model.lang))
-      .concat(model.groups.map((group) => group.stage || ''))).filter(Boolean);
+    const spaces = gridSpaces(model);
     const columns = oneDay ? spaces : (model.days.length ? model.days : ['']);
     const heads = columns.map((column) => {
       const label = oneDay ? column : formatDate(column);
@@ -316,17 +333,10 @@
     const esc = helpers.esc;
     const oneDay = model.days.length <= 1;
     const days = model.days.length ? model.days : [''];
-    const spaces = unique(model.programs.filter((program) => !isPeriodProgram(program))
-      .map((program) => programSpace(program, model.lang))
-      .concat(model.groups.map((group) => group.stage || ''))).filter(Boolean);
+    const spaces = gridSpaces(model);
     const sections = days.map((day) => {
       const cards = spaces.map((space) => {
-        const rows = model.layout === 'timetable'
-          ? model.lineups.filter((row) => (oneDay || (value(row, 'DAY') || value(model.edition, 'DATE_START')) === day)
-            && value(row, 'STAGE') === space).sort(lineupSort)
-          : model.programs.filter((program) => !isPeriodProgram(program)
-            && (oneDay || dateValue(program) === day)
-            && programSpace(program, model.lang) === space);
+        const rows = gridRows(model, day, space, oneDay);
         if (!rows.length) return '';
         const content = model.layout === 'timetable'
           ? renderTimetableCell(rows, helpers)
@@ -353,12 +363,7 @@
   }
 
   function renderGridCell(model, day, space, helpers, oneDay) {
-    const rows = model.layout === 'timetable'
-      ? model.lineups.filter((row) => (oneDay || (value(row, 'DAY') || value(model.edition, 'DATE_START')) === day)
-        && value(row, 'STAGE') === space)
-      : model.programs.filter((program) => !isPeriodProgram(program)
-        && (oneDay || dateValue(program) === day)
-        && programSpace(program, model.lang) === space);
+    const rows = gridRows(model, day, space, oneDay);
     if (model.layout === 'timetable') return renderTimetableCell(rows, helpers);
     return rows.slice().sort((a, b) => lineupSort(a, b)).map((program) => renderProgramCell(model, program, helpers)).join('');
   }
