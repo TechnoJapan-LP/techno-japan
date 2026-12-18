@@ -20329,3 +20329,12 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 - **未確認の類似パターン**: 本番 CMS のごみ箱を Chrome で目視は未実施（拡張未接続）。BIG FUN 2007 の英語会場名は 12/18 の Publish pipeline 成功後、本番 /en/festivals/big-fun.html に反映済み（curl で確認）。
 - **次の担当への注意・判断待ち**: preflight は並行実行すると後から来た側が「ほかの preflight の終了を待っています…」と出して待つ（最大60分）。待たずに即失敗させたい用途があれば相談。
 - **追記（同日）**: ユーザー報告で本文の画像パネルを再調整（css v88）。パネル幅 約640px で「画像に適用」が3行目に落ちていた → スライダー固定72px・ボタン詰め・行間4px で2行目に収めた（640px で高さ 185 → 115、前後を同じ手順で撮影）。check_cms_image_tools_compact.mjs に 600px 幅の検査を追加。
+
+## 2026-12-18 / Codex / timetable の STAGE 空欄行の二重表示を修正
+
+- **実施**　`LP/festival-programs.js` で日別に STAGE の値を照合し、空欄を各日の末尾の「その他／Others」にだけ入れた。PC・モバイルの表も同じグループを使い、空欄行の欠落を解消。`scripts/build-detail-pages.mjs` の `FESTIVAL_PROGRAMS_JS_VERSION` と `LP/cms.html`、JA・EN の mutek / kyotophonie / wonderfruit-kyoto 計6枚の参照を v1 から v2 に更新した。HTML 7枚は版番号以外の差分なし。詳細ページの JA・EN 行数は順に 331／331、283／283、248／248。
+- **コミット**　依頼により未コミット・未公開。Git コマンドの直接実行なし。指定のアセット検査が内部で履歴・差分を読み取った。全ページの再生成、本番データの更新なし。
+- **検証**　`node scripts/check_festival_programs.mjs`、`node scripts/check_festival_lineup_render.mjs`（JA・EN 303開催回、ACT_PARTS 53行）、`python3 scripts/check_asset_versions.py`（v2、混在警告なし）が成功。`stage-one-day.json` の2行目を空欄にして修正前のテスト失敗を確認。JA・EN とも LINEUP は A・B・B → A・B、PC・モバイルの表は A → A・B。実データを開催回単独で描画した場合、labyrinth-2023 は LINEUP 26 → 13枠、表は各 0 → 13枠、labyrinth-2024 は 32 → 16枠、表は各 0 → 16枠。ステージあり6開催回と既存フィクスチャ6種は両言語で修正前後の出力が一致。別途、詳細ページ生成関数の JA・EN 計8件の HTML で出演者名・リンク・画像参照を照合し、模擬 DOM でステージ／日別の絞り込みと ALL 復帰を計18操作確認した。
+- **変更したパターン**　`scripts/check_festival_programs.mjs` に JA・EN 各6例を追加。単日・複数日の一部空欄と全空欄、DAY 欠落時の DATE_START 補完、日付あり・なしが混在し DATE_START もない場合の「日程未定／TBA」を検査。単日はステージ別、複数日は日別に絞り込む。全行に日付がなければ単日扱い。各行が LINEUP と PC・モバイルの各表で1回ずつ出ることを確認した。
+- **未確認の類似パターン**　実機未確認。ローカル検証用の `https://timetable.test/festivals/snow-machine-japan.html` と英語版 `/en/festivals/snow-machine-japan.html`、`/cms.html?cb=<乱数>` で 1280px（DPR 2）／390px（タッチ・DPR 3）の操作を予定。Chrome が起動時に SIGABRT で停止し、サンドボックス外での実行申請も `approval request failed`。ページには到達せず、タブ移動・フィルタ復帰後の各1枠表示、画像の実描画、CMS プレビューは未確認。
+- **次の担当への注意・判断待ち**　公開前に実ブラウザで上記操作と CMS の v2 読み込みを確認する。今回はローカル修正のみ。preflight、Publish pipeline、CMS の Publish Now と公開コミット増加は未確認。CMS 反映後は Cmd+Shift+R で強制リロード。
