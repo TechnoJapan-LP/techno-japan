@@ -20338,3 +20338,36 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 - **変更したパターン**　`scripts/check_festival_programs.mjs` に JA・EN 各6例を追加。単日・複数日の一部空欄と全空欄、DAY 欠落時の DATE_START 補完、日付あり・なしが混在し DATE_START もない場合の「日程未定／TBA」を検査。単日はステージ別、複数日は日別に絞り込む。全行に日付がなければ単日扱い。各行が LINEUP と PC・モバイルの各表で1回ずつ出ることを確認した。
 - **未確認の類似パターン**　実機未確認。ローカル検証用の `https://timetable.test/festivals/snow-machine-japan.html` と英語版 `/en/festivals/snow-machine-japan.html`、`/cms.html?cb=<乱数>` で 1280px（DPR 2）／390px（タッチ・DPR 3）の操作を予定。Chrome が起動時に SIGABRT で停止し、サンドボックス外での実行申請も `approval request failed`。ページには到達せず、タブ移動・フィルタ復帰後の各1枠表示、画像の実描画、CMS プレビューは未確認。
 - **次の担当への注意・判断待ち**　公開前に実ブラウザで上記操作と CMS の v2 読み込みを確認する。今回はローカル修正のみ。preflight、Publish pipeline、CMS の Publish Now と公開コミット増加は未確認。CMS 反映後は Cmd+Shift+R で強制リロード。
+
+## 2026-12-18 Claude: analytics スクリプトの取得失敗を修正、Discover・リンク・登録・表示速度を追加（未マージ / PR）
+
+### 実施
+- `scripts/audit_analytics.mjs` の Search Console の表の取得で、実行のたびに違う表が失敗していた（12/7 は query、12/18 は page）。原因は、合計カードが出た直後に読みに行き、表がまだ空か描画途中だったこと。`extractGsc` を、行数が2回続けて同じになるまで待つ（500ms 間隔・最長20秒）形に変えた。
+- `--discover`（Discover のレポート）と `--health`（リンク・ページの登録・ウェブに関する主な指標の画面の文言を `gsc-links.txt` / `gsc-index-coverage.txt` / `gsc-cwv.txt` に保存）を追加。どちらも読み取りだけ。
+- Google ニュース用の取得ループを Discover と共用にした。合計カードの正規表現は「平均掲載順位」を省略可にした（Discover には順位が無い）。
+- `reports/analytics/2026-12-18/` に 28 日分（ウェブ・ニュース・Google ニュース・Discover・リンク・登録・表示速度）を保存。
+
+### コミット
+- このエントリを含むコミット（ブランチ `fix/analytics-gsc-retry`）。
+
+### 検証
+- `node --check` OK。
+- `node scripts/audit_analytics.mjs --gsc --news --gnews --discover --health --range=28d` を2回続けて実行し、2回とも失敗 0（exit 0）。ウェブ 5 表（query 1000 行 / page 518 / country 162 / device 3 / date 28）、ニュース 0 / 0、Google ニュース 404（レポート無し）、Discover 日別 28 行で 0 / 0、画面の文言 3 件。
+- 修正前の同日の実行では page が `TypeError: Cannot read properties of null (reading 'innerText')` で失敗していた。
+- このスクリプトは preflight から呼ばれない。push 時のフックで preflight 全件は走る。
+
+### 変更したパターン
+- Search Console の表を読むタイミング（即時 → 行数が落ち着くまで待つ）。
+- 取得対象（ウェブ / ニュース / Google ニュース → ＋ Discover、リンク・登録・表示速度の画面の文言）。
+
+### 未確認の類似パターン
+- `--range=3m` と `--range=7d` は今回実行していない。
+- GA4 側（`extractGa4`）は変更していない。10/18 に「合計行しか取れない」と記録された不具合は未調査。
+- `--health` は画面の文言をそのまま保存するだけで、数値の表にはしていない。Search Console の画面の文言が変わると、待ち合わせの目印（「外部リンク」「登録済み」「Chrome UX」）が外れて30秒で失敗する。
+- 未登録ページの URL の一覧は取っていない（件数だけ）。
+
+### 次の担当への注意・判断待ち
+- 2026-12-18 の実測: 直近28日（11/19〜12/16）ウェブ検索 605 クリック・3.33万表示・CTR 1.8%・順位 9.4。検索のニュース面 0 / 0、Google ニュースはレポート無し、Discover 0 / 0。外部リンク 1 件（1 サイト）。登録済み 652・未登録 198（404 が 81）。ウェブに関する主な指標は「アクセスが足りない」でデータ無し。
+- 10月からのクリック減は、終わったフェス名での検索が減ったため（順位は落ちていない）。「レイヴ 日本」系は順位が上がっている。
+- 月次の取得は `--gsc --news --gnews --discover --health --range=28d` で1回にまとめられる。
+- 検索流入の診断と改善計画（採点 47 点）は別途ユーザーへ報告済み。実装はユーザーが選んでから進める。
