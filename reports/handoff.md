@@ -20363,3 +20363,4 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
   - 「プルリクエスト必須」のルールは**入れていない**。個人アカウントのリポジトリでは GitHub Actions をルールの例外にできず（API が 422「Actor GitHub Actions integration must be part of the ruleset source or owner organization」）、`GITHUB_TOKEN` で main に push する4本（deploy-pages / publish-pipeline / edition-proposals / generate-meta）が止まるため。
   - `docs/MEMBER_GUIDE.md` を写し方式に書き直した（Fork → clone → `upstream` 登録 → ブランチ → 自分の写しへ push → 元の main 宛てに PR。写しの Actions は有効にしない。初回 PR は承認まで自動検査が始まらない）。
   - 未確認: メンバーのパソコンで preflight が全件通るか（Node・Python・Chrome が要る。本番の鍵が無い環境での実行は未検証）。写しからの PR で `regression-check` が動くことも、実際の PR が来るまで未確認。
+- **追記2（同日・ユーザー依頼）**: 「画面を変えたプルリクエストには、変更前後のスクリーンショット（PC 幅・スマホ幅、必要なら日英、撮った URL）を貼る」決まりを `docs/MEMBER_GUIDE.md` の「5. 作業が終わったら」に追加。秘密の情報が写り込まないことの確認も明記。
