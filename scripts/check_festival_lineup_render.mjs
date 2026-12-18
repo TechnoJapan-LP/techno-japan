@@ -24,6 +24,18 @@ for (const row of sourceItems) {
   sourceCounts.set(editionId, (sourceCounts.get(editionId) || 0) + 1);
 }
 
+// LINEUP パネルにはグループごとの section が入る。改行や字下げに頼らず、
+// パネル自身の閉じタグまでを取り出し、後続の過去回を含めない。
+function lineupPanelBody(html, openingTag) {
+  const rest = html.slice(openingTag.index + openingTag[0].length);
+  let depth = 1;
+  for (const tag of rest.matchAll(/<\/?section\b[^>]*>/gi)) {
+    depth += tag[0].startsWith('</') ? -1 : 1;
+    if (depth === 0) return rest.slice(0, tag.index);
+  }
+  throw new Error(`LINEUPパネルの閉じタグがありません: ${openingTag[0]}`);
+}
+
 function renderedCounts(directory) {
   const counts = new Map();
   const files = fs.readdirSync(directory).filter((file) => file.endsWith('.html'));
@@ -45,12 +57,15 @@ function renderedCounts(directory) {
     }
 
     const currentSections = html.matchAll(
-      /<section\b[^>]*\bdata-festival-panel\s*=\s*["']lineup["'][^>]*data-edition-id\s*=\s*["']([^"']+)["'][^>]*>([\s\S]*?)\n\s{4}<\/section>/gi,
+      /<section\b[^>]*\sdata-festival-panel\s*=\s*["']lineup["'][^>]*>/gi,
     );
     for (const match of currentSections) {
-      const editionId = match[1];
-      if (!editionId || !match[2].includes('data-lineup-group')) continue;
-      const displayedCount = (match[2].match(/\bdata-lineup-slot\b/g) || []).length;
+      const editionId = match[0].match(/\sdata-edition-id\s*=\s*["']([^"']+)["']/i)?.[1];
+      if (!editionId) continue; // 通常表示は上の edition-lineup で検査済み。
+      const body = lineupPanelBody(html, match);
+      if (!/<section\b[^>]*\sdata-lineup-group(?=[\s=>])/i.test(body)) continue;
+      // slotHtml は共演も含めて1行1要素。別タブの gridSlotHtml はこの属性を外す。
+      const displayedCount = (body.match(/<(?:a|span)\b[^>]*\sdata-lineup-slot(?=[\s=>])/gi) || []).length;
       counts.set(editionId, (counts.get(editionId) || 0) + displayedCount);
     }
   }

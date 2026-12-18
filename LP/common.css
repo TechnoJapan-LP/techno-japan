@@ -108,42 +108,24 @@
 .btn2 { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 28px; border: 1px solid var(--text-a40); color: var(--text); background: none; font: 12px var(--font-mono); letter-spacing: .2em; text-transform: uppercase; cursor: pointer; }
 .btn2:hover { border-color: var(--accent-soft); color: var(--text); }
 
-/* Shared marquee component for TOP and magazine pages.
-   Keep page-specific visibility rules out of common.css: a shared component
-   must not hide unrelated page content. */
-.top2-marquee {
-  position: sticky;
-  top: var(--tj-nav-height, 64px);
-  z-index: 49;
-  overflow: hidden;
-  white-space: nowrap;
-  background: var(--bg);
-  border-top: 1px solid var(--text-a14);
-  border-bottom: 1px solid var(--text-a14);
-}
-.top2-marquee-track {
-  display: inline-flex;
-  align-items: center;
-  animation: top2mq 40s linear infinite;
-  padding: 10px 0;
-  font: 18px var(--font-display);
-  text-transform: uppercase;
-}
-.top2-marquee span { padding: 0 28px; }
-.top2-marquee b {
-  color: var(--accent-ink);
-  font-weight: 400;
-}
-@keyframes top2mq {
-  to { transform: translateX(-50%); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .top2-marquee-track { animation: none; }
-}
+/* 一覧の分け方の絞り込み（2026-12 読みやすさ改修 ユニット4）。名前は magazine.js の TJ_TAXONOMY。
+   日本語ページは「日本語＋小さい英字」。12px の下限は守る。 */
+.tax-chip { font: 500 13px var(--font-body); letter-spacing: .04em; text-transform: none; gap: 6px; text-decoration: none; }
+.tax-chip .tj-en { font: 12px var(--font-mono); letter-spacing: .1em; }
+.tax-count { font: 12px var(--font-mono); letter-spacing: .04em; color: var(--meta); }
+.tax-chip.is-active .tax-count, .tax-chip[aria-current="true"] .tax-count { color: inherit; }
+.tax-label { display: inline-flex; align-items: center; min-height: 36px; margin-right: 6px; font: 700 13px var(--font-body); color: var(--text); white-space: nowrap; }
+.tax-label .tj-en { margin-left: 6px; font: 400 12px var(--font-mono); letter-spacing: .1em; color: var(--meta); }
+.tax-note { margin: 14px 0 0; font-size: 15px; line-height: 1.7; color: var(--text); }
+/* 一覧の題: 日本語ページは日本語を大きく、英字を小さく添える（英語ページは今の大きな英字のまま）。 */
+h1.pagehead.pagehead-ja { font-family: var(--font-body); font-weight: 700; font-size: 56px; line-height: 1.15; letter-spacing: .02em; text-transform: none; }
+.pagehead-ja .pagehead-en { display: block; margin-top: 10px; font: 400 22px/1 var(--font-display); letter-spacing: .08em; color: var(--meta); }
 
 @media (max-width: 900px) {
   .wrap { padding-left: 16px; padding-right: 16px; }
   .pagehead { font-size: 88px; }
+  h1.pagehead.pagehead-ja { font-size: 34px; }
+  .pagehead-ja .pagehead-en { margin-top: 8px; font-size: 18px; }
 }
 
 /* Cross-page fade (MPA View Transitions — progressive enhancement,

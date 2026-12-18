@@ -1,7 +1,7 @@
 {
   "source": "https://techno-japan.media/",
   "license": "データの出典として techno-japan.media へのリンクを求めます",
-  "count": 13,
+  "count": 14,
   "events": [
     {
       "name": "Snow Machine Japan 2027",
@@ -65,6 +65,21 @@
         "HOUSE"
       ],
       "tickets": "https://rainbowdiscoclub.zaiko.io/ja/e/rdc2027"
+    },
+    {
+      "name": "KYOTOPHONIE 2027",
+      "url": "https://techno-japan.media/festivals/kyotophonie.html",
+      "start": "2027-04-17",
+      "end": "2027-05-16",
+      "venue": "Kyoto (Ryosoku-in / Kyoto International Conference Center / Kyoto Concert Hall / ROHM Theatre Kyoto / CLUB METRO)",
+      "pref": "Kyoto",
+      "lat": 35.001129,
+      "lng": 135.773956,
+      "genres": [
+        "LIVE",
+        "OTHERS"
+      ],
+      "tickets": "https://kyotophonie.jp/tickets/"
     },
     {
       "name": "ALA 2027",

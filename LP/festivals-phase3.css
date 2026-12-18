@@ -48,6 +48,17 @@
   gap: 8px;
   flex-wrap: wrap;
 }
+/* 地域・時期の段（2026-12 ユニット4）。JS が描く前から2段分の場所を取る（読み込み中のずれを防ぐ）。 */
+.festivals-phase3 .phase3-tax-filters {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  min-height: 92px;
+  padding-bottom: 4px;
+}
+.festivals-phase3 .phase3-tax-group { align-items: center; }
+.festivals-phase3 .phase3-when-next { font-size: 15px; line-height: 1.6; color: var(--text); }
+.festivals-phase3 .tax-note { margin: 4px 0 18px; }
 .festivals-phase3 .phase3-next {
   display: grid;
   grid-template-columns: 8fr 4fr;
@@ -184,6 +195,8 @@
   padding: 64px 0;
   text-align: center;
 }
+/* 0件の時の案内のリンク（段B の直し）。リンクと分かるよう下線を引く。 */
+.festivals-phase3 .phase3-empty a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
 .tj-festivals-hydrating .ssr-link-list { display: none; }
 html.tj-festivals-hydrating:not(.tj-festivals-rendered) #festival-phase3-head {
   min-height: 160px;
@@ -237,6 +250,10 @@ html.tj-festivals-hydrating:not(.tj-festivals-rendered) #festival-phase3-results
   .festivals-phase3 .phase3-type-filters .phase3-filter-group {
     flex-wrap: wrap;
   }
+  .festivals-phase3 .phase3-tax-filters { min-height: 0; gap: 8px; }
+  .festivals-phase3 .phase3-tax-group { flex-wrap: wrap; }
+  .festivals-phase3 .phase3-tax-group .tax-label { flex: 0 0 100%; min-height: 0; margin: 2px 0 0; }
+  .festivals-phase3 .phase3-filters .tax-chip { letter-spacing: .04em; }
   .festivals-phase3 .phase3-next {
     grid-template-columns: 1fr;
     gap: 24px;

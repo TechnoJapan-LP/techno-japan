@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 /* フェス詳細 ACCESS MAP の遅延初期化、座標、操作性、フォールバックと、
- * 座標なしページで地図を出さないことを確認する。 */
+ * 会場座標なしでは ACCESS 地図を出さず、経路地図とタイル用スクリプトを共有することを確認する。
+ * 2026-12 読みやすさ改修で仕様変更。前は日英とも見出しの文字が `Access` であることを見ていた。
+ * 今は英語ページは `Access` のまま、日本語ページは「アクセス ACCESS」（台本の SECTION_HEADINGS）を求める。地図・住所の確かめは変えていない。 */
 import http from 'node:http';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -306,10 +308,25 @@ async function checkPage(ws, base, page, viewport) {
   return result.status;
 }
 
+function checkMapScripts(html, hasCoordinateMap, hasRouteMap, label) {
+  const required = new Set();
+  if (hasCoordinateMap || hasRouteMap) required.add('map-tiles');
+  if (hasCoordinateMap) required.add('festival-map');
+  // 版なし・不正な版の余分な script も本数に含める。
+  const scripts = /<script\b[^>]*\ssrc\s*=\s*["'](?:[^"']*\/)?(map-tiles|festival-map)\.js([?#][^"']*)?["'][^>]*>/gi;
+  for (const [tag, name, query] of html.matchAll(scripts)) {
+    if (!required.delete(name)) throw new Error(`${label}: ${name}.js が不要または重複しています`);
+    if (!/^\?v=\d+$/.test(query) || !/\sdefer(?:\s|>)/.test(tag)) {
+      throw new Error(`${label}: ${name}.js の版または defer が不正です`);
+    }
+  }
+  if (required.size) throw new Error(`${label}: ${[...required].join(', ')} の script がありません`);
+}
+
 function inspectStaticPages() {
   const locales = [
-    { label: 'JA', dir: path.join(ROOT, 'festivals'), urlPrefix: '/festivals/' },
-    { label: 'EN', dir: path.join(ROOT, 'en', 'festivals'), urlPrefix: '/en/festivals/' },
+    { label: 'JA', dir: path.join(ROOT, 'festivals'), urlPrefix: '/festivals/', heading: '<span class="sec-ja">アクセス</span> <span class="sec-en">ACCESS</span>' },
+    { label: 'EN', dir: path.join(ROOT, 'en', 'festivals'), urlPrefix: '/en/festivals/', heading: 'Access' },
   ];
   let coordinateCount = 0;
   let noCoordinateCount = 0;
@@ -322,28 +339,23 @@ function inspectStaticPages() {
       const html = fs.readFileSync(path.join(locale.dir, name), 'utf8');
       if (!html.includes('class="festival-detail-page')) continue;
       const hasCoordinateMap = html.includes('class="festival-map tj-map"');
-      const scripts = [...html.matchAll(/<script\b[^>]+src="([^"]*(?:map-tiles|festival-map)\.js\?v=\d+)"[^>]*>/g)];
-      const allMapScripts = [...html.matchAll(/<script\b[^>]+src="[^"]*(?:map-tiles|festival-map)\.js(?:\?[^" ]*)?"[^>]*>/g)];
+      const hasRouteMap = html.includes('class="festival-route-map tj-map"');
+      checkMapScripts(html, hasCoordinateMap, hasRouteMap, `${locale.label} ${name}`);
       const access = html.match(/<aside class="festival-access">([\s\S]*?)<\/aside>/)?.[1] || '';
       if (!access) throw new Error(`${locale.label} ${name}: ACCESS欄がありません`);
-      if (!/<div class="festival-panel-heading"><h2 class="mono red">Access<\/h2><\/div>/.test(access)) {
+      const accessHeading = `<div class="festival-panel-heading"><h2 class="mono red">${locale.heading}</h2></div>`;
+      if (!access.includes(accessHeading)) {
         throw new Error(`${locale.label} ${name}: ACCESS見出しがありません`);
       }
       if (hasCoordinateMap) {
         localeCoordinateCount += 1;
-        const hasDeferredMapTiles = scripts.some((match) => /map-tiles\.js\?v=\d+/.test(match[1]) && /\sdefer(?:\s|>)/.test(match[0]));
-        const hasDeferredFestivalMap = scripts.some((match) => /festival-map\.js\?v=\d+/.test(match[1]) && /\sdefer(?:\s|>)/.test(match[0]));
-        if (scripts.length !== 2 || !hasDeferredMapTiles || !hasDeferredFestivalMap) {
-          throw new Error(`${locale.label} ${name}: 座標付き地図の map script または defer が不正`);
-        }
       } else {
         localeNoCoordinateCount += 1;
         if (html.includes('class="festival-map')) throw new Error(`${locale.label} ${name}: 座標なしページにACCESSの地図枠があります`);
-        if (!/<div class="festival-panel-heading"><h2 class="mono red">Access<\/h2><\/div><span class="mono">[^<]*<\/span>/.test(access)) {
+        if (!new RegExp(`${accessHeading.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}<span class="mono">[^<]*</span>`).test(access)) {
           throw new Error(`${locale.label} ${name}: 座標なしページに会場名の行がありません`);
         }
-        if (allMapScripts.length) throw new Error(`${locale.label} ${name}: 座標なしページに map script があります`);
-        if (!noCoordinatePage && locale.label === 'JA') noCoordinatePage = `${locale.urlPrefix}${name}`;
+        if (!hasRouteMap && !noCoordinatePage && locale.label === 'JA') noCoordinatePage = `${locale.urlPrefix}${name}`;
       }
     }
     coordinateCount += localeCoordinateCount;
@@ -404,7 +416,7 @@ try {
       access: !!document.querySelector('aside.festival-access'),
       heading: (() => {
         var heading = document.querySelector('aside.festival-access .festival-panel-heading h2');
-        return heading && heading.textContent.trim() === 'Access';
+        return heading && heading.textContent.trim() === 'アクセス ACCESS';
       })(),
       venue: (() => {
         var venue = document.querySelector('aside.festival-access .festival-panel-heading + .mono');

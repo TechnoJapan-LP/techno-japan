@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' https:; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://stats.g.doubleclick.net; frame-src 'self' https://www.google.com https://www.youtube.com https://www.youtube-nocookie.com; form-action 'self' https://formsubmit.co https://buttondown.com; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' https:; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://stats.g.doubleclick.net; frame-src 'self' https://www.google.com https://www.youtube.com https://www.youtube-nocookie.com https://w.soundcloud.com https://player-widget.mixcloud.com https://www.mixcloud.com https://bandcamp.com; form-action 'self' https://formsubmit.co https://buttondown.com; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Permissions-Policy" content="geolocation=(), microphone=(), camera=(), interest-cohort=()">
@@ -11,7 +11,7 @@
 <link rel="icon" href="/favicon.ico?v=2" sizes="32x32">
 <link rel="icon" type="image/png" href="/images/favicon-192.png?v=2" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
-<title>NEWS — TECHNO JAPAN</title>
+<title>News and Stories from Japan&#39;s Underground | TECHNO JAPAN</title>
 <meta name="description" content="Stories, interviews and reports from Japan's underground techno and house scene.">
 <meta name="robots" content="max-image-preview:large">
 <link rel="alternate" type="application/rss+xml" title="TECHNO JAPAN — RSS" href="https://techno-japan.media/rss.xml">
@@ -27,7 +27,7 @@
 <link rel="alternate" hreflang="x-default" href="https://techno-japan.media/en/news.html">
 
 <!-- Open Graph -->
-<meta property="og:title" content="NEWS — TECHNO JAPAN">
+<meta property="og:title" content="News and Stories from Japan&#39;s Underground | TECHNO JAPAN">
 <meta property="og:description" content="Stories, interviews and reports from Japan's underground techno and house scene.">
 <meta property="og:image" content="https://techno-japan.media/images/og-default.png?v=1">
 <meta property="og:image:width" content="1200">
@@ -39,7 +39,7 @@
 
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="NEWS — TECHNO JAPAN">
+<meta name="twitter:title" content="News and Stories from Japan&#39;s Underground | TECHNO JAPAN">
 <meta name="twitter:description" content="Stories, interviews and reports from Japan's underground techno and house scene.">
 <meta name="twitter:image" content="https://techno-japan.media/images/og-default.png?v=1">
 <link rel="dns-prefetch" href="https://www.google-analytics.com">
@@ -51,14 +51,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/common.css?v=64">
-<link rel="stylesheet" href="/news-phase3.css?v=9">
+<link rel="stylesheet" href="/common.css?v=65">
+<link rel="stylesheet" href="/news-phase3.css?v=10">
 <script>document.documentElement.classList.add('tj-news-hydrating');</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "CollectionPage",
-  "name": "Discover — TECHNO JAPAN",
+  "name": "News and Stories from Japan's Underground | TECHNO JAPAN",
   "url": "https://techno-japan.media/news.html",
   "description": "Stories, interviews and reports from Japan's underground techno and house scene.",
   "isPartOf": { "@type": "WebSite", "name": "TECHNO JAPAN", "url": "https://techno-japan.media" }
@@ -131,9 +131,15 @@
       </div>
     </div>
     <div class="news-filter rule">
-      <div id="category-nav" class="chip-list" role="group" aria-label="Category"></div>
+      <div id="category-nav" class="chip-list" role="group" aria-label="Category"><!-- STATIC_LINKS:FILTER_NEWS_CATEGORY:START -->
+<noscript><a class="chip tax-chip" href="/en/news.html">All</a><a class="chip tax-chip" href="/en/news.html?category=NEWS">News</a><a class="chip tax-chip" href="/en/news.html?category=FESTIVAL%26RAVE">Festivals &amp; Raves</a><a class="chip tax-chip" href="/en/news.html?category=INTERVIEW">Interviews</a><a class="chip tax-chip" href="/en/news.html?category=REPORT">Reports</a><a class="chip tax-chip" href="/en/news.html?category=GUIDE">Guides</a></noscript>
+<!-- STATIC_LINKS:FILTER_NEWS_CATEGORY:END --></div>
       <div id="news-sort" class="news-sort mono" role="group" aria-label="Sort"></div>
     </div>
+    <p id="news-category-desc" class="news-category-desc" hidden></p>
+    <div id="region-nav" class="chip-list news-region-nav" role="group" aria-label="Region"><!-- STATIC_LINKS:FILTER_NEWS_REGION:START -->
+<noscript><span class="tax-label">Region</span><a class="chip tax-chip" href="/en/news.html">All</a><a class="chip tax-chip" href="/en/news.html?region=tokyo">Tokyo</a><a class="chip tax-chip" href="/en/news.html?region=kansai">Osaka &amp; Kansai</a><a class="chip tax-chip" href="/en/news.html?region=japan">Elsewhere in Japan</a><a class="chip tax-chip" href="/en/news.html?region=asia">Asia</a></noscript>
+<!-- STATIC_LINKS:FILTER_NEWS_REGION:END --></div>
     <p id="news-popularity-note" class="mono news-popularity-note" hidden></p>
   </section>
   <section class="wrap news-lead-section" id="news-featured"></section>
@@ -177,6 +183,7 @@
   <li><a href="/en/articles/fly-to-the-moon-2026-info.html">Fly To The Moon | Five days, six stages, and one island in Thailand to see in 2027</a></li>
   <li><a href="/en/articles/querico-yoyaku-2026-info.html">QUERICO × YOYAKU | Paris record culture lands in Osaka and Tokyo</a></li>
   <li><a href="/en/articles/kyotophonie-2027-info.html">KYOTOPHONIE 2027 | Thomas Bangalter curates a month on time across Kyoto&#39;s temples, halls and a club</a></li>
+  <li><a href="/en/articles/synthasia-chamber-matricaria-2026-info.html">SYNTHASIA CHAMBER: MATRICARIA | Korea&#39;s SYNTHASIA and Japan&#39;s MATRICARIA share a night in a converted Seoul factory</a></li>
 </ul>
 <!-- STATIC_LINKS:ARTICLES:END -->
     </div>
@@ -211,13 +218,13 @@
 <!-- tj:footer:end -->
 
 <script src="/common.js?v=25" defer></script>
-<script src="/magazine.js?v=9"></script>
+<script src="/magazine.js?v=11"></script>
 <script src="/localize.js?v=16"></script>
-<script src="/image-derivatives.js?v=113"></script>
+<script src="/image-derivatives.js?v=114"></script>
 <script src="/data-hub.js?v=11"></script>
-<script src="/image-dimensions.js?v=153"></script>
+<script src="/image-dimensions.js?v=154"></script>
 <script src="/favorites.js?v=6"></script>
-<script src="/news-phase3.js?v=10"></script>
+<script src="/news-phase3.js?v=13"></script>
 <script src="/search.js?v=13" defer></script>
 <!-- Service Worker registration -->
 <script>

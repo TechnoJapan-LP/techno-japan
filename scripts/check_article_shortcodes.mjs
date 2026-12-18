@@ -1,5 +1,8 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import {
+  parseEmbedUrl,
+  renderEmbed,
   parseEventFields,
   parseProfileFields,
   parseTimelineFields,
@@ -207,5 +210,83 @@ assert.throws(() => renderArticleShortcodes('<p>文[[sub|A]]</p>'), /subは1行�
 assert.throws(() => renderArticleShortcodes('<p>[[sub|]]</p>'), /subの本文が空/);
 assert.throws(() => renderArticleShortcodes('<p>[[sub|A|B]]</p>'), /subの項目が多すぎ/);
 assert.match(renderSubhead('A & B'), /A &amp; B/);
+
+// 埋め込み先を入力のホストやクエリからコピーせず、サービスごとに組み立てる。
+const videoId = 'Abc-12_3456';
+const youtube = 'https://www.youtube-nocookie.com/embed/';
+const video = youtube + videoId + '?rel=0';
+const sc = 'https://w.soundcloud.com/player/?url=https%3A%2F%2Fsoundcloud.com%2Fuser%2F';
+const options = '&color=%23ff3333&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&visual=false';
+const bc = 'https://bandcamp.com/EmbeddedPlayer/';
+const style = '/size=large/bgcol=111111/linkcol=ff3333/tracklist=false/artwork=small/transparent=true/';
+assert.equal(globalThis.TJArticleShortcodes.parseEmbedUrl, parseEmbedUrl);
+for (const [url, provider, kind, src] of [
+  ['https://www.youtube.com/watch?v=' + videoId, 'youtube', 'video', video],
+  ['https://youtu.be/' + videoId + '?t=1m30s', 'youtube', 'video', video + '&start=90'],
+  ['https://youtube.com/shorts/' + videoId, 'youtube', 'vertical', video],
+  ['https://m.youtube.com/live/' + videoId + '?start=90', 'youtube', 'video', video + '&start=90'],
+  ['https://youtube-nocookie.com/embed/' + videoId + '?start=1h2m3s', 'youtube', 'video', video + '&start=3723'],
+  ['https://music.youtube.com/watch?v=' + videoId + '&amp;t=90', 'youtube', 'video', video + '&start=90'],
+  ['https://youtube.com/playlist?list=PL_A-123', 'youtube', 'video', youtube + 'videoseries?list=PL_A-123'],
+  ['https://soundcloud.com/user/track?si=123', 'soundcloud', 'audio', sc + 'track' + options],
+  ['https://m.soundcloud.com/user/sets/name/', 'soundcloud', 'audio-list', sc + 'sets%2Fname' + options],
+  ['https://www.mixcloud.com/user/show/?x=y', 'mixcloud', 'audio-mix', 'https://player-widget.mixcloud.com/widget/iframe/?hide_cover=1&feed=%2Fuser%2Fshow%2F'],
+  [bc + 'album=123/size=small/bgcol=ffffff/linkcol=abcdef/tracklist=true/artwork=none/transparent=true/', 'bandcamp', 'audio-bandcamp', bc + 'album=123' + style],
+  [bc + 'track=42/', 'bandcamp', 'audio-bandcamp', bc + 'track=42' + style],
+]) {
+  const parsed = parseEmbedUrl(url);
+  assert.ok(parsed, url);
+  assert.deepEqual([parsed.provider, parsed.kind, parsed.src], [provider, kind, src], url);
+  const html = renderEmbed(url, 'en');
+  assert.ok(html.includes(`class="tj-embed tj-embed--${kind} tj-embed--${provider}"`));
+  assert.ok(html.includes(`src="${src.replaceAll('&', '&amp;')}"`));
+  assert.ok(html.includes('Open on ' + parsed.title + ' ↗'));
+  assert.doesNotMatch(html, /sandbox|&amp;amp;/);
+}
+for (const url of [
+  'http://youtu.be/' + videoId, 'javascript:alert(1)', 'https://evil.example/watch?v=' + videoId,
+  'https://youtube.com.evil.example/watch?v=' + videoId, 'https://youtube.com@evil.example/watch?v=' + videoId,
+  'https://youtu.be/short', 'https://youtube.com/playlist?list=%22bad', 'https://on.soundcloud.com/abc',
+  'https://soundcloud.com/user', 'https://soundcloud.com/user/foo/bar', 'https://mixcloud.com/user/',
+  'https://artist.bandcamp.com/album/name', bc + 'album=nope/', bc + 'size=small/', bc + 'album=1/"onload=alert(1)',
+  '<iframe src="' + bc + 'album=123/"></iframe>', 'not a URL &#999999999;',
+]) {
+  assert.equal(parseEmbedUrl(url), null, url);
+  assert.doesNotMatch(renderArticleShortcodes('[[embed|' + url + ']]').html, /<iframe|\shref="javascript:|"onload=/i);
+}
+const shortUrl = 'https://youtu.be/' + videoId;
+assert.equal(parseEmbedUrl(`<a href="https://evil.example/">${shortUrl}?si=x&amp;t=1m30s</a>`).src, video + '&start=90');
+const shortcode = '[[embed|' + shortUrl + ']]';
+const figure = renderEmbed(shortUrl, 'ja');
+assert.match(figure, /title="YouTube player" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"/);
+assert.match(figure, /allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen/);
+assert.match(figure, /YouTubeで開く ↗/);
+assert.match(renderEmbed(bc + 'track=123/'), /href="https:\/\/bandcamp.com\/"/);
+assert.equal(renderEmbed('http://example.org/a?b=1&amp;c=2'), '<p><a href="http://example.org/a?b=1&amp;c=2" target="_blank" rel="noopener">http://example.org/a?b=1&amp;c=2</a></p>');
+assert.equal(renderEmbed('javascript:&quot;&lt;bad&gt;'), 'javascript:&quot;&lt;bad&gt;');
+assert.equal(renderEmbed('<script>bad()</script>'), '&lt;script&gt;bad()&lt;/script&gt;');
+for (const inner of [
+  shortcode, '<strong>' + shortcode + '</strong><br>', '&nbsp;<em>' + shortcode + '</em>&nbsp;',
+  `[[embed|<a href="${shortUrl}">${shortUrl}</a>]]`, `<a href="${shortUrl}">${shortcode}</a>`,
+]) {
+  const result = renderArticleShortcodes('<p class="ql-align-center">' + inner + '</p>', { lang: 'ja' });
+  assert.equal(result.embeds, 1);
+  assert.equal(result.html, figure);
+  assert.doesNotMatch(result.html, /<p[^>]*>\s*<figure/);
+}
+const mixed = renderArticleShortcodes(`<p><strong>前${shortcode}後</strong>${shortcode}<img src="/photo.webp"></p>`, { lang: 'ja' });
+assert.equal(mixed.embeds, 2);
+assert.equal(mixed.html, `<p><strong>前</strong></p>${figure}<p><strong>後</strong></p>${figure}<p><img src="/photo.webp"></p>`);
+assert.equal(renderArticleShortcodes('<p>本文</p>').embeds, 0);
+assert.match(renderArticleShortcodes('<p>[[details|試聴]]</p><p>' + shortcode + '</p><p>[[/details]]</p>').html, /tj-details-body"><figure/);
+
+// ビルド本体は実行せず、meta CSP の frame-src だけを検査する。
+const build = readFileSync(new URL('build-detail-pages.mjs', import.meta.url), 'utf8');
+const cms = readFileSync(new URL('../LP/cms.html', import.meta.url), 'utf8');
+const buildFrames = build.match(/const CSP = `[^`]*?;\s*frame-src ([^;]+)/)?.[1].split(/\s+/);
+const cmsFrames = cms.match(/<meta http-equiv="Content-Security-Policy" content="[^"]*?;\s*frame-src ([^;]+)/)?.[1].split(/\s+/);
+const hosts = ['https://www.youtube-nocookie.com', 'https://w.soundcloud.com', 'https://player-widget.mixcloud.com', 'https://bandcamp.com'];
+for (const host of [...hosts, 'https://www.mixcloud.com']) assert.ok(buildFrames?.includes(host), 'build frame-src: ' + host);
+assert.deepEqual(cmsFrames?.sort(), hosts.sort(), 'CMS frame-src');
 
 console.log('article shortcodes: assertions passed');

@@ -118,6 +118,10 @@ html.tj-venues-hydrating:not(.tj-venues-rendered) .venues-grid-section {
   .venues-chip-group { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
   .venues-chip-group::-webkit-scrollbar { display: none; }
   .venues-chip-group .chip { min-height: 36px; padding: 9px 10px; letter-spacing: .1em; }
+  /* 2026-12 ユニット4: 地域の段は札が縮んで縦書きにならないよう、札は縮めず横に送る */
+  .venues-chip-group .chip,
+  .venues-chip-group .tax-label { flex: 0 0 auto; white-space: nowrap; }
+  .venues-region-chips { flex: 1 1 auto; min-width: 0; }
   .venues-subarea-chips { width: 100%; }
   #venues-type-chips { width: 100%; }
   .venues-map-toggle:not([hidden]) { display: inline-flex; flex: 0 0 auto; }

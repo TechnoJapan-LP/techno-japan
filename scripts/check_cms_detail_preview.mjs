@@ -2,6 +2,7 @@
 /* FESTIVAL / VENUE の CMS プレビューが、生成済み v2 詳細ページを
  * テンプレートとして使い、入力値で差し替える実装を維持しているか確認する。 */
 import fs from 'node:fs';
+import vm from 'node:vm';
 
 const cms = fs.readFileSync('LP/cms.js', 'utf8');
 const build = fs.readFileSync('scripts/build-detail-pages.mjs', 'utf8');
@@ -99,7 +100,21 @@ for (const [section, previews] of [
   const branch = editRow.match(new RegExp(`(?:if|else if)\\(section==='${section}'\\)\\{([\\s\\S]*?)(?=\\n  (?:else )?if\\(section===|\\n  \\})`))?.[1] || '';
   for (const preview of previews) if (!branch.includes(`#${preview}`) || !branch.includes('style.display=\'none\'') || !branch.includes('innerHTML=\'\'')) failures.push(`${section} editRow の ${preview} リセットがない`);
 }
-compareTables('PLACE_JA', 'CMS_PLACE_JA', 'VENUE 地名表');
+// 2026-12 読みやすさ改修 ユニット4で仕様変更。前は build-detail-pages.mjs の `const PLACE_JA = {…}` を直接読んでいた。
+// 地名表は分け方の表 TJ_TAXONOMY.placeNames（LP/magazine.js と同じ）へ移したので、そこを読んで CMS の表と比べる。
+if (/const PLACE_JA = TJ_TAXONOMY\.placeNames;/.test(build)) {
+  const start = build.indexOf('/* TJ_TAXONOMY:START */'), end = build.indexOf('/* TJ_TAXONOMY:END */');
+  const block = start >= 0 && end > start ? build.slice(start, end) : '';
+  const body = block.slice(block.indexOf('=') + 1).trim().replace(/;\s*$/, '');
+  let names = null;
+  try { names = vm.runInNewContext(`(${body})`, {}).placeNames; } catch { names = null; }
+  const expected = names ? new Map(Object.entries(names)) : null, actual = objectPairs(cms, 'CMS_PLACE_JA');
+  if (!expected || !actual || expected.size !== actual.size || [...expected].some(([key, value]) => actual.get(key) !== value)) {
+    failures.push('VENUE 地名表 が build-detail-pages.mjs（TJ_TAXONOMY.placeNames）と一致しない');
+  }
+} else {
+  compareTables('PLACE_JA', 'CMS_PLACE_JA', 'VENUE 地名表');
+}
 compareTables('VENUE_PRACTICAL_FEATURES', 'CMS_VENUE_PRACTICAL_FEATURES', 'VENUE practical feature 表');
 compareTables('VENUE_FEATURE_LABELS', 'CMS_VENUE_FEATURE_LABELS', 'VENUE feature label 表');
 compareTables('DETAIL_SPEC_LABELS_JA', 'DETAIL_SPEC_LABELS_JA', '詳細基本スペックの日本語ラベル表');

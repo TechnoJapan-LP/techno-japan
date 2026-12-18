@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <script>document.documentElement.classList.add('tj-venues-hydrating');</script>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' https:; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://stats.g.doubleclick.net; frame-src 'self' https://www.google.com https://www.youtube.com https://www.youtube-nocookie.com; form-action 'self' https://formsubmit.co https://buttondown.com; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' https:; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://stats.g.doubleclick.net; frame-src 'self' https://www.google.com https://www.youtube.com https://www.youtube-nocookie.com https://w.soundcloud.com https://player-widget.mixcloud.com https://www.mixcloud.com https://bandcamp.com; form-action 'self' https://formsubmit.co https://buttondown.com; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Permissions-Policy" content="geolocation=(), microphone=(), camera=(), interest-cohort=()">
@@ -12,7 +12,7 @@
 <link rel="icon" href="/favicon.ico?v=2" sizes="32x32">
 <link rel="icon" type="image/png" href="/images/favicon-192.png?v=2" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
-<title>VENUES — TECHNO JAPAN</title>
+<title>Techno Clubs and Venues in Japan | TECHNO JAPAN</title>
 <meta name="description" content="Clubs, warehouses and music bars across Japan. The venues that define the country's underground electronic music scene.">
 <meta name="robots" content="max-image-preview:large">
 <link rel="alternate" type="application/rss+xml" title="TECHNO JAPAN — RSS" href="https://techno-japan.media/rss.xml">
@@ -28,7 +28,7 @@
 <link rel="alternate" hreflang="x-default" href="https://techno-japan.media/en/venues.html">
 
 <!-- Open Graph -->
-<meta property="og:title" content="VENUES — TECHNO JAPAN">
+<meta property="og:title" content="Techno Clubs and Venues in Japan | TECHNO JAPAN">
 <meta property="og:description" content="Clubs, warehouses and music bars across Japan. The venues that define the country's underground electronic music scene.">
 <meta property="og:image" content="https://techno-japan.media/images/og-default.png?v=1">
 <meta property="og:image:width" content="1200">
@@ -40,7 +40,7 @@
 
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="VENUES — TECHNO JAPAN">
+<meta name="twitter:title" content="Techno Clubs and Venues in Japan | TECHNO JAPAN">
 <meta name="twitter:description" content="Clubs, warehouses and music bars across Japan. The venues that define the country's underground electronic music scene.">
 <meta name="twitter:image" content="https://techno-japan.media/images/og-default.png?v=1">
 <link rel="dns-prefetch" href="https://www.google-analytics.com">
@@ -52,14 +52,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/common.css?v=64">
+<link rel="stylesheet" href="/common.css?v=65">
 <link rel="stylesheet" href="/vendor/leaflet-1.9.4/leaflet.css?v=2" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="/venues-phase3.css?v=15">
+<link rel="stylesheet" href="/venues-phase3.css?v=16">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "CollectionPage",
-  "name": "Venues — TECHNO JAPAN",
+  "name": "Techno Clubs and Venues in Japan | TECHNO JAPAN",
   "url": "https://techno-japan.media/venues.html",
   "description": "Clubs, warehouses and music bars across Japan. The venues that define the country's underground electronic music scene.",
   "isPartOf": {
@@ -154,9 +154,12 @@
   <section class="wrap venues-filters rule" aria-label="Venue filters">
     <div class="venues-filter-stack">
       <div class="venues-city-row">
-        <div class="venues-chip-group" id="venues-city-chips" role="group" aria-label="City"></div>
+        <div class="venues-chip-group venues-region-chips" id="venues-region-chips" role="group" aria-label="Region"><!-- STATIC_LINKS:FILTER_VENUES_REGION:START -->
+<noscript><span class="tax-label">Region</span><a class="chip tax-chip" href="/en/venues.html">All</a><a class="chip tax-chip" href="/en/venues.html?region=tokyo">Tokyo</a><a class="chip tax-chip" href="/en/venues.html?region=kansai">Osaka &amp; Kansai</a><a class="chip tax-chip" href="/en/venues.html?region=japan">Elsewhere in Japan</a></noscript>
+<!-- STATIC_LINKS:FILTER_VENUES_REGION:END --></div>
         <button class="venues-map-toggle" type="button" data-venues-map-toggle hidden aria-expanded="false" aria-controls="venue-map"><span class="venues-map-icon" aria-hidden="true">⌖</span> MAP</button>
       </div>
+      <div class="venues-chip-group venues-subarea-chips venues-cities-chips" id="venues-city-chips" role="group" aria-label="City" hidden></div>
       <div class="venues-chip-group venues-subarea-chips" id="venues-subarea-chips" role="group" aria-label="Area"></div>
     </div>
     <div class="venues-chip-group" id="venues-type-chips" role="group" aria-label="Type"></div>
@@ -277,16 +280,16 @@
 <!-- tj:footer:end -->
 
 <script src="/common.js?v=25" defer></script>
-<script src="/magazine.js?v=9"></script>
+<script src="/magazine.js?v=11"></script>
 <script src="/favorites.js?v=6"></script>
 <script src="/search.js?v=13" defer></script>
 <!-- localize.js は defer にしない。下の描画スクリプトが同期実行で tjLocalized を呼ぶ -->
 <script src="/localize.js?v=16"></script>
-<script src="/image-derivatives.js?v=113"></script>
-<script src="/image-dimensions.js?v=153"></script>
+<script src="/image-derivatives.js?v=114"></script>
+<script src="/image-dimensions.js?v=154"></script>
 <script src="/data-hub.js?v=11"></script>
 <script src="/map-tiles.js?v=2"></script>
-<script src="/venues-phase3.js?v=12"></script>
+<script src="/venues-phase3.js?v=15"></script>
 <!-- Service Worker registration -->
 <script>
   if ('serviceWorker' in navigator) {

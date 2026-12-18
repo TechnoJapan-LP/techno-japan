@@ -1,13 +1,16 @@
 #!/usr/bin/env node
 /* TOP の最初の画面（ブラウザで確かめる）。
    2026-12 読みやすさ改修で仕様変更。前は 5秒のロゴの動き（#tj-intro）の再生・Skip・reduce と、
-   横に流れる4枚（.top2-lead）のスクロールを見ていた。運営の決定（決定事項.md §2）で演出をやめたので、
+   横に流れる4枚（.top2-lead）のスクロールを見ていた。運営の決定（トップの演出と欄を減らす）で演出をやめたので、
    次を確かめる形に書き換えた（名前は preflight の他の行と揃えるため変えない）。
    1. index.html・en/index.html と top-phase2.css・top-phase2.js に、#tj-intro・tj-intro-tpl・.top2-lead・
       .top2-panel・.top2-marquee・tjMagPinnedCarousel の呼び出しが無い。
    2. 幅 1366×768 と 390×844 で、スクロール0の時に h1・件数の1行・主役の記事の題が画面の中に見える。
    3. h1 は1ページに1つ。横スクロールが出ない。console に error が出ない。
-   4. featured の記事が1本も無いデータでも、主役の区画が空にならない（一番新しい記事が主役になる）。 */
+   4. featured の記事が1本も無いデータでも、主役の区画が空にならない（一番新しい記事が主役になる）。
+   2026-12 読みやすさ改修 ユニットFで 4 を仕様変更。前は「featured 0本の模擬で一番新しい記事が主役」だけを見ていた。
+   運営の決定（featured の一番新しい記事が日本時間の今日から30日以内ならそれ、31日目以降と印が無い時は一番新しい記事）
+   に合わせ、日付を固定して「30日以内」「31日目」「印が無い」の3通りを描き、主役と新着4本（主役を除いた新しい順）を見る。 */
 import http from 'node:http';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -37,7 +40,7 @@ for (const file of ['index.html', 'en/index.html']) {
   if (!/<section class="top2-feature tj-dark" id="top2-feature">/.test(html)) failures.push(`${file}: 主役の黒い区画（#top2-feature.tj-dark）が無い`);
   if (!/<aside class="[^"]*top2-sponsor[^"]*" id="top2-sponsor" hidden/.test(html)) failures.push(`${file}: 協賛の枠が hidden で置かれていない`);
 }
-// 協賛の札は「協賛」（決定事項 §7。「広告 PR」にしない）
+// 協賛の札は「協賛」（運営の決定。「広告 PR」にしない）
 if (!fs.readFileSync(path.join(LP, 'index.html'), 'utf8').includes('<span class="top2-sponsor-label">協賛</span>')) failures.push('index.html: 協賛の枠の札が「協賛」でない');
 
 // 2〜4. ブラウザ
@@ -45,7 +48,8 @@ const chromeCandidates = [process.env.CHROME, '/Applications/Google Chrome.app/C
 const chrome = chromeCandidates.find((candidate) => candidate.includes('/') ? fs.existsSync(candidate) : spawnSync('which', [candidate]).status === 0);
 if (!chrome) throw new Error('Chrome/Chromium が見つかりません');
 
-let noFeatured = false;
+// 模擬データ: null は本物のまま、'none' は featured を全部外す、{id} はその1本だけに featured を付ける。
+let featuredMode = null;
 const MIME = {'.html': 'text/html;charset=utf-8', '.js': 'text/javascript;charset=utf-8', '.css': 'text/css;charset=utf-8', '.json': 'application/json', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.woff2': 'font/woff2'};
 const server = http.createServer((request, response) => {
   const pathname = decodeURIComponent(new URL(request.url, 'http://check.local').pathname);
@@ -53,10 +57,10 @@ const server = http.createServer((request, response) => {
   const file = path.join(LP, relative);
   if (!file.startsWith(`${LP}${path.sep}`) || !fs.existsSync(file) || !fs.statSync(file).isFile()) { response.writeHead(404); response.end(); return; }
   let body = fs.readFileSync(file);
-  if (noFeatured && relative === 'data-hub.js') {
+  if (featuredMode && relative === 'data-hub.js') {
     body = Buffer.from(String(body).split('\n').map((line) => {
       if (!line.startsWith('const ARTICLES = ')) return line;
-      const list = JSON.parse(line.slice('const ARTICLES = '.length, -1)).map((article) => { const copy = {...article}; delete copy.featured; return copy; });
+      const list = JSON.parse(line.slice('const ARTICLES = '.length, -1)).map((article) => { const copy = {...article}; delete copy.featured; if (featuredMode !== 'none' && copy.id === featuredMode.id) copy.featured = true; return copy; });
       return `const ARTICLES = ${JSON.stringify(list)};`;
     }).join('\n'));
   }
@@ -151,20 +155,57 @@ try {
       checked += 1;
     }
   }
-  noFeatured = true;
   await cdp('Network.enable');
   await cdp('Network.setCacheDisabled', {cacheDisabled: true});
-  await open(`http://127.0.0.1:${port}/?no-featured=1`);
-  const fallback = await evaluate(`(() => {
-    const live = ARTICLES.filter((a) => a && a.id && String(a.status || '').toLowerCase() !== 'draft').sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
-    const link = document.querySelector('#top2-feature-lead a.top2-feature-main');
-    return {featured: live.filter((a) => a.featured === true || String(a.featured).toLowerCase() === 'true').length, newest: live[0] && live[0].id, href: link && link.getAttribute('href')};
-  })()`);
-  if (fallback.featured !== 0 || !fallback.href || !fallback.href.endsWith(`/articles/${fallback.newest}.html`)) failures.push(`featured 0本の模擬で主役が一番新しい記事にならない: ${JSON.stringify(fallback)}`);
+  // 日付の固定: 主役の選び方は tjMagTodayJst()（Date.now の日本時間）で数えるので、Date.now をその日の正午（日本時間）に固定する。
+  const addDays = (iso, n) => new Date(Date.parse(`${iso}T00:00:00Z`) + n * 86400000).toISOString().slice(0, 10);
+  const liveScript = `ARTICLES.filter((a) => a && a.id && String(a.status || '').toLowerCase() !== 'draft').sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')))`;
+  async function leadAt(todayIso, mode) {
+    featuredMode = mode;
+    const {identifier} = await cdp('Page.addScriptToEvaluateOnNewDocument', {source: `(() => { const fixed = Date.parse('${todayIso}T12:00:00+09:00'); Date.now = () => fixed; })();`});
+    try {
+      await open(`http://127.0.0.1:${port}/?lead-check=${encodeURIComponent(todayIso)}`);
+      return await evaluate(`(() => {
+        const live = ${liveScript};
+        const idOf = (href) => (String(href || '').match(/\\/articles\\/([^/]+)\\.html$/) || [])[1];
+        return {jst: tjMagTodayJst(), featured: live.filter((a) => a.featured === true || String(a.featured).toLowerCase() === 'true').map((a) => a.id),
+          ids: live.map((a) => a.id), dates: live.map((a) => a.date),
+          lead: idOf(document.querySelector('#top2-feature-lead a.top2-feature-main')?.getAttribute('href')),
+          rows: [...document.querySelectorAll('#top2-feature-rows a')].map((a) => idOf(a.getAttribute('href')))};
+      })()`);
+    } finally {
+      await cdp('Page.removeScriptToEvaluateOnNewDocument', {identifier});
+    }
+  }
+  // 印を付ける記事は「一番新しい記事ではない物」（3番目に新しい物）にして、主役が入れ替わる事を見分けられるようにする。
+  featuredMode = 'none';
+  await open(`http://127.0.0.1:${port}/?lead-probe=1`);
+  const probe = await evaluate(`(() => { const live = ${liveScript}; return live.map((a) => ({id: a.id, date: a.date})); })()`);
+  if (probe.length < 6) failures.push(`主役の選び方の模擬に記事が足りない: ${probe.length} 本`);
+  const pick = probe.find((a, index) => index >= 2 && a.date < probe[0].date) || probe[2];
+  const expectRows = (leadId, ids) => ids.filter((id) => id !== leadId).slice(0, 4);
+  const leadCases = [
+    {name: '30日以内（印の記事から30日目）', today: addDays(pick.date, 30), mode: {id: pick.id}, expect: 'featured'},
+    {name: '31日目', today: addDays(pick.date, 31), mode: {id: pick.id}, expect: 'newest'},
+    {name: '印が無い', today: addDays(pick.date, 30), mode: 'none', expect: 'newest'},
+  ];
+  const leadResults = [];
+  for (const item of leadCases) {
+    const r = await leadAt(item.today, item.mode);
+    const want = item.expect === 'featured' ? pick.id : r.ids[0];
+    const wantFeatured = item.mode === 'none' ? [] : [pick.id];
+    if (r.jst !== item.today) failures.push(`主役の選び方 ${item.name}: 日付の固定が効いていない（tjMagTodayJst=${r.jst}・期待 ${item.today}）`);
+    if (JSON.stringify(r.featured) !== JSON.stringify(wantFeatured)) failures.push(`主役の選び方 ${item.name}: 模擬の featured が ${JSON.stringify(r.featured)}`);
+    if (r.lead !== want) failures.push(`主役の選び方 ${item.name}（今日 ${item.today}・印 ${pick.id} ${pick.date}）: 主役が ${r.lead}（期待 ${want}）`);
+    if (JSON.stringify(r.rows) !== JSON.stringify(expectRows(want, r.ids))) failures.push(`主役の選び方 ${item.name}: 新着が ${JSON.stringify(r.rows)}（期待 ${JSON.stringify(expectRows(want, r.ids))}）`);
+    if (want === r.ids[0] && item.expect === 'featured') failures.push(`主役の選び方 ${item.name}: 印の記事が一番新しい記事と同じで見分けられない`);
+    leadResults.push(`${item.name}=${r.lead}`);
+  }
+  featuredMode = null;
   if (errors.length) failures.push(`console error: ${errors.join(' | ')}`);
   console.log(`check_top_intro: ${failures.length ? 'FAIL' : 'PASS'}`);
   if (failures.length) { failures.forEach((failure) => console.error(`✗ ${failure}`)); process.exitCode = 1; }
-  else console.log(`  演出の取り外し・最初の画面（${checked}画面）・h1 1つ・横はみ出し0・featured 0本の模擬（主役=${fallback.newest}）・console を確認`);
+  else console.log(`  演出の取り外し・最初の画面（${checked}画面）・h1 1つ・横はみ出し0・主役の選び方の3通り（${leadResults.join('・')}）・console を確認`);
 } finally {
   if (ws) ws.close();
   if (browser) browser.kill('SIGTERM');

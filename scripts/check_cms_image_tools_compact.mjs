@@ -77,11 +77,39 @@ try{
   if(desktop.pair!=='2枚セット'||desktop.trio!=='3枚セット')errors.push('セットボタンの表示');
   if(Math.abs(desktop.cropTop-desktop.layoutTop)>4)errors.push('トリミング位置');
   if(Math.abs(desktop.applyTop-desktop.trioTop)>4||desktop.applyLeft<=desktop.trioRight)errors.push('適用ボタンの位置');
-  if(desktop.height>=150)errors.push(`パネル高さ ${desktop.height}px`);
+  if(desktop.height>=130)errors.push(`パネル高さ ${desktop.height}px`);
+
+  // 広い画面でもプレビュー併用時はパネルだけが狭くなる。
+  await cdp('Emulation.setDeviceMetricsOverride',{width:1440,height:1200,deviceScaleFactor:2,mobile:false});
+  const compact=await evaluate(`(async()=>{
+    await document.fonts.ready;
+    const panel=document.querySelector('#ar-image-layout-tools');
+    panel.style.width='600px';
+    panel.style.maxWidth='600px';
+    const rect=id=>document.getElementById('ar-image-'+id).getBoundingClientRect();
+    const zoom=rect('zoom'),pair=rect('pair'),trio=rect('trio'),apply=rect('layout-apply');
+    const row=[zoom,rect('x'),rect('y'),pair,trio,apply];
+    const bounds=panel.getBoundingClientRect();
+    const result={
+      width:bounds.width,height:bounds.height,
+      zoomTop:zoom.top,pairTop:pair.top,trioTop:trio.top,applyTop:apply.top,
+      trioRight:trio.right,applyLeft:apply.left,overflow:apply.right-bounds.right,
+      gapAbove:Math.min(...row.map(r=>r.top))-rect('crop').bottom,
+      gapBelow:rect('alt').top-Math.max(...row.map(r=>r.bottom))
+    };
+    panel.style.removeProperty('width');
+    panel.style.removeProperty('max-width');
+    return result;
+  })()`);
+  if(compact.width!==600)errors.push(`パネル幅 ${compact.width}px（600px想定）`);
+  if(Math.abs(compact.pairTop-compact.zoomTop)>6||Math.abs(compact.trioTop-compact.pairTop)>4)errors.push('600px: スライダーとセットボタンが別の行');
+  if(Math.abs(compact.applyTop-compact.trioTop)>4||compact.applyLeft<=compact.trioRight||compact.overflow>0)errors.push('600px: 適用ボタンの位置');
+  if(compact.gapAbove<0||compact.gapAbove>10)errors.push(`600px: 1〜2行目の間隔 ${compact.gapAbove}px`);
+  if(compact.gapBelow<0||compact.gapBelow>12)errors.push(`600px: 2行目〜説明文の間隔 ${compact.gapBelow}px`);
   await cdp('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:2,mobile:true}); await wait(300);
   const mobile=await evaluate("({scroll:document.documentElement.scrollWidth,client:document.documentElement.clientWidth})");
   if(mobile.scroll>mobile.client+1)errors.push(`モバイル横 overflow ${mobile.scroll}/${mobile.client}`);
-  if(errors.length)throw new Error(errors.join('、')+'; '+JSON.stringify({desktop,mobile}));
-  console.log(JSON.stringify({ok:true,desktop,mobile},null,2));
+  if(errors.length)throw new Error(errors.join('、')+'; '+JSON.stringify({desktop,compact,mobile}));
+  console.log(JSON.stringify({ok:true,desktop,compact,mobile},null,2));
 }catch(error){console.error('✗ '+(error.message||error));process.exitCode=1;}
 finally{try{ws?.close()}catch{}if(browser&&browser.exitCode===null){browser.kill('SIGTERM');await wait(300)}try{server?.close()}catch{}try{fs.rmSync(profile,{recursive:true,force:true,maxRetries:5,retryDelay:100})}catch{}}

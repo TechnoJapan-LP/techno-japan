@@ -2834,7 +2834,10 @@ function updateArticlePreview(html, force){
   // Quillが画像だけの段落を省略する場合があるため、画像を最も多く含むHTMLを採用。
   // 同数ならVisual側（現在の編集内容）を優先する。
   const countImages = value => (String(value).match(/<img\b/gi) || []).length;
-  const trimmed = String(candidates.sort((a, b) => countImages(b) - countImages(a))[0] || '').trim();
+  // HTML タブでは Quill は切り替え前の内容。挿入直後も編集中のソースを表示する。
+  const trimmed = wrap?.classList.contains('source-mode')
+    ? fallbackHtml.trim()
+    : String(candidates.sort((a, b) => countImages(b) - countImages(a))[0] || '').trim();
   if (!force && trimmed === _lastPreviewHtml) return;  // 強制更新時はレイアウトも再描画
   _lastPreviewHtml = trimmed;
   if (!trimmed || trimmed === '<p><br></p>') {
@@ -3042,7 +3045,7 @@ function previewRenderBody_(body){
 function writeArticleSimplePreview_(win, title, body){
   const safeBody = String(body || '').replace(/<script/gi, '&lt;script');
   win.document.open();
-      win.document.write(`<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title><link rel="stylesheet" href="/common.css?v=64"><link rel="stylesheet" href="/detail.css?v=113"><link rel="stylesheet" href="/article-fx.css?v=27"><style>/* フォールバックでは common.js を読まないためネイティブカーソルに戻す */*{cursor:auto !important}a,button,[role="button"],summary{cursor:pointer !important}</style></head><body><main class="article-detail"><div class="article-detail-inner"><div class="article-meta-top"><span class="cat-pill">ARTICLE PREVIEW</span></div><h1>${esc(title)}</h1><div class="article-body">${safeBody}</div></div></main><script src="/article-fx.js?v=20"><\/script></body></html>`);
+      win.document.write(`<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title><link rel="stylesheet" href="/common.css?v=65"><link rel="stylesheet" href="/detail.css?v=118"><link rel="stylesheet" href="/article-fx.css?v=28"><style>/* フォールバックでは common.js を読まないためネイティブカーソルに戻す */*{cursor:auto !important}a,button,[role="button"],summary{cursor:pointer !important}</style></head><body><main class="article-detail"><div class="article-detail-inner"><div class="article-meta-top"><span class="cat-pill">ARTICLE PREVIEW</span></div><h1>${esc(title)}</h1><div class="article-body">${safeBody}</div></div></main><script src="/article-fx.js?v=20"><\/script></body></html>`);
   win.document.close();
 }
 async function openArticleGeneratedPreview(){
@@ -3740,7 +3743,18 @@ function insertArticleShortcode(text, options = {}){
     if (!source) return;
     const start = source.selectionStart ?? source.value.length;
     const end = source.selectionEnd ?? start;
-    source.setRangeText(insertion, start, end, 'end');
+    if (options.embed) {
+      // 編集中の段落だけを分割する。HTML 全体を再シリアライズしない。
+      const paragraph = Array.from(source.value.matchAll(/<p(?:\s[^>]*)?>[\s\S]*?<\/p>/gi))
+        .find(m => m.index < start && end < m.index + m[0].length);
+      const from = paragraph?.index ?? start;
+      const to = paragraph ? from + paragraph[0].length : end;
+      const fragment = source.value.slice(from, start) + esc(value) + source.value.slice(end, to);
+      const block = globalThis.TJArticleShortcodes.replaceEmbedBlocks(fragment, raw => '<p>[[embed|' + raw + ']]</p>');
+      source.setRangeText(block, from, to, 'end');
+    } else {
+      source.setRangeText(insertion, start, end, 'end');
+    }
     source.dispatchEvent(new Event('input', { bubbles: true }));
     updateArticlePreview(source.value, true);
     return;
@@ -3836,6 +3850,7 @@ const ARTICLE_BODY_HELP = [
     { name: '開催カレンダー', how: '「📅 カレンダーを挿入」→ [[calendar]]（[[calendar|2026-12〜2027-02]] で月を絞れる）', note: 'その記事のイベントカードを月ごとに自動で一覧化。カードが0件だとエラー', action: 'insertArticleCalendar' },
     { name: 'アーティストカード', how: '「＠ ID」→ アーティストを検索 → 行の右の「▣ カード」→ [[artist-card:dj-nobu]]（|一言 を足せる）', note: '写真・名前・ジャンル・拠点・経歴の冒頭・SNS。中身はスプレッドシート ARTISTS から。一言を書くと経歴の代わりに出る', action: 'toggleEntityLinkMenu' },
     { name: 'プルクオート', how: '文を選択して「❝ プルクオート」→ [[pullquote|本文|出典]]', note: '本文の一文を中央・大きめ・上下赤線で見せる。出典は任意。自分の本文を抜き出すときに使う（他人の言葉は「引用」）', action: 'openArticlePullquoteForm' },
+    { name: '動画・音源', how: '「▶ 動画・音源」に URL か埋め込みコードを貼る → [[embed|URL]]', note: 'YouTube・SoundCloud・Mixcloud は公開ページの URL、Bandcamp は Share / Embed でコピーしたコードを使う。本文に直接書くときは1段落に1つ。', action: 'openArticleEmbedForm' },
     { name: '見出しの副題', how: '🎤 インタビュー → 見出しの副題 → [[sub|副題]]', note: 'H2 の直後に置く。見出しではないので目次に入らない。1つの H2 に1つまで', action: 'openSubheadForm' },
     { name: 'インタビュー発言', how: '🎤 インタビュー → 発言（選んだ段落を発言に）', note: 'インタビューの発言を、細い左線付きの軽い見た目で見せる。本数の制限なし。「引用」ボタン（blockquote）は使わない。挿入済みの行をクリックすると ✎ フォームで編集', action: 'openInterviewQuoteForm' },
     { name: 'インタビュー質問', how: '🎤 インタビュー → 質問', note: '先頭に赤い「Q」が付く。回答は直後の通常の段落か [[quote|…]] で書く。見出しではないので、目次や見出しの装飾には入らない。挿入済みの行をクリックすると ✎ フォームで編集', action: 'openInterviewQuestionForm' },
@@ -3863,7 +3878,7 @@ const ARTICLE_BODY_HELP = [
     { name: '見出し候補・翻訳', how: 'AI でタイトル案、各欄の翻訳、本文全体の英訳', note: '', action: null }
   ]},
   { title: '6. 英語版', items: [
-    { name: '英語本文・タイトル・要約', how: '「🌐 ENGLISH VERSION」に英語の本文・タイトル・要約を入れると /en/articles/... に英語ページが出る', note: 'ブロック（[[event]] [[artist-card]] [[pullquote]] [[sub]] [[quote]] [[q]] [[timeline]] [[profile]]）は英語本文でも同じ書き方で、見出し語（LINEUP / ARTIST PAGE 等）とアーティストの経歴が英語になる。英語本文が無い記事は、英語ページも日本語本文のまま。', action: null }
+    { name: '英語本文・タイトル・要約', how: '「🌐 ENGLISH VERSION」に英語の本文・タイトル・要約を入れると /en/articles/... に英語ページが出る', note: 'ブロック（[[event]] [[artist-card]] [[pullquote]] [[embed]] [[sub]] [[quote]] [[q]] [[timeline]] [[profile]]）は英語本文でも同じ書き方で、見出し語（LINEUP / ARTIST PAGE 等）とアーティストの経歴が英語になる。英語本文が無い記事は、英語ページも日本語本文のまま。', action: null }
   ]},
   { title: '7. 公開時に自動で起きること（本文から作られるもの）', items: [
     { name: '要約', how: 'EXCERPT が空なら本文の冒頭 160 字が検索結果用の説明文になる', note: '', action: null },
@@ -3873,7 +3888,6 @@ const ARTICLE_BODY_HELP = [
   ]},
   { title: '8. まだ無いもの', items: [
     { name: '表', how: '未実装。設計済み（[[table|…]]）。使う記事が出てから', note: '', action: null },
-    { name: '動画の埋め込み', how: 'ボタン無し。HTML タブで <iframe> を書けば YouTube は表示できる（CSP で許可済み）が、公式の手順ではない', note: '', action: null },
     { name: '脚注・目次', how: '無し', note: '', action: null }
   ]}
 ];
@@ -4031,6 +4045,95 @@ function openArticlePullquoteForm(){
     close();
   });
   overlay.querySelector('#ar-pullquote-text').focus();
+}
+
+function articleEmbedInput(value){
+  let url = value.trim();
+  if (!url) return { message: 'URL または埋め込みコードを貼ってください。' };
+  if (/<iframe\b/i.test(url)) {
+    // template 内の iframe は読み込まれない。src だけを取り出し、属性や子要素は捨てる。
+    const template = document.createElement('template');
+    template.innerHTML = url;
+    url = template.content.querySelector('iframe[src]')?.getAttribute('src')?.trim();
+    if (!url) return { message: '埋め込みコードに iframe の src がありません。' };
+  }
+  const api = globalThis.TJArticleShortcodes;
+  if (!api?.parseEmbedUrl) return { message: '埋め込み機能を読み込めません。画面を再読み込みしてください。' };
+  const player = api.parseEmbedUrl(url);
+  if (player) {
+    const labels = { video: '動画', vertical: '縦動画', audio: '音源', 'audio-list': 'プレイリスト', 'audio-mix': 'ミックス', 'audio-bandcamp': '音源' };
+    const normalized = player.provider === 'bandcamp' ? player.src : player.url;
+    return {
+      url: normalized.replace(/\[/g, '%5B').replace(/\]/g, '%5D'),
+      message: `${player.title}（${labels[player.kind]}）として埋め込みます`
+    };
+  }
+  let page;
+  try { page = new URL(url); } catch { return { message: 'https:// から始まる URL か埋め込みコードを貼ってください。' }; }
+  if (page.hostname === 'on.soundcloud.com') return { message: '短縮 URL は使えません。soundcloud.com/… の URL を貼ってください。' };
+  if (page.protocol !== 'https:') return { message: 'https:// から始まる URL を貼ってください。' };
+  if (page.hostname === 'bandcamp.com' && page.pathname.startsWith('/EmbeddedPlayer/')) {
+    return { message: 'Bandcamp の埋め込み URL が不正です。album または track の番号を含むコードをコピーし直してください。' };
+  }
+  if (/(^|\.)bandcamp\.com$/.test(page.hostname)) {
+    return { message: 'Bandcamp はページの URL では埋め込めません。Bandcamp の Share / Embed → Embed this album（or track）でコードをコピーして貼ってください。' };
+  }
+  return { message: 'この URL には対応していません。YouTube の動画・再生リスト、SoundCloud の曲・セット、Mixcloud の番組の URL を確認してください。' };
+}
+
+function openArticleEmbedForm(){
+  document.getElementById('ar-embed-dialog')?._close();
+  const sourceMode = document.getElementById('ar-editor-wrap')?.classList.contains('source-mode');
+  const range = sourceMode ? null : initArticleEditor()?.getSelection(true);
+  const overlay = document.createElement('div');
+  overlay.id = 'ar-embed-dialog';
+  overlay.className = 'dialog-overlay show';
+  overlay.style.zIndex = '2100';
+  overlay.innerHTML = `<div class="dialog-box ar-interview-dialog-box" role="dialog" aria-modal="true" aria-labelledby="ar-embed-heading">
+    <h3 id="ar-embed-heading">▶ 動画・音源</h3>
+    <div class="form-group">
+      <label for="ar-embed-url">URL（YouTube / SoundCloud / Mixcloud）、または Bandcamp の埋め込みコード</label>
+      <textarea id="ar-embed-url" rows="3" placeholder="https://…" aria-describedby="ar-embed-status" spellcheck="false"></textarea>
+    </div>
+    <p id="ar-embed-status" role="status"></p>
+    <div class="btn-row">
+      <button type="button" class="btn" id="ar-embed-cancel">キャンセル</button>
+      <button type="button" class="btn btn-accent" id="ar-embed-insert" disabled>本文に挿入</button>
+    </div>
+  </div>`;
+  document.body.appendChild(overlay);
+  const input = overlay.querySelector('#ar-embed-url');
+  const status = overlay.querySelector('#ar-embed-status');
+  const insert = overlay.querySelector('#ar-embed-insert');
+  const validate = () => {
+    const result = articleEmbedInput(input.value);
+    status.textContent = result.message;
+    status.dataset.valid = input.value.trim() ? String(!!result.url) : '';
+    insert.disabled = !result.url;
+    return result.url;
+  };
+  const close = () => {
+    overlay.remove();
+    document.removeEventListener('keydown', onEsc, true);
+  };
+  const onEsc = event => {
+    if (event.key !== 'Escape') return;
+    event.stopImmediatePropagation();
+    close();
+  };
+  overlay._close = close;
+  overlay.querySelector('#ar-embed-cancel').addEventListener('click', close);
+  overlay.addEventListener('click', event => { if (event.target === overlay) close(); });
+  document.addEventListener('keydown', onEsc, true);
+  input.addEventListener('input', validate);
+  insert.addEventListener('click', () => {
+    const url = validate();
+    if (!url) return;
+    insertArticleShortcode('[[embed|' + url + ']]', { range, embed: true });
+    close();
+  });
+  validate();
+  input.focus();
 }
 
 function normalizeShortcodeValue(value){

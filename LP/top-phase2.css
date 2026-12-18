@@ -57,9 +57,11 @@ html.tj-home-js #main-content > #top-ssr-links{display:none!important}
 .top2-chips .chip{font:500 13px var(--font-body);letter-spacing:.04em;text-transform:none}
 .top2-next{margin:-8px 0 20px!important;font-size:15px;line-height:1.7;color:var(--text)}
 
-.top2-festival-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--text-a14);border-bottom:1px solid var(--text-a14)}
-.top2-festival-card{display:block;padding:20px;border-left:1px solid var(--text-a12)}
-.top2-festival-card:nth-child(3n+1){border-left:0;padding-left:0}
+/* 3列の中身の幅をそろえる（2026-12 ユニット4）。前は左の列だけ padding-left:0 で、左のカードの写真が約20px広く、
+   写真の高さの差で日付の行が列ごとに約14pxずれていた。列の間は gap で取り、縦の線は ::before で間の真ん中に引く。 */
+.top2-festival-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:40px;border-top:1px solid var(--text-a14);border-bottom:1px solid var(--text-a14)}
+.top2-festival-card{display:block;position:relative;padding:20px 0}
+.top2-festival-card:not(:nth-child(3n+1))::before{content:"";position:absolute;top:0;bottom:0;left:-20px;border-left:1px solid var(--text-a12)}
 .top2-festival-card .top2-image{aspect-ratio:3/2}
 .top2-festival-meta{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:14px}
 .top2-date{font:34px/1 var(--font-display);white-space:nowrap;color:var(--text)}
@@ -129,6 +131,7 @@ html.tj-home-js #main-content > #top-ssr-links{display:none!important}
   .top2-head h2{font-size:22px}
   .top2-festival-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px;border-bottom:0}
   .top2-festival-card,.top2-festival-card:nth-child(3n+1){padding:0;border-left:0}
+  .top2-festival-card::before{display:none!important}
   .top2-date{font-size:26px}
   .top2-festival-card h3{font-size:15px}
   .top2-cats{grid-template-columns:1fr;gap:8px;margin-bottom:32px}

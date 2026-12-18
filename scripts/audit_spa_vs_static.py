@@ -146,8 +146,11 @@ def strip_scripts(html):
 
 
 def heading_chunk(html, label):
-    """<h2>…label… から次の <h2 までを返す。見出しが無ければ空。"""
-    m = re.search(r'<h2[^>]*>\s*' + re.escape(label), html)
+    """<h2>…label… から次の <h2 までを返す。見出しが無ければ空。
+    2026-12 読みやすさ改修で仕様変更。前は <h2> の直後の文字だけを見ていた。日本語ページの区画の見出しは
+    <h2><span class="sec-ja">出演</span> <span class="sec-en">LINEUP</span></h2> の形になったので、
+    頭の <span class="sec-ja"> を1つ読み飛ばす。数える物と基準の数は変えていない。"""
+    m = re.search(r'<h2[^>]*>\s*(?:<span class="sec-ja">)?' + re.escape(label), html)
     if not m:
         return ""
     nxt = re.search(r'<h2\b', html[m.end():])
@@ -183,10 +186,10 @@ def festival_features(spa, static):
     """SPA 側と静的側それぞれから同じ意味の特徴量を取る。マークアップは
     別実装なので、側ごとに別のセレクタを使う（同じ数字の意味は揃える）。"""
     # 2026-10-27 の v2 で見出しが変わり、0件と誤集計していた（2026-11-19 修正）。
-    st_lineup = heading_chunk(static, "Lineup") or heading_chunk(static, "LINE UP")
+    st_lineup = heading_chunk(static, "Lineup") or heading_chunk(static, "LINE UP") or heading_chunk(static, "出演")
     # V2 は単一開催回を冗長な表にせず、ヒーローの <time> で表示する。
     # 複数開催回は従来どおりタイムライン表の行を数える。
-    st_ed = heading_chunk(static, "Editions") or heading_chunk(static, "開催ヒストリー")
+    st_ed = heading_chunk(static, "Editions") or heading_chunk(static, "開催の記録") or heading_chunk(static, "開催ヒストリー")
     return {
         "lineup": (count_class(spa, "detail-lineup-item"), count_class(st_lineup, "lineup-item")),
         "editions": (
@@ -219,13 +222,14 @@ def festival_features(spa, static):
         # ここを0固定にして「SPAには回遊が無い」と誤判定していたため、描画DOMを実測する。
         "related": (count_class(spa, "related-card"),
                     count_class(heading_chunk(static, "More festivals"), "related-card")
+                    or count_class(heading_chunk(static, "ほかのフェス"), "related-card")
                     or count_class(heading_chunk_contains(static, "他のフェス"), "lineup-item")
                     or count_class(heading_chunk(static, "RELATED FESTIVALS"), "related-card")),
     }
 
 
 def artist_features(spa, static):
-    st_appearances = heading_chunk(static, "Appearances") or heading_chunk(static, "出演フェス")
+    st_appearances = heading_chunk(static, "Appearances") or heading_chunk(static, "出演の記録") or heading_chunk(static, "出演フェス")
     return {
         "appearances": (len(re.findall(r'href="festivals\.html#festival/', spa)),
                         len(re.findall(r'href="/?festivals/[^"]+\.html"',
@@ -241,7 +245,7 @@ def artist_features(spa, static):
 
 
 def venue_features(spa, static):
-    st_nearby = heading_chunk(static, "Nearby") or heading_chunk_contains(static, "他のヴェニュー")
+    st_nearby = heading_chunk(static, "Nearby") or heading_chunk(static, "近くの会場") or heading_chunk_contains(static, "他のヴェニュー")
     return {
         "instagram": (spa.count("instagram.com"), static.count("instagram.com")),
         "desc": (1 if re.search(r'class="[^"]*venue-detail-bio[^"]*"[^>]*>\s*\S', spa) else 0,
@@ -268,17 +272,22 @@ SECTIONS = {
                      dir="festivals", key="FESTIVALS", feat=festival_features,
                      required_headings=[("Lineup", False, "lineup"),
                                         ("LINE UP", False, "lineup"),
+                                        ("出演", False, "lineup"),
                                         ("Editions", False, "editions"),
+                                        ("開催の記録", False, "editions"),
                                         ("開催ヒストリー", False, "editions"),
                                         ("More festivals", False, "related"),
+                                        ("ほかのフェス", False, "related"),
                                         ("RELATED FESTIVALS", False, "related")]),
     "artist":   dict(hub="artists.html", hash="artist/", container="artist-detail",
                      dir="artists", key="ARTISTS", feat=artist_features,
                      required_headings=[("Appearances", False, "appearances"),
+                                        ("出演の記録", False, "appearances"),
                                         ("出演フェス", False, "appearances")]),
     "venue":    dict(hub="venues.html", hash="venue/", container="venue-detail",
                      dir="venues", key="VENUES", feat=venue_features,
                      required_headings=[("Nearby", False, "related"),
+                                        ("近くの会場", False, "related"),
                                         ("他のヴェニュー", True, "related")]),
     "article":  dict(hub="news.html", hash="article/", container="article-detail",
                      dir="articles", key="ARTICLES", feat=article_features),

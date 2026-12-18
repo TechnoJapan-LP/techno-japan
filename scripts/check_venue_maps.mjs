@@ -63,7 +63,10 @@ window.addEventListener('load', async () => {
         };
       }).filter((label) => label.inLowerHalf);
     }
-    const city = document.querySelector('#venues-city-chips button[data-value]:not([data-value="ALL"])');
+    // 2026-12 読みやすさ改修 ユニット4で仕様変更。前は都市のボタン（#venues-city-chips button）を押していた。
+    // いまは地域の段（<a href="?region=…">）が先に来るので、地域を1つ押して絞る。
+    const city = document.querySelector('#venues-region-chips a[data-value]:not([data-value="ALL"])');
+    if (!city) throw new Error('地域のボタン（#venues-region-chips a）が無い');
     city?.click();
     const filtered = await wait(() => document.getElementById('venue-map')?.querySelectorAll('.club-pin, .bar-pin').length || 0, count => count > 0);
     out.filteredPins = filtered;

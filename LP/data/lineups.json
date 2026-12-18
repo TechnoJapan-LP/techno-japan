@@ -1,6 +1,6 @@
 {
-  "_generatedAt": "2026-12-16T13:41:15.226Z",
-  "count": 5247,
+  "_generatedAt": "2026-12-17T21:54:39.415Z",
+  "count": 5295,
   "items": [
     {
       "EDITION_ID": "waifu-2026",
@@ -8030,7 +8030,11 @@
       "EDITION_ID": "mutek-2026",
       "ACT_LABEL": "Dimension Plus",
       "SET_TYPE": "dj",
-      "SORT": "1"
+      "DAY": "2026-11-22",
+      "START": "18:00",
+      "END": "18:35",
+      "SORT": "1",
+      "PROGRAM_ID": "mutek-2026-play3"
     },
     {
       "EDITION_ID": "mutek-2026",
@@ -8049,19 +8053,61 @@
         "x"
       ],
       "SET_TYPE": "dj",
-      "SORT": "2"
+      "DAY": "2026-11-22",
+      "START": "19:00",
+      "END": "19:50",
+      "SORT": "2",
+      "PROGRAM_ID": "mutek-2026-av3"
     },
     {
       "EDITION_ID": "mutek-2026",
       "ACT_LABEL": "Film Scores for No One - a Patrick Watson project",
       "SET_TYPE": "dj",
-      "SORT": "3"
+      "DAY": "2026-11-22",
+      "START": "20:20",
+      "END": "21:50",
+      "SORT": "3",
+      "PROGRAM_ID": "mutek-2026-av3"
+    },
+    {
+      "EDITION_ID": "mutek-2026",
+      "ACT_LABEL": "Azikazin Magic World",
+      "SET_TYPE": "live",
+      "DAY": "2026-11-22",
+      "START": "20:00",
+      "END": "20:40",
+      "SORT": "17",
+      "PROGRAM_ID": "mutek-2026-play3"
+    },
+    {
+      "EDITION_ID": "mutek-2026",
+      "ACT_LABEL": "Eq (E.O.U + vq)",
+      "SET_TYPE": "live",
+      "DAY": "2026-11-22",
+      "START": "21:00",
+      "END": "21:45",
+      "SORT": "18",
+      "PROGRAM_ID": "mutek-2026-play3"
+    },
+    {
+      "EDITION_ID": "mutek-2026",
+      "ACT_LABEL": "Richie Hawtin & Ali Demirel",
+      "SET_TYPE": "live",
+      "DAY": "2026-11-23",
+      "START": "18:00",
+      "END": "19:15",
+      "SORT": "19",
+      "PROGRAM_ID": "mutek-2026-plastikman"
     },
     {
       "EDITION_ID": "mutek-2026",
       "ACT_LABEL": "Grand River",
       "SET_TYPE": "dj",
-      "SORT": "4"
+      "DAY": "2026-11-20",
+      "START": "19:00",
+      "END": "19:50",
+      "SORT": "4",
+      "PROGRAM_ID": "mutek-2026-play1"
     },
     {
       "EDITION_ID": "grow-the-culture-open-air-2025",
@@ -8949,74 +8995,122 @@
       "EDITION_ID": "mutek-2026",
       "ACT_LABEL": "Hania Rani presents Chilling Bambino",
       "SET_TYPE": "dj",
-      "SORT": "5"
+      "DAY": "2026-11-21",
+      "START": "19:50",
+      "END": "21:00",
+      "SORT": "5",
+      "PROGRAM_ID": "mutek-2026-av2"
     },
     {
       "EDITION_ID": "mutek-2026",
       "ACT_LABEL": "Johanna Elina Sulkunen & Tapani Toivanen",
       "SET_TYPE": "dj",
-      "SORT": "6"
+      "DAY": "2026-11-21",
+      "START": "19:00",
+      "END": "19:50",
+      "SORT": "6",
+      "PROGRAM_ID": "mutek-2026-play2"
     },
     {
       "EDITION_ID": "mutek-2026",
       "ACT_LABEL": "Masayuki Azegami & Seiichi Sega",
       "SET_TYPE": "dj",
-      "SORT": "7"
+      "DAY": "2026-11-20",
+      "START": "21:00",
+      "END": "21:30",
+      "SORT": "7",
+      "PROGRAM_ID": "mutek-2026-play1"
     },
     {
       "EDITION_ID": "mutek-2026",
       "ARTIST_ID": "max-cooper",
       "ACT_LABEL": "Max Cooper",
       "SET_TYPE": "dj",
-      "SORT": "8"
+      "DAY": "2026-11-20",
+      "START": "20:00",
+      "END": "22:00",
+      "SORT": "8",
+      "PROGRAM_ID": "mutek-2026-av1"
     },
     {
       "EDITION_ID": "mutek-2026",
       "ACT_LABEL": "mouse on the keys",
       "SET_TYPE": "dj",
-      "SORT": "9"
+      "DAY": "2026-11-21",
+      "START": "18:30",
+      "END": "19:20",
+      "SORT": "9",
+      "PROGRAM_ID": "mutek-2026-av2"
     },
     {
       "EDITION_ID": "mutek-2026",
       "ACT_LABEL": "NEUROSCAN (Canblaster & Neurotypique)",
       "SET_TYPE": "dj",
-      "SORT": "10"
+      "DAY": "2026-11-21",
+      "START": "21:10",
+      "END": "22:10",
+      "SORT": "10",
+      "PROGRAM_ID": "mutek-2026-play2"
     },
     {
       "EDITION_ID": "mutek-2026",
       "ACT_LABEL": "Nicolás Melmann",
       "SET_TYPE": "dj",
-      "SORT": "11"
+      "DAY": "2026-11-21",
+      "START": "18:00",
+      "END": "18:40",
+      "SORT": "11",
+      "PROGRAM_ID": "mutek-2026-play2"
     },
     {
       "EDITION_ID": "mutek-2026",
       "ACT_LABEL": "Riccardo Giovinetto",
       "SET_TYPE": "dj",
-      "SORT": "12"
+      "DAY": "2026-11-21",
+      "START": "20:10",
+      "END": "20:50",
+      "SORT": "12",
+      "PROGRAM_ID": "mutek-2026-play2"
     },
     {
       "EDITION_ID": "mutek-2026",
       "ACT_LABEL": "Robert Lippok & Lucas Gutierrez",
       "SET_TYPE": "dj",
-      "SORT": "13"
+      "DAY": "2026-11-20",
+      "START": "21:50",
+      "END": "22:40",
+      "SORT": "13",
+      "PROGRAM_ID": "mutek-2026-play1"
     },
     {
       "EDITION_ID": "mutek-2026",
       "ACT_LABEL": "Ryoichi Kurokawa",
       "SET_TYPE": "dj",
-      "SORT": "14"
+      "DAY": "2026-11-21",
+      "START": "21:30",
+      "END": "22:10",
+      "SORT": "14",
+      "PROGRAM_ID": "mutek-2026-av2"
     },
     {
       "EDITION_ID": "mutek-2026",
       "ACT_LABEL": "Seulement",
       "SET_TYPE": "dj",
-      "SORT": "15"
+      "DAY": "2026-11-20",
+      "START": "20:15",
+      "END": "20:45",
+      "SORT": "15",
+      "PROGRAM_ID": "mutek-2026-play1"
     },
     {
       "EDITION_ID": "mutek-2026",
       "ACT_LABEL": "tamanaramen",
       "SET_TYPE": "dj",
-      "SORT": "16"
+      "DAY": "2026-11-22",
+      "START": "19:00",
+      "END": "19:45",
+      "SORT": "16",
+      "PROGRAM_ID": "mutek-2026-play3"
     },
     {
       "EDITION_ID": "resonance-2026",
@@ -33419,6 +33513,374 @@
       "ACT_LABEL": "Wada Yosuke",
       "SET_TYPE": "dj",
       "SORT": "17"
+    },
+    {
+      "EDITION_ID": "kyotophonie-2027",
+      "ACT_LABEL": "Electronicos Fantasticos!",
+      "SET_TYPE": "live",
+      "DAY": "2027-04-17",
+      "SORT": "1",
+      "PROGRAM_ID": "kyotophonie-2027-bon-odori"
+    },
+    {
+      "EDITION_ID": "kyotophonie-2027",
+      "ACT_LABEL": "Pedro Winter",
+      "SET_TYPE": "dj",
+      "DAY": "2027-04-17",
+      "SORT": "2",
+      "PROGRAM_ID": "kyotophonie-2027-kick-off"
+    },
+    {
+      "EDITION_ID": "kyotophonie-2027",
+      "ACT_LABEL": "Thomas Bangalter",
+      "SET_TYPE": "dj",
+      "DAY": "2027-04-17",
+      "SORT": "3",
+      "PROGRAM_ID": "kyotophonie-2027-yo-in-8"
+    },
+    {
+      "EDITION_ID": "kyotophonie-2027",
+      "ACT_LABEL": "Thomas Bangalter",
+      "SET_TYPE": "live",
+      "DAY": "2027-04-18",
+      "SORT": "4",
+      "PROGRAM_ID": "kyotophonie-2027-present-breath"
+    },
+    {
+      "EDITION_ID": "kyotophonie-2027",
+      "ACT_LABEL": "U-zhaan",
+      "SET_TYPE": "live",
+      "DAY": "2027-04-18",
+      "SORT": "5",
+      "PROGRAM_ID": "kyotophonie-2027-present-breath"
+    },
+    {
+      "EDITION_ID": "kyotophonie-2027",
+      "ACT_LABEL": "Jocelyn Mienniel",
+      "SET_TYPE": "live",
+      "DAY": "2027-04-18",
+      "SORT": "6",
+      "PROGRAM_ID": "kyotophonie-2027-present-breath"
+    },
+    {
+      "EDITION_ID": "kyotophonie-2027",
+      "ACT_LABEL": "Akiko Nakayama",
+      "SET_TYPE": "live",
+      "DAY": "2027-04-18",
+      "SORT": "7",
+      "PROGRAM_ID": "kyotophonie-2027-present-breath"
+    },
+    {
+      "EDITION_ID": "kyotophonie-2027",
+      "ACT_LABEL": "Ken Furudate",
+      "SET_TYPE": "live",
+      "DAY": "2027-04-18",
+      "SORT": "8",
+      "PROGRAM_ID": "kyotophonie-2027-present-breath"
+    },
+    {
+      "EDITION_ID": "kyotophonie-2027",
+      "ACT_LABEL": "Thomas Bangalter",
+      "SET_TYPE": "dj",
+      "DAY": "2027-04-17",
+      "SORT": "9",
+      "PROGRAM_ID": "kyotophonie-2027-yo-haku-19"
+    },
+    {
+      "EDITION_ID": "kyotophonie-2027",
+      "ACT_LABEL": "Koki Nakano",
+      "SET_TYPE": "live",
+      "DAY": "2027-04-29",
+      "SORT": "10",
+      "PROGRAM_ID": "kyotophonie-2027-out-of-hands"
+    },
+    {
+      "EDITION_ID": "kyotophonie-2027",
+      "ACT_LABEL": "Minoshiro Yoshida",
+      "SET_TYPE": "live",
+      "DAY": "2027-04-29",
+      "SORT": "11",
+      "PROGRAM_ID": "kyotophonie-2027-out-of-hands"
+    },
+    {
+      "EDITION_ID": "kyotophonie-2027",
+      "ACT_LABEL": "Yannick Paget",
+      "SET_TYPE": "live",
+      "DAY": "2027-05-01",
+      "SORT": "12",
+      "PROGRAM_ID": "kyotophonie-2027-mythologies"
+    },
+    {
+      "EDITION_ID": "kyotophonie-2027",
+      "ACT_LABEL": "N'SO KYOTO",
+      "SET_TYPE": "live",
+      "DAY": "2027-05-01",
+      "SORT": "13",
+      "PROGRAM_ID": "kyotophonie-2027-mythologies"
+    },
+    {
+      "EDITION_ID": "kyotophonie-2027",
+      "ACT_LABEL": "Mayuko Ishigami",
+      "SET_TYPE": "live",
+      "DAY": "2027-05-01",
+      "SORT": "14",
+      "PROGRAM_ID": "kyotophonie-2027-mythologies"
+    },
+    {
+      "EDITION_ID": "wonderfruit-kyoto-2026",
+      "ACT_LABEL": "Tokiko Ihara",
+      "SET_TYPE": "live",
+      "DAY": "2026-10-22",
+      "SORT": "1",
+      "PROGRAM_ID": "wonderfruit-kyoto-2026-opening"
+    },
+    {
+      "EDITION_ID": "wonderfruit-kyoto-2026",
+      "ACT_LABEL": "Midori Takada",
+      "SET_TYPE": "live",
+      "DAY": "2026-10-22",
+      "SORT": "2",
+      "PROGRAM_ID": "wonderfruit-kyoto-2026-opening"
+    },
+    {
+      "EDITION_ID": "wonderfruit-kyoto-2026",
+      "ACT_LABEL": "Khontan",
+      "SET_TYPE": "live",
+      "DAY": "2026-10-22",
+      "SORT": "3",
+      "PROGRAM_ID": "wonderfruit-kyoto-2026-opening"
+    },
+    {
+      "EDITION_ID": "wonderfruit-kyoto-2026",
+      "ARTIST_ID": "daito-manabe",
+      "ACT_LABEL": "Daito Manabe",
+      "SET_TYPE": "live",
+      "DAY": "2026-10-22",
+      "SORT": "4",
+      "PROGRAM_ID": "wonderfruit-kyoto-2026-opening"
+    },
+    {
+      "EDITION_ID": "wonderfruit-kyoto-2026",
+      "ACT_LABEL": "Makoto Kubota",
+      "SET_TYPE": "live",
+      "DAY": "2026-10-22",
+      "SORT": "5",
+      "PROGRAM_ID": "wonderfruit-kyoto-2026-opening"
+    },
+    {
+      "EDITION_ID": "wonderfruit-kyoto-2026",
+      "ACT_LABEL": "Fukutaro Nakayama",
+      "SET_TYPE": "dj",
+      "SORT": "6",
+      "PROGRAM_ID": "wonderfruit-kyoto-2026-ryosokuin"
+    },
+    {
+      "EDITION_ID": "wonderfruit-kyoto-2026",
+      "ACT_LABEL": "Tosei Shinabe",
+      "SET_TYPE": "dj",
+      "SORT": "7",
+      "PROGRAM_ID": "wonderfruit-kyoto-2026-craft"
+    },
+    {
+      "EDITION_ID": "wonderfruit-kyoto-2026",
+      "ACT_LABEL": "Takuji Takahashi",
+      "SET_TYPE": "dj",
+      "SORT": "8",
+      "PROGRAM_ID": "wonderfruit-kyoto-2026-kinobu"
+    },
+    {
+      "EDITION_ID": "wonderfruit-kyoto-2026",
+      "ACT_LABEL": "Pinaree Sanpitak",
+      "SET_TYPE": "dj",
+      "SORT": "9",
+      "PROGRAM_ID": "wonderfruit-kyoto-2026-kinobu"
+    },
+    {
+      "EDITION_ID": "wonderfruit-kyoto-2026",
+      "ACT_LABEL": "Hitoshi Miyashita",
+      "SET_TYPE": "live",
+      "DAY": "2026-10-24",
+      "SORT": "10",
+      "PROGRAM_ID": "wonderfruit-kyoto-2026-rice-fields"
+    },
+    {
+      "EDITION_ID": "wonderfruit-kyoto-2026",
+      "ACT_LABEL": "GOCOO",
+      "SET_TYPE": "live",
+      "DAY": "2026-10-24",
+      "SORT": "11",
+      "PROGRAM_ID": "wonderfruit-kyoto-2026-rice-fields"
+    },
+    {
+      "EDITION_ID": "wonderfruit-kyoto-2026",
+      "ACT_LABEL": "niwa no koe by Hiroki Okano × MSCTY_Studio",
+      "SET_TYPE": "live",
+      "DAY": "2026-10-24",
+      "SORT": "12",
+      "PROGRAM_ID": "wonderfruit-kyoto-2026-rice-fields"
+    },
+    {
+      "EDITION_ID": "wonderfruit-kyoto-2026",
+      "ACT_LABEL": "KUROBYOSHI",
+      "SET_TYPE": "live",
+      "DAY": "2026-10-24",
+      "SORT": "13",
+      "PROGRAM_ID": "wonderfruit-kyoto-2026-rice-fields"
+    },
+    {
+      "EDITION_ID": "wonderfruit-kyoto-2026",
+      "ACT_LABEL": "Anna Sato × Toshiyuki Sasaki",
+      "SET_TYPE": "live",
+      "DAY": "2026-10-24",
+      "SORT": "14",
+      "PROGRAM_ID": "wonderfruit-kyoto-2026-rice-fields"
+    },
+    {
+      "EDITION_ID": "wonderfruit-kyoto-2026",
+      "ACT_LABEL": "Iwao Furusawa",
+      "SET_TYPE": "live",
+      "DAY": "2026-10-24",
+      "SORT": "15",
+      "PROGRAM_ID": "wonderfruit-kyoto-2026-rice-fields"
+    },
+    {
+      "EDITION_ID": "wonderfruit-kyoto-2026",
+      "ACT_LABEL": "Maft Sai & The Isan Clan",
+      "SET_TYPE": "live",
+      "DAY": "2026-10-24",
+      "SORT": "16",
+      "PROGRAM_ID": "wonderfruit-kyoto-2026-rice-fields"
+    },
+    {
+      "EDITION_ID": "wonderfruit-kyoto-2026",
+      "ACT_LABEL": "DJ MOOKY",
+      "SET_TYPE": "dj",
+      "DAY": "2026-10-24",
+      "SORT": "17",
+      "PROGRAM_ID": "wonderfruit-kyoto-2026-rice-fields"
+    },
+    {
+      "EDITION_ID": "wonderfruit-kyoto-2026",
+      "ACT_LABEL": "akira∞ikeda",
+      "SET_TYPE": "live",
+      "DAY": "2026-10-24",
+      "SORT": "18",
+      "PROGRAM_ID": "wonderfruit-kyoto-2026-garden"
+    },
+    {
+      "EDITION_ID": "wonderfruit-kyoto-2026",
+      "ACT_LABEL": "Keigo Tanaka",
+      "SET_TYPE": "live",
+      "DAY": "2026-10-24",
+      "SORT": "19",
+      "PROGRAM_ID": "wonderfruit-kyoto-2026-garden"
+    },
+    {
+      "EDITION_ID": "wonderfruit-kyoto-2026",
+      "ACT_LABEL": "Hatis Noit",
+      "SET_TYPE": "live",
+      "DAY": "2026-10-24",
+      "SORT": "20",
+      "PROGRAM_ID": "wonderfruit-kyoto-2026-garden"
+    },
+    {
+      "EDITION_ID": "wonderfruit-kyoto-2026",
+      "ACT_LABEL": "Zen Samurai",
+      "SET_TYPE": "dj",
+      "DAY": "2026-10-24",
+      "SORT": "21",
+      "PROGRAM_ID": "wonderfruit-kyoto-2026-returning"
+    },
+    {
+      "EDITION_ID": "wonderfruit-kyoto-2026",
+      "ACT_LABEL": "Rola",
+      "SET_TYPE": "dj",
+      "DAY": "2026-10-24",
+      "SORT": "22",
+      "PROGRAM_ID": "wonderfruit-kyoto-2026-returning"
+    },
+    {
+      "EDITION_ID": "wonderfruit-kyoto-2026",
+      "ACT_LABEL": "Yoshi Nehan",
+      "SET_TYPE": "dj",
+      "DAY": "2026-10-24",
+      "SORT": "23",
+      "PROGRAM_ID": "wonderfruit-kyoto-2026-returning"
+    },
+    {
+      "EDITION_ID": "wonderfruit-kyoto-2026",
+      "ACT_LABEL": "Daito Manabe & Nosaj Thing",
+      "ACT_PARTS": [
+        {
+          "name": "Daito Manabe",
+          "id": "daito-manabe"
+        },
+        {
+          "name": "Nosaj Thing",
+          "id": ""
+        }
+      ],
+      "ACT_JOINS": [
+        "&"
+      ],
+      "SET_TYPE": "live",
+      "DAY": "2026-10-24",
+      "SORT": "24",
+      "PROGRAM_ID": "wonderfruit-kyoto-2026-garage"
+    },
+    {
+      "EDITION_ID": "wonderfruit-kyoto-2026",
+      "ACT_LABEL": "Nick Dwyer",
+      "SET_TYPE": "dj",
+      "DAY": "2026-10-24",
+      "SORT": "25",
+      "PROGRAM_ID": "wonderfruit-kyoto-2026-screening"
+    },
+    {
+      "EDITION_ID": "wonderfruit-kyoto-2026",
+      "ACT_LABEL": "Shihoko Fukumoto",
+      "SET_TYPE": "dj",
+      "SORT": "26",
+      "PROGRAM_ID": "wonderfruit-kyoto-2026-acg-villa"
+    },
+    {
+      "EDITION_ID": "wonderfruit-kyoto-2026",
+      "ACT_LABEL": "Shiro Matsui",
+      "SET_TYPE": "dj",
+      "SORT": "27",
+      "PROGRAM_ID": "wonderfruit-kyoto-2026-acg-villa"
+    },
+    {
+      "EDITION_ID": "wonderfruit-kyoto-2026",
+      "ACT_LABEL": "Hiroki Okano",
+      "SET_TYPE": "live",
+      "DAY": "2026-10-25",
+      "SORT": "28",
+      "PROGRAM_ID": "wonderfruit-kyoto-2026-kurama"
+    },
+    {
+      "EDITION_ID": "wonderfruit-kyoto-2026",
+      "ACT_LABEL": "Shounosuke Okura",
+      "SET_TYPE": "live",
+      "DAY": "2026-10-25",
+      "SORT": "29",
+      "PROGRAM_ID": "wonderfruit-kyoto-2026-kurama"
+    },
+    {
+      "EDITION_ID": "wonderfruit-kyoto-2026",
+      "ACT_LABEL": "Sho Miztani",
+      "SET_TYPE": "live",
+      "DAY": "2026-10-25",
+      "SORT": "30",
+      "PROGRAM_ID": "wonderfruit-kyoto-2026-kurama"
+    },
+    {
+      "EDITION_ID": "wonderfruit-kyoto-2026",
+      "ACT_LABEL": "miwafuku",
+      "SET_TYPE": "live",
+      "DAY": "2026-10-25",
+      "SORT": "31",
+      "PROGRAM_ID": "wonderfruit-kyoto-2026-kurama"
     }
   ]
 }

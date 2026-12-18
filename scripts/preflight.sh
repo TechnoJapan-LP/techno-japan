@@ -38,33 +38,21 @@
 set -uo pipefail
 cd "$(dirname "$0")/.."
 
-CHECK_TIMEOUT="${PREFLIGHT_CHECK_TIMEOUT:-240}"
-LOCK_ROOT="${TMPDIR:-/tmp}/techno-japan-preflight.lock"
-LOCK_PID="${LOCK_ROOT}/pid"
-if ! mkdir "$LOCK_ROOT" 2>/dev/null; then
-  old_pid="$(cat "$LOCK_PID" 2>/dev/null || true)"
-  if [ -n "$old_pid" ] && kill -0 "$old_pid" 2>/dev/null; then
-    echo "preflight is already running (PID $old_pid); exiting." >&2
-    exit 2
-  fi
-  rm -f "$LOCK_PID"
-  rmdir "$LOCK_ROOT" 2>/dev/null || { echo "preflight lock is busy; exiting." >&2; exit 2; }
-  mkdir "$LOCK_ROOT" 2>/dev/null || { echo "preflight lock is busy; exiting." >&2; exit 2; }
-fi
-echo "$$" > "$LOCK_PID"
+source scripts/lib/preflight-lock.sh || exit 1
+trap preflight_lock_release EXIT
+trap 'exit 130' INT
+trap 'exit 143' TERM
+preflight_lock_acquire || exit 1
 
+CHECK_TIMEOUT="${PREFLIGHT_CHECK_TIMEOUT:-240}"
 source scripts/lib/preflight_runner.sh
 
 cleanup() {
   kill_headless_children
   bash scripts/clean_headless_profiles.sh || true
-  if [ "$(cat "$LOCK_PID" 2>/dev/null || true)" = "$$" ]; then
-    rm -f "$LOCK_PID"
-    rmdir "$LOCK_ROOT" 2>/dev/null || true
-  fi
+  preflight_lock_release
 }
 trap cleanup EXIT
-trap 'exit 130' INT
 
 FAST=0
 [ "${1:-}" = "--fast" ] && FAST=1
@@ -114,6 +102,7 @@ run "ヘッダー・フッターのロゴ"      node scripts/check_header_logo.m
 run "共通ヘッダー・メニュー・フッター" python3 scripts/check_shared_chrome.py
 run "Google 優先ソース導線"           node scripts/check_preferred_source.mjs
 run "ハブのSEO・計測ヘッダー"          python3 scripts/check_hub_head.py
+run "分け方の表と絞り込みの URL"        node scripts/check_taxonomy_mirror.mjs   # 2026-12 ユニット4: magazine.js と台本の表が同じ・sitemap に ? 無し
 run "SNS シェア画像"                    node scripts/check_og_image.mjs
 run "大きい画像の配信"                  node scripts/check_image_delivery.mjs
 run "画像の軽量版"                      python3 scripts/check_image_derivatives.py
@@ -127,6 +116,7 @@ run "EDITIONS欠落フェスの公開補完"        node scripts/check_fetch_dat
 run "次回開催の提案と反映（模擬GAS）"       node scripts/test_edition_proposals.mjs
 run "開催回フライヤー選択"                  node scripts/test_pick_flyer.mjs
 run "preflight runner 自己テスト"             bash scripts/test_preflight_runner.sh
+run "preflight の同時実行ロック" bash scripts/check_preflight_lock.sh
 
 echo
 echo "▸ キャッシュと配信"
@@ -203,6 +193,7 @@ echo "▸ 実際に描画して見るもの"
 if [ "$FAST" = "1" ]; then
   skip "ハブページが JS 込みで描ける"
   skip "CMS フォームの重なり"
+  skip "CMS動画・音源の埋め込み"
   skip "地図が全国の会場を出す"
   skip "会場一覧の地図が全都市を出す"
   skip "モバイルの言語切替"
@@ -217,6 +208,7 @@ else
   run "CMS 集中モード"                  node scripts/check_cms_focus_mode.mjs
   run "CMS 記事画像レイアウト"           node scripts/check_cms_image_layouts.mjs
   run "CMS本文画像の設定パネル（簡潔表示）" node scripts/check_cms_image_tools_compact.mjs
+  run "CMS動画・音源の埋め込み"  node scripts/check_cms_embed_real.mjs
   run "VENUES 種別フィルタ"              node scripts/check_venue_type_filters.mjs
 run "VENUES 詳細ページ"                 node scripts/check_venue_details.mjs
 run "アーティストのBOOKING欄"             node scripts/check_artist_booking.mjs
@@ -228,12 +220,14 @@ run "VENUES CMSエクスポート"             python3 scripts/check_venue_expor
 run "ARTICLE本番表示プレビュー"          node scripts/check_cms_article_generated_preview.mjs
   run "記事シェアボタンの描画サイズ"          node scripts/check_article_share.mjs
   run_timeout 120 "記事見出しの折り返し"        node scripts/check_article_heading_breaks.mjs
-  run_timeout 120 "TOP これからのフェス・レイヴ" node scripts/check_top_this_week.mjs   # 2026-12 ボタンが今週末・今月・来月に（前は「TOP THIS WEEK」）
-run "TOP 件数の1行"                       node scripts/check_top_artists.mjs   # 2026-12 アーティストの欄を外したので中身と名前を変えた（前は「TOP ARTISTSランダム表示」）
+  run_timeout 120 "TOP THIS WEEK"             node scripts/check_top_this_week.mjs
+run "TOP ARTISTSランダム表示"             node scripts/check_top_artists.mjs
   run "TOP 最初の画面"                    node scripts/check_top_intro.mjs   # 2026-12 演出をやめたので名前を変えた（前は「TOP オープニング」）
   run "フェス詳細の行動計測"                node scripts/check_festival_tracking.mjs
   run "地図が全国の会場を出す"          node scripts/check_map_nationwide.mjs
   run "会場一覧の地図が全都市を出す"    node scripts/check_venue_maps.mjs
+  # 2026-12 ユニット4: 一覧の分け方（記事の種類・地域・時期）。日付を固定して、0件のボタンを出さない・全部0件の時の1行も見る
+  run_timeout 180 "一覧の分け方（種類・地域・時期）" node scripts/check_hub_filters.mjs
   run "フェス詳細ACCESS地図"            node scripts/check_festival_access_map.mjs
   [ -f scripts/check_mobile_language_toggles.mjs ] \
     && run "モバイルの言語切替"         node scripts/check_mobile_language_toggles.mjs

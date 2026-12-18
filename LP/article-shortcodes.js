@@ -1,5 +1,5 @@
 /*
- * Article shortcode parser/renderer, including event, artist-card, pullquote, and details blocks.
+ * Article shortcode parser/renderer, including event, artist-card, pullquote, embed and details blocks.
  *
  * This is an ES module so the Node build and the CMS can import the same
  * implementation.  The browser global is also exposed for a CMS script that
@@ -9,6 +9,8 @@
 const EVENT_RE = /\[\[event\|([^\]]*)\]\]/g;
 const ARTIST_CARD_RE = /\[\[artist-card:([a-z0-9-]+)(?:\|([^\]]*))?\]\]/g;
 const PULLQUOTE_RE = /\[\[pullquote\|([^\]]*)\]\]/g;
+const EMBED_RE = /\[\[embed\|([^\]]*)\]\]/g;
+const HTML_TAG_RE = /<(?:[^>"']|"[^"]*"|'[^']*')+>/g;
 const CALENDAR_RE = /\[\[calendar(?:\|([^\]]+))?\]\]/g;
 const DATE_RE = /^(\d{4})-(\d{2})-(\d{2})$/;
 const TBA_RE = /^TBA\s+(\d{4})-(\d{2})$/i;
@@ -26,7 +28,7 @@ function decodeHtmlEntities(value) {
       if (lower === 'quot') return '"';
       if (lower === 'apos' || lower === '#39' || lower === '#x27') return "'";
       const code = decimal ? Number(decimal) : parseInt(hex, 16);
-      return Number.isFinite(code) ? String.fromCodePoint(code) : match;
+      return code >= 0 && code <= 0x10ffff ? String.fromCodePoint(code) : match;
     });
     if (decoded === text) break;
     text = decoded;
@@ -123,6 +125,86 @@ function safeUrl(value) {
   } catch {
     return '';
   }
+}
+
+// Quill が URL に付けたリンクは表示文字だけを使う。貼り付けた HTML を iframe に流用しない。
+function embedText(raw) {
+  return decodeHtmlEntities(String(raw ?? '').replace(HTML_TAG_RE, '')).replace(/&nbsp;/gi, ' ').trim();
+}
+
+function youtubeStart(value) {
+  if (!value) return null;
+  const time = /^(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s?)?$/i.exec(value);
+  if (!time) return null;
+  const seconds = Number(time[1] || 0) * 3600 + Number(time[2] || 0) * 60 + Number(time[3] || 0);
+  return Number.isSafeInteger(seconds) ? seconds : null;
+}
+
+function parseEmbedUrl(raw) {
+  let page;
+  try { page = new URL(embedText(raw)); } catch { return null; }
+  if (page.protocol !== 'https:' || page.username || page.password || page.port) return null;
+  const { hostname, pathname, searchParams, href: url } = page;
+  const path = pathname.replace(/\/$/, '');
+  const segments = path.slice(1).split('/');
+  if (segments.some(segment => !segment)) return null;
+
+  if (['youtube.com', 'www.youtube.com', 'm.youtube.com', 'music.youtube.com', 'youtu.be', 'youtube-nocookie.com'].includes(hostname)) {
+    const base = 'https://www.youtube-nocookie.com/embed/';
+    let id;
+    if (hostname === 'youtu.be' && segments.length === 1) id = segments[0];
+    else if (hostname !== 'youtu.be') {
+      if (path === '/watch') id = searchParams.get('v');
+      if (segments.length === 2 && ['shorts', 'live', 'embed'].includes(segments[0])) id = segments[1];
+      const list = searchParams.get('list');
+      if (!id && (path === '/playlist' || path === '/watch') && list && /^[\w-]+$/.test(list)) {
+        return { provider: 'youtube', src: base + 'videoseries?list=' + list, title: 'YouTube', kind: 'video', url };
+      }
+    }
+    if (!id || !/^[A-Za-z0-9_-]{11}$/.test(id)) return null;
+    const start = youtubeStart(searchParams.get('t')) ?? youtubeStart(searchParams.get('start'));
+    const src = base + id + '?rel=0' + (start === null ? '' : '&start=' + start);
+    return { provider: 'youtube', src, title: 'YouTube', kind: segments[0] === 'shorts' ? 'vertical' : 'video', url };
+  }
+  // on.soundcloud.com は転送先を判別できないので、通常の公開 URL だけを使う。
+  if (['soundcloud.com', 'www.soundcloud.com', 'm.soundcloud.com'].includes(hostname)) {
+    const list = segments[1] === 'sets';
+    if (segments.length !== (list ? 3 : 2)) return null;
+    const src = 'https://w.soundcloud.com/player/?url=' + encodeURIComponent('https://soundcloud.com' + path)
+      + '&color=%23ff3333&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&visual=false';
+    return { provider: 'soundcloud', src, title: 'SoundCloud', kind: list ? 'audio-list' : 'audio', url };
+  }
+  if (['mixcloud.com', 'www.mixcloud.com', 'm.mixcloud.com'].includes(hostname) && segments.length >= 2) {
+    const src = 'https://player-widget.mixcloud.com/widget/iframe/?hide_cover=1&feed=' + encodeURIComponent('/' + segments.join('/') + '/');
+    return { provider: 'mixcloud', src, title: 'Mixcloud', kind: 'audio-mix', url };
+  }
+  if (hostname === 'bandcamp.com' && segments[0] === 'EmbeddedPlayer') {
+    const params = segments.slice(1);
+    const allowed = /^(?:(?:album|track)=\d+|size=(?:large|small)|(?:bgcol|linkcol)=[0-9a-fA-F]{6}|tracklist=(?:true|false)|artwork=(?:small|large|none)|transparent=true)$/;
+    if (!params.every(part => allowed.test(part))) return null;
+    // アルバム中の1曲を指定したコードでは track を優先。色や寸法はサイト側で固定する。
+    const id = params.find(part => part.startsWith('track=')) || params.find(part => part.startsWith('album='));
+    if (!id) return null;
+    const src = 'https://bandcamp.com/EmbeddedPlayer/' + id + '/size=large/bgcol=111111/linkcol=ff3333/tracklist=false/artwork=small/transparent=true/';
+    return { provider: 'bandcamp', src, title: 'Bandcamp', kind: 'audio-bandcamp', url: 'https://bandcamp.com/' };
+  }
+  return null;
+}
+
+function renderEmbed(raw, lang = 'en') {
+  const player = parseEmbedUrl(raw);
+  if (!player) {
+    const text = embedText(raw);
+    const href = safeUrl(text);
+    return href
+      ? `<p><a href="${escapeHtml(href)}" target="_blank" rel="noopener">${escapeHtml(text)}</a></p>`
+      : escapeHtml(raw);
+  }
+  const { provider, src, title, kind, url } = player;
+  const label = lang === 'ja' ? title + 'で開く' : 'Open on ' + title;
+  return `<figure class="tj-embed tj-embed--${escapeHtml(kind)} tj-embed--${escapeHtml(provider)}">` +
+    `<div class="tj-embed-frame"><iframe src="${escapeHtml(src)}" title="${escapeHtml(title)} player" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>` +
+    `<figcaption class="mono"><a href="${escapeHtml(url)}" target="_blank" rel="noopener">${escapeHtml(label)} ↗</a></figcaption></figure>`;
 }
 
 function utcDate(value) {
@@ -396,6 +478,44 @@ function renderCalendar(events, range = null, lang = 'en') {
   return `<nav class="tj-calendar" aria-label="${lang === 'ja' ? '開催カレンダー' : 'Event calendar'}">${months}</nav>`;
 }
 
+// figure や代替リンクの p を段落の外へ出す。文中の場合も、前後の Quill の装飾を保つ。
+// タグ自体を一つのトークンにして、href などの属性値の中では置換しない。
+function replaceEmbedBlocks(html, render) {
+  if (!html.includes('[[embed|')) return html;
+  const decoration = /<\/?(?:a|span|strong|em|b|i|u|s|code|sub|sup|br)\b[^>]*>/gi;
+  const tagOrEmbed = new RegExp(HTML_TAG_RE.source + '|' + EMBED_RE.source, 'g');
+  const paragraphOrEmbed = new RegExp('(<[pP](?:\\s[^>]*)?>)([\\s\\S]*?)</[pP]>|' + tagOrEmbed.source, 'g');
+  return html.replace(paragraphOrEmbed, (match, opening, inner, raw) => {
+    if (!opening) return raw === undefined ? match : render(raw);
+    const plain = inner.replace(decoration, '').replace(/&nbsp;/gi, ' ').trim();
+    if (/^\[\[embed\|[^\]]*\]\]$/.test(plain)) return plain.replace(EMBED_RE, (_, value) => render(value));
+    if (!inner.includes('[[embed|')) return match;
+    const stack = [];
+    let out = '', part = '', cursor = 0;
+    const flush = () => {
+      if (!part.replace(decoration, '').trim()) return;
+      out += opening + part + stack.slice().reverse().map(tag => '</' + tag.name + '>').join('') + '</p>';
+    };
+    for (const token of inner.matchAll(tagOrEmbed)) {
+      part += inner.slice(cursor, token.index);
+      cursor = token.index + token[0].length;
+      if (token[1] !== undefined) {
+        flush();
+        out += render(token[1]);
+        part = stack.map(tag => tag.html).join('');
+      } else {
+        const tag = /^<(\/?)(a|span|strong|em|b|i|u|s|code|sub|sup)\b/i.exec(token[0]);
+        if (tag && !tag[1]) stack.push({ name: tag[2], html: token[0] });
+        if (tag && tag[1]) stack.pop();
+        part += token[0];
+      }
+    }
+    part += inner.slice(cursor);
+    flush();
+    return out;
+  });
+}
+
 function renderArticleShortcodes(source, { lang = 'en', festivalIds, festivalData, artistData } = {}) {
   const text = String(source || '');
   let details = 0;
@@ -470,7 +590,7 @@ function renderArticleShortcodes(source, { lang = 'en', festivalIds, festivalDat
     }
     return paragraph;
   });
-  const blockCounts = { quotes: 0, questions: 0, timelines: 0, profiles: 0, subheads: 0 };
+  const blockCounts = { quotes: 0, questions: 0, timelines: 0, profiles: 0, subheads: 0, embeds: 0 };
   html = html.replace(/<p(?:\s[^>]*)?>\s*(\[\[(quote|q|timeline|profile|sub)\|[^\]]*\]\])\s*<\/p>/g, (_, shortcode, type) => {
     const match = /^\[\[(quote|q|timeline|profile|sub)\|([^\]]*)\]\]$/.exec(shortcode);
     const fields = match[2];
@@ -494,9 +614,13 @@ function renderArticleShortcodes(source, { lang = 'en', festivalIds, festivalDat
     .replace(/<p>\s*(<nav class="tj-calendar[\s\S]*?<\/nav>)\s*<\/p>/g, '$1')
     .replace(/<p>\s*(<aside class="tj-artist-card[\s\S]*?<\/aside>)\s*<\/p>/g, '$1')
     .replace(/<p>\s*(<aside class="tj-pullquote[\s\S]*?<\/aside>)\s*<\/p>/g, '$1');
+  html = replaceEmbedBlocks(html, raw => {
+    blockCounts.embeds += 1;
+    return renderEmbed(raw, lang);
+  });
   return { html, events, calendars: calendarMatches.length, artistCards, pullquotes: pullquotes.length, details, ...blockCounts };
 }
 
-const API = { parseEventFields, parseEvents, parseTimelineFields, parseProfileFields, renderEvent, renderArtistCard, renderPullquote, renderQuote, renderQuestion, renderSubhead, renderTimeline, renderProfile, renderDetails, renderCalendar, renderArticleShortcodes, autolinkArtists, safeUrl };
+const API = { parseEventFields, parseEvents, parseTimelineFields, parseProfileFields, parseEmbedUrl, replaceEmbedBlocks, renderEvent, renderArtistCard, renderPullquote, renderEmbed, renderQuote, renderQuestion, renderSubhead, renderTimeline, renderProfile, renderDetails, renderCalendar, renderArticleShortcodes, autolinkArtists, safeUrl };
 globalThis.TJArticleShortcodes = API;
-export { parseEventFields, parseEvents, parseMonthFilter, parseTimelineFields, parseProfileFields, renderEvent, renderArtistCard, renderPullquote, renderQuote, renderQuestion, renderSubhead, renderTimeline, renderProfile, renderDetails, renderCalendar, renderArticleShortcodes, autolinkArtists, safeUrl };
+export { parseEventFields, parseEvents, parseMonthFilter, parseTimelineFields, parseProfileFields, parseEmbedUrl, renderEvent, renderArtistCard, renderPullquote, renderEmbed, renderQuote, renderQuestion, renderSubhead, renderTimeline, renderProfile, renderDetails, renderCalendar, renderArticleShortcodes, autolinkArtists, safeUrl };

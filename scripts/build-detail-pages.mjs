@@ -75,7 +75,7 @@ const DATA_PATH = path.join(LP_DIR, 'data.js');
    次に共通ルールを触ったときは 226ページに新CSSが届かない。
    呼び出し側で上書きできる引数にしておくと同じことが起きるので定数にする。
    CSS を変更したら、ここを上げて全詳細ページを再生成する。AUDIT §9-44。 */
-const DETAIL_CSS_VERSION = 113;   // 2026-12-18 読みやすさ改修（明るい地・12px の下限・本文の色の打ち消し）。113: 検収の直し（写真の上の区画の地・縦書きの幕・赤い面のボタン・メニューの言語の切替）
+const DETAIL_CSS_VERSION = 118;   // 118: ユニットF（本文の写真を改修前の幅に戻す・単独の小さなリンクの押せる高さ・段落の中の ql-font-bebas）。117: main の取り込みの後の直し（Bandcamp のプレーヤーの枠を暗い地に）。116: main の取り込み（main 側の 112 は記事本文のプレーヤーの CSS。枝の 112〜115 と番号が重なったので両方より上げた）。115: 段B の直し（本文の見出しと段落の中の ql-size・ql-font を打ち消す）。114: ユニット3（本文 17px・小見出し・題の下の1行・区画の見出しの日本語）。2026-12-18 読みやすさ改修（明るい地・12px の下限・本文の色の打ち消し）。113: 検収の直し（写真の上の区画の地・縦書きの幕・赤い面のボタン・メニューの言語の切替）
 
 /* 記事ページの演出アセット。**べた書きしないこと。**
 
@@ -88,24 +88,24 @@ const DETAIL_CSS_VERSION = 113;   // 2026-12-18 読みやすさ改修（明る�
 
    article-fx.js / article-fx.css を変更したら、ここを上げる。 */
 const ARTICLE_FX_JS_VERSION = 20;
-const ARTICLE_FX_CSS_VERSION = 27;
+const ARTICLE_FX_CSS_VERSION = 28;   // 28: 段B の直し（写真の説明文 fx-fig を 13px に。ユニット3 手順1）
 
 /* 全ページ共通アセットの版。ここも同じ理由でべた書きしない
    （変更しても次のビルドで戻り、直したつもりが直らない）。 */
 const COMMON_JS_VERSION = 25;   // 2026-12-18 言語の切替で絞り込みを引き継ぐ
-const COMMON_CSS_VERSION = 64;   // 2026-12-18 読みやすさ改修（外枠は黒・中は明るい）。64: 入力欄の薄い字を --meta に（検収の直し）
+const COMMON_CSS_VERSION = 65;   // 65: ユニット4（分け方の絞り込みの札・一覧の日本語の題。使っていない流れる文字の指定を外した）。2026-12-18 読みやすさ改修（外枠は黒・中は明るい）。64: 入力欄の薄い字を --meta に（検収の直し）
 const DETAIL_JS_VERSION = 6;     // 2026-12-18 share-sheet.css の版
 const DATA_HUB_VERSION = 11;
 const SEARCH_JS_VERSION = 13;
 const LANG_TOGGLE_VERSION = 4;
 const SUBMIT_FORM_VERSION = 4;
 const WRITER_FORM_VERSION = 1;
-const MAGAZINE_JS_VERSION = 9;   // 2026-12 日本時間の今日（tjMagTodayJst）と時期の範囲（tjMagPeriodRange）
+const MAGAZINE_JS_VERSION = 11;   // 11: 段B の直し（ガイドの説明文を今ある記事に合わせる）。10: ユニット4（分け方の表 TJ_TAXONOMY と地域の関数）。9: 2026-12 日本時間の今日（tjMagTodayJst）と時期の範囲（tjMagPeriodRange）
 const FAVORITES_JS_VERSION = 6;   // 2026-12-18 ハートの色を白に固定
 const MAP_TILES_JS_VERSION = 2;
 const FESTIVAL_MAP_JS_VERSION = 2;
 const FESTIVAL_PROGRAMS_CSS_VERSION = 2;
-const FESTIVAL_PROGRAMS_JS_VERSION = 1;
+const FESTIVAL_PROGRAMS_JS_VERSION = 2;
 const EDITIONS_PATH = path.join(LP_DIR, 'data', 'editions.json');
 const LINEUPS_PATH = path.join(LP_DIR, 'data', 'lineups.json');
 const PROGRAMS_PATH = path.join(LP_DIR, 'data', 'programs.json');
@@ -113,6 +113,117 @@ const ARTISTS_PATH = path.join(LP_DIR, 'data', 'artists.json');
 const AUTHORS_PATH = path.join(LP_DIR, 'data', 'authors.json');
 const IMAGE_DIMENSIONS_PATH = path.join(LP_DIR, 'image-dimensions.json');
 const ARTICLE_IMAGE_MAP = loadArticleImageMap(path.join(__dirname, '..'));
+/* 分け方の表（記事の種類・地域・時期・束ねるタグ・地名の日本語）。2026-12 読みやすさ改修 ユニット4。
+   ⚠ 同じ表が LP/magazine.js（一覧とトップがブラウザで使う）にもある。片方だけ直さない。
+   2つが同じかは scripts/check_taxonomy_mirror.mjs が preflight で確かめる。PLACE_JA はこの表の placeNames。 */
+/* TJ_TAXONOMY:START */
+const TJ_TAXONOMY = {
+  categories: [
+    { value: 'NEWS', ja: 'ニュース', sub: 'NEWS', en: 'News', enLabel: 'News', jaDesc: '出演者の発表や開催の決定など、決まった事を短く伝える', enDesc: 'Line-ups, dates and announcements, kept short' },
+    { value: 'FESTIVAL&RAVE', ja: 'フェス・レイヴ', sub: 'FESTIVAL & RAVE', en: 'Festivals & Raves', enLabel: 'Festival & Rave', jaDesc: '開催前に、日程・場所・出演者・行き方をまとめた紹介', enDesc: 'Before the gates open: dates, site, line-up and how to get there' },
+    { value: 'INTERVIEW', ja: 'インタビュー', sub: 'INTERVIEW', en: 'Interviews', enLabel: 'Interview', jaDesc: 'アーティストや主催者に話を聞いた記事', enDesc: 'Conversations with artists and organisers' },
+    { value: 'REPORT', ja: 'レポート', sub: 'REPORT', en: 'Reports', enLabel: 'Report', jaDesc: '現場に行って見た事を書いた記事', enDesc: 'What we saw on the floor' },
+    { value: 'GUIDE', ja: 'ガイド', sub: 'GUIDE', en: 'Guides', enLabel: 'Guide', jaDesc: 'これからのフェスを月ごとや地域ごとにまとめた記事', enDesc: 'Round-ups of upcoming festivals, by month and by region' }
+  ],
+  regions: [
+    { value: 'tokyo', ja: '東京', sub: 'TOKYO', en: 'Tokyo', places: ['tokyo', 'shibuya', 'ebisu', 'daikanyama', 'nakameguro', 'omotesando', 'jingumae', 'hatagaya'] },
+    { value: 'kansai', ja: '大阪・関西', sub: 'OSAKA / KANSAI', en: 'Osaka & Kansai', places: ['osaka', 'kyoto', 'hyogo', 'nara', 'shiga', 'wakayama', 'kobe', 'shinsaibashi', 'umeda', 'kitahama', 'jingu-marutamachi'] },
+    { value: 'japan', ja: 'その他の日本', sub: 'ELSEWHERE IN JAPAN', en: 'Elsewhere in Japan', places: [] },
+    { value: 'asia', ja: 'アジア', sub: 'ASIA', en: 'Asia', places: ['asia', 'taiwan', 'thailand', 'korea', 'china', 'hongkong', 'vietnam', 'indonesia', 'philippines', 'singapore', 'malaysia', 'bali'], countries: ['TW', 'TH', 'KR', 'CN', 'HK', 'MO', 'VN', 'ID', 'PH', 'SG', 'MY', 'KH', 'LA', 'MM', 'MN', 'IN', 'LK', 'NP'] }
+  ],
+  periods: [
+    { value: 'weekend', ja: '今週末', sub: 'THIS WEEKEND', en: 'This weekend' },
+    { value: 'month', ja: '今月', sub: 'THIS MONTH', en: 'This month' },
+    { value: 'next-month', ja: '来月', sub: 'NEXT MONTH', en: 'Next month' }
+  ],
+  tags: [
+    { value: 'visiting-japan', ja: '日本で遊ぶ', sub: 'VISITING JAPAN', en: 'Visiting Japan' }
+  ],
+  placeNames: {
+    hokkaido: '北海道', aomori: '青森', iwate: '岩手', miyagi: '宮城', akita: '秋田', yamagata: '山形', fukushima: '福島',
+    ibaraki: '茨城', tochigi: '栃木', gunma: '群馬', saitama: '埼玉', chiba: '千葉', tokyo: '東京', kanagawa: '神奈川',
+    niigata: '新潟', toyama: '富山', ishikawa: '石川', fukui: '福井', yamanashi: '山梨', nagano: '長野', gifu: '岐阜',
+    shizuoka: '静岡', aichi: '愛知', mie: '三重', shiga: '滋賀', kyoto: '京都', osaka: '大阪', hyogo: '兵庫', nara: '奈良',
+    wakayama: '和歌山', tottori: '鳥取', shimane: '島根', okayama: '岡山', hiroshima: '広島', yamaguchi: '山口',
+    tokushima: '徳島', kagawa: '香川', ehime: '愛媛', kochi: '高知', fukuoka: '福岡', saga: '佐賀', nagasaki: '長崎',
+    kumamoto: '熊本', oita: '大分', miyazaki: '宮崎', kagoshima: '鹿児島', okinawa: '沖縄',
+    kanto: '関東', hakuba: '白馬', kawasaki: '川崎', sapporo: '札幌', nagoya: '名古屋', kobe: '神戸', yokohama: '横浜',
+    shibuya: '渋谷', ebisu: '恵比寿', daikanyama: '代官山', nakameguro: '中目黒', omotesando: '表参道', jingumae: '神宮前',
+    hatagaya: '幡ヶ谷', shinsaibashi: '心斎橋', umeda: '梅田', kitahama: '北浜', 'jingu-marutamachi': '神宮丸太町'
+  }
+};
+/* TJ_TAXONOMY:END */
+const VISITING_JAPAN_TAG = 'visiting-japan';
+let VISITING_JAPAN_STORIES = 0;   // main() で数える。1本以上の時だけフッターに「日本で遊ぶ」を出す（分け方の設計.md §6）
+const taxCategory = (value) => TJ_TAXONOMY.categories.find((c) => c.value === String(value || '').toUpperCase()) || null;
+/* 記事の種類の見せる名前（短い札）。日本語ページは日本語、英語ページは英語。知らない値はデータのまま。 */
+const categoryDisplayName = (value, lang, fallback = 'NEWS') => {
+  const c = taxCategory(value || fallback);
+  return c ? (lang === 'en' ? c.enLabel : c.ja) : String(value || fallback);
+};
+/* その種類の記事一覧へのリンク。& は %26 にする（?category=FESTIVAL%26RAVE）。 */
+const categoryListHref = (value, lang, fallback = 'NEWS') => `${lang === 'en' ? '/en' : ''}/news.html?category=${encodeURIComponent(String(value || fallback).toUpperCase())}`;
+
+/* 地域と時期の数え方（JS が無い時に見せる絞り込みのリンク用。2026-12 段B の直し）。
+   ⚠ LP/magazine.js の tjRegionOfPlace・tjArticleRegions・tjMagPeriodRange と同じ規則。片方だけ直さない。
+   一覧の画面は JS がこの3つで件数を数えて <a href> のボタンを描く。ここでは「件数0のボタンを出さない」ためだけに数える。 */
+const taxRegionDef = (value) => TJ_TAXONOMY.regions.find((r) => r.value === value);
+function taxRegionOfPlace(place, country) {
+  const code = String(country || '').trim().toUpperCase();
+  if (code && code !== 'JP') return taxRegionDef('asia').countries.includes(code) ? 'asia' : '';
+  const key = String(place || '').trim().toLowerCase();
+  if (!key) return '';
+  if (taxRegionDef('tokyo').places.includes(key)) return 'tokyo';
+  if (taxRegionDef('kansai').places.includes(key)) return 'kansai';
+  return 'japan';
+}
+function taxArticleRegions(article, festivalsById) {
+  const festival = article?.festivalId ? festivalsById.get(String(article.festivalId)) : null;
+  const fromFestival = festival ? taxRegionOfPlace(festival.city, festival.country) : '';
+  if (fromFestival) return [fromFestival];
+  const out = [];
+  for (const tag of (Array.isArray(article?.tags) ? article.tags : [])) {
+    const key = String(tag || '').trim().toLowerCase();
+    let region = '';
+    if (taxRegionDef('tokyo').places.includes(key)) region = 'tokyo';
+    else if (taxRegionDef('kansai').places.includes(key)) region = 'kansai';
+    else if (taxRegionDef('asia').places.includes(key)) region = 'asia';
+    else if (Object.prototype.hasOwnProperty.call(TJ_TAXONOMY.placeNames, key)) region = 'japan';
+    if (region && !out.includes(region)) out.push(region);
+  }
+  return out;
+}
+function taxPeriodRange(kind, today) {
+  if (!ISO_DATE_RE_TAX.test(String(today || ''))) return null;
+  const [y, m, d] = today.split('-').map(Number);
+  const base = new Date(Date.UTC(y, m - 1, d));
+  const iso = (value) => value.toISOString().slice(0, 10);
+  const plus = (days) => { const value = new Date(base.getTime()); value.setUTCDate(value.getUTCDate() + days); return iso(value); };
+  if (kind === 'weekend') {
+    const dow = base.getUTCDay();
+    if (dow >= 1 && dow <= 4) return { start: plus(5 - dow), end: plus(7 - dow) };
+    return { start: today, end: plus(dow === 0 ? 0 : 7 - dow) };
+  }
+  if (kind === 'month') return { start: today, end: iso(new Date(Date.UTC(y, m, 0))) };
+  if (kind === 'next-month') return { start: iso(new Date(Date.UTC(y, m, 1))), end: iso(new Date(Date.UTC(y, m + 1, 0))) };
+  return null;
+}
+const ISO_DATE_RE_TAX = /^\d{4}-\d{2}-\d{2}$/;
+/* 絞り込みのボタンの名前。日本語ページは「日本語＋小さい英字」、英語ページは英語だけ（magazine.js の tjTaxLabel と同じ形）。 */
+const taxChipLabel = (item, lang) => (lang === 'en' ? escHtmlTax(item.en) : `${escHtmlTax(item.ja)} <span class="tj-en">${escHtmlTax(item.sub)}</span>`);
+const escHtmlTax = (value) => String(value ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+/* JS が無い時（と JS を実行しないクローラー）に見せる絞り込みのリンク（SEO A9）。<noscript> の中なので、
+   JS が動く時は画面に出ず、JS が描く同じ <a href> のボタンに置き換わる。件数は出さない（JS の数え方と日付で変わるため）。
+   href は日本語ページの形で出し、英語ページは enHubFromJa の内部リンクの付け替えで /en/ になる。 */
+function noscriptFilterLinks(lang, groups) {
+  const allLabel = lang === 'en' ? 'All' : 'すべて';
+  const body = groups.filter((group) => group.items.length).map((group) => {
+    const label = group.label ? `<span class="tax-label">${lang === 'en' ? escHtmlTax(group.label.en) : `${escHtmlTax(group.label.ja)} <span class="tj-en">${escHtmlTax(group.label.sub)}</span>`}</span>` : '';
+    const all = group.allHref ? `<a class="chip tax-chip" href="${escHtmlTax(group.allHref)}">${allLabel}</a>` : '';
+    return `${label}${all}${group.items.map((item) => `<a class="chip tax-chip" href="${escHtmlTax(item.href)}">${taxChipLabel(item.def, lang)}</a>`).join('')}`;
+  }).join('');
+  return `<noscript>${body}</noscript>`;
+}
 const BASE = 'https://techno-japan.media';
 const PREFERRED_SOURCE_URL = 'https://www.google.com/preferences/source?q=techno-japan.media';
 const NEWSLETTER_CONFIG_PATH = path.join(__dirname, 'newsletter-config.json');
@@ -174,9 +285,6 @@ function editionIdentifier(ed) {
   return ed?.EDITION || ed?.editionKey || (ed?.EDITION_ID ? '' : ed?.year) || '';
 }
 
-// 詳細ページとハブのJSテンプレートが同じ最新寸法を参照できるよう、
-// ページ生成のたびに実画像から派生メタデータを先に再生成する。
-await import('./build-image-dimensions.mjs');
 // ブランドロゴ（Organization.logo 用）と OGP フォールバック画像は役割が違うので分ける。
 // ロゴは正方形のブランド識別子、OGP は SNS カード向けの横長ビジュアル。
 // ロゴを差し替えるときはこのパスのファイルを置き換えるだけでよい（URL は変えない）。
@@ -889,6 +997,8 @@ let XLINK = { fests: [], venues: [], appearMap: new Map() };
    enHubFromJa がラベルを差し替える。JA から機械生成する経路では URL しか
    書き換わらず、ラベルは JA のまま残っていた。 */
 let EN_HUB_LINKS = {};
+/* 英語の一覧に入れる、JS が無い時の絞り込みのリンク（STATIC_LINKS の印ごと）。main() で作る。 */
+let EN_HUB_FILTERS = {};
 function relatedChips(items, dir, lang) {
   const prefix = lang === 'en' ? '/en' : '';
   return `<div class="lineup-list">` + items.map((x) =>
@@ -1094,7 +1204,7 @@ const FAVICON_TAGS = [
 
 const PERMISSIONS_POLICY = 'geolocation=(), microphone=(), camera=(), interest-cohort=()';
 
-const CSP = `default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' https:; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://stats.g.doubleclick.net; frame-src 'self' https://www.google.com https://www.youtube.com https://www.youtube-nocookie.com; form-action 'self' https://formsubmit.co https://buttondown.com; base-uri 'self'; object-src 'none'; upgrade-insecure-requests`;
+const CSP = `default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' https:; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://stats.g.doubleclick.net; frame-src 'self' https://www.google.com https://www.youtube.com https://www.youtube-nocookie.com https://w.soundcloud.com https://player-widget.mixcloud.com https://www.mixcloud.com https://bandcamp.com; form-action 'self' https://formsubmit.co https://buttondown.com; base-uri 'self'; object-src 'none'; upgrade-insecure-requests`;
 const APPLY_CSP = CSP.replace("connect-src 'self'", "connect-src 'self' https://docs.google.com https://formsubmit.co");
 const WRITER_CSP = APPLY_CSP.replace("form-action 'self' https://formsubmit.co", "form-action 'self' https://docs.google.com https://formsubmit.co");
 
@@ -1115,8 +1225,8 @@ function navLink(lang, page) {
 }
 
 /* 上のメニュー・携帯のメニュー・フッターの言葉（2026-12 読みやすさ改修）。
-   運営が選んだ見本（サイト改修_20261218/見本_方向3案/build.mjs 201行）に合わせる。
-   日本語ページは日本語を大きく、英字を小さく添える（決定事項 §1）。英語ページは英語だけ。
+   運営が選んだ見本（外枠は黒・中は明るい形）に合わせる。
+   日本語ページは日本語を大きく、英字を小さく添える（運営の決定）。英語ページは英語だけ。
    上のメニューに「トップ」は出さない（ロゴがトップへのリンク）。携帯のメニューには残す。 */
 const NAV_ITEMS = [
   // [key, 日本語, 添える英字, 英語ページの言葉, ファイル]
@@ -1214,7 +1324,7 @@ ${navItems().map(([, ja, , enLabel, file]) => `        <a href="${navLink(lang, 
         <a href="${submissionHref}">${submissionLabel}</a>
         <a href="${en ? '/en/writers.html' : '/writers.html'}">${en ? 'Writers' : 'ライター募集'}</a>
         <a href="${favoritesHref}">${en ? 'Favorites' : 'お気に入り'}</a>
-      </div>
+${VISITING_JAPAN_STORIES > 0 ? `        <a href="${en ? '/en' : ''}/news.html?tag=${VISITING_JAPAN_TAG}">${en ? 'Visiting Japan' : '日本で遊ぶ'}</a>\n` : ''}      </div>
       <a class="preferred-source preferred-source-footer" href="${PREFERRED_SOURCE_URL}" target="_blank" rel="noopener">${preferredSourceLabel} ↗</a>
     </div>
     <span class="footer-social"><a href="https://www.instagram.com/techno.japan_/" target="_blank" rel="noopener">Instagram</a><a href="https://www.threads.net/@techno.japan_" target="_blank" rel="noopener">Threads</a></span>
@@ -1369,6 +1479,8 @@ function page({ title, desc, canonical, image, ogType = 'article', jsonLd, body,
   const ogImageDimensions = ogImageSize
     ? `\n<meta property="og:image:width" content="${ogImageSize[0]}">\n<meta property="og:image:height" content="${ogImageSize[1]}">`
     : '';
+  /* 中身は <main id="main-content"> で囲む（SEO A11・2026-12 読みやすさ改修 ユニット3）。
+     common.css の「body > main」は前から重ねの指定に入っている。手書きの一覧と同じ id。 */
   return `<!DOCTYPE html>
 <html lang="${lang}">
 <head>
@@ -1408,7 +1520,9 @@ ${FONT_HEAD}
 </head>
 <body>
 ${backgroundLayer ? '<div class="tj-bg" aria-hidden="true"><div class="tj-scan"></div></div>\n' : ''}${navHtml(lang, altHref, currentKey)}
+<main id="main-content">
 ${body}
+</main>
 ${footerHtml(lang)}
 ${GA}
 <script src="/common.js?v=${COMMON_JS_VERSION}" defer></script>
@@ -1497,6 +1611,41 @@ function articlePreferredSourceHtml(lang = 'ja') {
     </div>`;
 }
 
+/* 詳細ページ（記事・フェス・アーティスト・会場・書き手）の区画の見出し（2026-12 読みやすさ改修 ユニット3）。
+   日本語ページは「日本語を大きく、英字を小さく添える」（決定事項 §1。上のメニューの「ニュース NEWS」と同じ考え）。
+   英語ページは前からの英語の文字のまま（en は今の文字。ここを変えると英語ページの見た目が変わる）。
+   日本語の言葉は仮（設計/実装計画.md ユニット3 手順 5-2）。差し替えはこの表1か所。
+   日英の出し分けは台本の lang で行う（enHubFromJa の置換には頼らない）。 */
+const SECTION_HEADINGS = {
+  overview:      { ja: '概要',             small: 'OVERVIEW',        en: 'Overview' },
+  festival:      { ja: 'フェスの情報',     small: 'FESTIVAL',        en: 'Festival' },
+  relatedStories:{ ja: '関連記事',         small: 'RELATED STORIES', en: 'Related Stories' },
+  access:        { ja: 'アクセス',         small: 'ACCESS',          en: 'Access' },
+  lineup:        { ja: '出演',             small: 'LINEUP',          en: 'Lineup' },
+  editions:      { ja: '開催の記録',       small: 'EDITIONS',        en: 'Editions' },
+  timetable:     { ja: 'タイムテーブル',   small: 'TIMETABLE',       en: 'Timetable' },
+  programs:      { ja: 'プログラム',       small: 'PROGRAMS',        en: 'Programs' },
+  moreFestivals: { ja: 'ほかのフェス',     small: 'MORE FESTIVALS',  en: 'More festivals' },
+  stories:       { ja: '記事',             small: 'STORIES',         en: 'Stories' },
+  appearances:   { ja: '出演の記録',       small: 'APPEARANCES',     en: 'Appearances' },
+  homeVenue:     { ja: '拠点の会場',       small: 'HOME VENUE',      en: 'HOME VENUE' },
+  relatedArtists:{ ja: '関連アーティスト', small: 'RELATED',         en: 'Related artists' },
+  nearby:        { ja: '近くの会場',       small: 'NEARBY',          en: 'Nearby' },
+  upcomingAt:    { ja: 'これからの予定',   small: 'UPCOMING',        en: 'Upcoming' },
+  residents:     { ja: 'レジデント',       small: 'RESIDENTS',       en: 'RESIDENTS' },
+  faq:           { ja: 'よくある質問',     small: 'FAQ',             en: 'FAQ' },
+  crumbArtists:  { ja: 'アーティスト',     small: 'ARTISTS',         en: 'Artists' },
+  crumbVenues:   { ja: '会場',             small: 'VENUES',          en: 'Venues' },
+};
+/* 見出しの中身（HTML）を返す。en / small を渡すと、その区画だけの文字（都市名・ジャンル・会場名など）に差し替える。
+   日本語ページ: <span class="sec-ja">出演</span> <span class="sec-en">LINEUP</span>（間の空白は読み上げと文字の取り出しのため） */
+function sectionHeadingHtml(key, lang, { en = null, small = null } = {}) {
+  const h = SECTION_HEADINGS[key];
+  if (!h) throw new Error(`SECTION_HEADINGS に ${key} がありません`);
+  if (lang === 'en') return esc(en ?? h.en);
+  return `<span class="sec-ja">${esc(h.ja)}</span> <span class="sec-en">${esc(small ?? h.small)}</span>`;
+}
+
 function relatedStoryCardsHtml(items, lang, { forceEnglishPath = false, compactDate = false, wide = false, grid = false, heading = 'RELATED STORIES', clauseBreakSub = false } = {}) {
   const cards = (items || []).map((a) => {
     const englishPath = lang === 'en' && (forceEnglishPath || a.title_en || a.body_en) ? '/en' : '';
@@ -1525,7 +1674,7 @@ function relatedStoryCardsHtml(items, lang, { forceEnglishPath = false, compactD
       : (a.image ? `<img ${dimensionAttrs(storyImagePath)} class="related-story-thumb" src="/${storyImagePath}"${thumbSrcsetAttr(a.image)} alt="" loading="lazy" decoding="async">` : '');
     return `<a class="${cardClass}" href="${englishPath}/articles/${a.id}.html">
           ${thumb}
-          <div><div class="related-story-meta">${esc(a.category || 'STORY')} · ${esc(date)}</div>
+          <div><div class="related-story-meta">${esc(a.category ? categoryDisplayName(a.category, lang) : 'STORY')} · ${esc(date)}</div>
           <div class="related-story-title">${titleHtml}</div></div>
         </a>`;
   }).join('');
@@ -1589,7 +1738,7 @@ function writerPage(author, lang, authorIndex) {
     ${author.image ? `<div class="detail-hero detail-hero-portrait"><img ${dimensionAttrs(author.image)} src="/${String(author.image).replace(/^\//, '')}"${heroSrcsetAttr(author.image)} alt="${esc(name)}" fetchpriority="high"></div>` : ''}
     ${bio ? `<div class="detail-body"><p>${esc(bio)}</p></div>` : ''}
     ${linkHtml ? `<div class="detail-links">${linkHtml}</div>` : ''}
-    ${stories.length ? `<section class="detail-section writer-stories">${relatedStoryCardsHtml(stories, lang, { forceEnglishPath: true, compactDate: true, wide: true, heading: 'STORIES' })}</section>` : ''}
+    ${stories.length ? `<section class="detail-section writer-stories">${relatedStoryCardsHtml(stories, lang, { forceEnglishPath: true, compactDate: true, wide: true, heading: sectionHeadingHtml('stories', lang, { en: 'STORIES' }) })}</section>` : ''}
     <div class="article-footer"><a class="article-back" href="${prefix}/writers.html" style="margin:0"><span class="arrow"></span> WRITERS</a></div>
   </div>
 </article>`;
@@ -1748,13 +1897,38 @@ function articleOverviewHtml(festival, edition, lineupsByEdition, artists, allAr
     statusHtml,
   ].filter(Boolean).join('\n    ');
   return `<section class="article-overview">
-  <h2 class="mono red">Overview</h2>
+  <h2 class="mono red">${sectionHeadingHtml('overview', lang)}</h2>
   <dl>
     <div class="article-overview-row"><dt>DATE</dt><dd>${esc(date || '—')}</dd></div>
     <div class="article-overview-row"><dt>VENUE</dt><dd>${esc(venue || '—')}</dd></div>
 ${optionalRows ? `    ${optionalRows}\n` : ''}  </dl>
   <p class="article-overview-source mono">From festivals DB · ${esc(edition.EDITION_ID || edition.EDITION || '')}</p>
 </section>`;
+}
+
+/* 読む時間（分）。2026-12 読みやすさ改修 ユニット3。
+   記事のデータに readTime（CMS が本文から数えて入れる値。編集部が手で直す事もある）があれば、それを使う。
+   英語ページで英語の本文（body_en）がある時は、英語の語数から数える（データの値は日本語の本文から数えた物のため）。
+   どちらも無い時だけ本文から数える。速さは仮の値（設計/実装計画.md ユニット3 手順2）。差し替えはこの2つの定数。 */
+const READ_SPEED_JA_CHARS_PER_MIN = 500;
+const READ_SPEED_EN_WORDS_PER_MIN = 230;
+function articleReadMinutes(a, lang, body) {
+  const text = stripTags(String(body || '')).replace(/&[a-z#0-9]+;/gi, ' ');
+  if (lang === 'en' && String(a.body_en || '').trim()) {
+    const words = (text.match(/[A-Za-z0-9\u00C0-\u024F'’-]+/g) || []).length;
+    return Math.max(1, Math.round(words / READ_SPEED_EN_WORDS_PER_MIN));
+  }
+  const fromData = parseInt(a.readTime, 10);
+  if (Number.isFinite(fromData) && fromData > 0) return fromData;
+  if (lang === 'en') {
+    const words = (text.match(/[A-Za-z0-9\u00C0-\u024F'’-]+/g) || []).length;
+    if (words > 0) return Math.max(1, Math.round(words / READ_SPEED_EN_WORDS_PER_MIN));
+  }
+  const chars = text.replace(/\s+/g, '').length;
+  return Math.max(1, Math.round(chars / READ_SPEED_JA_CHARS_PER_MIN));
+}
+function readTimeLabel(minutes, lang) {
+  return lang === 'en' ? `${minutes} min read` : `${minutes}分で読めます`;
 }
 
 function articlePage(a, resolveEntities, lang = 'ja', festivals = [], editionsByFestival = new Map(), venues = [], festivalData = null, articles = [], artists = [], authorIndex = new Map(), lineupsByEdition = new Map(), allArtists = []) {
@@ -1907,25 +2081,38 @@ function articlePage(a, resolveEntities, lang = 'ja', festivals = [], editionsBy
     };
   });
 
+  const updatedDate = String(a.updatedAt || '').trim();
+  const updatedHtml = updatedDate && updatedDate !== String(a.date || '').trim()
+    ? `<span class="article-updated">${lang === 'en' ? 'Updated: ' : '更新: '}${esc(fmtDateDots(updatedDate))}</span>`
+    : '';
+  const authorHtml = isOrganizationAuthor
+    ? `<a class="article-author-link" href="${lang === 'en' ? '/en/about.html' : '/about.html'}">${esc(authorView.name)}</a>`
+    : author
+      ? `<a class="article-author-link" href="${authorHref(author, lang)}">${esc(authorView.name)}</a>`
+      : esc(authorView.name);
   const { short: articleTitleShort, sub: articleTitleSub } = splitArticleTitle(L.title);
   const articleTitleHtml = `<span class="article-title-short">${clauseBreaks(articleTitleShort)}</span>${articleTitleSub ? `<span class="article-title-sub">${clauseBreaks(articleTitleSub)}</span>` : ''}`;
-  const articleHeroMeta = `<dl class="article-hero-meta" aria-label="Article information">
-      <div><dt>Words by</dt><dd>${esc(authorView.name)}</dd></div>
-      <div><dt>Published</dt><dd>${esc(fmtDate(a.date) || '—')}</dd></div>
-      <div><dt>Reading time</dt><dd>${esc(a.readTime || 5)} MIN</dd></div>
-    </dl>`;
+  /* 題のすぐ下の1行（日付・書いた人・読む時間）。2026-12 読みやすさ改修 ユニット3。
+     前は携帯だけ写真の右上に縦書きの .article-hero-meta を出していた（パソコンでは出ていなかった）。
+     最初の画面に「題・日付・書いた人」が入るよう、横書きの1行にした。写真の大きさ・置き方は変えない（10月の却下）。
+     書いた人の無い記事は「TECHNO JAPAN 編集部」（authorPresentation）。書いていない人の名前は出さない。 */
+  const readMinutes = articleReadMinutes(a, lang, L.body);
+  const publishedLabel = fmtDate(a.date);
+  // 区切りの「·」は後ろの項目の中に入れる（携帯で折り返した時に、行の終わりに「·」だけが残らないように）
+  const bylineSep = '<span class="article-byline-sep" aria-hidden="true">·</span>';
+  const articleBylineHtml = `<p class="article-byline">${publishedLabel ? `<time datetime="${esc(String(a.date).slice(0, 10))}">${esc(publishedLabel)}</time>` : ''}<span class="article-byline-author">${publishedLabel ? bylineSep : ''}${authorHtml}</span><span class="article-byline-read">${bylineSep}${esc(readTimeLabel(readMinutes, lang))}</span></p>`;
   const heroBlock = a.image
     ? `<header class="article-hero"${ratioAttr(a.heroRatio)}>
         <img ${dimensionAttrs(a.image)} src="/${String(a.image).replace(/^\//, '')}"${heroSrcsetAttr(a.image, articleHeroSizes(a.image), true)}${imagePositionStyle(a)} alt="${esc(L.title)}" fetchpriority="high" decoding="async">
-        ${articleHeroMeta}
         <div class="article-hero-overlay">
           <div class="article-hero-overlay-inner">
-            <div class="article-chips"><span class="cat-pill">${esc(a.category || 'NEWS')}</span></div>
+            <div class="article-chips"><a class="cat-pill" href="${categoryListHref(a.category, lang)}">${esc(categoryDisplayName(a.category, lang))}</a></div>
             <h1 class="disp">${articleTitleHtml}</h1>
+            ${articleBylineHtml}
           </div>
         </div>
       </header>`
-    : `<header class="article-meta-top"><span class="pill">${esc(a.category || 'NEWS')}</span>${articleHeroMeta}</header><h1 class="disp">${articleTitleHtml}</h1>`;
+    : `<header class="article-meta-top"><a class="pill" href="${categoryListHref(a.category, lang)}">${esc(categoryDisplayName(a.category, lang))}</a></header><h1 class="disp">${articleTitleHtml}</h1>\n    ${articleBylineHtml}`;
 
   /* 記事に紐づくフェス（ARTICLES.festivalId）。
 
@@ -1964,18 +2151,9 @@ function articlePage(a, resolveEntities, lang = 'ja', festivals = [], editionsBy
   addRelated(publishedArticles.filter((item) => a.category && item.category === a.category));
   addRelated(publishedArticles);
   const relatedStoriesHtml = relatedArticles.length
-    ? `<section class="detail-section festival-related-stories-v2 article-related-stories">${relatedStoryCardsHtml(relatedArticles, lang, { forceEnglishPath: true, compactDate: true, wide: true, heading: 'Related Stories' })}</section>`
+    ? `<section class="detail-section festival-related-stories-v2 article-related-stories">${relatedStoryCardsHtml(relatedArticles, lang, { forceEnglishPath: true, compactDate: true, wide: true, heading: sectionHeadingHtml('relatedStories', lang) })}</section>`
     : '';
 
-  const updatedDate = String(a.updatedAt || '').trim();
-  const updatedHtml = updatedDate && updatedDate !== String(a.date || '').trim()
-    ? `<span class="article-updated">${lang === 'en' ? 'Updated: ' : '更新: '}${esc(fmtDateDots(updatedDate))}</span>`
-    : '';
-  const authorHtml = isOrganizationAuthor
-    ? `<a class="article-author-link" href="${lang === 'en' ? '/en/about.html' : '/about.html'}">${esc(authorView.name)}</a>`
-    : author
-      ? `<a class="article-author-link" href="${authorHref(author, lang)}">${esc(authorView.name)}</a>`
-      : esc(authorView.name);
   const festivalName = relatedFestival
     ? (lang === 'en' ? (relatedFestival.name_en || relatedFestival.name) : relatedFestival.name)
     : '';
@@ -1993,7 +2171,7 @@ function articlePage(a, resolveEntities, lang = 'ja', festivals = [], editionsBy
   const festivalAside = relatedFestival
     ? `<section class="article-festival">
     <div class="article-festival-desktop">
-      <h2 class="mono red">Festival</h2>
+      <h2 class="mono red">${sectionHeadingHtml('festival', lang)}</h2>
       <a class="article-festival-name disp" href="${festivalHref}">${esc(festivalName)}</a>
       <a class="article-festival-details mono" href="${festivalHref}">Festival details →</a>
     </div>
@@ -2023,7 +2201,7 @@ function articlePage(a, resolveEntities, lang = 'ja', festivals = [], editionsBy
         <dl class="article-specs">
           <div><dt>WORDS BY</dt><dd>${authorHtml}</dd></div>
           <div><dt>PUBLISHED</dt><dd>${esc(fmtDate(a.date) || '—')}${updatedHtml}</dd></div>
-          <div><dt>READING TIME</dt><dd>${esc(a.readTime || 5)} MIN</dd></div>
+          <div><dt>READING TIME</dt><dd>${esc(readMinutes)} MIN</dd></div>
         </dl>
 ${festivalAside ? `        ${festivalAside}\n` : ''}${articleOverview ? `        ${articleOverview}\n` : ''}        <a class="article-sidebar-back mono" href="${hubHref}" data-article-hub-back="${hubHref}">${lang === 'en' ? 'All stories' : 'ALL STORIES'} →</a>
       </aside>
@@ -2049,18 +2227,7 @@ const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
    （"Hokkaido" "TOKYO" "SHIBUYA"）。JA ページの title に "Hokkaidoのテクノ・野外フェス" と
    出すと、利用者が実際に検索する「北海道」「札幌」「渋谷」と一致しない（2026-09-28 の GSC:
    `big fun 札幌 2026` 277表示、`the room 渋谷` 333表示）。知らない値はそのまま返す（嘘を書かない）。 */
-const PLACE_JA = {
-  hokkaido: '北海道', aomori: '青森', iwate: '岩手', miyagi: '宮城', akita: '秋田', yamagata: '山形', fukushima: '福島',
-  ibaraki: '茨城', tochigi: '栃木', gunma: '群馬', saitama: '埼玉', chiba: '千葉', tokyo: '東京', kanagawa: '神奈川',
-  niigata: '新潟', toyama: '富山', ishikawa: '石川', fukui: '福井', yamanashi: '山梨', nagano: '長野', gifu: '岐阜',
-  shizuoka: '静岡', aichi: '愛知', mie: '三重', shiga: '滋賀', kyoto: '京都', osaka: '大阪', hyogo: '兵庫', nara: '奈良',
-  wakayama: '和歌山', tottori: '鳥取', shimane: '島根', okayama: '岡山', hiroshima: '広島', yamaguchi: '山口',
-  tokushima: '徳島', kagawa: '香川', ehime: '愛媛', kochi: '高知', fukuoka: '福岡', saga: '佐賀', nagasaki: '長崎',
-  kumamoto: '熊本', oita: '大分', miyazaki: '宮崎', kagoshima: '鹿児島', okinawa: '沖縄',
-  kanto: '関東', hakuba: '白馬', kawasaki: '川崎', sapporo: '札幌', nagoya: '名古屋', kobe: '神戸', yokohama: '横浜',
-  shibuya: '渋谷', ebisu: '恵比寿', daikanyama: '代官山', nakameguro: '中目黒', omotesando: '表参道', jingumae: '神宮前',
-  hatagaya: '幡ヶ谷', shinsaibashi: '心斎橋', umeda: '梅田', kitahama: '北浜', 'jingu-marutamachi': '神宮丸太町',
-};
+const PLACE_JA = TJ_TAXONOMY.placeNames;   // 表は上の TJ_TAXONOMY（LP/magazine.js と同じ）
 const DETAIL_SPEC_LABELS_JA = {
   heading: '基本スペック',
   venueArea: 'エリア', venueAddress: '住所', venueAccess: 'アクセス', venueHours: '営業時間', venueCharge: '料金', venueType: 'タイプ',
@@ -2186,10 +2353,41 @@ function eventLdShared({ festival, edition, editions = [], lang }) {
   };
 }
 
+// 画面には日程未定のプログラムも残す。JSON-LD は開催回と同じく日付単位で出す。
+function programEventLd(program, parent, lang) {
+  const startDate = String(program.DATE || '');
+  const name = localizedValue(program.NAME, program.NAME_JA, '', lang);
+  if (!ISO_DATE.test(startDate) || !name) return null;
+
+  const place = String(program.PLACE || '').trim() || String(program.ROOM || '').trim();
+  let location = parent.location;
+  if (place) {
+    location = { '@type': 'Place', name: place };
+    const lat = String(program.LAT ?? '').trim();
+    const lng = String(program.LNG ?? '').trim();
+    if (lat && lng && Number.isFinite(Number(lat)) && Number.isFinite(Number(lng))) {
+      location.geo = { '@type': 'GeoCoordinates', latitude: Number(lat), longitude: Number(lng) };
+    }
+  }
+  if (!location) return null;
+
+  const url = safeUrl(program.URL);
+  return {
+    '@type': 'Event',
+    name,
+    startDate,
+    endDate: ISO_DATE.test(String(program.DATE_END || '')) ? program.DATE_END : startDate,
+    eventStatus: parent.eventStatus || 'https://schema.org/EventScheduled',
+    eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+    location,
+    ...(url ? { url } : {}),
+  };
+}
+
 /* 開催回を参照するページ（フェス・アーティスト・会場）で共用する
    最小のイベントノード。開催回の実データが不足している場合は、
    検索エンジンに不完全な Event を渡さない。 */
-function editionEventLd({ festival, edition, editions = [], lang, idSuffix = '#festival', includeUrl = true }) {
+function editionEventLd({ festival, edition, editions = [], lang, idSuffix = '#festival', includeUrl = true, programs = [] }) {
   const startDate = String(edition?.DATE_START || '');
   const locationAvailable = [
     edition?.LOCATION, edition?.LOCATION_JA, edition?.LOCATION_EN,
@@ -2199,7 +2397,7 @@ function editionEventLd({ festival, edition, editions = [], lang, idSuffix = '#f
 
   const festivalName = lang === 'en' ? (festival.name_en || festival.name) : festival.name;
   const festivalPath = `${lang === 'en' ? '/en' : ''}/festivals/${encodeURIComponent(festival.id)}.html`;
-  return {
+  const event = {
     '@type': 'Festival',
     '@id': `${BASE}/festivals/${encodeURIComponent(festival.id)}.html${idSuffix}`,
     name: `${festivalName || ''} ${editionLabel(editionIdentifier(edition))}`.trim(),
@@ -2209,6 +2407,12 @@ function editionEventLd({ festival, edition, editions = [], lang, idSuffix = '#f
     location: editionLocationLd(edition, lang),
     ...(includeUrl ? { url: `${BASE}${festivalPath}` } : {}),
   };
+  const subEvents = programs
+    .filter((p) => p.EDITION_ID === edition.EDITION_ID)
+    .map((p) => programEventLd(p, event, lang))
+    .filter(Boolean);
+  if (subEvents.length) event.subEvent = subEvents;
+  return event;
 }
 
 function editionDateHtml(ed, lang) {
@@ -2455,7 +2659,7 @@ function festivalFaqDetailsHtml(items, lang, artistHeading = false) {
     ? esc(item.answer).replace(esc(item.url), `<a href="${esc(safeUrl(item.url))}" target="_blank" rel="noopener">${esc(item.url)}</a>`)
     : esc(item.answer);
   const heading = artistHeading
-    ? '<div class="festival-section-heading"><h2 class="disp">FAQ</h2></div>'
+    ? `<div class="festival-section-heading"><h2 class="disp">${sectionHeadingHtml('faq', lang)}</h2></div>`
     : `<h2 class="detail-section-label">${lang === 'en' ? 'FREQUENTLY ASKED QUESTIONS' : 'よくある質問'}</h2>`;
   return `<section class="detail-section festival-faq festival-faq-details">
       ${heading}
@@ -2520,8 +2724,9 @@ function artistFaqItems(name, a, nearest, pastByFestival, lang) {
   if (pastByFestival.size) {
     const answer = [...pastByFestival.values()].slice(0, 5).map(({ festival, editions }) => {
       const label = lang === 'en' ? (festival.name_en || festival.name) : festival.name;
-      const years = [...new Set(editions.map((ed) => editionLabel(editionIdentifier(ed))))].join('・');
-      return `${label} ${years}`;
+      // 英語ページに「・」を出さない（段B の直し）。英語は年をかっこの中に「, 」で並べる。
+      const yearList = [...new Set(editions.map((ed) => editionLabel(editionIdentifier(ed))))];
+      return lang === 'en' ? `${label} (${yearList.join(', ')})` : `${label} ${yearList.join('・')}`;
     }).join(lang === 'en' ? ', ' : '、');
     items.push(lang === 'en'
       ? { question: `What festivals has ${name} played?`, answer }
@@ -2674,7 +2879,7 @@ function festivalRelatedCardsForPage(current, lang, allFestivals, editionsByFest
       <div class="related-card-info"><div class="related-card-date">${esc(date)}</div><div class="related-card-name">${esc(name)}</div><div class="related-card-loc">${esc(place)}</div></div>
     </a>`;
   }).join('');
-  return `<section class="detail-section related-festivals festival-more-festivals"><div class="festival-section-heading"><h2 class="disp">More festivals</h2><a class="mono" href="${prefix}/festivals.html">Full index →</a></div><div class="related-grid">${cards}</div></section>`;
+  return `<section class="detail-section related-festivals festival-more-festivals"><div class="festival-section-heading"><h2 class="disp">${sectionHeadingHtml('moreFestivals', lang)}</h2><a class="mono" href="${prefix}/festivals.html">Full index →</a></div><div class="related-grid">${cards}</div></section>`;
 }
 
 // 記事ページでも使う共有ボタン markup。
@@ -2865,15 +3070,15 @@ function festivalPageV2Body({ f, editions, lineupsByEdition, programs = [], arti
     : esc(editionLabel(editionIdentifier(currentEdition)) || '');
   const lineupEditionAttr = programModel ? ` data-edition-id="${esc(currentEdition?.EDITION_ID || '')}"` : '';
   const currentLineupPanel = `<section class="festival-tab-panel festival-program-section" id="lineup"${lineupEditionAttr} data-festival-panel="lineup" role="tabpanel" aria-labelledby="festival-tab-lineup">
-      <div class="festival-panel-heading"><h2 class="disp">Lineup</h2><span class="mono">${lineupHeadingMeta}</span></div>
+      <div class="festival-panel-heading"><h2 class="disp">${sectionHeadingHtml('lineup', lang)}</h2><span class="mono">${lineupHeadingMeta}</span></div>
       ${programModel ? FestivalPrograms.renderLineupGroups(programModel, programHelpers) : (lineupGroups || `<p class="festival-empty mono">${lang === 'en' ? 'Lineup information is not available.' : '出演者情報はありません。'}</p>`)}
     </section>`;
   const programHeadingMeta = programLayout === 'journey'
     ? `${esc(FestivalPrograms.formatDateRange({ DATE: currentEdition?.DATE_START, DATE_END: currentEdition?.DATE_END }) || '')} · ${esc(lang === 'en' ? placeEn(currentEdition?.PREF || f.city) : placeJa(currentEdition?.PREF || f.city))} · ${journeyPlaces.length} PLACES`
     : `${lang === 'en' ? 'Days' : '日程'} × ${programLayout === 'timetable' ? (lang === 'en' ? 'stages' : 'ステージ') : (lang === 'en' ? 'spaces' : '空間')} · ${esc(editionLabel(editionIdentifier(currentEdition)) || '')}`;
-  const programPanel = programModel ? `<section class="festival-tab-panel festival-program-section" id="${programLayout === 'timetable' ? 'timetable' : 'programs'}" data-festival-panel="${programLayout === 'timetable' ? 'timetable' : 'programs'}" role="tabpanel" aria-labelledby="festival-tab-${programLayout === 'timetable' ? 'timetable' : 'programs'}"><div class="festival-panel-heading"><h2 class="disp">${programLayout === 'timetable' ? 'Timetable' : 'Programs'}</h2><span class="mono">${programHeadingMeta}</span></div>${FestivalPrograms.renderProgramsPanel(programModel, programHelpers)}</section>` : '';
+  const programPanel = programModel ? `<section class="festival-tab-panel festival-program-section" id="${programLayout === 'timetable' ? 'timetable' : 'programs'}" data-festival-panel="${programLayout === 'timetable' ? 'timetable' : 'programs'}" role="tabpanel" aria-labelledby="festival-tab-${programLayout === 'timetable' ? 'timetable' : 'programs'}"><div class="festival-panel-heading"><h2 class="disp">${sectionHeadingHtml(programLayout === 'timetable' ? 'timetable' : 'programs', lang)}</h2><span class="mono">${programHeadingMeta}</span></div>${FestivalPrograms.renderProgramsPanel(programModel, programHelpers)}</section>` : '';
   const editionsPanel = `<section class="festival-tab-panel festival-editions-v2" id="editions" data-festival-panel="editions" role="tabpanel" aria-labelledby="festival-tab-editions">
-      <div class="festival-panel-heading"><h2 class="disp">Editions</h2><span class="mono">${editions.length} ${lang === 'en' ? 'indexed' : '開催回'}</span></div>
+      <div class="festival-panel-heading"><h2 class="disp">${sectionHeadingHtml('editions', lang)}</h2><span class="mono">${editions.length} ${lang === 'en' ? 'indexed' : '開催回'}</span></div>
       <div class="festival-edition-rows">${editions.map((edition) => {
         const editionStatus = String(edition.STATUS || '').trim().toLowerCase();
         const editionEnded = editionStatus === 'finished' || (ISO_DATE.test(String(edition.DATE_END || edition.DATE_START || '')) && String(edition.DATE_END || edition.DATE_START) < jstToday());
@@ -2883,9 +3088,9 @@ function festivalPageV2Body({ f, editions, lineupsByEdition, programs = [], arti
       ${pastLineupGroups ? `<div class="festival-past-lineups"><h3 class="mono red">${lang === 'en' ? 'Past lineups' : '過去の出演者'}</h3>${pastLineupGroups}</div>` : ''}
       ${historyHtml || ''}
     </section>`;
-  const storiesPanel = relatedHtml ? `<section class="festival-tab-panel festival-stories-panel" id="stories" data-festival-panel="stories" role="tabpanel" aria-labelledby="festival-tab-stories"><div class="festival-panel-heading"><h2 class="disp">Stories</h2><span class="mono">${relatedArticles.length}</span></div>${relatedHtml}</section>` : '';
+  const storiesPanel = relatedHtml ? `<section class="festival-tab-panel festival-stories-panel" id="stories" data-festival-panel="stories" role="tabpanel" aria-labelledby="festival-tab-stories"><div class="festival-panel-heading"><h2 class="disp">${sectionHeadingHtml('stories', lang)}</h2><span class="mono">${relatedArticles.length}</span></div>${relatedHtml}</section>` : '';
 
-  return `<article class="festival-detail-page festival-design-v2">
+  const body = `<article class="festival-detail-page festival-design-v2">
   <div class="festival-detail-inner">
     <header class="festival-detail-hero">
       ${heroHtml}
@@ -2903,16 +3108,16 @@ function festivalPageV2Body({ f, editions, lineupsByEdition, programs = [], arti
       <div class="festival-actions"><div class="festival-action-buttons">${actionButtons}</div>${relatedArticles.length ? `<span class="mono festival-shared">Shared by ${relatedArticles.length} ${relatedArticles.length === 1 ? 'story' : 'stories'} on Techno Japan</span>` : ''}</div>
 
       <nav class="tabs festival-tabs" role="tablist" aria-label="Festival details">
-        <button class="tab is-active" id="festival-tab-overview" type="button" role="tab" data-festival-tab="overview" aria-controls="overview" aria-selected="true" tabindex="0">Overview</button>${programModel ? `\n        <button class="tab" id="festival-tab-${programLayout === 'timetable' ? 'timetable' : 'programs'}" type="button" role="tab" data-festival-tab="${programLayout === 'timetable' ? 'timetable' : 'programs'}" aria-controls="${programLayout === 'timetable' ? 'timetable' : 'programs'}" aria-selected="false" tabindex="-1">${programLayout === 'timetable' ? 'Timetable' : 'Programs'}</button>` : ''}
-        <button class="tab" id="festival-tab-lineup" type="button" role="tab" data-festival-tab="lineup" aria-controls="lineup" aria-selected="false" tabindex="-1">Lineup</button>
-        <button class="tab" id="festival-tab-editions" type="button" role="tab" data-festival-tab="editions" aria-controls="editions" aria-selected="false" tabindex="-1">Editions</button>
-        ${relatedHtml ? '<button class="tab" id="festival-tab-stories" type="button" role="tab" data-festival-tab="stories" aria-controls="stories" aria-selected="false" tabindex="-1">Stories</button>' : ''}
+        <button class="tab is-active" id="festival-tab-overview" type="button" role="tab" data-festival-tab="overview" aria-controls="overview" aria-selected="true" tabindex="0">${sectionHeadingHtml('overview', lang)}</button>${programModel ? `\n        <button class="tab" id="festival-tab-${programLayout === 'timetable' ? 'timetable' : 'programs'}" type="button" role="tab" data-festival-tab="${programLayout === 'timetable' ? 'timetable' : 'programs'}" aria-controls="${programLayout === 'timetable' ? 'timetable' : 'programs'}" aria-selected="false" tabindex="-1">${sectionHeadingHtml(programLayout === 'timetable' ? 'timetable' : 'programs', lang)}</button>` : ''}
+        <button class="tab" id="festival-tab-lineup" type="button" role="tab" data-festival-tab="lineup" aria-controls="lineup" aria-selected="false" tabindex="-1">${sectionHeadingHtml('lineup', lang)}</button>
+        <button class="tab" id="festival-tab-editions" type="button" role="tab" data-festival-tab="editions" aria-controls="editions" aria-selected="false" tabindex="-1">${sectionHeadingHtml('editions', lang)}</button>
+        ${relatedHtml ? `<button class="tab" id="festival-tab-stories" type="button" role="tab" data-festival-tab="stories" aria-controls="stories" aria-selected="false" tabindex="-1">${sectionHeadingHtml('stories', lang)}</button>` : ''}
       </nav>
 
       <section class="festival-tab-panel festival-overview-panel" id="overview" data-festival-panel="overview" role="tabpanel" aria-labelledby="festival-tab-overview">
         <div class="festival-overview-grid">
           <div class="festival-overview-copy">${overviewDescription}${flyer ? `<div class="festival-flyer-wrap">${flyer}</div>` : ''}</div>
-          <aside class="festival-access"><div class="festival-panel-heading"><h2 class="mono red">Access</h2></div>${locationMapHtml}<span class="mono">${esc(location || '—')}</span>${featureStoryHtml}</aside>
+          <aside class="festival-access"><div class="festival-panel-heading"><h2 class="mono red">${sectionHeadingHtml('access', lang)}</h2></div>${locationMapHtml}<span class="mono">${esc(location || '—')}</span>${featureStoryHtml}</aside>
         </div>
         ${faqDetailsHtml || ''}
       </section>${programPanel ? `\n      ${programPanel}` : ''}
@@ -2929,6 +3134,9 @@ function festivalPageV2Body({ f, editions, lineupsByEdition, programs = [], arti
     </div>
   </div>
 </article>`;
+  // ACCESS があればタイル用スクリプトは読み込み済み。経路の全地点が座標未定なら地図自体がない。
+  const needsRouteTiles = programLayout === 'journey' && !hasGeo && programPanel.includes('class="festival-route-map tj-map"');
+  return { body, needsRouteTiles };
 }
 
 function programResolutionForEdition(programs, edition, lineupsByEdition) {
@@ -2951,7 +3159,7 @@ function festivalPage(f, festivalEditions, lineupsByEdition, artistsById, allArt
   // このフェスに紐づく記事（ARTICLES.festivalId で関連付け）
   const related = (articles || []).filter((a) => a.festivalId === f.id && isArticleLive(a));
   const relatedHtml = related.length
-    ? relatedStoryCardsHtml(related, lang, { forceEnglishPath: true, compactDate: true, wide: true, heading: 'Stories', clauseBreakSub: true })
+    ? relatedStoryCardsHtml(related, lang, { forceEnglishPath: true, compactDate: true, wide: true, heading: sectionHeadingHtml('stories', lang), clauseBreakSub: true })
     : '';
 
   const editions = [...festivalEditions].sort((a, b) => {
@@ -3097,12 +3305,6 @@ function festivalPage(f, festivalEditions, lineupsByEdition, artistsById, allArt
     : { layout: null, warnings: [] };
   const programLayoutForPage = currentProgramResolution.layout;
 
-  const programByEdition = new Map();
-  programs.filter((p) => String(p.EDITION_ID || '') === String(currentEdition?.EDITION_ID || '')).forEach((p) => {
-    const list = programByEdition.get(currentEdition.EDITION_ID) || [];
-    list.push({ '@type': 'Event', name: lang === 'en' ? (p.NAME || '') : (p.NAME_JA || p.NAME || ''), ...(ISO_DATE.test(String(p.DATE || '')) ? { startDate: p.DATE } : {}), ...(ISO_DATE.test(String(p.DATE_END || p.DATE || '')) ? { endDate: p.DATE_END || p.DATE } : {}), ...(p.PLACE || p.ROOM ? { location: { '@type': 'Place', name: p.PLACE || p.ROOM } } : {}) });
-    programByEdition.set(currentEdition.EDITION_ID, list);
-  });
   const subEvents = editions.map((ed) => ({
     edition: ed,
     event: editionEventLd({
@@ -3112,6 +3314,8 @@ function festivalPage(f, festivalEditions, lineupsByEdition, artistsById, allArt
       lang,
       idSuffix: `#edition-${encodeURIComponent(ed.EDITION_ID)}`,
       includeUrl: false,
+      programs: ed.EDITION_ID === currentEdition?.EDITION_ID && ['programs', 'journey'].includes(programLayoutForPage)
+        ? programs : [],
     }),
   })).filter(({ event }) => event).map(({ edition: ed, event }) => ({
     ...event,
@@ -3128,11 +3332,6 @@ function festivalPage(f, festivalEditions, lineupsByEdition, artistsById, allArt
        全件 Offline で事実として正しい。2026-08-15 追加（AUDIT §9-90）。 */
     eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
     ...(ed.TICKETURL ? { offers: { '@type': 'Offer', url: ed.TICKETURL } } : {}),
-    ...(ed.EDITION_ID === currentEdition?.EDITION_ID
-      && programByEdition.get(ed.EDITION_ID)?.length
-      && ['programs', 'journey'].includes(programLayoutForPage)
-      ? { subEvent: programByEdition.get(ed.EDITION_ID) }
-      : {}),
   }));
 
   const jsonLd = {
@@ -3159,7 +3358,7 @@ function festivalPage(f, festivalEditions, lineupsByEdition, artistsById, allArt
   };
 
   const endedNotice = ended ? (lang === 'en' ? "The next edition hasn't been announced yet. We'll update this page." : '次回の開催は未発表です。決まり次第このページで更新します。') : '';
-  const body = festivalPageV2Body({ f, editions, lineupsByEdition, programs, artistsById, allArtistsById, lang, name, canonical, summary, faqItems, relatedHtml, relatedArticles: related, lineupEdition, ended, endedNotice, allFestivals, editionsByFestival, modified, programResolution: currentProgramResolution });
+  const { body, needsRouteTiles } = festivalPageV2Body({ f, editions, lineupsByEdition, programs, artistsById, allArtistsById, lang, name, canonical, summary, faqItems, relatedHtml, relatedArticles: related, lineupEdition, ended, endedNotice, allFestivals, editionsByFestival, modified, programResolution: currentProgramResolution });
   const faqLd = faqItems.length ? {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
@@ -3170,7 +3369,7 @@ function festivalPage(f, festivalEditions, lineupsByEdition, artistsById, allArt
     })),
   } : null;
   const programScripts = programLayoutForPage
-    ? `${programLayoutForPage === 'journey' ? `\n<script src="/map-tiles.js?v=${MAP_TILES_JS_VERSION}" defer></script>` : ''}\n<script src="/festival-programs.js?v=${FESTIVAL_PROGRAMS_JS_VERSION}"></script>`
+    ? `${needsRouteTiles ? `\n<script src="/map-tiles.js?v=${MAP_TILES_JS_VERSION}" defer></script>` : ''}\n<script src="/festival-programs.js?v=${FESTIVAL_PROGRAMS_JS_VERSION}"></script>`
     : '';
   return { file: path.join(LP_DIR, ...(lang === 'en' ? ['en', 'festivals'] : ['festivals']), `${f.id}.html`), html: page({ title, desc: metaDesc, canonical, image, ogType: 'website', jsonLd: [jsonLd, breadcrumbLd('FESTIVALS', '/festivals.html', name, canonical), ...(faqLd ? [faqLd] : [])], body, lang, altHref, currentKey: 'festivals', extraStyles: programLayoutForPage ? `<link rel="stylesheet" href="/festival-programs.css?v=${FESTIVAL_PROGRAMS_CSS_VERSION}">` : '', extraScripts: LANG_TOGGLE_SCRIPT + `\n<script src="/magazine.js?v=${MAGAZINE_JS_VERSION}"></script>\n<script src="/favorites.js?v=${FAVORITES_JS_VERSION}"></script>${programScripts}`, backgroundLayer: true }) };
 }
@@ -3345,7 +3544,7 @@ function artistPage(a, artistsById, lang = 'ja', artistAppearances = new Map(), 
   const pastBlock = pastRows ? `\n      <div class="artist-past">${pastRows}</div>` : '';
   const appearancesHtml = upcoming.length || pastGroups.length
     ? `<section class="artist-appearances">
-      <div class="festival-section-heading"><h2 class="disp">Appearances</h2></div>
+      <div class="festival-section-heading"><h2 class="disp">${sectionHeadingHtml('appearances', lang)}</h2></div>
       <div class="artist-appearance-columns row mono"><span>Date</span><span>Festival</span><span class="hide">Location</span><span>Status</span></div>${upcomingBlock}${pastBlock}
     </section>`
     : '';
@@ -3354,7 +3553,7 @@ function artistPage(a, artistsById, lang = 'ja', artistAppearances = new Map(), 
     .filter(Boolean);
   const homeVenuesHtml = homeVenues.length
     ? `<section class="venue-nearby artist-home-venues">
-      <div class="festival-section-heading"><h2 class="disp">HOME VENUE</h2></div>
+      <div class="festival-section-heading"><h2 class="disp">${sectionHeadingHtml('homeVenue', lang)}</h2></div>
       <div class="venue-nearby-grid">${homeVenues.map((venue) => {
         const venueName = lang === 'en' ? (venue.name_en || venue.name) : venue.name;
         const venueArea = lang === 'en' ? placeEn(venue.area || venue.city) : placeJa(venue.area || venue.city);
@@ -3387,10 +3586,12 @@ function artistPage(a, artistsById, lang = 'ja', artistAppearances = new Map(), 
     ...relatedCandidates.filter((candidate) => candidate.common === 0 && candidate.sameOrigin).sort(relatedComparator),
     ...relatedCandidates.filter((candidate) => candidate.common === 0 && !candidate.sameOrigin).sort(relatedComparator),
   ].slice(0, 5);
-  const relatedHeading = genreLine ? `Related · ${genreLine}` : 'Related artists';
+  const relatedHeading = sectionHeadingHtml('relatedArtists', lang, genreLine
+    ? { en: `Related · ${genreLine}`, small: `RELATED · ${genreLine}` }
+    : { small: 'RELATED ARTISTS' });
   const relatedHtml = relatedArtists.length
     ? `<section class="artist-related-artists">
-      <div class="festival-section-heading"><h2 class="disp">${esc(relatedHeading)}</h2><a class="mono" href="${hubHref}">All artists →</a></div>
+      <div class="festival-section-heading"><h2 class="disp">${relatedHeading}</h2><a class="mono" href="${hubHref}">All artists →</a></div>
       <div class="artist-related-grid">${relatedArtists.map(({ artist }) => {
         const relatedName = lang === 'en' ? (artist.name_en || artist.name) : artist.name;
         const relatedGenres = artistGenres(artist).join(' / ');
@@ -3417,7 +3618,7 @@ function artistPage(a, artistsById, lang = 'ja', artistAppearances = new Map(), 
   }), 3, { includeNews: true });
   const articlesHtml = artistArticles.length
     ? `<section class="artist-stories">
-      <div class="festival-section-heading"><h2 class="disp">Stories</h2><a class="mono" href="${prefix}/news.html">All stories →</a></div>
+      <div class="festival-section-heading"><h2 class="disp">${sectionHeadingHtml('stories', lang)}</h2><a class="mono" href="${prefix}/news.html">All stories →</a></div>
       ${relatedStoryCardsHtml(artistArticles, lang, { forceEnglishPath: true, compactDate: true, grid: true, heading: '' })}
     </section>`
     : '';
@@ -3442,7 +3643,7 @@ function artistPage(a, artistsById, lang = 'ja', artistAppearances = new Map(), 
 
   const body = `<article class="detail-page artist-detail artist-detail-v2">
   <div class="wrap artist-detail-wrap">
-    <nav class="artist-breadcrumb mono" aria-label="Breadcrumb"><a href="${hubHref}">Artists</a><span>/</span><span>${esc(name)}</span></nav>
+    <nav class="artist-breadcrumb mono" aria-label="Breadcrumb"><a href="${hubHref}">${sectionHeadingHtml('crumbArtists', lang)}</a><span>/</span><span>${esc(name)}</span></nav>
     <section class="artist-head">
       <div class="artist-head-photo img">${headImage}</div>
       <div class="artist-head-copy">
@@ -3936,7 +4137,7 @@ function venuePage(v, lang = 'ja', allFestivals = [], editionsByFestival = new M
   }).join('');
   const upcomingCount = venueFestivals.filter((item) => item.upcoming).length;
   const eventsHtml = venueFestivals.length ? `<section class="venue-events" data-venue-events data-venue-event-default="${upcomingCount ? 'upcoming' : 'past'}">
-      <div class="festival-section-heading"><h2 class="disp">Upcoming at ${esc(name)}</h2><div class="venue-event-tabs"><button class="chip${upcomingCount ? ' is-active' : ''}" type="button" data-venue-event-toggle="upcoming" aria-pressed="${upcomingCount ? 'true' : 'false'}">Upcoming</button><button class="chip${upcomingCount ? '' : ' is-active'}" type="button" data-venue-event-toggle="past" aria-pressed="${upcomingCount ? 'false' : 'true'}">Past</button></div></div>
+      <div class="festival-section-heading"><h2 class="disp">${sectionHeadingHtml('upcomingAt', lang, { en: `Upcoming at ${name}`, small: `UPCOMING AT ${name}` })}</h2><div class="venue-event-tabs"><button class="chip${upcomingCount ? ' is-active' : ''}" type="button" data-venue-event-toggle="upcoming" aria-pressed="${upcomingCount ? 'true' : 'false'}">Upcoming</button><button class="chip${upcomingCount ? '' : ' is-active'}" type="button" data-venue-event-toggle="past" aria-pressed="${upcomingCount ? 'false' : 'true'}">Past</button></div></div>
       <div class="venue-event-columns row mono"><span>Date</span><span>Event</span><span class="hide">Lineup</span><span>Status</span></div>
       ${venueEventRows}
     </section>` : '';
@@ -3947,7 +4148,7 @@ function venuePage(v, lang = 'ja', allFestivals = [], editionsByFestival = new M
   const nearby = withDistance.slice(0, 4);
   const nearbyCardSizes = '(max-width: 900px) calc((100vw - 48px) / 2), calc((min(100vw, 1360px) - 80px - 72px) / 4)';
   const nearbyHtml = nearby.length ? `<section class="venue-nearby">
-      <div class="festival-section-heading"><h2 class="disp">Nearby · ${esc(city || 'Japan')}</h2><a class="mono" href="${hubHref}">All venues →</a></div>
+      <div class="festival-section-heading"><h2 class="disp">${sectionHeadingHtml('nearby', lang, { en: `Nearby · ${city || 'Japan'}`, small: `NEARBY · ${city || 'Japan'}` })}</h2><a class="mono" href="${hubHref}">All venues →</a></div>
       <div class="venue-nearby-grid">${nearby.map((near) => {
         const nearName = lang === 'en' ? (near.name_en || near.name) : near.name;
         const nearArea = lang === 'en' ? placeEn(near.area || near.city) : placeJa(near.area || near.city);
@@ -3962,14 +4163,14 @@ function venuePage(v, lang = 'ja', allFestivals = [], editionsByFestival = new M
       }).join('')}</div>
     </section>` : '';
   const storiesHtml = venueArticles.length ? `<section class="artist-stories venue-stories">
-      <div class="festival-section-heading"><h2 class="disp">Stories</h2><a class="mono" href="${prefix}/news.html">All stories →</a></div>
+      <div class="festival-section-heading"><h2 class="disp">${sectionHeadingHtml('stories', lang)}</h2><a class="mono" href="${prefix}/news.html">All stories →</a></div>
       ${relatedStoryCardsHtml(venueArticles, lang, { forceEnglishPath: true, compactDate: true, grid: true, heading: '' })}
     </section>` : '';
   const venueArtists = [...artistsById.values()]
     .filter((artist) => articleRefIds(artist, 'venueIds').includes(String(v.id || '').toLowerCase()))
     .sort((a, b) => String(a.name || '').localeCompare(String(b.name || ''), 'ja') || String(a.id).localeCompare(String(b.id)));
   const venueArtistsHtml = venueArtists.length ? `<section class="artist-related-artists venue-artists">
-      <div class="festival-section-heading"><h2 class="disp">RESIDENTS</h2></div>
+      <div class="festival-section-heading"><h2 class="disp">${sectionHeadingHtml('residents', lang)}</h2></div>
       <div class="artist-related-grid">${venueArtists.map((artist) => {
         const artistName = lang === 'en' ? (artist.name_en || artist.name) : artist.name;
         const artistGenreText = artistGenres(artist).join(' / ');
@@ -3984,7 +4185,7 @@ function venuePage(v, lang = 'ja', allFestivals = [], editionsByFestival = new M
 
   const body = `<article class="detail-page venue-detail venue-detail-v2">
   <div class="wrap venue-detail-wrap">
-    <nav class="venue-breadcrumb mono" aria-label="Breadcrumb"><a href="${hubHref}">Venues</a><span>/</span>${city ? `<a href="${hubHref}?area=${encodeURIComponent(cityRaw)}">${esc(city)}</a><span>/</span>` : ''}<span>${esc(name)}</span></nav>
+    <nav class="venue-breadcrumb mono" aria-label="Breadcrumb"><a href="${hubHref}">${sectionHeadingHtml('crumbVenues', lang)}</a><span>/</span>${city ? `<a href="${hubHref}?area=${encodeURIComponent(cityRaw)}">${esc(city)}</a><span>/</span>` : ''}<span>${esc(name)}</span></nav>
     ${galleryHtml}
     <section class="venue-head">
       <div class="venue-head-copy">
@@ -4081,14 +4282,25 @@ const EN_PAGES = new Set(['index.html', 'about.html', 'submit.html', 'writers.ht
 // EN ハブの meta description（JA は日英併記なので英語のみに差し替える）
 const EN_HUB_DESC = {
   'submit.html': "Submit a techno or underground electronic music festival or event held in Japan for consideration by Techno Japan. Listing is free of charge.",
-  'writers.html': "Write for TECHNO JAPAN — report on Japan's underground dance music scene from the perspective of someone who is there.",
-  'festivals.html': "Techno, house and open-air festivals across Japan. Browse by date, region and genre — the definitive guide to Japan's electronic music festivals.",
+  // 2026-12 ユニット4（SEO A1・A8）: エムダッシュと「definitive」（最上級に近い）を外した。
+  'writers.html': "Write for TECHNO JAPAN and report on Japan's underground dance music scene from the perspective of someone who is there.",
+  'festivals.html': "Techno, house and open-air festivals and raves across Japan. Browse dates, line-ups and places by region and by month.",
   'artists.html': "DJs and artists shaping Japan's underground techno and house scene. Profiles, genres and festival appearances.",
   'venues.html': "Clubs, warehouses and music bars across Japan. The venues that define the country's underground electronic music scene.",
   'news.html': "Stories, interviews and reports from Japan's underground techno and house scene.",
   'index.html': "Techno and house festivals, raves, clubs and artists in Japan, in English and Japanese. Previews, line-up news and reports from the floor.",
-  'about.html': "About TECHNO JAPAN — a selective media for Japan's underground dance music scene. AUTHENTIC / SELECTIVE / BORDERLESS / INDEPENDENT.",
+  'about.html': "About TECHNO JAPAN, a selective media for Japan's underground dance music scene. AUTHENTIC / SELECTIVE / BORDERLESS / INDEPENDENT.",
   'favorites.html': "Your saved festivals, artists, and venues from Japan's underground scene.",
+};
+
+/* 一覧の題（SEO A1。2026-12 ユニット4）。日本語ページの題は日本語にしたので、英語ページは
+   <title>・og:title・twitter:title・CollectionPage.name をこの英語に差し替える（enHubFromJa の replaceHubTitle）。
+   区切りは " | "、エムダッシュと最上級は使わない。トップは EN_PAGE_TEXT['index.html'] で差し替えている。 */
+const EN_HUB_TITLE = {
+  'news.html': "News and Stories from Japan's Underground | TECHNO JAPAN",
+  'festivals.html': 'Techno and Open-Air Festivals in Japan | TECHNO JAPAN',
+  'venues.html': 'Techno Clubs and Venues in Japan | TECHNO JAPAN',
+  'artists.html': "DJs and Artists in Japan's Techno Scene | TECHNO JAPAN",
 };
 
 // 本文に残る日本語の固定文言（データ由来の日本語は対象外）
@@ -4111,7 +4323,7 @@ const EN_PAGE_TEXT = {
     ['<title>TECHNO JAPAN｜日本のテクノ・ハウスのフェス、クラブ、アーティスト</title>', '<title>TECHNO JAPAN | Techno, Festivals and Clubs in Japan</title>'],
     ['<meta property="og:title" content="TECHNO JAPAN｜日本のテクノ・ハウスのフェス、クラブ、アーティスト">', '<meta property="og:title" content="TECHNO JAPAN | Techno, Festivals and Clubs in Japan">'],
     ['<meta name="twitter:title" content="TECHNO JAPAN｜日本のテクノ・ハウスのフェス、クラブ、アーティスト">', '<meta name="twitter:title" content="TECHNO JAPAN | Techno, Festivals and Clubs in Japan">'],
-    ['<h1 class="top2-title">日本のテクノ・ハウスのフェス、クラブ、アーティストを伝えるメディア</h1>', '<h1 class="top2-title">A media guide to techno and house festivals, clubs and artists in Japan</h1>'],
+    ['<h1 class="top2-title">日本のテクノ・ハウスのフェス、クラブ、アーティストを伝えるメディア</h1>', '<h1 class="top2-title">Covering techno and house festivals, clubs and artists in Japan</h1>'],
     ['<h2>新着記事 <span class="top2-en">LATEST</span></h2>', '<h2>Latest</h2>'],
     ['">すべて見る</a>', '">See all</a>'],
     ['<h2>これからのフェス・レイヴ <span class="top2-en">UPCOMING</span></h2>', '<h2>Upcoming festivals and raves</h2>'],
@@ -4128,9 +4340,17 @@ const EN_PAGE_TEXT = {
   ],
   'news.html': [
     ['並べ替え', 'Sort'],
+    ['<h1 class="disp pagehead pagehead-ja">ニュース・記事 <span class="pagehead-en">NEWS</span></h1>', '<h1 class="disp pagehead">News</h1>'],
   ],
   'artists.html': [
     ['アーティスト一覧', 'All artists'],
+    ['<h1 class="disp pagehead pagehead-ja">アーティスト <span class="pagehead-en">ARTISTS</span></h1>', '<h1 class="disp pagehead">Artists</h1>'],
+  ],
+  'festivals.html': [
+    ['<h1 class="disp pagehead pagehead-ja">フェス・レイヴ <span class="pagehead-en">FESTIVALS</span></h1>', '<h1 class="disp pagehead">Festivals</h1>'],
+  ],
+  'venues.html': [
+    ['<h1 class="disp pagehead pagehead-ja">会場 <span class="pagehead-en">VENUES</span></h1>', '<h1 class="disp pagehead">Venues</h1>'],
   ],
   'submit.html': [
     ['Techno Japanへのフェスティバル・イベント掲載申請。掲載は無料です。', 'Submit a festival or event for consideration by Techno Japan. Listing is free of charge.'],
@@ -4324,6 +4544,7 @@ function enHubFromJa(html, page) {
     }
     s = replaceCollectionPageDesc(s, d, page);
   }
+  if (EN_HUB_TITLE[page]) s = replaceHubTitle(s, EN_HUB_TITLE[page], page);
 
   // Buttondown の言語タグだけは固定 HTML 属性を置換する。JS の式や
   // data.js の参照を置換すると、別の式まで巻き込むため行わない。
@@ -4337,6 +4558,7 @@ function enHubFromJa(html, page) {
   // 会場名は EDITIONS の LOCATION が英字表記を持っているぶんだけ英語になる。
   const links = EN_HUB_LINKS[page];
   if (links) s = replaceHubLinksBlock(s, links.marker, links.html, `en/${page}`);
+  for (const filter of (EN_HUB_FILTERS[page] || [])) s = replaceHubLinksBlock(s, filter.marker, filter.html, `en/${page}`);
 
   // 内部リンク: EN 版があるページだけ /en/ へ。相対・絶対の両表記に対応する。
   s = s.replace(/href="\/?((?:index|news|festivals|artists|venues|about|submit|writers|favorites)\.html)(\?[^\"]*)?"/g,
@@ -4456,6 +4678,36 @@ function replaceCollectionPageDesc(html, desc, page) {
     }
     return out;
   });
+}
+
+/* 一覧の題を英語に。日本語の題を <title> から読み、og:title・twitter:title・CollectionPage.name の
+   同じ文字列だけを差し替える（JSON-LD は JSON として読んで name を確かめる。生の塊を正規表現で書き換えない）。
+   どこか1つでも見つからなければビルドを止める（日本語の題が英語ページに残る事故を防ぐ）。 */
+function replaceHubTitle(html, title, page) {
+  const ja = (html.match(/<title>([^<]*)<\/title>/) || [])[1];
+  if (!ja) throw new Error(`${page}: <title> が見つからない`);
+  let out = html;
+  for (const [from, to] of [
+    [`<title>${ja}</title>`, `<title>${esc(title)}</title>`],
+    [`<meta property="og:title" content="${ja}">`, `<meta property="og:title" content="${esc(title)}">`],
+    [`<meta name="twitter:title" content="${ja}">`, `<meta name="twitter:title" content="${esc(title)}">`],
+  ]) {
+    if (out.split(from).length - 1 !== 1) throw new Error(`${page}: 題の置換元が1件ではない: ${from.slice(0, 40)}…`);
+    out = out.replace(from, to);
+  }
+  let named = 0;
+  out = out.replace(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g, (block, json) => {
+    let parsed;
+    try { parsed = JSON.parse(json); } catch { return block; }
+    const items = Array.isArray(parsed) ? parsed : [parsed];
+    if (!items.some((o) => o && o['@type'] === 'CollectionPage' && o.name === ja)) return block;
+    const literal = `"name": ${JSON.stringify(ja)}`;
+    if (block.split(literal).length - 1 !== 1) throw new Error(`${page}: CollectionPage.name を特定できない（整形が想定と違う）`);
+    named += 1;
+    return block.replace(literal, `"name": ${JSON.stringify(title)}`);
+  });
+  if (named !== 1) throw new Error(`${page}: CollectionPage.name の置換が${named}件（1件必須）`);
+  return out;
 }
 
 function hreflangPair(page, self) {
@@ -4745,6 +4997,7 @@ function main() {
   }
   data.ARTICLES = sourceArticles.filter((article) => isArticleLive(article, now));
   const { ARTISTS = [], FESTIVALS = [], VENUES = [], ARTICLES = [] } = data;
+  VISITING_JAPAN_STORIES = ARTICLES.filter((article) => Array.isArray(article?.tags) && article.tags.some((tag) => String(tag).trim().toLowerCase() === VISITING_JAPAN_TAG)).length;
   console.log(`Hub data: ${writeHubDataJs(data) ? 'updated' : 'unchanged'}`);
   const EDITIONS = loadItems(EDITIONS_PATH, 'editions.json');
   const PROGRAMS = loadOptionalItems(PROGRAMS_PATH, 'programs.json');
@@ -4998,6 +5251,57 @@ ${FAVICON_TAGS}
       written: writeHubLinks('venues.html', 'VENUES', hubLinkList(pubVenues, 'venues', (v) => v.name || '')),
     },
   };
+  /* JS が無い時の絞り込みのリンク（SEO A9・2026-12 段B の直し）。件数0の物は出さない（数え方は magazine.js と同じ規則）。 */
+  const hubFilterBlocks = (lang) => {
+    const festivalsById = new Map(FESTIVALS.map((festival) => [String(festival.id), festival]));
+    const articleCount = (pred) => pubArticles.filter(pred).length;
+    const categoryItems = TJ_TAXONOMY.categories
+      .filter((c) => articleCount((a) => String(a.category || '').toUpperCase() === c.value) > 0)
+      .map((c) => ({ def: c, href: `/news.html?category=${encodeURIComponent(c.value)}` }));
+    const articleRegionItems = TJ_TAXONOMY.regions
+      .filter((r) => articleCount((a) => taxArticleRegions(a, festivalsById).includes(r.value)) > 0)
+      .map((r) => ({ def: r, href: `/news.html?region=${r.value}` }));
+    const festRanges = pubFests.map((f) => {
+      const [start, endRaw] = String(f.date || '').split('/');
+      const end = endRaw || start;
+      return ISO_DATE.test(start || '') && ISO_DATE.test(end || '') && end >= start ? { f, start, end } : null;
+    }).filter(Boolean);
+    const upcoming = festRanges.filter((x) => x.end >= today);
+    const whenItems = TJ_TAXONOMY.periods.filter((p) => {
+      const r = taxPeriodRange(p.value, today);
+      return r && upcoming.some((x) => x.start <= r.end && x.end >= r.start);
+    }).map((p) => ({ def: p, href: `/festivals.html?when=${p.value}` }));
+    const festRegionItems = TJ_TAXONOMY.regions
+      .filter((r) => festRanges.some((x) => taxRegionOfPlace(x.f.city, x.f.country) === r.value))
+      .map((r) => ({ def: r, href: `/festivals.html?season=all&region=${r.value}` }));
+    const venueRegionItems = TJ_TAXONOMY.regions
+      .filter((r) => pubVenues.some((v) => taxRegionOfPlace(v.city, v.country) === r.value))
+      .map((r) => ({ def: r, href: `/venues.html?region=${r.value}` }));
+    const regionLabel = { ja: '地域', sub: 'REGION', en: 'Region' };
+    return {
+      'news.html': [
+        { marker: 'FILTER_NEWS_CATEGORY', html: noscriptFilterLinks(lang, [{ allHref: '/news.html', items: categoryItems }]) },
+        { marker: 'FILTER_NEWS_REGION', html: noscriptFilterLinks(lang, [{ label: regionLabel, allHref: '/news.html', items: articleRegionItems }]) },
+      ],
+      'festivals.html': [
+        { marker: 'FILTER_FESTIVALS', html: noscriptFilterLinks(lang, [
+          { label: { ja: '時期', sub: 'WHEN', en: 'When' }, allHref: '/festivals.html', items: whenItems },
+          { label: regionLabel, allHref: '/festivals.html?season=all', items: festRegionItems },
+        ]) },
+      ],
+      'venues.html': [
+        { marker: 'FILTER_VENUES_REGION', html: noscriptFilterLinks(lang, [{ label: regionLabel, allHref: '/venues.html', items: venueRegionItems }]) },
+      ],
+      'index.html': [
+        { marker: 'FILTER_TOP_CATEGORIES', html: noscriptFilterLinks(lang, [{ items: categoryItems }]) },
+      ],
+    };
+  };
+  const jaFilterBlocks = hubFilterBlocks('ja');
+  for (const [fileName, blocks] of Object.entries(jaFilterBlocks)) {
+    for (const block of blocks) writeHubLinks(fileName, block.marker, block.html);
+  }
+  EN_HUB_FILTERS = hubFilterBlocks('en');
   const festivalExtra = festivalHubExtraBlock(pubFests);
   const festivalHubFile = path.join(LP_DIR, 'festivals.html');
   const festivalHubSource = fs.readFileSync(festivalHubFile, 'utf8');
@@ -5071,6 +5375,10 @@ ${FAVICON_TAGS}
   }
 }
 
-export { venueMetaDescriptionHasCapacity, venueMetaDescription, venueIntroHasCapacity, venueGeneratedDescription, artistBookingHtml };
+export { venueMetaDescriptionHasCapacity, venueMetaDescription, venueIntroHasCapacity, venueGeneratedDescription, artistBookingHtml, editionEventLd, festivalPage, prepareContentDateSnapshots };
 
-if (path.basename(process.argv[1] || '') === 'build-detail-pages.mjs') main();
+if (path.basename(process.argv[1] || '') === 'build-detail-pages.mjs') {
+  // 詳細ページとハブが同じ最新寸法を参照できるよう、ページ生成時だけ先に再生成する。
+  await import('./build-image-dimensions.mjs');
+  main();
+}

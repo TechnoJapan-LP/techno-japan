@@ -1,6 +1,6 @@
 {
-  "_generatedAt": "2026-12-16T14:27:05.040Z",
-  "count": 372,
+  "_generatedAt": "2026-12-17T21:54:39.415Z",
+  "count": 377,
   "items": [
     {
       "EDITION_ID": "99flags-2026",
@@ -1137,7 +1137,8 @@
       "DATE_END": "2026-10-25",
       "LOCATION": "Kyoto (Ohara Sanso / ACG Villa Kyoto / Kurama Mountain / Ochill TeaRoom)",
       "FLYER": "images/festivals/wonderfruit-kyoto-2026-flyer.jpg",
-      "STATUS": "finished"
+      "STATUS": "finished",
+      "PROGRAM_LAYOUT": "journey"
     },
     {
       "EDITION_ID": "wormhole-2024",
@@ -1905,6 +1906,7 @@
       "EDITION": "2007",
       "DATE_START": "2007-08-26",
       "DATE_END": "2007-08-26",
+      "LOCATION": "Sapporo Art Park (special venue below the Outdoor Stage)",
       "LOCATION_JA": "札幌芸術の森 野外ステージ下 特設会場",
       "PREF": "Hokkaido",
       "STATUS": "finished"
@@ -4905,6 +4907,68 @@
       "LOCATION": "Secret location, North Kanto",
       "LOCATION_JA": "北関東（非公開会場）",
       "STATUS": "finished"
+    },
+    {
+      "EDITION_ID": "kyotophonie-2023",
+      "FESTIVAL_ID": "kyotophonie",
+      "EDITION": "2023",
+      "DATE_START": "2023-04-15",
+      "DATE_END": "2023-05-13",
+      "LOCATION": "Kyoto (Komyo-in / Kongo Noh Theatre / ROHM Theatre Kyoto / CLUB METRO and more)",
+      "LOCATION_JA": "光明院 / 金剛能楽堂 / ロームシアター京都 / CLUB METRO ほか",
+      "PREF": "Kyoto",
+      "STATUS": "finished"
+    },
+    {
+      "EDITION_ID": "kyotophonie-2023-2",
+      "FESTIVAL_ID": "kyotophonie",
+      "EDITION": "2023",
+      "DATE_START": "2023-10-07",
+      "DATE_END": "2023-10-08",
+      "LOCATION": "Amanohashidate",
+      "LOCATION_JA": "天橋立",
+      "PREF": "Kyoto",
+      "ADDRESS": "京都府宮津市文珠",
+      "LAT": "35.55542",
+      "LNG": "135.180222",
+      "STATUS": "finished"
+    },
+    {
+      "EDITION_ID": "kyotophonie-2025",
+      "FESTIVAL_ID": "kyotophonie",
+      "EDITION": "2025",
+      "DATE_START": "2025-04-12",
+      "DATE_END": "2025-05-11",
+      "LOCATION": "Kyoto (CLUB METRO / Hulic Hall Kyoto / ROHM Theatre Kyoto and more)",
+      "LOCATION_JA": "CLUB METRO / ヒューリックホール京都 / ロームシアター京都 ほか",
+      "PREF": "Kyoto",
+      "STATUS": "finished"
+    },
+    {
+      "EDITION_ID": "kyotophonie-2026",
+      "FESTIVAL_ID": "kyotophonie",
+      "EDITION": "2026",
+      "DATE_START": "2026-04-18",
+      "DATE_END": "2026-05-17",
+      "LOCATION": "Kyoto",
+      "LOCATION_JA": "京都市内",
+      "PREF": "Kyoto",
+      "STATUS": "finished"
+    },
+    {
+      "EDITION_ID": "kyotophonie-2027",
+      "FESTIVAL_ID": "kyotophonie",
+      "EDITION": "2027",
+      "DATE_START": "2027-04-17",
+      "DATE_END": "2027-05-16",
+      "LOCATION": "Kyoto (Ryosoku-in / Kyoto International Conference Center / Kyoto Concert Hall / ROHM Theatre Kyoto / CLUB METRO)",
+      "LOCATION_JA": "両足院 / 国立京都国際会館 / 京都コンサートホール / ロームシアター京都 / CLUB METRO",
+      "PREF": "Kyoto",
+      "ADDRESS": "京都府京都市東山区小松町584（両足院）",
+      "LAT": "35.001129",
+      "LNG": "135.773956",
+      "TICKETURL": "https://kyotophonie.jp/tickets/",
+      "STATUS": "announced"
     },
     {
       "EDITION_ID": "euphoria-2025",

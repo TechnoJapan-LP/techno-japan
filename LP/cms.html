@@ -30,7 +30,7 @@
      ここを足さないことでブラウザに強制させている。
      ここに techno-japan.media を足すと、ローカルCMSの Publish Now が本物になる。
      足す前に §9-95 を読むこと。 -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://nominatim.openstreetmap.org; form-action 'self' https://buttondown.com; frame-src 'none'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://nominatim.openstreetmap.org; form-action 'self' https://buttondown.com; frame-src https://www.youtube-nocookie.com https://w.soundcloud.com https://player-widget.mixcloud.com https://bandcamp.com; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
 <style id="tj-antiframe">html{display:none !important}</style>
 <script>
 if (window.self === window.top) {
@@ -48,7 +48,7 @@ if (window.self === window.top) {
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@200;300;400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/vendor/leaflet-1.9.4/leaflet.css?v=2">
 <script src="/vendor/leaflet-1.9.4/leaflet.js?v=2"></script>
-<link rel="stylesheet" href="cms.css?v=86">
+<link rel="stylesheet" href="cms.css?v=88">
 <link rel="stylesheet" href="/vendor/quill-1.3.7/quill.snow.css?v=1">
 <script src="/vendor/quill-1.3.7/quill.min.js?v=2"></script>
 <style>
@@ -617,6 +617,7 @@ if (window.self === window.top) {
             <button type="button" class="ar-editor-tab" id="ar-entity-toggle" onclick="toggleEntityLinkMenu()" style="margin-left:auto" title="フェス/アーティスト/ヴェニューへのリンクを本文に挿入">＠ ID</button>
             <button type="button" class="ar-editor-tab" id="ar-event-toggle" onclick="openArticleEventForm()" title="記事本文にイベントカードを挿入">📦 イベントカード</button>
             <button type="button" class="ar-editor-tab" id="ar-pullquote-toggle" onclick="openArticlePullquoteForm()" title="本文の一文を大きく抜き出して見せるプルクオートを挿入">❝ プルクオート</button>
+            <button type="button" class="ar-editor-tab" id="ar-embed-toggle" onclick="openArticleEmbedForm()" title="YouTube・SoundCloud・Mixcloud・Bandcamp のプレーヤーを本文に挿入">▶ 動画・音源</button>
             <button type="button" class="ar-editor-tab" id="ar-interview-toggle" onclick="toggleInterviewBlockMenu()" title="インタビュー用のブロック（プロフィール・年表・発言・質問）を挿入">🎤 インタビュー ▾</button>
             <button type="button" class="ar-editor-tab" id="ar-details-toggle" onclick="openArticleDetailsForm()" title="開閉できる補足（折りたたみ）を挿入">▾ 折りたたみ</button>
             <button type="button" class="ar-editor-tab" id="ar-calendar-toggle" onclick="insertArticleCalendar()" title="記事本文に開催カレンダーを挿入">📅 カレンダーを挿入</button>
@@ -654,7 +655,7 @@ if (window.self === window.top) {
 
                ⚠️ 事実に基づいて書くこと。写っている人物・会場が確実でなければ
                「ステージの照明」のように、確かなことだけを書く。 -->
-          <label class="article-alt-control" style="flex:1 1 100%;display:flex;align-items:center;gap:8px;margin-top:6px">
+          <label class="article-alt-control" style="flex:1 1 100%;display:flex;align-items:center;gap:8px;margin-top:2px">
             <span style="white-space:nowrap">説明文</span>
             <input type="text" id="ar-image-alt" disabled
                    placeholder="写っているものを一文で（例: 夜のメインステージと観客）"
@@ -747,8 +748,8 @@ if (window.self === window.top) {
   </div>
 </div>
 
-<script type="module" src="article-shortcodes.js?v=12"></script>
-<script src="/festival-programs.js?v=1"></script>
-<script src="cms.js?v=291" defer></script>
+<script type="module" src="article-shortcodes.js?v=13"></script>
+<script src="/festival-programs.js?v=2"></script>
+<script src="cms.js?v=297" defer></script>
 </body>
 </html>

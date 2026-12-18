@@ -33,12 +33,23 @@ assert.equal(sorted.filter(isNews).slice(0, 5).length <= 5, true, 'TOP NEWS must
 assert.equal([].filter(isNews).length, 0, 'empty NEWS fixture must hide the section');
 
 // 2026-12 読みやすさ改修で仕様変更。前は TOP の隠れた NEWS 欄（#top2-news、最大5本）と、
-// 横に流れる4枚（leads）・Future 2本（future）を除いた Stories を見ていた。運営の決定（決定事項.md §2）で
+// 横に流れる4枚（leads）・Future 2本（future）を除いた Stories を見ていた。運営の決定（トップの演出と欄を減らす）で
 // 「主役1本＋新着4本」になり、NEWS は新着4本に入る（category で除かない）。読み物のカードは主役と新着に重ならない。
-assert.match(top, /var lead = articles\.filter\(function \(a\) \{ return a\.featured === true \|\| String\(a\.featured\)\.toLowerCase\(\) === 'true'; \}\)\[0\] \|\| articles\[0\] \|\| null;/);
+// 2026-12 読みやすさ改修 ユニットFで仕様変更。前は「featured の一番新しい1本、無ければ一番新しい記事」の1行を見ていた。
+// 運営の決定で、featured の一番新しい記事が出てから30日以内（日本時間の今日から数える）の時だけ主役にし、
+// それより古い時と印が無い時は一番新しい記事を主役にする。日付を固定した3通りは check_top_intro.mjs が描いて確かめる。
+assert.match(top, /var LEAD_FEATURED_MAX_DAYS = 30;/);
+assert.match(top, /if \(featured && age !== null && age <= LEAD_FEATURED_MAX_DAYS\) return featured;\s*return list\[0\] \|\| null;/);
+assert.match(top, /var lead = pickLead\(articles, today\);/);
+assert.match(top, /var today = tjMagTodayJst\(\);/);
 assert.match(top, /var latest = articles\.filter\(function \(a\) \{ return a !== lead; \}\)\.slice\(0, 4\);/);
 assert.doesNotMatch(top, /nonNews|isNews\(/, 'TOP の主役・新着・読み物で NEWS を除いてはいけない');
-assert.match(news, /state\.category === 'ALL'[\s\S]*\? true\s*:/);
+// 2026-12 読みやすさ改修 ユニット4で書き方が変わった。前は filteredArticles の中の
+// `state.category === 'ALL' ? true : …` を見ていた。種類の件数を数える所でも同じ判定を使うため
+// matchesCategory に切り出した。見ている事（「すべて」は NEWS を含む全部・NEWS を除かない）は同じ。
+assert.match(news, /const matchesCategory = \(article, category = state\.category\) => category === 'ALL' \|\| String\(article\.category \|\| ''\)\.toUpperCase\(\) === category;/);
+assert.match(news, /\.filter\(\(article\) => matchesCategory\(article\) && matchesRegion\(article\) && matchesTag\(article\)\)/);
+assert.doesNotMatch(news, /isNews\(|nonNews/, 'NEWS 一覧の「すべて」で NEWS を除いてはいけない');
 assert.match(top, /var stories = articles\.filter\(function \(a\) \{ return !shownIds\.has\(a\.id\); \}\)/);
 assert.doesNotMatch(index, /id="top2-news"/);
 assert.doesNotMatch(enIndex, /id="top2-news"/);
@@ -192,8 +203,10 @@ async function checkNewsMorePlacesBrowser() {
     const newsResult = await navigateAndWait(`http://127.0.0.1:${port}/news.html?news-more-places=1`, `(() => {
       const live = (typeof ARTICLES !== 'undefined' ? ARTICLES : []).filter((a) => String(a?.status || '').toLowerCase() !== 'draft');
       const publishedNews = live.filter((a) => String(a?.category || '').toUpperCase() === 'NEWS').length;
+      // 2026-12 読みやすさ改修 ユニット4で仕様変更。前はカードの札の英字「NEWS ·」を数えていた。
+      // 日本語ページの札は日本語名（運営の決定）なので「ニュース ·」も数える。英語ページは「News ·」。
       const listedNews = [...document.querySelectorAll('.news-card .news-meta')]
-        .filter((el) => /^NEWS\\s*[··]/.test(el.textContent.trim())).length;
+        .filter((el) => /^(NEWS|News|ニュース)\\s*[··]/.test(el.textContent.trim())).length;
       return { ready: document.readyState, publishedNews, listedNews };
     })()`);
     if (newsResult.publishedNews > 0) {
@@ -207,7 +220,11 @@ async function checkNewsMorePlacesBrowser() {
       const articles = (typeof ARTICLES !== 'undefined' ? ARTICLES : [])
         .filter((a) => a && a.id && String(a.status || '').toLowerCase() !== 'draft')
         .sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
-      const lead = articles.filter((a) => a.featured === true || String(a.featured).toLowerCase() === 'true')[0] || articles[0];
+      // 主役: featured の一番新しい記事が日本時間の今日から30日以内ならそれ、それ以外は一番新しい記事（ユニットF）。
+      const todayJst = new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10);
+      const featured = articles.filter((a) => a.featured === true || String(a.featured).toLowerCase() === 'true')[0];
+      const ageDays = featured ? Math.round((Date.parse(todayJst + 'T00:00:00Z') - Date.parse(String(featured.date).slice(0, 10) + 'T00:00:00Z')) / 86400000) : NaN;
+      const lead = featured && ageDays <= 30 ? featured : articles[0];
       const latest = articles.filter((a) => a !== lead).slice(0, 4);
       const idOf = (href) => (String(href || '').match(/\\/articles\\/([^/]+)\\.html$/) || [])[1];
       const shownLead = idOf(document.querySelector('#top2-feature-lead a')?.getAttribute('href'));

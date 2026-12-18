@@ -6,6 +6,7 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
+import { editionEventLd, festivalPage, prepareContentDateSnapshots } from './build-detail-pages.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const modulePath = path.join(root, 'LP', 'festival-programs.js');
@@ -126,6 +127,143 @@ function testModels() {
   console.log('check_festival_programs: model/render PASS');
 }
 
+function testBlankTimetableStages() {
+  const oneDay = fixtures['stage-one-day.json'];
+  const twoDays = fixtures['stage-only.json'];
+  const { DATE_START: first, DATE_END: second } = twoDays.edition;
+  const withStart = { ...oneDay, edition: { ...oneDay.edition, DATE_START: first } };
+  const partialDay = { ...oneDay, lineups: [{ ...oneDay.lineups[0], DAY: first }, oneDay.lineups[1]] };
+  for (const lang of ['ja', 'en']) {
+    const others = lang === 'en' ? 'Others' : 'その他';
+    const undated = lang === 'en' ? 'TBA' : '日程未定';
+    for (const [fixture, blankIndexes, expectedGroups] of [
+      [oneDay, [1], [['', 'Main', ['A']], ['', others, ['B']]]],
+      [oneDay, [0, 1], [['', others, ['A', 'B']]]],
+      [withStart, [1], [[first, 'Main', ['A']], [first, others, ['B']]]],
+      [partialDay, [1], [[first, 'Main', ['A']], [undated, others, ['B']]]],
+      [twoDays, [1, 2], [[first, 'Main', ['A']], [first, others, ['B']], [second, others, ['C']]]],
+      [twoDays, [0, 1, 2], [[first, others, ['A', 'B']], [second, others, ['C']]]],
+    ]) {
+      const lineups = fixture.lineups.map((row, i) => blankIndexes.includes(i) ? { ...row, STAGE: '' } : row);
+      const { model, lineup, html } = render({ ...fixture, lineups }, 'timetable', lang);
+      const message = `${lang} ${fixture.edition.EDITION_ID} blank STAGE: ${blankIndexes}`;
+      const expected = lineups.map((row) => row.ACT_LABEL).sort();
+      const slots = Array.from(lineup.matchAll(/<a data-lineup-slot>([^<]+)<\/a>/g), (m) => m[1]);
+      assert.deepEqual(slots.sort(), expected, message);
+      assert.deepEqual(Array.from(model.groups, (group) => [
+        group.day, group.label, group.rows.map((row) => row.ACT_LABEL),
+      ]), expectedGroups, message);
+      const multiDay = new Set(expectedGroups.map(([day]) => day)).size > 1;
+      assert.deepEqual(Array.from(model.groups, (group) => group.filterKey),
+        expectedGroups.map(([day, label]) => multiDay ? day : label), message);
+      const grids = html.split('<div class="festival-program-mobile">');
+      assert.equal(grids.length, 2, message);
+      for (const grid of grids) {
+        const names = Array.from(grid.matchAll(/<a>([^<]+)<\/a>/g), (m) => m[1]);
+        assert.deepEqual(names.sort(), expected, message);
+      }
+    }
+  }
+  console.log('check_festival_programs: blank timetable stages (JA/EN) PASS');
+}
+
+function testJourneyMapScripts() {
+  const fixture = fixtures['wonderfruit-kyoto-2026.json'];
+  const festival = { id: fixture.festivalId, name: 'Fixture Festival' };
+  const lineupsByEdition = new Map([[fixture.edition.EDITION_ID, fixture.lineups]]);
+  const noPoints = fixture.programs.map((program) => ({ ...program, LAT: '', LNG: '' }));
+  for (const [hasGeo, hasRoute, expected] of [
+    [false, true, ['map-tiles']],
+    [true, true, ['festival-map', 'map-tiles']],
+    [false, false, []],
+    [true, false, ['festival-map', 'map-tiles']],
+  ]) {
+    const coords = hasGeo ? { LAT: '35', LNG: '135' } : { LAT: '', LNG: '' };
+    const programs = hasRoute ? fixture.programs : noPoints;
+    const editions = [{ ...fixture.edition, ...coords }];
+    const editionsByFestival = new Map([[festival.id, editions]]);
+    prepareContentDateSnapshots({ pubFests: [festival], pubArtists: [], pubVenues: [], editionsByFestival, lineupsByEdition });
+    for (const lang of ['ja', 'en']) {
+      const { html } = festivalPage(festival, editions, lineupsByEdition, new Map(), new Map(), [], [festival], editionsByFestival, lang, programs);
+      const label = `${lang} journey: ACCESS=${hasGeo}, route=${hasRoute}`;
+      assert.equal(html.includes('class="festival-route-map tj-map"'), hasRoute, label);
+      assert.equal(html.includes('class="festival-map tj-map"'), hasGeo, label);
+      const scripts = [...html.matchAll(/<script\b[^>]*\ssrc="\/(map-tiles|festival-map)\.js[^"]*"[^>]*>/g)];
+      assert.deepEqual(scripts.map((match) => match[1]).sort(), expected, label);
+      for (const [tag] of scripts) {
+        assert.match(tag, /\.js\?v=\d+"/, label);
+        assert.match(tag, /\sdefer(?:\s|>)/, label);
+      }
+    }
+  }
+  console.log('check_festival_programs: journey map scripts PASS');
+}
+
+function testProgramJsonLd() {
+  const mutek = fixtures['mutek-2026.json'];
+  const wonderfruit = fixtures['wonderfruit-kyoto-2026.json'];
+  const undated = fixtures['undated-program.json'];
+  const venueTba = fixtures['venue-tba.json'];
+  const festival = { id: mutek.festivalId, name: 'Fixture Festival' };
+  const programs = Object.values(fixtures).flatMap((fixture) => fixture.programs);
+
+  for (const lang of ['ja', 'en']) {
+    for (const [fixture, count] of [[mutek, 8], [wonderfruit, 1]]) {
+      const parent = editionEventLd({ festival, edition: fixture.edition, lang, programs });
+      const dated = fixture.programs.filter((p) => /^\d{4}-\d{2}-\d{2}$/.test(p.DATE));
+      assert.equal(parent.subEvent?.length, count, `${fixture.edition.EDITION_ID} (${lang})`);
+      for (const [i, event] of parent.subEvent.entries()) {
+        const p = dated[i];
+        assert.equal(event['@type'], 'Event');
+        assert.ok(event.name && event.startDate && event.endDate && event.location && event.eventStatus, p.PROGRAM_ID);
+        assert.equal(event.name, lang === 'ja' && p.NAME_JA ? p.NAME_JA : p.NAME);
+        assert.equal(event.startDate, p.DATE);
+        assert.equal(event.endDate, p.DATE_END || p.DATE);
+        assert.equal(event.location['@type'], 'Place');
+        assert.equal(event.location.name, p.PLACE || p.ROOM);
+        assert.equal(event.eventStatus, 'https://schema.org/EventScheduled');
+        assert.equal(event.eventAttendanceMode, 'https://schema.org/OfflineEventAttendanceMode');
+        assert.ok(!Object.hasOwn(event, 'url'));
+        if (p.LAT && p.LNG) {
+          assert.deepEqual(event.location.geo, {
+            '@type': 'GeoCoordinates', latitude: Number(p.LAT), longitude: Number(p.LNG),
+          });
+        }
+      }
+    }
+
+    // 親自体が除外されないよう開催回だけに日程・会場を補う。
+    const edition = { ...undated.edition, DATE_START: '2026-08-08', LOCATION: 'Main Hall' };
+    const noEvents = editionEventLd({
+      festival, edition, lang,
+      programs: [
+        ...undated.programs,
+        { ...undated.programs[0], DATE: 'TBA', DATE_END: edition.DATE_START },
+        { ...undated.programs[0], DATE: edition.DATE_START, NAME: ' ' },
+      ],
+    });
+    assert.ok(!Object.hasOwn(noEvents, 'subEvent'));
+
+    const url = 'https://example.org/program';
+    const cancelled = editionEventLd({
+      festival, lang,
+      edition: {
+        ...venueTba.edition, DATE_START: venueTba.programs[0].DATE, STATUS: 'cancelled',
+        LOCATION: 'Main Hall', LOCATION_JA: '大ホール', ADDRESS: 'Kyoto', LAT: '35', LNG: '135',
+      },
+      programs: [{ ...venueTba.programs[0], DATE_END: 'TBA', URL: url }],
+    });
+    const [show] = cancelled.subEvent;
+    assert.strictEqual(show.location, cancelled.location);
+    assert.equal(show.endDate, show.startDate);
+    assert.equal(show.eventStatus, 'https://schema.org/EventCancelled');
+    assert.equal(show.url, url);
+    const noVenue = { ...venueTba.edition, DATE_START: show.startDate };
+    assert.equal(editionEventLd({ festival, edition: noVenue, lang, programs }), null);
+  }
+  console.log('check_festival_programs: program subEvent JSON-LD PASS');
+}
+
 function writeData(file, items) {
   fs.writeFileSync(file, JSON.stringify({ _generatedAt: 'fixture', count: items.length, items }, null, 2) + '\n');
 }
@@ -166,6 +304,9 @@ function buildFixture(output) {
 }
 
 testModels();
+testBlankTimetableStages();
+testJourneyMapScripts();
+testProgramJsonLd();
 const buildIndex = process.argv.indexOf('--build-fixture');
 if (buildIndex >= 0) {
   const output = process.argv[buildIndex + 1] || fs.mkdtempSync(path.join(os.tmpdir(), 'tj-festival-programs-'));
