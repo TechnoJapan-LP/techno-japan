@@ -7,7 +7,7 @@
 
 ## プロジェクト概要
 
-**Techno Japan** — 日本のアンダーグラウンドテクノシーンを発信するメディアサイト。CMSで編集、GitHub Pagesで公開。
+**Techno Japan** — 日本のアンダーグラウンドテクノシーンを発信するメディアサイト。CMSで編集、Cloudflare Workers（2026-12-01〜）で公開。
 
 ## 構成
 
@@ -143,7 +143,7 @@
 
 - **ローカル**: `/Users/shibatatatsuya/Developer/techno-japan/LP/cms.html` で編集
 - **プレビュー**: `/tmp/lp-preview/cms.html` (port 8080)
-- **本番反映**: GitHub Desktop で commit & push → 数分後に GitHub Pages に反映
+- **本番反映**: GitHub Desktop で commit & push → 数分後に Cloudflare Workers（2026-12-01〜）に反映
 - **GAS編集**: Google Apps Script エディタで直接、デプロイ時は既存デプロイの「編集→新バージョン」
 
 ---

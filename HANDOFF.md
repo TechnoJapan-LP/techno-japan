@@ -14,7 +14,7 @@
 
 - **サイト**: https://techno-japan.media
 - **目的**: 日本のアンダーグラウンド・テクノ／ハウスシーンを発信するメディアプラットフォーム
-- **構成**: バニラHTML/CSS/JS のマルチページ（GitHub Pages配信）
+- **構成**: バニラHTML/CSS/JS のマルチページ。Cloudflare Workers（2026-12-01〜）で配信
 - **CMS**: GAS（Google Apps Script）+ Google Spreadsheet → `LP/data.js` に同期
 - **計測**: GA4 (`G-4MHCNR7D26`) / Search Console
 - **Instagram連携**: Behold.so（@techno.japan_）
@@ -22,7 +22,7 @@
 ## アカウント・キー情報
 
 ```
-本番ドメイン: techno-japan.media (GitHub Pages)
+本番ドメイン: techno-japan.media — Cloudflare Workers（2026-12-01〜）
 GitHub: TechnoJapan-LP/techno-japan
 GA4測定ID: G-4MHCNR7D26
 Search Console: 認証済み

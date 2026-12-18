@@ -20590,3 +20590,25 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 ### 次の担当への注意・判断待ち
 - 掲載のお知らせの文面・送り先の一覧と、署名の方針の案は、リポジトリの外（セッションの共有メモ `outreach-and-byline-2026-12-21.md`）にある。送信と方針の決定はユーザー。
 - Publish が作るファイル（フッター）の中身が変わるので、マージ後に `gh workflow run "Publish pipeline"` を流して success を確認すること。
+
+
+## 2026-12-18 Codex: Cloudflare 移行の段階5（ローカル変更・実機未確認）
+
+### 実施
+- 通常のデプロイと CMS の Publish の両方で、配信先を Cloudflare Workers に絞った。[段階5の記録と切り戻し手順](../docs/design/CLOUDFLARE_MIGRATION.md#段階5-実施記録2026-12-18)を追加し、指定された配信先と CMS キャッシュの説明を更新した。
+
+### コミット
+- ユーザー指定により未コミット・未 push。ブランチは `chore/cloudflare-stage5`。本番への反映なし。
+
+### 検証
+- 両 YAML の読み込みと `git diff --check` は成功。`regression-check.yml` を含めて Pages 以外に OIDC の利用はなく、削除対象を除く計46ステップの実行内容は HEAD と一致。残る pages / Pages は名称・パス・コメント・並行実行グループ・サイト内ページの生成や検査のみ（8行と15行）。
+- `check_unstick_queue.mjs`、`check_production_sync.mjs --self-test`、`check_sw_routing.mjs` は成功。最後の検査では変更対象外の `sync-drive-images.yml` が `LP/image-derivatives.js` を直接コミットする旨の警告あり。
+
+### 変更したパターン
+- `deploy-pages.yml` と `publish-pipeline.yml` から Pages の4ステップ・権限2件・環境指定をそれぞれ削除。ワークフロー名、ファイル名、`group: pages`、アプリ除外、Cloudflare 配信、`LP/CNAME` は維持。
+
+### 未確認の類似パターン
+- `check_production_sync.mjs` の本番照合は `https://techno-japan.media/data.js` の取得に失敗し、ネットワーク利用の承認要求も失敗したため未確認。省略なしの preflight、main への push 後の配信、Publish pipeline、CMS の実ブラウザ操作と公開コミットは未確認。
+
+### 次の担当への注意・判断待ち
+- 公開前に preflight を通し、反映後に両経路で Cloudflare への配信を確認する。切り戻し時は段階5を revert して Pages の配信成功を確認してから DNS を戻す。Netlify の DNS ゾーン削除と Pages の無効化はユーザー判断で未実施。

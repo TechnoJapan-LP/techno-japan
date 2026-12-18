@@ -1,3 +1,5 @@
+# ほかのワークフローやスクリプトが名前やパスで呼び出すため、旧名称とファイル名を維持する。
+# 2026-12-01 から本番は Cloudflare。GitHub Pages への配信は段階5（2026-12-18）で削除。
 name: Deploy LP to GitHub Pages
 
 on:
@@ -17,8 +19,6 @@ on:
 permissions:
   # 再生成した LP を同じデプロイでコミットし、次回の生成差分を残さない。
   contents: write
-  pages: write
-  id-token: write
 
 concurrency:
   group: pages
@@ -63,9 +63,6 @@ jobs:
   deploy:
     needs: regression
     if: "${{ !startsWith(github.event.head_commit.message, 'cms: publish') }}"
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -83,7 +80,7 @@ jobs:
         run: echo "TJ_BUILD_NOW=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_ENV"
 
       # 回帰検査と同じ生成をデプロイ直前にも行う。ここで作られた LP が
-      # 実際に Pages へ配信されるため、コミット漏れで古い生成物を出さない。
+      # 実際に Cloudflare へ配信されるため、コミット漏れで古い生成物を出さない。
       - name: Build detail pages for deployment
         run: node scripts/build-detail-pages.mjs
 
@@ -102,21 +99,18 @@ jobs:
             echo "生成物に変更なし"
           else
             git commit -m "chore: sync generated LP before deploy [skip ci]"
-            # 同時 push があっても、Pages の配信自体は止めない。
+            # 同時 push があっても、本番への配信自体は止めない。
             # 次回の push または日次生成で再同期される。
             git push || echo "::warning::生成物コミットのpushに失敗しました。配信は続行します。"
           fi
-
-      - name: Setup Pages
-        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
 
       # 開発中のコンパニオンアプリは本番に出さない（リポジトリ/ローカルには残す）。
       # 公開する準備ができたら、この step を削除するだけでデプロイ対象に戻る。
       - name: Exclude in-development app from deploy
         run: rm -rf ./LP/app
 
-      # Cloudflare が本番（段階4、2026-12-01〜）。GitHub Pages は段階5まで切り戻し用の並行配信で、失敗しても本番配信は止めない。
-      # 2026-12-06 に Pages の一時エラーで Cloudflare が飛ばされたため順序を入れ替えた。詳細: docs/design/CLOUDFLARE_MIGRATION.md
+      # 本番の配信先は Cloudflare のみ。GitHub Pages への配信は段階5（2026-12-18）で削除。
+      # 切り戻すには段階5のコミットを revert して push し、配信後に DNS only に戻す（docs/design/CLOUDFLARE_MIGRATION.md）。
       - name: Deploy to Cloudflare (production)
         timeout-minutes: 10
         env:
@@ -131,20 +125,3 @@ jobs:
           node scripts/build-cloudflare-headers.mjs LP/_headers
           npx --yes wrangler@4.20.0 deploy
           rm -f LP/_headers
-
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5
-        with:
-          path: ./LP
-
-      - name: Deploy to GitHub Pages
-        id: deployment
-        continue-on-error: true
-        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
-
-      - name: Warn if GitHub Pages fallback deploy failed
-        if: steps.deployment.outcome == 'failure'
-        run: |
-          message='本番（Cloudflare）は配信済み。切り戻し用の GitHub Pages だけ更新に失敗した。次の push / Publish で追いつく。急ぐ場合は Publish pipeline を再実行。'
-          echo "::warning::$message"
-          echo "$message" >> "$GITHUB_STEP_SUMMARY"
