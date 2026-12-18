@@ -10,6 +10,8 @@
  * https://techno-japan.media/ のプロパティを使う（実測で権限エラーになるため）。
  * --news は検索タイプ=ニュース（Google 検索のニュース面）、--gnews は Google ニュース（news.google.com）のレポートを取る。
  * gnews の404はエラーではなく「まだデータが無い」。
+ * --discover は Discover のレポート、--health はリンク・ページの登録・表示速度の画面の文言を保存する。
+ * どちらも読み取りだけで、Search Console の設定は変えない。
  */
 
 import { spawn, execFileSync } from 'node:child_process';
@@ -35,6 +37,8 @@ function help() {
   node scripts/audit_analytics.mjs --gsc               # GSC だけ
   node scripts/audit_analytics.mjs --gsc --news       # 検索タイプ=ニュースも取る（Google ニュース掲載の実測）
   node scripts/audit_analytics.mjs --gnews             # Google ニュース（news.google.com）のレポートも取る
+  node scripts/audit_analytics.mjs --discover          # Discover のレポートも取る
+  node scripts/audit_analytics.mjs --health            # リンク・ページの登録・表示速度の画面の文言を保存する
   node scripts/audit_analytics.mjs --ga4               # GA4 だけ
   AI流入は scripts/fetch-ai-referrals.mjs（GA4 API）で取得します。
   node scripts/audit_analytics.mjs --range=28d         # 3m / 28d / 7d
@@ -47,7 +51,9 @@ if (args.includes('--help') || args.includes('-h')) { help(); process.exit(0); }
 const loginOnly = args.includes('--login');
 const news = args.includes('--news');
 const gnews = args.includes('--gnews');
-const onlyGsc = args.includes('--gsc') || news || gnews;
+const discover = args.includes('--discover');
+const health = args.includes('--health');
+const onlyGsc = args.includes('--gsc') || news || gnews || discover || health;
 const onlyGa4 = args.includes('--ga4');
 if (args.includes('--ai')) throw new Error('AI流入は scripts/fetch-ai-referrals.mjs（GA4 API）で取得してください');
 const rangeArg = args.find(a => a.startsWith('--range='))?.slice(8) || '3m';
@@ -129,7 +135,25 @@ async function navigate(ws, url, selectorExpression) {
    SyntaxError: Invalid regular expression: missing / で落ちる
    （2026-10-07 に実際に踏んだ。exceptionDetails.text が 'Uncaught' しか出さず
    原因が分からなかったので、evaluate 側も description を出すようにした）。 */
+/* 表は合計カードより後に描かれ、行も少しずつ増える。合計カードが出た直後に読むと
+   表が空だったり、描画途中の要素に当たって TypeError になったりして、実行のたびに
+   違う表が失敗していた（2026-12-07 は query、12-18 は page）。
+   行数が2回続けて同じになるまで待つ。最長20秒。 */
 async function extractGsc(ws) {
+  let last = -1; let lastValue = null;
+  for (let i = 0; i < 40; i++) {
+    let value = null;
+    try { value = await extractGscOnce(ws); } catch { value = null; }
+    const count = value?.rows?.length || 0;
+    if (count > 0 && count === last) return value;
+    last = count; lastValue = value;
+    await delay(500);
+  }
+  if (!lastValue?.rows?.length) throw new Error('GSC の行を取得できませんでした');
+  return lastValue;
+}
+
+async function extractGscOnce(ws) {
   const value = await evaluate(ws, String.raw`(() => {
     const tables = [...document.querySelectorAll('table')];
     const table = tables.find(t => t.querySelector('tbody tr'));
@@ -141,11 +165,10 @@ async function extractGsc(ws) {
        new RegExp に文字列を渡す書き方はエスケープが1段落ちて使えない。
        正規表現リテラル + String.raw で書くこと（この関数の上のコメント参照）。 */
     const text = document.body.innerText.replace(/\n+/g, ' | ');
-    const m = text.match(/合計クリック数 \| ([\d.,万]+)[\s\S]{0,120}?合計表示回数 \| ([\d.,万]+)[\s\S]{0,120}?平均 CTR \| ([\d.]+%)[\s\S]{0,120}?平均掲載順位 \| ([\d.]+)/);
-    const find = (i) => (m ? m[i] : '');
+    const m = text.match(/合計クリック数 \| ([\d.,万]+)[\s\S]{0,120}?合計表示回数 \| ([\d.,万]+)[\s\S]{0,120}?平均 CTR \| ([\d.]+%)(?:[\s\S]{0,120}?平均掲載順位 \| ([\d.]+))?/);
+    const find = (i) => (m && m[i] ? m[i] : '');
     return { headers, rows, totals: { clicks: find(1), impressions: find(2), ctr: find(3), position: find(4) } };
   })()`);
-  if (!value?.rows?.length) throw new Error('GSC の行を取得できませんでした');
   return value;
 }
 
@@ -240,8 +263,8 @@ async function previousGscTotals(type = 'web') {
 async function extractGscTotals(ws) {
   return evaluate(ws, String.raw`(() => {
     const text = document.body.innerText.replace(/\n+/g, ' | ');
-    const m = text.match(/合計クリック数 \| ([\d.,万]+)[\s\S]{0,120}?合計表示回数 \| ([\d.,万]+)[\s\S]{0,120}?平均 CTR \| ([\d.]+%)[\s\S]{0,120}?平均掲載順位 \| ([\d.]+)/);
-    const find = (i) => (m ? m[i] : '');
+    const m = text.match(/合計クリック数 \| ([\d.,万]+)[\s\S]{0,120}?合計表示回数 \| ([\d.,万]+)[\s\S]{0,120}?平均 CTR \| ([\d.]+%)(?:[\s\S]{0,120}?平均掲載順位 \| ([\d.]+))?/);
+    const find = (i) => (m && m[i] ? m[i] : '');
     return { clicks: find(1), impressions: find(2), ctr: find(3), position: find(4) };
   })()`);
 }
@@ -292,8 +315,8 @@ async function main() {
     }
     const range = rangeInfo();
     const dir = path.join(outRoot, dateString); await mkdir(dir, { recursive: true });
-    const results = { gsc: {}, gnews: {}, ga4: {} }; const failures = [];
-    const gscTypes = news ? (args.includes('--gsc') ? ['web', 'news'] : ['news']) : (gnews && !args.includes('--gsc') ? [] : ['web']);
+    const results = { gsc: {}, gnews: {}, discover: {}, ga4: {} }; const failures = [];
+    const gscTypes = news ? (args.includes('--gsc') ? ['web', 'news'] : ['news']) : ((gnews || discover || health) && !args.includes('--gsc') ? [] : ['web']);
     if (!onlyGa4) for (const type of gscTypes) {
       results.gsc[type] = {};
       for (const breakdown of GSC_BREAKDOWNS) {
@@ -324,34 +347,51 @@ async function main() {
         }
       }
     }
-    if (gnews) for (const breakdown of ['page', 'country', 'date']) {
+    const products = [...(gnews ? [{ key: 'gnews', urlPath: 'news', label: 'Google ニュース' }] : []), ...(discover ? [{ key: 'discover', urlPath: 'discover', label: 'Discover' }] : [])];
+    for (const product of products) for (const breakdown of ['page', 'country', 'date']) {
       try {
-        const url = `${GSC_URL.replace('/performance/search-analytics', '/performance/news')}?resource_id=${encodeURIComponent('https://techno-japan.media/')}&${range.gsc}&breakdown=${breakdown}`;
+        const url = `${GSC_URL.replace('/performance/search-analytics', `/performance/${product.urlPath}`)}?resource_id=${encodeURIComponent('https://techno-japan.media/')}&${range.gsc}&breakdown=${breakdown}`;
         await navigate(ws, url, 'document.body.innerText.includes("合計クリック数") || document.querySelectorAll("table").length > 0');
         try {
-          results.gnews[breakdown] = await extractGsc(ws);
+          results[product.key][breakdown] = await extractGsc(ws);
         } catch (error) {
           if (error.message !== 'GSC の行を取得できませんでした') throw error;
           const totals = await extractGscTotals(ws);
-          results.gnews[breakdown] = emptyGscResult(totals);
+          results[product.key][breakdown] = emptyGscResult(totals);
           console.log(await gnewsHas404(ws)
-            ? `Google ニュース ${rangeArg} ${breakdown}: レポート無し（404 = Google ニュース経由の表示がまだ無い）`
-            : `Google ニュース ${rangeArg} ${breakdown}: 0行（Google ニュースの表示なし）`);
+            ? `${product.label} ${rangeArg} ${breakdown}: レポート無し（404 = ${product.label} 経由の表示がまだ無い）`
+            : `${product.label} ${rangeArg} ${breakdown}: 0行（${product.label} の表示なし）`);
           continue;
         }
-        const t = results.gnews[breakdown].totals;
-        console.log(`Google ニュース ${rangeArg} ${breakdown}: ${results.gnews[breakdown].rows.length}行 / 合計 クリック${formatTotal(t.clicks)} 表示${formatTotal(t.impressions)}`);
+        const t = results[product.key][breakdown].totals;
+        console.log(`${product.label} ${rangeArg} ${breakdown}: ${results[product.key][breakdown].rows.length}行 / 合計 クリック${formatTotal(t.clicks)} 表示${formatTotal(t.impressions)}`);
       } catch (error) {
         if (error.loginExpired) throw error;
         if (error.message === '表が30秒以内に表示されませんでした') {
-          await saveGscEmptyScreen(ws, dir, 'gnews', breakdown);
-          results.gnews[breakdown] = emptyGscResult(await extractGscTotals(ws).catch(() => ({})));
+          await saveGscEmptyScreen(ws, dir, product.key, breakdown);
+          results[product.key][breakdown] = emptyGscResult(await extractGscTotals(ws).catch(() => ({})));
           console.log(await gnewsHas404(ws)
-            ? `Google ニュース ${rangeArg} ${breakdown}: レポート無し（404 = Google ニュース経由の表示がまだ無い）`
-            : `Google ニュース ${rangeArg} ${breakdown}: 0行（Google ニュースの表示なし）`);
+            ? `${product.label} ${rangeArg} ${breakdown}: レポート無し（404 = ${product.label} 経由の表示がまだ無い）`
+            : `${product.label} ${rangeArg} ${breakdown}: 0行（${product.label} の表示なし）`);
           continue;
         }
-        failures.push(`Google ニュース ${breakdown}: ${error.message}`); console.error(`Google ニュース ${rangeArg} ${breakdown}: 取得失敗`);
+        failures.push(`${product.label} ${breakdown}: ${error.message}`); console.error(`${product.label} ${rangeArg} ${breakdown}: 取得失敗`);
+      }
+    }
+    const healthSaved = [];
+    if (health) for (const [name, urlPath, marker] of [['links', 'links', '外部リンク'], ['index-coverage', 'index', '登録済み'], ['cwv', 'core-web-vitals', 'Chrome UX']]) {
+      try {
+        const url = `https://search.google.com/search-console/${urlPath}?resource_id=${encodeURIComponent('https://techno-japan.media/')}`;
+        await navigate(ws, url, `document.body.innerText.includes(${JSON.stringify(marker)})`);
+        await delay(3000);
+        /* 左メニューの文言を落とし、本文だけを残す。 */
+        const text = await evaluate(ws, String.raw`(() => { const t = document.body.innerText; const i = t.indexOf('プライバシー'); return (i >= 0 ? t.slice(t.indexOf('\n', i) + 1) : t).trim(); })()`);
+        await writeFile(path.join(dir, `gsc-${name}.txt`), `${text || ''}\n`);
+        healthSaved.push(name);
+        console.log(`GSC ${name}: 画面の文言を gsc-${name}.txt に保存（${(text || '').length}文字）`);
+      } catch (error) {
+        if (error.loginExpired) throw error;
+        failures.push(`GSC ${name}: ${error.message}`); console.error(`GSC ${name}: 取得失敗`);
       }
     }
     if (!onlyGsc) for (const report of GA4_REPORTS) {
@@ -363,7 +403,7 @@ async function main() {
       } catch (error) { if (error.loginExpired) throw error; failures.push(`GA4 ${report}: ${error.message}`); console.error(`GA4 ${range.label} ${report}: 取得失敗`); }
     }
     const totalGscTables = Object.values(results.gsc).reduce((total, typeResults) => total + Object.keys(typeResults).length, 0);
-    const totalTables = totalGscTables + Object.keys(results.gnews).length + Object.keys(results.ga4).length;
+    const totalTables = totalGscTables + Object.keys(results.gnews).length + Object.keys(results.discover).length + Object.keys(results.ga4).length + healthSaved.length;
     if (!totalTables) { for (const failure of failures) console.error(`取得できなかった表: ${failure}`); process.exitCode = 1; return; }
     for (const [type, typeResults] of Object.entries(results.gsc)) {
       for (const [breakdown, data] of Object.entries(typeResults)) {
@@ -376,11 +416,13 @@ async function main() {
     if (results.gsc.news && Object.keys(results.gsc.news).length) await writeFile(path.join(dir, `gsc-news-${rangeArg}.json`), JSON.stringify(results.gsc.news, null, 2) + '\n');
     for (const [breakdown, data] of Object.entries(results.gnews)) await writeFile(path.join(dir, `gnews-${rangeArg}-${breakdown}.csv`), csv(data.rows, data.headers));
     if (Object.keys(results.gnews).length) await writeFile(path.join(dir, `gnews-${rangeArg}.json`), JSON.stringify(results.gnews, null, 2) + '\n');
+    for (const [breakdown, data] of Object.entries(results.discover)) await writeFile(path.join(dir, `discover-${rangeArg}-${breakdown}.csv`), csv(data.rows, data.headers));
+    if (Object.keys(results.discover).length) await writeFile(path.join(dir, `discover-${rangeArg}.json`), JSON.stringify(results.discover, null, 2) + '\n');
     if (Object.keys(results.ga4).length) await writeFile(path.join(dir, `ga4-${range.label}.json`), JSON.stringify(results.ga4, null, 2) + '\n');
     const previous = await previousGscTotals();
     const previousNews = await previousGscTotals('news');
     const previousGnews = await previousGscTotals('gnews');
-    const summary = [`# Analytics audit`, '', `- 実行日: ${dateString}`, `- 期間: ${rangeArg}（${range.start}〜${range.end}）`, '', '| 表 | 行数 |', '|---|---:|', ...Object.entries(results.gsc).flatMap(([type, typeResults]) => Object.entries(typeResults).map(([k,v]) => `| GSC ${type === 'news' ? 'news ' : ''}${k} | ${v.rows.length} |`)), ...Object.entries(results.gnews).map(([k,v]) => `| Google ニュース ${k} | ${v.rows.length} |`), ...Object.entries(results.ga4).map(([k,v]) => `| GA4 ${k} | ${v.rows.length} |`), ''];
+    const summary = [`# Analytics audit`, '', `- 実行日: ${dateString}`, `- 期間: ${rangeArg}（${range.start}〜${range.end}）`, '', '| 表 | 行数 |', '|---|---:|', ...Object.entries(results.gsc).flatMap(([type, typeResults]) => Object.entries(typeResults).map(([k,v]) => `| GSC ${type === 'news' ? 'news ' : ''}${k} | ${v.rows.length} |`)), ...Object.entries(results.gnews).map(([k,v]) => `| Google ニュース ${k} | ${v.rows.length} |`), ...Object.entries(results.discover).map(([k,v]) => `| Discover ${k} | ${v.rows.length} |`), ...healthSaved.map(k => `| GSC ${k}（画面の文言） | — |`), ...Object.entries(results.ga4).map(([k,v]) => `| GA4 ${k} | ${v.rows.length} |`), ''];
     if (results.gsc.web && Object.keys(results.gsc.web).length) {
       summary.push('| GSC 合計 | 値 | 前回比 |', '|---|---:|---:|');
       const t = results.gsc.web[Object.keys(results.gsc.web)[0]].totals; const p = previous?.[Object.keys(results.gsc.web)[0]]?.totals;
@@ -398,6 +440,12 @@ async function main() {
       const t = results.gnews[Object.keys(results.gnews)[0]].totals; const p = previousGnews?.[Object.keys(results.gnews)[0]]?.totals;
       for (const [label, key] of [['クリック','clicks'],['表示','impressions'],['CTR','ctr'],['掲載順位','position']]) summary.push(`| ${label} | ${formatTotal(t[key])} | ${p ? pctChange(t[key], p[key]) : '—'} |`);
       summary.push('');
+    }
+    if (Object.keys(results.discover).length) {
+      /* Discover の合計カードは空のことがある（表示 0 のとき）。日別の表から合計を出す。 */
+      const rows = results.discover.date?.rows || [];
+      const sum = index => rows.reduce((total, row) => total + numeric(row[index]), 0);
+      summary.push('| Discover 合計（日別の表から） | 値 |', '|---|---:|', `| クリック | ${rows.length ? sum(1) : '—'} |`, `| 表示 | ${rows.length ? sum(2) : '—'} |`, '');
     }
     if (failures.length) summary.push('## 取得できなかった表', '', ...failures.map(x => `- ${x}`), '');
     await writeFile(path.join(dir, 'summary.md'), summary.join('\n'));
