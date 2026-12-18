@@ -20329,3 +20329,32 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 - **未確認の類似パターン**: 本番 CMS のごみ箱を Chrome で目視は未実施（拡張未接続）。BIG FUN 2007 の英語会場名は 12/18 の Publish pipeline 成功後、本番 /en/festivals/big-fun.html に反映済み（curl で確認）。
 - **次の担当への注意・判断待ち**: preflight は並行実行すると後から来た側が「ほかの preflight の終了を待っています…」と出して待つ（最大60分）。待たずに即失敗させたい用途があれば相談。
 - **追記（同日）**: ユーザー報告で本文の画像パネルを再調整（css v88）。パネル幅 約640px で「画像に適用」が3行目に落ちていた → スライダー固定72px・ボタン詰め・行間4px で2行目に収めた（640px で高さ 185 → 115、前後を同じ手順で撮影）。check_cms_image_tools_compact.mjs に 600px 幅の検査を追加。
+
+## 2026-12-18 Claude: 編集メンバー向け注意事項を追加（docs/MEMBER_GUIDE.md）
+
+### 実施
+- ユーザー決定により、編集メンバーに共有する注意事項を `docs/MEMBER_GUIDE.md` として追加し、`README.md` から1行リンクを張った。
+- 原文（別セッション作成）を AGENTS.md と実際の仕組みに照らし、次を直した。
+  - テストの所要時間「数分」→「15分ほど」（直近の handoff の実績。検査は130件以上、並行時は順番待ち）。
+  - 「プルリクエストを出すと自動検査が走る」→ `LP/**` `scripts/**` を変えたときだけ走る（`regression-check.yml` の paths）。文書だけの変更では走らないと明記。
+  - `install-git-hooks.sh` の後は、ブランチへの push でも省略なしの preflight が走ることを追記。
+  - AGENTS.md にあって原文に無かった決まりへの案内を追記: Publish 経路のファイルは実機で1回通すまで完了にしない／ハブと詳細の役割分担・JA/EN／`docs/writing/`／`docs/DATA_SCHEMA.md`（規約違反は直さず報告）／実ブラウザ確認の記録項目（URL・画面幅・操作・期待結果・実測結果）／handoff 追記前に最新を取り込む／テストが緑でも実画面の確認が要ること。
+
+### コミット
+- このエントリを含むコミット（docs: 編集メンバー向け注意事項を追加）。ブランチ `docs/member-guide`、プルリクエストで提出（main へは直接 push していない）。
+
+### 検証
+- push 時の pre-push で省略なしの `bash scripts/preflight.sh` を実行（結果はプルリクエストに記載）。
+- 文書内のコマンドとパスが実在することを確認（`scripts/install-git-hooks.sh`、`scripts/preflight.sh`、`.claude/launch.json` と同じプレビュー用コマンド、`docs/writing/`、`docs/DATA_SCHEMA.md`、`AUDIT_TECHNO_JAPAN.md`）。
+
+### 変更したパターン
+- 新規 `docs/MEMBER_GUIDE.md`、`README.md` に1行追加。サイトに出るファイル（`LP/`）・検査・ワークフローは変更なし。
+
+### 未確認の類似パターン
+- GitHub 上での文書の見え方（表示崩れ）は、プルリクエストの画面でユーザーが確認する。
+- 招待の承認期限「12月25日」は原文のまま（招待日 2026-12-18 から7日）。GitHub の画面では未照合。
+- `docs/CMS_GUIDE.md` との内容の重なり・食い違いは未照合。
+
+### 次の担当への注意・判断待ち
+- **`main` にブランチ保護は設定されていない**（2026-12-18 `gh api .../branches/main/protection` が 404）。文書は「main に直接送らない」と定めるが、書き込み権限のある人は技術的には直接 push できる。保護の設定はユーザー判断。
+- 文書には確認者として「柴田」の姓が入っている。リポジトリは公開設定のため、誰でも読める（ユーザーが掲載を決定済み）。
