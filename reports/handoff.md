@@ -20339,6 +20339,41 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 - **未確認の類似パターン**　実機未確認。ローカル検証用の `https://timetable.test/festivals/snow-machine-japan.html` と英語版 `/en/festivals/snow-machine-japan.html`、`/cms.html?cb=<乱数>` で 1280px（DPR 2）／390px（タッチ・DPR 3）の操作を予定。Chrome が起動時に SIGABRT で停止し、サンドボックス外での実行申請も `approval request failed`。ページには到達せず、タブ移動・フィルタ復帰後の各1枠表示、画像の実描画、CMS プレビューは未確認。
 - **次の担当への注意・判断待ち**　公開前に実ブラウザで上記操作と CMS の v2 読み込みを確認する。今回はローカル修正のみ。preflight、Publish pipeline、CMS の Publish Now と公開コミット増加は未確認。CMS 反映後は Cmd+Shift+R で強制リロード。
 
+## 2026-12-18 Claude: 編集メンバー向け注意事項を追加（docs/MEMBER_GUIDE.md）
+
+### 実施
+- ユーザー決定により、編集メンバーに共有する注意事項を `docs/MEMBER_GUIDE.md` として追加し、`README.md` から1行リンクを張った。
+- 原文（別セッション作成）を AGENTS.md と実際の仕組みに照らし、次を直した。
+  - テストの所要時間「数分」→「15分ほど」（直近の handoff の実績。検査は130件以上、並行時は順番待ち）。
+  - 「プルリクエストを出すと自動検査が走る」→ `LP/**` `scripts/**` を変えたときだけ走る（`regression-check.yml` の paths）。文書だけの変更では走らないと明記。
+  - `install-git-hooks.sh` の後は、ブランチへの push でも省略なしの preflight が走ることを追記。
+  - AGENTS.md にあって原文に無かった決まりへの案内を追記: Publish 経路のファイルは実機で1回通すまで完了にしない／ハブと詳細の役割分担・JA/EN／`docs/writing/`／`docs/DATA_SCHEMA.md`（規約違反は直さず報告）／実ブラウザ確認の記録項目（URL・画面幅・操作・期待結果・実測結果）／handoff 追記前に最新を取り込む／テストが緑でも実画面の確認が要ること。
+
+### コミット
+- このエントリを含むコミット（docs: 編集メンバー向け注意事項を追加）。ブランチ `docs/member-guide`、プルリクエストで提出（main へは直接 push していない）。
+
+### 検証
+- push 時の pre-push で省略なしの `bash scripts/preflight.sh` を実行（結果はプルリクエストに記載）。
+- 文書内のコマンドとパスが実在することを確認（`scripts/install-git-hooks.sh`、`scripts/preflight.sh`、`.claude/launch.json` と同じプレビュー用コマンド、`docs/writing/`、`docs/DATA_SCHEMA.md`、`AUDIT_TECHNO_JAPAN.md`）。
+
+### 変更したパターン
+- 新規 `docs/MEMBER_GUIDE.md`、`README.md` に1行追加。サイトに出るファイル（`LP/`）・検査・ワークフローは変更なし。
+
+### 未確認の類似パターン
+- GitHub 上での文書の見え方（表示崩れ）は、プルリクエストの画面でユーザーが確認する。
+- 招待の承認期限「12月25日」は原文のまま（招待日 2026-12-18 から7日）。GitHub の画面では未照合。
+- `docs/CMS_GUIDE.md` との内容の重なり・食い違いは未照合。
+
+### 次の担当への注意・判断待ち
+- **`main` にブランチ保護は設定されていない**（2026-12-18 `gh api .../branches/main/protection` が 404）。文書は「main に直接送らない」と定めるが、書き込み権限のある人は技術的には直接 push できる。保護の設定はユーザー判断。
+- 文書には確認者として「柴田」の姓が入っている。リポジトリは公開設定のため、誰でも読める（ユーザーが掲載を決定済み）。
+- **追記（同日・ユーザー決定）**: メンバーの参加方法を「書き込み権限つきの招待」から「自分用の写し（フォーク）からプルリクエスト」へ変更。
+  - GitHub の設定: `main` にルールセット「main: 強制上書きと削除を禁止」（id 29879761、例外なし・全員対象）を追加。koheiaihonbu への write 招待（未承認）を取り消した。共同編集者は TechnoJapan-LP のみ。
+  - 「プルリクエスト必須」のルールは**入れていない**。個人アカウントのリポジトリでは GitHub Actions をルールの例外にできず（API が 422「Actor GitHub Actions integration must be part of the ruleset source or owner organization」）、`GITHUB_TOKEN` で main に push する4本（deploy-pages / publish-pipeline / edition-proposals / generate-meta）が止まるため。
+  - `docs/MEMBER_GUIDE.md` を写し方式に書き直した（Fork → clone → `upstream` 登録 → ブランチ → 自分の写しへ push → 元の main 宛てに PR。写しの Actions は有効にしない。初回 PR は承認まで自動検査が始まらない）。
+  - 未確認: メンバーのパソコンで preflight が全件通るか（Node・Python・Chrome が要る。本番の鍵が無い環境での実行は未検証）。写しからの PR で `regression-check` が動くことも、実際の PR が来るまで未確認。
+- **追記2（同日・ユーザー依頼）**: 「画面を変えたプルリクエストには、変更前後のスクリーンショット（PC 幅・スマホ幅、必要なら日英、撮った URL）を貼る」決まりを `docs/MEMBER_GUIDE.md` の「5. 作業が終わったら」に追加。秘密の情報が写り込まないことの確認も明記。
+
 ## 2026-12-18 Claude: analytics スクリプトの取得失敗を修正、Discover・リンク・登録・表示速度を追加（未マージ / PR）
 
 ### 実施
