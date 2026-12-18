@@ -20358,3 +20358,8 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 ### 次の担当への注意・判断待ち
 - **`main` にブランチ保護は設定されていない**（2026-12-18 `gh api .../branches/main/protection` が 404）。文書は「main に直接送らない」と定めるが、書き込み権限のある人は技術的には直接 push できる。保護の設定はユーザー判断。
 - 文書には確認者として「柴田」の姓が入っている。リポジトリは公開設定のため、誰でも読める（ユーザーが掲載を決定済み）。
+- **追記（同日・ユーザー決定）**: メンバーの参加方法を「書き込み権限つきの招待」から「自分用の写し（フォーク）からプルリクエスト」へ変更。
+  - GitHub の設定: `main` にルールセット「main: 強制上書きと削除を禁止」（id 29879761、例外なし・全員対象）を追加。koheiaihonbu への write 招待（未承認）を取り消した。共同編集者は TechnoJapan-LP のみ。
+  - 「プルリクエスト必須」のルールは**入れていない**。個人アカウントのリポジトリでは GitHub Actions をルールの例外にできず（API が 422「Actor GitHub Actions integration must be part of the ruleset source or owner organization」）、`GITHUB_TOKEN` で main に push する4本（deploy-pages / publish-pipeline / edition-proposals / generate-meta）が止まるため。
+  - `docs/MEMBER_GUIDE.md` を写し方式に書き直した（Fork → clone → `upstream` 登録 → ブランチ → 自分の写しへ push → 元の main 宛てに PR。写しの Actions は有効にしない。初回 PR は承認まで自動検査が始まらない）。
+  - 未確認: メンバーのパソコンで preflight が全件通るか（Node・Python・Chrome が要る。本番の鍵が無い環境での実行は未検証）。写しからの PR で `regression-check` が動くことも、実際の PR が来るまで未確認。
