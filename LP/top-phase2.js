@@ -19,7 +19,20 @@
   var isEn = currentLang === 'en';
   // data-hub.js はトップレベル const を使うため、window のプロパティにはならない。
   // 同じ classic script の字句環境から直接読み、未読込時だけ空配列にする。
-  var articles = (typeof ARTICLES !== 'undefined' ? ARTICLES : []).filter(function (a) { return a && a.id && String(a.status || '').toLowerCase() !== 'draft'; }).sort(function (a, b) { return String(b.date || '').localeCompare(String(a.date || '')); });
+  /* 予約公開した記事は publishAt（日本時間）の日付が実際の公開日。data-hub.js の date は
+     原稿を作った日のままのことがある。詳細ページは scripts/lib/article-published.mjs が
+     同じ規則で読み替える。片方だけ直さないこと（news-phase3.js にも同じ関数がある）。 */
+  function publishedDate(article) {
+    var raw = String(article && article.publishAt || '').trim();
+    var normalized = '';
+    if (/^\d{4}-\d{2}-\d{2}$/.test(raw)) return raw;
+    if (/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(raw)) normalized = raw + ':00+09:00';
+    else if (/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}$/.test(raw)) normalized = raw + '+09:00';
+    else if (/^\d{4}-\d{2}-\d{2}T/.test(raw) && /Z$|[+-]\d{2}:?\d{2}$/.test(raw)) normalized = raw;
+    var time = normalized ? Date.parse(normalized) : NaN;
+    return isNaN(time) ? String(article && article.date || '') : new Date(time + 9 * 60 * 60 * 1000).toISOString().slice(0, 10);
+  }
+  var articles = (typeof ARTICLES !== 'undefined' ? ARTICLES : []).map(function (a) { return a && a.publishAt ? Object.assign({}, a, {date: publishedDate(a)}) : a; }).filter(function (a) { return a && a.id && String(a.status || '').toLowerCase() !== 'draft'; }).sort(function (a, b) { return String(b.date || '').localeCompare(String(a.date || '')); });
   function isNews(a) { return String(a && a.category || '').toUpperCase() === 'NEWS'; }
   var festivals = (typeof FESTIVALS !== 'undefined' ? FESTIVALS : []).map(function (f) { return Object.assign({}, f, {_range: tjMagRange(f.date)}); }).filter(function (f) { return f._range; });
   var artists = typeof ARTISTS !== 'undefined' ? ARTISTS : [], venues = typeof VENUES !== 'undefined' ? VENUES : [], today = tjMagToday();

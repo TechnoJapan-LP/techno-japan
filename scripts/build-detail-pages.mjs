@@ -35,6 +35,7 @@ import { contentHash, contentRow } from './lib/content-dates.mjs';
 import { resolveLineupArtist } from './lib/lineup-artist.mjs';
 import { normalizeArticleHeadingLevels } from './lib/article-heading-levels.mjs';
 import { buildNow, isArticleLive, parsePublishAt } from './article-visibility.mjs';
+import { withPublishedTime } from './lib/article-published.mjs';
 import { pickFlyer as selectFlyer } from './pick-flyer.mjs';
 import { normalizeLineupMarkersInData } from './lineup-label-resolution.mjs';
 const require = createRequire(import.meta.url);
@@ -1800,7 +1801,8 @@ function articlePage(a, resolveEntities, lang = 'ja', festivals = [], editionsBy
   const articleImages = articleImageVariants(a.image, a.imagePosition);
   const isOrganizationAuthor = authorView.isOrganization;
   const articleOverview = articleOverviewHtml(relatedFestival, relatedEdition, lineupsByEdition, artists, allArtists, lang);
-  const articleModified = a.updatedAt || a.date;
+  const articlePublished = a.publishedAt || (a.date ? isoDateTime(a.date) : '');
+  const articleModified = a.updatedAt && String(a.updatedAt) > String(a.date || '') ? isoDateTime(a.updatedAt) : articlePublished;
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -1821,8 +1823,8 @@ function articlePage(a, resolveEntities, lang = 'ja', festivals = [], editionsBy
     ...(about.length ? { about } : {}),
     ...(linkedVenues.length ? { mentions: linkedVenues.map((venue) => { const url = `${BASE}${L.prefix}/venues/${encodeURIComponent(venue.id)}.html`; return { '@type': 'Place', name: venue.name, url, sameAs: url }; }) } : {}),
     inLanguage: lang,
-    ...(a.date ? { datePublished: isoDateTime(a.date) } : {}),
-    ...(articleModified ? { dateModified: isoDateTime(articleModified) } : {}),
+    ...(articlePublished ? { datePublished: articlePublished } : {}),
+    ...(articleModified ? { dateModified: articleModified } : {}),
     author: isOrganizationAuthor
       ? { '@type': 'Organization', name: 'TECHNO JAPAN', url: `${BASE}/` }
       : author
@@ -1880,7 +1882,7 @@ function articlePage(a, resolveEntities, lang = 'ja', festivals = [], editionsBy
   const articleTitleHtml = `<span class="article-title-short">${clauseBreaks(articleTitleShort)}</span>${articleTitleSub ? `<span class="article-title-sub">${clauseBreaks(articleTitleSub)}</span>` : ''}`;
   const articleHeroMeta = `<dl class="article-hero-meta" aria-label="Article information">
       <div><dt>Words by</dt><dd>${esc(authorView.name)}</dd></div>
-      <div><dt>Published</dt><dd>${esc(fmtDate(a.date) || '—')}</dd></div>
+      <div><dt>Published</dt><dd>${esc(fmtDate(a.date) || '—')}${a.publishedTime ? ` ${esc(a.publishedTime)} JST` : ''}</dd></div>
       <div><dt>Reading time</dt><dd>${esc(a.readTime || 5)} MIN</dd></div>
     </dl>`;
   const heroBlock = a.image
@@ -1991,7 +1993,7 @@ function articlePage(a, resolveEntities, lang = 'ja', festivals = [], editionsBy
       <aside class="article-sidebar">
         <dl class="article-specs">
           <div><dt>WORDS BY</dt><dd>${authorHtml}</dd></div>
-          <div><dt>PUBLISHED</dt><dd>${esc(fmtDate(a.date) || '—')}${updatedHtml}</dd></div>
+          <div><dt>PUBLISHED</dt><dd>${a.date ? `<time datetime="${esc(a.publishedAt || a.date)}">${esc(fmtDate(a.date))}${a.publishedTime ? ` ${esc(a.publishedTime)} JST` : ''}</time>` : '—'}${updatedHtml}</dd></div>
           <div><dt>READING TIME</dt><dd>${esc(a.readTime || 5)} MIN</dd></div>
         </dl>
 ${festivalAside ? `        ${festivalAside}\n` : ''}${articleOverview ? `        ${articleOverview}\n` : ''}        <a class="article-sidebar-back mono" href="${hubHref}" data-article-hub-back="${hubHref}">${lang === 'en' ? 'All stories' : 'ALL STORIES'} →</a>
@@ -4711,8 +4713,11 @@ function main() {
     pendingArticles.forEach((article) => console.log(`  - ${article.id || '(no-id)'}: ${article.publishAt}`));
   }
   data.ARTICLES = sourceArticles.filter((article) => isArticleLive(article, now));
-  const { ARTISTS = [], FESTIVALS = [], VENUES = [], ARTICLES = [] } = data;
+  /* data-hub.js は CMS の Publish が送るものと同じ中身に保つ（check_data_hub.mjs が突き合わせる）。
+     公開日時の読み替えはその後に行い、ハブ側は LP/localize.js が同じ規則で読み替える。 */
   console.log(`Hub data: ${writeHubDataJs(data) ? 'updated' : 'unchanged'}`);
+  data.ARTICLES = data.ARTICLES.map(withPublishedTime);
+  const { ARTISTS = [], FESTIVALS = [], VENUES = [], ARTICLES = [] } = data;
   const EDITIONS = loadItems(EDITIONS_PATH, 'editions.json');
   const PROGRAMS = loadOptionalItems(PROGRAMS_PATH, 'programs.json');
   const LINEUPS = normalized.LINEUPS;

@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
 import { buildNow, isArticleLive } from './article-visibility.mjs';
+import { withPublishedTime } from './lib/article-published.mjs';
 
 const root = path.resolve(import.meta.dirname, '..');
 const cmsSource = fs.readFileSync(path.join(root, 'LP/cms.js'), 'utf8');
@@ -96,8 +97,20 @@ for (const { article, lang, file } of files) {
   check(!!ld, `${article.id}: NewsArticle JSON-LDがありません`);
   if (ld) {
     const modified = String(ld.dateModified || '');
-    const expected = isoDateTime(article.updatedAt || article.date);
+    /* 予約公開した記事は publishAt が公開日時（scripts/lib/article-published.mjs）。
+       それ以外は時刻が分からないので date の 0:00。更新日は公開日より後のときだけ使う。 */
+    const view = withPublishedTime(article);
+    const expectedPublished = view.publishedAt || isoDateTime(view.date);
+    const expected = view.updatedAt && String(view.updatedAt) > String(view.date || '') ? isoDateTime(view.updatedAt) : expectedPublished;
+    check(String(ld.datePublished || '') === expectedPublished, `${article.id}: datePublished が期待値と異なります`);
     check(modified === expected, `${article.id}: dateModified が期待値と異なります`);
+    check(Date.parse(modified) >= Date.parse(ld.datePublished), `${article.id}: dateModified が datePublished より前です`);
+    if (article.publishAt) {
+      /* 生成側と同じ関数を通さずに、元データの文字列と直接つき合わせる。 */
+      const raw = String(article.publishAt);
+      check(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?\+09:00$/.test(raw) ? String(ld.datePublished).slice(0, 16) === raw.slice(0, 16) : true, `${article.id}: datePublished が publishAt と一致しません`);
+      check(html.includes(`<time datetime="${expectedPublished}">`) && html.includes(`${view.publishedTime} JST</time>`), `${article.id}: 画面に公開時刻がありません`);
+    }
   }
   console.log(`${article.id}: ${links.length} link(s)`);
 }
