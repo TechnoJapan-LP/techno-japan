@@ -1,27 +1,27 @@
 # AI経由の流入
 
-取得日時: 2026-12-18T22:20:25.284Z
+取得日時: 2026-12-19T21:30:33.767Z
 
 | 期間 | AIセッション | 全体セッション | AI割合 |
 |---|---:|---:|---:|
-| 直近28日（2026-11-22〜2026-12-19） | 140 | 2313 | 6.05% |
-| 前の28日（2026-10-25〜2026-11-21） | 0 | 0 | 0.00% |
+| 直近28日（2026-11-23〜2026-12-20） | 138 | 2355 | 5.86% |
+| 前の28日（2026-10-26〜2026-11-22） | 0 | 0 | 0.00% |
 
 ## 直近28日：参照元別
 
 | 参照元 | セッション | ユーザー |
 |---|---:|---:|
-| chatgpt.com | 131 | 126 |
-| gemini.google.com | 9 | 9 |
+| chatgpt.com | 130 | 124 |
+| gemini.google.com | 8 | 8 |
 
 ### 直近28日：ランディングページ上位20
 
 | ランディングページ | セッション | ユーザー |
 |---|---:|---:|
 | / | 14 | 14 |
-| /en/articles/topia-2026-info.html | 9 | 9 |
-| /en/festivals/labyrinth.html | 9 | 7 |
+| /en/festivals/labyrinth.html | 8 | 6 |
 | /en/index.html | 8 | 6 |
+| /en/articles/topia-2026-info.html | 6 | 6 |
 | /festivals/ala.html | 6 | 6 |
 | /festivals/raptvana.html | 6 | 6 |
 | (not set) | 5 | 5 |
@@ -29,15 +29,15 @@
 | /en/venues/dj-bar-steam.html | 4 | 3 |
 | /articles/feature-yuta.html | 3 | 3 |
 | /articles/resonance-2026-info.html | 3 | 3 |
-| /en/articles/asia-festival-2026-second.html | 3 | 3 |
 | /en/artists/eve.html | 3 | 3 |
 | /en/venues.html?area=OSAKA | 3 | 3 |
 | /articles/dei-fest-2026-info.html | 2 | 2 |
 | /articles/japan-festival-2026-november.html | 2 | 2 |
 | /articles/rural-2027-lineup.html | 2 | 2 |
-| /en/ | 2 | 2 |
+| /en/articles/asia-festival-2026-second.html | 2 | 2 |
 | /en/articles/denki-bodhisattva-2026-info.html | 2 | 2 |
 | /en/articles/forest-sound-camp-info.html | 2 | 2 |
+| /en/articles/intergalactic-2026-info.html | 2 | 2 |
 
 ## 前の28日：参照元別
 
@@ -62,6 +62,7 @@
 | /articles/resonance-2026-info.html | 0 | 0 |
 | /articles/rural-2027-lineup.html | 0 | 0 |
 | /articles/sawagi-festival-2026-info.html | 0 | 0 |
+| /articles/synthasia-chamber-matricaria-2026-info.html | 0 | 0 |
 | /articles/the-vault-denki-bodhisattva-2026-info.html | 0 | 0 |
 | /articles/transcendence-2025-report.html | 0 | 0 |
 | /articles/treak-2026-info.html | 0 | 0 |
@@ -69,4 +70,3 @@
 | /en/articles/asia-festival-2026-second.html | 0 | 0 |
 | /en/articles/asia-music-event-2026-news.html | 0 | 0 |
 | /en/articles/dei-fest-2026-info.html | 0 | 0 |
-| /en/articles/denki-bodhisattva-2026-info.html | 0 | 0 |
