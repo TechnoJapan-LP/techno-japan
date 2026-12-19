@@ -183,6 +183,30 @@
     1920,
     1441
   ],
+  "images/articles/awakenings-upclose-2027-info-1797687087908.webp": [
+    1920,
+    1280
+  ],
+  "images/articles/awakenings-upclose-2027-info-1797687179198.webp": [
+    495,
+    619
+  ],
+  "images/articles/awakenings-upclose-2027-info-1797688170708.webp": [
+    1365,
+    910
+  ],
+  "images/articles/awakenings-upclose-2027-info-body01-db252dd8.webp": [
+    1920,
+    1280
+  ],
+  "images/articles/awakenings-upclose-2027-info-body02-d7f61d13.webp": [
+    495,
+    619
+  ],
+  "images/articles/awakenings-upclose-2027-info-body03-891a05c4.webp": [
+    1365,
+    910
+  ],
   "images/articles/bondisco-2026-info-1786627284029.webp": [
     1179,
     884
@@ -3574,6 +3598,74 @@
   "images/derivatives/card/articles/asia-music-event-2026-news-body08-c955b3b4--223e072a-body-xl.webp": [
     1440,
     1440
+  ],
+  "images/derivatives/card/articles/awakenings-upclose-2027-info-1797687087908--22044cd4-lg.webp": [
+    960,
+    640
+  ],
+  "images/derivatives/card/articles/awakenings-upclose-2027-info-1797687087908--22044cd4-md.webp": [
+    720,
+    480
+  ],
+  "images/derivatives/card/articles/awakenings-upclose-2027-info-1797687087908--22044cd4-sm.webp": [
+    480,
+    320
+  ],
+  "images/derivatives/card/articles/awakenings-upclose-2027-info-1797687087908--22044cd4-xs.webp": [
+    240,
+    160
+  ],
+  "images/derivatives/card/articles/awakenings-upclose-2027-info-1797687179198--12a930f7-lg.webp": [
+    495,
+    619
+  ],
+  "images/derivatives/card/articles/awakenings-upclose-2027-info-1797687179198--12a930f7-md.webp": [
+    495,
+    619
+  ],
+  "images/derivatives/card/articles/awakenings-upclose-2027-info-1797687179198--12a930f7-sm.webp": [
+    384,
+    480
+  ],
+  "images/derivatives/card/articles/awakenings-upclose-2027-info-1797687179198--12a930f7-xs.webp": [
+    192,
+    240
+  ],
+  "images/derivatives/card/articles/awakenings-upclose-2027-info-1797688170708--efae524d-lg.webp": [
+    960,
+    640
+  ],
+  "images/derivatives/card/articles/awakenings-upclose-2027-info-1797688170708--efae524d-md.webp": [
+    720,
+    480
+  ],
+  "images/derivatives/card/articles/awakenings-upclose-2027-info-1797688170708--efae524d-sm.webp": [
+    480,
+    320
+  ],
+  "images/derivatives/card/articles/awakenings-upclose-2027-info-1797688170708--efae524d-xs.webp": [
+    240,
+    160
+  ],
+  "images/derivatives/card/articles/awakenings-upclose-2027-info-body01-db252dd8--de70cb75-body-lg.webp": [
+    1200,
+    800
+  ],
+  "images/derivatives/card/articles/awakenings-upclose-2027-info-body01-db252dd8--de70cb75-body-md.webp": [
+    800,
+    533
+  ],
+  "images/derivatives/card/articles/awakenings-upclose-2027-info-body01-db252dd8--de70cb75-body-xl.webp": [
+    1440,
+    960
+  ],
+  "images/derivatives/card/articles/awakenings-upclose-2027-info-body03-891a05c4--82fd6c8e-body-lg.webp": [
+    1200,
+    800
+  ],
+  "images/derivatives/card/articles/awakenings-upclose-2027-info-body03-891a05c4--82fd6c8e-body-md.webp": [
+    800,
+    533
   ],
   "images/derivatives/card/articles/bondisco-2026-info--9f04f9ce-fourThree-center.webp": [
     1179,
@@ -13855,6 +13947,26 @@
     170,
     240
   ],
+  "images/derivatives/card/festivals/awakenings-upclose-2027-info--36ff46db-lg.webp": [
+    960,
+    640
+  ],
+  "images/derivatives/card/festivals/awakenings-upclose-2027-info--36ff46db-md.webp": [
+    720,
+    480
+  ],
+  "images/derivatives/card/festivals/awakenings-upclose-2027-info--36ff46db-sm.webp": [
+    480,
+    320
+  ],
+  "images/derivatives/card/festivals/awakenings-upclose-2027-info--36ff46db-xl.webp": [
+    1440,
+    960
+  ],
+  "images/derivatives/card/festivals/awakenings-upclose-2027-info--36ff46db-xs.webp": [
+    240,
+    160
+  ],
   "images/derivatives/card/festivals/big-fun--f2e10178-lg.webp": [
     960,
     640
@@ -14926,6 +15038,26 @@
   "images/derivatives/card/festivals/japonism-flyer--050fff75-xs.webp": [
     204,
     240
+  ],
+  "images/derivatives/card/festivals/kyotophonie--84d42540-lg.webp": [
+    960,
+    640
+  ],
+  "images/derivatives/card/festivals/kyotophonie--84d42540-md.webp": [
+    720,
+    480
+  ],
+  "images/derivatives/card/festivals/kyotophonie--84d42540-sm.webp": [
+    480,
+    320
+  ],
+  "images/derivatives/card/festivals/kyotophonie--84d42540-xl.webp": [
+    1440,
+    960
+  ],
+  "images/derivatives/card/festivals/kyotophonie--84d42540-xs.webp": [
+    240,
+    160
   ],
   "images/derivatives/card/festivals/labyrinth--1bc0e16b-lg.webp": [
     960,
@@ -18923,6 +19055,10 @@
     842,
     1191
   ],
+  "images/festivals/awakenings-upclose-2027-info.webp": [
+    1920,
+    1280
+  ],
   "images/festivals/big-fun-2025-flyer.webp": [
     1360,
     1920
@@ -19150,6 +19286,10 @@
   "images/festivals/japonism.webp": [
     1920,
     3055
+  ],
+  "images/festivals/kyotophonie.webp": [
+    1920,
+    1280
   ],
   "images/festivals/labyrinth-2026-flyer.webp": [
     1920,
@@ -20415,6 +20555,10 @@
     1536,
     1024
   ],
+  "https://lh3.googleusercontent.com/d/1IRCsD539XTmfOSW5lPmc6Y4XhbsaHMbj=w2000": [
+    495,
+    619
+  ],
   "https://lh3.googleusercontent.com/d/1JA-av7mZT7nWyTK1HBH4Do_0ZrdqI6PI=w2000": [
     1280,
     1920
@@ -20423,13 +20567,13 @@
     1920,
     1280
   ],
+  "https://lh3.googleusercontent.com/d/1JoQLmFJGF8PWj82bJI7qvGOe6iCM-3CT=w2000": [
+    1365,
+    910
+  ],
   "https://lh3.googleusercontent.com/d/1KAe1FMKwmtbZgvhoeahQ5WqszuFuNPsR=w2000": [
     1920,
     2400
-  ],
-  "https://lh3.googleusercontent.com/d/1KP2-UtW3r3SM3lAT8p2kO1jSQdfXNzmh=w2000": [
-    1920,
-    1440
   ],
   "https://lh3.googleusercontent.com/d/1Klvvl03FpUKveGG1RbGmLbBizQ4XYS0W=w2000": [
     1920,
@@ -20755,10 +20899,6 @@
     1920,
     1280
   ],
-  "https://lh3.googleusercontent.com/d/1_04AhY1I6o-Q8iCIMm8Wa6he3-oIw4FU=w2000": [
-    1200,
-    1200
-  ],
   "https://lh3.googleusercontent.com/d/1_Hr1A_uHaUNUc6f6pA4fJmU3xn6VxrO-=w2000": [
     1920,
     2881
@@ -20907,6 +21047,10 @@
     1920,
     1279
   ],
+  "https://lh3.googleusercontent.com/d/1jydTh5KbBmSik-ugNsLsvHE6D9ARQ42H=w2000": [
+    1920,
+    1280
+  ],
   "https://lh3.googleusercontent.com/d/1kHOxXuHO2pst1imEhnBdvEP8_vpLxqha=w2000": [
     1920,
     1280
@@ -21010,10 +21154,6 @@
   "https://lh3.googleusercontent.com/d/1pMjoIQ5T8PKW5Ypjcco6EfgrMn36U0A_=w2000": [
     1920,
     2400
-  ],
-  "https://lh3.googleusercontent.com/d/1pcdyBYLTMhID2AAaOj3Q9sExx_US5V5L=w2000": [
-    472,
-    312
   ],
   "https://lh3.googleusercontent.com/d/1pjbPKf6vMDlhRXh0kB2dHb-6MCRMCiBz=w2000": [
     1920,
