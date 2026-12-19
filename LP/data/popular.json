@@ -1,39 +1,39 @@
 {
-  "generatedAt": "2026-12-17T22:26:03.434Z",
+  "generatedAt": "2026-12-18T22:20:21.576Z",
   "days": 30,
   "source": "ga4",
   "items": [
     {
       "id": "japan-festival-2026-october",
-      "views": 163
+      "views": 157
     },
     {
       "id": "dei-fest-2026-info",
       "views": 92
     },
     {
-      "id": "mutek-jp-2026-info",
-      "views": 71
-    },
-    {
-      "id": "japan-festival-2026-november",
-      "views": 69
-    },
-    {
       "id": "resonance-2026-info",
       "views": 69
     },
     {
+      "id": "japan-festival-2026-november",
+      "views": 67
+    },
+    {
+      "id": "mutek-jp-2026-info",
+      "views": 64
+    },
+    {
       "id": "rdc-2027-lineup",
-      "views": 61
+      "views": 62
     },
     {
       "id": "rural-2027-lineup",
-      "views": 58
+      "views": 59
     },
     {
       "id": "labyrinth-2026-info",
-      "views": 43
+      "views": 44
     },
     {
       "id": "nippachi-2026-info",
@@ -41,51 +41,51 @@
     },
     {
       "id": "denki-bodhisattva-2026-info",
-      "views": 31
-    },
-    {
-      "id": "asia-music-event-2026-news",
-      "views": 29
+      "views": 26
     },
     {
       "id": "feature-yuta",
       "views": 26
     },
     {
-      "id": "otsukimi-2026-info",
+      "id": "asia-music-event-2026-news",
       "views": 25
     },
     {
+      "id": "fly-to-the-moon-2026-info",
+      "views": 24
+    },
+    {
+      "id": "otsukimi-2026-info",
+      "views": 24
+    },
+    {
       "id": "topia-2026-info",
-      "views": 23
+      "views": 24
     },
     {
       "id": "asia-festival-2026-second",
-      "views": 22
+      "views": 23
     },
     {
       "id": "the-vault-denki-bodhisattva-2026-info",
       "views": 21
     },
     {
-      "id": "fly-to-the-moon-2026-info",
-      "views": 20
-    },
-    {
-      "id": "forest-sound-camp-info",
+      "id": "snow-mashine-2027-info",
       "views": 17
     },
     {
-      "id": "snow-mashine-2027-info",
+      "id": "forest-sound-camp-info",
       "views": 16
     },
     {
       "id": "intergalactic-2026-info",
-      "views": 14
+      "views": 13
     },
     {
       "id": "sawagi-festival-2026-info",
-      "views": 10
+      "views": 12
     },
     {
       "id": "treak-2026-info",
@@ -96,15 +96,23 @@
       "views": 9
     },
     {
+      "id": "kyotophonie-2027-info",
+      "views": 6
+    },
+    {
       "id": "odyssey-2026-info",
-      "views": 7
+      "views": 6
     },
     {
       "id": "rebirth-2026-info",
-      "views": 7
+      "views": 6
     },
     {
-      "id": "kyotophonie-2027-info",
+      "id": "querico-yoyaku-2026-info",
+      "views": 5
+    },
+    {
+      "id": "synthasia-chamber-matricaria-2026-info",
       "views": 5
     },
     {
@@ -112,15 +120,11 @@
       "views": 4
     },
     {
-      "id": "loa-lost-paradise-2026-info",
-      "views": 4
-    },
-    {
       "id": "ondoland1012-2026-info",
       "views": 4
     },
     {
-      "id": "querico-yoyaku-2026-info",
+      "id": "loa-lost-paradise-2026-info",
       "views": 3
     },
     {
