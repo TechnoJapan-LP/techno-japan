@@ -1,5 +1,5 @@
 {
-  "_generatedAt": "2026-12-17T21:54:39.415Z",
+  "_generatedAt": "2026-12-19T13:38:45.422Z",
   "count": 377,
   "items": [
     {
@@ -1136,6 +1136,7 @@
       "DATE_START": "2026-10-22",
       "DATE_END": "2026-10-25",
       "LOCATION": "Kyoto (Ohara Sanso / ACG Villa Kyoto / Kurama Mountain / Ochill TeaRoom)",
+      "PREF": "Kyoto",
       "FLYER": "images/festivals/wonderfruit-kyoto-2026-flyer.jpg",
       "STATUS": "finished",
       "PROGRAM_LAYOUT": "journey"
@@ -4968,7 +4969,8 @@
       "LAT": "35.001129",
       "LNG": "135.773956",
       "TICKETURL": "https://kyotophonie.jp/tickets/",
-      "STATUS": "announced"
+      "STATUS": "announced",
+      "PROGRAM_LAYOUT": "programs"
     },
     {
       "EDITION_ID": "euphoria-2025",

@@ -44,7 +44,7 @@
     "date": "2026-10-14"
   },
   "https://techno-japan.media/articles/japan-festival-2026-november.html": {
-    "hash": "df8f8c67dfcec7cf465aec032b5998d866ab915146cd6c5a20d1ea6fe5f846fc",
+    "hash": "e5542f3c3642b86b38e547110bc93ed07c425311f50bcbac7eff8fbb18e898d3",
     "date": "2026-10-30"
   },
   "https://techno-japan.media/articles/japan-festival-2026-october.html": {
@@ -68,7 +68,7 @@
     "date": "2026-08-09"
   },
   "https://techno-japan.media/articles/mutek-jp-2026-info.html": {
-    "hash": "9fb26c06a84bb25097b00923dd9e44bca26e6c622c10d67502a0c6d786c4fc03",
+    "hash": "e8a79fac42408c0addc2887ce3d78e48d17c9d8bc517346a57abb7a1fee96cae",
     "date": "2026-10-31"
   },
   "https://techno-japan.media/articles/nippachi-2026-info.html": {
@@ -248,7 +248,7 @@
     "date": "2026-12-16"
   },
   "https://techno-japan.media/artists/daito-manabe.html": {
-    "hash": "7878dbc2f18d31d375b42ea6eaa702faecd445f43574ef8d11799883dd1e995f",
+    "hash": "3c15a2565c6676ea55a1d6864ced5efdebedfc5ebdc76e34933f0b0e983c329b",
     "date": "2026-12-18"
   },
   "https://techno-japan.media/artists/daniel-bell.html": {
@@ -832,7 +832,7 @@
     "date": "2026-10-14"
   },
   "https://techno-japan.media/en/articles/japan-festival-2026-november.html": {
-    "hash": "1a1acce92ee1cc19c027f78a373ebc233517602f3e83ce4587c3af5e64e422a4",
+    "hash": "711d8f207f722e6fc3fa9322629bc080ada04c279e490bda07cc77553ef49b78",
     "date": "2026-10-30"
   },
   "https://techno-japan.media/en/articles/japan-festival-2026-october.html": {
@@ -856,7 +856,7 @@
     "date": "2026-08-09"
   },
   "https://techno-japan.media/en/articles/mutek-jp-2026-info.html": {
-    "hash": "4ae0ad2cb5d133e1efd3e05d63e528c29d16003ebc57046a35613b1bc6e65d6f",
+    "hash": "f878680b9ef7c1dd172271f58c3dda87d793ef8972a2389d72c7d9a6c1a29676",
     "date": "2026-10-31"
   },
   "https://techno-japan.media/en/articles/nippachi-2026-info.html": {
@@ -1036,7 +1036,7 @@
     "date": "2026-12-16"
   },
   "https://techno-japan.media/en/artists/daito-manabe.html": {
-    "hash": "dd3750e3f14a968fafb0e0e8158f6eb7f15dae5811aa9bce3e5ca9d85cad5f79",
+    "hash": "b660c31bfda5b0373ac51b23c4480074c48fcfbb08f86bb017b0aeee43a5b7ab",
     "date": "2026-12-18"
   },
   "https://techno-japan.media/en/artists/daniel-bell.html": {
@@ -1580,8 +1580,8 @@
     "date": "2026-12-06"
   },
   "https://techno-japan.media/en/festivals.html": {
-    "hash": "7510db07c1225df12038fdacb0cd3c26690ab033d1aa977c05bde0c3ce01fa49",
-    "date": "2026-12-17"
+    "hash": "5c1c904ce56b87decfd18a9051e0f014920fe800bf4002f13e34e12fa46ec7e4",
+    "date": "2026-12-19"
   },
   "https://techno-japan.media/en/festivals/99flags.html": {
     "hash": "36cf27daae6cd7eaf60064c101eaa525e8021a2a4f56df466a07689023f6e301",
@@ -1745,7 +1745,7 @@
   },
   "https://techno-japan.media/en/festivals/kyotophonie.html": {
     "hash": "7797c3f940116a3059965fd086076554a9cf1c778682ce196249c25ddfb85053",
-    "date": "2026-12-18"
+    "date": "2026-12-19"
   },
   "https://techno-japan.media/en/festivals/lab.html": {
     "hash": "c752029e459a8aa78194a9650a43448f19fdbc32d206b387adf50286c63dc303",
@@ -1796,8 +1796,8 @@
     "date": "2026-12-06"
   },
   "https://techno-japan.media/en/festivals/mutek.html": {
-    "hash": "20b39085281aeefc1d5a73691150b364a28d57d705e3cd2796229e315d81f8bc",
-    "date": "2026-12-18"
+    "hash": "1c38f208cb5ea82e86906027d519f42bea22dce8b5e4a907eb298122c04b0841",
+    "date": "2026-12-19"
   },
   "https://techno-japan.media/en/festivals/nippachi.html": {
     "hash": "34a2b93ec0b08dbbd8dc2c86050bb192f17fb251035e90e2b130256d86664eb5",
@@ -1948,8 +1948,8 @@
     "date": "2026-12-05"
   },
   "https://techno-japan.media/en/festivals/wonderfruit-kyoto.html": {
-    "hash": "b36cbe18bf9ba3762e437d2955654532bfeaca5b7d96319f2f185c3e46fae012",
-    "date": "2026-12-18"
+    "hash": "38ca8b953c2a6c2a6a76c637ebac90ac37e911a8c886005fc3ba40b340aad67f",
+    "date": "2026-12-19"
   },
   "https://techno-japan.media/en/festivals/wormhole.html": {
     "hash": "564430bdb4313e25bfddb36028b39179be19c0d2067c0b01e45083b3eab9e8e6",
@@ -2033,7 +2033,7 @@
   },
   "https://techno-japan.media/en/venues/club-metro.html": {
     "hash": "14d2be3719a8af6b86ae536593f4b59d7a2f70056e8dd4ef995e733c8ac30e0a",
-    "date": "2026-12-18"
+    "date": "2026-12-19"
   },
   "https://techno-japan.media/en/venues/club-o-utopos.html": {
     "hash": "114fdd7486fe3836a784a1bff4d4512598cd532cfcf0efa1f5946123dc5f22c1",
@@ -2081,7 +2081,7 @@
   },
   "https://techno-japan.media/en/venues/enter.html": {
     "hash": "dfc8ebd5f3fe17f40c63ef4e1a9eeb71586be30e35078b08aac41aa3993c5ca9",
-    "date": "2026-12-18"
+    "date": "2026-12-19"
   },
   "https://techno-japan.media/en/venues/flo-soak-in.html": {
     "hash": "e89643a6c41b62b756a9a313e3c40cd765ee33c0e4d91c8ca378811f0984f57c",
@@ -2268,8 +2268,8 @@
     "date": "2026-12-17"
   },
   "https://techno-japan.media/festivals.html": {
-    "hash": "755d80f582bf01ce0c5da13ce6633c22612b99adda1c5507bf6bcfbafc4facf7",
-    "date": "2026-12-17"
+    "hash": "7fe9174217f03009c9c167a924858c9ee787c108c47a02de3858c1b0fd27a4ed",
+    "date": "2026-12-19"
   },
   "https://techno-japan.media/festivals/99flags.html": {
     "hash": "d6a8caa8e7ec161508d446d81c6b0e387cd7353ad9b891383eccf4d6dd3ed6c0",
@@ -2433,7 +2433,7 @@
   },
   "https://techno-japan.media/festivals/kyotophonie.html": {
     "hash": "d37884922eb2234075148dfdfebd7d4f43b2cdb3b6d0d25787d86387386a07dd",
-    "date": "2026-12-18"
+    "date": "2026-12-19"
   },
   "https://techno-japan.media/festivals/lab.html": {
     "hash": "59fdb1c45b5bb76cf6a2c08a873a90f877c659a55c7fcb4d80a99f1bdfa77801",
@@ -2484,8 +2484,8 @@
     "date": "2026-12-06"
   },
   "https://techno-japan.media/festivals/mutek.html": {
-    "hash": "0ca1c6b40ce7c1233a016ba0f44cc2266196775088b0e0655439e99cedeeea32",
-    "date": "2026-12-18"
+    "hash": "9d16c102160557c1aace63784c0639e194c3c1e87f2edef38bfd0adb9c9e302d",
+    "date": "2026-12-19"
   },
   "https://techno-japan.media/festivals/nippachi.html": {
     "hash": "2132ba37de11307aa99ee301ca75f2ca5f155e4805a800e0f087ac9d7963ad7e",
@@ -2636,8 +2636,8 @@
     "date": "2026-12-05"
   },
   "https://techno-japan.media/festivals/wonderfruit-kyoto.html": {
-    "hash": "aef9564a7398a371985db72743e65ef1758f2b49edc1acf61273ec8ef8a65b95",
-    "date": "2026-12-18"
+    "hash": "9bcc83106603604becc447c67877c52a9afc6e4da19b786c3167fad24c987300",
+    "date": "2026-12-19"
   },
   "https://techno-japan.media/festivals/wormhole.html": {
     "hash": "d6391b36ca29f04ccb6a0762832adfa06fd8599d5255e05bbf0f93c7928cd29c",
@@ -2717,7 +2717,7 @@
   },
   "https://techno-japan.media/venues/club-metro.html": {
     "hash": "f7351bc3b7544cf1d8b4665c27cbe4fe43ee4f149a5f61a243d7dfdc9b10e227",
-    "date": "2026-12-18"
+    "date": "2026-12-19"
   },
   "https://techno-japan.media/venues/club-o-utopos.html": {
     "hash": "9c396c4dfd508afb8dd9e6808065f19b3f08e2c34abd31f7790a9dc50b03349f",
@@ -2765,7 +2765,7 @@
   },
   "https://techno-japan.media/venues/enter.html": {
     "hash": "4fb95c826ac06273476fefd07451209cb0e3dd154620e5ec3736b67df0445529",
-    "date": "2026-12-18"
+    "date": "2026-12-19"
   },
   "https://techno-japan.media/venues/flo-soak-in.html": {
     "hash": "c5b3c1177df34dc0a0c2b4f22c063d90480e5dc7f3c2f3c41971ad434c516a9c",
