@@ -20473,3 +20473,35 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 ### 次の担当への注意・判断待ち
 - 予約せずに公開した記事は時刻が分からないので日付だけ。全記事に時刻を出したい場合は、CMS で公開した時刻を保存する変更（Publish の経路）が別に必要。ユーザーの判断待ち。
 - CMS の `date` が `publishAt` と違う日のまま保存される理由（入力時の初期値か、手入力か）は未調査。データは直していない。
+
+## 2026-12-20 GAS Publish の自動やり直し（v72）と、記事画像の拡張子で反映が止まった件（cms.js v291）
+
+### 実施
+- 12/19 22:56 の Publish が `UrlFetchApp.fetch` の例外「使用できないアドレス」で失敗。`publishDataJs_` が通信を1回しか試さなかったため、GET・PUT とも最大3回（2秒→5秒待ち）にした。PUT の応答が途切れたときは sha を読み直し、届いていれば再送せず、別の更新が入っていれば上書きせず止める。実装は Codex（`scripts/gas-update/publish-data-js.gs`）。ユーザー承認のうえ Claude が Chrome で貼り替え、**バージョン72**（戻し先 v71）。
+- 確認中に、12/19 23:00 の Publish がサイトに出ていないことを発見。記事 `awakenings-upclose-2027-info` の image が `images/festivals/….jpg`（実体は .webp）で `broken_image_refs` が落ち、約23時間サイト全体の反映が止まっていた。
+- ユーザー承認のうえ ARTICLES の該当行の image だけを修正。.webp に直すと、次に `check_jsonld`（16:9・1:1・4:3 の切り抜きは `images/articles/` の分しか作られない）で落ちたため、同じ写真の `images/articles/awakenings-upclose-2027-info-1797687087908.webp` に変更。
+- `buildArticlesJs` だけ image を `webp()` に通していなかったので、サイト内パスに限って通すようにした（外部URLは変えない）。「Generate Code」も同じ。cms.js v291。実装は Codex。
+
+### コミット
+- このエントリを含む PR（`feat/gas-publish-retry`）。Publish: 4e4e309b3 / 856e4e52a、生成物: 4bee47ef5。
+
+### 検証
+- 擬似GAS 20件（`check_gas_publish_retry.mjs`）、記事画像の回帰検査（`check_cms_fetch_path.mjs` に追加）が成功。省略なしの preflight は pre-push で実行。
+- 本番GAS: デプロイ前に読み取りだけの一時関数で、GitHub の sha 取得と日本語・絵文字入りの blob sha が手元の計算と一致することを確認し、関数は削除。指紋は8関数・3定数で一致、重複関数なし。
+- シート: 2回の `update_row` とも、読み直して変わったのは image と lastEditedAt だけ（27列そろい、date は 2026-12-19 のまま）。
+- 本番 CMS（Chrome 1374px・管理者）で Publish を2回実行し、コミットが2件増えた。1回目の pipeline は check_jsonld で失敗、2回目は Sync Drive Images と重なって cancelled。空いてから Publish pipeline を手動実行し success（50626626483）。
+- 本番: 記事 JA/EN・画像が 200、`data.js` が main と同じ blob、記事ページを実ブラウザで表示確認。
+
+### 変更したパターン
+- GAS の1回きりの通信 → やり直し＋到達確認。記事 image の拡張子の正規化。
+
+### 未確認の類似パターン
+- 本番で実際に通信が失敗したときのやり直しは**実機未確認**（Google 側の失敗は起こせないため、擬似GASのみ）。
+- GAS の他の `UrlFetchApp.fetch`（AI・Instagram・画像同期の起動）は1回きりのまま。失敗しても Publish は止まらない。
+- 記事 image が `images/articles/` 以外のとき: 該当は上の1件だけだった（現在0件）。CMS は今も他フォルダの画像を選べるので、**同じことをすると check_jsonld でまた反映が止まる**。
+- 変更後の CMS（v291）の記事入力→保存の実操作は未確認（保存の処理は変えていない）。
+
+### 次の担当への注意・判断待ち
+- `images/articles/` 以外の画像を選んだときの対策（切り抜きを作る対象を広げる、または CMS で知らせる）はユーザーの判断待ち。
+- Publish が Sync Drive Images と重なると pipeline が cancelled になり、反映されないまま残ることがある。CMS は「公開しました」と出すので、サイトに出ないときは pipeline を手動実行する。
+- CMS 変更後はユーザーに Cmd+Shift+R の強制リロードを伝える。

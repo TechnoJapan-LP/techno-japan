@@ -11315,6 +11315,10 @@ function buildVenuesJs(rows){
   });
   return 'const VENUES = [\n'+items.join('\n')+'\n];';
 }
+// 記事のメイン画像はサイト内のパスだけ WebP にする。スキーム付き URL と // で始まる URL は原文を保つ。
+function articleImagePath(path){
+  return /^\s*(?:[a-z][a-z\d+.-]*:|\/\/)/i.test(path) ? path : webp(path);
+}
 function buildArticlesJs(rows){
   // data.js retains empty/published rows and valid scheduled rows. Other
   // workflow states (review, archived, etc.) are not public data.js rows.
@@ -11355,7 +11359,7 @@ function buildArticlesJs(rows){
     const updatedAtValue = r.updated_at || r.updatedAt;
     if(updatedAtValue) l.push('    updatedAt: "'+q(fmtDate(updatedAtValue))+'",');
     if(r.author) l.push('    author: "'+q(r.author)+'",');
-    if(r.image) l.push('    image: "'+q(r.image)+'",');
+    if(r.image) l.push('    image: "'+q(articleImagePath(r.image))+'",');
     if(r.cardRatio) l.push('    cardRatio: "'+q(r.cardRatio)+'",');
     if(r.festivalId) l.push('    festivalId: "'+q(r.festivalId)+'",');
     const articleRefIds = (value) => [...new Set((Array.isArray(value) ? value : String(value || '').split(',')).map(v => String(v).trim().toLowerCase()).filter(v => /^[a-z0-9-]+$/.test(v)))];
@@ -11512,7 +11516,7 @@ function submitArticle(){
     `    category: '${d.category}',`,
     `    date: '${d.date}',`,
     `    author: '${escSingle(d.author||'TECHNO JAPAN 編集部')}',`,
-    `    image: '${d.image}',`,
+    ...(d.image ? [`    image: '${escSingle(articleImagePath(d.image))}',`] : []),
   ];
   if(d.featured==='true')lines.push(`    featured: true,`);
   lines.push(

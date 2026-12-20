@@ -43,8 +43,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
-const GAS_PATH = path.join(ROOT, 'scripts', 'gas-update', 'ai-claude-opus5.gs');
-const SNAP_PATH = path.join(ROOT, 'scripts', 'gas-update', 'live-snapshot.json');
+const GAS_DIR = path.join(ROOT, 'scripts', 'gas-update');
+const SNAP_PATH = path.join(GAS_DIR, 'live-snapshot.json');
 
 /** 見た目の違い（コメント・空白）を落とす。中身が同じなら同じ指紋にする。 */
 export function normalize(s) {
@@ -92,7 +92,9 @@ export function inspect(src, names, consts) {
   return { 関数, 定数 };
 }
 
-const FUNCTIONS = ['callClaude_', 'aiTranslateV2_', 'aiSummarize'];
+const AI_FUNCTIONS = ['callClaude_', 'aiTranslateV2_', 'aiSummarize'];
+const PUBLISH_FUNCTIONS = ['publishFetch_', 'publishRetryable_', 'publishReadSha_', 'publishBlobSha_', 'publishDataJs_'];
+const FUNCTIONS = [...AI_FUNCTIONS, ...PUBLISH_FUNCTIONS];
 const CONSTANTS = ['CLAUDE_MODEL', 'MAX_TOKENS_TRANSLATE', 'MAX_TOKENS_SUMMARY'];
 
 function main() {
@@ -102,7 +104,9 @@ function main() {
     process.exit(1);
   }
   const snap = JSON.parse(fs.readFileSync(SNAP_PATH, 'utf8'));
-  const repo = inspect(fs.readFileSync(GAS_PATH, 'utf8'), FUNCTIONS, CONSTANTS);
+  const repo = inspect(fs.readFileSync(path.join(GAS_DIR, 'ai-claude-opus5.gs'), 'utf8'), AI_FUNCTIONS, CONSTANTS);
+  const publish = inspect(fs.readFileSync(path.join(GAS_DIR, 'publish-data-js.gs'), 'utf8'), PUBLISH_FUNCTIONS, []);
+  Object.assign(repo.関数, publish.関数);
 
   const failures = [];
   for (const fn of FUNCTIONS) {

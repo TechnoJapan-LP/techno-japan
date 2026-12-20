@@ -61,7 +61,10 @@
   };
 
   const 関数 = {};
-  ['callClaude_', 'aiTranslateV2_', 'aiSummarize'].forEach((fn) => {
+  [
+    'callClaude_', 'aiTranslateV2_', 'aiSummarize',
+    'publishFetch_', 'publishRetryable_', 'publishReadSha_', 'publishBlobSha_', 'publishDataJs_',
+  ].forEach((fn) => {
     const b = grab(fn);
     関数[fn] = b
       ? { 行数: b.split('\n').length, 指紋: fp(normalize(b)), 正規化長: normalize(b).length }

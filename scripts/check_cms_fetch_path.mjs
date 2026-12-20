@@ -24,11 +24,13 @@
  *   1. perSheet:true のとき get_all_sheets を**呼ばない**
  *   2. perSheet 無しのときは従来どおり一括で取る（既存動作を壊さない）
  *   3. Publish・Export・公開待ちの3経路の呼び出しが perSheet:true になっている
+ *   4. 記事のメイン画像はどの書き出しでもサイト内のパスだけ WebP にする
  *
  * 使い方:
  *   node scripts/check_cms_fetch_path.mjs
  */
 
+import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
 import path from 'node:path';
@@ -97,7 +99,7 @@ function makeCtx(rowsBySheet) {
   };
   ctx.window = ctx; ctx.globalThis = ctx;
   vm.createContext(ctx);
-  try { vm.runInContext(source + ';globalThis.__T={fetchAllSheets, canonicalizeRows, buildArticlesJs};', ctx, { filename: 'cms.js' }); }
+  try { vm.runInContext(source + ';globalThis.__T={fetchAllSheets, canonicalizeRows, buildArticlesJs, buildFullDataJs, buildHubDataJs, submitArticle};', ctx, { filename: 'cms.js' }); }
   catch (e) { console.log('  (読み込み時エラー: ' + e.message + ')'); }
   return ctx;
 }
@@ -174,6 +176,58 @@ console.log('\n書き出しまで通るか');
   const out = c.__T.buildArticlesJs(d.ARTICLES);
   check('data.js に festivalId が出る', /festivalId: *"loa-lost-paradise"/.test(out), out);
   check('data.js に readTime が出る', /readTime: *3/.test(out), out);
+}
+
+console.log('\n記事のメイン画像');
+{
+  const unchanged = [
+    'images/articles/cover.webp',
+    'https://drive.google.com/file/d/cover.jpg',
+    'http://example.org/cover.jpg',
+    'HTTPS://example.org/photo%20A.jpg?ref=original.jpg',
+    '//cdn.example.org/cover.jpg',
+  ];
+  const cases = [
+    ['images/festivals/awakenings-upclose-2027-info.jpg', 'images/festivals/awakenings-upclose-2027-info.webp'],
+    ['images/articles/cover.jpeg', 'images/articles/cover.webp'],
+    ['/images/articles/cover.PNG', '/images/articles/cover.webp'],
+    ...unchanged.map(path => [path, path]),
+    ['', undefined],
+    [undefined, undefined],
+  ];
+  const rows = cases.map(([image], i) => ({
+    id: 'article-' + i, title: 'T', status: 'published', body: '<p>本文</p>', image,
+  }));
+  const before = structuredClone(rows);
+  const c = makeCtx({ ARTICLES: rows });
+  const { buildArticlesJs, buildFullDataJs, buildHubDataJs, submitArticle } = c.__T;
+  // Generate Code は Publish と別に記事オブジェクトを組み立てる。
+  function generateCode(row) {
+    let code;
+    c.g = id => row[id.slice(3)] || '';
+    c.getArticleBodyForSave = () => row.body;
+    c.showOutput = (_, value) => { code = value; };
+    c.toast = () => {};
+    submitArticle();
+    return code;
+  }
+  for (const [name, build] of [
+    ['buildArticlesJs', () => buildArticlesJs(rows)],
+    ['data.js', () => buildFullDataJs({ ARTICLES: rows })],
+    ['data-hub.js', () => buildHubDataJs({ ARTICLES: rows })],
+    ['Generate Code', () => 'const ARTICLES = [' + rows.map(generateCode).join('\n') + '];'],
+  ]) {
+    const articles = vm.runInNewContext(build() + '\nARTICLES');
+    assert.deepEqual(rows, before, name + ': シートの入力行が変わった');
+    assert.equal(articles.length, cases.length, name);
+    cases.forEach(([input, expected], i) => {
+      const label = name + ': ' + input;
+      assert.equal(articles[i].id, rows[i].id, label);
+      assert.equal(Object.hasOwn(articles[i], 'image'), expected !== undefined, label);
+      assert.equal(articles[i].image, expected, label);
+    });
+    console.log(`  ✅ ${name}: ${cases.length}件、入力行の変更なし`);
+  }
 }
 
 console.log();

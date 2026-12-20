@@ -188,6 +188,9 @@ jobs:
       - name: Check structured data & AI surface
         run: node scripts/check_jsonld.mjs
 
+      - name: Check GAS publish retry
+        run: node scripts/check_gas_publish_retry.mjs
+
       - name: Check GAS sync
         run: node scripts/check_gas_sync.mjs
 
