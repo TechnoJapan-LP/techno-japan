@@ -2,11 +2,11 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://techno-japan.media/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-20</lastmod>
   </url>
   <url>
     <loc>https://techno-japan.media/festivals.html</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-20</lastmod>
   </url>
   <url>
     <loc>https://techno-japan.media/artists.html</loc>
@@ -18,7 +18,7 @@
   </url>
   <url>
     <loc>https://techno-japan.media/news.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-20</lastmod>
   </url>
   <url>
     <loc>https://techno-japan.media/about.html</loc>
@@ -42,11 +42,11 @@
   </url>
   <url>
     <loc>https://techno-japan.media/en/index.html</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-20</lastmod>
   </url>
   <url>
     <loc>https://techno-japan.media/en/festivals.html</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-20</lastmod>
   </url>
   <url>
     <loc>https://techno-japan.media/en/artists.html</loc>
@@ -58,7 +58,7 @@
   </url>
   <url>
     <loc>https://techno-japan.media/en/news.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-20</lastmod>
   </url>
   <url>
     <loc>https://techno-japan.media/en/about.html</loc>
@@ -70,7 +70,7 @@
   </url>
   <url>
     <loc>https://techno-japan.media/festivals/mutek.html</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-20</lastmod>
   </url>
   <url>
     <loc>https://techno-japan.media/festivals/grow-the-culture-open-air.html</loc>
@@ -82,7 +82,7 @@
   </url>
   <url>
     <loc>https://techno-japan.media/festivals/wonderfruit-kyoto.html</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-20</lastmod>
   </url>
   <url>
     <loc>https://techno-japan.media/festivals/labyrinth.html</loc>
@@ -438,7 +438,7 @@
   </url>
   <url>
     <loc>https://techno-japan.media/festivals/kyotophonie.html</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-20</lastmod>
   </url>
   <url>
     <loc>https://techno-japan.media/artists/dj-nobu.html</loc>
@@ -1377,6 +1377,10 @@
     <lastmod>2026-11-18</lastmod>
   </url>
   <url>
+    <loc>https://techno-japan.media/en/articles/awakenings-upclose-2027-info.html</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
     <loc>https://techno-japan.media/en/articles/bondisco-2026-info.html</loc>
     <lastmod>2026-08-13</lastmod>
   </url>
@@ -2310,7 +2314,7 @@
   </url>
   <url>
     <loc>https://techno-japan.media/en/festivals/kyotophonie.html</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-20</lastmod>
   </url>
   <url>
     <loc>https://techno-japan.media/en/festivals/lab.html</loc>
@@ -2362,7 +2366,7 @@
   </url>
   <url>
     <loc>https://techno-japan.media/en/festivals/mutek.html</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-20</lastmod>
   </url>
   <url>
     <loc>https://techno-japan.media/en/festivals/nippachi.html</loc>
@@ -2514,7 +2518,7 @@
   </url>
   <url>
     <loc>https://techno-japan.media/en/festivals/wonderfruit-kyoto.html</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-20</lastmod>
   </url>
   <url>
     <loc>https://techno-japan.media/en/festivals/wormhole.html</loc>
@@ -2819,6 +2823,10 @@
   <url>
     <loc>https://techno-japan.media/articles/asia-music-event-2026-news.html</loc>
     <lastmod>2026-11-18</lastmod>
+  </url>
+  <url>
+    <loc>https://techno-japan.media/articles/awakenings-upclose-2027-info.html</loc>
+    <lastmod>2026-12-19</lastmod>
   </url>
   <url>
     <loc>https://techno-japan.media/articles/bondisco-2026-info.html</loc>
