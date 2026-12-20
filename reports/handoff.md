@@ -20533,3 +20533,36 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 
 ### 次の担当への注意・判断待ち
 - 外部URL・空欄のときの扱い（CMS で公開前に知らせるなど）はユーザーの判断待ち。
+
+## 2026-12-21 Claude: Google の「お気に入り」リンクを新しい行き先と文言に合わせる（未マージ / PR）
+
+### 実施
+- Google が 2026-12 に「優先ソース」を「お気に入り（favorites）」へ改称し、案内リンクを `https://www.google.com/preferences/favorites?q=<ドメイン>` に変えた（公式: https://developers.google.com/search/docs/appearance/preferred-sources ）。旧 `/preferences/source` は 302 で新しい行き先へ転送されるので壊れてはいなかったが、公式は文言を「Add to favorites」へ直すよう案内している。
+- リンク先を `/preferences/favorites?q=techno-japan.media` に、文言を「Google で TECHNO JAPAN をお気に入りに追加」/「Add TECHNO JAPAN to favorites on Google」に変更。対象: フッター（全ページ）、TOP とニュースのニュースレター枠（`LP/magazine.js` v8→9）、記事末尾の案内（リンク先のみ。文言は元のまま）、ニュースレターの下書き生成（`scripts/newsletter-draft.mjs`）。
+- `check_preferred_source.mjs`: 期待するリンクを新しいものにし、旧 `/preferences/source` が残っていたら落ちるようにした。
+- 公式の JavaScript ボタン（`publisher.js`）は使っていない（CSP の変更が要るため。2026-10-28 の決定どおり）。
+- **前回のエントリへの補足**: 「予約公開した記事の公開日時」（PR #46）の「Publish の実機確認は未実施」は、マージ後の 2026-12-19 に `gh workflow run "Publish pipeline"` を流して success を確認済み（run 50494050946）。本番の記事ページ・articles.xml も新しい日時を確認した。
+
+### コミット
+- このエントリを含むコミット（ブランチ `fix/favorites-link`）。
+
+### 検証
+- `curl` で旧リンクは 302 → 新リンク、新リンクは 200。
+- 作り直し後、`LP` と `scripts` に旧リンクの残り 0 件。`magazine.js?v=8` の残り 0 件。
+- 個別実行で成功: `check_preferred_source.mjs`（767ページ）/ `check_asset_versions.py` / `check_data_hub.mjs`。JA と EN の行数 news 234/234。
+- 実ブラウザ（アプリ内ブラウザ、`http://127.0.0.1` で作業場所の LP を配信）: 記事 JA `rdc-2027-lineup` 幅1024でフッターと記事末尾のリンク先が新しいもの。`en/index.html` 幅1024でニュースレター枠が「Add TECHNO JAPAN to favorites on Google」、`magazine.js?v=9`。`index.html` 幅375でフッターの文言が2行（左41px〜右334px）に収まり、横スクロール無し。
+- 記事の主画像の 16:9 での見え方も確認（変更なし）: JSON-LD の image の先頭が 1200×675 の切り出し。告知3本（fly-to-the-moon / rdc-2027-lineup / kyotophonie-2027-info）を目で見て、被写体が切れていない。
+- push 時のフックで preflight 全件が走る。
+
+### 変更したパターン
+- Google のお気に入り案内リンクの行き先と文言（フッター全ページ・ニュースレター枠・記事末尾・ニュースレター下書き）。
+
+### 未確認の類似パターン
+- Google のアカウントで実際に「お気に入りに追加」できるかは未確認（ログインが要るため、ユーザーの確認待ち）。
+- `scripts/check_newsletter.mjs` は「ライター応募の formsubmit フォーム数が 0」で失敗する。**origin/main でも同じく失敗**し、preflight からは呼ばれていない。今回の変更とは無関係。未修正。
+- CSS のクラス名（`preferred-source`）、検査のファイル名、preflight の表示名は旧名のまま（動作に影響なし）。
+- CMS（`LP/cms.js`）内の文言は確認していない。
+
+### 次の担当への注意・判断待ち
+- 掲載のお知らせの文面・送り先の一覧と、署名の方針の案は、リポジトリの外（セッションの共有メモ `outreach-and-byline-2026-12-21.md`）にある。送信と方針の決定はユーザー。
+- Publish が作るファイル（フッター）の中身が変わるので、マージ後に `gh workflow run "Publish pipeline"` を流して success を確認すること。

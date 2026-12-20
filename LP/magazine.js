@@ -2,7 +2,7 @@
 (function () {
   'use strict';
 
-  var PREFERRED_SOURCE_URL = 'https://www.google.com/preferences/source?q=techno-japan.media';
+  var PREFERRED_SOURCE_URL = 'https://www.google.com/preferences/favorites?q=techno-japan.media';
 
   function isoDate(value) {
     var match = String(value || '').trim().match(/^(\d{4})-(\d{2})-(\d{2})$/);
@@ -114,7 +114,7 @@
       + '<button type="submit">SUBSCRIBE</button>'
       + '</form>'
       + '<p class="mag-newsletter-preferred-source"><a href="' + PREFERRED_SOURCE_URL + '" target="_blank" rel="noopener">'
-      + (isEn ? 'Add TECHNO JAPAN as a preferred source on Google' : 'Google で TECHNO JAPAN を優先ソースに追加')
+      + (isEn ? 'Add TECHNO JAPAN to favorites on Google' : 'Google で TECHNO JAPAN をお気に入りに追加')
       + ' ↗</a></p>'
       + '</div>';
   };

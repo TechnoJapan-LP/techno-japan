@@ -4,7 +4,7 @@ import path from 'node:path';
 
 const root = path.resolve(new URL('..', import.meta.url).pathname);
 const config = JSON.parse(fs.readFileSync(path.join(root, 'scripts/newsletter-config.json'), 'utf8'));
-const PREFERRED_SOURCE_URL = 'https://www.google.com/preferences/source?q=techno-japan.media';
+const PREFERRED_SOURCE_URL = 'https://www.google.com/preferences/favorites?q=techno-japan.media';
 const fail = (message) => { throw new Error(message); };
 if (config.provider !== 'buttondown' || config.buttondownUsername !== 'technojapan') fail('Buttondown の設定が technojapan になっていません');
 
@@ -79,7 +79,7 @@ for (const file of newsletterFiles) {
   }
   const preferredCount = html.split(PREFERRED_SOURCE_URL).length - 1;
   if (preferredCount !== 1) fail(`${file}: 優先ソースリンクが ${preferredCount} 件です（1件にしてください）`);
-  const preferredLabel = file.endsWith('-ja.html') ? 'Google で TECHNO JAPAN を優先ソースに追加' : 'Add TECHNO JAPAN as a preferred source on Google';
+  const preferredLabel = file.endsWith('-ja.html') ? 'Google で TECHNO JAPAN を優先ソースに追加' : 'Add TECHNO JAPAN to favorites on Google';
   if (!html.includes(preferredLabel)) fail(`${file}: 優先ソースの文言がありません`);
   const images = [...html.matchAll(/<img\b[^>]*\balt="([^"]+)"/gi)];
   if (images.some((match) => !match[1])) fail(`${file}: 画像altが空です`);
