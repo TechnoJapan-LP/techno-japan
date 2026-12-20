@@ -1,27 +1,27 @@
 {
-  "generatedAt": "2026-12-19T21:30:33.767Z",
+  "generatedAt": "2026-12-20T21:47:43.566Z",
   "propertyId": "535755449",
   "periods": {
     "current": {
-      "startDate": "2026-11-23",
-      "endDate": "2026-12-20",
+      "startDate": "2026-11-24",
+      "endDate": "2026-12-21",
       "label": "直近28日"
     },
     "previous": {
-      "startDate": "2026-10-26",
-      "endDate": "2026-11-22",
+      "startDate": "2026-10-27",
+      "endDate": "2026-11-23",
       "label": "前の28日"
     }
   },
   "current": {
-    "sessions": 138,
-    "totalUsers": 132,
-    "share": 0.05859872611464968,
+    "sessions": 132,
+    "totalUsers": 126,
+    "share": 0.056555269922879174,
     "bySource": [
       {
         "source": "chatgpt.com",
-        "sessions": 130,
-        "totalUsers": 124
+        "sessions": 124,
+        "totalUsers": 118
       },
       {
         "source": "gemini.google.com",
@@ -43,11 +43,6 @@
       {
         "landingPage": "/en/index.html",
         "sessions": 8,
-        "totalUsers": 6
-      },
-      {
-        "landingPage": "/en/articles/topia-2026-info.html",
-        "sessions": 6,
         "totalUsers": 6
       },
       {
@@ -86,6 +81,11 @@
         "totalUsers": 3
       },
       {
+        "landingPage": "/en/articles/topia-2026-info.html",
+        "sessions": 3,
+        "totalUsers": 3
+      },
+      {
         "landingPage": "/en/artists/eve.html",
         "sessions": 3,
         "totalUsers": 3
@@ -94,6 +94,11 @@
         "landingPage": "/en/venues.html?area=OSAKA",
         "sessions": 3,
         "totalUsers": 3
+      },
+      {
+        "landingPage": "/en/writers.html",
+        "sessions": 3,
+        "totalUsers": 2
       },
       {
         "landingPage": "/articles/dei-fest-2026-info.html",
@@ -124,15 +129,10 @@
         "landingPage": "/en/articles/forest-sound-camp-info.html",
         "sessions": 2,
         "totalUsers": 2
-      },
-      {
-        "landingPage": "/en/articles/intergalactic-2026-info.html",
-        "sessions": 2,
-        "totalUsers": 2
       }
     ],
-    "allSessions": 2355,
-    "allTotalUsers": 1859
+    "allSessions": 2334,
+    "allTotalUsers": 1846
   },
   "previous": {
     "sessions": 0,
