@@ -7202,7 +7202,7 @@ const ARTICLES = [
     category: "NEWS",
     date: "2026-12-19",
     author: "TECHNO JAPAN 編集部",
-    image: "images/festivals/awakenings-upclose-2027-info.jpg",
+    image: "images/festivals/awakenings-upclose-2027-info.webp",
     artistIds: ["haruka","dj-nobu"],
     readTime: 2,
     tags: ["awakenings","netherlands","festival","techno"],
