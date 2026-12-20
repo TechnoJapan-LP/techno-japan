@@ -648,8 +648,8 @@
     "date": "2026-12-05"
   },
   "festival:annahme": {
-    "hash": "64b167f065478992ee8fe793b7c64ea5651fc753fdbc475dbc3c16689fe2c96a",
-    "date": "2026-12-16"
+    "hash": "0fa63e379352f24365d9da7bd98242dc51825753588b578f8caaa1568ea76045",
+    "date": "2026-12-20"
   },
   "festival:arch": {
     "hash": "c716c4b18bea746afad793dec57afe4f6bb9a2afc66da27b5d5587d3206594f4",
@@ -724,8 +724,8 @@
     "date": "2026-12-06"
   },
   "festival:each-story": {
-    "hash": "f87b1e72e81f4033896994107eb1033c941687721d786b0d07e039cad9d9a04c",
-    "date": "2026-12-07"
+    "hash": "3f560fc960d55e35675b7800075fa373973d6cc1b85763fbe6d9f53d3e29da24",
+    "date": "2026-12-20"
   },
   "festival:ensou": {
     "hash": "e879d47f54944be1c3dea2b0d00228fff1236e6585fb7953e1c1784f2c047dee",
@@ -744,8 +744,8 @@
     "date": "2026-12-06"
   },
   "festival:festival-de-frue": {
-    "hash": "095489e62eac545b12873cc3cd74c2a8f6faf61a94f7ee9df31c90cf179fca9e",
-    "date": "2026-12-17"
+    "hash": "ad98490b29114b1cd5e078db88035ba9e243ab645e0ad9cc1c71f30803dbec03",
+    "date": "2026-12-20"
   },
   "festival:festival-fruezinho": {
     "hash": "3b391b2faa1ef3fb6358fb9565efcb4d5a95bc0d4694a3b2534cfb0850658da0",
@@ -772,8 +772,8 @@
     "date": "2026-12-16"
   },
   "festival:grow-the-culture-open-air": {
-    "hash": "b73bee2935266645720ad86c82ef1e295196fa96b77b2ff4877843c2fac86083",
-    "date": "2026-12-16"
+    "hash": "ef0817457af2baf50c6e3c7c3e09b190482c62960043a85d7650d1aeff996b9b",
+    "date": "2026-12-20"
   },
   "festival:hacha-mecha": {
     "hash": "339bc00fdc0ea4e261a390b0dbb224bcac76b2a61d0ee2021cd952289974db25",
@@ -800,7 +800,7 @@
     "date": "2026-12-06"
   },
   "festival:kyotophonie": {
-    "hash": "196bdcc848e4d5a9f072ffb74092b5be7324636fb1d8979cac26888af3ace2d0",
+    "hash": "473cef556b0e48fa53bca80cae272570d75a15969c49ebe2d9c5217152aa0b60",
     "date": "2026-12-20"
   },
   "festival:lab": {
@@ -808,8 +808,8 @@
     "date": "2026-12-06"
   },
   "festival:labyrinth": {
-    "hash": "df668ff2f1590ff7c22eebcbd5b5d97056ff69c70d94129bb023bd3c281a38a3",
-    "date": "2026-12-16"
+    "hash": "325a39183badb3e5a5dc47087a6a9ee01642e02bfdd5f5ee359044e5d7069a5e",
+    "date": "2026-12-20"
   },
   "festival:letus-music-camp": {
     "hash": "1aee98b11214054a0fa0dfebbe39f7f51ed4d03f3f3df1c040816b9db5412ea3",
@@ -824,8 +824,8 @@
     "date": "2026-12-06"
   },
   "festival:lost-find": {
-    "hash": "dade1bfbc6425c9a543e3b3542142806fc563a8c3adf3b237263090fd477100c",
-    "date": "2026-12-16"
+    "hash": "00ba096671a0c0ea534665b1486798a2df378ee519995232a4a067a22a2617e0",
+    "date": "2026-12-20"
   },
   "festival:matricaria": {
     "hash": "cd43ecbe0369254789d6d3280a35774d10ce3a6caf9ad6b9d7fb7057dcbec0df",
@@ -852,7 +852,7 @@
     "date": "2026-12-06"
   },
   "festival:mutek": {
-    "hash": "ebbfbb78b3c9affaba4529a385e8dd2f671e3944d2dda58e86ba20fb74e79fc0",
+    "hash": "d407e725d05948fdddd48e5ac1f8b2518044e018c2886bec2fceec7b0dee8a8f",
     "date": "2026-12-20"
   },
   "festival:nippachi": {
@@ -992,8 +992,8 @@
     "date": "2026-12-07"
   },
   "festival:treks": {
-    "hash": "2bd37358fd94b7762a5e8016d71e65b4705ad44331ed0a39284c698a66d7d0d6",
-    "date": "2026-12-16"
+    "hash": "2998196ae03d870c6f5eb57d2079ebe57c76b1579d34fa8477d9d38edfa37c6a",
+    "date": "2026-12-20"
   },
   "festival:ultra-japan": {
     "hash": "ba846e0217d608ce687f6f16d869d1aa79483211eb19248bb7d618e1f7dd51f9",
@@ -1004,7 +1004,7 @@
     "date": "2026-12-05"
   },
   "festival:wonderfruit-kyoto": {
-    "hash": "d5034fac2da22a231b8338a5d8c2335f171209fb6d56c500e98aadb35343503c",
+    "hash": "b149da0e06ba28c21b9babd5f15cfc3ed2ee26aa7cf4ac3a2da5e040136ddde2",
     "date": "2026-12-20"
   },
   "festival:wormhole": {

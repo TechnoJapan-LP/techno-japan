@@ -1,5 +1,5 @@
 {
-  "_generatedAt": "2026-12-19T13:38:45.422Z",
+  "_generatedAt": "2026-12-20T13:47:45.991Z",
   "count": 94,
   "items": [
     {
@@ -53,6 +53,7 @@
       "name_en": "Mutek",
       "DESC_EN": "MUTEK started in Montreal in 2000 as a festival of electronic music and digital creativity; MUTEK.JP, founded in 2016, is its only edition in Asia. Built around audiovisual showcases, with talks and workshops linking artists, creators and researchers, it used WWW and Spotify O-EAST in Shibuya in 2025, when Alva Noto returned after ten years. The 11th edition in 2026 moved to MoN Takanawa at Takanawa Gateway City, co-organised with JR East, running the seated A/Visions programme in Box1000 alongside the standing, experimental Play in Box300. It closed with the world premiere of PLASTIKMAN | POLYPHONIC FERMENTATION by Richie Hawtin and Ali Demirel.",
       "location_ja": "MoN Takanawa",
+      "COUNTRY": "JP",
       "name_ja": "ミューテック"
     },
     {
@@ -77,7 +78,8 @@
       "STATUS": "published",
       "metaDescription": "東京のレーベル兼コレクティブGROW THE CULTUREが西多摩・日の出町のおおばキャンプ村で開く、ベースミュージックの野外パーティ。VOID Acousticsで20時間鳴らす。2026年はUKからFracture、Neffa-Tを迎え17組が出演した。",
       "DESC_EN": "The open-air edition of GROW THE CULTURE, a label and collective founded in Tokyo in 2021. Billed as Tokyo's only bass music festival, it runs 20 hours of low end across genres, rooted in UK sound-system culture, at Ohba Camping Village in Hinode, western Tokyo, on a VOID Acoustics rig tuned for the crew. The fourth chapter in November 2026 brought Fracture and Neffa-T from the UK alongside akii, Dayzero, Dx, okadada, Stones Taro, Submerse and Velocity, 17 acts in all. Bungalows and campsites let you stay till morning, and hand warmers are handed out at the gate.",
-      "location_ja": "おおばキャンプ村"
+      "location_ja": "おおばキャンプ村",
+      "COUNTRY": "JP"
     },
     {
       "ID": "festival-de-frue",
@@ -100,7 +102,8 @@
       "STATUS": "published",
       "metaDescription": "2017年から静岡・掛川のつま恋リゾート 彩の郷で開かれるFESTIVAL de FRUE。実験音楽とワールドミュージックの側からラインナップを編む。10回目の2026年はThe Master Musicians of Joujouka、Juana Molina、悪魔の沼ら23組が出演した。",
       "DESC_EN": "Held since 2017 at Tsumagoi Resort Sai no Sato in Kakegawa, Shizuoka, under the line \"music that makes the soul tremble\". The programme is built from experimental and world music rather than from dance music, so jazz, Brazilian music, techno, psychedelia and rock share the same weekend. The tenth edition in 2026 had 23 acts, among them The Master Musicians of Joujouka, Acid Pauli, Juana Molina, Sylvan Esso, Sam Gendel, Shintaro Sakamoto and Akuma no Numa. Its one-day city spin-off, FESTIVAL FRUEZINHO, takes place at Tachikawa Stage Garden in Tokyo.",
-      "location_ja": "つま恋リゾート 彩の郷"
+      "location_ja": "つま恋リゾート 彩の郷",
+      "COUNTRY": "JP"
     },
     {
       "ID": "wonderfruit-kyoto",
@@ -121,6 +124,7 @@
       "metaDescription": "タイで11年続くWonderfruitが初の海外開催地に京都を選出。定員100名限定、大原山荘や鞍馬山など複数の場所を巡りながら4日間を過ごす。日本の美意識である妙を軸に構成された4つの楽章とは。出演者非公表という異例のスタイルの狙いを読み解く。",
       "name_en": "Wonderfruit Kyoto",
       "DESC_EN": "The first edition of Wonderfruit staged outside Thailand, where the festival has run for eleven years. Capacity is capped at 100 guests. There is no single site: the four days move between Ohara Sanso, ACG Villa Kyoto, Kurama Mountain and Ochill TeaRoom, across Kyoto. The organising idea is Myo, a Japanese philosophy described here as finding the extraordinary living quietly inside the ordinary. The programme is divided into four movements, one per day: Arrival and Silence, Attunement and Sensitivity, Encounter, Realization. No lineup has been published. The official language goes no further than artisans, practitioners and artists. What is offered in advance is not who will appear, but how the time is shaped.",
+      "COUNTRY": "JP",
       "name_ja": "ワンダーフルーツキョウト"
     },
     {
@@ -147,6 +151,7 @@
       "DESC_EN": "The Labyrinth is one of Japan's defining open-air raves, presented by Mindgames. It takes place at Hodaigi Campground, set in a forest at 1,000 metres above sea level in Minakami, Gunma. Built around psychedelic techno, ambient and deep house, the festival unfolds across a single floor, with three days of music assembled as one unbroken arc. Daylight, dusk, deep night, dawn: the sound shifts with the passing of time, and the three days are structured as a single narrative. Sound is handled by Funktion-One. Tickets include three nights of camping — the whole thing is designed on the premise that you stay in the forest for the duration.",
       "imagePosition": "center bottom",
       "location_ja": "みなかみ宝台樹キャンプ場",
+      "COUNTRY": "JP",
       "name_ja": "ラビリンス"
     },
     {
@@ -1397,7 +1402,8 @@
       "STATUS": "published",
       "metaDescription": "高知県いの町のグリーンパークほどので開かれる野外パーティannahme。名前はドイツ語で「受容」を意味する。四国のまんなかにある標高の高いキャンプ場で、西滝やにこ淵が近くにある。2025年に続き2026年も同じ会場で開かれた。",
       "DESC_EN": "An open-air party at Green Park Hodono, a high campsite in the mountains of Ino, Kochi, in the middle of Shikoku. The name is German for \"acceptance\": music, nature and people taking each other as they are. On clear nights the sky fills with stars, and nearby are the Nishi Falls, which run for more than 100 metres, and Nikobuchi, a pool known for the blue of the Niyodo River. It is a gathering point for Shikoku's local scene.",
-      "location_ja": "グリーンパークほどのお祭り広場"
+      "location_ja": "グリーンパークほどのお祭り広場",
+      "COUNTRY": "JP"
     },
     {
       "ID": "brightness",
@@ -1450,7 +1456,8 @@
       "STATUS": "published",
       "metaDescription": "静岡・浜松の山あい、標高600mの龍山秘密村で開かれるLost&Find -Open Air。テクノ、プログレッシブ、トランスを軸にした2日間で、2026年はKEN ISHIIやHIROSHI WATANABE aka KAITOら50組以上が出演。レンタルテントや浜松駅からのシャトルもある。",
       "DESC_EN": "An open air at Tatsuyama Himitsumura, a creek-side campsite 600 metres up in the hills of Hamamatsu, Shizuoka. Built on techno, progressive and trance, the 2026 edition had more than 50 artists including KEN ISHII, HIROSHI WATANABE aka KAITO, Shingo Nakamura, A.Mochi and Yebisu303. Pitch a tent wherever the sound suits you, or book a pre-set rental tent or a six-person lodge; shuttles run from Hamamatsu Station.",
-      "location_ja": "龍山秘密村"
+      "location_ja": "龍山秘密村",
+      "COUNTRY": "JP"
     },
     {
       "ID": "asagiri-jam",
@@ -1505,7 +1512,8 @@
       "metaDescription": "京都・久多の大黒谷キャンプ場で開催される野外フェスTREKs。杉やヒノキ、ブナ林と渓流に囲まれた森で、キャンプや焚き火を楽しみながら朝まで踊る。クラシックスと現在進行形のダンスミュージックが交差する、音楽と自然の一時的な共同体。",
       "DESC_EN": "TREKs is an open-air festival held at Daikokudani Campground in Kuta, Sakyo-ku, Kyoto. Its guiding banner reads \"Temporary Commune of Music, Art & Nature.\" In a forest of cedar, cypress and native beech, threaded by a mountain stream, campers and hammock-dwellers, people gathered around the fire, children tearing about, and dancers who keep going until morning all share a single space while moving through time at their own pace. The music spans classics that have endured across eras and dance music unfolding in the present tense. Sensibilities honed around the world meet the cultures of Japan's various regions, right here in these woods.",
       "imagePosition": "center bottom",
-      "location_ja": "大黒谷キャンプ場"
+      "location_ja": "大黒谷キャンプ場",
+      "COUNTRY": "JP"
     },
     {
       "ID": "ishinoko",
@@ -1563,7 +1571,8 @@
       "metaDescription": "長野・野辺山高原、標高約1,350mの五光牧場オートキャンプ場で2019年から開かれるリスニングフェスEACH STORY。2026年は10カ国から25組が出演し、Fennesz、Goldmund、Jim O'Rourke × 石橋英子らが並んだ。KANKYO DOTの新作も初公開された。",
       "TAGS": "AMBIENT,Nagano,festival",
       "DESC_EN": "A listening festival at Goko Ranch Auto Campground on the Nobeyama plateau in Nagano, about 1,350 metres up, facing the Yatsugatake range. Since 2019 it has grown by word of mouth rather than by scaling up, built around the idea of listening closely, with a pond in front of the stage. In 2026, 25 acts from ten countries included Fennesz, Alice Phoebe Lou, Goldmund, Jim O'Rourke with Eiko Ishibashi, and Tomo Katsurada with Jonny Nash, with DJ sets from Shhhhh, Masaaki Hara and YAMA aka sahib, plus a new KANKYO DOT sound installation by dublab.jp and Yoshio Ojima.",
-      "location_ja": "五光牧場オートキャンプ場"
+      "location_ja": "五光牧場オートキャンプ場",
+      "COUNTRY": "JP"
     },
     {
       "ID": "rare-groove",
@@ -2089,6 +2098,7 @@
       "name_en": "KYOTOPHONIE",
       "DESC_EN": "A music festival founded in Kyoto in 2023 by Lucille Reyboz and Yusuke Nakanishi, the pair behind the KYOTOGRAPHIE International Photography Festival. It brings artists from Japan and abroad, across genres and borders, into temples, a noh theatre, theatres and concert halls around the city. Its spring editions run alongside the photo festival, with joint parties at CLUB METRO, Kyoto's long-running club. Past guests include Salif Keita, Gilberto Gil and Soundwalk Collective with Patti Smith, and in autumn 2023 it moved to the beaches of Amanohashidate on the Sea of Japan coast. For its fifth edition in 2027 it invites Thomas Bangalter, formerly of Daft Punk, to build a trilogy on time: a sound installation at the Zen temple Ryosoku-in, a performance at the Kyoto International Conference Center and MYTHOLOGIES at Kyoto Concert Hall, over a month from 17 April.",
       "location_ja": "両足院 / 国立京都国際会館 / 京都コンサートホール / ロームシアター京都 / CLUB METRO",
+      "COUNTRY": "JP",
       "name_ja": "キョートフォニー"
     }
   ]
