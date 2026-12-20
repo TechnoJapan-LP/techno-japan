@@ -20473,3 +20473,63 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 ### 次の担当への注意・判断待ち
 - 予約せずに公開した記事は時刻が分からないので日付だけ。全記事に時刻を出したい場合は、CMS で公開した時刻を保存する変更（Publish の経路）が別に必要。ユーザーの判断待ち。
 - CMS の `date` が `publishAt` と違う日のまま保存される理由（入力時の初期値か、手入力か）は未調査。データは直していない。
+
+## 2026-12-20 GAS Publish の自動やり直し（v72）と、記事画像の拡張子で反映が止まった件（cms.js v291）
+
+### 実施
+- 12/19 22:56 の Publish が `UrlFetchApp.fetch` の例外「使用できないアドレス」で失敗。`publishDataJs_` が通信を1回しか試さなかったため、GET・PUT とも最大3回（2秒→5秒待ち）にした。PUT の応答が途切れたときは sha を読み直し、届いていれば再送せず、別の更新が入っていれば上書きせず止める。実装は Codex（`scripts/gas-update/publish-data-js.gs`）。ユーザー承認のうえ Claude が Chrome で貼り替え、**バージョン72**（戻し先 v71）。
+- 確認中に、12/19 23:00 の Publish がサイトに出ていないことを発見。記事 `awakenings-upclose-2027-info` の image が `images/festivals/….jpg`（実体は .webp）で `broken_image_refs` が落ち、約23時間サイト全体の反映が止まっていた。
+- ユーザー承認のうえ ARTICLES の該当行の image だけを修正。.webp に直すと、次に `check_jsonld`（16:9・1:1・4:3 の切り抜きは `images/articles/` の分しか作られない）で落ちたため、同じ写真の `images/articles/awakenings-upclose-2027-info-1797687087908.webp` に変更。
+- `buildArticlesJs` だけ image を `webp()` に通していなかったので、サイト内パスに限って通すようにした（外部URLは変えない）。「Generate Code」も同じ。cms.js v291。実装は Codex。
+
+### コミット
+- このエントリを含む PR（`feat/gas-publish-retry`）。Publish: 4e4e309b3 / 856e4e52a、生成物: 4bee47ef5。
+
+### 検証
+- 擬似GAS 20件（`check_gas_publish_retry.mjs`）、記事画像の回帰検査（`check_cms_fetch_path.mjs` に追加）が成功。省略なしの preflight は pre-push で実行。
+- 本番GAS: デプロイ前に読み取りだけの一時関数で、GitHub の sha 取得と日本語・絵文字入りの blob sha が手元の計算と一致することを確認し、関数は削除。指紋は8関数・3定数で一致、重複関数なし。
+- シート: 2回の `update_row` とも、読み直して変わったのは image と lastEditedAt だけ（27列そろい、date は 2026-12-19 のまま）。
+- 本番 CMS（Chrome 1374px・管理者）で Publish を2回実行し、コミットが2件増えた。1回目の pipeline は check_jsonld で失敗、2回目は Sync Drive Images と重なって cancelled。空いてから Publish pipeline を手動実行し success（50626626483）。
+- 本番: 記事 JA/EN・画像が 200、`data.js` が main と同じ blob、記事ページを実ブラウザで表示確認。
+
+### 変更したパターン
+- GAS の1回きりの通信 → やり直し＋到達確認。記事 image の拡張子の正規化。
+
+### 未確認の類似パターン
+- 本番で実際に通信が失敗したときのやり直しは**実機未確認**（Google 側の失敗は起こせないため、擬似GASのみ）。
+- GAS の他の `UrlFetchApp.fetch`（AI・Instagram・画像同期の起動）は1回きりのまま。失敗しても Publish は止まらない。
+- 記事 image が `images/articles/` 以外のとき: 該当は上の1件だけだった（現在0件）。CMS は今も他フォルダの画像を選べるので、**同じことをすると check_jsonld でまた反映が止まる**。
+- 変更後の CMS（v291）の記事入力→保存の実操作は未確認（保存の処理は変えていない）。
+
+### 次の担当への注意・判断待ち
+- `images/articles/` 以外の画像を選んだときの対策（切り抜きを作る対象を広げる、または CMS で知らせる）はユーザーの判断待ち。
+- Publish が Sync Drive Images と重なると pipeline が cancelled になり、反映されないまま残ることがある。CMS は「公開しました」と出すので、サイトに出ないときは pipeline を手動実行する。
+- CMS 変更後はユーザーに Cmd+Shift+R の強制リロードを伝える。
+
+## 2026-12-20 記事のメイン画像を、どの画像フォルダからでも公開できるようにした
+
+### 実施
+- ユーザー決定（案A）。`build-image-derivatives.py` が、記事のメイン画像に使われている `images/festivals|artists|venues|articles/` の webp すべてに 16:9・1:1・4:3 の切り抜き（aspect）を作るようにした。同じ画像を複数の記事で使うときは imagePosition を合算する（以前は後勝ち）。実装は Codex。
+- フェスの `heroSrcset`（長辺基準の xl）と記事の xl/xxl（幅基準）は同じファイル名になるため混ぜていない。`images/articles/` 以外は aspect だけを足し、記事のヒーローは既存の srcset＋原本で配る。追加の切り抜きは NewsArticle.image だけで使い、詳細ページの関連記事の見え方は変えない。
+
+### コミット
+- このエントリを含む PR（`feat/article-hero-any-folder`）。前提は `feat/gas-publish-retry`。
+
+### 検証
+- 新規 `check_article_hero_derivatives.py`（4フォルダ・3比率・位置の合算・フェス xl の保持・未使用時の掃除）を preflight と Regression Check に登録し成功。
+- リポジトリのコピーで Awakenings の画像を `images/festivals/awakenings-upclose-2027-info.webp` に変え、派生生成→詳細生成→check_jsonld→check_regressions が成功（12/20 に本番で止まった条件の再現。Codex が実行）。
+- 現在のデータで再生成して差分ゼロ（派生 4,012枚と manifest）、フェス・アーティスト・会場の詳細 668ページも差分ゼロ（Codex が実行）。省略なしの preflight は pre-push で実行。
+
+- 1回目の pre-push preflight（`feat/gas-publish-retry`）は 133件成功・2件失敗で push 中止。`safe-area ヘッダー` は CDP の時間切れで、単独で再実行して成功。`EN画面の可視日本語` は Awakenings の英語本文のカードの訳し忘れと、フェス名「御月民 -OTSUKIMI-」。
+- ユーザー承認のうえ ARTICLES の該当行の body_en 1か所を「HARUKA plays on Saturday, May 15」に変更（読み直しで差は body_en と lastEditedAt だけ）し、Publish（f5cd3d8ec、pipeline 50633187255 success）。並行作業でシートに入っていたフェス10件の COUNTRY=JP も、承認を得て一緒に公開。御月民は正式名なので基準ファイルへ1件だけ追加。
+- 2つの修正を1つの PR（`feat/article-hero-any-folder`）にまとめた。
+
+### 変更したパターン
+- `images/articles/` 固定だった記事ヒーローの抽出・切り抜き・検査（`build-image-derivatives.py` / `check_image_derivatives.py` / `build-detail-pages.mjs` の関連記事）。
+
+### 未確認の類似パターン
+- 記事のメイン画像が**外部URL（http/https）・空欄**のときは、今も `check_jsonld` の「3件で実在する」で反映が止まる（Codex が確認、未修正）。公開中の記事に該当は0件。
+- 本番で実際に他フォルダの画像を使った記事の公開は未確認（該当記事なし）。
+
+### 次の担当への注意・判断待ち
+- 外部URL・空欄のときの扱い（CMS で公開前に知らせるなど）はユーザーの判断待ち。

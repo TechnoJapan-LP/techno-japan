@@ -190,3 +190,21 @@ function cmsPruneSessions_(s) { var now = Date.now(), out = {}; for (var k in s)
 function cmsRevokeAllSessions_() { cmsWriteSessions_({}); }
 ```
 旧版Auth.gsの控えはここまでです。
+
+## Publishの自動やり直し
+
+**2026-12-20 バージョン72で反映済み（戻し先 v71）。**
+
+対象は CMS が公開する `LP/data.js` のみ。GitHub への一時的な通信失敗時は、GET と PUT をそれぞれ最大3回まで試す。再試行の間隔は2秒、次に5秒。
+PUT の応答が途切れたときは、現在のファイルの sha を読み直す。初回の sha から送信内容の sha に変わっていれば再送せず成功とし、別の更新が入っていれば上書きせずに止める。
+
+### 反映と確認の手順
+
+1. Apps Script「Techno Japan」の `コード.gs` で、既存の `function publishDataJs_(data) {` から関数末尾の `}` までを、[`publish-data-js.gs`](publish-data-js.gs) の中身すべて（5関数）に置き換えて保存する。旧関数を残さない。
+2. 「デプロイ」→「デプロイを管理」→ 対象の鉛筆 →「新バージョン」→「デプロイ」で、既存のウェブアプリを再デプロイする。
+3. 再デプロイ後に Apps Script エディタのブラウザ開発者ツールの Console で [`snapshot.js`](snapshot.js) を実行する。関数の重複がないことを確認し、出力 JSON を [`live-snapshot.json`](live-snapshot.json) に保存して `node scripts/check_gas_sync.mjs` を通す。
+4. 認証済みの CMS で公開予定の差分を確認して「サイトに公開」（Publish Now）を1回実行する。GitHub で `cms: publish data.js` のコミットが増え、`LP/data.js` に意図した差分があることを確認する。確認用のデータは追加しない。
+
+### 戻し方
+
+「デプロイを管理」で同じウェブアプリの鉛筆を押し、以前の**バージョン71**をデプロイ対象に選んで「デプロイ」を押す。

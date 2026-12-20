@@ -105,6 +105,7 @@ run "ハブのSEO・計測ヘッダー"          python3 scripts/check_hub_head.
 run "SNS シェア画像"                    node scripts/check_og_image.mjs
 run "大きい画像の配信"                  node scripts/check_image_delivery.mjs
 run "画像の軽量版"                      python3 scripts/check_image_derivatives.py
+run "記事メイン画像の切り抜き"           python3 scripts/check_article_hero_derivatives.py
 run "記事フィードと関連記事"              node scripts/check_feeds.mjs
 run "NEWS速報の表示回帰"                  node scripts/check_news_flash.mjs
 run "ハブ用データの整合"                  node scripts/check_data_hub.mjs
@@ -169,6 +170,7 @@ run "CMSの案内文が日本語"                   node scripts/check_cms_ja_me
 run "CMS共有ごみ箱の実ブラウザ操作"        node scripts/check_cms_trash_real.mjs
 run "GAS認証・メンバー・上書き防止"        node scripts/check_gas_auth_users.mjs
 run "GAS共有ごみ箱"                        node scripts/check_gas_trash.mjs
+run "GAS Publishの自動やり直し"           node scripts/check_gas_publish_retry.mjs
 run "CMSメンバーUI・ログインprobe"         node scripts/check_cms_members_browser.mjs
 run "CMS公開待ちの変更"                    node scripts/check_cms_pending_changes.mjs
 run "CMS公開待ちの変更（実ブラウザ）"         node scripts/check_cms_pending_changes_real.mjs
