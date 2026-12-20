@@ -20520,6 +20520,10 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 - リポジトリのコピーで Awakenings の画像を `images/festivals/awakenings-upclose-2027-info.webp` に変え、派生生成→詳細生成→check_jsonld→check_regressions が成功（12/20 に本番で止まった条件の再現。Codex が実行）。
 - 現在のデータで再生成して差分ゼロ（派生 4,012枚と manifest）、フェス・アーティスト・会場の詳細 668ページも差分ゼロ（Codex が実行）。省略なしの preflight は pre-push で実行。
 
+- 1回目の pre-push preflight（`feat/gas-publish-retry`）は 133件成功・2件失敗で push 中止。`safe-area ヘッダー` は CDP の時間切れで、単独で再実行して成功。`EN画面の可視日本語` は Awakenings の英語本文のカードの訳し忘れと、フェス名「御月民 -OTSUKIMI-」。
+- ユーザー承認のうえ ARTICLES の該当行の body_en 1か所を「HARUKA plays on Saturday, May 15」に変更（読み直しで差は body_en と lastEditedAt だけ）し、Publish（f5cd3d8ec、pipeline 50633187255 success）。並行作業でシートに入っていたフェス10件の COUNTRY=JP も、承認を得て一緒に公開。御月民は正式名なので基準ファイルへ1件だけ追加。
+- 2つの修正を1つの PR（`feat/article-hero-any-folder`）にまとめた。
+
 ### 変更したパターン
 - `images/articles/` 固定だった記事ヒーローの抽出・切り抜き・検査（`build-image-derivatives.py` / `check_image_derivatives.py` / `build-detail-pages.mjs` の関連記事）。
 
