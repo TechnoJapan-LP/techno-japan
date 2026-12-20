@@ -20505,3 +20505,27 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 - `images/articles/` 以外の画像を選んだときの対策（切り抜きを作る対象を広げる、または CMS で知らせる）はユーザーの判断待ち。
 - Publish が Sync Drive Images と重なると pipeline が cancelled になり、反映されないまま残ることがある。CMS は「公開しました」と出すので、サイトに出ないときは pipeline を手動実行する。
 - CMS 変更後はユーザーに Cmd+Shift+R の強制リロードを伝える。
+
+## 2026-12-20 記事のメイン画像を、どの画像フォルダからでも公開できるようにした
+
+### 実施
+- ユーザー決定（案A）。`build-image-derivatives.py` が、記事のメイン画像に使われている `images/festivals|artists|venues|articles/` の webp すべてに 16:9・1:1・4:3 の切り抜き（aspect）を作るようにした。同じ画像を複数の記事で使うときは imagePosition を合算する（以前は後勝ち）。実装は Codex。
+- フェスの `heroSrcset`（長辺基準の xl）と記事の xl/xxl（幅基準）は同じファイル名になるため混ぜていない。`images/articles/` 以外は aspect だけを足し、記事のヒーローは既存の srcset＋原本で配る。追加の切り抜きは NewsArticle.image だけで使い、詳細ページの関連記事の見え方は変えない。
+
+### コミット
+- このエントリを含む PR（`feat/article-hero-any-folder`）。前提は `feat/gas-publish-retry`。
+
+### 検証
+- 新規 `check_article_hero_derivatives.py`（4フォルダ・3比率・位置の合算・フェス xl の保持・未使用時の掃除）を preflight と Regression Check に登録し成功。
+- リポジトリのコピーで Awakenings の画像を `images/festivals/awakenings-upclose-2027-info.webp` に変え、派生生成→詳細生成→check_jsonld→check_regressions が成功（12/20 に本番で止まった条件の再現。Codex が実行）。
+- 現在のデータで再生成して差分ゼロ（派生 4,012枚と manifest）、フェス・アーティスト・会場の詳細 668ページも差分ゼロ（Codex が実行）。省略なしの preflight は pre-push で実行。
+
+### 変更したパターン
+- `images/articles/` 固定だった記事ヒーローの抽出・切り抜き・検査（`build-image-derivatives.py` / `check_image_derivatives.py` / `build-detail-pages.mjs` の関連記事）。
+
+### 未確認の類似パターン
+- 記事のメイン画像が**外部URL（http/https）・空欄**のときは、今も `check_jsonld` の「3件で実在する」で反映が止まる（Codex が確認、未修正）。公開中の記事に該当は0件。
+- 本番で実際に他フォルダの画像を使った記事の公開は未確認（該当記事なし）。
+
+### 次の担当への注意・判断待ち
+- 外部URL・空欄のときの扱い（CMS で公開前に知らせるなど）はユーザーの判断待ち。

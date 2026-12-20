@@ -609,18 +609,24 @@ const artistCardSrcsetAttr = (s) => srcsetAttr(s, '(max-width: 600px) 96px, 132p
    画像を読み込むことになる。実測では記事1ページで 915KB の無駄が出ていた
    （2026-09-15）。sizes は detail.css の .related-story-thumb と揃えること。 */
 const storyThumbSrcsetAttr = (s) => srcsetAttr(s, '(max-width: 640px) 88px, 120px');
+// フェス・会場・アーティスト詳細の関連記事は従来の画像とsrcsetを維持する。
+// 他フォルダに追加した切り抜きは NewsArticle.image だけで使う。
+function relatedStoryAspect(source) {
+  const key = String(source || '').trim().replace(/^\/+/, '');
+  return key.startsWith('images/articles/') ? cardEntry(key)?.aspect : null;
+}
 function articleWideImagePath(source, imagePosition) {
-  const wide = cardEntry(source)?.aspect?.wide;
+  const wide = relatedStoryAspect(source)?.wide;
   const position = articlePositionKey(imagePosition);
   return wide?.[position]?.path || wide?.center?.path || cardImagePath(source);
 }
 function articleFourThreeImagePath(source, imagePosition) {
-  const fourThree = cardEntry(source)?.aspect?.fourThree;
+  const fourThree = relatedStoryAspect(source)?.fourThree;
   const position = articlePositionKey(imagePosition);
   return fourThree?.[position]?.path || fourThree?.center?.path || cardImagePath(source);
 }
 function articleWideSrcsetAttr(source, imagePosition, sizes) {
-  const wide = cardEntry(source)?.aspect?.wide;
+  const wide = relatedStoryAspect(source)?.wide;
   const position = articlePositionKey(imagePosition);
   const entry = wide?.[position] || wide?.center;
   if (!entry) return largeSrcsetAttr(source, sizes);
@@ -643,7 +649,7 @@ function articleWideSrcsetAttr(source, imagePosition, sizes) {
   return ` srcset="${esc(set)}" sizes="${esc(sizes)}"`;
 }
 function articleFourThreeSrcsetAttr(source, imagePosition, sizes) {
-  const fourThree = cardEntry(source)?.aspect?.fourThree;
+  const fourThree = relatedStoryAspect(source)?.fourThree;
   const position = articlePositionKey(imagePosition);
   const entry = fourThree?.[position] || fourThree?.center;
   if (!entry) return articleWideSrcsetAttr(source, imagePosition, sizes);

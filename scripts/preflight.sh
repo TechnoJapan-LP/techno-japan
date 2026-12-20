@@ -105,6 +105,7 @@ run "ハブのSEO・計測ヘッダー"          python3 scripts/check_hub_head.
 run "SNS シェア画像"                    node scripts/check_og_image.mjs
 run "大きい画像の配信"                  node scripts/check_image_delivery.mjs
 run "画像の軽量版"                      python3 scripts/check_image_derivatives.py
+run "記事メイン画像の切り抜き"           python3 scripts/check_article_hero_derivatives.py
 run "記事フィードと関連記事"              node scripts/check_feeds.mjs
 run "NEWS速報の表示回帰"                  node scripts/check_news_flash.mjs
 run "ハブ用データの整合"                  node scripts/check_data_hub.mjs

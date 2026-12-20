@@ -165,6 +165,9 @@ jobs:
       - name: Check card image derivatives
         run: python3 scripts/check_image_derivatives.py
 
+      - name: Check article hero crops across image folders
+        run: python3 scripts/check_article_hero_derivatives.py
+
       # 生成物の静的検査では「JS は配信されているが実行時に死ぬ」障害を検出できない。
       # 実際に headless Chrome で開いて、Uncaught 例外と描画結果を確認する。
       - name: Verify Chrome is available
