@@ -20612,3 +20612,32 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 
 ### 次の担当への注意・判断待ち
 - 公開前に preflight を通し、反映後に両経路で Cloudflare への配信を確認する。切り戻し時は段階5を revert して Pages の配信成功を確認してから DNS を戻す。Netlify の DNS ゾーン削除と Pages の無効化はユーザー判断で未実施。
+
+## 2026-12-21 PROGRAMS 修正その1（未マージ / PR・実機未確認）
+
+### 実施
+- ① LP/festival-programs.js の時刻正規化を scripts/fetch-data.mjs、LP/cms.js の取得・入力・PROGRAMS出力、描画で共用。② scripts/build-detail-pages.mjs で出演年とプログラム名をフェス名の後へ移動。③ 個別セル・帯に説明とチケットを表示。④ LP/festival-programs.css の programs のみ空セルと空間名の枠を削除。⑤ gridSpaces で show、件数、最小 SORT 順に変更。LP/cms.html・プレビュー・生成元の参照版を更新。
+
+- シリーズ名（PRO・SPECIAL・EXHIBITION など）は、変更前と同じ条件（TYPE が show 以外、または HIGHLIGHT=1）で赤（`.red`）。時間と通常の show は従来の色。ユーザーの選択（2026-12-22）。
+
+### コミット
+- このエントリを含むコミット（ブランチ `claude/project-thread-soeo3l`）。main への push・マージ・Publish・GAS・シート・CMS への書き込みなし。
+
+### 検証
+- node scripts/check_{festival_programs,cms_programs,cms_lineup,cms_editions,festival_lineup_render,fetch_data_editions,cms_publish_guard,data_hub}.mjs の各検査と git diff --check 成功。CMS は VM のみ。先頭2本に回帰ケースを追加。
+- ローカルデータで HEAD と変更後のレンダラー出力を比較。JA/EN で mutek-2026、wonderfruit-kyoto-2026、kyotophonie-2027 の Lineup、Wonderfruit の Journey は期待どおり一致。MUTEK 先頭は Box1000、Box300。手元の programs.json で欠落した START に data.js の値をメモリ上で合わせ、Digi Lab 1・2 とも PC用・モバイル用 HTML に 09:30 が出ることを確認。
+
+- Claude の追加検証（2026-12-22）: 初回実装は `artistFaqItems` が旧構造 `editions` を参照し、紹介文のあるアーティストで生成全体が TypeError。Codex が修正し、作業フォルダの複製で再生成成功・`check_build_idempotent.mjs` 成功（791ファイル変化なし）。`check_festival_programs.mjs` / `check_cms_programs.mjs` も再成功。
+- 複製で同じデータから再生成した差分は、フェス3件とアーティスト2件（max-cooper / daito-manabe）の JA/EN 計10ページのみ。最新シート（下記 eden の3行を除外）から再生成し、Digi Lab 1・2 とも `09:30` を JA/EN で確認。
+- headless Chrome（ローカル配信、幅1280 / 390、JA/EN、3フェスの Programs と Lineup タブを切り替えて表示）: 横はみ出し0、JavaScript エラー0。
+
+### 変更したパターン
+- PROGRAMS / LINEUPS の START・END（1桁、2桁、秒付き、GAS Date、翌日時刻、入力途中）、過去複数年・出演予定・IDなし、日英の個別注記と表示順、空欄と有効セル、show優先・件数・同数時の順序。会期通しの帯は行の集計対象外。
+
+### 未確認の類似パターン
+- 幅700px、絞り込みボタンとリンクの操作、CMS 実画面の入力・プレビュー・再表示・保存、Publish pipeline は未確認。
+
+### 次の担当への注意・判断待ち
+- 静的生成物は手元のデータで再生成済み。Digi Lab 1・2 の `09:30` は手元の JSON に値が無いため、マージ後に Publish pipeline がシートを読み直して初めて表示される。マージ後に `gh workflow run "Publish pipeline"` の success と、CMS の実機確認（入力→プレビュー→保存、Publish 1回）が必要。CMS 反映後は Cmd+Shift+R。
+- 下書きのフェス `eden` を公開中の開催回3件が参照して `fetch-data.mjs` が止まっていた件は、開催回を draft にそろえて解消済み（2026-12-22 に最新シートの読み込みがエラー0件で通ることを確認）。
+- TICKET に英語用の列が無く、EN ページにも日本語のまま出る（以前から）。

@@ -18,6 +18,19 @@
     return String(row && row[key] != null ? row[key] : '').trim();
   }
 
+  // GAS の Date 文字列は表示された時刻を使い、実行環境の TZ へ変換しない。
+  // LINEUPS は翌日の 25:00 等も使用する（DATA_SCHEMA §2.5）。
+  function normalizeTime(input) {
+    const raw = String(input ?? '').trim();
+    const clock = raw.match(/^(\d{1,2}):([0-5]\d)(?::[0-5]\d)?$/)
+      || raw.match(/\b\d{4} (\d{2}):([0-5]\d):[0-5]\d GMT[+-]\d{4}(?: \(.*\))?$/);
+    return clock && Number(clock[1]) <= 30 ? clock[1].padStart(2, '0') + ':' + clock[2] : '';
+  }
+
+  function normalizeTimes(row) {
+    return { ...row, START: normalizeTime(row.START), END: normalizeTime(row.END) };
+  }
+
   function sortNo(row) {
     const parsed = Number(value(row, 'SORT'));
     return Number.isFinite(parsed) ? parsed : Number.MAX_SAFE_INTEGER;
@@ -128,9 +141,9 @@
     const editionId = value(edition, 'EDITION_ID');
     const ps = programs
       .filter((row) => value(row, 'EDITION_ID') === editionId && published(row))
-      .slice()
+      .map(normalizeTimes)
       .sort((a, b) => sortNo(a) - sortNo(b));
-    const ls = lineups.filter(published).slice().sort(lineupSort);
+    const ls = lineups.filter(published).map(normalizeTimes).sort(lineupSort);
     const byProgram = new Map(ps.map((row) => [value(row, 'PROGRAM_ID'), row]));
     const lineupFor = (id) => ls.filter((row) => value(row, 'PROGRAM_ID') === id);
     let groups;
@@ -251,9 +264,15 @@
         ? helpers.gridSlotHtml(row)
         : esc(lineupLabel(row));
     }).filter(Boolean).join(' / ');
-    return `${formatTime(program) ? `<span class="mono">${esc(formatTime(program))}</span>` : ''}`
+    const series = esc(value(program, 'SERIES'));
+    const red = value(program, 'TYPE') !== 'show' || value(program, 'HIGHLIGHT') === '1';
+    const seriesHtml = series && red ? `<span class="red">${series}</span>` : series;
+    const meta = [seriesHtml, esc(formatTime(program))].filter(Boolean).join(' · ');
+    const notes = [localized(program, model.lang, 'DESC', 'DESC_EN'), value(program, 'TICKET')];
+    return (meta ? `<span class="mono">${meta}</span>` : '')
       + `<span class="disp">${esc(value(program, 'NAME'))}</span>`
-      + (artists ? `<span class="festival-program-artists">${artists}</span>` : '');
+      + (artists ? `<span class="festival-program-artists">${artists}</span>` : '')
+      + notes.filter(Boolean).map((note) => `<span class="festival-program-note">${esc(note)}</span>`).join('');
   }
 
   function renderTimetableCell(rows, helpers) {
@@ -267,16 +286,11 @@
     }).join('');
   }
 
-  function renderBand(program, helpers) {
-    const esc = helpers.esc;
-    const description = localized(program, helpers.lang || 'ja', 'DESC', 'DESC_EN');
-    const room = programSpace(program, helpers.lang || 'ja');
-    const parts = [value(program, 'NAME'), description, value(program, 'TICKET')].filter(Boolean);
-    return `<div class="festival-program-band-row"><div class="mono festival-program-space">${esc(room || '—')}</div>`
+  function renderBand(model, program, helpers) {
+    const room = programSpace(program, model.lang);
+    return `<div class="festival-program-band-row"><div class="mono festival-program-space">${helpers.esc(room || '—')}</div>`
       + `<div class="festival-program-band" style="grid-column:2 / -1">`
-      + `<span class="disp">${esc(parts[0] || '')}</span>`
-      + `${parts.slice(1).map((part) => `<span>${esc(part)}</span>`).join('')}`
-      + '</div></div>';
+      + renderGridSlot(model, program, helpers) + '</div></div>';
   }
 
   function gridSpaces(model) {
@@ -286,8 +300,19 @@
       if (others && !stages.includes(others.label)) stages.push(others.label);
       return stages;
     }
-    return unique(model.programs.filter((program) => !isPeriodProgram(program))
-      .map((program) => programSpace(program, model.lang)));
+    const spaces = new Map();
+    for (const program of model.programs) {
+      if (isPeriodProgram(program)) continue;
+      const name = programSpace(program, model.lang);
+      const stats = spaces.get(name) || { name, show: false, count: 0, first: Infinity };
+      if (value(program, 'TYPE').toLowerCase() === 'show') stats.show = true;
+      stats.count++;
+      if (value(program, 'SORT')) stats.first = Math.min(stats.first, sortNo(program));
+      spaces.set(name, stats);
+    }
+    return [...spaces.values()]
+      .sort((a, b) => b.show - a.show || b.count - a.count || a.first - b.first)
+      .map((space) => space.name);
   }
 
   function gridRows(model, day, space, oneDay) {
@@ -323,7 +348,7 @@
         }).join('');
         return `<div class="festival-program-grid-row"><div class="festival-program-space">${esc(space || '—')}</div>${cells}</div>`;
       }).join('');
-    const bands = model.bands.map((program) => renderBand(program, { ...helpers, lang: model.lang })).join('');
+    const bands = model.bands.map((program) => renderBand(model, program, helpers)).join('');
     return `<div class="festival-program-grid" data-program-layout="${esc(model.layout)}" style="--program-days:${Math.max(columns.length, 1)}">`
       + `<div class="festival-program-grid-head-spacer"></div>${heads}${rows}${bands}</div>`
       + renderMobileGrid(model, helpers);
@@ -348,17 +373,13 @@
         : '';
       return `<section class="festival-program-mobile-day">${heading}${cards}</section>`;
     }).join('');
-    const bands = model.bands.map((program) => renderBand(program, { ...helpers, lang: model.lang })).join('');
+    const bands = model.bands.map((program) => renderBand(model, program, helpers)).join('');
     return `<div class="festival-program-mobile">${sections}${bands ? `<div class="festival-program-mobile-bands">${bands}</div>` : ''}</div>`;
   }
 
   function renderProgramCell(model, program, helpers) {
     const className = value(program, 'HIGHLIGHT') === '1' ? ' is-highlight' : '';
-    const typeMeta = (value(program, 'TYPE') !== 'show' || value(program, 'HIGHLIGHT') === '1')
-      ? [value(program, 'SERIES'), value(program, 'TICKET')].filter(Boolean).join(' · ')
-      : '';
     return `<div class="festival-program-cell${className}">`
-      + (typeMeta ? `<span class="mono red">${helpers.esc(typeMeta)}</span>` : '')
       + renderGridSlot(model, program, helpers) + '</div>';
   }
 
@@ -366,23 +387,6 @@
     const rows = gridRows(model, day, space, oneDay);
     if (model.layout === 'timetable') return renderTimetableCell(rows, helpers);
     return rows.slice().sort((a, b) => lineupSort(a, b)).map((program) => renderProgramCell(model, program, helpers)).join('');
-  }
-
-  function renderSeriesDescriptions(model, helpers) {
-    const seen = new Set();
-    const items = model.programs.filter((program) => {
-      const series = value(program, 'SERIES');
-      if (!series || seen.has(series)) return false;
-      seen.add(series);
-      return true;
-    }).map((program) => ({
-      name: value(program, 'SERIES'),
-      description: localized(program, model.lang, 'DESC', 'DESC_EN'),
-    })).filter((item) => item.description);
-    if (!items.length) return '';
-    return `<div class="festival-program-series">${items.map((item) => `<div>`
-      + `<h3 class="mono red">${helpers.esc(item.name)}</h3>`
-      + `<p>${helpers.esc(item.description)}</p></div>`).join('')}</div>`;
   }
 
   function renderLineupFilters(model, helpers) {
@@ -480,7 +484,7 @@
 
   function renderProgramsPanel(model, helpers = {}) {
     const content = model.layout === 'journey' ? renderJourney(model, helpers) : renderGrid(model, helpers);
-    return `<div class="festival-programs-panel">${content}${model.layout === 'programs' ? renderSeriesDescriptions(model, helpers) : ''}</div>`;
+    return `<div class="festival-programs-panel">${content}</div>`;
   }
 
   function loadRouteTiles(doc) {
@@ -582,6 +586,8 @@
   }
 
   return {
+    normalizeTime,
+    normalizeTimes,
     resolveLayout,
     buildModel,
     renderProgramsPanel,
