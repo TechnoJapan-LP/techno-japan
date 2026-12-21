@@ -101,7 +101,7 @@ const SEARCH_JS_VERSION = 11;
 const LANG_TOGGLE_VERSION = 4;
 const SUBMIT_FORM_VERSION = 4;
 const WRITER_FORM_VERSION = 1;
-const MAGAZINE_JS_VERSION = 8;   // 2026-10-28 preferred source link in newsletter blocks
+const MAGAZINE_JS_VERSION = 9;   // 2026-10-28 preferred source link in newsletter blocks
 const FAVORITES_JS_VERSION = 5;
 const MAP_TILES_JS_VERSION = 2;
 const FESTIVAL_MAP_JS_VERSION = 2;
@@ -115,7 +115,9 @@ const AUTHORS_PATH = path.join(LP_DIR, 'data', 'authors.json');
 const IMAGE_DIMENSIONS_PATH = path.join(LP_DIR, 'image-dimensions.json');
 const ARTICLE_IMAGE_MAP = loadArticleImageMap(path.join(__dirname, '..'));
 const BASE = 'https://techno-japan.media';
-const PREFERRED_SOURCE_URL = 'https://www.google.com/preferences/source?q=techno-japan.media';
+// 2026-12 に Google が「優先ソース」を「お気に入り」へ改称し、リンクも /preferences/favorites に変えた
+// （旧 /preferences/source は 302 で転送される）。文言は公式の「Add to favorites」に合わせる。
+const PREFERRED_SOURCE_URL = 'https://www.google.com/preferences/favorites?q=techno-japan.media';
 const NEWSLETTER_CONFIG_PATH = path.join(__dirname, 'newsletter-config.json');
 const NEWSLETTER_CONFIG = fs.existsSync(NEWSLETTER_CONFIG_PATH)
   ? JSON.parse(fs.readFileSync(NEWSLETTER_CONFIG_PATH, 'utf8'))
@@ -1174,8 +1176,8 @@ function footerHtml(lang) {
   const submissionLabel = 'APPLY';
   const favoritesHref = lang === 'en' ? '/en/favorites.html' : '/favorites.html';
   const preferredSourceLabel = lang === 'en'
-    ? 'Add TECHNO JAPAN as a preferred source on Google'
-    : 'Google で TECHNO JAPAN を優先ソースに追加';
+    ? 'Add TECHNO JAPAN to favorites on Google'
+    : 'Google で TECHNO JAPAN をお気に入りに追加';
   return `<!-- tj:footer:start -->
 <footer>
   <div class="footer-top">
