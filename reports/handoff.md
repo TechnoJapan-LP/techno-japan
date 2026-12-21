@@ -20534,6 +20534,30 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 ### 次の担当への注意・判断待ち
 - 外部URL・空欄のときの扱い（CMS で公開前に知らせるなど）はユーザーの判断待ち。
 
+## 2026-12-21 Publish 前に、記事のメイン画像の問題を知らせて止める（cms.js v292）
+
+### 実施
+- ユーザー承認。`publishSanityCheck` で、data.js に出る記事（公開中＋予約中）のメイン画像が、`images/{festivals,artists,venues,articles}/` 直下の .webp（.jpg/.png は自動で .webp になる）でなければ送信前に止める。空欄・外部URL・それ以外の3種の理由と記事タイトルを最大10件表示。confirm ではなく必ず止める（そのまま出すと check_jsonld でサイト全体の反映が止まるため）。
+- 判定対象の記事は `articlesForDataJs()` に切り出し、`buildArticlesJs` と共有（出力は変更なし）。実装は Codex（利用上限・通信切れで2回中断し再開）。
+
+### コミット
+- このエントリを含む PR（`feat/publish-article-image-guard`）。
+
+### 検証
+- `check_cms_publish_guard.mjs` 87件（4フォルダ・拡張子・先頭/・空欄・http/https/`//`/lh3・サブフォルダ・gif/heic・クエリ・空白/引用符・予約記事・draft/review/archived の無視・11件で「他1件」・80字切り・confirm を呼ばない・現在の data.js 36件が通る）。
+- `check_cms_pending_changes_real.mjs`（実ブラウザ・1440px）で、画像空欄の記事があると送信前にエラー表示・公開パネルを開かず・publish_data_js 0回を確認。失敗0件。
+- 省略なしの preflight は pre-push で実行。
+
+### 変更したパターン
+- CMS の Publish 前検査に「pipeline で必ず落ちる条件」を1つ追加（EDITIONS 重複・参照切れと同じ止め方）。
+
+### 未確認の類似パターン
+- 本番 CMS で実際に画像が不正な記事を公開しようとする操作は未確認（本番データを壊すことになるため。実ブラウザ検査は擬似GAS）。
+- 画像ファイルの実在は見ていない（同期待ちは pipeline が Sync を起動して待つ）。存在しないファイル名の .webp は従来どおり pipeline で止まる。
+
+### 次の担当への注意・判断待ち
+- 反映後、ユーザーと編集メンバーに Cmd+Shift+R を伝える。
+
 ## 2026-12-21 Claude: Google の「お気に入り」リンクを新しい行き先と文言に合わせる（未マージ / PR）
 
 ### 実施
