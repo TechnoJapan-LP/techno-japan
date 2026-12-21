@@ -1310,7 +1310,7 @@ function cmsVenueInstagramHandle_(url){ const m=String(url||'').match(/instagram
 function cmsVenuePreviewNode_(doc,html){ const holder=doc.createElement('div'); holder.innerHTML=html.trim(); return holder.firstElementChild; }
 function renderFestivalTemplatePreview_(){
   const doc=detailPreviewTemplateDoc;
-  if(doc?.head && !doc.head.querySelector('link[data-festival-programs-css]')){ const link=doc.createElement('link'); link.rel='stylesheet'; link.href='/festival-programs.css?v=2'; link.dataset.festivalProgramsCss=''; doc.head.appendChild(link); }
+  if(doc?.head && !doc.head.querySelector('link[data-festival-programs-css]')){ const link=doc.createElement('link'); link.rel='stylesheet'; link.href='/festival-programs.css?v=3'; link.dataset.festivalProgramsCss=''; doc.head.appendChild(link); }
   const page=doc?.querySelector('.festival-detail-page.festival-design-v2');
   const hero=page?.querySelector('.festival-detail-hero');
   if(!page || !hero) throw new Error('フェスティバルテンプレートが不正です');
@@ -3045,7 +3045,7 @@ function previewRenderBody_(body){
 function writeArticleSimplePreview_(win, title, body){
   const safeBody = String(body || '').replace(/<script/gi, '&lt;script');
   win.document.open();
-      win.document.write(`<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title><link rel="stylesheet" href="/common.css?v=65"><link rel="stylesheet" href="/detail.css?v=118"><link rel="stylesheet" href="/article-fx.css?v=28"><style>/* フォールバックでは common.js を読まないためネイティブカーソルに戻す */*{cursor:auto !important}a,button,[role="button"],summary{cursor:pointer !important}</style></head><body><main class="article-detail"><div class="article-detail-inner"><div class="article-meta-top"><span class="cat-pill">ARTICLE PREVIEW</span></div><h1>${esc(title)}</h1><div class="article-body">${safeBody}</div></div></main><script src="/article-fx.js?v=20"><\/script></body></html>`);
+      win.document.write(`<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title><link rel="stylesheet" href="/common.css?v=66"><link rel="stylesheet" href="/detail.css?v=119"><link rel="stylesheet" href="/article-fx.css?v=28"><style>/* フォールバックでは common.js を読まないためネイティブカーソルに戻す */*{cursor:auto !important}a,button,[role="button"],summary{cursor:pointer !important}</style></head><body><main class="article-detail"><div class="article-detail-inner"><div class="article-meta-top"><span class="cat-pill">ARTICLE PREVIEW</span></div><h1>${esc(title)}</h1><div class="article-body">${safeBody}</div></div></main><script src="/article-fx.js?v=20"><\/script></body></html>`);
   win.document.close();
 }
 async function openArticleGeneratedPreview(){
@@ -10432,6 +10432,25 @@ function publishSanityCheck(d){
   CORE.concat(['EVENTS']).forEach(k => counts[k] = (d[k]||[]).length);
   const zero = CORE.filter(k => counts[k] === 0);
   if(zero.length) return {ok:false, message:'⛔ '+zero.join(', ')+' が0件です。シート取得に失敗している可能性が高いためPublishを中断しました。リロード後に再試行してください。'};
+  // build-image-derivatives.py の ARTICLE_HERO_IMAGE 対象外だと、3比率の
+  // 切り抜きが揃わず check_jsonld が失敗する。画像の同期待ちは pipeline に任せる。
+  const imageIssues=[];
+  for(const r of articlesForDataJs(d.ARTICLES)){
+    const id=String(r.id||'').trim();
+    if(!id) continue;
+    const image=articleImagePath(r.image);
+    if(/^\/?images\/(?:festivals|artists|venues|articles)\/[^/"'\s?\\]+\.webp$/.test(image)) continue;
+    const reason=!image.trim() ? 'メイン画像が空欄です'
+      : isExternalArticleImage(image) ? '外部サイトの画像URLです'
+      : 'サイトで使えない画像の場所または形式です（'+Array.from(String(r.image)).slice(0,80).join('')+'）';
+    imageIssues.push('  ・「'+(String(r.title||'').trim()||id)+'」 — '+reason);
+  }
+  if(imageIssues.length){
+    const detail=imageIssues.slice(0,10).join('\n')
+      +(imageIssues.length>10?'\n  …他 '+(imageIssues.length-10)+' 件':'');
+    return {ok:false, message:'⛔ メイン画像を直す必要がある記事があります。このまま公開すると、サイト全体の更新が止まります。\n'
+      +detail+'\n\nCMS の記事編集で、メイン画像をアップロードし直すか、画像一覧から選んで保存してから、もう一度公開してください。'};
+  }
   let prev = null;
   try { prev = JSON.parse(localStorage.getItem('tj_publish_counts')||'null'); } catch(_){}
   if(prev){
@@ -11315,10 +11334,17 @@ function buildVenuesJs(rows){
   });
   return 'const VENUES = [\n'+items.join('\n')+'\n];';
 }
-function buildArticlesJs(rows){
+// 記事のメイン画像はサイト内のパスだけ WebP にする。スキーム付き URL と // で始まる URL は原文を保つ。
+function isExternalArticleImage(path){
+  return /^\s*(?:[a-z][a-z\d+.-]*:|\/\/)/i.test(path);
+}
+function articleImagePath(path){
+  return isExternalArticleImage(path) ? path : webp(path);
+}
+function articlesForDataJs(rows){
   // data.js retains empty/published rows and valid scheduled rows. Other
   // workflow states (review, archived, etc.) are not public data.js rows.
-  const published = rows.filter(r => {
+  return rows.filter(r => {
     const status=String(r.status||'').trim().toLowerCase();
     if(status==='' || status==='published') return true;
     if(status==='scheduled'){
@@ -11328,7 +11354,9 @@ function buildArticlesJs(rows){
     }
     return false;
   });
-  const items = published.map(r => {
+}
+function buildArticlesJs(rows){
+  const items = articlesForDataJs(rows).map(r => {
     const l = [];
     l.push('  {');
     l.push('    id: "'+q(r.id)+'",');
@@ -11355,7 +11383,7 @@ function buildArticlesJs(rows){
     const updatedAtValue = r.updated_at || r.updatedAt;
     if(updatedAtValue) l.push('    updatedAt: "'+q(fmtDate(updatedAtValue))+'",');
     if(r.author) l.push('    author: "'+q(r.author)+'",');
-    if(r.image) l.push('    image: "'+q(r.image)+'",');
+    if(r.image) l.push('    image: "'+q(articleImagePath(r.image))+'",');
     if(r.cardRatio) l.push('    cardRatio: "'+q(r.cardRatio)+'",');
     if(r.festivalId) l.push('    festivalId: "'+q(r.festivalId)+'",');
     const articleRefIds = (value) => [...new Set((Array.isArray(value) ? value : String(value || '').split(',')).map(v => String(v).trim().toLowerCase()).filter(v => /^[a-z0-9-]+$/.test(v)))];
@@ -11512,7 +11540,7 @@ function submitArticle(){
     `    category: '${d.category}',`,
     `    date: '${d.date}',`,
     `    author: '${escSingle(d.author||'TECHNO JAPAN 編集部')}',`,
-    `    image: '${d.image}',`,
+    ...(d.image ? [`    image: '${escSingle(articleImagePath(d.image))}',`] : []),
   ];
   if(d.featured==='true')lines.push(`    featured: true,`);
   lines.push(

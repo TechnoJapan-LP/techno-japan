@@ -1,7 +1,7 @@
 # TECHNO JAPAN
 
 > 日本のテクノ / ハウスの独立メディア。フェスティバル94件・
-> アーティスト160名・会場71件・記事35本を日英で掲載し、
+> アーティスト160名・会場71件・記事36本を日英で掲載し、
 > 開催日・場所・出演者を構造化データ（schema.org）付きで公開している。
 
 ## 今後の開催予定（14件）
@@ -31,14 +31,15 @@
 
 ## 最新記事
 
+- 2026-12-19: [Awakenings Upclose 2027 | HARUKAとDJ NOBUが、30周年を迎えるAwakeningsの土曜日に出演](https://techno-japan.media/articles/awakenings-upclose-2027-info.html) — オランダのテクノフェスAwakenings Upclose 2027のラインナップに、日本からHARUKAとDJ NOBUが名を連ねた。30周年を迎えるAwakeningsに、日本のアーティストが加わる。 / [EN](https://techno-japan.media/en/articles/awakenings-upclose-2027-info.html)
 - 2026-12-18: [SYNTHASIA CHAMBER: MATRICARIA | 韓国のSYNTHASIAと日本のMATRICARIAが、ソウルの工場跡で一夜をつくる](https://techno-japan.media/articles/synthasia-chamber-matricaria-2026-info.html) — ソウル発の電子音楽ブランドSYNTHASIAと、新潟のオープンエア・フェスティバルMATRICARIAが、12月19日にソウル・文来洞の新会場で一夜を共にする。2つのフロアに、日本からの4名を含む8組が出演。 / [EN](https://techno-japan.media/en/articles/synthasia-chamber-matricaria-2026-info.html)
 - 2026-12-16: [KYOTOPHONIE 2027 | Thomas Bangalterが、京都の寺とホールとクラブで「時間」をめぐる1か月を組む](https://techno-japan.media/articles/kyotophonie-2027-info.html) — 京都の音楽祭KYOTOPHONIEの2027年版に、Daft Punkの元メンバーThomas Bangalterが招かれた。会期は4月17日から5月16日。禅寺、国際会館、コンサートホール、CLUB METROを舞台に「時間」の三部作を組む。 / [EN](https://techno-japan.media/en/articles/kyotophonie-2027-info.html)
 - 2026-12-15: [QUERICO × YOYAKU | パリ発のレコードカルチャーYOYAKUが、大阪と東京へ](https://techno-japan.media/articles/querico-yoyaku-2026-info.html) — パリのレコードカルチャーYOYAKUがワールドツアーで来日。東京のコレクティブQUERICOとともに、12月18日はCIRCUS OSAKA、19日はVENTで2夜を開く。ゲストはGarrett DavidとTomoki Tamura。 / [EN](https://techno-japan.media/en/articles/querico-yoyaku-2026-info.html)
-- 2026-12-10: [Fly To The Moon | 5日間、6ステージ。タイの島Koh Makで迎える2027年](https://techno-japan.media/articles/fly-to-the-moon-2026-info.html) — 12月29日から1月2日、タイの島Koh Makで年越しフェスティバル「Fly To The Moon」が開催。5日間で島内6つのステージを巡り、日本からSUNGA、Tomoki Tamura、Tonboら全28組が出演する。 / [EN](https://techno-japan.media/en/articles/fly-to-the-moon-2026-info.html)
-- 2026-12-07: [THE VAULT × DENKI BODHISATTVA | 台中の銀行地下金庫で、7.5時間のクリスマス・ホラー](https://techno-japan.media/articles/the-vault-denki-bodhisattva-2026-info.html) — 12月25日、台湾のTHE VAULTが東京の電気菩薩を迎え、台中の銀行地下金庫で7.5時間のクリスマス・レイブを開催。約30年封鎖されてきた地下空間を食虫植物が包み、DJ TEI TEIら7名が出演する。 / [EN](https://techno-japan.media/en/articles/the-vault-denki-bodhisattva-2026-info.html)
-- 2026-12-04: [rural 2027 | Djrumが帰還、Jane FitzやStanislav Tolkachevら第一弾11組を発表](https://techno-japan.media/articles/rural-2027-lineup.html) — 2027年7月16日から19日まで福島・沼尻高原で開催されるrural 2027が、第一弾ラインナップ11組を発表。2019年に続いて再び出演するDjrum、Jane Fitz、Stanislav Tolkachevらが名を連ねる。 / [EN](https://techno-japan.media/en/articles/rural-2027-lineup.html)
-- 2026-12-01: [Rainbow Disco Club 2027 | Carl Craig、Mad Professorら11組を追加し全22組のフルラインナップ発表](https://techno-japan.media/articles/rdc-2027-lineup.html) — 東伊豆で18年目を迎えるRainbow Disco Clubが2027年のフルラインナップと日割りを発表。Carl Craig、Mad Professorを含む11組が追加され、出演者は全22組となった。 / [EN](https://techno-japan.media/en/articles/rdc-2027-lineup.html)
-- 2026-12-01: [ニッパチ祭 | 創建1300年を目前にした神田明神で、初の東京開催](https://techno-japan.media/articles/nippachi-2026-info.html) — 12月12日、神田明神の境内にある神田明神文化交流館で「ニッパチ祭」が初の東京開催。真鍋大度、明和電機、冥丁、民謡クルセイダーズら18組が3つのステージに出演し、一日限りの「ハレの日」をつくる。 / [EN](https://techno-japan.media/en/articles/nippachi-2026-info.html)
+- 2026-12-11: [Fly To The Moon | 5日間、6ステージ。タイの島Koh Makで迎える2027年](https://techno-japan.media/articles/fly-to-the-moon-2026-info.html) — 12月29日から1月2日、タイの島Koh Makで年越しフェスティバル「Fly To The Moon」が開催。5日間で島内6つのステージを巡り、日本からSUNGA、Tomoki Tamura、Tonboら全28組が出演する。 / [EN](https://techno-japan.media/en/articles/fly-to-the-moon-2026-info.html)
+- 2026-12-08: [THE VAULT × DENKI BODHISATTVA | 台中の銀行地下金庫で、7.5時間のクリスマス・ホラー](https://techno-japan.media/articles/the-vault-denki-bodhisattva-2026-info.html) — 12月25日、台湾のTHE VAULTが東京の電気菩薩を迎え、台中の銀行地下金庫で7.5時間のクリスマス・レイブを開催。約30年封鎖されてきた地下空間を食虫植物が包み、DJ TEI TEIら7名が出演する。 / [EN](https://techno-japan.media/en/articles/the-vault-denki-bodhisattva-2026-info.html)
+- 2026-12-05: [rural 2027 | Djrumが帰還、Jane FitzやStanislav Tolkachevら第一弾11組を発表](https://techno-japan.media/articles/rural-2027-lineup.html) — 2027年7月16日から19日まで福島・沼尻高原で開催されるrural 2027が、第一弾ラインナップ11組を発表。2019年に続いて再び出演するDjrum、Jane Fitz、Stanislav Tolkachevらが名を連ねる。 / [EN](https://techno-japan.media/en/articles/rural-2027-lineup.html)
+- 2026-12-03: [ニッパチ祭 | 創建1300年を目前にした神田明神で、初の東京開催](https://techno-japan.media/articles/nippachi-2026-info.html) — 12月12日、神田明神の境内にある神田明神文化交流館で「ニッパチ祭」が初の東京開催。真鍋大度、明和電機、冥丁、民謡クルセイダーズら18組が3つのステージに出演し、一日限りの「ハレの日」をつくる。 / [EN](https://techno-japan.media/en/articles/nippachi-2026-info.html)
+- 2026-12-02: [Rainbow Disco Club 2027 | Carl Craig、Mad Professorら11組を追加し全22組のフルラインナップ発表](https://techno-japan.media/articles/rdc-2027-lineup.html) — 東伊豆で18年目を迎えるRainbow Disco Clubが2027年のフルラインナップと日割りを発表。Carl Craig、Mad Professorを含む11組が追加され、出演者は全22組となった。 / [EN](https://techno-japan.media/en/articles/rdc-2027-lineup.html)
 - 2026-11-21: [DEI FEST | 法政大学の多摩キャンパスが、入場無料のテクノレイヴになる](https://techno-japan.media/articles/dei-fest-2026-info.html) — 11月27日、法政大学多摩キャンパスでDEI FEST 2026が開催される。学生と若手クリエイターが運営する入場無料の非営利フリーレイヴで、RISA TANIGUCHI、Herbalistekら4組が出演する。 / [EN](https://techno-japan.media/en/articles/dei-fest-2026-info.html)
 - 2026-11-20: [Resonance | 川口・大泉工場の倉庫と庭で、電子音楽とウェルネス、アートを横断する24時間](https://techno-japan.media/articles/resonance-2026-info.html) — 11月22日10時から24時間、埼玉県川口市の大泉工場でResonanceが開催される。倉庫と庭の2ステージに国内外のDJとライブが並び、ヨガや茶道、瞑想のワークショップも行われる。 / [EN](https://techno-japan.media/en/articles/resonance-2026-info.html)
 - 2026-11-19: [FEATURE: YUTA | トランスからテクノへ。Liquid Drop Groove、10年目の現在地。](https://techno-japan.media/articles/feature-yuta.html) — 2004年にゴアトランスのDJとして歩み始め、2015年にテクノへ移行。翌年立ち上げたLiquid Drop Grooveは今年で10周年を迎えた。YUTAが語る、DJの直感、レーベルの3つのシリーズ、そして野外フェスティバルEDENの再始動。 / [EN](https://techno-japan.media/en/articles/feature-yuta.html)
@@ -50,7 +51,6 @@
 - 2026-10-17: [Topia | 千葉・外房、まだ誰も足を踏み入れていないコンクリート空間で地下レイヴ](https://techno-japan.media/articles/topia-2026-info.html) — 成田空港内の私有地や相模原のリニア工事地など、オフサイトで開催を重ねてきたTopiaが初の屋内会場へ。主催が「日の当たらぬ地下神殿」と呼ぶ千葉・外房のコンクリート空間に、Evian Christが2年ぶりに来日する。 / [EN](https://techno-japan.media/en/articles/topia-2026-info.html)
 - 2026-10-14: [INTERGALACTIC | 東京・日の出町の森が、光とアートと音楽の別世界に変わる](https://techno-japan.media/articles/intergalactic-2026-info.html) — 東京を拠点とするブティック型の没入型アート＆ミュージックフェスティバルが、日の出町のおおばキャンプ村へ。2つのステージでハウスからテクノ、サイケデリックトランスへ。森にはライトインスタレーションとレーザーが点在する。 / [EN](https://techno-japan.media/en/articles/intergalactic-2026-info.html)
 - 2026-10-10: [TREKs | 京都・久多の森が、3日間だけ"commune"になる](https://techno-japan.media/articles/treak-2026-info.html) — 10月10日の正午から12日の夕方まで。京都市左京区久多、渓流に沿って広がる大黒谷キャンプ場でTREKsが開かれる。ポルトガルからFlow Recordsを主宰するPenaを迎え、京都と各地のローカルシーンから27組。音楽のためだけではない3日間だ。 / [EN](https://techno-japan.media/en/articles/treak-2026-info.html)
-- 2026-10-09: [The Labyrinth | 標高1,000mの森で、日本を代表する野外レイヴが3日間の物語を組む。](https://techno-japan.media/articles/labyrinth-2026-info.html) — 10月10日の正午に始まり、12日まで。群馬・みなかみの宝台樹キャンプ場で、Mindgamesが主催するThe Labyrinthが開かれる。今年はARCHITECTURAL（REEKO）がふたつのセットを連続で、ATOM™ & TOBIAS.が初めて最終日のクロージングを務める。Petar Dundovのライブは10年ぶり。チケットはすでに完売している。 / [EN](https://techno-japan.media/en/articles/labyrinth-2026-info.html)
 
 ## 機械可読データ
 

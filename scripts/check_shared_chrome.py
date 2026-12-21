@@ -26,6 +26,7 @@ def href_exists(href):
         path = "index.html"
     return (ROOT / path).is_file()
 
+TOUR_EXISTS = (ROOT / "tour.html").is_file()
 errors = []
 pages = list(public_pages())
 for file, rel, text in pages:
@@ -38,6 +39,15 @@ for file, rel, text in pages:
     footer = text.split("<!-- tj:footer:start -->", 1)[-1].split("<!-- tj:footer:end -->", 1)[0]
     if "footer-watermark" in footer or "<svg" in footer or "ALL RIGHTS RESERVED" in footer or "2024" in footer:
         errors.append(f"{rel}: 旧フッターが残っています")
+    # 2026-12 ユニット6: ツアーのページがある間は、上のメニューと携帯のメニューの両方に「ツアー」を出す（運営の決定: 常に出す）
+    if TOUR_EXISTS:
+        bar = re.search(r'<div class="nav-links">([\s\S]*?)</div>', text)
+        overlay = re.search(r'<nav class="nav-ov-main"[^>]*>([\s\S]*?)</nav>', text)
+        tour_href = re.compile(r'href="(?:/en)?/tour\.html"')
+        if not bar or not tour_href.search(bar.group(1)):
+            errors.append(f"{rel}: 上のメニューにツアーがありません")
+        if not overlay or not tour_href.search(overlay.group(1)):
+            errors.append(f"{rel}: 携帯のメニューにツアーがありません")
     lang_links = re.findall(r'<(?:a|span)\b[^>]*class="[^"]*(?:nav-lang|nav-ov-lang)[^"]*"[^>]*href="([^"]+)"', text)
     for href in lang_links:
         if not href_exists(href):
@@ -47,4 +57,4 @@ if errors:
     print("\n".join(errors))
     raise SystemExit(1)
 
-print(f"shared_chrome: {len(pages)} pages checked; footer kinds=1; pages without new menu=0")
+print(f"shared_chrome: {len(pages)} pages checked; footer kinds=1; pages without new menu=0; tour in menu={'all' if TOUR_EXISTS else 'n/a'}")

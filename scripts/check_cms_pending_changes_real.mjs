@@ -22,7 +22,7 @@ const sheets={
   VENUES:[{_row:2,id:'venue-one',name:'Test Venue',status:'published'}],
   EVENTS:[],
   ARTICLES:[
-    {_row:2,id:'article-one',title:'新しい記事タイトル',category:'REPORT',date:'2026-12-01',excerpt:'概要',body:'<p>本文</p>',status:'published',lastEditedAt:today,lastEditedBy:'山田'},
+    {_row:2,id:'article-one',image:'images/articles/one.webp',title:'新しい記事タイトル',category:'REPORT',date:'2026-12-01',excerpt:'概要',body:'<p>本文</p>',status:'published',lastEditedAt:today,lastEditedBy:'山田'},
     {_row:3,id:'article-draft',title:'今日の下書き記事',category:'REPORT',date:'2026-12-02',excerpt:'下書き概要',body:'<p>下書き本文</p>',status:'draft',lastEditedAt:today,lastEditedBy:'山田'},
   ],
   AUTHORS:[],EDITIONS:[],LINEUPS:[]
@@ -100,7 +100,7 @@ async function freshLogin(name,pw){await evaluate('localStorage.clear();sessionS
 
 try{
   server=http.createServer(serve);await new Promise((resolve,reject)=>{server.once('error',reject);server.listen(port,'127.0.0.1',resolve);});
-  browser=spawn(chrome,['--headless=new','--disable-gpu','--no-sandbox','--no-first-run','--disable-extensions','--remote-debugging-port='+cdpPort,'--user-data-dir='+profile,'about:blank'],{stdio:'ignore'});
+  browser=spawn(chrome,['--headless=new','--disable-background-networking','--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1','--no-proxy-server','--disable-gpu','--no-sandbox','--no-first-run','--disable-extensions','--remote-debugging-port='+cdpPort,'--user-data-dir='+profile,'about:blank'],{stdio:'ignore'});
   let target,lastError;const deadline=Date.now()+15000;while(Date.now()<deadline&&!target){try{const list=await(await fetch(`http://127.0.0.1:${cdpPort}/json/list`)).json();target=list.find(t=>t.type==='page');}catch(error){lastError=error;}if(!target)await wait(100);}if(!target)throw new Error('CDP page unavailable'+(lastError?': '+lastError.message:''));
   ws=new WebSocket(target.webSocketDebuggerUrl);await new Promise((resolve,reject)=>{ws.addEventListener('open',resolve);ws.addEventListener('error',reject);});ws.addEventListener('message',event=>{const msg=JSON.parse(event.data);if(msg.method==='Page.javascriptDialogOpening'){dialogMessages.push(msg.params?.message||'');cdp('Page.handleJavaScriptDialog',{accept:true}).catch(()=>{});return;}const p=pending.get(msg.id);if(!p)return;pending.delete(msg.id);clearTimeout(p.t);if(msg.error)p.reject(new Error(JSON.stringify(msg.error)));else p.resolve(msg.result||{});});
   await cdp('Page.enable');await cdp('Runtime.enable');await cdp('Emulation.setDeviceMetricsOverride',{width:1440,height:1200,deviceScaleFactor:1,mobile:false});await navigate(pageUrl());await installConfirmOverride();
@@ -110,6 +110,17 @@ try{
   await step('やめるでキャンセル',async()=>{await evaluate('publishDataJs()');await wait(500);if(!await panelVisible())throw new Error('パネルが開きません');return closeBy('[data-pending-cancel]');});
   await step('×でキャンセル',async()=>{await evaluate('publishDataJs()');await wait(500);if(!await panelVisible())throw new Error('パネルが開きません');return closeBy('#cms-pending-panel .cms-members-close');});
   await step('Escapeでキャンセル',async()=>{await evaluate('publishDataJs()');await wait(500);if(!await panelVisible())throw new Error('パネルが開きません');await cdp('Input.dispatchKeyEvent',{type:'keyDown',key:'Escape',code:'Escape',windowsVirtualKeyCode:27,nativeVirtualKeyCode:27});await cdp('Input.dispatchKeyEvent',{type:'keyUp',key:'Escape',code:'Escape',windowsVirtualKeyCode:27,nativeVirtualKeyCode:27});await wait(200);if(await panelVisible())throw new Error('Escapeで閉じません');const state=await evaluate("(()=>{const b=document.querySelector('#btn-publish-now');return {disabled:!!b?.disabled,text:b?.textContent||''}})()");if(state.disabled||!state.text.includes('サイトに公開'))throw new Error('Publishボタンの状態が不正です: '+JSON.stringify(state));if(await evaluate("window.__publishCount")!==0)throw new Error('Escape後にpublish_data_jsを受信しました');return {closed:true,state};});
+  await step('メイン画像が空欄なら送信前に止まる',async()=>{
+    const original=await evaluate('window.__fakeSheets.ARTICLES[0].image');
+    try{
+      await evaluate('window.__fakeSheets.ARTICLES[0].image="";document.querySelector("#btn-publish-now").click()');
+      await wait(500);
+      const message=await evaluate('document.querySelector("#ai-error-modal pre")?.textContent||""');
+      if(!message.includes('「新しい記事タイトル」 — メイン画像が空欄です') || await panelVisible() || await evaluate('window.__publishCount')!==0) throw new Error(message||'画像エラーが表示されません');
+    }finally{
+      await evaluate('document.querySelector("#ai-error-modal button")?.click();window.__fakeSheets.ARTICLES[0].image='+JSON.stringify(original));
+    }
+  });
   await step('この内容で公開する',async()=>{await evaluate('publishDataJs()');await wait(500);if(!await panelVisible())throw new Error('パネルが開きません');await evaluate('document.querySelector("[data-pending-confirm]").click()');const d=Date.now()+5000;while(Date.now()<d&&await evaluate("window.__publishCount")!==1)await wait(100);if(await evaluate("window.__publishCount")!==1)throw new Error('publish_data_js受信数が1ではありません');return {publishCount:1};});
   await step('編集者は公開できない',async()=>{await freshLogin('山田','abcdefgh');const v=await evaluate(`(()=>({pending:${visible('#btn-pending-view')},publish:${visible('#btn-publish-now')}}))()`);if(!v.pending||v.publish)throw new Error(JSON.stringify(v));await openPending();const text=await evaluate("document.querySelector('#cms-pending-panel').textContent");if(text.includes('この内容で公開する'))throw new Error('編集者に公開ボタンがあります');await closeBy('[data-pending-cancel]');if(await evaluate("window.__publishCount")!==0)throw new Error('編集者のpublish_data_js受信数が0ではありません');return v;});
   await step('公開待ち表示はXSSを実行しない',async()=>{await freshLogin('','shared-pass');await evaluate("window.__fakeSheets.ARTICLES[0].title='<img src=x onerror=window.__xss=1>';window.__xss=undefined");await openPending();const v=await evaluate("({img:document.querySelectorAll('#cms-pending-panel img').length,xss:window.__xss,text:document.querySelector('#cms-pending-panel').textContent})");if(v.img!==0||v.xss!==undefined)throw new Error(JSON.stringify(v));await closeBy('[data-pending-cancel]');return {img:0,xss:null};});

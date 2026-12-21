@@ -4,7 +4,21 @@
   const NEWS_HUB_STATE_KEY = 'tj:news-hub-state:v1';
   const NEWS_QUERY_KEYS = ['category', 'region', 'tag', 'limit', 'sort'];
   const isEnglish = document.documentElement.lang === 'en';
+  /* 予約公開した記事は publishAt（日本時間）の日付が実際の公開日。data-hub.js の date は
+     原稿を作った日のままのことがある。詳細ページは scripts/lib/article-published.mjs が
+     同じ規則で読み替える。片方だけ直さないこと（top-phase2.js にも同じ関数がある）。 */
+  function publishedDate(article) {
+    var raw = String(article && article.publishAt || '').trim();
+    var normalized = '';
+    if (/^\d{4}-\d{2}-\d{2}$/.test(raw)) return raw;
+    if (/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(raw)) normalized = raw + ':00+09:00';
+    else if (/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}$/.test(raw)) normalized = raw + '+09:00';
+    else if (/^\d{4}-\d{2}-\d{2}T/.test(raw) && /Z$|[+-]\d{2}:?\d{2}$/.test(raw)) normalized = raw;
+    var time = normalized ? Date.parse(normalized) : NaN;
+    return isNaN(time) ? String(article && article.date || '') : new Date(time + 9 * 60 * 60 * 1000).toISOString().slice(0, 10);
+  }
   const published = (typeof ARTICLES !== 'undefined' ? ARTICLES : [])
+    .map((article) => (article && article.publishAt ? { ...article, date: publishedDate(article) } : article))
     .filter((article) => String(article?.status || '').toLowerCase() !== 'draft');
   const state = { category: 'ALL', region: 'ALL', tag: null, sort: 'latest', visible: 12 };
   /* 分け方（2026-12 読みやすさ改修 ユニット4）。名前と地域の表は magazine.js の TJ_TAXONOMY（1か所）。 */

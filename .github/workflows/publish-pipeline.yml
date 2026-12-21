@@ -42,10 +42,8 @@ on:
 
 permissions:
   contents: write        # 生成物のコミット
-  pages: write           # デプロイ
-  id-token: write
 
-# deploy-pages.yml と同じグループ。Pages のデプロイが競合しないようにする。
+# deploy-pages.yml と同じグループで本番へのデプロイを直列化する。
 concurrency:
   group: pages
   # deploy-pages.yml と同じ理由で false。実行中は途中で止めない。
@@ -57,9 +55,6 @@ jobs:
   publish:
     runs-on: ubuntu-latest
     timeout-minutes: 47   # 画像同期の待ち（起動2分＋完了25分）を含む
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -305,15 +300,12 @@ jobs:
             fi
           fi
 
-      - name: Setup Pages
-        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
-
       # 開発中のコンパニオンアプリは本番に出さない（deploy-pages.yml と同じ扱い）。
       - name: Exclude in-development app from deploy
         run: rm -rf ./LP/app
 
-      # Cloudflare が本番（段階4、2026-12-01〜）。GitHub Pages は段階5まで切り戻し用の並行配信で、失敗しても本番配信は止めない。
-      # 2026-12-06 に Pages の一時エラーで Cloudflare が飛ばされたため順序を入れ替えた。詳細: docs/design/CLOUDFLARE_MIGRATION.md
+      # 本番の配信先は Cloudflare のみ。GitHub Pages への配信は段階5（2026-12-18）で削除。
+      # 切り戻すには段階5のコミットを revert して push し、配信後に DNS only に戻す（docs/design/CLOUDFLARE_MIGRATION.md）。
       - name: Deploy to Cloudflare (production)
         timeout-minutes: 10
         env:
@@ -328,20 +320,3 @@ jobs:
           node scripts/build-cloudflare-headers.mjs LP/_headers
           npx --yes wrangler@4.20.0 deploy
           rm -f LP/_headers
-
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5
-        with:
-          path: ./LP
-
-      - name: Deploy to GitHub Pages
-        id: deployment
-        continue-on-error: true
-        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
-
-      - name: Warn if GitHub Pages fallback deploy failed
-        if: steps.deployment.outcome == 'failure'
-        run: |
-          message='本番（Cloudflare）は配信済み。切り戻し用の GitHub Pages だけ更新に失敗した。次の push / Publish で追いつく。急ぐ場合は Publish pipeline を再実行。'
-          echo "::warning::$message"
-          echo "$message" >> "$GITHUB_STEP_SUMMARY"

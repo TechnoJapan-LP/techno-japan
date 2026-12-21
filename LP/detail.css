@@ -26,7 +26,7 @@
 .article-main-grid { display: grid; grid-template-columns: minmax(0, 1fr) 300px; column-gap: 56px; align-items: start; }
 .article-content { min-width: 0; max-width: 720px; }
 .article-sidebar { position: sticky; top: 88px; align-self: start; min-width: 0; display: flex; flex-direction: column; gap: 28px; }
-/* 本文（2026-12 読みやすさ改修 ユニット3。決定事項 §1・見本 theme b）: パソコン 17px・行間 1.95・1行 40字前後。
+/* 本文（2026-12 読みやすさ改修 ユニット3。運営の決定・見本 theme b）: パソコン 17px・行間 1.95・1行 40字前後。
    幅は 38em（646px）: 日本語だけの行は 38字、英数字の混じる普通の行は 41〜43字（全34本の最初の行で実測。中央値 41〜43）。
    携帯（900px 以下）は 16px・1.9（下の @media）。英語は1行 60〜75字（34em。実測の中央値 約69字）。前は 16px・最大 720px。
    2026-12 ユニットFで、写真と図の幅だけを改修前（本文の箱 720px が基準。10月に決まった写真の大きさ）に戻した。
@@ -247,7 +247,7 @@
 }
 
 .detail-section-label { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent-ink); margin: 40px 0 -24px; }
-/* 区画の見出し（日本語ページ）: 日本語を大きく、英字を小さく添える（決定事項 §1。台本の SECTION_HEADINGS。2026-12 読みやすさ改修 ユニット3）。
+/* 区画の見出し（日本語ページ）: 日本語を大きく、英字を小さく添える（運営の決定。台本の SECTION_HEADINGS。2026-12 読みやすさ改修 ユニット3）。
    英字は 12px mono の --meta（見本 .sec-t small。12px の下限に合わせて 11→12px）。 */
 .sec-ja { font-family: var(--font-body); font-weight: 700; letter-spacing: .02em; text-transform: none; }
 .disp .sec-ja { font-size: .72em; }
@@ -273,7 +273,8 @@
 a.lineup-item:hover { border-color: var(--accent); color: var(--accent-ink); opacity: 1; }
 .lineup-item[data-lineup-composite] a { color: inherit; text-decoration: none; }
 .lineup-item[data-lineup-composite] a:hover { color: var(--accent-ink); }
-.lineup-join { opacity: .55; margin: 0 .28em; }
+/* 出演のつなぎの文字（x・&・b2b）。薄くするのは opacity でなく --meta の色で（明るい地で opacity .55 だと比 2.40 で読めなかった。2026-12 段D の検収） */
+.lineup-join { color: var(--meta); margin: 0 .28em; }
 
 .detail-links { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 40px; }
 .detail-link {
@@ -424,7 +425,7 @@ h1 + .article-byline { margin: 12px 0 36px; }
    携帯は h2 28px・h3 18px）にそろえる。データは編集部の持ち物なので書き換えず、表示だけで直す。 */
 .article-body :is(h2, h3, h4) :is([class*="ql-size-"], [class*="ql-font-"], strong, b, em) { font-size: inherit; line-height: inherit; font-weight: inherit; letter-spacing: inherit; }
 /* 本文の段落の中の細い書体（ql-font-condensed = Arial Narrow）と ql-font-mono（Space Mono）は打ち消し、
-   本文の書体（DM Sans / Noto Sans JP）と大きさにそろえる。英語の1行 60〜75字を保つため（決定事項 §1）。 */
+   本文の書体（DM Sans / Noto Sans JP）と大きさにそろえる。英語の1行 60〜75字を保つため（運営の決定）。 */
 /* 2026-12 ユニットFで ql-font-bebas（Bebas Neue・大文字）も足した。段落の中の文は本文の書体のまま読ませる（見出しの中は上の行で打ち消し済み）。 */
 .article-body :is(p, li) :is(.ql-font-condensed, .ql-font-mono, .ql-font-bebas) { font-family: inherit; font-size: inherit; letter-spacing: inherit; text-transform: none; }
 
@@ -1528,7 +1529,7 @@ h1 + .article-byline { margin: 12px 0 36px; }
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  /* 赤は点と線だけ（決定事項 §0）。前は赤い面のボタンだった。黒い面に明るい字（2026-12 検収） */
+  /* 赤は点と線だけ（運営の決定）。前は赤い面のボタンだった。黒い面に明るい字（2026-12 検収） */
   background: var(--text);
   color: var(--bg);
   border: 1px solid var(--text);
@@ -1705,7 +1706,9 @@ h1 + .article-byline { margin: 12px 0 36px; }
   background: #080808;
   touch-action: auto;
 }
-.festival-design-v2 .festival-map .leaflet-control-attribution {
+/* プログラムの道順の地図（.festival-route-map）の出典の表示も同じ暗い札に（Leaflet の既定の白い札と青い字は比 3.14。2026-12 段D の検収） */
+.festival-design-v2 .festival-map .leaflet-control-attribution,
+.festival-design-v2 .festival-route-map .leaflet-control-attribution {
   z-index: 450;
   padding: 2px 6px;
   color: rgba(240,237,232,.62);
@@ -1714,7 +1717,8 @@ h1 + .article-byline { margin: 12px 0 36px; }
   font-size: 12px;
   letter-spacing: .02em;
 }
-.festival-design-v2 .festival-map .leaflet-control-attribution a { color: rgba(240,237,232,.82); }
+.festival-design-v2 .festival-map .leaflet-control-attribution a,
+.festival-design-v2 .festival-route-map .leaflet-control-attribution a { color: rgba(240,237,232,.82); }
 .festival-design-v2 .festival-map .leaflet-control-zoom a {
   color: var(--text);
   border-color: var(--line);
@@ -1812,7 +1816,8 @@ h1 + .article-byline { margin: 12px 0 36px; }
   bottom: 4px;
   padding: 3px 4px;
   background: rgba(8,8,8,.72);
-  color: var(--text);
+  /* 札の地はいつも暗いので、字は明るい色に決めて置く（--text は明るい地では黒になり、暗い札の上で比 1.11 だった。2026-12 段D の検収） */
+  color: #f0ede8;
   font-size: 12px;
   line-height: 1;
 }
@@ -2169,7 +2174,7 @@ h1 + .article-byline { margin: 12px 0 36px; }
 /* 小見出し h3: 20px 太字・本文の書体・文字の色（2026-12 読みやすさ改修。前は mono 13px の赤） */
 .article-body h3:not(:where([data-hl])), .article-body :is(h2,h3,h4):where([data-hl="3"]) { clear: both; font: 700 20px/1.5 var(--font-body); letter-spacing: 0; color: var(--text); text-transform: none; }
 .article-body h4:not(:where([data-hl])), .article-body :is(h2,h3,h4):where([data-hl="4"]) { clear: both; font: 400 24px/.95 var(--font-display); }
-/* 引用: 左に赤い細い線（3px・点と線だけの赤）、文字は --text（決定事項 §1・見本 theme b） */
+/* 引用: 左に赤い細い線（3px・点と線だけの赤）、文字は --text（運営の決定・見本 theme b） */
 .article-body blockquote { clear: both; border-left: 3px solid var(--accent); padding: 4px 0 4px 22px; margin: 2em 0; font-style: normal; font-size: 18px; line-height: 1.9; font-weight: 500; color: var(--text); text-align: left; }
 .article-body blockquote::before, .article-body blockquote::after { display: none; }
 /* article-fx.css は線を ::before の動きで描き、border-left を透明にする。上の行で ::before を消しているため、

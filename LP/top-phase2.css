@@ -101,12 +101,14 @@ html.tj-home-js #main-content > #top-ssr-links{display:none!important}
 .top2-tour-lead{font-size:16px;line-height:1.8;color:var(--text)}
 .top2-tour-facts{font-size:14px;line-height:1.8;color:var(--text)}
 .top2-tour-more{font-size:14px;font-weight:700;color:var(--text);border-bottom:2px solid var(--accent);align-self:flex-start}
+.top2-tour-next{font-size:15px;font-weight:700;line-height:1.6;color:var(--text)}
+.top2-tour-card:hover .top2-tour-more,.top2-tour-card:focus-visible .top2-tour-more{color:var(--accent-ink)}
 .top2-tour-cities-label{font-size:13px;color:var(--meta);margin-bottom:8px!important}
 .top2-tour-city-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--text-a14)}
 .top2-tour-city-list a{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--text-a10);font-size:15px;font-weight:700}
 .top2-tour-city-count{font:400 22px/1 var(--font-display)}
 
-/* ニュースレター: フッターのすぐ上に、フッターと同じ黒でつなげる（決定事項 §7） */
+/* ニュースレター: フッターのすぐ上に、フッターと同じ黒でつなげる（運営の決定） */
 .top2-newsletter{margin-top:104px;padding:16px 40px 0}
 .top2-newsletter .mag-newsletter{max-width:1280px;margin:0 auto;border-bottom:0}
 

@@ -27,6 +27,8 @@ const pages = [
   '/en/index.html', '/en/news.html', '/en/festivals.html', '/en/artists.html',
   '/en/venues.html', '/en/festivals/matricaria.html',
   '/news.html?category=festival', '/en/festivals.html?season=summer',
+  // 2026-12 ユニット6: ツアーのページ（台本の page() で日英を作る）
+  '/tour.html', '/en/tour.html',
 ];
 const pathOnly = (p) => p.split(/[?#]/)[0];
 const queryOf = (p) => { const i = p.indexOf('?'); return i < 0 ? '' : p.slice(i); };

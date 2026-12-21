@@ -117,8 +117,11 @@
   }
 
   function image(festival, lead) {
-    /* 写真の欄が空のフェスは <img src=""> にせず、枠だけ残す（壊れた画像の印を出さない）。 */
-    if (!festival.image || !String(festival.image).trim()) return '';
+    /* 写真の欄が空のフェスは <img src=""> にせず、枠だけ残す（壊れた画像の印を出さない）。
+       枠はトップと同じ薄い灰色の地（CSS）で、中央にフェスの名前を小さく置く（大きな空白に見えないように。名前は下の見出しと同じなので読み上げない）。 */
+    if (!festival.image || !String(festival.image).trim()) {
+      return '<span class="phase3-noimage" aria-hidden="true">' + esc(loc(festival.name, '', festival.name_en)) + '</span>';
+    }
     var sizes = lead
       ? '(max-width: 900px) calc(100vw - 32px), 64vw'
       : '(max-width: 760px) calc(50vw - 28px), (max-width: 1100px) calc(33vw - 40px), (max-width: 1360px) calc(25vw - 38px), 302px';
@@ -287,7 +290,7 @@
     results.innerHTML = state.view === 'grid'
       ? '<div class="phase3-grid">' + visible.map(card).join('') + '</div>'
       : '<div class="phase3-list"><div class="phase3-list-head mono"><span>Date</span><span>Festival</span><span class="phase3-hide">Location</span><span class="phase3-hide">Type</span><span>Status</span></div>' + visible.map(row).join('') + '</div>';
-    root.querySelector('#festival-phase3-count').textContent = isEn ? items.length + ' results' : items.length + '件';
+    root.querySelector('#festival-phase3-count').textContent = isEn ? items.length + (items.length === 1 ? ' result' : ' results') : items.length + '件';
     root.querySelector('#festival-phase3-empty').innerHTML = items.length ? '' : emptyMessage();
     root.querySelectorAll('[data-fav-mount]').forEach(function (mount) {
       window.tjFav?.attachHeart(mount, 'festival', mount.dataset.favId, { size: 'sm' });

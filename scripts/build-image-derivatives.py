@@ -28,6 +28,9 @@ ROOT = Path(__file__).resolve().parents[1]
 # 原寸 1920px をモバイルの 471px 枠へそのまま配っていた。
 # 実測でフェス詳細 1,448KB のうち 1,348KB が画像だった（AUDIT §9-90）。
 SOURCE_DIRS = ("festivals", "artists", "venues", "articles")
+ARTICLE_HERO_IMAGE = re.compile(
+    r'\bimage:\s*"/?(images/(?:' + "|".join(SOURCE_DIRS) + r')/[^"/?]+\.webp)"'
+)
 OUT_ROOT = ROOT / "LP" / "images" / "derivatives" / "card"
 OUT_JS = ROOT / "LP" / "image-derivatives.js"
 # (接尾辞, 長辺上限)。srcset の候補になる。
@@ -75,8 +78,7 @@ def article_hero_sources() -> set[str]:
     本文中の外部画像までアスペクト違いを生成すると、対象が5記事ではなく
     数十枚へ膨らみ、生成時間とリポジトリ容量を不必要に増やすため。
     """
-    section = articles_section()
-    return set(re.findall(r'image:\s*"(images/articles/[^"?]+\.webp)"', section))
+    return set(ARTICLE_HERO_IMAGE.findall(articles_section()))
 
 
 def article_body_sources() -> set[str]:
@@ -93,16 +95,16 @@ def article_body_sources() -> set[str]:
 
 
 def article_hero_positions() -> dict[str, set[str]]:
-    """記事ごとの実際の imagePosition と center だけを返す。"""
+    """同じ原本を使う全記事の imagePosition と center をまとめる。"""
     section = articles_section()
     result = {}
     for block in re.findall(r"\n  \{(.*?)(?=\n  \},|\Z)", section, re.DOTALL):
-        image = re.search(r'image:\s*"(images/articles/[^"?]+\.webp)"', block)
+        image = ARTICLE_HERO_IMAGE.search(block)
         if not image:
             continue
         value = re.search(r'imagePosition:\s*"([^"]+)"', block)
         position = crop_position_key(value.group(1) if value else "center")
-        result[image.group(1)] = {"center", position}
+        result.setdefault(image.group(1), {"center"}).add(position)
     return result
 
 
@@ -219,7 +221,8 @@ def main() -> None:
                     body_srcset.append([source_key, source_width])
                 mapping[source_key]["bodySrcset"] = body_srcset
                 body_count += 1
-            if kind == "articles" and f"images/articles/{source.name}" in article_heroes:
+            # 幅基準のxlは記事フォルダ専用。フェスの長辺基準のxlと同名なので混ぜない。
+            if kind == "articles" and source_key in article_heroes:
                 hero_srcset = []
                 with Image.open(source) as probe:
                     source_width = ImageOps.exif_transpose(probe).size[0]
@@ -241,7 +244,9 @@ def main() -> None:
                         hero_srcset.append([
                             f"images/derivatives/card/{kind}/{hero_target.name}", saved_size[0]
                         ])
-                mapping[f"images/{kind}/{source.name}"]["heroSrcset"] = hero_srcset
+                mapping[source_key]["heroSrcset"] = hero_srcset
+            # 記事詳細のsrcsetには原本も入る。他フォルダにはJSON-LD用の切り抜きだけ足す。
+            if source_key in article_heroes:
                 aspect_entries = {}
                 with Image.open(source) as original:
                     original = ImageOps.exif_transpose(original)
@@ -252,7 +257,6 @@ def main() -> None:
                         target_w = min(1200, original.size[0])
                         target_h = round(target_w * rh / rw)
                         positions = {}
-                        source_key = f"images/articles/{source.name}"
                         for position in sorted(article_positions.get(source_key, {"center"})):
                             target = out_dir / f"{source.stem}--{digest}-{aspect_name}-{position}.webp"
                             cropped = ImageOps.fit(
@@ -268,7 +272,7 @@ def main() -> None:
                                 "h": saved_size[1],
                             }
                         aspect_entries[aspect_name] = positions
-                mapping[f"images/{kind}/{source.name}"]["aspect"] = aspect_entries
+                mapping[source_key]["aspect"] = aspect_entries
             n += 1
         counts[kind] = n
 

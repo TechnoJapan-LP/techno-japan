@@ -29,12 +29,13 @@ import { addHeadingPhraseBreaks, clauseBreaks } from './lib/phrase-breaks.mjs';
 import { autolinkArtists, parseEvents, renderArticleShortcodes } from '../LP/article-shortcodes.js';
 import { articleMatchesArtist, artistNameMatches } from './lib/artist-page-utils.mjs';
 import { articleEditionFor } from './lib/article-edition.mjs';
-import { articleRefIds, prioritizeEntityArticles } from './lib/article-entity-links.mjs';
+import { articleRefIds, prioritizeEntityArticles, venueNameMatches, venueStoryNames } from './lib/article-entity-links.mjs';
 import { loadArticleImageMap, replaceMappedArticleImages } from './lib/article-body-images.mjs';
 import { contentHash, contentRow } from './lib/content-dates.mjs';
 import { resolveLineupArtist } from './lib/lineup-artist.mjs';
 import { normalizeArticleHeadingLevels } from './lib/article-heading-levels.mjs';
 import { buildNow, isArticleLive, parsePublishAt } from './article-visibility.mjs';
+import { withPublishedTime } from './lib/article-published.mjs';
 import { pickFlyer as selectFlyer } from './pick-flyer.mjs';
 import { normalizeLineupMarkersInData } from './lineup-label-resolution.mjs';
 const require = createRequire(import.meta.url);
@@ -75,7 +76,7 @@ const DATA_PATH = path.join(LP_DIR, 'data.js');
    次に共通ルールを触ったときは 226ページに新CSSが届かない。
    呼び出し側で上書きできる引数にしておくと同じことが起きるので定数にする。
    CSS を変更したら、ここを上げて全詳細ページを再生成する。AUDIT §9-44。 */
-const DETAIL_CSS_VERSION = 118;   // 118: ユニットF（本文の写真を改修前の幅に戻す・単独の小さなリンクの押せる高さ・段落の中の ql-font-bebas）。117: main の取り込みの後の直し（Bandcamp のプレーヤーの枠を暗い地に）。116: main の取り込み（main 側の 112 は記事本文のプレーヤーの CSS。枝の 112〜115 と番号が重なったので両方より上げた）。115: 段B の直し（本文の見出しと段落の中の ql-size・ql-font を打ち消す）。114: ユニット3（本文 17px・小見出し・題の下の1行・区画の見出しの日本語）。2026-12-18 読みやすさ改修（明るい地・12px の下限・本文の色の打ち消し）。113: 検収の直し（写真の上の区画の地・縦書きの幕・赤い面のボタン・メニューの言語の切替）
+const DETAIL_CSS_VERSION = 119;   // 119: 段D の検収の直し（出演のつなぎの文字を --meta の色に・コメントの言い方）。118: ユニットF（本文の写真を改修前の幅に戻す・単独の小さなリンクの押せる高さ・段落の中の ql-font-bebas）。117: main の取り込みの後の直し（Bandcamp のプレーヤーの枠を暗い地に）。116: main の取り込み（main 側の 112 は記事本文のプレーヤーの CSS。枝の 112〜115 と番号が重なったので両方より上げた）。115: 段B の直し（本文の見出しと段落の中の ql-size・ql-font を打ち消す）。114: ユニット3（本文 17px・小見出し・題の下の1行・区画の見出しの日本語）。2026-12-18 読みやすさ改修（明るい地・12px の下限・本文の色の打ち消し）。113: 検収の直し（写真の上の区画の地・縦書きの幕・赤い面のボタン・メニューの言語の切替）
 
 /* 記事ページの演出アセット。**べた書きしないこと。**
 
@@ -93,19 +94,22 @@ const ARTICLE_FX_CSS_VERSION = 28;   // 28: 段B の直し（写真の説明文 
 /* 全ページ共通アセットの版。ここも同じ理由でべた書きしない
    （変更しても次のビルドで戻り、直したつもりが直らない）。 */
 const COMMON_JS_VERSION = 25;   // 2026-12-18 言語の切替で絞り込みを引き継ぐ
-const COMMON_CSS_VERSION = 65;   // 65: ユニット4（分け方の絞り込みの札・一覧の日本語の題。使っていない流れる文字の指定を外した）。2026-12-18 読みやすさ改修（外枠は黒・中は明るい）。64: 入力欄の薄い字を --meta に（検収の直し）
-const DETAIL_JS_VERSION = 6;     // 2026-12-18 share-sheet.css の版
+const COMMON_CSS_VERSION = 66;   // 66: 頭のコメントをリポジトリの中で通じる文に（main 取り込みの段の直し）。65: ユニット4（分け方の絞り込みの札・一覧の日本語の題。使っていない流れる文字の指定を外した）。2026-12-18 読みやすさ改修（外枠は黒・中は明るい）。64: 入力欄の薄い字を --meta に（検収の直し）
+const DETAIL_JS_VERSION = 7;     // 2026-12-18 share-sheet.css の版。7: 記事のイベントカードの is-past をページで付ける
 const DATA_HUB_VERSION = 11;
 const SEARCH_JS_VERSION = 13;
 const LANG_TOGGLE_VERSION = 4;
 const SUBMIT_FORM_VERSION = 4;
 const WRITER_FORM_VERSION = 1;
-const MAGAZINE_JS_VERSION = 11;   // 11: 段B の直し（ガイドの説明文を今ある記事に合わせる）。10: ユニット4（分け方の表 TJ_TAXONOMY と地域の関数）。9: 2026-12 日本時間の今日（tjMagTodayJst）と時期の範囲（tjMagPeriodRange）
+const MAGAZINE_JS_VERSION = 12;   // 12: main の取り込み（Google のお気に入りリンク。main 側は 9）。11: 段B の直し（ガイドの説明文を今ある記事に合わせる）。10: ユニット4（分け方の表 TJ_TAXONOMY と地域の関数）。9: 2026-12 日本時間の今日（tjMagTodayJst）と時期の範囲（tjMagPeriodRange）
 const FAVORITES_JS_VERSION = 6;   // 2026-12-18 ハートの色を白に固定
 const MAP_TILES_JS_VERSION = 2;
 const FESTIVAL_MAP_JS_VERSION = 2;
-const FESTIVAL_PROGRAMS_CSS_VERSION = 2;
+const FESTIVAL_PROGRAMS_CSS_VERSION = 3;   // 3: SPECIAL の枠の薄い赤の地を外す（赤は線だけ。2026-12 段D の検収）
 const FESTIVAL_PROGRAMS_JS_VERSION = 2;
+const TOUR_CSS_VERSION = 3;   // 3: 幅 380px 以下で申込のボタンを最初の画面に入れる（余白だけ詰める）。1: 2026-12 読みやすさ改修 ユニット6（ツアーのページ）。2: 申込ボタンを押す時も赤い面にしない
+const TOUR_JS_VERSION = 1;    // 1: 2026-12 読みやすさ改修 ユニット6（過ぎた日程を隠す・予約リクエストのフォーム）
+const TOUR_PATH = path.join(LP_DIR, 'data', 'tour.json');
 const EDITIONS_PATH = path.join(LP_DIR, 'data', 'editions.json');
 const LINEUPS_PATH = path.join(LP_DIR, 'data', 'lineups.json');
 const PROGRAMS_PATH = path.join(LP_DIR, 'data', 'programs.json');
@@ -154,7 +158,8 @@ const TJ_TAXONOMY = {
 };
 /* TJ_TAXONOMY:END */
 const VISITING_JAPAN_TAG = 'visiting-japan';
-let VISITING_JAPAN_STORIES = 0;   // main() で数える。1本以上の時だけフッターに「日本で遊ぶ」を出す（分け方の設計.md §6）
+let TOUR = null;   // main() で tour.json を読む（ツアーのページとトップの枠が使う）
+let VISITING_JAPAN_STORIES = 0;   // main() で数える。1本以上の時だけフッターに「日本で遊ぶ」を出す（運営が決めた分け方）
 const taxCategory = (value) => TJ_TAXONOMY.categories.find((c) => c.value === String(value || '').toUpperCase()) || null;
 /* 記事の種類の見せる名前（短い札）。日本語ページは日本語、英語ページは英語。知らない値はデータのまま。 */
 const categoryDisplayName = (value, lang, fallback = 'NEWS') => {
@@ -193,22 +198,6 @@ function taxArticleRegions(article, festivalsById) {
   }
   return out;
 }
-function taxPeriodRange(kind, today) {
-  if (!ISO_DATE_RE_TAX.test(String(today || ''))) return null;
-  const [y, m, d] = today.split('-').map(Number);
-  const base = new Date(Date.UTC(y, m - 1, d));
-  const iso = (value) => value.toISOString().slice(0, 10);
-  const plus = (days) => { const value = new Date(base.getTime()); value.setUTCDate(value.getUTCDate() + days); return iso(value); };
-  if (kind === 'weekend') {
-    const dow = base.getUTCDay();
-    if (dow >= 1 && dow <= 4) return { start: plus(5 - dow), end: plus(7 - dow) };
-    return { start: today, end: plus(dow === 0 ? 0 : 7 - dow) };
-  }
-  if (kind === 'month') return { start: today, end: iso(new Date(Date.UTC(y, m, 0))) };
-  if (kind === 'next-month') return { start: iso(new Date(Date.UTC(y, m, 1))), end: iso(new Date(Date.UTC(y, m + 1, 0))) };
-  return null;
-}
-const ISO_DATE_RE_TAX = /^\d{4}-\d{2}-\d{2}$/;
 /* 絞り込みのボタンの名前。日本語ページは「日本語＋小さい英字」、英語ページは英語だけ（magazine.js の tjTaxLabel と同じ形）。 */
 const taxChipLabel = (item, lang) => (lang === 'en' ? escHtmlTax(item.en) : `${escHtmlTax(item.ja)} <span class="tj-en">${escHtmlTax(item.sub)}</span>`);
 const escHtmlTax = (value) => String(value ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -225,7 +214,9 @@ function noscriptFilterLinks(lang, groups) {
   return `<noscript>${body}</noscript>`;
 }
 const BASE = 'https://techno-japan.media';
-const PREFERRED_SOURCE_URL = 'https://www.google.com/preferences/source?q=techno-japan.media';
+// 2026-12 に Google が「優先ソース」を「お気に入り」へ改称し、リンクも /preferences/favorites に変えた
+// （旧 /preferences/source は 302 で転送される）。文言は公式の「Add to favorites」に合わせる。
+const PREFERRED_SOURCE_URL = 'https://www.google.com/preferences/favorites?q=techno-japan.media';
 const NEWSLETTER_CONFIG_PATH = path.join(__dirname, 'newsletter-config.json');
 const NEWSLETTER_CONFIG = fs.existsSync(NEWSLETTER_CONFIG_PATH)
   ? JSON.parse(fs.readFileSync(NEWSLETTER_CONFIG_PATH, 'utf8'))
@@ -290,6 +281,15 @@ function editionIdentifier(ed) {
 // ロゴを差し替えるときはこのパスのファイルを置き換えるだけでよい（URL は変えない）。
 const ORG_ID = `${BASE}/#org`;
 const ORG_LOGO = `${BASE}/images/logo-512.png?v=2`;
+/* About の「運営」の区画（2026-12 読みやすさ改修 ユニット5・SEO A3）。
+   編集長の表示名は、この定数1か所から About の日英の本文と JSON-LD（Person・組織の employee）に配る。
+   名前の書き方（英語の姓名の順を含む）は編集長本人の確認待ちの仮。直す時はここだけを直して作り直す。
+   ja を空にすると、本文の編集長の行・Person・employee を出さない（名前だけ外して戻す時の引き返し方）。 */
+const EDITOR_IN_CHIEF = Object.freeze({ ja: '柴田達也', en: 'Tatsuya Shibata', titleJa: '編集長', titleEn: 'Editor-in-Chief' });
+const EDITOR_ID = `${BASE}/about.html#editor-in-chief`;
+const hasEditorInChief = () => Boolean(String(EDITOR_IN_CHIEF.ja || '').trim());
+/* 決まっている事だけを書く: 開始 2024年2月・拠点は日本・公式 Instagram。
+   お金の出どころの説明（ownershipFundingInfo）は中身が決まるまで入れない（運営の決定）。 */
 const ORG_JSONLD = {
   '@context': 'https://schema.org',
   '@type': 'NewsMediaOrganization',
@@ -304,7 +304,50 @@ const ORG_JSONLD = {
   knowsAbout: ['techno', 'house music', 'music festivals in Japan', 'Japanese club culture'],
   publishingPrinciples: `${BASE}/about.html`,
   inLanguage: ['ja', 'en'],
+  foundingDate: '2024-02',
+  address: { '@type': 'PostalAddress', addressCountry: 'JP' },
+  masthead: `${BASE}/about.html#team`,
+  ...(hasEditorInChief() ? { employee: { '@id': EDITOR_ID } } : {}),
 };
+/* About にだけ出す編集長の Person。英語ページは英語の表記と肩書き。個人の SNS は sameAs に入れない。 */
+function editorPersonJsonLd(lang) {
+  if (!hasEditorInChief()) return null;
+  const en = lang === 'en';
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    '@id': EDITOR_ID,
+    name: en ? (EDITOR_IN_CHIEF.en || EDITOR_IN_CHIEF.ja) : EDITOR_IN_CHIEF.ja,
+    jobTitle: en ? EDITOR_IN_CHIEF.titleEn : EDITOR_IN_CHIEF.titleJa,
+    worksFor: { '@id': ORG_ID },
+  };
+}
+const ldBlock = (value) => `<script type="application/ld+json">\n${JSON.stringify(value, null, 2)}\n</script>`;
+/* About の「運営」の区画の中身。about.html の TJ_ABOUT_TEAM の印の間に、日本語は fixJaHub が、
+   英語は enHubFromJa が毎ビルド書き込む（手で直さない）。広告・協賛の一文には id="ads"。
+   ツアーへのリンクは、ツアーのページができる（SHOW_TOUR_NAV が true になる）まで出さない。 */
+function aboutTeamHtml(lang) {
+  const en = lang === 'en';
+  const rows = [];
+  if (hasEditorInChief()) {
+    rows.push(`<div class="about-team-row" id="editor-in-chief"><dt>${en ? EDITOR_IN_CHIEF.titleEn : EDITOR_IN_CHIEF.titleJa}</dt><dd>${esc(en ? (EDITOR_IN_CHIEF.en || EDITOR_IN_CHIEF.ja) : EDITOR_IN_CHIEF.ja)}</dd></div>`);
+  }
+  rows.push(`<div class="about-team-row"><dt>${en ? 'Started' : '開始'}</dt><dd>${en ? 'February 2024' : '2024年2月'}</dd></div>`);
+  rows.push(`<div class="about-team-row"><dt>${en ? 'Based in' : '拠点'}</dt><dd>${en ? 'Japan' : '日本'}</dd></div>`);
+  rows.push(`<div class="about-team-row"><dt>${en ? 'Official Instagram' : '公式 Instagram'}</dt><dd><a href="https://www.instagram.com/techno.japan_/" target="_blank" rel="noopener">@techno.japan_</a></dd></div>`);
+  const lines = [
+    `<dl class="about-team-list">`,
+    ...rows.map((row) => `  ${row}`),
+    `</dl>`,
+    `<p class="about-team-ads" id="ads">${en ? 'Any article or post that is advertising or sponsored says so clearly.' : '広告や協賛を受けた記事と投稿には、そのことを明記します。'}</p>`,
+  ];
+  if (SHOW_TOUR_NAV) {
+    lines.push(`<p class="about-team-tour"><a href="${en ? '/en/tour.html' : '/tour.html'}">TECHNO JAPAN PRESENTS / TOKYO PARTY TOUR →</a></p>`);
+  }
+  return lines.join('\n');
+}
+const ABOUT_TEAM_START = '<!-- TJ_ABOUT_TEAM:START -->';
+const ABOUT_TEAM_END = '<!-- TJ_ABOUT_TEAM:END -->';
 /* 自前の写真を持たないページ（トップ・ABOUT・一覧など283枚）が SNS で
    共有されたときのサムネイル。
 
@@ -487,14 +530,30 @@ function stripTitleMarkdown(text) {
   return t;
 }
 
-// パンくずJSON-LD（検索結果に「TECHNO JAPAN › FESTIVALS › 名前」のパスを出す）
-function breadcrumbLd(sectionLabel, sectionPath, name, canonical) {
+// パンくずJSON-LD（検索結果に「TECHNO JAPAN › フェス › 名前」のパスを出す）
+/* SEO A5（2026-12）: 言語ごとに作る。英語ページは /en/ のトップと /en/ の一覧を指し、名前も英語。
+   前は言語を受け取らず、英語ページでも日本語のトップと一覧（名前は英字の NEWS など）を指していた。
+   区画の名前はこの表1か所。一覧（手書きの JA と enHubFromJa が作る EN）のパンくずも同じ表を使う。 */
+const BREADCRUMB_SECTIONS = {
+  '/news.html':      { ja: 'ニュース',       en: 'News' },
+  '/festivals.html': { ja: 'フェス',         en: 'Festivals' },
+  '/artists.html':   { ja: 'アーティスト',   en: 'Artists' },
+  '/venues.html':    { ja: '会場',           en: 'Venues' },
+  '/writers.html':   { ja: 'ライター',       en: 'Writers' },
+  '/about.html':     { ja: '私たちについて', en: 'About' },
+  '/submit.html':    { ja: '掲載申請',       en: 'Apply' },
+};
+function breadcrumbLd(sectionPath, name, canonical, lang) {
+  const section = BREADCRUMB_SECTIONS[sectionPath];
+  if (!section) throw new Error(`BREADCRUMB_SECTIONS に ${sectionPath} がありません`);
+  if (lang !== 'ja' && lang !== 'en') throw new Error(`breadcrumbLd: lang が ja / en でない（${lang}）`);
+  const en = lang === 'en';
   return {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'TECHNO JAPAN', item: BASE + '/' },
-      { '@type': 'ListItem', position: 2, name: sectionLabel, item: BASE + sectionPath },
+      { '@type': 'ListItem', position: 1, name: 'TECHNO JAPAN', item: en ? `${BASE}/en/index.html` : `${BASE}/` },
+      { '@type': 'ListItem', position: 2, name: section[lang], item: `${BASE}${en ? '/en' : ''}${sectionPath}` },
       { '@type': 'ListItem', position: 3, name: String(name), item: canonical },
     ],
   };
@@ -719,18 +778,24 @@ const artistCardSrcsetAttr = (s) => srcsetAttr(s, '(max-width: 600px) 96px, 132p
    画像を読み込むことになる。実測では記事1ページで 915KB の無駄が出ていた
    （2026-09-15）。sizes は detail.css の .related-story-thumb と揃えること。 */
 const storyThumbSrcsetAttr = (s) => srcsetAttr(s, '(max-width: 640px) 88px, 120px');
+// フェス・会場・アーティスト詳細の関連記事は従来の画像とsrcsetを維持する。
+// 他フォルダに追加した切り抜きは NewsArticle.image だけで使う。
+function relatedStoryAspect(source) {
+  const key = String(source || '').trim().replace(/^\/+/, '');
+  return key.startsWith('images/articles/') ? cardEntry(key)?.aspect : null;
+}
 function articleWideImagePath(source, imagePosition) {
-  const wide = cardEntry(source)?.aspect?.wide;
+  const wide = relatedStoryAspect(source)?.wide;
   const position = articlePositionKey(imagePosition);
   return wide?.[position]?.path || wide?.center?.path || cardImagePath(source);
 }
 function articleFourThreeImagePath(source, imagePosition) {
-  const fourThree = cardEntry(source)?.aspect?.fourThree;
+  const fourThree = relatedStoryAspect(source)?.fourThree;
   const position = articlePositionKey(imagePosition);
   return fourThree?.[position]?.path || fourThree?.center?.path || cardImagePath(source);
 }
 function articleWideSrcsetAttr(source, imagePosition, sizes) {
-  const wide = cardEntry(source)?.aspect?.wide;
+  const wide = relatedStoryAspect(source)?.wide;
   const position = articlePositionKey(imagePosition);
   const entry = wide?.[position] || wide?.center;
   if (!entry) return largeSrcsetAttr(source, sizes);
@@ -753,7 +818,7 @@ function articleWideSrcsetAttr(source, imagePosition, sizes) {
   return ` srcset="${esc(set)}" sizes="${esc(sizes)}"`;
 }
 function articleFourThreeSrcsetAttr(source, imagePosition, sizes) {
-  const fourThree = cardEntry(source)?.aspect?.fourThree;
+  const fourThree = relatedStoryAspect(source)?.fourThree;
   const position = articlePositionKey(imagePosition);
   const entry = fourThree?.[position] || fourThree?.center;
   if (!entry) return articleWideSrcsetAttr(source, imagePosition, sizes);
@@ -1096,7 +1161,11 @@ function makeEntityResolver(data, festivalData = null, artistData = null) {
     const dir = type === 'article' ? 'articles' : type + 's';
     return `<a class="entity-link" href="/${dir}/${id}.html">${esc(name)}</a>`;
     });
-    return renderArticleShortcodes(entityHtml, { lang, festivalIds, festivalData, artistData }).html;
+    /* 記事のイベントカードの「過ぎた」印（is-past）は、article-shortcodes.js がその時の日付で付ける（CMS のプレビュー用）。
+       生成ページには書かない: ビルドの時刻で中身が変わると、GitHub の自動検査（作り直しとコミット済みの一致）が
+       日付が過ぎただけで落ちる。印はページのスクリプト（detail.js）が日本時間の今日で付ける（2026-12）。 */
+    return renderArticleShortcodes(entityHtml, { lang, festivalIds, festivalData, artistData }).html
+      .replace(/<article class="tj-event is-past/g, '<article class="tj-event');
   };
 }
 
@@ -1237,10 +1306,9 @@ const NAV_ITEMS = [
   ['tour', 'ツアー', 'TOUR', 'Tour', 'tour.html'],
   ['about', '私たちについて', 'ABOUT', 'About', 'about.html'],
 ];
-/* ツアー（/tour.html）はユニット6で作る。ページができるまで、メニュー・携帯のメニュー・
-   フッターに出さない（出すとリンク切れの検査が落ち続けて他の失敗が隠れる）。
-   ページを作った時に true にする。 */
-const SHOW_TOUR_NAV = false;
+/* ツアー（/tour.html）の項目をメニュー・携帯のメニュー・フッターに出すかの切替（運営の決定: 常に出す）。
+   ページは tourPage() が tour.json から作る。 */
+const SHOW_TOUR_NAV = true;   // 2026-12 ユニット6 でページを作ったので true。false にして作り直すと、メニュー・トップの枠・About のリンクからツアーが消える
 function navItems() {
   return NAV_ITEMS.filter(([key]) => key !== 'tour' || SHOW_TOUR_NAV);
 }
@@ -1312,8 +1380,8 @@ function footerHtml(lang) {
   const submissionLabel = en ? 'Apply' : '掲載申請';
   const favoritesHref = lang === 'en' ? '/en/favorites.html' : '/favorites.html';
   const preferredSourceLabel = lang === 'en'
-    ? 'Add TECHNO JAPAN as a preferred source on Google'
-    : 'Google で TECHNO JAPAN を優先ソースに追加';
+    ? 'Add TECHNO JAPAN to favorites on Google'
+    : 'Google で TECHNO JAPAN をお気に入りに追加';
   return `<!-- tj:footer:start -->
 <footer>
   <div class="footer-top">
@@ -1460,11 +1528,16 @@ const STATIC_GA = `<!-- Google Analytics 4 -->
 
 
 
-function page({ title, desc, canonical, image, ogType = 'article', jsonLd, body, lang = 'ja', altHref = null, currentKey = '', extraScripts = '', extraStyles = '', backgroundLayer = false, robots = 'max-image-preview:large' }) {
+/* ogTitle・ogDesc: SNS の札だけ題と説明を変える時（ツアー。運営が決めた文）。gaInHead: 一覧と同じく GA を head に置く
+   （ツアー。check_hub_head.py が head の GA を見る）。csp: ページだけ送り先を足す時（ツアーの予約リクエスト）。
+   descMax: 説明を切る長さを変える時（ツアーの英語。運営が決めた 156 字の文を途中で切らない）。 */
+function page({ title, desc, canonical, image, ogType = 'article', jsonLd, body, lang = 'ja', altHref = null, currentKey = '', extraScripts = '', extraStyles = '', backgroundLayer = false, robots = 'max-image-preview:large', ogTitle = null, ogDesc = null, gaInHead = false, csp = CSP, descMax = null }) {
   /* 検索結果に出る長さは言語で違う。日本語は全角のため PC で約120字、
      英語は約155字で切られる。160 固定だと日本語の135ページが途中で切れていた
      （2026-09-15 実測: JA 275件中120字超が135件）。 */
-  const d = truncate(desc || '', lang === 'en' ? 155 : 120);
+  const d = truncate(desc || '', descMax || (lang === 'en' ? 155 : 120));
+  const socialTitle = ogTitle || title;
+  const socialDesc = ogDesc ? truncate(ogDesc, lang === 'en' ? 155 : 120) : d;
   // hreflang: JA/EN 両方が存在するページだけ相互宣言する
   const abs = (path) => `${BASE}${path}`;
   const hreflang = altHref
@@ -1486,7 +1559,7 @@ function page({ title, desc, canonical, image, ogType = 'article', jsonLd, body,
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="${CSP}">
+<meta http-equiv="Content-Security-Policy" content="${csp}">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Permissions-Policy" content="${PERMISSIONS_POLICY}">
@@ -1500,8 +1573,8 @@ ${hreflang}
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#080808">
 
-<meta property="og:title" content="${esc(title)}">
-<meta property="og:description" content="${esc(d)}">
+<meta property="og:title" content="${esc(socialTitle)}">
+<meta property="og:description" content="${esc(socialDesc)}">
 <meta property="og:image" content="${esc(image)}">
 ${ogImageDimensions}
 <meta property="og:url" content="${esc(canonical)}">
@@ -1509,14 +1582,14 @@ ${ogImageDimensions}
 <meta property="og:site_name" content="TECHNO JAPAN">
 <meta property="og:locale" content="${lang === 'ja' ? 'ja_JP' : 'en_US'}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="${esc(title)}">
-<meta name="twitter:description" content="${esc(d)}">
+<meta name="twitter:title" content="${esc(socialTitle)}">
+<meta name="twitter:description" content="${esc(socialDesc)}">
 <meta name="twitter:image" content="${esc(image)}">
 
 ${FONT_HEAD}
 <link rel="stylesheet" href="/common.css?v=${COMMON_CSS_VERSION}">
 <link rel="stylesheet" href="/detail.css?v=${DETAIL_CSS_VERSION}">${extraStyles ? '\n' + extraStyles : ''}
-<script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
+<script type="application/ld+json">${JSON.stringify(jsonLd)}</script>${gaInHead ? '\n' + GA : ''}
 </head>
 <body>
 ${backgroundLayer ? '<div class="tj-bg" aria-hidden="true"><div class="tj-scan"></div></div>\n' : ''}${navHtml(lang, altHref, currentKey)}
@@ -1524,12 +1597,459 @@ ${backgroundLayer ? '<div class="tj-bg" aria-hidden="true"><div class="tj-scan">
 ${body}
 </main>
 ${footerHtml(lang)}
-${GA}
-<script src="/common.js?v=${COMMON_JS_VERSION}" defer></script>
+${gaInHead ? '' : GA + '\n'}<script src="/common.js?v=${COMMON_JS_VERSION}" defer></script>
 <script src="/search.js?v=${SEARCH_JS_VERSION}" defer data-hub-src="/data-hub.js?v=${DATA_HUB_VERSION}"></script>${extraScripts}${DETAIL_SCRIPT}
 </body>
 </html>
 `;
+}
+
+/* ---------- ツアーのページ（TOKYO PARTY TOUR。2026-12 読みやすさ改修 ユニット6） ----------
+   /tour.html と /en/tour.html を LP/data/tour.json（手で書く1枚）から作る。文は運営が決めた
+   ツアーの文だけ。英語が主のページなので、日本語から置換で作らず、区画ごとに日英の文を持つ。
+   ⚠ ビルドの時刻で中身を変えない（GitHub の自動検査は、今の時刻で作り直した結果とコミット済みの
+     生成ページの一致を見る）。過ぎた日程を隠すのと「日程0件」の文は、ページのスクリプト（tour.js）が
+     日本時間の今日で出し分ける。トップの枠の「次の日程」も同じ（top-phase2.js）。
+   栓: sales_open が true で、送り先（Google フォームの formResponse）と10問の entry.数字 が全部ある時だけ
+   受付を出す。それ以外（tour.json が読めない・壊れている時も）は「受付は準備中」（状態 A）。
+   ただし金曜と土曜以外の日付・知らない案内役・知らない状態はビルドを止める（間違った日を出さない）。 */
+const TOUR_CSP = CSP.replace("connect-src 'self'", "connect-src 'self' https://docs.google.com");
+const TOUR_FORM_FIELDS = ['name', 'email', 'whatsapp', 'people', 'date', 'instagram', 'notes', 'agreement', 'source', 'page_lang'];
+const TOUR_STATUSES = new Set(['open', 'few', 'full', 'cancelled']);
+/* tour.json が読めない時の案内役（名前の表記は About の編集長の定数と同じ）。 */
+const TOUR_FALLBACK_GUIDES = {
+  shibata: { name_en: EDITOR_IN_CHIEF.en, name_ja: EDITOR_IN_CHIEF.ja, role_en: `${EDITOR_IN_CHIEF.titleEn}, Techno Japan`, role_ja: `TECHNO JAPAN ${EDITOR_IN_CHIEF.titleJa}`, confirmed: false },
+  joma: { name_en: 'JOMA', name_ja: 'JOMA', role_en: 'Guide', role_ja: '案内役', confirmed: false },
+};
+
+function tourWeekday(date) {
+  const [y, m, d] = date.split('-').map(Number);
+  const t = new Date(Date.UTC(y, m - 1, d));
+  if (t.getUTCFullYear() !== y || t.getUTCMonth() !== m - 1 || t.getUTCDate() !== d) return -1;
+  return t.getUTCDay();
+}
+
+/* tour.json を読む。壊れている時は準備中のまま出す（止めない）。中身の間違いは止める。 */
+function normalizeTour(raw) {
+  const str = (v) => String(v ?? '').trim();
+  const src = raw && typeof raw === 'object' && !Array.isArray(raw) ? raw : {};
+  const guidesSrc = src.guides && typeof src.guides === 'object' && Object.keys(src.guides).length ? src.guides : TOUR_FALLBACK_GUIDES;
+  const guides = Object.entries(guidesSrc).map(([key, g]) => ({
+    key,
+    nameEn: str(g?.name_en) || str(g?.name_ja),
+    nameJa: str(g?.name_ja) || str(g?.name_en),
+    roleEn: str(g?.role_en),
+    roleJa: str(g?.role_ja),
+    confirmed: g?.confirmed === true,
+    bioEn: str(g?.bio_en),
+    bioJa: str(g?.bio_ja),
+    photo: str(g?.photo),
+    instagram: str(g?.instagram),
+  })).filter((g) => g.nameEn || g.nameJa);
+  const guideKeys = new Set(guides.map((g) => g.key));
+  const meetTime = /^\d{2}:\d{2}$/.test(str(src.meet_time)) ? str(src.meet_time) : '22:00';
+  const meetAreaEn = str(src.meet_area_en) || 'Shibuya area';
+  const meetAreaJa = str(src.meet_area_ja) || '渋谷エリア';
+  const seen = new Set();
+  const dates = (Array.isArray(src.dates) ? src.dates : []).map((d) => {
+    const date = str(d?.date);
+    if (!ISO_DATE.test(date)) throw new Error(`tour.json: 日付の形が違います "${date}"（YYYY-MM-DD）`);
+    const day = tourWeekday(date);
+    if (day < 0) throw new Error(`tour.json: 存在しない日付です "${date}"`);
+    if (day !== 5 && day !== 6) throw new Error(`tour.json: ${date} は金曜でも土曜でもありません（ツアーは金曜と土曜だけ）`);
+    if (seen.has(date)) throw new Error(`tour.json: 日付が重なっています "${date}"`);
+    seen.add(date);
+    const status = str(d?.status) || 'open';
+    if (!TOUR_STATUSES.has(status)) throw new Error(`tour.json: ${date} の status "${status}" は open / few / full / cancelled のどれでもありません`);
+    const dateGuides = (Array.isArray(d?.guides) ? d.guides : []).map(str).filter(Boolean);
+    for (const key of dateGuides) if (!guideKeys.has(key)) throw new Error(`tour.json: ${date} の案内役 "${key}" が guides にありません`);
+    const spotsLeft = Number.isInteger(d?.spots_left) && d.spots_left >= 0 ? d.spots_left : null;
+    return {
+      date,
+      weekday: day,
+      meetTime: /^\d{2}:\d{2}$/.test(str(d?.meet_time)) ? str(d.meet_time) : meetTime,
+      meetAreaEn: str(d?.meet_area_en) || meetAreaEn,
+      meetAreaJa: str(d?.meet_area_ja) || meetAreaJa,
+      guides: dateGuides,
+      // 主催者の OK が出たパーティだけ（運営の決定）
+      parties: (Array.isArray(d?.parties) ? d.parties : []).filter((p) => p && p.organiser_ok === true && str(p.name)).map((p) => ({
+        name: str(p.name), venueEn: str(p.venue_en) || str(p.venue_ja), venueJa: str(p.venue_ja) || str(p.venue_en), venuePage: str(p.venue_page),
+      })),
+      partiesPending: (Array.isArray(d?.parties) ? d.parties : []).some((p) => !p || p.organiser_ok !== true),
+      // 「残りわずか」は残りの数が入っている時だけ（煽りに見せない。運営の決定）
+      status: status === 'few' && spotsLeft === null ? 'open' : status,
+    };
+  }).sort((a, b) => a.date.localeCompare(b.date));
+  const entries = src.form_entries && typeof src.form_entries === 'object' ? src.form_entries : {};
+  const formAction = str(src.form_action);
+  const formReady = /^https:\/\/docs\.google\.com\/forms\/d\/e\/[A-Za-z0-9_-]+\/formResponse$/.test(formAction)
+    && TOUR_FORM_FIELDS.every((field) => /^entry\.\d+$/.test(str(entries[field])));
+  const open = src.sales_open === true && formReady;
+  const bookable = dates.filter((d) => d.status === 'open' || d.status === 'few');
+  return {
+    state: !open ? 'A' : (bookable.length ? 'C' : 'B'),
+    formAction: open ? formAction : '',
+    formViewUrl: /^https:\/\/docs\.google\.com\/forms\//.test(str(src.form_view_url)) ? str(src.form_view_url) : '',
+    entries: open ? Object.fromEntries(TOUR_FORM_FIELDS.map((field) => [field, str(entries[field])])) : {},
+    price: Number.isFinite(Number(src.price_usd)) && Number(src.price_usd) > 0 ? Number(src.price_usd) : 80,
+    minGuests: Number.isInteger(src.min_guests) ? src.min_guests : 3,
+    maxGuests: Number.isInteger(src.max_guests) ? src.max_guests : 10,
+    meetTime, meetAreaEn, meetAreaJa,
+    firstToursEn: raw ? str(src.first_tours_en) : 'late January 2027',
+    firstToursJa: raw ? str(src.first_tours_ja) : '2027年1月後半',
+    guides,
+    dates,
+  };
+}
+
+function loadTour(file = TOUR_PATH) {
+  let raw = null;
+  try {
+    raw = JSON.parse(fs.readFileSync(file, 'utf8'));
+  } catch (error) {
+    console.warn(`⚠️ tour.json を読めません（${error.message}）。ツアーは「受付は準備中」で出します。`);
+  }
+  return normalizeTour(raw);
+}
+
+const TOUR_DAYS_EN = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+const TOUR_DAYS_JA = ['日', '月', '火', '水', '木', '金', '土'];
+const TOUR_MONTHS_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+function tourDateLabel(date, lang) {
+  const [y, m, d] = date.split('-').map(Number);
+  const w = tourWeekday(date);
+  return lang === 'en' ? `${TOUR_DAYS_EN[w]} ${d} ${TOUR_MONTHS_EN[m - 1]} ${y}` : `${y}年${m}月${d}日（${TOUR_DAYS_JA[w]}）`;
+}
+function tourTimeLabel(hhmm, lang) {
+  const [h, min] = hhmm.split(':').map(Number);
+  if (lang === 'en') {
+    const h12 = h % 12 === 0 ? 12 : h % 12;
+    return `around ${h12}${min ? `:${String(min).padStart(2, '0')}` : ''}${h < 12 ? 'am' : 'pm'}`;
+  }
+  return `${h}時${min ? `${min}分` : ''}ごろ`;
+}
+
+function tourHeading(id, ja, small, en, lang) {
+  const inner = lang === 'en' ? esc(en) : `<span class="sec-ja">${esc(ja)}</span> <span class="sec-en">${esc(small)}</span>`;
+  return `<h2 class="tour-h2" id="${id}">${inner}</h2>`;
+}
+
+/* 区画は運営が決めた10個。文も運営が決めた物。 */
+function tourPage(lang, tour) {
+  const en = lang === 'en';
+  const L = (ja, enText) => (en ? enText : ja);
+  const canonical = `${BASE}${en ? '/en' : ''}/tour.html`;
+  const altHref = en ? '/tour.html' : '/en/tour.html';
+  const prefix = en ? '/en' : '';
+  const instagram = '<a href="https://www.instagram.com/techno.japan_/" target="_blank" rel="noopener">@techno.japan_</a>';
+  const price = `US$${tour.price}`;
+  const meet = en ? `${tour.meetAreaEn}, ${tourTimeLabel(tour.meetTime, 'en')}` : `${tour.meetAreaJa}、${tourTimeLabel(tour.meetTime, 'ja')}`;
+  const firstTours = en ? tour.firstToursEn : tour.firstToursJa;
+  const guideByKey = new Map(tour.guides.map((g) => [g.key, g]));
+  const guideName = (g) => (en ? g.nameEn : g.nameJa);
+
+  // 区画1 はじめの画面
+  const facts = [
+    [L('参加費', 'Price'), L(`1人 ${price}。各店の入場料は別。`, `${price} per person. Club entry not included.`)],
+    [L('含む物', 'Includes'), L('案内とゲスト枠の手配', 'Your guide and guest list arrangements')],
+    [L('開催', 'Nights'), firstTours ? L(`金曜と土曜。${firstTours}から`, `Fridays and Saturdays, from ${firstTours}`) : L('金曜と土曜', 'Fridays and Saturdays')],
+    [L('集合', 'Meet'), meet],
+    [L('人数', 'Group'), L(`${tour.minGuests}人から${tour.maxGuests}人まで`, `${tour.minGuests} to ${tour.maxGuests} people`)],
+    [L('年齢', 'Age'), L('20歳以上。写真付きの身分証が要ります。海外から来る方はパスポートです', '20+. Bring photo ID. Visitors to Japan need a passport.')],
+    [L('言葉', 'Language'), L('英語が基本です', 'Mainly English')],
+  ];
+  const primaryB = L('次の日程を知らせてもらう', 'Get the next dates');
+  const primary = tour.state === 'A'
+    ? `<span class="tour-btn tour-btn-primary is-disabled" aria-disabled="true" data-tour-cta>${L('受付は準備中です', 'Requests open soon')}</span>`
+    : `<a class="tour-btn tour-btn-primary" href="#request" data-tour-cta data-tour-cta-b="${esc(primaryB)}">${tour.state === 'C' ? L('予約をリクエストする', 'Request a spot') : primaryB}</a>`;
+  const hero = `<header class="tour-hero">
+    <p class="tour-kicker">TECHNO JAPAN PRESENTS</p>
+    <h1 class="tour-title">${en ? 'Tokyo Party Tour' : 'TOKYO PARTY TOUR<span class="tour-title-ja">東京のパーティを回るツアー</span>'}</h1>
+    <p class="tour-lead">${L('TECHNO JAPAN の案内役と少人数で、東京のテクノとハウスのパーティを2〜3軒回る夜。', 'Spend the night at two or three techno and house parties in Tokyo with a small group and a Techno Japan guide.')}</p>
+    <dl class="tour-facts">
+${facts.map(([k, v]) => `      <div class="tour-fact"><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('\n')}
+    </dl>
+    <div class="tour-cta">${primary}<a class="tour-btn tour-btn-ghost" href="#dates">${L('日程を見る', 'See dates')}</a></div>
+    <p class="tour-cta-note">${L('リクエストは無料です。参加できる時は、支払いのリンクをメールで送ります。支払いが済んだら予約確定です。', "There's no charge to request a spot. If we can offer you one, we'll email you a payment link. Your booking is confirmed once you pay.")}</p>
+  </header>`;
+
+  // 区画2 日程（札は全部書き出し、過ぎた日は tour.js が隠す）
+  const statusLabel = { open: L('受付中', 'Open'), few: L('残りわずか', 'A few spots left'), full: L('満員', 'Full'), cancelled: L('中止', 'Cancelled') };
+  const pendingParties = L('パーティと入場料は開催の4日前までにお知らせします', 'Parties and entry fees shared at least four days before the tour');
+  const morePending = L('ほかは開催の4日前までにお知らせします', 'More shared at least four days before the tour');
+  const venueHref = (p) => (/^\/venues\/[a-z0-9-]+\.html$/.test(p.venuePage) && fs.existsSync(path.join(LP_DIR, p.venuePage)) ? `${prefix}${p.venuePage}` : '');
+  const partyHtml = (p) => {
+    const venue = en ? p.venueEn : p.venueJa;
+    const href = venueHref(p);
+    const venueText = venue ? (href ? `<a href="${href}">${esc(venue)}</a>` : esc(venue)) : '';
+    if (!venueText) return esc(p.name);
+    return en ? `${esc(p.name)} at ${venueText}` : `${esc(p.name)}（${venueText}）`;
+  };
+  const cards = tour.dates.map((d) => {
+    const guides = d.guides.map((key) => guideByKey.get(key)).filter(Boolean).map(guideName);
+    const parties = d.parties.length
+      ? `${d.parties.map(partyHtml).join(en ? '; ' : '、')}${d.partiesPending ? `<br><span class="tour-date-more">${esc(morePending)}</span>` : ''}`
+      : esc(pendingParties);
+    const bookable = d.status === 'open' || d.status === 'few';
+    const rows = [
+      [L('集合', 'Meet'), esc(en ? `${d.meetAreaEn}, ${tourTimeLabel(d.meetTime, 'en')}` : `${d.meetAreaJa}、${tourTimeLabel(d.meetTime, 'ja')}`)],
+      ...(guides.length ? [[L('案内役', 'Guide'), esc(guides.join(en ? ' and ' : '、'))]] : []),
+      [L('パーティ', 'Parties'), parties],
+    ];
+    return `      <li class="tour-date is-${d.status}" data-date="${d.date}">
+        <p class="tour-date-day"><time datetime="${d.date}">${esc(tourDateLabel(d.date, lang))}</time></p>
+        <dl class="tour-date-rows">${rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${v}</dd></div>`).join('')}</dl>
+        <p class="tour-date-status"><span class="tour-dot" aria-hidden="true"></span>${esc(statusLabel[d.status])}</p>${bookable && tour.state === 'C' ? `\n        <a class="tour-date-btn" href="#request" data-tour-date="${d.date}">${L('この日をリクエストする', 'Request this date')}</a>` : ''}
+      </li>`;
+  }).join('\n');
+  // 日程が0件（全部過ぎた時も）の文。受付中なら状態 B の文、準備中なら最初の開催の知らせ。
+  const emptyText = tour.state === 'A'
+    ? `${firstTours ? L(`最初のツアーは${firstTours}からです。`, `The first tours run from ${firstTours}.`) : ''}${L(`日程が出たら Instagram の ${instagram} で知らせます。`, ` Follow ${instagram} on Instagram to hear when dates go up.`)}`.trim()
+    : (firstTours
+      ? L(`最初のツアーは${firstTours}からです。メールアドレスを残してもらえれば、日程が出た時に知らせます。`, `The first tours run from ${firstTours}. Leave your email and we'll tell you when dates go up.`)
+      : L('いま受付中の日程はありません。メールアドレスを残してもらえれば、次の日程が出た時に知らせます。', "No dates are open right now. Leave your email and we'll tell you when the next ones go up."));
+  const datesSection = `<section class="tour-section" aria-labelledby="dates">
+    ${tourHeading('dates', '日程', 'DATES', 'Dates', lang)}
+    <p class="tour-prose">${L('開催は金曜と土曜です。パーティの名前は、主催者の OK が出たものだけここに載せます。開催の4日前までに、回るパーティの名前と、それぞれの入場料をお知らせします。', "Tours run on Fridays and Saturdays. A party is named here only once its organiser has said OK. At least four days before the tour, we'll tell you which parties we're going to and what entry costs at each.")}</p>
+    <ol class="tour-dates" data-tour-dates${tour.dates.length ? '' : ' hidden'}>
+${cards}
+    </ol>
+    <p class="tour-dates-empty" data-tour-empty${tour.dates.length ? ' hidden' : ''}>${emptyText}</p>
+  </section>`;
+
+  // 区画3 一晩の流れ
+  const nightSteps = en
+    ? [`We meet ${tourTimeLabel(tour.meetTime, 'en')} in the ${esc(tour.meetAreaEn)}. You get the exact spot after your booking is confirmed.`, 'Your guide walks you through the plan and the house rules.', 'We go to two or three parties, on foot or by taxi.', 'The tour ends at the last venue. You can stay on or head home from there.']
+    : [`${tourTimeLabel(tour.meetTime, 'ja')}、${esc(tour.meetAreaJa)}に集合。詳しい場所は、予約が確定した後に知らせます。`, '案内役が、その夜の流れと決まりを説明します。', 'パーティを2〜3軒回ります。移動は歩きかタクシーです。', '最後の店で解散。残るのも帰るのも自由です。'];
+  const nightSection = `<section class="tour-section" aria-labelledby="night">
+    ${tourHeading('night', '一晩の流れ', 'THE NIGHT', 'How the night goes', lang)}
+    <ol class="tour-steps">${nightSteps.map((t) => `<li>${t}</li>`).join('')}</ol>
+    <p class="tour-prose">${L('回る店は、その週のパーティで毎回変わります。', "Where we go depends on what's on that week.")}</p>
+  </section>`;
+
+  // 区画4 含む物・含まない物
+  const included = en ? ['A guide for the night', 'Guest list arrangements at each party'] : ['その夜の案内', '各パーティのゲスト枠の手配'];
+  const excluded = en ? ['Club entry', 'Drinks', 'Taxi fares', 'Travel to Tokyo and accommodation'] : ['各店の入場料', '飲み物', 'タクシー代', '東京までの交通と宿'];
+  const includedSection = `<section class="tour-section" aria-labelledby="included">
+    ${tourHeading('included', '参加費に含む物', "WHAT'S INCLUDED", `What ${price} covers`, lang)}
+    <div class="tour-incl">
+      <div class="tour-incl-col"><h3>${L('含む物', 'Included')}</h3><ul>${included.map((t) => `<li>${t}</li>`).join('')}</ul></div>
+      <div class="tour-incl-col is-out"><h3>${L('含まない物', 'Not included')}</h3><ul>${excluded.map((t) => `<li>${t}</li>`).join('')}</ul></div>
+    </div>
+    <p class="tour-prose">${L('参加費は、案内とゲスト枠の手配の代金です。各店の入場料は別です。ゲスト枠での入場は、パーティによって無料のことも割引のこともあります。開催の4日前までに、回るパーティの名前と、それぞれの入場料をお知らせします。入場料がある時は、各店の入口で払ってください。', `The ${price} covers your guide and guest list arrangements. Club entry is separate. Depending on the party, guest list entry may be free or discounted. At least four days before the tour, we'll tell you which parties we're going to and what entry costs at each. If there's a fee, you pay it at the door.`)}</p>
+    <p class="tour-prose">${L('タクシーに乗る時は、同じ車に乗った人で割り勘にして、運転手に直接払います。', 'When we take a taxi, the people in each car split the fare and pay the driver.')}</p>
+  </section>`;
+
+  // 区画5 案内役（紹介文と写真は本人が確かめた物だけ。それまでは準備中。写真の枠は作らない）
+  const guideCards = tour.guides.map((g) => {
+    const bio = g.confirmed ? (en ? g.bioEn : g.bioJa) : '';
+    const photo = g.confirmed && /^images\/[A-Za-z0-9._/-]+\.(?:webp|jpe?g|png)$/.test(g.photo) && fs.existsSync(path.join(LP_DIR, g.photo)) ? g.photo : '';
+    const ig = g.confirmed && /^https:\/\/www\.instagram\.com\/[A-Za-z0-9._]+\/?$/.test(g.instagram) ? g.instagram : '';
+    return `      <li class="tour-guide${photo ? ' has-photo' : ''}">${photo ? `<img src="/${photo}" alt="${esc(guideName(g))}" loading="lazy" decoding="async" width="160" height="200">` : ''}<div>
+        <p class="tour-guide-name">${esc(guideName(g))}</p>
+        <p class="tour-guide-role">${esc(en ? g.roleEn : g.roleJa)}</p>
+        <p class="tour-guide-bio">${bio ? esc(bio) : L('紹介は準備中です。', 'Profile coming soon.')}</p>${ig ? `\n        <p class="tour-guide-link"><a href="${esc(ig)}" target="_blank" rel="noopener">Instagram</a></p>` : ''}
+      </div></li>`;
+  }).join('\n');
+  const guidesSection = `<section class="tour-section" aria-labelledby="guides">
+    ${tourHeading('guides', '案内役', 'GUIDES', 'Your guides', lang)}
+    <p class="tour-prose">${L('その日の案内役は、日程の欄に載せます。', "You'll find your guide's name next to each date.")}</p>
+    <ul class="tour-guides">
+${guideCards}
+    </ul>
+  </section>`;
+
+  // 区画6 参加の条件（「これらの決まり」は薬物とナンパ等の2行の後に置く。並びを変えない）
+  const rules = en
+    ? ["You must be 20 or older to join. If you're visiting Japan, bring your passport. All guests need photo ID. Venues may ask for it at the door.", "If a venue turns you away because you don't have photo ID, we can't give you a refund.", "No illegal drugs. Don't bring them and don't use them on the tour.", 'No hitting on people, harassment, disruptive behaviour, or photos and videos on the dancefloor.', "If you break these rules, your tour ends immediately and you won't get a refund.", "Sending a request doesn't guarantee a spot. We'll let you know by email whether we can take your booking."]
+    : ['20歳以上の方に限ります。海外から来る方はパスポートを持ってきてください。写真付きの身分証は全員に必要です。店の入口で見せることがあります。', '身分証が無くて店に入れなかった時も、返金はできません。', '違法な薬物は一切認めません。持ち込みも使用もお断りします。', 'ナンパ、嫌がらせ、迷惑行為、フロアでの写真と動画の撮影はお断りします。', 'これらの決まりに反した時は、その場で参加を終わりにします。返金はしません。', 'リクエストを送っても、参加が決まるわけではありません。受けられるかどうかは、メールでお知らせします。'];
+  const rulesSection = `<section class="tour-section" aria-labelledby="rules">
+    ${tourHeading('rules', '参加の条件', 'HOUSE RULES', 'Before you book', lang)}
+    <ul class="tour-rules">${rules.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
+  </section>`;
+
+  // 区画7 申し込みの流れ＋フォーム（状態 A はフォームの代わりに準備中の文）
+  const bookSteps = en
+    ? ["Send a request. It's free.", "We'll email you to let you know if we can offer you a spot.", "We send a payment link. Your booking is confirmed once you've paid.", "We'll invite you to a WhatsApp group for your tour date. The meeting spot and the parties are posted there. If you'd rather not use WhatsApp, tell us in your request and we'll send everything by email.", 'On the night, bring your photo ID, plus cash or a card for entry and drinks.']
+    : ['リクエストを送る。無料です。', '参加できるかを、メールで返事します。', '支払いのリンクを送ります。支払いが済んだら予約確定です。', 'その日の WhatsApp グループに招待します。集合場所とパーティはそこで知らせます。WhatsApp を使わない方は、リクエストの時に書いてもらえれば、メールで案内します。', '当日は、写真付きの身分証と、入場料と飲み物のための現金かカードを持ってきてください。'];
+  const pending = `${L('受付は準備中です。', 'Requests open soon.')}${firstTours ? L(`最初のツアーは${firstTours}からです。`, ` The first tours run from ${firstTours}.`) : ''}${L(`日程が出たら Instagram の ${instagram} で知らせます。`, ` Follow ${instagram} on Instagram to hear when dates go up.`)}`;
+  const nextDatesLabel = L('次の日程を知らせてほしい', 'Tell me about the next dates');
+  const field = (key, labelHtml, control, note = '') => `      <div class="tour-field" data-field="${key}">
+        ${labelHtml}
+        ${control}${note ? `\n        <p class="tour-field-note">${note}</p>` : ''}
+        <p class="tour-field-error" hidden></p>
+      </div>`;
+  const entry = (key) => esc(tour.entries[key] || '');
+  const optional = L('（任意）', ' (optional)');
+  const dateOptions = tour.dates.filter((d) => d.status === 'open' || d.status === 'few').map((d) => {
+    const value = `${d.date} (${TOUR_DAYS_EN[d.weekday]})`;
+    return `<label class="tour-choice" data-date="${d.date}"><input type="radio" name="${entry('date')}" value="${esc(value)}" data-date="${d.date}"> <span>${esc(tourDateLabel(d.date, lang))}</span></label>`;
+  }).join('');
+  const form = tour.state === 'A' ? '' : `
+    <form class="tour-form" id="tour-form" novalidate data-action="${esc(tour.formAction)}">
+${field('name', `<label for="tour-name">${L('お名前', 'Name')}</label>`, `<input id="tour-name" type="text" name="${entry('name')}" autocomplete="name" required>`)}
+${field('email', `<label for="tour-email">${L('メールアドレス', 'Email')}</label>`, `<input id="tour-email" type="email" name="${entry('email')}" autocomplete="email" required>`)}
+${field('whatsapp', `<label for="tour-whatsapp">${L('WhatsApp の番号', 'WhatsApp number')}${optional}</label>`, `<input id="tour-whatsapp" type="tel" name="${entry('whatsapp')}" autocomplete="tel">`, L('その日のグループに招待するためだけに使います。', 'Only used to invite you to the group chat for your tour date.'))}
+${field('people', `<label for="tour-people">${L('人数', 'Number of people')}</label>`, `<select id="tour-people" name="${entry('people')}" required><option value="">-</option>${Array.from({ length: tour.maxGuests }, (_, i) => `<option value="${i + 1}">${i + 1}</option>`).join('')}</select>`)}
+${field('date', `<p class="tour-field-label" id="tour-date-label">${L('希望日', 'Preferred date')}</p>`, `<div class="tour-choices" role="radiogroup" aria-labelledby="tour-date-label">${dateOptions}<label class="tour-choice"><input type="radio" name="${entry('date')}" value="next dates" data-next${dateOptions ? '' : ' checked'}> <span>${esc(nextDatesLabel)}</span></label></div>`)}
+${field('instagram', `<label for="tour-instagram">Instagram${optional}</label>`, `<input id="tour-instagram" type="text" name="${entry('instagram')}" autocomplete="off">`)}
+${field('notes', `<label for="tour-notes">${L('ほかに伝えたい事', 'Anything we should know?')}${optional}</label>`, `<textarea id="tour-notes" name="${entry('notes')}" rows="4"></textarea>`)}
+${field('agreement', '', `<label class="tour-choice tour-agree"><input type="checkbox" name="${entry('agreement')}" value="${en ? 'Agreed' : '同意'}" required> <span>${L('20歳以上で、写真付きの身分証を持参し、参加の条件とキャンセルの決まりに同意します。', "I'm 20 or older, I'll bring photo ID, and I agree to the house rules and the cancellation policy.")}</span></label>`)}
+      <input type="hidden" name="${entry('source')}" value="direct" data-tour-source>
+      <input type="hidden" name="${entry('page_lang')}" value="${lang}">
+      <div class="tour-hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <p class="tour-privacy">${L('いただいた情報は、リクエストへの返事とツアーの運営にだけ使います。', 'We use these details only to reply to your request and to run your tour.')}</p>
+      <button class="tour-btn tour-btn-primary" type="submit" id="tour-submit">${L('リクエストを送る', 'Send request')}</button>
+    </form>
+    <p class="tour-form-done" id="tour-form-done" role="status" hidden>${L('リクエストを受け付けました。メールで返事をします。届かない時は迷惑メールのフォルダも見てください。', "Request received. We'll reply by email. If nothing arrives, check your spam folder.")}</p>
+    <p class="tour-form-error" id="tour-form-error" role="alert" hidden>${L('送信できませんでした。入力した内容は残っています。', "That didn't go through. Your answers are still here.")}${tour.formViewUrl ? L(`<a href="${esc(tour.formViewUrl)}" target="_blank" rel="noopener">こちらのフォーム</a>からも送れます。`, ` You can also send them through <a href="${esc(tour.formViewUrl)}" target="_blank" rel="noopener">this form</a>.`) : ''}</p>`;
+  const bookSection = `<section class="tour-section" aria-labelledby="book">
+    ${tourHeading('book', '申し込みの流れ', 'HOW TO BOOK', 'How to book', lang)}
+    <ol class="tour-steps">${bookSteps.map((t) => `<li>${esc(t)}</li>`).join('')}</ol>
+    <div class="tour-request" id="request">${tour.state === 'A' ? `\n    <p class="tour-pending">${pending}</p>` : form}
+    </div>
+  </section>`;
+
+  // 区画8 キャンセル
+  const cancels = en
+    ? ['Cancel at least 72 hours before the meeting time for a full refund.', "If you cancel less than 72 hours before the meeting time, you won't get a refund.", "We need at least three guests to run the tour. If fewer than three people book, we'll let you know by the day before the tour and give you a full refund.", "If we cancel the tour for any other reason, you'll also get a full refund.", "If your tour ends early because you break the house rules, you won't get a refund.", "Late requests: from three days before the tour up to the day before, we take requests if there are spots left. Before you pay, we'll email you the parties we're going to and the entry fees. Once you've paid, there's no refund, unless we cancel the tour.", "When we email you to offer a spot, we'll include the meeting time and your refund deadline, both in Japan time."]
+    : ['集合時刻の72時間前までにキャンセルした場合は、参加費を全額返金します。', '集合時刻まで72時間を切ってからのキャンセルは、返金できません。', '参加者が3人に満たない場合は、開催前日までに中止をお知らせし、参加費を全額返金します。', 'ほかの理由でこちらがツアーを中止した時も、参加費を全額返金します。', '参加条件に違反して途中で参加を終了した場合は、返金できません。', '直前の申込: 開催の3日前から前日までは、空きがあればリクエストを受けます。支払いの前に、回るパーティと入場料をメールでお知らせします。支払いの後は返金できません（こちらがツアーを中止した時は全額返金します）。', '参加できる時に送る返事のメールに、日本時間での集合時刻と返金の期限を書きます。'];
+  const cancelSection = `<section class="tour-section" aria-labelledby="cancellations">
+    ${tourHeading('cancellations', 'キャンセル', 'CANCELLATIONS', 'Cancellations', lang)}
+    <ul class="tour-rules">${cancels.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
+  </section>`;
+
+  // 区画9 よくある質問（14問。質問ごとのページは作らない）
+  const faq = en ? [
+    ['Is club entry included?', `No. The ${price} covers your guide and guest list arrangements. Club entry is separate. If there's an entry fee, you pay it at the door.`],
+    ['What does the guest list get me?', "We let each organiser know ahead of time that our group is coming. Depending on the party, guest list entry may be free or discounted. At least four days before the tour, we'll tell you which parties we're going to and what entry costs at each."],
+    ['Can I cancel?', 'Yes. Up to 72 hours before the meeting time, you get a full refund. After that, there is no refund.'],
+    ['How old do I need to be?', "20 or older. Venues may ask for photo ID at the door, so bring your passport if you're visiting Japan. Without ID, a venue can refuse entry."],
+    ['What should I wear?', 'Nothing formal. Wear shoes you can walk in, since we move between venues. Travel light.'],
+    ['Can I come alone?', "Yes. You're with the group and your guide all night."],
+    ['What language is the tour in?', 'Mainly English. People living in Japan are welcome too.'],
+    ['Where do we meet?', `In the ${tour.meetAreaEn}, ${tourTimeLabel(tour.meetTime, 'en')}. We send the exact spot by email and in your WhatsApp group once your booking is confirmed.`],
+    ['How do I pay?', `If we can offer you a spot, we email you a payment link. The price is ${price} per person, and your booking is confirmed once you pay. There is nothing to pay when you send a request.`],
+    ['Who pays for taxis?', "Taxis aren't part of the price. When we take one, the people in each car split the fare."],
+    ['Which parties do we go to?', "It changes every week. A party is listed on the date once its organiser has said OK. At least four days before the tour, we'll tell you which parties we're going to and what entry costs at each."],
+    ['When does the tour end?', 'At the last venue. The time depends on the night. You can stay on or head home from there.'],
+    ['What if not enough people book?', "We need at least three guests to run the tour. If fewer than three people book, we'll let you know by the day before the tour and give you a full refund."],
+    ['Can I book for a group?', `Yes, as long as there are enough spots left. We take up to ${tour.maxGuests} people per night. Just tell us how many of you are coming when you request a spot.`],
+  ] : [
+    ['入場料は参加費に入っていますか？', '入っていません。参加費は案内とゲスト枠の手配の代金です。入場料がある時は、各店の入口で払ってください。'],
+    ['ゲスト枠だと何が違いますか？', '各パーティの主催者に、私たちのグループが行くことを前もって伝えてあります。ゲスト枠での入場は、パーティによって無料のことも割引のこともあります。開催の4日前までに、回るパーティの名前と、それぞれの入場料をお知らせします。'],
+    ['キャンセルはできますか？', 'できます。集合の72時間前までなら全額を返金します。それより後は返金しません。'],
+    ['年齢の決まりはありますか？', '20歳以上です。店の入口で写真付きの身分証を見せることがあります。海外から来る方はパスポートを持ってきてください。身分証がないと、入れないことがあります。'],
+    ['服装は？', 'かしこまった服は要りません。店の間を歩くので、歩きやすい靴で。荷物は少なめにしてください。'],
+    ['1人でも参加できますか？', 'できます。夜の間は、グループと案内役が一緒です。'],
+    ['案内は何語ですか？', '英語が基本です。日本から参加する方も歓迎します。'],
+    ['どこに集合しますか？', `${tour.meetAreaJa}に${tourTimeLabel(tour.meetTime, 'ja')}です。詳しい場所は、予約が確定した後にメールと WhatsApp のグループで知らせます。`],
+    ['支払いはどうしますか？', `参加できる時は、支払いのリンクをメールで送ります。参加費は1人 ${price} で、支払いが済んだら予約確定です。リクエストを送る時点では、お金はかかりません。`],
+    ['タクシー代は？', '参加費には入っていません。タクシーに乗る時は、同じ車に乗った人で割り勘にします。'],
+    ['どのパーティに行きますか？', '毎週変わります。主催者の OK が出たパーティは、日程の欄に載せます。開催の4日前までに、回るパーティの名前と、それぞれの入場料をお知らせします。'],
+    ['何時に終わりますか？', '最後の店で解散です。時間はその夜によって変わります。そのまま残っても、帰っても大丈夫です。'],
+    ['人数が集まらなかったら？', '3人から開催します。参加者が3人に満たない場合は、開催前日までに中止をお知らせし、参加費を全額返金します。'],
+    ['何人かでまとめて申し込めますか？', `できます。1晩${tour.maxGuests}人までなので、その日の空きの範囲でお受けします。人数はリクエストに書いてください。`],
+  ];
+  const faqSection = `<section class="tour-section" aria-labelledby="faq">
+    ${tourHeading('faq', 'よくある質問', 'FAQ', 'FAQ', lang)}
+    <div class="tour-faq">
+${faq.map(([q, a]) => `      <div class="tour-faq-item"><h3>${esc(q)}</h3><p>${esc(a)}</p></div>`).join('\n')}
+    </div>
+  </section>`;
+
+  // 区画10 運営の明記（フッターの手前）
+  const operator = `<p class="tour-operator" id="operator">${L('TOKYO PARTY TOUR は TECHNO JAPAN が運営しています。交通と宿の手配はしていません。パーティの名前は、主催者の OK が出たものだけ載せています。', "Tokyo Party Tour is run by Techno Japan. We don't arrange transport or accommodation. A party is named on this page only with its organiser's OK.")} <a href="${prefix}/about.html#team">${L('私たちについて', 'About Techno Japan')}</a></p>`;
+
+  const body = `<article class="tour-page" data-tour-state="${tour.state}">
+  ${hero}
+  ${datesSection}
+  ${nightSection}
+  ${includedSection}
+  ${guidesSection}
+  ${rulesSection}
+  ${bookSection}
+  ${cancelSection}
+  ${faqSection}
+  ${operator}
+</article>`;
+
+  // 構造化データ: ツアーそのものと値段だけ。受付中で日程がある時（状態 C）だけ availability。口コミ・日付ごとの Event は作らない。
+  const offer = {
+    '@type': 'Offer', price: String(tour.price), priceCurrency: 'USD', url: canonical,
+    description: L('1人あたり。参加費は、案内とゲスト枠の手配の代金です。', 'Per person. Covers the guide and guest list arrangements.'),
+    ...(tour.state === 'C' ? { availability: 'https://schema.org/InStock' } : {}),
+  };
+  const trip = {
+    '@context': 'https://schema.org',
+    '@type': 'TouristTrip',
+    '@id': `${canonical}#tour`,
+    name: L('TOKYO PARTY TOUR', 'Tokyo Party Tour'),
+    description: L('TECHNO JAPAN の案内役と、東京のテクノとハウスのパーティを回る夜。1人 US$80、入場料は別。'.replace('US$80', price), `A night at Tokyo's techno and house parties with a guide from Techno Japan. Fridays and Saturdays, groups of ${tour.minGuests} to ${tour.maxGuests}. Club entry, drinks and taxi fares are not included.`),
+    url: canonical,
+    inLanguage: lang,
+    provider: { '@id': ORG_ID },
+    offers: offer,
+  };
+  const breadcrumb = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'TECHNO JAPAN', item: `${BASE}${en ? '/en/index.html' : '/'}` },
+      { '@type': 'ListItem', position: 2, name: L('TOKYO PARTY TOUR', 'Tokyo Party Tour'), item: canonical },
+    ],
+  };
+  // title / description / og（運営が決めた文。check_tour_page.mjs が1字ずつ比べる）
+  const title = L('TOKYO PARTY TOUR｜東京のクラブを案内役と回る夜 | TECHNO JAPAN', 'Tokyo Party Tour: club nights with a local guide | TECHNO JAPAN');
+  const desc = L(`TECHNO JAPAN の案内役と、東京のテクノとハウスのパーティを回るツアー。金曜と土曜、${tour.minGuests}〜${tour.maxGuests}人、1人 ${price}。各店の入場料は別です。`, `Go out in Tokyo with the Techno Japan team. Techno and house parties on Fridays and Saturdays, groups of ${tour.minGuests} to ${tour.maxGuests}, ${price} per person. Club entry not included.`);
+  const ogTitle = L('TOKYO PARTY TOUR | TECHNO JAPAN', 'Tokyo Party Tour | TECHNO JAPAN');
+  const ogDesc = L(`TECHNO JAPAN の案内役と、東京のテクノとハウスのパーティを回る夜。1人 ${price}、入場料は別。`, `A night at Tokyo's techno and house parties with a guide from Techno Japan. ${price} per person, club entry not included.`);
+  const swRegister = `
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('/sw.js').catch(err => console.warn('SW registration failed:', err));
+    });
+  }
+</script>`;
+  return {
+    file: path.join(LP_DIR, ...(en ? ['en'] : []), 'tour.html'),
+    html: page({
+      title, desc, canonical, image: DEFAULT_OG, ogType: 'website', jsonLd: [trip, breadcrumb], body, lang, altHref, currentKey: 'tour',
+      extraStyles: `<link rel="stylesheet" href="/tour.css?v=${TOUR_CSS_VERSION}">`,
+      extraScripts: `\n<script src="/tour.js?v=${TOUR_JS_VERSION}" defer></script>${swRegister}`,
+      ogTitle, ogDesc, gaInHead: true, csp: TOUR_CSP,
+      // 英語の説明は運営が決めた文のまま（156 字）。155 で切ると「Club entry not include…」と大事な所が欠ける
+      descMax: 160,
+    }),
+  };
+}
+
+/* トップの「日本で遊ぶ」の枠（index.html の #top2-tour）。ツアーの切替で出し入れし、日程の日付を
+   data-tour-dates に書く（一番早い日は top-phase2.js が日本時間の今日で選ぶ。ビルドの時刻で決めない）。 */
+/* トップのツアーの枠の値段と「最初のツアーは…から」の行。tour.json の price_usd・first_tours_ja / first_tours_en から作る
+   （2026-12 段D の検収: 手書きの index.html に日付を書いていたので、tour.json の first_tours を空にしても残っていた）。
+   最初の開催が済んだら tour.json の first_tours_ja と first_tours_en を "" にして作り直すと、ツアーのページとこの枠から一緒に消える。 */
+function topTourFactsHtml(lang, tour) {
+  const en = lang === 'en';
+  const first = en ? tour.firstToursEn : tour.firstToursJa;
+  const price = en ? `US$${tour.price} per person. Club entry not included.` : `1人 US$${tour.price}（各店の入場料は別）`;
+  const firstLine = first ? (en ? `<br>First tours from ${esc(first)}` : `<br>最初のツアーは${esc(first)}から`) : '';
+  return `<span class="top2-tour-facts">${price}${firstLine}</span>`;
+}
+
+function fillTopTour(html, tour) {
+  const sectionRe = /<section class="top2-wrap top2-section" id="top2-tour"( hidden)?>/;
+  if (!sectionRe.test(html)) throw new Error('index.html: ツアーの枠（#top2-tour）が見つからない');
+  let s = html.replace(sectionRe, `<section class="top2-wrap top2-section" id="top2-tour"${SHOW_TOUR_NAV ? '' : ' hidden'}>`);
+  const dates = tour.dates.filter((d) => d.status === 'open' || d.status === 'few').map((d) => d.date).join(' ');
+  const cardRe = /data-tour-dates="[^"]*"/;
+  if (!cardRe.test(s)) throw new Error('index.html: ツアーの枠の data-tour-dates が見つからない');
+  s = s.replace(cardRe, `data-tour-dates="${dates}"`);
+  const factsRe = /<span class="top2-tour-facts">[^<]*(?:<br>[^<]*)?<\/span>/;
+  if ((s.match(new RegExp(factsRe.source, 'g')) || []).length !== 1) throw new Error('index.html: ツアーの枠の top2-tour-facts が1件ではない');
+  s = s.replace(factsRe, () => topTourFactsHtml('ja', tour));
+  return s;
 }
 
 /* ---------- 記事ページ ---------- */
@@ -1612,9 +2132,9 @@ function articlePreferredSourceHtml(lang = 'ja') {
 }
 
 /* 詳細ページ（記事・フェス・アーティスト・会場・書き手）の区画の見出し（2026-12 読みやすさ改修 ユニット3）。
-   日本語ページは「日本語を大きく、英字を小さく添える」（決定事項 §1。上のメニューの「ニュース NEWS」と同じ考え）。
+   日本語ページは「日本語を大きく、英字を小さく添える」（運営の決定。上のメニューの「ニュース NEWS」と同じ考え）。
    英語ページは前からの英語の文字のまま（en は今の文字。ここを変えると英語ページの見た目が変わる）。
-   日本語の言葉は仮（設計/実装計画.md ユニット3 手順 5-2）。差し替えはこの表1か所。
+   日本語の言葉は仮（運営の確認待ち）。差し替えはこの表1か所。
    日英の出し分けは台本の lang で行う（enHubFromJa の置換には頼らない）。 */
 const SECTION_HEADINGS = {
   overview:      { ja: '概要',             small: 'OVERVIEW',        en: 'Overview' },
@@ -1631,7 +2151,8 @@ const SECTION_HEADINGS = {
   homeVenue:     { ja: '拠点の会場',       small: 'HOME VENUE',      en: 'HOME VENUE' },
   relatedArtists:{ ja: '関連アーティスト', small: 'RELATED',         en: 'Related artists' },
   nearby:        { ja: '近くの会場',       small: 'NEARBY',          en: 'Nearby' },
-  upcomingAt:    { ja: 'これからの予定',   small: 'UPCOMING',        en: 'Upcoming' },
+  upcomingAt:    { ja: 'この会場の予定',   small: 'UPCOMING',        en: 'Upcoming' },   // SEO A6: 予定が1件以上の会場だけ
+  pastAt:        { ja: 'これまでの開催',   small: 'PAST',            en: 'Past events' },// SEO A6: 予定が0件の会場
   residents:     { ja: 'レジデント',       small: 'RESIDENTS',       en: 'RESIDENTS' },
   faq:           { ja: 'よくある質問',     small: 'FAQ',             en: 'FAQ' },
   crumbArtists:  { ja: 'アーティスト',     small: 'ARTISTS',         en: 'Artists' },
@@ -1742,7 +2263,7 @@ function writerPage(author, lang, authorIndex) {
     <div class="article-footer"><a class="article-back" href="${prefix}/writers.html" style="margin:0"><span class="arrow"></span> WRITERS</a></div>
   </div>
 </article>`;
-  return { file: path.join(LP_DIR, ...(lang === 'en' ? ['en', 'writers'] : ['writers']), `${author.id}.html`), html: page({ title, desc, canonical, image, ogType: 'profile', jsonLd: [jsonLd, breadcrumbLd('WRITERS', '/writers.html', name, canonical)], body, lang, altHref, currentKey: 'about', backgroundLayer: true }) };
+  return { file: path.join(LP_DIR, ...(lang === 'en' ? ['en', 'writers'] : ['writers']), `${author.id}.html`), html: page({ title, desc, canonical, image, ogType: 'profile', jsonLd: [jsonLd, breadcrumbLd('/writers.html', name, canonical, lang)], body, lang, altHref, currentKey: 'about', backgroundLayer: true }) };
 }
 
 function isPublishedFestival(festival) {
@@ -1909,7 +2430,7 @@ ${optionalRows ? `    ${optionalRows}\n` : ''}  </dl>
 /* 読む時間（分）。2026-12 読みやすさ改修 ユニット3。
    記事のデータに readTime（CMS が本文から数えて入れる値。編集部が手で直す事もある）があれば、それを使う。
    英語ページで英語の本文（body_en）がある時は、英語の語数から数える（データの値は日本語の本文から数えた物のため）。
-   どちらも無い時だけ本文から数える。速さは仮の値（設計/実装計画.md ユニット3 手順2）。差し替えはこの2つの定数。 */
+   どちらも無い時だけ本文から数える。速さは仮の値（運営の確認待ち）。差し替えはこの2つの定数。 */
 const READ_SPEED_JA_CHARS_PER_MIN = 500;
 const READ_SPEED_EN_WORDS_PER_MIN = 230;
 function articleReadMinutes(a, lang, body) {
@@ -2005,7 +2526,8 @@ function articlePage(a, resolveEntities, lang = 'ja', festivals = [], editionsBy
   const articleImages = articleImageVariants(a.image, a.imagePosition);
   const isOrganizationAuthor = authorView.isOrganization;
   const articleOverview = articleOverviewHtml(relatedFestival, relatedEdition, lineupsByEdition, artists, allArtists, lang);
-  const articleModified = a.updatedAt || a.date;
+  const articlePublished = a.publishedAt || (a.date ? isoDateTime(a.date) : '');
+  const articleModified = a.updatedAt && String(a.updatedAt) > String(a.date || '') ? isoDateTime(a.updatedAt) : articlePublished;
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -2026,10 +2548,12 @@ function articlePage(a, resolveEntities, lang = 'ja', festivals = [], editionsBy
     ...(about.length ? { about } : {}),
     ...(linkedVenues.length ? { mentions: linkedVenues.map((venue) => { const url = `${BASE}${L.prefix}/venues/${encodeURIComponent(venue.id)}.html`; return { '@type': 'Place', name: venue.name, url, sameAs: url }; }) } : {}),
     inLanguage: lang,
-    ...(a.date ? { datePublished: isoDateTime(a.date) } : {}),
-    ...(articleModified ? { dateModified: isoDateTime(articleModified) } : {}),
+    ...(articlePublished ? { datePublished: articlePublished } : {}),
+    ...(articleModified ? { dateModified: articleModified } : {}),
+    /* 署名の無い記事の著者は組織。@id で #org（NewsMediaOrganization）につなぐ（SEO A4・2026-12）。
+       編集長個人を著者にはしない（書いていない人を著者にすると事実と違う）。 */
     author: isOrganizationAuthor
-      ? { '@type': 'Organization', name: 'TECHNO JAPAN', url: `${BASE}/` }
+      ? { '@type': 'Organization', '@id': ORG_ID, name: 'TECHNO JAPAN', url: `${BASE}/` }
       : author
         ? { '@type': 'Person', name: rawAuthorName, url: `${BASE}${authorHref(author, lang)}`, ...(author.instagram || author.twitter || author.website ? { sameAs: [author.instagram, author.twitter, author.website].filter(Boolean) } : {}) }
         : { '@type': 'Person', name: rawAuthorName },
@@ -2200,7 +2724,7 @@ function articlePage(a, resolveEntities, lang = 'ja', festivals = [], editionsBy
       <aside class="article-sidebar">
         <dl class="article-specs">
           <div><dt>WORDS BY</dt><dd>${authorHtml}</dd></div>
-          <div><dt>PUBLISHED</dt><dd>${esc(fmtDate(a.date) || '—')}${updatedHtml}</dd></div>
+          <div><dt>PUBLISHED</dt><dd>${a.date ? `<time datetime="${esc(a.publishedAt || a.date)}">${esc(fmtDate(a.date))}${a.publishedTime ? ` ${esc(a.publishedTime)} JST` : ''}</time>` : '—'}${updatedHtml}</dd></div>
           <div><dt>READING TIME</dt><dd>${esc(readMinutes)} MIN</dd></div>
         </dl>
 ${festivalAside ? `        ${festivalAside}\n` : ''}${articleOverview ? `        ${articleOverview}\n` : ''}        <a class="article-sidebar-back mono" href="${hubHref}" data-article-hub-back="${hubHref}">${lang === 'en' ? 'All stories' : 'ALL STORIES'} →</a>
@@ -2217,7 +2741,7 @@ ${festivalAside ? `        ${festivalAside}\n` : ''}${articleOverview ? `       
   </div>
 </article>`;
 
-  return { file: path.join(LP_DIR, ...(lang === 'en' ? ['en', 'articles'] : ['articles']), `${a.id}.html`), html: page({ title, desc, canonical, image, jsonLd: [jsonLd, ORG_JSONLD, breadcrumbLd('NEWS', '/news.html', L.title, canonical), ...eventJsonLd], body, lang, altHref, currentKey: 'news', backgroundLayer: true, extraScripts: `\n<link rel="stylesheet" href="/article-fx.css?v=${ARTICLE_FX_CSS_VERSION}">\n<script src="/article-fx.js?v=${ARTICLE_FX_JS_VERSION}" defer></script>` }) };
+  return { file: path.join(LP_DIR, ...(lang === 'en' ? ['en', 'articles'] : ['articles']), `${a.id}.html`), html: page({ title, desc, canonical, image, jsonLd: [jsonLd, ORG_JSONLD, breadcrumbLd('/news.html', L.title, canonical, lang), ...eventJsonLd], body, lang, altHref, currentKey: 'news', backgroundLayer: true, extraScripts: `\n<link rel="stylesheet" href="/article-fx.css?v=${ARTICLE_FX_CSS_VERSION}">\n<script src="/article-fx.js?v=${ARTICLE_FX_JS_VERSION}" defer></script>` }) };
 }
 
 /* ---------- フェスティバルページ ---------- */
@@ -2669,6 +3193,11 @@ function festivalFaqDetailsHtml(items, lang, artistHeading = false) {
       </details>`).join('')}</div>
     </section>`;
 }
+
+/* 自動で作る FAQ（会場・アーティスト・フェスの詳細ページ）を止められる切替（SEO A12・2026-12）。
+   値は今のまま true（出力は変わらない）。外すかは運営の判断待ち（SEO B1）。false にして作り直すと、
+   その種類のページから見える FAQ と FAQPage が同時に消える（check_jsonld.mjs の「見える数と一致」はそのまま通る）。 */
+const AUTO_FAQ = { venue: true, artist: true, festival: true };
 
 function faqJsonLd(items) {
   return items.length ? {
@@ -3249,7 +3778,7 @@ function festivalPage(f, festivalEditions, lineupsByEdition, artistsById, allArt
       : `${metaLead}${bodyDesc || metaFallback}`);
   const metaDesc = truncate(metaDescSource, hasLineup ? 120 : 160);
   const summary = festivalSummary(f, currentEdition, name, lang);
-  const faqItems = festivalFaqItems(editions, lineupsByEdition, artistsById, allArtistsById, seoName, lang, lineupEdition);
+  const faqItems = AUTO_FAQ.festival ? festivalFaqItems(editions, lineupsByEdition, artistsById, allArtistsById, seoName, lang, lineupEdition) : [];
   const performers = dedupePerformers(
     editions.flatMap((ed) => lineupsByEdition.get(ed.EDITION_ID) || [])
     .flatMap((row) => lineupPerformerLd(row, artistsById, allArtistsById, lang)).filter(Boolean));
@@ -3371,7 +3900,7 @@ function festivalPage(f, festivalEditions, lineupsByEdition, artistsById, allArt
   const programScripts = programLayoutForPage
     ? `${needsRouteTiles ? `\n<script src="/map-tiles.js?v=${MAP_TILES_JS_VERSION}" defer></script>` : ''}\n<script src="/festival-programs.js?v=${FESTIVAL_PROGRAMS_JS_VERSION}"></script>`
     : '';
-  return { file: path.join(LP_DIR, ...(lang === 'en' ? ['en', 'festivals'] : ['festivals']), `${f.id}.html`), html: page({ title, desc: metaDesc, canonical, image, ogType: 'website', jsonLd: [jsonLd, breadcrumbLd('FESTIVALS', '/festivals.html', name, canonical), ...(faqLd ? [faqLd] : [])], body, lang, altHref, currentKey: 'festivals', extraStyles: programLayoutForPage ? `<link rel="stylesheet" href="/festival-programs.css?v=${FESTIVAL_PROGRAMS_CSS_VERSION}">` : '', extraScripts: LANG_TOGGLE_SCRIPT + `\n<script src="/magazine.js?v=${MAGAZINE_JS_VERSION}"></script>\n<script src="/favorites.js?v=${FAVORITES_JS_VERSION}"></script>${programScripts}`, backgroundLayer: true }) };
+  return { file: path.join(LP_DIR, ...(lang === 'en' ? ['en', 'festivals'] : ['festivals']), `${f.id}.html`), html: page({ title, desc: metaDesc, canonical, image, ogType: 'website', jsonLd: [jsonLd, breadcrumbLd('/festivals.html', name, canonical, lang), ...(faqLd ? [faqLd] : [])], body, lang, altHref, currentKey: 'festivals', extraStyles: programLayoutForPage ? `<link rel="stylesheet" href="/festival-programs.css?v=${FESTIVAL_PROGRAMS_CSS_VERSION}">` : '', extraScripts: LANG_TOGGLE_SCRIPT + `\n<script src="/magazine.js?v=${MAGAZINE_JS_VERSION}"></script>\n<script src="/favorites.js?v=${FAVORITES_JS_VERSION}"></script>${programScripts}`, backgroundLayer: true }) };
 }
 
 /* ---------- アーティストページ ---------- */
@@ -3604,7 +4133,7 @@ function artistPage(a, artistsById, lang = 'ja', artistAppearances = new Map(), 
       }).join('')}</div>
     </section>`
     : '';
-  const faqItems = stripTags(a.bio || a.bio_en) && !(!stripTags(a.bio) && !stripTags(a.bio_en))
+  const faqItems = AUTO_FAQ.artist && stripTags(a.bio || a.bio_en) && !(!stripTags(a.bio) && !stripTags(a.bio_en))
     ? artistFaqItems(name, a, nearest, pastByFestival, lang) : [];
   const faqHtml = faqItems.length ? festivalFaqDetailsHtml(faqItems, lang, true) : '';
   const faqLd = faqJsonLd(faqItems);
@@ -3659,7 +4188,7 @@ function artistPage(a, artistsById, lang = 'ja', artistAppearances = new Map(), 
 </article>`;
 
   const thin = !stripTags(a.bio) && !stripTags(a.bio_en);
-  return { file: path.join(LP_DIR, ...(lang === 'en' ? ['en', 'artists'] : ['artists']), `${a.id}.html`), html: page({ title, desc, canonical, image, ogType: 'profile', jsonLd: [jsonLd, breadcrumbLd('ARTISTS', '/artists.html', name, canonical), ...(faqLd ? [faqLd] : [])], body, lang, altHref, currentKey: 'artists', robots: thin ? 'noindex,follow' : 'max-image-preview:large', extraScripts: LANG_TOGGLE_SCRIPT, backgroundLayer: true }) };
+  return { file: path.join(LP_DIR, ...(lang === 'en' ? ['en', 'artists'] : ['artists']), `${a.id}.html`), html: page({ title, desc, canonical, image, ogType: 'profile', jsonLd: [jsonLd, breadcrumbLd('/artists.html', name, canonical, lang), ...(faqLd ? [faqLd] : [])], body, lang, altHref, currentKey: 'artists', robots: thin ? 'noindex,follow' : 'max-image-preview:large', extraScripts: LANG_TOGGLE_SCRIPT, backgroundLayer: true }) };
 }
 
 /* Instagram の URL から表示用の @ハンドルを取り出す。
@@ -4036,12 +4565,20 @@ function venuePage(v, lang = 'ja', allFestivals = [], editionsByFestival = new M
         <p>${lang === 'en' ? 'Check the official source for the latest information.' : '最新の情報は公式サイトでご確認ください。'}</p>
       </div>` : '';
 
-  const venueNameForMatch = String(v.name || '').trim().toLocaleLowerCase();
+  const venueNameForMatch = String(v.name || '').trim().toLocaleLowerCase();   // 開催回の場所の照合（下）に使う。記事の照合は venueStoryNameList
+  // SEO A7: 記事（Stories）の自動判定に使う名前。普通の英単語と同じ名前の会場は空（自動判定しない。venueIds の記事だけ出す）。
+  // 会場の紹介文が大文字小文字だけ違う書き方（bar bonobo など）をしていれば、その書き方も足す（venueStoryNames）
+  const venueStoryNameList = venueStoryNames(v);
+  const venueNameForLocation = new RegExp('(?<![a-z0-9])' + venueNameForMatch.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?![a-z0-9])');
   const venueFestivals = (allFestivals || []).filter(isPublishedFestival).map((festival) => {
     const editions = editionsByFestival.get(String(festival.id)) || [];
     const matching = editions.filter((edition) => {
-      const textMatch = [edition.LOCATION, edition.LOCATION_JA, edition.ADDRESS]
-        .some((value) => venueNameForMatch && String(value || '').toLocaleLowerCase().includes(venueNameForMatch));
+      /* 開催回の場所に会場名が「単語として」入っている時だけ（2026-12）。前は文字の一部でも当たり、
+         Enter が Conference Center・Cycle Sports Center に、Mago が Tsumagoi に、VENT が Event Plaza・Adventures に当たって、
+         その会場で開かれないフェスを「この会場の予定」と構造化データの event に出していた。前後が英数字でなければ一致
+         （代官山UNIT・渋谷WWW のように日本語に続く名前は今までどおり当たる）。 */
+      const textMatch = venueNameForMatch && [edition.LOCATION, edition.LOCATION_JA, edition.ADDRESS]
+        .some((value) => venueNameForLocation.test(String(value || '').toLocaleLowerCase()));
       const near = v.lat && v.lng && edition.LAT && edition.LNG
         && venueDistance(v, { lat: edition.LAT, lng: edition.LNG }) <= 0.15;
       return textMatch || near;
@@ -4056,14 +4593,16 @@ function venuePage(v, lang = 'ja', allFestivals = [], editionsByFestival = new M
   const eventRefs = venueFestivals.filter((x) => x.upcoming).slice(0, 6)
     .map(({ festival, latest }) => editionEventLd({ festival, edition: latest, editions: editionsByFestival.get(String(festival.id)) || [], lang }))
     .filter(Boolean);
-  const faqItems = venueFaqItems(v, name, venueFestivals, lang);
+  const faqItems = AUTO_FAQ.venue ? venueFaqItems(v, name, venueFestivals, lang) : [];
   const faqLd = faqJsonLd(faqItems);
   if (modified) jsonLd.dateModified = modified;
   if (eventRefs.length) jsonLd.event = eventRefs;
   const venueArticles = prioritizeEntityArticles(articles, v.id, 'venueIds', (article) => {
     if (!article || !venueNameForMatch) return false;
+    if (!venueStoryNameList.length) return false;   // SEO A7: 普通の英単語と同じ名前の会場は自動判定しない
+    // SEO A7: 大文字小文字を区別した「単語としての一致」（前は文字の一部の一致で、関係ない記事が出ていた）
     return [article.title, article.title_en, article.body, article.body_en]
-      .some((value) => stripTags(value || '').toLocaleLowerCase().includes(venueNameForMatch));
+      .some((value) => venueStoryNameList.some((storyName) => venueNameMatches(value, storyName)));
   }, 3, { includeNews: true });
   const gallery = venueGallerySources(v.gallery || v.GALLERY);
   const galleryPositions = venueGalleryPositions(v.galleryPosition || v.GALLERY_POSITION);
@@ -4136,8 +4675,13 @@ function venuePage(v, lang = 'ja', allFestivals = [], editionsByFestival = new M
       </a>`;
   }).join('');
   const upcomingCount = venueFestivals.filter((item) => item.upcoming).length;
+  /* SEO A6（2026-12）: 予定が0件の会場で「Upcoming at …」と出していた（中身は過去の回）。
+     予定が1件以上なら「この会場の予定 UPCOMING」／Upcoming at 名前、0件なら「これまでの開催 PAST」／Past events at 名前。
+     0件の時は Upcoming のボタンを出さない。予定の判定（upcoming）は前からの物で、構造化データの event・FAQ も今のまま。 */
   const eventsHtml = venueFestivals.length ? `<section class="venue-events" data-venue-events data-venue-event-default="${upcomingCount ? 'upcoming' : 'past'}">
-      <div class="festival-section-heading"><h2 class="disp">${sectionHeadingHtml('upcomingAt', lang, { en: `Upcoming at ${name}`, small: `UPCOMING AT ${name}` })}</h2><div class="venue-event-tabs"><button class="chip${upcomingCount ? ' is-active' : ''}" type="button" data-venue-event-toggle="upcoming" aria-pressed="${upcomingCount ? 'true' : 'false'}">Upcoming</button><button class="chip${upcomingCount ? '' : ' is-active'}" type="button" data-venue-event-toggle="past" aria-pressed="${upcomingCount ? 'false' : 'true'}">Past</button></div></div>
+      <div class="festival-section-heading"><h2 class="disp">${upcomingCount
+        ? sectionHeadingHtml('upcomingAt', lang, { en: `Upcoming at ${name}` })
+        : sectionHeadingHtml('pastAt', lang, { en: `Past events at ${name}` })}</h2><div class="venue-event-tabs">${upcomingCount ? `<button class="chip is-active" type="button" data-venue-event-toggle="upcoming" aria-pressed="true">Upcoming</button>` : ''}<button class="chip${upcomingCount ? '' : ' is-active'}" type="button" data-venue-event-toggle="past" aria-pressed="${upcomingCount ? 'false' : 'true'}">Past</button></div></div>
       <div class="venue-event-columns row mono"><span>Date</span><span>Event</span><span class="hide">Lineup</span><span>Status</span></div>
       ${venueEventRows}
     </section>` : '';
@@ -4208,7 +4752,7 @@ function venuePage(v, lang = 'ja', allFestivals = [], editionsByFestival = new M
   </div>
 </article>`;
 
-  const html = page({ title, desc, canonical, image, ogType: 'website', jsonLd: [jsonLd, breadcrumbLd('VENUES', '/venues.html', name, canonical), ...(faqLd ? [faqLd] : [])], body, lang, altHref, currentKey: 'venues', extraScripts: LANG_TOGGLE_SCRIPT + (slides.length >= 2 ? VENUE_GALLERY_SCRIPT : '') + (eventsHtml ? VENUE_EVENTS_SCRIPT : ''), backgroundLayer: true })
+  const html = page({ title, desc, canonical, image, ogType: 'website', jsonLd: [jsonLd, breadcrumbLd('/venues.html', name, canonical, lang), ...(faqLd ? [faqLd] : [])], body, lang, altHref, currentKey: 'venues', extraScripts: LANG_TOGGLE_SCRIPT + (slides.length >= 2 ? VENUE_GALLERY_SCRIPT : '') + (eventsHtml ? VENUE_EVENTS_SCRIPT : ''), backgroundLayer: true })
     .replace(/[ \t]+$/gm, '');
   return { file: path.join(LP_DIR, ...(lang === 'en' ? ['en', 'venues'] : ['venues']), `${v.id}.html`), html };
 }
@@ -4277,7 +4821,7 @@ function todayInJapan() {
    置換のほうが確実で、JA を直せば EN が自動追随する（二重管理が起きない）。 */
 
 // EN 版が実在するページ。ここに無いものは JA を指したままにする（404 を作らない）。
-const EN_PAGES = new Set(['index.html', 'about.html', 'submit.html', 'writers.html', 'festivals.html', 'artists.html', 'venues.html', 'news.html', 'favorites.html']);
+const EN_PAGES = new Set(['index.html', 'about.html', 'submit.html', 'writers.html', 'festivals.html', 'artists.html', 'venues.html', 'news.html', 'favorites.html', 'tour.html']);
 
 // EN ハブの meta description（JA は日英併記なので英語のみに差し替える）
 const EN_HUB_DESC = {
@@ -4289,7 +4833,8 @@ const EN_HUB_DESC = {
   'venues.html': "Clubs, warehouses and music bars across Japan. The venues that define the country's underground electronic music scene.",
   'news.html': "Stories, interviews and reports from Japan's underground techno and house scene.",
   'index.html': "Techno and house festivals, raves, clubs and artists in Japan, in English and Japanese. Previews, line-up news and reports from the floor.",
-  'about.html': "About TECHNO JAPAN, a selective media for Japan's underground dance music scene. AUTHENTIC / SELECTIVE / BORDERLESS / INDEPENDENT.",
+  // 2026-12 ユニット5（SEO A1・A3）: 運営と広告・協賛の扱いを載せたので、説明にも足した（155字以内）。
+  'about.html': "About TECHNO JAPAN, a selective media for Japan's underground dance music scene: our principles, who runs it, and how we label advertising.",
   'favorites.html': "Your saved festivals, artists, and venues from Japan's underground scene.",
 };
 
@@ -4334,7 +4879,6 @@ const EN_PAGE_TEXT = {
     ['">記事をすべて見る</a>', '">All stories</a>'],
     ['<h2>日本で遊ぶ <span class="top2-en">VISITING JAPAN</span></h2>', '<h2>Visiting Japan</h2>'],
     ['TECHNO JAPAN の案内役と少人数で、東京のテクノとハウスのパーティを2〜3軒回る夜。', 'Spend the night at two or three techno and house parties in Tokyo with a small group and a Techno Japan guide.'],
-    ['1人 US$80（各店の入場料は別）<br>最初のツアーは2027年1月後半から', 'US$80 per person. Club entry not included.<br>First tours from late January 2027'],
     ['>ツアーを見る<', '>See the tour<'],
     ['>街から探す<', '>Explore by city<'],
   ],
@@ -4351,6 +4895,15 @@ const EN_PAGE_TEXT = {
   ],
   'venues.html': [
     ['<h1 class="disp pagehead pagehead-ja">会場 <span class="pagehead-en">VENUES</span></h1>', '<h1 class="disp pagehead">Venues</h1>'],
+  ],
+  // 2026-12 ユニット5（SEO A1・A3）: About の題・h1・運営の区画の見出し。運営の区画の中身は aboutTeamHtml が作る。
+  'about.html': [
+    ['<title>TECHNO JAPAN について｜運営と編集方針</title>', '<title>About TECHNO JAPAN | Who We Are</title>'],
+    ['<meta property="og:title" content="TECHNO JAPAN について｜運営と編集方針">', '<meta property="og:title" content="About TECHNO JAPAN | Who We Are">'],
+    ['<meta name="twitter:title" content="TECHNO JAPAN について｜運営と編集方針">', '<meta name="twitter:title" content="About TECHNO JAPAN | Who We Are">'],
+    ['<span class="mono">Japan / Underground dance music / Media / 2024年2月から</span>', '<span class="mono">Japan / Underground dance music / Media / Since February 2024</span>'],
+    ['<h1 class="disp pagehead pagehead-ja">TECHNO JAPAN について <span class="pagehead-en">ABOUT</span></h1>', '<h1 class="disp pagehead about-title-en">About <span class="about-title-line">TECHNO JAPAN</span></h1>'],
+    ['<h2 class="about-team-title">運営 <span class="about-team-en">TEAM</span></h2>', '<h2 class="about-team-title">Team</h2>'],
   ],
   'submit.html': [
     ['Techno Japanへのフェスティバル・イベント掲載申請。掲載は無料です。', 'Submit a festival or event for consideration by Techno Japan. Listing is free of charge.'],
@@ -4498,7 +5051,8 @@ const ABOUT_EN_TEXT = [
   ['日本のアンダーグラウンドなナイトクラブやミュージックバー、そしてユニークな空間。',
    "Japan's underground nightclubs, music bars and singular spaces."],
   ['コラボレーション、取材・掲載のご相談、広告掲載、その他のお問い合わせはこちらから。',
-   'For collaborations, press and listing inquiries, advertising, and anything else — reach us here.'],
+   // 2026-12 ユニット5: エムダッシュを外した（編集の決まり）
+   'For collaborations, press and listing inquiries, advertising, and anything else, reach us here.'],
   ['APPLY →', 'APPLY →'],
 ];
 
@@ -4523,6 +5077,29 @@ function enHubFromJa(html, page) {
   const jaFooter = footerHtml('ja');
   if (!s.includes(jaFooter)) throw new Error(`${page}: JAフッターが見つからない（生成と不整合）`);
   s = s.split(jaFooter).join(footerHtml('en'));
+
+  // トップのツアーの枠の値段と最初のツアーの行（tour.json から作る。fillTopTour と同じ関数で英語に）
+  if (page === 'index.html') {
+    const jaFacts = topTourFactsHtml('ja', TOUR);
+    if (s.split(jaFacts).length - 1 !== 1) throw new Error('en/index: ツアーの枠の top2-tour-facts（日本語）が1件ではない（生成と不整合）');
+    s = s.replace(jaFacts, () => topTourFactsHtml('en', TOUR));
+  }
+
+  // About の「運営」の区画と編集長の Person を英語に（どちらも名前の定数から作り直す。固定文字列で1件だけ置き換える）
+  if (page === 'about.html') {
+    const jaTeam = aboutTeamHtml('ja');
+    if (s.split(jaTeam).length - 1 !== 1) throw new Error('en/about: 運営の区画（日本語）が1件ではない（生成と不整合）');
+    s = s.replace(jaTeam, () => aboutTeamHtml('en'));
+    const jaPerson = editorPersonJsonLd('ja');
+    if (jaPerson) {
+      const jaPersonBlock = ldBlock(jaPerson);
+      if (s.split(jaPersonBlock).length - 1 !== 1) throw new Error('en/about: 編集長の Person が1件ではない（生成と不整合）');
+      s = s.replace(jaPersonBlock, () => ldBlock(editorPersonJsonLd('en')));
+    }
+  }
+
+  // パンくずと一覧の URL（JSON-LD）を英語ページの物に（SEO A5）。下の固定文言の置換より先に行う。
+  s = localizeHubJsonLd(s, page);
 
   // 言語シグナル
   s = s.replace(/<html lang="[^"]*"/, '<html lang="en"');
@@ -4561,7 +5138,7 @@ function enHubFromJa(html, page) {
   for (const filter of (EN_HUB_FILTERS[page] || [])) s = replaceHubLinksBlock(s, filter.marker, filter.html, `en/${page}`);
 
   // 内部リンク: EN 版があるページだけ /en/ へ。相対・絶対の両表記に対応する。
-  s = s.replace(/href="\/?((?:index|news|festivals|artists|venues|about|submit|writers|favorites)\.html)(\?[^\"]*)?"/g,
+  s = s.replace(/href="\/?((?:index|news|festivals|artists|venues|about|submit|writers|favorites|tour)\.html)(\?[^\"]*)?"/g,
     (m, p, query = '') => (EN_PAGES.has(p) ? `href="/en/${p}${query}"` : m));
   // JA の正式なトップURLを EN 側の正式なトップURLへ変換する。
   // EN メニュー内の JA 切替だけは後でルートへ戻すため一時的な印を使う。
@@ -4627,6 +5204,58 @@ function enHubFromJa(html, page) {
   if (s.includes('/__ja__/') || s.includes('/__ja-top__')) throw new Error(`${page}: JA へ戻るリンクの一時的な印が残っている`);
 
   return s;
+}
+
+/* 一覧の JSON-LD を英語ページの物に（SEO A5・2026-12）。
+   - BreadcrumbList: 各段の item を /en/ 側（トップは /en/index.html）へ、名前を BREADCRUMB_SECTIONS の英語へ。
+   - CollectionPage・WebPage の url: 日本語の URL なら /en/ 側へ。inLanguage が ja なら en へ。
+   JSON として読んで値を確かめてから、その値の文字列だけを差し替える（生の塊を正規表現で書き換えない。§9-16）。
+   整形も行数も変わらない。見つからない・2つ以上ある時はビルドを止める（日本語の URL が英語ページに残る事故を防ぐ）。 */
+function localizeHubJsonLd(html, page) {
+  const enUrl = (url) => {
+    if (url === `${BASE}/`) return `${BASE}/en/index.html`;
+    const m = url.startsWith(`${BASE}/`) ? url.slice(BASE.length + 1) : null;
+    if (m && EN_PAGES.has(m)) return `${BASE}/en/${m}`;
+    return null;
+  };
+  const reEsc = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return html.replace(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g, (block, json) => {
+    let parsed;
+    try { parsed = JSON.parse(json); } catch { return block; }
+    let out = block;
+    const swap = (re, to, what) => {
+      const hits = out.match(new RegExp(re.source, 'g')) || [];
+      if (hits.length !== 1) throw new Error(`en/${page}: JSON-LD の${what}が${hits.length}件（1件必須）`);
+      out = out.replace(re, to);
+    };
+    for (const o of (Array.isArray(parsed) ? parsed : [parsed])) {
+      if (!o || typeof o !== 'object') continue;
+      if (o['@type'] === 'BreadcrumbList') {
+        for (const it of o.itemListElement || []) {
+          const url = String(it.item || '');
+          if (url.startsWith(`${BASE}/en/`)) continue;
+          const toUrl = enUrl(url);
+          if (!toUrl) throw new Error(`en/${page}: パンくずの ${url} に英語ページが無い`);
+          const path = url.slice(BASE.length);
+          const section = BREADCRUMB_SECTIONS[path];
+          const toName = it.name === 'TECHNO JAPAN' ? it.name : section ? section.en : null;
+          if (!toName) throw new Error(`en/${page}: パンくずの名前 ${it.name} の英語が BREADCRUMB_SECTIONS に無い`);
+          swap(new RegExp(`("name":\\s*)${reEsc(JSON.stringify(it.name))}(,\\s*"item":\\s*)${reEsc(JSON.stringify(url))}`),
+            (_, a, b) => `${a}${JSON.stringify(toName)}${b}${JSON.stringify(toUrl)}`, `パンくず（${it.name}）`);
+        }
+      }
+      if ((o['@type'] === 'CollectionPage' || o['@type'] === 'WebPage') && typeof o.url === 'string' && !o.url.startsWith(`${BASE}/en/`)) {
+        const toUrl = enUrl(o.url);
+        if (!toUrl) throw new Error(`en/${page}: ${o['@type']}.url ${o.url} に英語ページが無い`);
+        swap(new RegExp(`("url":\\s*)${reEsc(JSON.stringify(o.url))}`), (_, a) => `${a}${JSON.stringify(toUrl)}`, `${o['@type']}.url`);
+      }
+      // 掲載申請の WebPage は inLanguage "ja" のまま英語ページに来ていた（2026-12 に気づいて直した）
+      if ((o['@type'] === 'CollectionPage' || o['@type'] === 'WebPage') && o.inLanguage === 'ja') {
+        swap(/("inLanguage":\s*)"ja"/, (_, a) => `${a}"en"`, `${o['@type']}.inLanguage`);
+      }
+    }
+    return out;
+  });
 }
 
 /* Google Form の value は JA/EN で共通のまま、EN 版の表示だけ英語にする。
@@ -4778,6 +5407,8 @@ function fixJaHub(fileName) {
   if (fileName === 'index.html' || fileName === 'about.html') {
     s = ensureNewsMediaOrganization(s, fileName);
   }
+  if (fileName === 'about.html') s = fillAboutTeam(s, 'ja', fileName);
+  if (fileName === 'index.html') s = fillTopTour(s, TOUR);
 
   const canon = fileName === 'index.html'
     ? `<link rel="canonical" href="${BASE}/">`
@@ -4796,14 +5427,43 @@ function fixJaHub(fileName) {
 }
 
 /* index/about は手書きのJSON-LDを持つため、JAを正規化してからENへ引き継ぐ。
-   既存のWebSite / BreadcrumbListは残し、報道主体だけを独立ブロックで宣言する。 */
+   既存のWebSite / BreadcrumbListは残し、報道主体だけを独立ブロックで宣言する。
+   2026-12 ユニット5（SEO A3）: 前は「もう入っていれば何もしない」作りで、ORG_JSONLD を変えても
+   index と about の塊が古いまま残った。今は既存の塊を JSON として読み、今の ORG_JSONLD に置き換える。
+   About だけは編集長の Person を組織の直後に置く（名前の定数が空なら出さない・古い塊は消す）。 */
 function ensureNewsMediaOrganization(html, page) {
-  const marker = /"@type"\s*:\s*"NewsMediaOrganization"/;
-  if (marker.test(html) && html.includes(`"@id": "${ORG_ID}"`)) return html;
-  const block = `<script type="application/ld+json">\n${JSON.stringify(ORG_JSONLD, null, 2)}\n</script>`;
-  const first = '<script type="application/ld+json">';
-  if (!html.includes(first)) throw new Error(`${page}: JSON-LDの挿入位置が見つかりません`);
-  return html.replace(first, `${block}\n${first}`);
+  const orgBlock = ldBlock(ORG_JSONLD);
+  const person = page === 'about.html' ? editorPersonJsonLd('ja') : null;
+  const replacement = person ? `${orgBlock}\n${ldBlock(person)}` : orgBlock;
+  let orgs = 0;
+  // 塊と、その後ろの改行1つを単位に扱う（消す時に空行を残さない）
+  let out = html.replace(/<script type="application\/ld\+json">([\s\S]*?)<\/script>\n?/g, (block, json) => {
+    let parsed;
+    try { parsed = JSON.parse(json); } catch { return block; }   // 解析できない塊は触らない
+    if (parsed?.['@type'] === 'NewsMediaOrganization') {
+      orgs += 1;
+      return `${replacement}\n`;
+    }
+    if (parsed?.['@type'] === 'Person' && parsed?.['@id'] === EDITOR_ID) return '';
+    return block;
+  });
+  if (orgs > 1) throw new Error(`${page}: NewsMediaOrganization の塊が${orgs}件ある（1件にまとめる）`);
+  if (orgs === 0) {
+    const first = '<script type="application/ld+json">';
+    if (!out.includes(first)) throw new Error(`${page}: JSON-LDの挿入位置が見つかりません`);
+    out = out.replace(first, `${replacement}\n${first}`);
+  }
+  return out;
+}
+
+/* About の「運営」の区画の中身を、名前の定数から書き込む（印の間だけ。印が無ければビルドを止める）。 */
+function fillAboutTeam(html, lang, page) {
+  const start = html.indexOf(ABOUT_TEAM_START);
+  const end = html.indexOf(ABOUT_TEAM_END);
+  if (start < 0 || end < start || html.indexOf(ABOUT_TEAM_START, start + 1) >= 0) {
+    throw new Error(`${page}: 運営の区画の印（TJ_ABOUT_TEAM）が1組ではない`);
+  }
+  return `${html.slice(0, start + ABOUT_TEAM_START.length)}\n${aboutTeamHtml(lang)}\n${html.slice(end)}`;
 }
 
 function writeEnHub(fileName) {
@@ -4973,6 +5633,9 @@ function buildAiSurface({ pubFests, editionsByFestival, pubVenues, pubArtists, p
 
 
 function main() {
+  // tour.json は最初に読む。金曜・土曜以外の日付などで止まる時に、記事やフェスのページを書き出す前に止める
+  // （途中まで作り直した生成物を残さない）。
+  TOUR = loadTour();
   IMAGE_DIMENSIONS = loadImageDimensions();
   CARD_DERIVATIVES = loadCardDerivatives();
   const rawData = loadData();
@@ -4996,9 +5659,12 @@ function main() {
     pendingArticles.forEach((article) => console.log(`  - ${article.id || '(no-id)'}: ${article.publishAt}`));
   }
   data.ARTICLES = sourceArticles.filter((article) => isArticleLive(article, now));
+  /* data-hub.js は CMS の Publish が送るものと同じ中身に保つ（check_data_hub.mjs が突き合わせる）。
+     公開日時の読み替えはその後に行い、ハブ側は LP/localize.js が同じ規則で読み替える。 */
+  console.log(`Hub data: ${writeHubDataJs(data) ? 'updated' : 'unchanged'}`);
+  data.ARTICLES = data.ARTICLES.map(withPublishedTime);
   const { ARTISTS = [], FESTIVALS = [], VENUES = [], ARTICLES = [] } = data;
   VISITING_JAPAN_STORIES = ARTICLES.filter((article) => Array.isArray(article?.tags) && article.tags.some((tag) => String(tag).trim().toLowerCase() === VISITING_JAPAN_TAG)).length;
-  console.log(`Hub data: ${writeHubDataJs(data) ? 'updated' : 'unchanged'}`);
   const EDITIONS = loadItems(EDITIONS_PATH, 'editions.json');
   const PROGRAMS = loadOptionalItems(PROGRAMS_PATH, 'programs.json');
   const LINEUPS = normalized.LINEUPS;
@@ -5200,6 +5866,14 @@ ${FAVICON_TAGS}
   };
   writeContentDates();
 
+  // ツアーのページ（日英）。tour.json から作る（読むのは main() の最初）。過ぎた日程の出し分けはページのスクリプトがする。
+  const tourWritten = ['ja', 'en'].map((lang) => tourPage(lang, TOUR)).filter(({ file, html }) => {
+    if (fs.existsSync(file) && fs.readFileSync(file, 'utf8') === html) return false;
+    fs.writeFileSync(file, html);
+    return true;
+  }).length;
+  console.log(`Tour: state ${TOUR.state}, dates ${TOUR.dates.length} (${tourWritten ? `updated ${tourWritten}` : 'unchanged'})`);
+
   const today = todayInJapan();
   const upcomingTopFests = pubFests
     .map((festival) => {
@@ -5266,11 +5940,6 @@ ${FAVICON_TAGS}
       const end = endRaw || start;
       return ISO_DATE.test(start || '') && ISO_DATE.test(end || '') && end >= start ? { f, start, end } : null;
     }).filter(Boolean);
-    const upcoming = festRanges.filter((x) => x.end >= today);
-    const whenItems = TJ_TAXONOMY.periods.filter((p) => {
-      const r = taxPeriodRange(p.value, today);
-      return r && upcoming.some((x) => x.start <= r.end && x.end >= r.start);
-    }).map((p) => ({ def: p, href: `/festivals.html?when=${p.value}` }));
     const festRegionItems = TJ_TAXONOMY.regions
       .filter((r) => festRanges.some((x) => taxRegionOfPlace(x.f.city, x.f.country) === r.value))
       .map((r) => ({ def: r, href: `/festivals.html?season=all&region=${r.value}` }));
@@ -5284,8 +5953,9 @@ ${FAVICON_TAGS}
         { marker: 'FILTER_NEWS_REGION', html: noscriptFilterLinks(lang, [{ label: regionLabel, allHref: '/news.html', items: articleRegionItems }]) },
       ],
       'festivals.html': [
+        /* 時期（?when=）は JS なしのリンクに出さない。どの時期にフェスがあるかは今日の日付で変わり、
+           ビルドの時刻で生成ページの中身が変わる作りになるため（運営の決定・2026-12 段D の検収）。時期のボタンはページのスクリプトが出す。 */
         { marker: 'FILTER_FESTIVALS', html: noscriptFilterLinks(lang, [
-          { label: { ja: '時期', sub: 'WHEN', en: 'When' }, allHref: '/festivals.html', items: whenItems },
           { label: regionLabel, allHref: '/festivals.html?season=all', items: festRegionItems },
         ]) },
       ],
@@ -5375,7 +6045,7 @@ ${FAVICON_TAGS}
   }
 }
 
-export { venueMetaDescriptionHasCapacity, venueMetaDescription, venueIntroHasCapacity, venueGeneratedDescription, artistBookingHtml, editionEventLd, festivalPage, prepareContentDateSnapshots };
+export { normalizeTour, tourPage, TOUR_FORM_FIELDS, venueMetaDescriptionHasCapacity, venueMetaDescription, venueIntroHasCapacity, venueGeneratedDescription, artistBookingHtml, editionEventLd, festivalPage, prepareContentDateSnapshots };
 
 if (path.basename(process.argv[1] || '') === 'build-detail-pages.mjs') {
   // 詳細ページとハブが同じ最新寸法を参照できるよう、ページ生成時だけ先に再生成する。

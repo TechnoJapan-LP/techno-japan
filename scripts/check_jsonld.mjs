@@ -161,6 +161,51 @@ check('全ブロックが JSON としてパースできる', parseErrors.length 
   parseErrors.slice(0, 3).join(', '));
 check('全ブロックに @type がある', noType.length === 0, noType.slice(0, 3).join(', '));
 
+/* --- 2a) パンくずと一覧の URL が言語ごとに正しい（SEO A5・2026-12） ---
+   前は英語の個別ページ・一覧のパンくずが日本語のトップと一覧を指していた（名前も英字の NEWS など）。
+   英語ページ（en/）: 全段の item が /en/ で始まる。日本語ページ: item に /en/ が無い。
+   最後の段は canonical。一覧の CollectionPage・WebPage の url も同じ言語の URL。
+   日本語ページの区画の名前は日本語（英字だけの名前 NEWS・VENUES などが無い）。 */
+const BC_BASE = 'https://techno-japan.media';
+const BC_SECTIONS_JA = new Set(['ニュース', 'フェス', 'アーティスト', '会場', 'ライター', '私たちについて', '掲載申請']);
+const BC_SECTIONS_EN = new Set(['News', 'Festivals', 'Artists', 'Venues', 'Writers', 'About', 'Apply']);
+let bcPages = { ja: 0, en: 0 };
+const bcBad = [];
+for (const f of htmlFiles(LP)) {
+  const rel = path.relative(LP, f);
+  if (rel.startsWith('vendor') || rel === 'cms.html') continue;
+  const isEn = rel.startsWith('en' + path.sep);
+  const html = fs.readFileSync(f, 'utf8');
+  const canonical = (html.match(/<link rel="canonical" href="([^"]+)"/) || [])[1] || '';
+  for (const o of jsonLdObjects(f)) {
+    if (o['@type'] === 'BreadcrumbList') {
+      bcPages[isEn ? 'en' : 'ja']++;
+      const items = o.itemListElement || [];
+      for (const it of items) {
+        const item = String(it.item || '');
+        if (isEn && !item.startsWith(`${BC_BASE}/en/`)) bcBad.push(`${rel}: 英語ページの段${it.position}が ${item}`);
+        if (!isEn && item.includes('/en/')) bcBad.push(`${rel}: 日本語ページの段${it.position}が ${item}`);
+      }
+      const last = items[items.length - 1];
+      if (canonical && last?.item !== canonical) bcBad.push(`${rel}: 最後の段 ${last?.item} が canonical ${canonical} と違う`);
+      const top = items[0];
+      if (top?.item !== (isEn ? `${BC_BASE}/en/index.html` : `${BC_BASE}/`)) bcBad.push(`${rel}: 1段目が ${top?.item}`);
+      if (items.length === 3) {
+        const name = items[1]?.name;
+        if (!(isEn ? BC_SECTIONS_EN : BC_SECTIONS_JA).has(name)) bcBad.push(`${rel}: 区画の名前 ${name}`);
+      }
+    }
+    if ((o['@type'] === 'CollectionPage' || o['@type'] === 'WebPage') && typeof o.url === 'string') {
+      if (isEn !== o.url.startsWith(`${BC_BASE}/en/`)) bcBad.push(`${rel}: ${o['@type']}.url が ${o.url}`);
+      if (isEn && o.inLanguage === 'ja') bcBad.push(`${rel}: ${o['@type']}.inLanguage が ja`);
+    }
+  }
+}
+console.log(`パンくずのあるページ: 日本語 ${bcPages.ja} / 英語 ${bcPages.en}`);
+check('パンくずと一覧の URL が言語ごとに正しい（英語は /en/、日本語に /en/ 無し、最後の段は canonical、区画の名前はその言語）',
+  bcBad.length === 0, `${bcBad.length}件: ` + bcBad.slice(0, 5).join(' / '));
+check('英語ページにもパンくずがある（確かめが空回りしていない）', bcPages.en > 300 && bcPages.ja > 300, JSON.stringify(bcPages));
+
 /* --- 2b) Event系ノードの必須項目 --- */
 const incompleteEventNodes = [];
 for (const f of htmlFiles(LP)) {
@@ -237,6 +282,71 @@ for (const rel of orgPages) {
     check(`${rel} の組織 @id が #org`, org['@id'] === ORG_ID, String(org['@id'] || ''));
     check(`${rel} のロゴ寸法が実測値`, org.logo?.width === 512 && org.logo?.height === 512,
       JSON.stringify(org.logo || {}));
+    // 2026-12 ユニット5（SEO A3）: 運営の情報。開始時期・拠点・運営の区画を持ち、TikTok を sameAs に入れない。
+    // お金の出どころの説明（ownershipFundingInfo）は中身が決まるまで出さない（運営の決定）。
+    check(`${rel} の組織に foundingDate 2024-02`, org.foundingDate === '2024-02', String(org.foundingDate || ''));
+    check(`${rel} の組織の拠点が日本`, org.address?.addressCountry === 'JP', JSON.stringify(org.address || {}));
+    check(`${rel} の組織の masthead が About の運営の区画`, org.masthead === 'https://techno-japan.media/about.html#team', String(org.masthead || ''));
+    check(`${rel} の組織の sameAs に TikTok が無い`, !(org.sameAs || []).some((url) => /tiktok/i.test(String(url))), JSON.stringify(org.sameAs || []));
+    check(`${rel} の組織に ownershipFundingInfo が無い`, !('ownershipFundingInfo' in org));
+  }
+}
+
+/* 編集長の Person（About だけ）。名前は台本の定数（EDITOR_IN_CHIEF）から読む（検査に名前を書かない）。
+   定数が空なら、Person と組織の employee が無い事を確かめる。 */
+const buildSource = fs.readFileSync(path.join(ROOT, 'scripts', 'build-detail-pages.mjs'), 'utf8');
+const editorMatch = buildSource.match(/const EDITOR_IN_CHIEF = Object\.freeze\(\{([^}]*)\}\);/);
+check('台本に編集長の定数（EDITOR_IN_CHIEF）がある', !!editorMatch);
+if (editorMatch) {
+  const field = (key) => (editorMatch[1].match(new RegExp(`\\b${key}: '([^']*)'`)) || [])[1] ?? null;
+  const editor = { ja: field('ja'), en: field('en'), titleJa: field('titleJa'), titleEn: field('titleEn') };
+  check('編集長の定数を読めた', editor.ja !== null && editor.en !== null && editor.titleJa !== null && editor.titleEn !== null, JSON.stringify(editor));
+  const editorId = 'https://techno-japan.media/about.html#editor-in-chief';
+  const hasEditor = Boolean(String(editor.ja || '').trim());
+  for (const [rel, lang] of [['about.html', 'ja'], ['en/about.html', 'en'], ['index.html', 'ja'], ['en/index.html', 'en']]) {
+    const objects = jsonLdObjects(path.join(LP, rel));
+    const persons = objects.filter((x) => x['@type'] === 'Person');
+    const org = objects.find((x) => x['@type'] === 'NewsMediaOrganization');
+    const isAbout = rel.endsWith('about.html');
+    if (hasEditor && isAbout) {
+      const person = persons.find((x) => x['@id'] === editorId);
+      const name = lang === 'en' ? (editor.en || editor.ja) : editor.ja;
+      check(`${rel} に編集長の Person がある`, persons.length === 1 && !!person, JSON.stringify(persons.map((x) => x['@id'])));
+      check(`${rel} の Person の名前と肩書きが定数どおり`, person?.name === name && person?.jobTitle === (lang === 'en' ? editor.titleEn : editor.titleJa),
+        JSON.stringify({ name: person?.name, jobTitle: person?.jobTitle }));
+      check(`${rel} の Person の worksFor が #org`, person?.worksFor?.['@id'] === ORG_ID, JSON.stringify(person?.worksFor || {}));
+      check(`${rel} の Person に sameAs が無い`, !!person && !('sameAs' in person));
+    } else {
+      check(`${rel} に編集長の Person が無い`, persons.length === 0, JSON.stringify(persons.map((x) => x['@id'])));
+    }
+    check(`${rel} の組織の employee が編集長の定数と合う`, hasEditor ? org?.employee?.['@id'] === editorId : !org?.employee,
+      JSON.stringify(org?.employee || null));
+  }
+}
+
+/* ツアー（2026-12 ユニット6・SEO A10）: TouristTrip＋Offer（US$・80）。provider は #org。受付中で日程がある時（状態 C）だけ
+   availability。口コミの星・日付ごとの Event・店の名前の itinerary は作らない（日付も会場も決まる前に嘘にならないように）。 */
+if (fs.existsSync(path.join(LP, 'tour.html'))) {
+  for (const [rel, lang] of [['tour.html', 'ja'], ['en/tour.html', 'en']]) {
+    const file = path.join(LP, rel);
+    check(`${rel} が存在する`, fs.existsSync(file));
+    if (!fs.existsSync(file)) continue;
+    const objects = jsonLdObjects(file);
+    const html = fs.readFileSync(file, 'utf8');
+    const state = (html.match(/data-tour-state="([ABC])"/) || [])[1] || '';
+    const trips = objects.filter((x) => x['@type'] === 'TouristTrip');
+    const trip = trips[0];
+    const canonical = `https://techno-japan.media${lang === 'en' ? '/en' : ''}/tour.html`;
+    check(`${rel} に TouristTrip が1つ`, trips.length === 1, String(trips.length));
+    check(`${rel} の TouristTrip の @id・url・inLanguage`, trip?.['@id'] === `${canonical}#tour` && trip?.url === canonical && trip?.inLanguage === lang,
+      JSON.stringify({ id: trip?.['@id'], url: trip?.url, inLanguage: trip?.inLanguage }));
+    check(`${rel} の provider が #org`, trip?.provider?.['@id'] === ORG_ID, JSON.stringify(trip?.provider || {}));
+    const offer = trip?.offers;
+    check(`${rel} の Offer が US$ 80（文字の "80"）でツアーの URL`, offer?.['@type'] === 'Offer' && offer?.price === '80' && offer?.priceCurrency === 'USD' && offer?.url === canonical,
+      JSON.stringify(offer || {}));
+    check(`${rel} の Offer の availability は状態 C の時だけ（今 ${state}）`, state === 'C' ? offer?.availability === 'https://schema.org/InStock' : !('availability' in (offer || {})),
+      String(offer?.availability || ''));
+    check(`${rel} に口コミの星・日付ごとの Event・itinerary が無い`, !objects.some((x) => ['AggregateRating', 'Review', 'Event'].includes(x['@type'])) && !('aggregateRating' in (trip || {})) && !('itinerary' in (trip || {})));
   }
 }
 
@@ -256,6 +366,7 @@ for (const author of authorsData) {
   }
 }
 const articleLdByLang = new Map();
+let orgAuthorArticles = 0;
 for (const article of publishedArticles) {
   const id = String(article.id);
   for (const [lang, rel] of [['ja', `articles/${id}.html`], ['en', `en/articles/${id}.html`]]) {
@@ -267,6 +378,12 @@ for (const article of publishedArticles) {
     articleLdByLang.get(lang).set(id, ld);
     check(`${rel} のpublisherが#org`, ld.publisher?.['@id'] === ORG_ID,
       JSON.stringify(ld.publisher || {}));
+    /* SEO A4（2026-12）: 組織が著者の記事は author を #org につなぐ。Person の記事はそのまま。 */
+    const authors = Array.isArray(ld.author) ? ld.author : [ld.author];
+    const orgAuthors = authors.filter((x) => x && x['@type'] === 'Organization');
+    if (orgAuthors.length) orgAuthorArticles++;
+    check(`${rel} の組織の author が #org`, orgAuthors.every((x) => x['@id'] === ORG_ID),
+      JSON.stringify(orgAuthors));
     check(`${rel} の記事SEO差分4点`, ld.isAccessibleForFree === true
       && Number.isInteger(ld.wordCount) && ld.wordCount > 0
       && typeof ld.thumbnailUrl === 'string' && ld.thumbnailUrl.startsWith('https://'),
@@ -281,6 +398,8 @@ for (const article of publishedArticles) {
     }
   }
 }
+check('組織が著者の記事がある（A4 の確かめが空回りしていない）', orgAuthorArticles > 0, String(orgAuthorArticles));
+console.log(`組織が著者の記事: ${orgAuthorArticles}ページ`);
 const jaArticles = articleLdByLang.get('ja') || new Map();
 const enArticles = articleLdByLang.get('en') || new Map();
 for (const id of jaArticles.keys()) {

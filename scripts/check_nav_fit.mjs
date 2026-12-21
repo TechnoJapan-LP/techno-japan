@@ -10,7 +10,7 @@
    見ないので、ここで印の色を見る。
 
    ■ 何を見るか（日本語ページと英語ページ。トップ・ニュース一覧・記事・About）
-   幅 1024・1100・1280・1366 と、三本線に切り替える幅ちょうど・その 1px 上で:
+   幅 1024・1100・1280・1366・1440 と、三本線に切り替える幅ちょうど・その 1px 上で:
    1. 三本線が出ていない幅では、ロゴの右端 + 16px ≦ メニューの最初の項目の左端
    2. メニューの項目どうしが重ならず、文字が箱からはみ出さない
    2b. メニューの項目の縦の中心のずれが 8px 以内（折り返していない）
@@ -36,14 +36,16 @@ const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const LP = path.join(ROOT, 'LP');
 const SWEEP = process.argv.includes('--sweep');
 const PAGES = ['/', '/news.html', '/articles/bondisco-2026-info.html', '/about.html',
-  '/en/index.html', '/en/news.html', '/en/articles/bondisco-2026-info.html', '/en/about.html'];
+  '/en/index.html', '/en/news.html', '/en/articles/bondisco-2026-info.html', '/en/about.html',
+  // 2026-12 ユニット6: ツアーのページ（自分の項目に下線が付く形）も測る
+  ...(fs.existsSync(path.join(LP, 'tour.html')) ? ['/tour.html', '/en/tour.html'] : [])];
 
 /* 三本線に切り替える幅を common.css から読む（数をここに二重に持たない）。 */
 const css = fs.readFileSync(path.join(LP, 'common.css'), 'utf8');
 const bpMatch = css.match(/@media \(max-width: (\d+)px\) \{\s*body > nav \{[^}]*\}\s*body > nav \.nav-links \{ display: none; \}\s*\.nav-hamburger \{ display: flex; \}/);
 if (!bpMatch) { console.error('❌ common.css に「三本線に切り替える幅」の塊が見つからない'); process.exit(1); }
 const BP = Number(bpMatch[1]);
-const WIDTHS = [...new Set([1024, 1100, 1280, 1366, BP, BP + 1])].sort((a, b) => a - b);
+const WIDTHS = [...new Set([1024, 1100, 1280, 1366, 1440, BP, BP + 1])].sort((a, b) => a - b);   // 1440: 2026-12 ユニット6 で足した（ツアーの項目を足した後の広い幅）
 
 const MIME = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json', '.png': 'image/png', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.ico': 'image/x-icon' };
 const server = http.createServer((req, res) => {

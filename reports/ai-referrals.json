@@ -1,49 +1,44 @@
 {
-  "generatedAt": "2026-12-17T22:26:05.742Z",
+  "generatedAt": "2026-12-20T21:47:43.566Z",
   "propertyId": "535755449",
   "periods": {
     "current": {
-      "startDate": "2026-11-21",
-      "endDate": "2026-12-18",
+      "startDate": "2026-11-24",
+      "endDate": "2026-12-21",
       "label": "直近28日"
     },
     "previous": {
-      "startDate": "2026-10-24",
-      "endDate": "2026-11-20",
+      "startDate": "2026-10-27",
+      "endDate": "2026-11-23",
       "label": "前の28日"
     }
   },
   "current": {
-    "sessions": 142,
-    "totalUsers": 137,
-    "share": 0.0613126079447323,
+    "sessions": 132,
+    "totalUsers": 126,
+    "share": 0.056555269922879174,
     "bySource": [
       {
         "source": "chatgpt.com",
-        "sessions": 133,
-        "totalUsers": 128
+        "sessions": 124,
+        "totalUsers": 118
       },
       {
         "source": "gemini.google.com",
-        "sessions": 9,
-        "totalUsers": 9
+        "sessions": 8,
+        "totalUsers": 8
       }
     ],
     "topLandingPages": [
       {
         "landingPage": "/",
-        "sessions": 15,
-        "totalUsers": 15
-      },
-      {
-        "landingPage": "/en/articles/topia-2026-info.html",
-        "sessions": 10,
-        "totalUsers": 10
+        "sessions": 14,
+        "totalUsers": 14
       },
       {
         "landingPage": "/en/festivals/labyrinth.html",
-        "sessions": 9,
-        "totalUsers": 7
+        "sessions": 8,
+        "totalUsers": 6
       },
       {
         "landingPage": "/en/index.html",
@@ -86,7 +81,7 @@
         "totalUsers": 3
       },
       {
-        "landingPage": "/en/articles/asia-festival-2026-second.html",
+        "landingPage": "/en/articles/topia-2026-info.html",
         "sessions": 3,
         "totalUsers": 3
       },
@@ -99,6 +94,11 @@
         "landingPage": "/en/venues.html?area=OSAKA",
         "sessions": 3,
         "totalUsers": 3
+      },
+      {
+        "landingPage": "/en/writers.html",
+        "sessions": 3,
+        "totalUsers": 2
       },
       {
         "landingPage": "/articles/dei-fest-2026-info.html",
@@ -116,7 +116,7 @@
         "totalUsers": 2
       },
       {
-        "landingPage": "/en/",
+        "landingPage": "/en/articles/asia-festival-2026-second.html",
         "sessions": 2,
         "totalUsers": 2
       },
@@ -131,8 +131,8 @@
         "totalUsers": 2
       }
     ],
-    "allSessions": 2316,
-    "allTotalUsers": 1824
+    "allSessions": 2334,
+    "allTotalUsers": 1846
   },
   "previous": {
     "sessions": 0,
@@ -212,6 +212,11 @@
         "totalUsers": 0
       },
       {
+        "landingPage": "/articles/synthasia-chamber-matricaria-2026-info.html",
+        "sessions": 0,
+        "totalUsers": 0
+      },
+      {
         "landingPage": "/articles/the-vault-denki-bodhisattva-2026-info.html",
         "sessions": 0,
         "totalUsers": 0
@@ -243,11 +248,6 @@
       },
       {
         "landingPage": "/en/articles/dei-fest-2026-info.html",
-        "sessions": 0,
-        "totalUsers": 0
-      },
-      {
-        "landingPage": "/en/articles/denki-bodhisattva-2026-info.html",
         "sessions": 0,
         "totalUsers": 0
       }

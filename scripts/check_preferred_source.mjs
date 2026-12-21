@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(fileURLToPath(new URL('..', import.meta.url)));
 const LP = path.join(ROOT, 'LP');
-const PREFERRED_SOURCE_URL = 'https://www.google.com/preferences/source?q=techno-japan.media';
+const PREFERRED_SOURCE_URL = 'https://www.google.com/preferences/favorites?q=techno-japan.media';
 const fail = (message) => { throw new Error(message); };
 const read = (file) => fs.readFileSync(path.join(ROOT, file), 'utf8');
 
@@ -57,7 +57,7 @@ const scanned = [
 const invalid = [];
 for (const file of scanned) {
   const source = fs.readFileSync(file, 'utf8');
-  const matches = source.match(/https?:\/\/[^\s"'<>]*preferences\/source[^\s"'<>]*/g) || [];
+  const matches = source.match(/https?:\/\/[^\s"'<>]*preferences\/(?:source|favorites)[^\s"'<>]*/g) || [];
   for (const match of matches) if (match !== PREFERRED_SOURCE_URL) invalid.push(`${path.relative(ROOT, file)}: ${match}`);
 }
 if (invalid.length) fail(`優先ソースURL以外の preferences/source が ${invalid.length} 件あります\n${invalid.join('\n')}`);

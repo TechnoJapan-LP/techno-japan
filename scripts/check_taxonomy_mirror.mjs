@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 /* 分け方の表（TJ_TAXONOMY）が2か所で同じか、と「絞り込みで新しいページを作らない」を確かめる。
-   2026-12 読みやすさ改修 ユニット4 で新しく作った（設計/分け方の設計.md §2、SEO実装リスト A9）。
+   2026-12 読みやすさ改修 ユニット4 で新しく作った（運営が決めた分け方、SEO の改修項目 A9）。
 
    1. LP/magazine.js（一覧とトップがブラウザで使う）と scripts/build-detail-pages.mjs（ビルド）の
       /* TJ_TAXONOMY:START *\/ 〜 /* TJ_TAXONOMY:END *\/ の表を読み、中身が1字も違わない事。
       片方だけ直すと、一覧の名前と記事ページの札・地域の数え方が食い違う。
    2. 表の中身の決まり: 記事の種類は決定の5つを決定の順で、地域は tokyo・kansai・japan・asia、
-      時期は weekend・month・next-month。「東京」は東京都だけ（決定事項 §7。神奈川・千葉・埼玉を入れない）。
+      時期は weekend・month・next-month。「東京」は東京都だけ（運営の決定。神奈川・千葉・埼玉を入れない）。
    3. sitemap.xml に ? 入りの URL が0件（絞り込みの画面は一覧と同じ1枚。canonical も一覧のまま）。
    4. 一覧4枚（日英）の canonical に ? が無い。 */
 import fs from 'node:fs';
@@ -42,7 +42,7 @@ assert.deepEqual(t.regions.map((r) => r.value), ['tokyo', 'kansai', 'japan', 'as
 assert.deepEqual(t.periods.map((p) => p.value), ['weekend', 'month', 'next-month'], '時期の値');
 const tokyo = t.regions.find((r) => r.value === 'tokyo');
 for (const outside of ['kanagawa', 'chiba', 'saitama', 'kanto', 'yokohama', 'kawasaki']) {
-  assert.ok(!tokyo.places.includes(outside), `「東京」は東京都だけ（${outside} を入れない。決定事項 §7）`);
+  assert.ok(!tokyo.places.includes(outside), `「東京」は東京都だけ（${outside} を入れない。運営の決定）`);
 }
 for (const item of [...t.categories, ...t.regions, ...t.periods, ...t.tags]) {
   for (const key of ['ja', 'sub', 'en']) assert.ok(String(item[key] || '').trim(), `${item.value} の ${key} が空`);
@@ -87,6 +87,8 @@ for (const [page, blocks] of Object.entries(NOSCRIPT_FILTERS)) {
       const hrefs = [...block.matchAll(/<a class="chip tax-chip" href="([^"]*)"/g)].map((x) => x[1]);
       const filters = hrefs.filter((href) => hrefRe.test(href));
       assert.ok(filters.length >= 2, `${rel}: ${marker} の絞り込みのリンクが ${filters.length} 本（2本以上のはず）`);
+      // 時期（?when=）は今日の日付で出し分けが変わるので、生成ページに書かない（ビルドの時刻で中身が変わらない作り。2026-12 段D の検収）。
+      assert.ok(!/[?&](?:amp;)?when=/.test(block), `${rel}: ${marker} に日付で変わる時期のリンク（?when=）がある`);
       const expectPrefix = rel.startsWith('en/') ? '/en/' : '/';
       for (const href of hrefs) assert.ok(href.startsWith(expectPrefix) && !(rel.startsWith('en/') ? false : href.startsWith('/en/')), `${rel}: ${marker} のリンク先の言語が違う ${href}`);
       if (rel.startsWith('en/')) assert.ok(!/[぀-ヿ一-鿿]/.test(block.replace(/<[^>]*>/g, '')), `${rel}: ${marker} の英語のリンクに日本語`);

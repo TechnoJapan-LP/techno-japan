@@ -81,7 +81,8 @@
   margin: -1px;
   padding: 9px;
   border: 1px solid var(--accent);
-  background: color-mix(in srgb, var(--accent) 8%, transparent);
+  /* 赤は線だけ（運営の決定）。前の薄い赤の地は、明るい地の上で赤い面の箱に見えたので外した（2026-12 段D の検収） */
+  background: transparent;
 }
 
 .festival-design-v2 .festival-program-artists {

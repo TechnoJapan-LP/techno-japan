@@ -256,16 +256,14 @@ def main():
 
     # 記事専用フィード。混在フィードの既存出力は上で維持する。
     def article_sort_key(article):
-        value = article.get("publishedAt") or article.get("date") or ""
-        try:
-            return datetime.fromisoformat(value.replace("Z", "+00:00"))
-        except (ValueError, AttributeError):
-            return datetime.min
+        value = article.get("publishedAt") or article.get("publishAt") or article.get("date") or ""
+        # 日付だけの値と時刻つきの値が混ざるので、どちらも日本時間つきにそろえて比べる。
+        return parse_date_value(value) or datetime.min.replace(tzinfo=JST)
 
     article_items = []
     for a in sorted(articles, key=article_sort_key, reverse=True)[:20]:
         link = f"{BASE_URL}/articles/{a['id']}.html"
-        pub_str = a.get("publishedAt") or a.get("date")
+        pub_str = a.get("publishedAt") or a.get("publishAt") or a.get("date")
         pub = parse_date_value(pub_str) or parse_date_value(a.get("date"))
         if pub is None:
             continue

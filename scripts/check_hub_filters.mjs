@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /* 一覧の分け方（記事の種類・地域・時期）を実ブラウザで確かめる。2026-12 読みやすさ改修 ユニット4 で新しく作った。
-   設計は 設計/分け方の設計.md（§3 種類・§4 地域・§5 時期）と SEO実装リスト A9。
+   分け方（種類・地域・時期）は運営の決定と SEO の改修項目 A9。
 
    見る事:
    - ニュース: 種類のボタンが決まった順（ニュース → フェス・レイヴ → インタビュー → レポート → ガイド）で、
@@ -36,7 +36,7 @@ const VENUES = readConst('VENUES');
 const ARTICLES = readConst('ARTICLES').filter((a) => String(a?.status || '').toLowerCase() !== 'draft');
 const JA_RE = /[぀-ヿ一-鿿]/;
 
-// ---- 検査側の地域の作り（決定事項 §7: 東京は東京都だけ） ----
+// ---- 検査側の地域の作り（運営の決定: 東京は東京都だけ） ----
 const TOKYO = ['tokyo', 'shibuya', 'ebisu', 'daikanyama', 'nakameguro', 'omotesando', 'jingumae', 'hatagaya'];
 const KANSAI = ['osaka', 'kyoto', 'hyogo', 'nara', 'shiga', 'wakayama', 'kobe', 'shinsaibashi', 'umeda', 'kitahama', 'jingu-marutamachi'];
 const ASIA_TAGS = ['asia', 'taiwan', 'thailand', 'korea', 'china', 'hongkong', 'vietnam', 'indonesia', 'philippines', 'singapore', 'malaysia', 'bali'];
@@ -315,7 +315,7 @@ try {
     const backOk = await waitFor(`new URLSearchParams(location.search).get('category') === ${JSON.stringify(cats[0])} && document.querySelector('#category-nav a.is-active')?.dataset.category === ${JSON.stringify(cats[0])}`, 5000);
     if (!backOk) failures.push(`/news.html: 種類を2回押した後の「戻る」で ${cats[0]} に戻らない ${JSON.stringify(await evaluate('location.search'))}`);
   }
-  // 掲載が無い地域を ?region= で開いても、件数0のボタンを出さない（決定事項 §7。段B の直し）。
+  // 掲載が無い地域を ?region= で開いても、件数0のボタンを出さない（運営の決定。段B の直し）。
   for (const region of ['tokyo', 'kansai', 'japan', 'asia'].filter((r) => !FESTIVALS.some((f) => placeRegion(f.city, f.country) === r))) {
     for (const pathname of ['/festivals.html', '/en/festivals.html']) {
       await open(`${pathname}?region=${region}`, 1366, '!!document.querySelector("#festival-phase3-tax [data-tax=region] a")');

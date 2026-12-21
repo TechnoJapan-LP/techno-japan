@@ -24,6 +24,7 @@ const featureLabels = { 'after-hours': 'After-hours', daytime: 'Daytime', vinyl:
 const featureLabel = (feature, lang) => practicalLabels[feature]?.[lang === 'en' ? 1 : 0] || featureLabels[feature] || feature;
 const failures = [];
 let nearbyCount = 0;
+let eventSections = 0, upcomingVenues = 0;
 const localizedVenueText = (venue, field, lang) => String((lang === 'en'
   ? (venue[`${field}_en`] || venue[field])
   : venue[field]) || '').trim();
@@ -72,6 +73,27 @@ for (const lang of ['ja', 'en']) {
     const faqLd = json.find((item) => item['@type'] === 'FAQPage');
     const faqJson = faqLd?.mainEntity?.length || 0;
     if (faqVisible !== faqJson) failures.push(`${lang}/${venue.id}: FAQの表示数(${faqVisible})とJSON-LD(${faqJson})が不一致`);
+    /* SEO A6（2026-12 読みやすさ改修で仕様変更。前は見出しを見ていなかった。見出しは常に「Upcoming at 名前」だった）:
+       予定が1件以上 → 見出しは「この会場の予定」（英語 Upcoming at 名前）で Upcoming のボタンあり。
+       予定が0件 → 見出しは「これまでの開催」（英語 Past events at 名前）で Upcoming のボタンも Upcoming の文字も無い。 */
+    const events = html.match(/<section class="venue-events"[\s\S]*?<\/section>/)?.[0];
+    if (events) {
+      eventSections += 1;
+      const heading = (events.match(/<h2 class="disp">([\s\S]*?)<\/h2>/)?.[1] || '').replace(/<[^>]+>/g, '');
+      const upcomingRows = (events.match(/data-venue-event-status="upcoming"/g) || []).length;
+      const hasUpcomingButton = events.includes('data-venue-event-toggle="upcoming"');
+      if (upcomingRows) {
+        upcomingVenues += 1;
+        const want = lang === 'en' ? 'Upcoming at ' : 'この会場の予定';   // 英語の会場名は表示用の名前（例 Spotify O-EAST）なので頭だけ見る
+        if (!heading.includes(want)) failures.push(`${lang}/${venue.id}: 予定${upcomingRows}件なのに見出しが「${heading}」`);
+        if (!hasUpcomingButton) failures.push(`${lang}/${venue.id}: 予定があるのに Upcoming のボタンが無い`);
+        if (!events.includes('data-venue-event-default="upcoming"')) failures.push(`${lang}/${venue.id}: 予定があるのに最初に過去の回を出す`);
+      } else {
+        const want = lang === 'en' ? 'Past events at ' : 'これまでの開催';
+        if (!heading.includes(want) || /upcoming|この会場の予定|これからの予定/i.test(heading)) failures.push(`${lang}/${venue.id}: 予定0件なのに見出しが「${heading}」`);
+        if (hasUpcomingButton) failures.push(`${lang}/${venue.id}: 予定0件なのに Upcoming のボタンがある`);
+      }
+    }
     if (lang === 'ja') nearbyCount += count;
   }
 }
@@ -95,5 +117,6 @@ for (const lang of ['ja', 'en']) {
   }
 }
 if (!nearbyCount) failures.push('近隣会場ブロックが1件も生成されていない');
+if (!eventSections || !upcomingVenues) failures.push(`会場の開催の区画の確かめが空回り（区画 ${eventSections}・予定あり ${upcomingVenues}）`);
 if (failures.length) { console.log('VENUES詳細ページに問題があります:'); failures.forEach(f => console.log('  ✗ ' + f)); process.exit(1); }
-console.log(`  ✅ JSON-LD / INFORMATION / GOOD TO KNOW / 近隣4件上限（${venues.length}件 × JA/EN）`);
+console.log(`  ✅ JSON-LD / INFORMATION / GOOD TO KNOW / 近隣4件上限 / 開催の区画の見出し（区画 ${eventSections}・予定あり ${upcomingVenues}）（${venues.length}件 × JA/EN）`);

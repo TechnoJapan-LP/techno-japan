@@ -22,7 +22,20 @@
   var prefix = isEn ? '/en' : '';
   // data-hub.js はトップレベル const を使うため、window のプロパティにはならない。
   // 同じ classic script の字句環境から直接読み、未読込時だけ空配列にする。
-  var articles = (typeof ARTICLES !== 'undefined' ? ARTICLES : []).filter(function (a) { return a && a.id && String(a.status || '').toLowerCase() !== 'draft'; }).sort(function (a, b) { return String(b.date || '').localeCompare(String(a.date || '')); });
+  /* 予約公開した記事は publishAt（日本時間）の日付が実際の公開日。data-hub.js の date は
+     原稿を作った日のままのことがある。詳細ページは scripts/lib/article-published.mjs が
+     同じ規則で読み替える。片方だけ直さないこと（news-phase3.js にも同じ関数がある）。 */
+  function publishedDate(article) {
+    var raw = String(article && article.publishAt || '').trim();
+    var normalized = '';
+    if (/^\d{4}-\d{2}-\d{2}$/.test(raw)) return raw;
+    if (/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(raw)) normalized = raw + ':00+09:00';
+    else if (/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}$/.test(raw)) normalized = raw + '+09:00';
+    else if (/^\d{4}-\d{2}-\d{2}T/.test(raw) && /Z$|[+-]\d{2}:?\d{2}$/.test(raw)) normalized = raw;
+    var time = normalized ? Date.parse(normalized) : NaN;
+    return isNaN(time) ? String(article && article.date || '') : new Date(time + 9 * 60 * 60 * 1000).toISOString().slice(0, 10);
+  }
+  var articles = (typeof ARTICLES !== 'undefined' ? ARTICLES : []).map(function (a) { return a && a.publishAt ? Object.assign({}, a, {date: publishedDate(a)}) : a; }).filter(function (a) { return a && a.id && String(a.status || '').toLowerCase() !== 'draft'; }).sort(function (a, b) { return String(b.date || '').localeCompare(String(a.date || '')); });
   var allFestivals = typeof FESTIVALS !== 'undefined' ? FESTIVALS : [];
   var festivals = allFestivals.map(function (f) { return Object.assign({}, f, {_range: tjMagRange(f.date)}); }).filter(function (f) { return f._range; });
   var artists = typeof ARTISTS !== 'undefined' ? ARTISTS : [], venues = typeof VENUES !== 'undefined' ? VENUES : [];
@@ -191,8 +204,8 @@
       + (t.sub ? '<p class="top2-card-sub">' + esc(t.sub) + '</p>' : '') + '</a>';
   }).join('');
 
-  /* 5. ツアーの枠（ユニット6まで hidden）。街の会場の数は VENUES から数える。
-     東京は東京都だけ（決定事項 §7）。地域の対応表は TJ_TAXONOMY（会場一覧の ?region= と同じ数え方）。 */
+  /* 5. ツアーの枠（日本で遊ぶ）。街の会場の数は VENUES から数える。
+     東京は東京都だけ（運営の決定）。地域の対応表は TJ_TAXONOMY（会場一覧の ?region= と同じ数え方）。 */
   var cityList = document.getElementById('top2-tour-cities');
   if (cityList) {
     var venueRegion = window.tjVenueRegion || function () { return ''; };
@@ -203,6 +216,23 @@
     cityList.innerHTML = cityRows.filter(function (c) { return c.n > 0; }).map(function (c) {
       return '<li><a href="' + prefix + '/venues.html?region=' + c.region + '"><span>' + esc(isEn ? c.en : c.ja) + '</span><span class="top2-tour-city-count">' + c.n + '</span></a></li>';
     }).join('');
+  }
+
+  /* ツアーの「次の日程」。台本が tour.json の受付中の日を data-tour-dates に全部書く。
+     日本時間の今日以降で一番早い日をここで選ぶ（ビルドの時刻で決めない。日付が過ぎただけで生成物が変わらないように）。
+     無ければ何も出さない（枠の「最初のツアーは〜から」の行のまま）。 */
+  var tourCard = root.querySelector('.top2-tour-card[data-tour-dates]');
+  var tourNext = tourCard && tourCard.querySelector('.top2-tour-next');
+  if (tourNext) {
+    var nextTour = String(tourCard.getAttribute('data-tour-dates') || '').split(/\s+/).filter(function (d) { return /^\d{4}-\d{2}-\d{2}$/.test(d) && d >= today; }).sort()[0];
+    if (nextTour) {
+      var tp = nextTour.split('-').map(Number);
+      var tw = new Date(Date.UTC(tp[0], tp[1] - 1, tp[2])).getUTCDay();
+      tourNext.textContent = isEn
+        ? 'Next date: ' + ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][tw] + ' ' + tp[2] + ' ' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][tp[1] - 1] + ' ' + tp[0]
+        : '次の日程: ' + tp[0] + '年' + tp[1] + '月' + tp[2] + '日（' + ['日', '月', '火', '水', '木', '金', '土'][tw] + '）';
+      tourNext.hidden = false;
+    }
   }
 
   if (typeof window.tjMagNewsletter === 'function') window.tjMagNewsletter(root.querySelector('[data-tj-newsletter]'));

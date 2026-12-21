@@ -51,8 +51,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/common.css?v=65">
-<link rel="stylesheet" href="/top-phase2.css?v=23">
+<link rel="stylesheet" href="/common.css?v=66">
+<link rel="stylesheet" href="/top-phase2.css?v=25">
 
 <script type="application/ld+json">
 {
@@ -81,7 +81,16 @@
   "inLanguage": [
     "ja",
     "en"
-  ]
+  ],
+  "foundingDate": "2024-02",
+  "address": {
+    "@type": "PostalAddress",
+    "addressCountry": "JP"
+  },
+  "masthead": "https://techno-japan.media/about.html#team",
+  "employee": {
+    "@id": "https://techno-japan.media/about.html#editor-in-chief"
+  }
 }
 </script>
 <script type="application/ld+json">
@@ -93,14 +102,7 @@
   "url": "https://techno-japan.media/",
   "description": "Japan's underground techno and house music media platform.",
   "publisher": {
-    "@type": "Organization",
-    "name": "TECHNO JAPAN",
-    "url": "https://techno-japan.media/",
-    "logo": "https://techno-japan.media/images/logo-512.png",
-    "sameAs": [
-      "https://www.instagram.com/techno.japan_/",
-      "https://www.threads.net/@techno.japan_"
-    ]
+    "@id": "https://techno-japan.media/#org"
   },
   "potentialAction": {
     "@type": "SearchAction",
@@ -148,6 +150,7 @@
     <a href="/en/festivals.html">Festivals</a>
     <a href="/en/artists.html">Artists</a>
     <a href="/en/venues.html">Venues</a>
+    <a href="/en/tour.html">Tour</a>
     <a href="/en/about.html">About</a>
     <button class="gs-trigger" type="button" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.35-4.35M11 19a8 8 0 1 1 0-16 8 8 0 0 1 0 16Z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>Search</span></button>
     <span class="nav-lang"><a href="/">JA</a><span class="nav-lang-sep">/</span><span class="nav-lang-cur">EN</span></span>
@@ -163,7 +166,8 @@
     <a href="/en/festivals.html" class="nav-ov-item" style="animation-delay:0.18s"><span class="nav-ov-num">03</span><span class="nav-ov-label">Festivals</span><span class="nav-ov-note">Index</span></a>
     <a href="/en/artists.html" class="nav-ov-item" style="animation-delay:0.24s"><span class="nav-ov-num">04</span><span class="nav-ov-label">Artists</span><span class="nav-ov-note">Database</span></a>
     <a href="/en/venues.html" class="nav-ov-item" style="animation-delay:0.30s"><span class="nav-ov-num">05</span><span class="nav-ov-label">Venues</span><span class="nav-ov-note">Clubs & sites</span></a>
-    <a href="/en/about.html" class="nav-ov-item" style="animation-delay:0.36s"><span class="nav-ov-num">06</span><span class="nav-ov-label">About</span><span class="nav-ov-note"></span></a>
+    <a href="/en/tour.html" class="nav-ov-item" style="animation-delay:0.36s"><span class="nav-ov-num">06</span><span class="nav-ov-label">Tour</span><span class="nav-ov-note"></span></a>
+    <a href="/en/about.html" class="nav-ov-item" style="animation-delay:0.42s"><span class="nav-ov-num">07</span><span class="nav-ov-label">About</span><span class="nav-ov-note"></span></a>
   </nav>
   <div class="nav-ov-foot">
     <div class="nav-ov-sub"><a href="/en/submit.html">Apply</a><a href="/en/writers.html">Writer</a><a href="/en/favorites.html">Favorites</a></div>
@@ -180,7 +184,7 @@
   <section class="top2-wrap top2-section" id="top2-stories"><div class="top2-head"><h2>Stories</h2><a href="/en/news.html">All stories</a></div><ul class="top2-cats" id="top2-cats"></ul><!-- STATIC_LINKS:FILTER_TOP_CATEGORIES:START -->
 <noscript><a class="chip tax-chip" href="/en/news.html?category=NEWS">News</a><a class="chip tax-chip" href="/en/news.html?category=FESTIVAL%26RAVE">Festivals &amp; Raves</a><a class="chip tax-chip" href="/en/news.html?category=INTERVIEW">Interviews</a><a class="chip tax-chip" href="/en/news.html?category=REPORT">Reports</a><a class="chip tax-chip" href="/en/news.html?category=GUIDE">Guides</a></noscript>
 <!-- STATIC_LINKS:FILTER_TOP_CATEGORIES:END --><div class="top2-story-grid" id="top2-story-grid"></div></section>
-  <!-- ツアーの枠: ユニット6でツアーのページができたら .top2-tour-card を tour.html へのリンク（a 要素）に戻し、hidden を外す（今はページが無いので実在しないリンクを置かない） --><section class="top2-wrap top2-section" id="top2-tour" hidden><div class="top2-head"><h2>Visiting Japan</h2></div><div class="top2-tour-grid"><div class="top2-tour-card" data-tour-page="tour"><span class="top2-tour-kicker">TECHNO JAPAN PRESENTS</span><span class="top2-tour-name">TOKYO PARTY TOUR</span><span class="top2-tour-lead">Spend the night at two or three techno and house parties in Tokyo with a small group and a Techno Japan guide.</span><span class="top2-tour-facts">US$80 per person. Club entry not included.<br>First tours from late January 2027</span><span class="top2-tour-more">See the tour</span></div><div class="top2-tour-cities"><p class="top2-tour-cities-label">Explore by city</p><ul class="top2-tour-city-list" id="top2-tour-cities"></ul></div></div></section>
+  <!-- ツアーの枠（日本で遊ぶ）: hidden と data-tour-dates は台本（fillTopTour）が tour.json と SHOW_TOUR_NAV から毎ビルド書く。手で直さない --><section class="top2-wrap top2-section" id="top2-tour"><div class="top2-head"><h2>Visiting Japan</h2></div><div class="top2-tour-grid"><a class="top2-tour-card" href="/en/tour.html" data-tour-dates=""><span class="top2-tour-kicker">TECHNO JAPAN PRESENTS</span><span class="top2-tour-name">TOKYO PARTY TOUR</span><span class="top2-tour-lead">Spend the night at two or three techno and house parties in Tokyo with a small group and a Techno Japan guide.</span><span class="top2-tour-facts">US$80 per person. Club entry not included.<br>First tours from late January 2027</span><span class="top2-tour-next" hidden></span><span class="top2-tour-more">See the tour</span></a><div class="top2-tour-cities"><p class="top2-tour-cities-label">Explore by city</p><ul class="top2-tour-city-list" id="top2-tour-cities"></ul></div></div></section>
   <section class="top2-newsletter tj-dark" data-tj-newsletter></section>
 </div>
 <div id="top-ssr-links" class="home-ssr-links">
@@ -198,13 +202,13 @@
   <li><a href="/en/festivals/festival-fruezinho.html">FESTIVAL FRUEZINHO — 2027 · Tachikawa Stage Garden, Tokyo</a></li>
   <li><a href="/en/festivals/rural.html">rural — 2027 · nowhere CAMP, Fukushima</a></li>
   <li><a href="/en/festivals/fuji-rock.html">FUJI ROCK — 2027 · Naeba Ski Resort, Niigata</a></li>
+  <li><a href="/en/articles/awakenings-upclose-2027-info.html">Awakenings Upclose 2027 | Tokyo&#39;s Haruka joins the Saturday bill as Awakenings turns 30</a></li>
   <li><a href="/en/articles/synthasia-chamber-matricaria-2026-info.html">SYNTHASIA CHAMBER: MATRICARIA | Korea&#39;s SYNTHASIA and Japan&#39;s MATRICARIA share a night in a converted Seoul factory</a></li>
   <li><a href="/en/articles/kyotophonie-2027-info.html">KYOTOPHONIE 2027 | Thomas Bangalter curates a month on time across Kyoto&#39;s temples, halls and a club</a></li>
   <li><a href="/en/articles/querico-yoyaku-2026-info.html">QUERICO × YOYAKU | Paris record culture lands in Osaka and Tokyo</a></li>
   <li><a href="/en/articles/fly-to-the-moon-2026-info.html">Fly To The Moon | Five days, six stages, and one island in Thailand to see in 2027</a></li>
   <li><a href="/en/articles/the-vault-denki-bodhisattva-2026-info.html">THE VAULT × DENKI BODHISATTVA | A 7.5-hour Christmas horror rave in a sealed bank vault in Taichung</a></li>
   <li><a href="/en/articles/rural-2027-lineup.html">rural 2027 | First 11 acts announced, with Djrum returning alongside Jane Fitz and Stanislav Tolkachev</a></li>
-  <li><a href="/en/articles/rdc-2027-lineup.html">Rainbow Disco Club 2027 | Full lineup of 22 acts revealed with Carl Craig and Mad Professor</a></li>
   <li><a href="/en/articles/nippachi-2026-info.html">Nippachi Festival | A first Tokyo edition at Kanda Myojin, a shrine nearing its 1,300th year</a></li>
 </ul>
 <!-- STATIC_LINKS:TOP:END -->
@@ -221,12 +225,13 @@
         <a href="/en/festivals.html">Festivals</a>
         <a href="/en/artists.html">Artists</a>
         <a href="/en/venues.html">Venues</a>
+        <a href="/en/tour.html">Tour</a>
         <a href="/en/about.html">About</a>
         <a href="/en/submit.html">Apply</a>
         <a href="/en/writers.html">Writers</a>
         <a href="/en/favorites.html">Favorites</a>
       </div>
-      <a class="preferred-source preferred-source-footer" href="https://www.google.com/preferences/source?q=techno-japan.media" target="_blank" rel="noopener">Add TECHNO JAPAN as a preferred source on Google ↗</a>
+      <a class="preferred-source preferred-source-footer" href="https://www.google.com/preferences/favorites?q=techno-japan.media" target="_blank" rel="noopener">Add TECHNO JAPAN to favorites on Google ↗</a>
     </div>
     <span class="footer-social"><a href="https://www.instagram.com/techno.japan_/" target="_blank" rel="noopener">Instagram</a><a href="https://www.threads.net/@techno.japan_" target="_blank" rel="noopener">Threads</a></span>
   </div>
@@ -235,15 +240,15 @@
 <!-- tj:footer:end -->
 
 <script src="/common.js?v=25" defer></script>
-<script src="/magazine.js?v=11"></script>
+<script src="/magazine.js?v=12"></script>
 <script src="/favorites.js?v=6" defer></script>
 <script src="/search.js?v=13" defer></script>
 <!-- localize.js は defer にしない。下のインライン描画が同期実行で tjLocalized を呼ぶ -->
 <script src="/localize.js?v=16"></script>
-<script src="/image-derivatives.js?v=114"></script>
+<script src="/image-derivatives.js?v=116"></script>
 <script src="/data-hub.js?v=11"></script>
-<script src="/image-dimensions.js?v=154"></script>
-<script src="/top-phase2.js?v=20"></script>
+<script src="/image-dimensions.js?v=156"></script>
+<script src="/top-phase2.js?v=23"></script>
 <!-- Service Worker registration -->
 <script>
   if ('serviceWorker' in navigator) {

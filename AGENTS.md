@@ -146,7 +146,7 @@ gh workflow run "Publish pipeline"
 
 **2. ブラウザ側 —— CMS を実際に開いて、変更した処理を呼ぶ**
 
-- CMS は `?cb=<乱数>` を付けて開く（**cms.html は max-age=600 でキャッシュされる**）
+- CMS は `?cb=<乱数>` を付けて開く（本番は Cloudflare 配信で cms.html は毎回確認〔max-age=0, must-revalidate〕。ブラウザや途中の古い版を避けるため付ける）
 - 変更した関数を実データまたは擬似データで**実行し、例外が出ないこと**を確認
 - ⚠ **`new Function` / `eval` は CSP（`script-src 'self' 'unsafe-inline'`）で動かない**。
   Node で動いても本番では動かない。`scripts/check_data_hub.mjs` が混入を止める

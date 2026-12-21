@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate generated festival card derivatives and their manifest."""
+"""Validate generated card, hero and article derivatives and their manifest."""
 import json
 import re
 from pathlib import Path
@@ -38,7 +38,12 @@ def entries(value):
 
 data = (ROOT / "LP/data.js").read_text(encoding="utf-8")
 article_section = data.split("const ARTICLES = [", 1)[-1].split("\n];", 1)[0]
-article_heroes = set(re.findall(r'image:\s*"(images/articles/[^"?]+\.webp)"', article_section))
+article_heroes = set(re.findall(
+    r'\bimage:\s*"/?(images/(?:festivals|artists|venues|articles)/[^"/?]+\.webp)"', article_section
+))
+missing_heroes = article_heroes - mapping.keys()
+if missing_heroes:
+    raise SystemExit(f"記事画像がmanifestにありません: {sorted(missing_heroes)}")
 article_bodies = set()
 for body in re.findall(r"\bbody(?:_en)?:\s*`([\s\S]*?)`", article_section):
     article_bodies.update(re.findall(r"images/articles/[^\"'<>\s)]+\.webp", body))
@@ -67,10 +72,14 @@ for source, value in mapping.items():
                 raise SystemExit(f"1440px超のフェス画像にxl派生がありません: {source}")
             if any(path.endswith("-xxl.webp") for path, _ in hero_srcset):
                 raise SystemExit(f"フェス画像に不要なxxl派生があります: {source}")
-    if source in article_heroes and isinstance(value, dict):
+    if source in article_heroes:
         article_sources += 1
-        if not all(value.get("aspect", {}).get(name) for name in ("wide", "square", "fourThree")):
+        if not isinstance(value, dict) or not all(
+            value.get("aspect", {}).get(name, {}).get("center") for name in ("wide", "square", "fourThree")
+        ):
             raise SystemExit(f"記事画像の3アスペクト派生がありません: {source}")
+    # 他フォルダは既存のsrcsetと原本を使う。幅基準のxl/xxlは記事フォルダだけ。
+    if source in article_heroes and source.startswith("images/articles/"):
         hero_srcset = value.get("heroSrcset") or []
         if not hero_srcset:
             raise SystemExit(f"記事heroのxl派生がありません: {source}")

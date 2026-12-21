@@ -490,9 +490,12 @@
       if (!group || group.hidden || group.scrollWidth <= group.clientWidth) return;
       var active = group.querySelector('.tax-chip.on');
       if (!active) return;
-      var box = group.getBoundingClientRect(), chipBox = active.getBoundingClientRect(), pad = 16;
-      if (chipBox.right > box.right) group.scrollLeft += Math.ceil(chipBox.right - box.right + pad);
-      else if (chipBox.left < box.left) group.scrollLeft -= Math.ceil(box.left - chipBox.left + pad);
+      var box = group.getBoundingClientRect(), chipBox = active.getBoundingClientRect();
+      /* 余白は16px。ただし札が段の幅に近い時は、左右どちらの端もはみ出さないよう余白を縮める（2026-12 ユニット7。
+         前は右に16px空けて送るため、幅 360 で札の左端が段の外に出ていた）。 */
+      var pad = Math.max(0, Math.min(16, Math.floor((box.width - chipBox.width) / 2)));
+      if (chipBox.right > box.right - pad) group.scrollLeft += Math.ceil(chipBox.right - box.right + pad);
+      else if (chipBox.left < box.left + pad) group.scrollLeft -= Math.ceil(box.left - chipBox.left + pad);
     });
   }
   function render() {

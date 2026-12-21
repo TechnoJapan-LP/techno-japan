@@ -97,17 +97,60 @@ const BASE = {
   FESTIVALS: [{ ID: 'f1', DATE: '2026-10-02', LOCATION: 'X', LOCATION_JA: '' }],
   ARTISTS: [{ ID: 'a1' }],
   VENUES: [{ ID: 'v1' }],
-  ARTICLES: [{ ID: 'ar1' }],
+  ARTICLES: [{ id: 'ar1', image: 'images/articles/ar1.webp' }],
   EVENTS: [],
 };
 
-let failed = 0;
+let failed = 0, total = 0;
 const check = (name, pass, detail = '') => {
+  total++;
   if (pass) console.log(`  ✅ ${name}`);
   else { console.log(`  ❌ ${name}${detail ? ' — ' + detail : ''}`); failed++; }
 };
 
 const c = makeCtx();
+
+{
+  console.log('記事のメイン画像');
+  const ctx=makeCtx();
+  let confirms=0;
+  ctx.confirm=()=>{ confirms++; return true; };
+  const guard=ARTICLES=>ctx.__T.publishSanityCheck({...BASE, ARTICLES});
+  const article={id:'test', title:'記事タイトル', status:'published'};
+  for(const image of ['images/festivals/a.webp','images/artists/a.webp','images/venues/a.webp',
+    'images/articles/a.webp','/images/articles/a.webp','images/articles/a.jpg','images/articles/a.jpeg','images/articles/a.png']){
+    check(image+' は通す', guard([{...article,image}]).ok===true);
+  }
+  for(const [reason,images] of [
+    ['メイン画像が空欄です',[undefined,'',' 　']],
+    ['外部サイトの画像URLです',['https://example.org/a.webp','http://example.org/a.jpg','//example.org/a.webp','https://lh3.googleusercontent.com/d/abc']],
+    ['サイトで使えない画像の場所または形式です',['images/other/a.webp','images/articles/sub/a.webp','images/articles/a.gif',
+      'images/articles/a.heic','images/articles/a.webp?v=1','images/articles/a b.webp','images/articles/a"b.webp',"images/articles/a'b.webp"]],
+  ]){
+    for(const image of images){
+      const result=guard([{...article,image}]);
+      check(JSON.stringify(image)+' を止めてタイトルと理由を表示', result.ok===false &&
+        result.message.includes('「記事タイトル」 — '+reason) && (!reason.startsWith('サイト') || result.message.includes('（'+image+'）')),result.message);
+    }
+  }
+  check('予約記事も止める',guard([{...article,status:'scheduled',publishAt:'2099-01-01T09:00'}]).ok===false);
+  check('ステータス空欄も止める',guard([{...article,status:''}]).ok===false);
+  for(const status of ['draft','review','archived','scheduled']){
+    check(status+'（予約日時なし）は無視',guard([{...article,status}]).ok===true);
+  }
+  check('IDなしは無視',guard([{title:'未入力'},{id:' '}]).ok===true);
+  const many=guard(Array.from({length:11},(_,i)=>({id:'id-'+i})));
+  check('タイトルなしはIDで10件まで表示し残数を示す',many.ok===false &&
+    many.message.split('  ・').length===11 && many.message.includes('「id-9」') && !many.message.includes('「id-10」') && many.message.includes('…他 1 件'));
+  const long='あ'.repeat(80);
+  check('不正な値は80字まで',guard([{...article,image:long+'末尾'}]).message.includes('（'+long+'）'));
+  check('画像検査でconfirmを呼ばない',confirms===0);
+  const rows=vm.runInNewContext(fs.readFileSync(path.join(ROOT,'LP','data.js'),'utf8')+'\nARTICLES');
+  // 保存済みの全行を、ステータスによる検査のスキップなしで確認。
+  const current=guard(rows.map(({id,title,image})=>({id,title,image,status:'published'})));
+  check('LP/data.js の ARTICLES 全'+rows.length+'件の画像が通る',
+    rows.length>0 && rows.every(r=>String(r.id||'').trim()) && current.ok===true,current.message);
+}
 
 /* --- -1. 空コミットを成功扱いしない経路 ------------------------------- */
 {
@@ -349,7 +392,7 @@ const c = makeCtx();
 
   const withCol = (col) => c.__T.publishSanityCheck({
     ...BASE,
-    ARTICLES: [{ id: 'a1', title: 'T', status: 'published', [col]: 'loa-lost-paradise', _row: 2 }],
+    ARTICLES: [{ id: 'a1', title: 'T', status: 'published', image: 'images/articles/a1.webp', [col]: 'loa-lost-paradise', _row: 2 }],
   });
 
   // confirm は true を返すので ok:true のまま。message ではなく
@@ -377,7 +420,7 @@ const c = makeCtx();
     asked.length === 0, asked.join(' / '));
 
   asked.length = 0;
-  c.__T.publishSanityCheck({ ...BASE, ARTICLES: [{ id:'a1', title:'T', status:'published', _row:2 }] });
+  c.__T.publishSanityCheck({ ...BASE, ARTICLES: [{ id:'a1', title:'T', status:'published', image:'images/articles/a1.webp', _row:2 }] });
   check('列が無いだけなら鳴らない', asked.length === 0);
 
   c.confirm = () => true;
@@ -392,7 +435,7 @@ const c = makeCtx();
   // canonicalizeRows を通した後の行（小文字キーと正しい綴りが両方ある）。
   asked.length = 0;
   c.__T.publishSanityCheck({ ...BASE, ARTICLES: [
-    { id:'a1', title:'T', status:'published', _row:2,
+    { id:'a1', title:'T', status:'published', image:'images/articles/a1.webp', _row:2,
       festivalid:'loa', festivalId:'loa', readtime:3, readTime:3 },
   ]});
   check('取得経路の都合で小文字キーが残っていても黙る（2026-08-09 の誤報告）',
@@ -401,7 +444,7 @@ const c = makeCtx();
   // 名寄せできなかった場合だけ言う。
   asked.length = 0;
   c.__T.publishSanityCheck({ ...BASE, ARTICLES: [
-    { id:'a1', title:'T', status:'published', _row:2, 'festival id':'loa' },
+    { id:'a1', title:'T', status:'published', image:'images/articles/a1.webp', _row:2, 'festival id':'loa' },
   ]});
   check('正しい綴りが無ければ従来どおり指摘する',
     asked.some(m => m.includes('festivalId')), asked.join(' / '));
@@ -542,4 +585,4 @@ const c = makeCtx();
 
 console.log();
 if (failed) { console.log(`❌ ${failed}件の判定が誤っています`); process.exit(1); }
-console.log('✅ Publish 前の検査44件はすべて正しい');
+console.log(`✅ Publish 前の検査${total}件はすべて正しい`);

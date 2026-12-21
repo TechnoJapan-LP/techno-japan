@@ -121,7 +121,7 @@ html.tj-venues-hydrating:not(.tj-venues-rendered) .venues-grid-section {
   /* 2026-12 ユニット4: 地域の段は札が縮んで縦書きにならないよう、札は縮めず横に送る */
   .venues-chip-group .chip,
   .venues-chip-group .tax-label { flex: 0 0 auto; white-space: nowrap; }
-  .venues-region-chips { flex: 1 1 auto; min-width: 0; }
+  .venues-region-chips { flex: 1 1 auto; min-width: 0; padding-right: 2px; }   /* 2px: 最後の札まで送った時に、札の右の線が段の端の画素の端数で切れないように（2026-12 ユニット7） */
   .venues-subarea-chips { width: 100%; }
   #venues-type-chips { width: 100%; }
   .venues-map-toggle:not([hidden]) { display: inline-flex; flex: 0 0 auto; }
@@ -136,6 +136,12 @@ html.tj-venues-hydrating:not(.tj-venues-rendered) .venues-grid-section {
   .venues-grid { grid-template-columns: 1fr; gap: 32px; }
   .venue-grid-title { font-size: 32px; }
   .venues-grid-section { padding-top: 48px; }
+}
+/* 2026-12 ユニット7: 携帯（幅 430 以下）では、地域の札の小さな英字（OSAKA / KANSAI など）を出さない。
+   幅 360〜390 では「その他の日本 ELSEWHERE IN JAPAN 14」が段の見える幅（MAP の手前）より広く、選んでも件数まで入らなかったため。
+   段の名前「地域 REGION」の英字は残す。並べ方（横に送る1行）は変えない。英語ページの札には小さな英字が無いので変わらない。 */
+@media (max-width: 430px) {
+  .venues-region-chips .tax-chip .tj-en { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .venues-filters { transition: none; }

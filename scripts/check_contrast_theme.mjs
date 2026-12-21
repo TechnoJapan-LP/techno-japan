@@ -30,6 +30,9 @@
       地が半透明だと明るいページの上で白い字が消える（2026-12 検収で .article-hero が .04 だった）。
    5. ページを開いただけでは出ない窓も測る（2026-12 検収の指摘で足した）: 検索の窓（空と「tokyo」を
       入れた後）と、携帯のメニュー。窓の中の文字だけを測る。窓が開かなければ失敗。
+      フェスのページのタブ（プログラム・出演・開催の記録）も、タブを押して開いた区画の中を測る（2026-12 段D の検収で足した。
+      最初に開くのは概要のタブだけなので、プログラム表の出演のつなぎの文字 x・& の比 2.40 を見逃していた）。見本は
+      プログラム表・つなぎの文字・SPECIAL の枠がある mutek と wonderfruit-kyoto（日英）。区画が開かなければ失敗。
 
    対象: トップ・4一覧・About・掲載申請・ライター・お気に入り・404・地図（日英）、
    記事は全ファイル（日英。転送用の空のページは除く）、フェス・アーティスト・会場は各2枚、書き手1枚（日英）。
@@ -86,6 +89,8 @@ const STATES = [
   { p: '/en/news.html', state: 'menu', root: '.nav-overlay', mobileOnly: true },
   { p: '/festivals/ensou.html', state: 'menu', root: '.nav-overlay', mobileOnly: true },
   { p: '/en/festivals/ensou.html', state: 'menu', root: '.nav-overlay', mobileOnly: true },
+  ...['/festivals/mutek.html', '/en/festivals/mutek.html'].flatMap((p) => ['programs', 'lineup', 'editions'].map((tab) => ({ p, state: 'tab', tab, root: `#${tab}` }))),
+  ...['/festivals/wonderfruit-kyoto.html', '/en/festivals/wonderfruit-kyoto.html'].flatMap((p) => ['programs', 'lineup'].map((tab) => ({ p, state: 'tab', tab, root: `#${tab}` }))),
 ].filter((s) => !ONLY || ONLY.includes(s.p));
 
 const MIME = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.ico': 'image/x-icon' };
@@ -275,6 +280,9 @@ try {
         await send('Runtime.evaluate', { expression: `window.openGlobalSearch ? window.openGlobalSearch() : document.querySelector('.gs-trigger')?.click()` });
         await delay(1500);
         if (job.query) { await send('Runtime.evaluate', { expression: `(() => { const i = document.querySelector('#gs-input'); if (i) { i.value = ${JSON.stringify(job.query)}; i.dispatchEvent(new Event('input')); } })()` }); await delay(800); }
+      } else if (job.state === 'tab') {
+        await send('Runtime.evaluate', { expression: `document.querySelector('[data-festival-tab=${JSON.stringify(job.tab)}]')?.click()` });
+        await delay(1000);
       } else if (job.state === 'menu') {
         await send('Runtime.evaluate', { expression: `document.querySelector('.nav-hamburger')?.click()` });
         await delay(1000);
@@ -282,7 +290,7 @@ try {
       const out = await send('Runtime.evaluate', { expression: `(${MEASURE})(${JSON.stringify(job.root || null)})`, returnByValue: true });
       const v = out.result?.value || { error: JSON.stringify(out.exceptionDetails || out.result).slice(0, 300), fails: [], small: [], checked: 0 };
       if (job.state && !v.error && !v.checked) v.error = '窓の中で測れた文字が0件（窓が開き切っていない）';
-      const label = job.state ? `${job.p} [${job.state}${job.query ? ':' + job.query : ''}]` : job.p;
+      const label = job.state ? `${job.p} [${job.state}${job.query ? ':' + job.query : ''}${job.tab ? ':' + job.tab : ''}]` : job.p;
       results.push({ page: label, width: job.w, ...v });
       const n = (v.fails || []).length + (v.small || []).length;
       if (n || v.error) console.log(`  ✗ ${label} @${job.w}: 比 ${v.fails?.length || 0}件 / 12px未満 ${v.small?.length || 0}件${v.error ? ' / ' + v.error : ''}`);

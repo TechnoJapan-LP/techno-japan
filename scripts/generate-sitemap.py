@@ -47,6 +47,9 @@ STATIC_PAGES = [
     {"path": "/en/venues.html", "priority": "0.8", "changefreq": "weekly"},
     {"path": "/en/news.html", "priority": "0.9", "changefreq": "daily"},
     {"path": "/en/about.html", "priority": "0.5", "changefreq": "monthly"},
+    # 2026-12 ユニット6: ツアーのページ（日英）
+    {"path": "/tour.html", "priority": "0.6", "changefreq": "weekly"},
+    {"path": "/en/tour.html", "priority": "0.6", "changefreq": "weekly"},
 ]
 
 
@@ -401,7 +404,10 @@ def main():
         if is_noindex_page(html) or aid not in article_data or not is_article_live(article_data[aid], build_now_value):
             continue
         article_ids.append(aid)
-        article_lastmod = record_date(article_data.get(aid, {}), "updatedAt", "date")
+        # 予約公開した記事は publishAt が実際の公開日（date はそれより早いことがある）。
+        published_on = record_date(article_data.get(aid, {}), "publishAt", "date")
+        updated_on = record_date(article_data.get(aid, {}), "updatedAt")
+        article_lastmod = max([d for d in (published_on, updated_on) if d], default=None)
         urls.append({
             "loc": f"{BASE_URL}/articles/{aid}.html",
             "lastmod": article_lastmod.isoformat() if article_lastmod else git_file_date(f, f"{BASE_URL}/articles/{aid}.html", today, shallow, previous_lastmods),

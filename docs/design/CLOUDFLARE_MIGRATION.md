@@ -101,7 +101,7 @@ Worker は静的アセットの miss のときだけ動き、`/` や `/en/` に�
 - AGENTS.md・監視（production-sync-watchdog 等）の「GitHub Pages」前提の記述を直す。
 
 ## 戻し方
-- 段階4の後に問題が出たら、apex の A レコード4件と `www` の CNAME を **DNS only** に戻す。数秒で切り戻せ、コミットは不要。GitHub Pages は段階5まで並行で更新され続けているので、中身は最新のまま。
+段階5以降は、先に GitHub Pages への配信を再開してから DNS を切り替える。手順は[段階5 実施記録（2026-12-18）](#段階5-実施記録2026-12-18)を参照。
 
 ## 進み具合（2026-11-30）
 - 段階0〜2: 完了。`_headers` 導入済み。再訪時の HTML は「毎回確認」のまま（ユーザー判断 2026-11-30）。
@@ -126,3 +126,15 @@ Worker は静的アセットの miss のときだけ動き、`/` や `/en/` に�
 - Publish pipeline で `Deploy to GitHub Pages` が一時エラー（Deployment failed, try again later）で失敗し、後ろの Cloudflare 配信が skipped になって本番が更新されなかった（手動再実行で復旧）。
 - `publish-pipeline.yml` / `deploy-pages.yml` を「Cloudflare（本番・失敗したらジョブ失敗・トークン未登録もエラー）→ GitHub Pages（continue-on-error、失敗時は警告とサマリー）」の順に変更。`_headers` は Cloudflare 配信後に消し、Pages の成果物には入れない（従来どおり）。
 - 段階5で GitHub Pages の手順を外すときは、Pages の3ステップ（Setup / Upload / Deploy）と警告ステップを消す。
+
+## 段階5 実施記録（2026-12-18）
+- `deploy-pages.yml` と `publish-pipeline.yml` から GitHub Pages への配信手順（Setup / Upload / Deploy / 警告）を削除し、本番の配信先を Cloudflare Workers に一本化した。`permissions` の `pages` と `id-token`、`environment` の `github-pages` も削除した。
+- `generate-meta.yml` やほかのスクリプトが名前やパスで呼び出すため、ワークフロー名「Deploy LP to GitHub Pages」とファイル名 `deploy-pages.yml` は据え置いた。
+- リポジトリの Pages 設定は有効のまま。`LP/CNAME` を外すと `github.io` 側で同じ内容が別 URL に出るおそれがあるため、残した。GitHub Pages の公開内容は 2026-12-18 時点で更新が止まる。
+- Netlify の DNS ゾーンの削除と、リポジトリ設定での Pages の無効化は、どちらもユーザーの判断に委ねる（未実施）。
+
+### GitHub Pages への切り戻し
+1. 段階5のコミットを revert し、`bash scripts/preflight.sh`（約30分）が全件成功してから main に push する。
+2. GitHub Pages への配信成功を確認する。Cloudflare の DNS で apex の A レコード4件と `www` の CNAME を **DNS only** に戻す。
+
+配信の再開が必要になったため、段階4のように数秒では切り戻せない。

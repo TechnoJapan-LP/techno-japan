@@ -2,7 +2,7 @@
 (function () {
   'use strict';
 
-  var PREFERRED_SOURCE_URL = 'https://www.google.com/preferences/source?q=techno-japan.media';
+  var PREFERRED_SOURCE_URL = 'https://www.google.com/preferences/favorites?q=techno-japan.media';
 
   function isoDate(value) {
     var match = String(value || '').trim().match(/^(\d{4})-(\d{2})-(\d{2})$/);
@@ -47,7 +47,7 @@
 
   /* 分け方の表（記事の種類・地域・時期・束ねるタグ・地名の日本語）。2026-12 読みやすさ改修 ユニット4。
      ⚠ 同じ表が scripts/build-detail-pages.mjs にもある。片方だけ直さない（scripts/check_taxonomy_mirror.mjs が止める）。
-     データの値（NEWS・TOKYO など）は変えず、見せる名前だけをここで決める。地域の「東京」は東京都だけ（決定事項 §7）。
+     データの値（NEWS・TOKYO など）は変えず、見せる名前だけをここで決める。地域の「東京」は東京都だけ（運営の決定）。
      regions[].places は小文字で比べる地名。'japan' は places を持たず「日本の地名で、東京と大阪・関西以外」。 */
   /* TJ_TAXONOMY:START */
   window.TJ_TAXONOMY = {
@@ -240,7 +240,7 @@
       + '<button type="submit">SUBSCRIBE</button>'
       + '</form>'
       + '<p class="mag-newsletter-preferred-source"><a href="' + PREFERRED_SOURCE_URL + '" target="_blank" rel="noopener">'
-      + (isEn ? 'Add TECHNO JAPAN as a preferred source on Google' : 'Google で TECHNO JAPAN を優先ソースに追加')
+      + (isEn ? 'Add TECHNO JAPAN to favorites on Google' : 'Google で TECHNO JAPAN をお気に入りに追加')
       + ' ↗</a></p>'
       + '</div>';
   };

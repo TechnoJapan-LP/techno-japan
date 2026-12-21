@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /* TOP の「これからのフェス・レイヴ」が開催期間の重なりを使い、JA/EN と各幅で同じ結果になることを確認する。
    2026-12 読みやすさ改修で仕様変更。前はボタン「All / This week（今日から7日）/ Festival / Rave」と
-   件数の表示「N events · this week」を見ていた。分け方の設計.md §5 のとおり、ボタンは
+   件数の表示「N events · this week」を見ていた。運営が決めた分け方のとおり、ボタンは
    「すべて／今週末／今月／来月」（範囲は日本時間）になり、件数0のボタンは出さず、全部0の時は
    「次の開催は M月D日、名前」の1行を出す。日付を固定して試す作り（fixedDate・emptyDate）は残した。 */
 import http from 'node:http';

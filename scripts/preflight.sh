@@ -103,9 +103,11 @@ run "共通ヘッダー・メニュー・フッター" python3 scripts/check_sha
 run "Google 優先ソース導線"           node scripts/check_preferred_source.mjs
 run "ハブのSEO・計測ヘッダー"          python3 scripts/check_hub_head.py
 run "分け方の表と絞り込みの URL"        node scripts/check_taxonomy_mirror.mjs   # 2026-12 ユニット4: magazine.js と台本の表が同じ・sitemap に ? 無し
+run "About の運営の区画"              node scripts/check_about_team.mjs        # 2026-12 ユニット5: 運営の中身・h1・題・エムダッシュ無し
 run "SNS シェア画像"                    node scripts/check_og_image.mjs
 run "大きい画像の配信"                  node scripts/check_image_delivery.mjs
 run "画像の軽量版"                      python3 scripts/check_image_derivatives.py
+run "記事メイン画像の切り抜き"           python3 scripts/check_article_hero_derivatives.py
 run "記事フィードと関連記事"              node scripts/check_feeds.mjs
 run "NEWS速報の表示回帰"                  node scripts/check_news_flash.mjs
 run "ハブ用データの整合"                  node scripts/check_data_hub.mjs
@@ -170,6 +172,7 @@ run "CMSの案内文が日本語"                   node scripts/check_cms_ja_me
 run "CMS共有ごみ箱の実ブラウザ操作"        node scripts/check_cms_trash_real.mjs
 run "GAS認証・メンバー・上書き防止"        node scripts/check_gas_auth_users.mjs
 run "GAS共有ごみ箱"                        node scripts/check_gas_trash.mjs
+run "GAS Publishの自動やり直し"           node scripts/check_gas_publish_retry.mjs
 run "CMSメンバーUI・ログインprobe"         node scripts/check_cms_members_browser.mjs
 run "CMS公開待ちの変更"                    node scripts/check_cms_pending_changes.mjs
 run "CMS公開待ちの変更（実ブラウザ）"         node scripts/check_cms_pending_changes_real.mjs
@@ -239,6 +242,8 @@ run "TOP ARTISTSランダム表示"             node scripts/check_top_artists.m
     && run "safe-area ヘッダー"            node scripts/check_safe_area_header.mjs
   # 2026-12 読みやすさ改修: 2段の日本語のメニューがロゴと重ならず1行に収まるか、マウスの印が白の引き算か
   run_timeout 300 "上のメニューの収まり"       node scripts/check_nav_fit.mjs
+  # 2026-12 ユニット6: ツアーのページ。受付の栓（準備中）・日程の出し分け（日付を固定）・禁止語・フォーム（送らずに確かめる）
+  run_timeout 300 "ツアーのページ"             node scripts/check_tour_page.mjs
   # 2026-12 読みやすさ改修: 102ページ × 幅2（1366・390）で、明るい地と黒い地の文字の比（4.5 / 大きい字 3）と
   # 12px 未満の文字を数える。1回 約2分（実測 1分50秒前後）。重いので FAST では省き、時間切れは 600 秒にした。
   run_timeout 600 "文字と地の色の比（全ページ）"  node scripts/check_contrast_theme.mjs
