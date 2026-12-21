@@ -10432,6 +10432,25 @@ function publishSanityCheck(d){
   CORE.concat(['EVENTS']).forEach(k => counts[k] = (d[k]||[]).length);
   const zero = CORE.filter(k => counts[k] === 0);
   if(zero.length) return {ok:false, message:'⛔ '+zero.join(', ')+' が0件です。シート取得に失敗している可能性が高いためPublishを中断しました。リロード後に再試行してください。'};
+  // build-image-derivatives.py の ARTICLE_HERO_IMAGE 対象外だと、3比率の
+  // 切り抜きが揃わず check_jsonld が失敗する。画像の同期待ちは pipeline に任せる。
+  const imageIssues=[];
+  for(const r of articlesForDataJs(d.ARTICLES)){
+    const id=String(r.id||'').trim();
+    if(!id) continue;
+    const image=articleImagePath(r.image);
+    if(/^\/?images\/(?:festivals|artists|venues|articles)\/[^/"'\s?\\]+\.webp$/.test(image)) continue;
+    const reason=!image.trim() ? 'メイン画像が空欄です'
+      : isExternalArticleImage(image) ? '外部サイトの画像URLです'
+      : 'サイトで使えない画像の場所または形式です（'+Array.from(String(r.image)).slice(0,80).join('')+'）';
+    imageIssues.push('  ・「'+(String(r.title||'').trim()||id)+'」 — '+reason);
+  }
+  if(imageIssues.length){
+    const detail=imageIssues.slice(0,10).join('\n')
+      +(imageIssues.length>10?'\n  …他 '+(imageIssues.length-10)+' 件':'');
+    return {ok:false, message:'⛔ メイン画像を直す必要がある記事があります。このまま公開すると、サイト全体の更新が止まります。\n'
+      +detail+'\n\nCMS の記事編集で、メイン画像をアップロードし直すか、画像一覧から選んで保存してから、もう一度公開してください。'};
+  }
   let prev = null;
   try { prev = JSON.parse(localStorage.getItem('tj_publish_counts')||'null'); } catch(_){}
   if(prev){
@@ -11316,13 +11335,16 @@ function buildVenuesJs(rows){
   return 'const VENUES = [\n'+items.join('\n')+'\n];';
 }
 // 記事のメイン画像はサイト内のパスだけ WebP にする。スキーム付き URL と // で始まる URL は原文を保つ。
-function articleImagePath(path){
-  return /^\s*(?:[a-z][a-z\d+.-]*:|\/\/)/i.test(path) ? path : webp(path);
+function isExternalArticleImage(path){
+  return /^\s*(?:[a-z][a-z\d+.-]*:|\/\/)/i.test(path);
 }
-function buildArticlesJs(rows){
+function articleImagePath(path){
+  return isExternalArticleImage(path) ? path : webp(path);
+}
+function articlesForDataJs(rows){
   // data.js retains empty/published rows and valid scheduled rows. Other
   // workflow states (review, archived, etc.) are not public data.js rows.
-  const published = rows.filter(r => {
+  return rows.filter(r => {
     const status=String(r.status||'').trim().toLowerCase();
     if(status==='' || status==='published') return true;
     if(status==='scheduled'){
@@ -11332,7 +11354,9 @@ function buildArticlesJs(rows){
     }
     return false;
   });
-  const items = published.map(r => {
+}
+function buildArticlesJs(rows){
+  const items = articlesForDataJs(rows).map(r => {
     const l = [];
     l.push('  {');
     l.push('    id: "'+q(r.id)+'",');
