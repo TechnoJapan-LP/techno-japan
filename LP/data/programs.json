@@ -1,5 +1,5 @@
 {
-  "_generatedAt": "2026-12-19T13:38:45.422Z",
+  "_generatedAt": "2026-12-21T03:49:02.284Z",
   "count": 35,
   "items": [
     {
@@ -82,7 +82,7 @@
       "END": "15:00",
       "ROOM": "1F Park Terrace",
       "PLACE": "MoN Takanawa",
-      "VENUE_ID": "学生対象・1,000円",
+      "TICKET": "学生対象・1,000円",
       "URL": "https://tokyo.mutek.org/jp/news/partner-lab-2026",
       "SORT": "6",
       "STATUS": "published"
@@ -128,7 +128,7 @@
       "END": "16:50",
       "ROOM": "1F Park Terrace",
       "PLACE": "MoN Takanawa",
-      "VENUE_ID": "無料・登録不要",
+      "TICKET": "無料・登録不要",
       "URL": "https://tokyo.mutek.org/jp/shows/2026/mutek-jp-pro-conference",
       "SORT": "10",
       "STATUS": "published"
@@ -234,7 +234,7 @@
       "DATE_END": "2026-11-23",
       "ROOM": "2F–4F",
       "PLACE": "MoN Takanawa",
-      "VENUE_ID": "2F・3Fは無料、4Fは一部有料・要予約",
+      "TICKET": "2F・3Fは無料、4Fは一部有料・要予約",
       "URL": "https://exhibition.eternalart.space/",
       "SORT": "17",
       "STATUS": "published"
