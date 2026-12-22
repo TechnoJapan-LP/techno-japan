@@ -1,22 +1,22 @@
 {
-  "generatedAt": "2026-12-22T00:51:08.227Z",
+  "generatedAt": "2026-12-22T23:22:02.954Z",
   "propertyId": "535755449",
   "periods": {
     "current": {
-      "startDate": "2026-11-25",
-      "endDate": "2026-12-22",
+      "startDate": "2026-11-26",
+      "endDate": "2026-12-23",
       "label": "直近28日"
     },
     "previous": {
-      "startDate": "2026-10-28",
-      "endDate": "2026-11-24",
+      "startDate": "2026-10-29",
+      "endDate": "2026-11-25",
       "label": "前の28日"
     }
   },
   "current": {
     "sessions": 135,
     "totalUsers": 128,
-    "share": 0.05895196506550218,
+    "share": 0.058695652173913045,
     "bySource": [
       {
         "source": "chatgpt.com",
@@ -37,8 +37,8 @@
       },
       {
         "landingPage": "/en/festivals/labyrinth.html",
-        "sessions": 8,
-        "totalUsers": 6
+        "sessions": 9,
+        "totalUsers": 7
       },
       {
         "landingPage": "/en/index.html",
@@ -131,8 +131,8 @@
         "totalUsers": 2
       }
     ],
-    "allSessions": 2290,
-    "allTotalUsers": 1822
+    "allSessions": 2300,
+    "allTotalUsers": 1845
   },
   "previous": {
     "sessions": 0,

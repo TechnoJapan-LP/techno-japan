@@ -1,15 +1,15 @@
 {
-  "generatedAt": "2026-12-22T00:51:05.843Z",
+  "generatedAt": "2026-12-22T23:22:00.852Z",
   "days": 30,
   "source": "ga4",
   "items": [
     {
       "id": "japan-festival-2026-october",
-      "views": 146
+      "views": 128
     },
     {
       "id": "dei-fest-2026-info",
-      "views": 88
+      "views": 74
     },
     {
       "id": "rdc-2027-lineup",
@@ -17,54 +17,54 @@
     },
     {
       "id": "rural-2027-lineup",
-      "views": 60
+      "views": 61
     },
     {
       "id": "japan-festival-2026-november",
-      "views": 46
-    },
-    {
-      "id": "resonance-2026-info",
-      "views": 45
-    },
-    {
-      "id": "labyrinth-2026-info",
-      "views": 43
+      "views": 42
     },
     {
       "id": "nippachi-2026-info",
-      "views": 39
+      "views": 42
     },
     {
-      "id": "denki-bodhisattva-2026-info",
-      "views": 29
+      "id": "labyrinth-2026-info",
+      "views": 41
     },
     {
       "id": "fly-to-the-moon-2026-info",
-      "views": 28
+      "views": 34
     },
     {
       "id": "the-vault-denki-bodhisattva-2026-info",
-      "views": 28
+      "views": 31
+    },
+    {
+      "id": "denki-bodhisattva-2026-info",
+      "views": 30
     },
     {
       "id": "otsukimi-2026-info",
       "views": 27
     },
     {
-      "id": "mutek-jp-2026-info",
-      "views": 26
-    },
-    {
       "id": "asia-festival-2026-second",
       "views": 24
     },
     {
+      "id": "resonance-2026-info",
+      "views": 22
+    },
+    {
       "id": "topia-2026-info",
-      "views": 23
+      "views": 22
     },
     {
       "id": "asia-music-event-2026-news",
+      "views": 21
+    },
+    {
+      "id": "mutek-jp-2026-info",
       "views": 21
     },
     {
@@ -76,11 +76,11 @@
       "views": 15
     },
     {
-      "id": "feature-yuta",
+      "id": "forest-sound-camp-info",
       "views": 14
     },
     {
-      "id": "forest-sound-camp-info",
+      "id": "feature-yuta",
       "views": 12
     },
     {
@@ -88,27 +88,27 @@
       "views": 11
     },
     {
-      "id": "sawagi-festival-2026-info",
-      "views": 11
-    },
-    {
-      "id": "treak-2026-info",
+      "id": "kyotophonie-2027-info",
       "views": 11
     },
     {
       "id": "synthasia-chamber-matricaria-2026-info",
+      "views": 11
+    },
+    {
+      "id": "treak-2026-info",
+      "views": 10
+    },
+    {
+      "id": "awakenings-upclose-2027-info",
+      "views": 9
+    },
+    {
+      "id": "sawagi-festival-2026-info",
       "views": 9
     },
     {
       "id": "japan-festival-2026-september",
-      "views": 8
-    },
-    {
-      "id": "kyotophonie-2027-info",
-      "views": 8
-    },
-    {
-      "id": "awakenings-upclose-2027-info",
       "views": 7
     },
     {
@@ -132,12 +132,12 @@
       "views": 4
     },
     {
-      "id": "transcendence-2025-report",
+      "id": "post-20251120",
       "views": 3
     },
     {
-      "id": "post-20251120",
-      "views": 2
+      "id": "transcendence-2025-report",
+      "views": 3
     },
     {
       "id": "shifumiz-2026-info",
