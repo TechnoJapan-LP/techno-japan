@@ -2898,7 +2898,10 @@ function renderArticleFxPreview(root){
     if (img.dataset.pairSize) fig.dataset.pairSize = img.dataset.pairSize;
     fig.style.setProperty('--crop-x', (img.dataset.x || '50') + '%');
     fig.style.setProperty('--crop-y', (img.dataset.y || '50') + '%');
-    fig.style.setProperty('--crop-zoom', img.dataset.zoom || '1');
+    if (img.dataset.zoom) {
+      fig.dataset.zoom = img.dataset.zoom;
+      fig.style.setProperty('--crop-zoom', img.dataset.zoom);
+    }
     img.style.objectPosition = `var(--crop-x) var(--crop-y)`;
     if (img.dataset.crop && img.dataset.crop !== 'none') img.style.objectFit = 'cover';
     if (p && p.textContent.trim() === '' && p.querySelectorAll('img').length === 1) p.parentNode.replaceChild(fig, p);
@@ -2917,7 +2920,10 @@ function renderArticleFxPreview(root){
     const classify = () => {
       if (requested || img.dataset.crop || !img.naturalWidth || !img.naturalHeight) return;
       if (img.naturalWidth >= img.naturalHeight * 1.9) fig.classList.add('preview-fx-bleed');
-      else if (img.naturalHeight > img.naturalWidth * 1.15) fig.classList.add('preview-fx-portrait');
+      else if (img.naturalHeight > img.naturalWidth * 1.15) {
+        fig.style.setProperty('--portrait-ratio', img.naturalWidth / img.naturalHeight);
+        fig.classList.add('preview-fx-portrait');
+      }
     };
     if (img.complete) classify(); else img.addEventListener('load', classify, {once:true});
   });
@@ -3045,7 +3051,7 @@ function previewRenderBody_(body){
 function writeArticleSimplePreview_(win, title, body){
   const safeBody = String(body || '').replace(/<script/gi, '&lt;script');
   win.document.open();
-      win.document.write(`<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title><link rel="stylesheet" href="/common.css?v=62"><link rel="stylesheet" href="/detail.css?v=112"><link rel="stylesheet" href="/article-fx.css?v=26"><style>/* フォールバックでは common.js を読まないためネイティブカーソルに戻す */*{cursor:auto !important}a,button,[role="button"],summary{cursor:pointer !important}</style></head><body><main class="article-detail"><div class="article-detail-inner"><div class="article-meta-top"><span class="cat-pill">ARTICLE PREVIEW</span></div><h1>${esc(title)}</h1><div class="article-body">${safeBody}</div></div></main><script src="/article-fx.js?v=20"><\/script></body></html>`);
+      win.document.write(`<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title><link rel="stylesheet" href="/common.css?v=62"><link rel="stylesheet" href="/detail.css?v=112"><link rel="stylesheet" href="/article-fx.css?v=27"><style>/* フォールバックでは common.js を読まないためネイティブカーソルに戻す */*{cursor:auto !important}a,button,[role="button"],summary{cursor:pointer !important}</style></head><body><main class="article-detail"><div class="article-detail-inner"><div class="article-meta-top"><span class="cat-pill">ARTICLE PREVIEW</span></div><h1>${esc(title)}</h1><div class="article-body">${safeBody}</div></div></main><script src="/article-fx.js?v=21"><\/script></body></html>`);
   win.document.close();
 }
 async function openArticleGeneratedPreview(){

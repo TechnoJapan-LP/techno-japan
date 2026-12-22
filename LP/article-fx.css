@@ -26,7 +26,7 @@
 body { overflow-x: clip; }
 figure.fx-img { margin: 56px 0; }
 figure.fx-img .fx-frame { overflow: hidden; background: var(--text-a04); position: relative; }
-figure.fx-img img { display: block; width: 100%; height: auto; margin: 0; border-radius: 0; will-change: transform; transform: scale(1.11); }
+figure.fx-img img { display: block; width: 100%; height: auto; margin: 0; border-radius: 0; }
 figure.fx-img[data-crop="16:10"] .fx-frame { aspect-ratio: 16 / 10; }
 figure.fx-img[data-crop="4:3"] .fx-frame { aspect-ratio: 4 / 3; }
 figure.fx-img[data-crop="1:1"] .fx-frame { aspect-ratio: 1 / 1; }
@@ -36,7 +36,7 @@ figure.fx-img[data-position="bottom"] img { object-position: center bottom; }
 figure.fx-img[data-position="center"] img { object-position: center center; }
 figure.fx-img[data-x] img { object-position: var(--crop-x, 50%) var(--crop-y, 50%); }
 figure.fx-img[data-y] img { object-position: var(--crop-x, 50%) var(--crop-y, 50%); }
-figure.fx-img[data-zoom] img { transform: scale(var(--crop-zoom, 1.11)); }
+figure.fx-img[data-zoom] img { transform: scale(var(--crop-zoom, 1)); }
 figure.fx-img .fx-fig { display: flex; align-items: center; gap: 10px; margin-top: 10px; font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.2em; color: var(--text3, var(--text-a62)); }
 figure.fx-img .fx-fig::after { content: ''; flex: 1; height: 1px; background: var(--text-a14); }
 figure.fx-img .fx-fig::before { content: ''; width: 6px; height: 6px; background: var(--accent); }
@@ -111,9 +111,6 @@ figure.fx-img.fx-reveal.fx-on .fx-fig { opacity: 1; }
 /* 横長画像（w/h >= 1.4）の全幅表示。PC では本文列内に収める。 */
 figure.fx-img.fx-bleed { width: 100vw !important; max-width: none; margin-left: calc(50% - 50vw) !important; margin-right: calc(50% - 50vw); }
 figure.fx-img.fx-bleed .fx-fig { max-width: 760px; margin-left: auto; margin-right: auto; padding: 0 40px !important; }
-figure.fx-img.fx-bleed img { transform: scale(1.06); }
-/* ユーザーが拡大を指定した全幅は指定値を優先する */
-figure.fx-img.fx-bleed[data-zoom] img { transform: scale(var(--crop-zoom, 1.06)); }
 
 /* 全幅画像の上に細いカラムグリッド線（誌面のカラム分割を透かす・techno） */
 .fx-gridlines { position: absolute; inset: 0; pointer-events: none; opacity: 0; }
@@ -170,10 +167,11 @@ figure.fx-img.fx-bleed.fx-on .fx-gridlines { opacity: 1; transition: opacity .8s
   }
 }
 
-/* ポートレートは中央・高さ制限（原寸で巨大化させない） */
-figure.fx-img.fx-portrait { width: min(100%, 520px) !important; margin-left: auto !important; margin-right: auto !important; }
+/* ポートレートは高さ上限から枠幅を求め、縦横比を保って中央に置く。 */
+figure.fx-img.fx-portrait { --portrait-width: min(100%, 520px, calc(82vh * var(--portrait-ratio))); width: var(--portrait-width) !important; float: none; margin-left: auto !important; margin-right: auto !important; }
+.fx-image-pair figure.fx-img.fx-portrait .fx-frame { width: var(--portrait-width); margin-inline: auto; }
 figure.fx-img.fx-portrait .fx-fig { padding: 0 !important; }
-figure.fx-img.fx-portrait img { max-height: 82vh; object-fit: cover; }
+figure.fx-img.fx-portrait img { max-height: 82vh; }
 
 /* ヒーロー: ロード時にわずかにズームアウト */
 .article-hero.fx-hero img { transform: scale(1.1); transition: transform 1.4s cubic-bezier(.22,.61,.36,1); will-change: transform; }

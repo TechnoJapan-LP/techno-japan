@@ -137,6 +137,26 @@ const injectImages = `
     bNext.id = 'article-image-wrap-b-next';
     bNext.textContent = 'Bの次の段落';
     body.append(a, aNext, b, bNext);
+
+    // 既存の配置・セット判定で使う画像の順番を保つため、末尾に追加する。
+    const addFitImage = (width, height, layout, zoom) => {
+      const img = document.createElement('img');
+      img.className = 'article-image-fit-fixture';
+      img.src = 'data:image/svg+xml,' + encodeURIComponent(
+        '<svg xmlns="http://www.w3.org/2000/svg" width="' + width + '" height="' + height + '"/>'
+      );
+      if (layout) img.dataset.layout = layout;
+      if (zoom) img.dataset.zoom = zoom;
+      const p = document.createElement('p');
+      p.append(img);
+      body.append(p);
+    };
+    for (const [width, height] of [[1600, 900], [800, 1000], [800, 1200]]) {
+      addFitImage(width, height, 'contained', '1');
+      addFitImage(width, height, 'full');
+      addFitImage(width, height);
+    }
+    addFitImage(1600, 900, 'full', '1.3');
   };
   if (document.readyState === 'interactive') inject();
   else document.addEventListener('readystatechange', inject);
@@ -199,8 +219,9 @@ try {
   let passed = 0;
   for (const viewport of viewports) {
     await cdp(ws, 'Emulation.setDeviceMetricsOverride', {
-      width: viewport.width, height: viewport.height, deviceScaleFactor: 1, mobile: viewport.mobile,
+      width: viewport.width, height: viewport.height, deviceScaleFactor: viewport.mobile ? 3 : 2, mobile: viewport.mobile,
     });
+    await cdp(ws, 'Emulation.setTouchEmulationEnabled', { enabled: viewport.mobile });
     await cdp(ws, 'Page.navigate', { url: `http://127.0.0.1:${port}${page}` });
     await waitForFigures(ws);
     const result = await cdp(ws, 'Runtime.evaluate', {
@@ -292,6 +313,44 @@ try {
       returnByValue: true,
     });
     const value = result.result?.value || { errors: [{ reason: 'no result' }] };
+    const fit = await cdp(ws, 'Runtime.evaluate', {
+      expression: `(async () => {
+        const images = [...document.querySelectorAll('.article-image-fit-fixture')];
+        if (images.length !== 10) return [{ reason: 'fit fixture count', count: images.length }];
+        const errors = [];
+        for (const img of images) {
+          const frame = img.closest('.fx-frame');
+          const label = { layout: img.dataset.layout || 'auto', zoom: img.dataset.zoom };
+          if (!frame) {
+            errors.push({ reason: 'fit frame missing', ...label });
+            continue;
+          }
+          img.loading = 'eager';
+          await img.decode();
+          frame.scrollIntoView({ block: 'start', behavior: 'instant' });
+          // スクロールに反応する処理の描画フレームまで待つ。
+          await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+          const r = img.getBoundingClientRect();
+          const f = frame.getBoundingClientRect();
+          const ratio = img.naturalWidth / img.naturalHeight;
+          const zoom = Number(img.dataset.zoom || 1);
+          const portrait = !img.dataset.layout && ratio < 1 / 1.15;
+          if (!r.width || !r.height || Math.abs(r.width - r.height * ratio) > 1 ||
+              (zoom === 1 && (r.left < f.left - 1 || r.right > f.right + 1 ||
+                r.top < f.top - 1 || r.bottom > f.bottom + 1)) ||
+              (portrait && (!frame.parentElement.classList.contains('fx-portrait') ||
+                r.height > innerHeight * .82 + 1 || Math.abs(r.width - f.width) > 1)) ||
+              (zoom !== 1 && (Math.abs(r.width - f.width * zoom) > 1 ||
+                Math.abs(r.height - f.height * zoom) > 1))) {
+            errors.push({ reason: 'image fit after scroll', ...label, ratio, image: r.toJSON(), frame: f.toJSON() });
+          }
+        }
+        return errors;
+      })()`,
+      awaitPromise: true,
+      returnByValue: true,
+    });
+    value.errors.push(...(fit.result?.value || [{ reason: 'fit check failed', detail: fit.exceptionDetails }]));
     if (value.errors.length) failures.push(`${viewport.width}px ${page}: ${JSON.stringify(value.errors)}`);
     else passed++;
   }
