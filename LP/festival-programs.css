@@ -44,6 +44,27 @@
   min-height: 0;
 }
 
+/* Timetable は既存の罫線を維持する。 */
+.festival-design-v2 [data-program-layout="programs"] .festival-program-grid-row {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: inherit;
+  gap: inherit;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+
+.festival-design-v2 [data-program-layout="programs"] .festival-program-grid-head,
+.festival-design-v2 [data-program-layout="programs"] .festival-program-space,
+.festival-design-v2 [data-program-layout="programs"] .festival-program-grid-cell:empty {
+  border: 0;
+}
+
+.festival-design-v2 [data-program-layout="programs"] .festival-program-grid-cell:not(:empty) {
+  border-color: var(--line-strong);
+  overflow-wrap: anywhere;
+}
+
 .festival-design-v2 .festival-program-cell {
   display: grid;
   gap: 5px;
@@ -113,15 +134,11 @@
   border: 1px dashed var(--line-strong);
 }
 
-.festival-design-v2 .festival-program-series {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 18px;
-  margin-top: 28px;
-}
-
-.festival-design-v2 .festival-program-series p {
-  margin: 8px 0 0;
+.festival-design-v2 .festival-program-note {
+  color: var(--meta);
+  font-size: 13px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
 }
 
 .festival-design-v2 .festival-lineup-filters {
@@ -367,7 +384,6 @@
     border-bottom: 0;
   }
 
-  .festival-design-v2 .festival-program-series,
   .festival-design-v2 .festival-program-journey {
     grid-template-columns: 1fr;
   }

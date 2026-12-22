@@ -105,8 +105,8 @@ const MAGAZINE_JS_VERSION = 9;   // 2026-10-28 preferred source link in newslett
 const FAVORITES_JS_VERSION = 5;
 const MAP_TILES_JS_VERSION = 2;
 const FESTIVAL_MAP_JS_VERSION = 2;
-const FESTIVAL_PROGRAMS_CSS_VERSION = 1;
-const FESTIVAL_PROGRAMS_JS_VERSION = 2;
+const FESTIVAL_PROGRAMS_CSS_VERSION = 2;
+const FESTIVAL_PROGRAMS_JS_VERSION = 3;
 const EDITIONS_PATH = path.join(LP_DIR, 'data', 'editions.json');
 const LINEUPS_PATH = path.join(LP_DIR, 'data', 'lineups.json');
 const PROGRAMS_PATH = path.join(LP_DIR, 'data', 'programs.json');
@@ -2534,9 +2534,9 @@ function artistFaqItems(name, a, nearest, pastByFestival, lang) {
     ? { question: `Where is ${name} based?`, answer: [city, country].filter(Boolean).join(', ') }
     : { question: `${name}の拠点は？`, answer: [city, country].filter(Boolean).join('、') });
   if (pastByFestival.size) {
-    const answer = [...pastByFestival.values()].slice(0, 5).map(({ festival, editions }) => {
+    const answer = [...pastByFestival.values()].slice(0, 5).map(({ festival, entries }) => {
       const label = lang === 'en' ? (festival.name_en || festival.name) : festival.name;
-      const years = [...new Set(editions.map((ed) => editionLabel(editionIdentifier(ed))))].join('・');
+      const years = [...new Set(entries.map(({ edition }) => editionLabel(editionIdentifier(edition))))].join('・');
       return `${label} ${years}`;
     }).join(lang === 'en' ? ', ' : '、');
     items.push(lang === 'en'
@@ -3315,41 +3315,58 @@ function artistPage(a, artistsById, lang = 'ja', artistAppearances = new Map(), 
     .filter(([, value]) => value)
     .map(([key, value]) => `<a class="btn2" href="${esc(safeUrl(value))}" target="_blank" rel="noopener">${esc(artistLinkLabel(key))} ↗</a>`)
     .join('');
+  const programSuffix = ({ edition, programIds = [] }) => {
+    if (!programIds.length) return '';
+    const names = programs.filter((program) => program.EDITION_ID === edition.EDITION_ID
+      && programIds.includes(program.PROGRAM_ID) && !['draft', 'archived'].includes(String(program.STATUS).toLowerCase()))
+      .map((program) => lang === 'en' ? program.NAME : (program.NAME_JA || program.NAME)).filter(Boolean);
+    return names.length ? `${editionLabel(editionIdentifier(edition))} · ${[...new Set(names)].join(' / ')}` : '';
+  };
+  // FAQ と履歴で同じ開催回を共有し、複数の出演枠はプログラムだけ統合する。
   const pastByFestival = new Map();
+  const editionKey = ({ edition }) => String(edition.EDITION_ID || editionIdentifier(edition));
   for (const item of appearances.filter((entry) => !entry.upcoming)) {
     const key = String(item.festival.id);
-    if (!pastByFestival.has(key)) pastByFestival.set(key, { festival: item.festival, editions: [], programIds: [] });
-    const group = pastByFestival.get(key);
-    for (const id of item.programIds || []) if (!group.programIds.includes(id)) group.programIds.push(id);
-    const editionKey = String(item.edition.EDITION_ID || editionIdentifier(item.edition));
-    if (!group.editions.some((edition) => String(edition.EDITION_ID || editionIdentifier(edition)) === editionKey)) group.editions.push(item.edition);
+    if (!pastByFestival.has(key)) pastByFestival.set(key, { festival: item.festival, entries: [] });
+    const { entries } = pastByFestival.get(key);
+    const id = editionKey(item);
+    const existing = entries.find((entry) => editionKey(entry) === id);
+    if (existing) {
+      existing.programIds = [...new Set([...existing.programIds, ...(item.programIds || [])])];
+    } else {
+      entries.push({ ...item, programIds: item.programIds || [] });
+    }
   }
   const appearanceLocation = (edition) => [
     editionLocationName(edition, lang),
     lang === 'en' ? placeEn(edition.PREF) : placeJa(edition.PREF),
   ].filter(Boolean).join(' · ');
-  const appearanceRow = ({ festival, edition, upcoming: isUpcoming, yearLabels = null, editionIds = [], programIds = [] }) => {
+  const appearanceRow = (item) => {
+    const { festival, edition, upcoming: isUpcoming, entries = [item], yearLabels = null, editionIds = [] } = item;
     const festivalName = lang === 'en' ? (festival.name_en || festival.name) : festival.name;
     const date = festivalShortDateText(edition, lang) || '—';
-    const programNames = [...new Set(programIds.map(id => programs.find(p => String(p.PROGRAM_ID) === String(id))).filter(Boolean).map(p => lang === 'en' ? (p.NAME || '') : (p.NAME_JA || p.NAME || '')).filter(Boolean))];
-    const yearLine = (yearLabels || editionLabel(editionIdentifier(edition))) + (programNames.length ? ` · ${programNames.join(' / ')}` : '');
+    const suffix = entries.map(programSuffix).filter(Boolean).join(' / ');
+    const yearLine = yearLabels || editionLabel(editionIdentifier(edition));
     const ids = editionIds.length ? editionIds : [edition.EDITION_ID || editionIdentifier(edition)];
     return `<a class="artist-appearance-row row" href="${prefix}/festivals/${encodeURIComponent(festival.id)}.html" data-edition-id="${esc(ids.join(','))}" data-date="${esc(String(edition.DATE_START || ''))}" data-status="${isUpcoming ? 'upcoming' : 'archive'}">
       <span class="artist-appearance-date"><span class="disp">${esc(date)}</span><span class="mono">${esc(yearLine || '—')}</span></span>
-      <span class="artist-appearance-festival">${esc(festivalName)}</span>
+      <span class="artist-appearance-festival">${esc(festivalName)}${suffix ? ` ${esc(suffix)}` : ''}</span>
       <span class="artist-appearance-location hide">${esc(appearanceLocation(edition) || '—')}</span>
       <span class="mono${isUpcoming ? ' red' : ''}">${isUpcoming ? 'UPCOMING' : 'ARCHIVE'}</span>
     </a>`;
   };
   const upcomingRows = upcoming.map((item) => appearanceRow(item)).join('');
   const pastGroups = [...pastByFestival.values()]
-    .map((group) => ({ ...group, editions: [...group.editions].sort((x, y) => String(y.DATE_START || '').localeCompare(String(x.DATE_START || ''))) }))
+    .map(({ festival, entries }) => {
+      entries = [...entries].sort((x, y) => String(y.edition.DATE_START || '').localeCompare(String(x.edition.DATE_START || '')));
+      return { festival, entries, editions: entries.map((item) => item.edition) };
+    })
     .sort((x, y) => String(y.editions[0]?.DATE_START || '').localeCompare(String(x.editions[0]?.DATE_START || '')));
-  const pastRows = pastGroups.map(({ festival, editions, programIds }) => {
+  const pastRows = pastGroups.map(({ festival, editions, entries }) => {
     const latest = editions[0];
     const years = editions.map((edition) => editionLabel(editionIdentifier(edition))).filter(Boolean).join(' · ');
     const ids = editions.map((edition) => edition.EDITION_ID || editionIdentifier(edition));
-    return appearanceRow({ festival, edition: latest, upcoming: false, yearLabels: years, editionIds: ids, programIds });
+    return appearanceRow({ festival, edition: latest, upcoming: false, yearLabels: years, editionIds: ids, entries });
   }).join('');
   const upcomingBlock = upcomingRows ? `\n      <div class="artist-upcoming">${upcomingRows}</div>` : '';
   const pastBlock = pastRows ? `\n      <div class="artist-past">${pastRows}</div>` : '';
@@ -5051,7 +5068,7 @@ ${FAVICON_TAGS}
   }
 }
 
-export { venueMetaDescriptionHasCapacity, venueMetaDescription, venueIntroHasCapacity, venueGeneratedDescription, artistBookingHtml, editionEventLd, festivalPage, prepareContentDateSnapshots };
+export { artistPage, venueMetaDescriptionHasCapacity, venueMetaDescription, venueIntroHasCapacity, venueGeneratedDescription, artistBookingHtml, editionEventLd, festivalPage, prepareContentDateSnapshots };
 
 if (path.basename(process.argv[1] || '') === 'build-detail-pages.mjs') {
   // 詳細ページとハブが同じ最新寸法を参照できるよう、ページ生成時だけ先に再生成する。
