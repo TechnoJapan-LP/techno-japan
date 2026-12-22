@@ -4,7 +4,9 @@
 ■ 何をするものか
 
   1) apply     : Updates Inbox で review_status=approved の提案を本体へ反映し、
-                 反映済みの行を applied に更新する（承認なしには何も書かない）
+                 出典URL・日本時間の確認日・検証ログを本体に保存する。
+                 サイト管理下の提案は needs_site_edit、反映済みは applied に更新する。
+                 検証列の確認は承認済み提案がない場合も行う。
   2) fix-dates : Festivals の last_date_start / last_date_end が
                  取り込み時に「選択肢型」になってしまった問題を直す。
                  日付型の新列を作成 → 値をコピー → 旧列を *_legacy に改名 →
@@ -36,6 +38,7 @@ import urllib.request
 import urllib.error
 import urllib.parse
 import unicodedata
+from datetime import date, datetime, timedelta, timezone
 
 BASE_ID = "appv8UbrUuRfoltL1"          # TECHNO JAPAN DB
 API = "https://api.airtable.com/v0"
@@ -63,6 +66,12 @@ def token() -> str:
     return t
 
 
+class AirtableAPIError(SystemExit):
+    def __init__(self, message: str, status: int | None = None):
+        super().__init__(message)
+        self.status = status
+
+
 def call(method: str, path: str, payload: dict | None = None) -> dict:
     req = urllib.request.Request(
         f"{API}{path}",
@@ -80,8 +89,10 @@ def call(method: str, path: str, payload: dict | None = None) -> dict:
             if e.code == 429:                     # レート制限は待って再試行
                 time.sleep(1.2 * (attempt + 1))
                 continue
-            sys.exit(f"Airtable API エラー {e.code}: {method} {path}\n  {body}")
-    sys.exit("レート制限が解消しませんでした")
+            raise AirtableAPIError(
+                f"Airtable API エラー {e.code}: {method} {path}\n  {body}", e.code
+            ) from e
+    raise AirtableAPIError("レート制限が解消しませんでした", 429)
 
 
 def list_all(table: str, **params) -> list[dict]:
@@ -104,70 +115,168 @@ def schema() -> dict:
 def parse_date_value(raw: str) -> tuple[str | None, str | None]:
     """'2026-03-21' / '2026-10-02〜2026-10-11' → (start, end)。不明は (None, None)。"""
     s = raw.strip().replace("～", "〜")
-    m = re.match(r"^(\d{4}-\d{2}-\d{2})\s*[〜\-–]\s*(\d{4}-\d{2}-\d{2})$", s)
-    if m:
-        return m.group(1), m.group(2)
-    m = re.match(r"^(\d{4}-\d{2}-\d{2})$", s)
-    if m:
-        return m.group(1), m.group(1)
+    match = re.fullmatch(r"([0-9]{4}-[0-9]{2}-[0-9]{2})(?:\s*[〜\-–]\s*([0-9]{4}-[0-9]{2}-[0-9]{2}))?", s)
+    if not match:
+        return None, None
+    start, end = match[1], match[2] or match[1]
+    try:
+        if date.fromisoformat(end) >= date.fromisoformat(start):
+            return start, end
+    except ValueError:
+        pass
     return None, None
 
 
 # ---------------------------------------------------------------- apply
-def cmd_apply(execute: bool) -> int:
-    inbox = list_all("Updates Inbox")
-    approved = [r for r in inbox
-                if r["fields"].get("review_status") == "approved"]
-    print(f"Inbox {len(inbox)}件中、approved は {len(approved)}件")
-    if not approved:
-        print("反映するものはありません")
-        return 0
+VERIFICATION_FIELDS = {
+    "last_verified_at": {"type": "date", "options": {"dateFormat": {"name": "iso"}}},
+    "last_source_url": {"type": "url"},
+    "verification_log": {"type": "multilineText"},
+}
 
-    fests = {r["id"]: r for r in list_all("Festivals")}
-    failures = 0
-    for r in approved:
-        f = r["fields"]
-        label = f.get("proposal", r["id"])[:60]
-        links = f.get("target_festival") or []
-        if len(links) != 1:
-            print(f"  ✗ スキップ: リンクが{len(links)}件 — {label}")
-            failures += 1
-            continue
-        target = fests.get(links[0])
-        if not target:
-            print(f"  ✗ スキップ: リンク先が見つからない — {label}")
-            failures += 1
-            continue
-        mapping = FIELD_MAP.get(f.get("field_name", ""))
-        if not mapping:
-            print(f"  ✗ スキップ: 未対応の field_name={f.get('field_name')} — {label}")
-            failures += 1
-            continue
 
-        if isinstance(mapping, tuple):                       # last_date
-            start, end = parse_date_value(f.get("proposed_value", ""))
-            if not start:
-                print(f"  ✗ スキップ: 日付を解釈できない "
-                      f"'{f.get('proposed_value')}' — {label}")
-                failures += 1
-                continue
-            patch = {mapping[0]: start, mapping[1]: end}
-        else:
-            patch = {mapping: f.get("proposed_value", "").strip()}
-
-        tid = target["fields"].get("festival_id", "?")
-        print(f"  → {tid}: {patch}  {'[実行]' if execute else '[dry-run]'}")
+def ensure_verification_fields(execute: bool) -> None:
+    table = next(t for t in schema()["tables"] if t["name"] == "Festivals")
+    existing = {f["name"]: f["type"] for f in table["fields"]}
+    for name, spec in VERIFICATION_FIELDS.items():
+        if name in existing and existing[name] != spec["type"]:
+            raise AirtableAPIError(
+                f"Festivals.{name}: 型が異なります（期待 {spec['type']} / 実際 {existing[name]}）"
+            )
+    for name, spec in VERIFICATION_FIELDS.items():
+        if name in existing:
+            continue
+        print(f"  Festivals.{name}: {spec['type']} 型フィールドの作成が必要")
         if execute:
-            # typecast: 選択肢型に新しい値が来たら選択肢を自動作成する
-            call("PATCH", f"/{BASE_ID}/Festivals",
-                 {"records": [{"id": target["id"], "fields": patch}],
-                  "typecast": True})
-            call("PATCH", f"/{BASE_ID}/Updates%20Inbox",
-                 {"records": [{"id": r["id"],
-                               "fields": {"review_status": "applied"}}],
-                  "typecast": True})
-            print(f"     ✅ 反映し、Inbox を applied に更新")
-    return failures
+            call("POST", f"/meta/bases/{BASE_ID}/tables/{table['id']}/fields",
+                 {"name": name, **spec})
+            print(f"  Festivals.{name}: 作成")
+
+
+def first_source_url(raw: str) -> str:
+    pattern = r"""https?://[^\s<>"'。、，「」『』【】‘’“”]+"""
+    brackets = {")": "(", "]": "[", "}": "{", "）": "（", "］": "［", "｝": "｛"}
+    for match in re.finditer(pattern, raw, re.IGNORECASE):
+        url = match[0].rstrip(".,;:!?！？；：")
+        while url and url[-1] in brackets:
+            last = url[-1]
+            if url.count(last) <= url.count(brackets[last]):
+                break
+            url = url[:-1].rstrip(".,;:!?！？；：")
+        try:
+            if urllib.parse.urlsplit(url).hostname:
+                return url
+        except ValueError:
+            continue
+    return ""
+
+
+def proposal_patch(fields: dict, target: dict | None, source: str) -> tuple[dict, str]:
+    links = fields.get("target_festival") or []
+    field_name = fields.get("field_name")
+    mapping = FIELD_MAP.get(field_name)
+    value = (fields.get("proposed_value") or "").strip()
+    if len(links) != 1:
+        return {}, "リンクが1件でない"
+    if target is None:
+        return {}, "リンク先なし"
+    if mapping is None:
+        return {}, "未対応 field_name"
+    if fields.get("confidence") == "low":
+        return {}, "confidence=low"
+    if field_name == "brand_status" and value.lower() in {"active", "inactive", "ended"} and not source:
+        return {}, "brand_status の出典URLなし"
+    if isinstance(mapping, tuple):
+        start, end = parse_date_value(value)
+        if start is None:
+            return {}, "日付を解釈できない"
+        return {mapping[0]: start, mapping[1]: end}, ""
+    if not value:
+        return {}, "提案値が空"
+    return {mapping: value}, ""
+
+
+def patch_record(table: str, record_id: str, fields: dict) -> None:
+    call("PATCH", f"/{BASE_ID}/{table}",
+         {"records": [{"id": record_id, "fields": fields}], "typecast": True})
+
+
+def cmd_apply(execute: bool) -> int:
+    applied = needs_site_edit = errors = 0
+    skipped = {}
+    mode = "[実行]" if execute else "[dry-run]"
+    try:
+        ensure_verification_fields(execute)
+        inbox = list_all("Updates Inbox")
+        approved = [r for r in inbox if r["fields"].get("review_status") == "approved"]
+        print(f"Inbox {len(inbox)}件中、approved は {len(approved)}件")
+        fests = {r["id"]: r["fields"].copy() for r in list_all("Festivals")} if approved else {}
+        today = datetime.now(timezone(timedelta(hours=9))).date().isoformat()
+        for record in approved:
+            rid = record["id"]
+            fields = record["fields"]
+            links = fields.get("target_festival") or []
+            target = fests.get(links[0]) if len(links) == 1 else None
+            fid = (target or {}).get("festival_id", "?")
+            field_name = fields.get("field_name")
+            label = f"{mode} festival_id={fid} Inbox={rid} {field_name}"
+            source = first_source_url(fields.get("source_url") or "")
+            citation = source or "出典なし"
+            patch, reason = proposal_patch(fields, target, source)
+            if reason:
+                skipped.setdefault(reason, []).append(f"{fid} ({rid}, {field_name})")
+                print(f"  {label}: スキップ（{reason}） / {citation}")
+                continue
+
+            body_saved = False
+            try:
+                if target.get("site_managed") is True:
+                    print(f"  {label}: review_status approved → needs_site_edit / {citation}")
+                    if execute:
+                        patch_record("Updates%20Inbox", rid, {"review_status": "needs_site_edit"})
+                    needs_site_edit += 1
+                    continue
+
+                if source:
+                    log = target.get("verification_log") or ""
+                    line = f"{today} {field_name} {source}"
+                    if line not in log.splitlines():
+                        separator = "\n" if log and not log.endswith(("\r", "\n")) else ""
+                        log += separator + line
+                    patch.update(last_source_url=source, last_verified_at=today, verification_log=log)
+
+                for name, value in patch.items():
+                    print(f"  {label}: {name} {target.get(name, '')!r} → {value!r} / {citation}")
+                if execute:
+                    patch_record("Festivals", links[0], patch)
+                    body_saved = True
+                target.update(patch)
+                applied += 1
+                if execute:
+                    patch_record("Updates%20Inbox", rid, {"review_status": "applied"})
+                    print("    Inbox を applied に更新")
+            except (AirtableAPIError, urllib.error.URLError, TimeoutError) as exc:
+                if body_saved:
+                    print(f"  {label}: 本体 PATCH 成功後に Inbox PATCH が失敗")
+                if isinstance(exc, AirtableAPIError) and exc.status in (401, 403):
+                    raise
+                errors += 1
+                print(f"  {label}: {exc}", file=sys.stderr)
+    except (AirtableAPIError, urllib.error.URLError, TimeoutError) as exc:
+        errors += 1
+        print(f"  {mode} 中断: {exc}", file=sys.stderr)
+
+    total_skipped = sum(map(len, skipped.values()))
+    summary = f"反映 {applied} / needs_site_edit {needs_site_edit} / スキップ {total_skipped} / エラー {errors}"
+    print(f"{mode} {summary}")
+    for reason, targets in skipped.items():
+        print(f"  {reason}: {len(targets)}件 — {', '.join(targets)}")
+    if summary_path := os.environ.get("GITHUB_STEP_SUMMARY"):
+        with open(summary_path, "a", encoding="utf-8") as out:
+            print(summary, file=out)
+            for reason, targets in skipped.items():
+                print(f"- {reason}: {len(targets)}件", file=out)
+    return int(errors > 0)
 
 
 # ------------------------------------------------------------ fix-dates

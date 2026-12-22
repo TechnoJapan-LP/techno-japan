@@ -20641,3 +20641,36 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 - 静的生成物は手元のデータで再生成済み。Digi Lab 1・2 の `09:30` は手元の JSON に値が無いため、マージ後に Publish pipeline がシートを読み直して初めて表示される。マージ後に `gh workflow run "Publish pipeline"` の success と、CMS の実機確認（入力→プレビュー→保存、Publish 1回）が必要。CMS 反映後は Cmd+Shift+R。
 - 下書きのフェス `eden` を公開中の開催回3件が参照して `fetch-data.mjs` が止まっていた件は、開催回を draft にそろえて解消済み（2026-12-22 に最新シートの読み込みがエラー0件で通ることを確認）。
 - TICKET に英語用の列が無く、EN ページにも日本語のまま出る（以前から）。
+
+## 2026-12-22 Airtable DB フェーズ0（承認済み提案の毎朝反映・出典の記録）
+
+### 実施
+- `db-pipeline.yml`: 日次実行で `apply --execute` → `sync-site --execute` を別ステップで順に実行。apply が失敗しても同期は動き、ジョブは失敗として残る。手動実行の既定は dry-run のまま。
+- `airtable_pipeline.py apply`: Festivals に `last_verified_at` / `last_source_url` / `verification_log` を（無ければ）作成し、反映時に出典と日本時間の日付を記録。`site_managed` のフェスへの提案は本体に書かず `needs_site_edit` にする。confidence=low、出典URLの無い active / inactive / ended、実在しない日付などはスキップし、理由別に集計。
+- `build_airtable_import.py`: Editions の出力を新列（`date_start_d` / `event_status` 等）に変更。過ぎた回は held にせず unknown。
+- 設計は Claude、実装は Codex。
+
+### コミット
+- このエントリを含むコミット。Airtable への書き込みは未実施（最初の書き込みは push 後の日次実行）。
+
+### 検証
+- `scripts/test_airtable_pipeline.py` 10件成功（preflight に追加）。
+- 実データの dry-run: approved 0件、エラー0。sync-site の dry-run は変更前と出力が同一（変更なし94）。
+- 過去に反映済みの431件を承認済みと読み替えた読み取り専用の模擬実行: 反映430 / confidence=low のスキップ1 / エラー0。
+- 取り込みは複製フォルダで新旧を実行し、editions.csv 以外の CSV が一致。
+- `bash scripts/preflight.sh`（省略なし）1回目: 成功136 / 失敗1（CMS公開待ちの変更・実ブラウザ）。原因は検査データの固定日時 `2026-12-15T09:00Z` が「直近7日の下書き」の期限を過ぎたこと。`check_cms_pending_changes_real.mjs` を実行時の現在時刻に変更し、単独で成功。CMS 本体は変更なし。
+- 2回目の全件は `.githooks/pre-push` で実行（失敗すれば push は中止される）。
+
+### 変更したパターン
+- apply の判定順、出典URLの抽出、1件の API エラーで残りを止めない処理（401/403 は中断）、終了コード（スキップだけなら0）、Editions の列と状態の変換。
+
+### 未確認の類似パターン
+- GitHub Actions 上の日次実行、3列の実際の作成、`needs_site_edit` の選択肢の実際の作成は未確認（模擬のみ。過去の提案に site_managed の行は0件だった）。
+- LP・CMS・Publish 経路・GAS は変更なし。
+- 検査データの固定日時による期限切れ: `check_cms_trash_real.mjs` の `2026-12-16T12:00Z` は、期限切れで落ちるかどうか未確認。
+
+### 次の担当への注意・判断待ち
+- 初回の日次実行（JST 5:30ごろ）の後、Actions の結果と Festivals の3列を確認する。
+- 承認は翌朝の反映に直結する。模擬実行では過去の提案と現在値の違いが49か所あったため、古い提案は承認前に現在値を確認する。
+- Editions の CSV は元の表から作るため、Airtable での手直しを含まない。そのまま再取り込みしない。
+- 海外フェスの調査（巡回）は月1回を目安に、ユーザーの「巡回して」で開始する（2026-12-22 ユーザー決定）。反映は毎朝。

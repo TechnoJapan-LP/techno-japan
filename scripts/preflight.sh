@@ -114,6 +114,7 @@ run "LINEUP 非公開アーティストの参照判定" node scripts/check_lineu
 run "フェス PROGRAMS 共有レンダラー"       node scripts/check_festival_programs.mjs
 run "EDITIONS欠落フェスの公開補完"        node scripts/check_fetch_data_editions.mjs
 run "次回開催の提案と反映（模擬GAS）"       node scripts/test_edition_proposals.mjs
+run "Airtable 提案反映と開催回の変換"      python3 -B scripts/test_airtable_pipeline.py
 run "開催回フライヤー選択"                  node scripts/test_pick_flyer.mjs
 run "preflight runner 自己テスト"             bash scripts/test_preflight_runner.sh
 run "preflight の同時実行ロック" bash scripts/check_preflight_lock.sh
