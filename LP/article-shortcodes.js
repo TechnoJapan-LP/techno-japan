@@ -232,9 +232,10 @@ function parseDateSpec(value, label) {
   return { raw: text, start, end, tba: '', label };
 }
 
+// 期間の区切りは「〜」（仕様書・CMSヘルプの書き方）と「..」の両方を受け付ける。
 function parseMonthFilter(value) {
   if (!value) return null;
-  const match = /^(\d{4})-(\d{2})\.\.(\d{4})-(\d{2})$/.exec(String(value).trim());
+  const match = /^(\d{4})-(\d{2})(?:〜|\.\.)(\d{4})-(\d{2})$/.exec(String(value).trim());
   if (!match || Number(match[2]) > 12 || Number(match[4]) > 12) {
     throw new Error(`calendarの期間が不正です: ${value}`);
   }
