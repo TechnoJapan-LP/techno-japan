@@ -20701,7 +20701,7 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 - 公開後、CMS は Cmd+Shift+R で強制リロードする。
 - 本文画像に既定の拡大や移動を戻さない。端の文字が切れる。
 
-## 2026-12-23 世界フェスDB フェーズ1（D1 の読み取りコピー・検索API・試作ページ）※D1 は作成済み（サイト未接続）
+## 2026-12-23 世界フェスDB フェーズ1（D1 の読み取りコピー・検索API・試作ページ）
 
 ### 実施
 - `migrations/0001_init.sql`: festivals / editions / lineups / articles_links / sync_runs / sync_seen / festivals_fts。指示書に無い追加は `festivals.last_verified_at`・`genre_groups`（指示書の更新分）・`lineups.seq`・`sync_seen`。
@@ -20711,7 +20711,7 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 - `LP/festival-finder.*`: 試作ページ（noindex、どこからもリンクなし）。設計は Claude、実装は Codex。
 
 ### コミット
-- このエントリを含むコミット（`feat(finder)`）。2026-12-23 にユーザーが main への push を承認。`wrangler.jsonc` への D1 接続は別の push で行う。
+- このエントリを含むコミット（`feat(finder)`）。2026-12-23 にユーザーが main への push を承認。`wrangler.jsonc` への D1 接続は別コミット（`feat(finder): Worker に D1…`）。
 
 ### 検証
 - 実データの dry-run（2回実行して変化なし）: festivals 736（lp 94 / airtable 642）、editions 1,370（377 / 993）、lineups 5,295、articles_links 23、今後の開催 164。
@@ -20723,16 +20723,17 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 
 - 2026-12-23 追記: ユーザー判断で festival-finder を英語標準・`?lang=ja` で日本語に変更（世界中のテクノ好き向け）。API のエラー文も英語化。手元の実データで EN/JA × 1440px/390px を操作し、言語切替時の条件保持・戻る・日付・出典リンク・詳細リンクの言語を確認。英語表示に日本語の残りなし（切替リンクのみ）、横はみ出し0、エラー0。`check_festival_finder.mjs` は両言語で成功。この変更後の全件 preflight は未実行。
 - 2026-12-23 追記2: 一覧 API に `countries: [{code, count}]`（country 以外の条件を適用した国別件数）を追加し、国の選択肢を件数つき・該当ありの国だけに変更。640px 以下は絞り込みを2列に変更。手元の実データ（`http://localhost:8799/festival-finder.html`）で8条件×各国368通りの件数と検索結果の total が全件一致。EN/JA × 1440/390/320px で選択の保持・言語切替・戻るを確認、横はみ出し0、エラー0、390px で最初のカード名が初期表示内（下端 487px）。複数国で開催するフェスは各国で数えるため、国別の合計は total を上回ることがある。全件 preflight は未実行。
-- 2026-12-23 追記3: 開催が近い30件の日程・都市・開催状況を公式ページ等で確認し、ユーザー承認のうえ Airtable を更新（Festivals 27件の last_checked、うち3件は公式URL・日程・都市も修正、Editions 4件の都市・出典）。書き込み後に両テーブル全件を読み直し、想定外の変更0件。手元用 D1 だけ更新済みで、本物の D1 は未更新。国内（サイト掲載分）は確認日を持つ欄が無く「未確認」表示のまま（判断待ち）。
+- 2026-12-23 追記3: 開催が近い30件の日程・都市・開催状況を公式ページ等で確認し、ユーザー承認のうえ Airtable を更新（Festivals 27件の last_checked、うち3件は公式URL・日程・都市も修正、Editions 4件の都市・出典）。書き込み後に両テーブル全件を読み直し、想定外の変更0件。本物の D1 にも同日反映済み。国内（サイト掲載分）は確認日を持つ欄が無く「未確認」表示のまま（判断待ち）。
+- 2026-12-23 追記4: 1回目の push（b853976a7）は全件 preflight 140件成功、本番で既存ページ 200・`/api/festivals` 503・`/festival-finder.html` 200（noindex、サイトマップに無し）を確認。`d1-sync.yml` は dry-run・execute とも GitHub 上で成功し、反映件数が想定と一致。D1 接続は、一時ブランチで `wrangler versions upload`（公開しない）を実行し、既存の配信用トークンのまま D1 付きの版を預けられることを確認（権限の追加は不要だった）。その版のプレビューで368通りの件数照合が全件一致、EN/JA × 1440/390/320px の操作でエラー0・横はみ出し0。このとき preflight の「全ページのスクロール」が1度時間切れになり、自動の再試行で成功（94秒）。接続後の本番での確認結果は、このエントリの時点では未確認。
 
 ### 変更したパターン
 - `/api/` だけを worker の先頭で分岐。開催状態の変換（LP finished→held、過ぎた announced→unknown）、ジャンルの親分類（`cloudflare/genre-groups.json` を同期と API で共用）。
 
 ### 未確認の類似パターン
-- GitHub Actions 上の実行（CLOUDFLARE_D1_TOKEN の権限を含む）、Cloudflare のキャッシュ、配信用トークンで D1 バインドを付けて deploy できるかは未確認。
+- D1 の内容が変わった直後、API のキャッシュ（最長1時間）が切り替わる様子は本番で未確認。D1 接続後の CMS の Publish（`publish-pipeline.yml` も同じ設定で配信する）は未確認。
 
 ### 次の担当への注意・判断待ち
-- **`wrangler.jsonc` に実在しない database_id を入れない。** 本番配信と Publish が止まる。接続（`DB` の追加）は、配信用トークンの D1 権限を確かめてから、API・同期の push とは別の push で行う。
+- **`wrangler.jsonc` に実在しない database_id を入れない。** 本番配信と Publish が止まる。
 - **Node 26 で `wrangler d1 execute --file` を使わない。** wrangler 4.20.0 では FileHandle エラーで0件のまま終わることがある。Node 20 を使い、件数を必ず照合する。
 - 屋外/屋内（setting）は全件データなし。都市名は英字のため「東京」では当たらない。
 - Airtable で site_managed だが LP に無い11件は、どちらからもコピーされない。`nippachi-2026` の状態が `published`、`euphoria-2025` が空（元データは未修正）。
