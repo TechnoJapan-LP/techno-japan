@@ -1,0 +1,163 @@
+.finder,
+.finder * {
+  box-sizing: border-box;
+}
+
+.finder {
+  width: min(100%, 1280px);
+  margin: 0 auto;
+  padding: 128px clamp(16px, 4vw, 56px) 72px;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.finder h1 {
+  font-size: clamp(28px, 4vw, 48px);
+  margin: 0 0 24px;
+}
+
+#finder-filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 175px), 1fr));
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+#finder-filters label {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.finder input,
+.finder select,
+.finder button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--text-a40);
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  color-scheme: dark;
+}
+
+.finder input,
+.finder select {
+  width: 100%;
+}
+
+.finder button:disabled {
+  opacity: .55;
+}
+
+.finder :focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+
+#finder-results {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+  gap: 12px;
+  list-style: none;
+  padding: 0;
+  margin: 16px 0;
+}
+
+.finder-card {
+  border: 1px solid var(--text-a25);
+  padding: 16px;
+  display: grid;
+  align-content: start;
+  gap: 8px;
+}
+
+.finder-card h2 {
+  font-size: 20px;
+  margin: 0;
+}
+
+.finder-card p {
+  margin: 0;
+  color: var(--text-a75);
+}
+
+.finder-card a {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  padding: 0 8px;
+  min-width: 44px;
+  min-height: 44px;
+  color: var(--text);
+  text-decoration: underline;
+}
+
+#finder-pagination:not([hidden]) {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.finder-languages {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.finder-languages a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 8px;
+  color: var(--text);
+}
+
+.finder-languages a[aria-current] {
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+@media (max-width: 640px) {
+  .finder {
+    padding-top: 16px;
+  }
+
+  .finder h1 {
+    line-height: 1.15;
+    margin-bottom: 4px;
+  }
+
+  .finder-languages {
+    gap: 4px;
+    margin-bottom: 8px;
+  }
+
+  #finder-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  #finder-filters label:first-child {
+    grid-column: 1 / -1;
+  }
+
+  #finder-filters label {
+    gap: 4px;
+  }
+
+  .finder input,
+  .finder select {
+    font-size: 16px;
+  }
+
+  #finder-status,
+  #finder-results {
+    margin: 12px 0;
+  }
+}

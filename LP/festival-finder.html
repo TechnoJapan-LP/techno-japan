@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' https:; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://stats.g.doubleclick.net; frame-src 'self' https://www.google.com https://www.youtube.com https://www.youtube-nocookie.com https://w.soundcloud.com https://player-widget.mixcloud.com https://www.mixcloud.com https://bandcamp.com; form-action 'self' https://formsubmit.co https://buttondown.com; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="X-Content-Type-Options" content="nosniff">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Permissions-Policy" content="geolocation=(), microphone=(), camera=(), interest-cohort=()">
+
+<link rel="icon" href="/favicon.ico?v=2" sizes="32x32">
+<link rel="icon" type="image/png" href="/images/favicon-192.png?v=2" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<title>Find techno festivals worldwide</title>
+<meta name="description" content="Browse techno festivals by country, month, and genre.">
+<link rel="alternate" type="application/rss+xml" title="TECHNO JAPAN — RSS" href="https://techno-japan.media/rss.xml">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#080808">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="TECHNO JAPAN">
+
+<meta name="robots" content="noindex, nofollow">
+
+<link rel="dns-prefetch" href="https://www.google-analytics.com">
+<link rel="dns-prefetch" href="https://www.googletagmanager.com">
+<link rel="dns-prefetch" href="https://w.behold.so">
+<link rel="dns-prefetch" href="https://formsubmit.co">
+<link rel="preload" as="font" type="font/woff2" href="/fonts/dm-sans-v17-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/fonts/bebas-neue-v16-latin.woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/common.css?v=62">
+
+<!-- Google Analytics 4 -->
+<script>
+(function(){
+  // ボット（ヘッドレスブラウザ等）は計測しない
+  // ボット（headless / Lighthouse / 自動操作）は計測しない。
+  // 2026-09-28 の GA4 では Direct 75%・Chrome の 90% が非エンゲージで、
+  // 0秒滞在のページ8本が lighthouse.yml の URL と一致していた（自分たちの検査を利用者として数えていた）。
+  if (location.hostname !== 'techno-japan.media') return;
+  if (navigator.webdriver || /HeadlessChrome|Chrome-Lighthouse|Lighthouse|Speed Insights|PTST|GTmetrix|TJAudit/i.test(navigator.userAgent)) return;
+  var s = document.createElement('script');
+  s.async = true;
+  s.src = 'https://www.googletagmanager.com/gtag/js?id=G-4MHCNR7D26';
+  document.head.appendChild(s);
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function(){ dataLayer.push(arguments); };
+  gtag('js', new Date());
+  gtag('config', 'G-4MHCNR7D26');
+})();
+</script>
+
+<link rel="stylesheet" href="/festival-finder.css?v=1">
+<style>html.finder-localizing body { visibility: hidden; }</style>
+<script>
+if (new URLSearchParams(location.search).get('lang') === 'ja') {
+  document.documentElement.lang = 'ja';
+  document.documentElement.classList.add('finder-localizing');
+}
+</script>
+</head>
+<body>
+<a href="#main-content" class="skip-to-content" data-copy="skip">Skip to content</a>
+
+<div class="cursor-dot"></div>
+<div class="cursor-ring"></div>
+
+<nav>
+  <a href="/en/index.html" class="logo"><img src="/images/logo-wordmark.png?v=1" alt="TECHNO JAPAN" width="158" height="13" decoding="async"></a>
+  <div class="nav-links">
+    <a href="/en/index.html">TOP</a>
+    <a href="/en/news.html">NEWS</a>
+    <a href="/en/festivals.html">FESTIVALS</a>
+    <a href="/en/artists.html">ARTISTS</a>
+    <a href="/en/venues.html">VENUES</a>
+    <a href="/en/about.html">ABOUT</a>
+    <button class="gs-trigger" type="button" data-aria="siteSearch" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.35-4.35M11 19a8 8 0 1 1 0-16 8 8 0 0 1 0 16Z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>SEARCH</span></button>
+  </div>
+  <button class="nav-hamburger" data-aria="openMenu" aria-label="Open menu"><span></span><span></span><span></span></button>
+</nav>
+<div class="nav-overlay" role="dialog" aria-modal="true" data-aria="menu" aria-label="Menu">
+  <div class="nav-ov-top"><a href="/en/index.html" class="nav-ov-logo" aria-label="TECHNO JAPAN"><img src="/images/logo-wordmark.png?v=1" alt="TECHNO JAPAN" width="158" height="13"></a><button class="nav-close" type="button" data-aria="closeMenu" aria-label="Close menu"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15"/></svg></button></div>
+  <button class="nav-search-link" type="button"><svg class="nav-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><span data-copy="searchHint">Festival, artist, venue, city…</span></button>
+  <nav class="nav-ov-main" data-aria="mainMenu" aria-label="Main">
+    <a href="/en/index.html" class="nav-ov-item" style="animation-delay:0.06s"><span class="nav-ov-num">01</span><span class="nav-ov-label">Top</span><span class="nav-ov-note" data-copy="topNote"></span></a>
+    <a href="/en/news.html" class="nav-ov-item" style="animation-delay:0.12s"><span class="nav-ov-num">02</span><span class="nav-ov-label">News</span><span class="nav-ov-note" data-copy="newsNote">Stories</span></a>
+    <a href="/en/festivals.html" class="nav-ov-item" style="animation-delay:0.18s"><span class="nav-ov-num">03</span><span class="nav-ov-label">Festivals</span><span class="nav-ov-note" data-copy="festivalsNote">Index</span></a>
+    <a href="/en/artists.html" class="nav-ov-item" style="animation-delay:0.24s"><span class="nav-ov-num">04</span><span class="nav-ov-label">Artists</span><span class="nav-ov-note" data-copy="artistsNote">Database</span></a>
+    <a href="/en/venues.html" class="nav-ov-item" style="animation-delay:0.30s"><span class="nav-ov-num">05</span><span class="nav-ov-label">Venues</span><span class="nav-ov-note" data-copy="venuesNote">Clubs & sites</span></a>
+    <a href="/en/about.html" class="nav-ov-item" style="animation-delay:0.36s"><span class="nav-ov-num">06</span><span class="nav-ov-label">About</span><span class="nav-ov-note" data-copy="aboutNote"></span></a>
+  </nav>
+  <div class="nav-ov-foot">
+    <div class="nav-ov-sub"><a href="/en/submit.html" data-copy="apply">Apply</a><a href="/en/writers.html" data-copy="writer">Writer</a><a href="/en/favorites.html">Favorites</a></div>
+    <div class="nav-ov-row"><div class="nav-ov-social"><a href="https://www.instagram.com/techno.japan_/" target="_blank" rel="noopener">Instagram</a><a href="https://www.threads.net/@techno.japan_" target="_blank" rel="noopener">Threads</a></div></div>
+    <span class="nav-ov-tag" data-copy="tag">Japan's Underground, Curated.</span>
+  </div>
+</div>
+<main class="finder" id="main-content" tabindex="-1">
+  <h1 data-copy="heading">Find techno festivals worldwide</h1>
+  <div class="finder-languages" role="group" data-aria="language" aria-label="Language">
+    <a href="/festival-finder.html" lang="en" hreflang="en" aria-current="true">EN</a>
+    <a href="/festival-finder.html?lang=ja" lang="ja" hreflang="ja">日本語</a>
+  </div>
+  <form id="finder-filters" data-aria="filters" aria-label="Filters" role="search">
+    <label><span data-copy="keyword">Keyword</span><input name="q" type="search" maxlength="100"></label>
+    <label><span data-copy="country">Country</span><select name="country"><option value="" data-copy="allCountries">All countries</option></select></label>
+    <label><span data-copy="month">Month</span><select name="month"><option value="" data-copy="allMonths">All months</option></select></label>
+    <label><span data-copy="genre">Genre</span><select name="genre"><option value="" data-copy="allGenres">All genres</option></select></label>
+    <!-- 屋外・屋内は全件のデータが揃っていないため、絞り込みに出さない。 -->
+    <label><span data-copy="eventStatus">Status</span><select name="status">
+      <option value="upcoming" data-copy="upcoming">Upcoming</option>
+      <option value="past" data-copy="past">Past</option>
+      <option value="all" data-copy="all">All</option>
+    </select></label>
+  </form>
+  <p id="finder-status" tabindex="-1" aria-live="polite" aria-atomic="true" data-copy="loading">Loading…</p>
+  <button type="button" id="finder-retry" data-copy="retry" hidden>Retry</button>
+  <ul id="finder-results" data-aria="results" aria-label="Search results"></ul>
+  <div id="finder-pagination" role="group" data-aria="pagination" aria-label="Pagination" hidden>
+    <button id="finder-prev" type="button" data-copy="previous">Previous page</button>
+    <span id="finder-page"></span>
+    <button id="finder-next" type="button" data-copy="next">Next page</button>
+  </div>
+</main>
+<!-- tj:footer:start -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-logo"><img src="/images/logo-wordmark.png?v=1" alt="TECHNO JAPAN" width="158" height="13" loading="lazy" decoding="async"></div>
+    <div class="footer-link-group">
+      <div class="footer-links">
+        <a href="/en/news.html">NEWS</a>
+        <a href="/en/festivals.html">FESTIVALS</a>
+        <a href="/en/artists.html">ARTISTS</a>
+        <a href="/en/venues.html">VENUES</a>
+        <a href="/en/about.html">ABOUT</a>
+        <a href="/en/submit.html">APPLY</a>
+        <a href="/en/writers.html">WRITER</a>
+        <a href="/en/favorites.html">FAVORITES</a>
+      </div>
+      <a class="preferred-source preferred-source-footer" data-copy="preferredSource" href="https://www.google.com/preferences/favorites?q=techno-japan.media" target="_blank" rel="noopener">Add TECHNO JAPAN to favorites on Google ↗</a>
+    </div>
+    <span class="footer-social"><a href="https://www.instagram.com/techno.japan_/" target="_blank" rel="noopener">INSTAGRAM</a><a href="https://www.threads.net/@techno.japan_" target="_blank" rel="noopener">THREADS</a></span>
+  </div>
+  <div class="footer-copy"><span>&copy; 2026 Techno Japan</span><span>Japan's Underground, Curated.</span></div>
+</footer>
+<!-- tj:footer:end -->
+
+<script src="/festival-finder.js?v=1"></script>
+<script src="/common.js?v=24" defer></script>
+<script src="/data-hub.js?v=11"></script>
+<script src="/favorites.js?v=5"></script>
+<script src="/search.js?v=11" defer></script>
+</body>
+</html>

@@ -115,6 +115,7 @@ run "フェス PROGRAMS 共有レンダラー"       node scripts/check_festival
 run "EDITIONS欠落フェスの公開補完"        node scripts/check_fetch_data_editions.mjs
 run "次回開催の提案と反映（模擬GAS）"       node scripts/test_edition_proposals.mjs
 run "Airtable 提案反映と開催回の変換"      python3 -B scripts/test_airtable_pipeline.py
+run "D1 読み取りコピー SQL"                 python3 -B scripts/test_d1_sync.py
 run "開催回フライヤー選択"                  node scripts/test_pick_flyer.mjs
 run "preflight runner 自己テスト"             bash scripts/test_preflight_runner.sh
 run "preflight の同時実行ロック" bash scripts/check_preflight_lock.sh
@@ -125,6 +126,7 @@ run "?v の上げ忘れが無い"               python3 scripts/check_asset_vers
 run "生成側に ?v のべた書きが無い"      python3 scripts/check_no_hardcoded_versions.py
 run "Service Worker の経路"             node scripts/check_sw_routing.mjs
 run "Cloudflare Worker の経路"          node scripts/check_cloudflare_worker.mjs
+run "世界フェス検索 API"                node scripts/check_festivals_api.mjs
 run "Cloudflare のヘッダー"             node scripts/check_cloudflare_headers.mjs
 run "CSS / JS の参照先が実在する"       python3 scripts/check_asset_paths.py
 run "APPLY Google Form 対応"            node scripts/check_apply_form.mjs
@@ -194,6 +196,7 @@ echo
 echo "▸ 実際に描画して見るもの"
 if [ "$FAST" = "1" ]; then
   skip "ハブページが JS 込みで描ける"
+  skip "世界フェス検索の実ブラウザ操作"
   skip "CMS フォームの重なり"
   skip "CMS動画・音源の埋め込み"
   skip "地図が全国の会場を出す"
@@ -204,6 +207,7 @@ else
   wait_for_low_load_
   run_timeout 480 "ハブページが JS 込みで描ける"    python3 scripts/check_hub_pages.py --budget 15000
   run "全ページのスクロール"            node scripts/check_page_scroll.mjs
+  run "世界フェス検索の実ブラウザ操作"    node scripts/check_festival_finder.mjs
   run_timeout 600 "読み込み中のずれ（CLS）"       node scripts/check_hub_cls.mjs
   run_timeout 600 "EN画面の可視日本語"       node scripts/check_en_visible_japanese.mjs
   run "CMS フォームの重なり"            node scripts/check_cms_layout.mjs
