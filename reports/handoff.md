@@ -20759,3 +20759,24 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 
 ### 次の担当への注意・判断待ち
 - 実機未確認: main 反映後に Publish pipeline の成功と、CMS（`?cb=<乱数>`）での `[[calendar|2026-12〜2027-02]]` のプレビューを確認すること。反映後は CMS を Cmd+Shift+R で強制リロードする。
+
+## 2026-12-23 追記: 記事カレンダーの「〜」対応を本番反映
+
+### 実施
+- Perkey の承認を受け、`claude/article-calendar-range` を main へ早送りで反映（72cfb865）。
+
+### コミット
+- 72cfb865（反映済み）。この追記は記録のみ。
+
+### 検証
+- Deploy LP（run 51313138915）と Publish pipeline（手動実行 run 51314168226）がともに success。Publish pipeline による新しいコミットは0件。
+- 本番CMS `cms.html?cb=72cfb865`（PCのChrome）で `article-shortcodes.js?v=14` の読み込みを確認。`[[calendar|2026-12〜2027-02]]` と `..` が同じ結果（範囲内の1件のみ）、逆順はエラー。データの保存はしていない。
+
+### 変更したパターン
+- なし（反映と記録のみ）。
+
+### 未確認の類似パターン
+- CMSの入力→プレビュー→保存の画面操作と、CMSの Publish Now ボタンは未確認（変換関数を本番ページ上で直接実行して確認した）。
+
+### 次の担当への注意・判断待ち
+- CMS を開いたままの人は Cmd+Shift+R で強制リロードする。
