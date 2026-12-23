@@ -20737,3 +20737,25 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 - **Node 26 で `wrangler d1 execute --file` を使わない。** wrangler 4.20.0 では FileHandle エラーで0件のまま終わることがある。Node 20 を使い、件数を必ず照合する。
 - 屋外/屋内（setting）は全件データなし。都市名は英字のため「東京」では当たらない。
 - Airtable で site_managed だが LP に無い11件は、どちらからもコピーされない。`nippachi-2026` の状態が `published`、`euphoria-2025` が空（元データは未修正）。
+
+## 2026-12-23 記事カレンダーの月の絞り込みで「〜」を受け付ける（claude/article-calendar-range）
+
+### 実施
+- `[[calendar|2026-12〜2027-02]]` が「calendarの期間が不正です」で公開を止めていた。仕様書・CMSヘルプ・`ARTICLE_BODY_FEATURES.md` はこの書き方を案内していたが、`parseMonthFilter` は `..` しか受け付けていなかった。`〜` と `..` の両方を受け付けるようにした。
+- `LP/cms.html` の `article-shortcodes.js?v=13→14`。`scripts/check_article_shortcodes.mjs` に `〜` / `..` の同一結果、範囲外の除外、逆順、不正な区切りの検査を追加。
+
+### コミット
+- `claude/article-calendar-range` ブランチ。main へは未反映（Perkey の判断待ち）。
+
+### 検証
+- 全検査140件が成功。ただし一度の実行で全件ではない。クラウド環境で `scripts/preflight.sh` を通し138件成功、残り2件は個別に再実行して成功した（`check_asset_versions.py` は浅いクローンで240秒の時間切れ。履歴を取得して単独で295秒・成功。`check_venue_maps.mjs` は地図配信元への接続が遮断されていたため。許可後に成功）。
+- 公開中の記事に月で絞った `[[calendar|…]]` は0件。既存ページの出力は変わらない。
+
+### 変更したパターン
+- カレンダーの期間の区切り文字（`LP/article-shortcodes.js` の `parseMonthFilter`）。ビルドとCMSプレビューは同じ関数を使うため1箇所。
+
+### 未確認の類似パターン
+- 全角チルダ `～`（U+FF5E）は、イベントの日程・カレンダーとも従来どおりエラーになる（変更していない）。
+
+### 次の担当への注意・判断待ち
+- 実機未確認: main 反映後に Publish pipeline の成功と、CMS（`?cb=<乱数>`）での `[[calendar|2026-12〜2027-02]]` のプレビューを確認すること。反映後は CMS を Cmd+Shift+R で強制リロードする。
