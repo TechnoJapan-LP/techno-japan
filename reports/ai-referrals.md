@@ -1,11 +1,11 @@
 # AI経由の流入
 
-取得日時: 2026-12-22T23:22:02.954Z
+取得日時: 2026-12-23T23:17:20.383Z
 
 | 期間 | AIセッション | 全体セッション | AI割合 |
 |---|---:|---:|---:|
-| 直近28日（2026-11-26〜2026-12-23） | 135 | 2300 | 5.87% |
-| 前の28日（2026-10-29〜2026-11-25） | 0 | 0 | 0.00% |
+| 直近28日（2026-11-27〜2026-12-24） | 135 | 2251 | 6.00% |
+| 前の28日（2026-10-30〜2026-11-26） | 0 | 0 | 0.00% |
 
 ## 直近28日：参照元別
 
@@ -18,9 +18,9 @@
 
 | ランディングページ | セッション | ユーザー |
 |---|---:|---:|
-| / | 14 | 14 |
+| / | 12 | 12 |
 | /en/festivals/labyrinth.html | 9 | 7 |
-| /en/index.html | 8 | 6 |
+| /en/index.html | 7 | 5 |
 | /festivals/ala.html | 6 | 6 |
 | /festivals/raptvana.html | 6 | 6 |
 | (not set) | 5 | 5 |
@@ -57,6 +57,7 @@
 | /articles/feature-yuta.html | 0 | 0 |
 | /articles/japan-festival-2026-november.html | 0 | 0 |
 | /articles/japan-festival-2026-october.html | 0 | 0 |
+| /articles/loa-lost-paradise-2026-info.html | 0 | 0 |
 | /articles/mutek-jp-2026-info.html | 0 | 0 |
 | /articles/querico-yoyaku-2026-info.html | 0 | 0 |
 | /articles/resonance-2026-info.html | 0 | 0 |
@@ -69,4 +70,3 @@
 | /en/articles/asia-festival-2026-second.html | 0 | 0 |
 | /en/articles/asia-music-event-2026-news.html | 0 | 0 |
 | /en/articles/dei-fest-2026-info.html | 0 | 0 |
-| /en/articles/denki-bodhisattva-2026-info.html | 0 | 0 |
