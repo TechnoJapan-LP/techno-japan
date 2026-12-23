@@ -1,6 +1,6 @@
 {
-  "_generatedAt": "2026-12-19T13:38:45.422Z",
-  "count": 377,
+  "_generatedAt": "2026-12-23T07:38:55.794Z",
+  "count": 378,
   "items": [
     {
       "EDITION_ID": "99flags-2026",
@@ -4979,6 +4979,21 @@
       "DATE_START": "2025-07-11",
       "DATE_END": "2025-07-12",
       "PREF": "Tokyo",
+      "SYNTHESIZED": "1"
+    },
+    {
+      "EDITION_ID": "eden-2024",
+      "FESTIVAL_ID": "eden",
+      "EDITION": "2024",
+      "DATE_START": "2024-06-29",
+      "DATE_END": "2024-06-30",
+      "LOCATION": "Kawaba Ski Resort",
+      "LOCATION_JA": "川場スキー場",
+      "PREF": "Gunma",
+      "ADDRESS": "群馬県利根郡川場村谷地2755-2",
+      "LAT": "36.7802",
+      "LNG": "139.1175",
+      "STATUS": "published",
       "SYNTHESIZED": "1"
     }
   ]

@@ -1,2 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9"/>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
+  <url>
+    <loc>https://techno-japan.media/articles/satelles-records-2026-interview.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TECHNO JAPAN</news:name>
+        <news:language>ja</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-23T00:00:00+09:00</news:publication_date>
+      <news:title>Satelles Records | DJ MARIA.が立ち上げる、音楽を通じて自然に還元するレーベル</news:title>
+    </news:news>
+  </url>
+</urlset>

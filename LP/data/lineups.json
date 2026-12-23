@@ -1,6 +1,6 @@
 {
-  "_generatedAt": "2026-12-22T02:30:29.216Z",
-  "count": 5295,
+  "_generatedAt": "2026-12-23T07:38:55.794Z",
+  "count": 5307,
   "items": [
     {
       "EDITION_ID": "waifu-2026",
@@ -1716,6 +1716,7 @@
     },
     {
       "EDITION_ID": "mutek-2025",
+      "ARTIST_ID": "satoshi-tomiie",
       "ACT_LABEL": "Satoshi Tomiie",
       "SET_TYPE": "dj",
       "SORT": "11"
@@ -7734,6 +7735,19 @@
     {
       "EDITION_ID": "sawagi-festival-2025",
       "ACT_LABEL": "SIX x TAKAAKI ITOH",
+      "ACT_PARTS": [
+        {
+          "name": "SIX",
+          "id": ""
+        },
+        {
+          "name": "TAKAAKI ITOH",
+          "id": "takaaki-itoh"
+        }
+      ],
+      "ACT_JOINS": [
+        "x"
+      ],
       "SET_TYPE": "dj",
       "SORT": "36"
     },
@@ -18397,6 +18411,7 @@
     },
     {
       "EDITION_ID": "rural-2015",
+      "ARTIST_ID": "takaaki-itoh",
       "ACT_LABEL": "Takaaki Itoh",
       "SET_TYPE": "dj",
       "SORT": "36"
@@ -18628,6 +18643,7 @@
     },
     {
       "EDITION_ID": "rural-2016",
+      "ARTIST_ID": "takaaki-itoh",
       "ACT_LABEL": "Takaaki Itoh",
       "SET_TYPE": "dj",
       "SORT": "36"
@@ -20066,6 +20082,7 @@
     },
     {
       "EDITION_ID": "rural-2025",
+      "ARTIST_ID": "takaaki-itoh",
       "ACT_LABEL": "Takaaki Itoh",
       "SET_TYPE": "dj",
       "SORT": "25"
@@ -23058,6 +23075,7 @@
     },
     {
       "EDITION_ID": "otsukimi-2021",
+      "ARTIST_ID": "takaaki-itoh",
       "ACT_LABEL": "Takaaki Itoh",
       "SET_TYPE": "dj",
       "SORT": "2"
@@ -23570,6 +23588,7 @@
     },
     {
       "EDITION_ID": "otsukimi-2020",
+      "ARTIST_ID": "takaaki-itoh",
       "ACT_LABEL": "Takaaki Itoh",
       "SET_TYPE": "dj",
       "SORT": "2"
@@ -24415,6 +24434,7 @@
     },
     {
       "EDITION_ID": "spring-love-harukaze-2023",
+      "ARTIST_ID": "takaaki-itoh",
       "ACT_LABEL": "Takaaki Itoh",
       "SET_TYPE": "dj",
       "STAGE": "SPRING STAGE",
@@ -28653,6 +28673,7 @@
     },
     {
       "EDITION_ID": "re-birth-festival-2017",
+      "ARTIST_ID": "takaaki-itoh",
       "ACT_LABEL": "Takaaki Itoh",
       "SET_TYPE": "dj",
       "SORT": "11"
@@ -29471,6 +29492,7 @@
     },
     {
       "EDITION_ID": "sawagi-festival-2024",
+      "ARTIST_ID": "takaaki-itoh",
       "ACT_LABEL": "Takaaki Itoh",
       "SET_TYPE": "dj",
       "SORT": "22"
@@ -29661,6 +29683,7 @@
     },
     {
       "EDITION_ID": "the-star-festival-2013",
+      "ARTIST_ID": "tomoki-tamura",
       "ACT_LABEL": "Tomoki Tamura",
       "SET_TYPE": "dj",
       "SORT": "10"
@@ -29954,6 +29977,7 @@
     },
     {
       "EDITION_ID": "the-star-festival-2016",
+      "ARTIST_ID": "tomoki-tamura",
       "ACT_LABEL": "Tomoki Tamura",
       "SET_TYPE": "dj",
       "SORT": "14"
@@ -32774,6 +32798,7 @@
     },
     {
       "EDITION_ID": "treks-2022",
+      "ARTIST_ID": "tomoki-tamura",
       "ACT_LABEL": "TOMOKI TAMURA",
       "SET_TYPE": "dj",
       "SORT": "2"
@@ -32900,6 +32925,7 @@
     },
     {
       "EDITION_ID": "treks-2023",
+      "ARTIST_ID": "tomoki-tamura",
       "ACT_LABEL": "TOMOKI TAMURA",
       "SET_TYPE": "dj",
       "SORT": "3"
@@ -33168,6 +33194,7 @@
     },
     {
       "EDITION_ID": "re-birth-festival-2021",
+      "ARTIST_ID": "takaaki-itoh",
       "ACT_LABEL": "TAKAAKI ITOH",
       "SET_TYPE": "dj",
       "SORT": "27"
@@ -33892,6 +33919,97 @@
       "DAY": "Sun Oct 25 2026 00:00:00 GMT+0900 (日本標準時)",
       "SORT": "31",
       "PROGRAM_ID": "wonderfruit-kyoto-2026-kurama"
+    },
+    {
+      "EDITION_ID": "eden-2024",
+      "ARTIST_ID": "akuma-no-numa",
+      "ACT_LABEL": "Akuma No Numa",
+      "SET_TYPE": "dj",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "eden-2024",
+      "ARTIST_ID": "dj-maria",
+      "ACT_LABEL": "DJ MARIA.",
+      "SET_TYPE": "dj",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "eden-2024",
+      "ARTIST_ID": "dj-yazi",
+      "ACT_LABEL": "DJ Yazi",
+      "SET_TYPE": "dj",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "eden-2024",
+      "ARTIST_ID": "doltz",
+      "ACT_LABEL": "Doltz.",
+      "SET_TYPE": "live",
+      "SORT": "4"
+    },
+    {
+      "EDITION_ID": "eden-2024",
+      "ACT_LABEL": "Dorisburg",
+      "SET_TYPE": "dj",
+      "SORT": "5"
+    },
+    {
+      "EDITION_ID": "eden-2024",
+      "ACT_LABEL": "Konduku",
+      "SET_TYPE": "dj",
+      "SORT": "6"
+    },
+    {
+      "EDITION_ID": "eden-2024",
+      "ARTIST_ID": "takaaki-itoh",
+      "ACT_LABEL": "Takaaki Itoh",
+      "SET_TYPE": "dj",
+      "SORT": "7"
+    },
+    {
+      "EDITION_ID": "eden-2024",
+      "ACT_LABEL": "Tammo Hesselink",
+      "SET_TYPE": "dj",
+      "SORT": "8"
+    },
+    {
+      "EDITION_ID": "eden-2024",
+      "ACT_LABEL": "Tauceti",
+      "SET_TYPE": "dj",
+      "SORT": "9"
+    },
+    {
+      "EDITION_ID": "eden-2024",
+      "ACT_LABEL": "Tobias. × Kuniyuki",
+      "ACT_PARTS": [
+        {
+          "name": "Tobias.",
+          "id": ""
+        },
+        {
+          "name": "Kuniyuki",
+          "id": "kuniyuki"
+        }
+      ],
+      "ACT_JOINS": [
+        "×"
+      ],
+      "SET_TYPE": "live",
+      "SORT": "10"
+    },
+    {
+      "EDITION_ID": "eden-2024",
+      "ARTIST_ID": "yuta",
+      "ACT_LABEL": "YUTA",
+      "SET_TYPE": "dj",
+      "SORT": "11"
+    },
+    {
+      "EDITION_ID": "eden-2024",
+      "ACT_LABEL": "Zemög",
+      "SET_TYPE": "dj",
+      "SORT": "12"
     }
   ]
 }

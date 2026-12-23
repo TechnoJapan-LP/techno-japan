@@ -1,14 +1,14 @@
 {
   "https://techno-japan.media/": {
-    "hash": "7f6b40a36ddbb6730596f4d2ee656bbc431a2c266a2209a7e6dba6ee8ec4a5d8",
-    "date": "2026-12-21"
+    "hash": "83ee1d9bcc3ba783f360d378603821de30f285fbe801d3d61cb1b67109c3d286",
+    "date": "2026-12-23"
   },
   "https://techno-japan.media/about.html": {
     "hash": "969dc08544cf40ea9a4dfdd957b700b8ff7fbe0c5d5045bcb5f710c385895f25",
     "date": "2026-12-21"
   },
   "https://techno-japan.media/articles/asia-festival-2026-second.html": {
-    "hash": "00bd18840393272ef53a85f826ec4f1800977bbf4a1fd8d765d779ea82b31c88",
+    "hash": "1c6b4918bccdda684d7fbd870d06248275edaf904bf3e1c3bad627ff1b0a2b44",
     "date": "2026-08-22"
   },
   "https://techno-japan.media/articles/asia-music-event-2026-news.html": {
@@ -32,11 +32,11 @@
     "date": "2026-10-21"
   },
   "https://techno-japan.media/articles/feature-yuta.html": {
-    "hash": "f659ce6670d71c8d0d18a8e1f8d202b997b94a10b0a8e2eb8983af09d8fc5d9e",
+    "hash": "8e4fae7776072d2464b7859debb55fd497989ec643d6320c2e5aa1811e4debc2",
     "date": "2026-11-19"
   },
   "https://techno-japan.media/articles/fly-to-the-moon-2026-info.html": {
-    "hash": "6b8fd5dfc1053581e17ac41e8c8a32c0b8921e498c0d656f2c3bb87d44447f65",
+    "hash": "9f552557dbb5f71e1c49829b48cceb121eb1753d4d349cc68bd75e39da800486",
     "date": "2026-12-10"
   },
   "https://techno-japan.media/articles/forest-sound-camp-info.html": {
@@ -48,7 +48,7 @@
     "date": "2026-10-14"
   },
   "https://techno-japan.media/articles/japan-festival-2026-november.html": {
-    "hash": "a221861b6a17a5e35b806e80fa1f7875be6b8b076547ddf5813b3dd323a5628f",
+    "hash": "7d2f279968de134a4395325e2fe68369fcf318ddce351754bd30a7165cbbea3a",
     "date": "2026-10-30"
   },
   "https://techno-japan.media/articles/japan-festival-2026-october.html": {
@@ -92,11 +92,11 @@
     "date": "2026-09-14"
   },
   "https://techno-japan.media/articles/post-20251120.html": {
-    "hash": "22c7ad42da4f8f2a8fe6f82358330a1dd4b094f16eeddbb51f12d3e49f4937de",
+    "hash": "d99996e71b05f76127077daf76201c2ddcc82c2c760657362852320624514f1e",
     "date": "2026-01-09"
   },
   "https://techno-japan.media/articles/querico-yoyaku-2026-info.html": {
-    "hash": "3a3ffb6eb891b384c8d2d8e1a9bd053681ae899550073b8eb700307b8f599a90",
+    "hash": "d8aebe7dbeb5a5e17dd1ad427119600b09e570c26d684b571832265626a9cfa2",
     "date": "2026-12-15"
   },
   "https://techno-japan.media/articles/rdc-2027-lineup.html": {
@@ -115,8 +115,12 @@
     "hash": "a0b3ce7925ba4cb00cb6a3b09e329f93aff5267489dd8df1f146631a201956cc",
     "date": "2026-12-04"
   },
+  "https://techno-japan.media/articles/satelles-records-2026-interview.html": {
+    "hash": "5876999a7c1f9b622a66404990418f2d2bed11d3fa88aac6cc89761e8f17732a",
+    "date": "2026-12-23"
+  },
   "https://techno-japan.media/articles/sawagi-festival-2026-info.html": {
-    "hash": "07d8ba9e88ef42fdeaa1c65ecbaf26c2f82a25bd00784aa741558adbaa6ae4af",
+    "hash": "74c9949c44af3611a048d3a83c231b9bdfbac92e61962a6a0edd60dd37a86109",
     "date": "2026-10-19"
   },
   "https://techno-japan.media/articles/shifumiz-2026-info.html": {
@@ -144,7 +148,7 @@
     "date": "2026-10-17"
   },
   "https://techno-japan.media/articles/transcendence-2025-report.html": {
-    "hash": "eca977fdce1548439e60a4d61aca473e4d3d440d74f68ccc4f7594b5108d071e",
+    "hash": "fc6da62d5660c98757cf27ec53ec12fbb3a222d3a017fd9dc003587f205b4dba",
     "date": "2025-06-20"
   },
   "https://techno-japan.media/articles/treak-2026-info.html": {
@@ -152,8 +156,8 @@
     "date": "2026-10-10"
   },
   "https://techno-japan.media/artists.html": {
-    "hash": "63be0808c43f54ddc01e912adf119cdb65f74fb79dab3a00be5b95ea84797de5",
-    "date": "2026-12-21"
+    "hash": "d1f34099491967546f234c369c989803d09f60deca753d2362691a14398f9ac2",
+    "date": "2026-12-23"
   },
   "https://techno-japan.media/artists/acid-pauli.html": {
     "hash": "c09d45521c283f395cbb11d1a4add2410deac876d49c1aacad5784c0e0b0e4d9",
@@ -172,12 +176,12 @@
     "date": "2026-10-22"
   },
   "https://techno-japan.media/artists/akiram-en.html": {
-    "hash": "cebacbc2d2a1aa81c5a422dab8852ef059cccf9f5ec76bfe7dda4b1014ebe1d4",
+    "hash": "371208927791db05eee0db3368b2cd48523b2628e0e1aebd1debc14fa0ba4832",
     "date": "2026-12-16"
   },
   "https://techno-japan.media/artists/akuma-no-numa.html": {
-    "hash": "2392cbe2efb216691b635409230f9979963cc3ae61a3a7622ebac6e56caeb6b9",
-    "date": "2026-12-07"
+    "hash": "abb048a4cad91a5cc2ab3861f586c121d882aaae8dae4964932a346e49da7bcb",
+    "date": "2026-12-23"
   },
   "https://techno-japan.media/artists/alabaster-deplume.html": {
     "hash": "31821a35e2c3dc058a6d7d3c89e918327fc4a7735adf7703090b33840c45e7a4",
@@ -224,7 +228,7 @@
     "date": "2026-12-05"
   },
   "https://techno-japan.media/artists/chaos-in-the-cbd.html": {
-    "hash": "96caca96dec232ad3933b08208068579e364d791c63bf751c7188a1b30e8fe52",
+    "hash": "ce14194b418c8dfbd2962be409946230f3a99f24ab2ecc81f8cb73cc7c95cf8f",
     "date": "2026-12-15"
   },
   "https://techno-japan.media/artists/chida.html": {
@@ -268,7 +272,7 @@
     "date": "2026-12-06"
   },
   "https://techno-japan.media/artists/dea.html": {
-    "hash": "8af4dd0be759b795971b0d7e2a06948f1f0ceb666a76ba826481d09a4223a7b9",
+    "hash": "9a4e5b231de5ade3bc06e629f03923bb0cce49c1190c445270a658732ea64ff1",
     "date": "2026-12-15"
   },
   "https://techno-japan.media/artists/dj-hi-c.html": {
@@ -292,8 +296,8 @@
     "date": "2026-12-16"
   },
   "https://techno-japan.media/artists/dj-maria.html": {
-    "hash": "b953fb435a73ce5e246c32f58df86875239e144999f47993894c51fd46c9cca3",
-    "date": "2026-12-16"
+    "hash": "9fc03b75577e4d88ab88e400eb8985bb77fe59d7bc807500d1d159fe13d9aef4",
+    "date": "2026-12-23"
   },
   "https://techno-japan.media/artists/dj-masda.html": {
     "hash": "3318074df65d0190e18a0a38345cc8150454ae54470c6283af9611c7563f497b",
@@ -304,7 +308,7 @@
     "date": "2026-12-16"
   },
   "https://techno-japan.media/artists/dj-nobu.html": {
-    "hash": "d764a175050ad2d26c76813db88eb9489b0a1b454feb084db87522028b103b80",
+    "hash": "d7850082d07ffc47f6d29555bd33d24856b44451bd83c03d47fd85552a06a756",
     "date": "2026-12-16"
   },
   "https://techno-japan.media/artists/dj-sodeyama.html": {
@@ -312,8 +316,8 @@
     "date": "2026-12-16"
   },
   "https://techno-japan.media/artists/dj-yazi.html": {
-    "hash": "fcf6b8d17727b47c65211b56ffc53edc543d57b17da74163f642417567ba71cd",
-    "date": "2026-12-16"
+    "hash": "ed6ac31d1aabe42c53122055a56a1999e4c15070f6f9e0b8a759f3865e46f8cc",
+    "date": "2026-12-23"
   },
   "https://techno-japan.media/artists/dj-yogurt.html": {
     "hash": "c6a0e748af6e5af210d80b6d2e5e7751152c12000549fc7ad86a0b5970702bf2",
@@ -324,8 +328,8 @@
     "date": "2026-12-15"
   },
   "https://techno-japan.media/artists/doltz.html": {
-    "hash": "8d87e807d7d0e6a7f957fb730e1c5d612a28a60a9705a1f9877ef6cff6192bb6",
-    "date": "2026-12-15"
+    "hash": "79f0cebc2e425d4a0e6346c09b322467d857af25cc05be996ac98024ed0f86b3",
+    "date": "2026-12-23"
   },
   "https://techno-japan.media/artists/donato-dozzy.html": {
     "hash": "6924a4d524d23893ac2c9ef4749973d7c442d6212697d910fe779d7f2a1c71ad",
@@ -364,7 +368,7 @@
     "date": "2026-12-16"
   },
   "https://techno-japan.media/artists/four-tet.html": {
-    "hash": "1b1965b029974c558396d5f85bc014d49550efb83d47db2fe9ac6bfb9dfba803",
+    "hash": "9ea4fa66827963c2fe523d4d6ae4204dcd650a6431a54f4e9afeac51a1d6eade",
     "date": "2026-12-15"
   },
   "https://techno-japan.media/artists/fuji.html": {
@@ -508,8 +512,8 @@
     "date": "2026-12-05"
   },
   "https://techno-japan.media/artists/kuniyuki.html": {
-    "hash": "215b9cb4090b6ae0edff6c19370d289b8671925d17fe16dd6c77dbe35d120164",
-    "date": "2026-12-18"
+    "hash": "e0745ccad81f86167faa9ecbb298ab15d82969f037f4f0f79f0a5b7d4a7d60a7",
+    "date": "2026-12-23"
   },
   "https://techno-japan.media/artists/kuo-from-sunset-rollercoaster.html": {
     "hash": "fc08fc2cd0a99eccab85d39a3b3e44abcb8014cb9b65f6f80cd9c3d22fde0ed8",
@@ -560,7 +564,7 @@
     "date": "2026-12-05"
   },
   "https://techno-japan.media/artists/mimu.html": {
-    "hash": "dcdbfc6047f6f39230da3308395fa772f461109e0a0e2a00bb343d1815da2463",
+    "hash": "6390f4043e3df1040bd052fcd080520bf557130a0d9d862ebf67075437cbab8a",
     "date": "2026-12-16"
   },
   "https://techno-japan.media/artists/moodman.html": {
@@ -584,7 +588,7 @@
     "date": "2026-10-22"
   },
   "https://techno-japan.media/artists/noco.html": {
-    "hash": "c8ba6696f5efab43c346b20ef70416e49b9c13108c6eb8b20426149aa8773918",
+    "hash": "43f73940fa33be8924181646b566ad0faa9c0efae4e46aea1f5cb35f66ae0481",
     "date": "2026-12-16"
   },
   "https://techno-japan.media/artists/ntski.html": {
@@ -612,7 +616,7 @@
     "date": "2026-12-15"
   },
   "https://techno-japan.media/artists/palms-trax.html": {
-    "hash": "c69e52494769e9bd7623b59943f34eb0d250edd46c10e795663394904ece8b24",
+    "hash": "f252230bda8e002e1ed385a1b3d662cb52c4c65966c7ef75722d4d85702d0e94",
     "date": "2026-12-15"
   },
   "https://techno-japan.media/artists/paquita-gordon.html": {
@@ -679,6 +683,10 @@
     "hash": "08d0dd9f538738a2bba2c76d59697ab00f01fa6f7d59cf6fcd9079aec4efee77",
     "date": "2026-12-15"
   },
+  "https://techno-japan.media/artists/satoshi-tomiie.html": {
+    "hash": "a06fb1a31896b6c1287a6011ef4e2379b13322c496d02a015d0e0e565ecb2e82",
+    "date": "2026-12-23"
+  },
   "https://techno-japan.media/artists/sherelle.html": {
     "hash": "d9b5a332c4d9ea3e7170543e25c440462ff71ded91e4ce408704c811b22c2969",
     "date": "2026-12-15"
@@ -731,6 +739,10 @@
     "hash": "c89fb3732f13fd37e840f89463a029dc504b6918598618d03a0250d859299b9c",
     "date": "2026-12-16"
   },
+  "https://techno-japan.media/artists/takaaki-itoh.html": {
+    "hash": "0688ee876ac9857987ae3d47724b17593bc2311217fecdbe3737b55f896c83aa",
+    "date": "2026-12-23"
+  },
   "https://techno-japan.media/artists/the-master-musicians-of-joujouka.html": {
     "hash": "04dadaaef7a9300f63607f88b71dd56285cb92452d1e72420cbaf4822069853a",
     "date": "2026-12-16"
@@ -738,6 +750,10 @@
   "https://techno-japan.media/artists/timothy-really-lab.html": {
     "hash": "1795883097f4d3961c4a3bbadd0e2fac2da832d72fb71799e822262b19d52788",
     "date": "2026-12-16"
+  },
+  "https://techno-japan.media/artists/tomoki-tamura.html": {
+    "hash": "89514a9444e508a75054612230d7e080b7f00c74cd6cd9c33b6bdf0dae3cdc0a",
+    "date": "2026-12-23"
   },
   "https://techno-japan.media/artists/tonbo.html": {
     "hash": "15b38e277b072e5b6a280903df4884e0045eb515a96df1f43d13743170744a84",
@@ -788,8 +804,8 @@
     "date": "2026-12-16"
   },
   "https://techno-japan.media/artists/yuta.html": {
-    "hash": "af9f5671c0899cd2467d965fd88b936c8f2f9d5c7fbd35b47dac3f67c42367be",
-    "date": "2026-12-07"
+    "hash": "4617b4e6e4b159c0708c721bd6fa9216a7c520b4dc91747f95b59a5d9ce17bea",
+    "date": "2026-12-23"
   },
   "https://techno-japan.media/artists/zundoko-disco.html": {
     "hash": "0c16b0c8271b0abf35d8a3a6fcff0b7f8630921347289137bea7fce44dd79915",
@@ -824,11 +840,11 @@
     "date": "2026-10-21"
   },
   "https://techno-japan.media/en/articles/feature-yuta.html": {
-    "hash": "224ba803425a6216ce497e7d88316cb210a52c6490d03a8dc99e8640b3583aa7",
+    "hash": "9303a57128d6e240876b7285c84ae9afb48f82c38edd4cc1a9cae766424787b5",
     "date": "2026-11-19"
   },
   "https://techno-japan.media/en/articles/fly-to-the-moon-2026-info.html": {
-    "hash": "d30c6404b5eff381eaf1dec5edcc1382fbde0ad0b465352bcca125fc54d3f2f6",
+    "hash": "60f109d3e3abdd8139c90ec47c2654644fbe979d8efde3739a045d890b89370c",
     "date": "2026-12-10"
   },
   "https://techno-japan.media/en/articles/forest-sound-camp-info.html": {
@@ -884,11 +900,11 @@
     "date": "2026-09-14"
   },
   "https://techno-japan.media/en/articles/post-20251120.html": {
-    "hash": "cdecf0f4626df212b2d838f19a9ad809924de871fa20c356e4cbf18d7c39cbf3",
+    "hash": "714c7ec33631fd83bc1b57543ddc9563c19b0d2a9a458c2405155ee0a4bba2e7",
     "date": "2026-01-09"
   },
   "https://techno-japan.media/en/articles/querico-yoyaku-2026-info.html": {
-    "hash": "f131347a0a25153e412b7c62ebc2ac59544c5443651fff462637f59724606495",
+    "hash": "39aeb754b30a21b12eb3ae3388fffa3571e32a79bd0d09703e36608e1c32860d",
     "date": "2026-12-15"
   },
   "https://techno-japan.media/en/articles/rdc-2027-lineup.html": {
@@ -907,8 +923,12 @@
     "hash": "4ee2db1bf5dfd87e84de45635a42fd73eb663df254a71b8ab47aa0db5ef6d100",
     "date": "2026-12-04"
   },
+  "https://techno-japan.media/en/articles/satelles-records-2026-interview.html": {
+    "hash": "3ca2a873ca13edc41164149e32279d62033bfdbca9347ffd2b5fdabd93c97243",
+    "date": "2026-12-23"
+  },
   "https://techno-japan.media/en/articles/sawagi-festival-2026-info.html": {
-    "hash": "46ffedefb6ce6d03d5ae5a97e2fbce41a7c2ed314da8ee3954d2296c5c89aea4",
+    "hash": "8807c6e4f3362400fd93f9055319ca975c56af74199406e9f3f46bae82d21a5b",
     "date": "2026-10-19"
   },
   "https://techno-japan.media/en/articles/shifumiz-2026-info.html": {
@@ -936,7 +956,7 @@
     "date": "2026-10-17"
   },
   "https://techno-japan.media/en/articles/transcendence-2025-report.html": {
-    "hash": "9dd8b7bcb96f362da59ff86195eba4fbc7905cefdd3856ddcdab433327b6a884",
+    "hash": "aef8957b318800efc0152f1986a65047a0efe2feb072b9172f5f5300403e4308",
     "date": "2025-06-20"
   },
   "https://techno-japan.media/en/articles/treak-2026-info.html": {
@@ -944,8 +964,8 @@
     "date": "2026-10-10"
   },
   "https://techno-japan.media/en/artists.html": {
-    "hash": "7284af17612b1c95749f4b6b13e35f29e322798e8315e618320ba3bb22a05152",
-    "date": "2026-12-21"
+    "hash": "cd43f90eb6b55412fb44799892acd59f303b9f6a3ff382d2e6527228a55046bd",
+    "date": "2026-12-23"
   },
   "https://techno-japan.media/en/artists/acid-pauli.html": {
     "hash": "cd7498c6be365c5c8a7c72fe3eb91c59bf6f7699728511b1ce07bdb703d1aefe",
@@ -964,12 +984,12 @@
     "date": "2026-10-22"
   },
   "https://techno-japan.media/en/artists/akiram-en.html": {
-    "hash": "4e76b035c1cb5da0755f04387137d40d4a0489d5455f5e1378615ffc74173700",
+    "hash": "75cf2d1ad3308deaea02d9d73774196526d2915b1b8688fa19df7cf713ba1c1f",
     "date": "2026-12-16"
   },
   "https://techno-japan.media/en/artists/akuma-no-numa.html": {
-    "hash": "987854154d96b8a011a1d1c8488860fc510a1350166ee18325f44810cf61da6b",
-    "date": "2026-12-07"
+    "hash": "b28e79e4d148318657c6806f688395d1e5b8013dfb8233fd446bae76b8f0ab03",
+    "date": "2026-12-23"
   },
   "https://techno-japan.media/en/artists/alabaster-deplume.html": {
     "hash": "41a2934bf8765459381c1cd674dc12aea332599b7ab258b62ececffea69fc504",
@@ -1016,7 +1036,7 @@
     "date": "2026-12-05"
   },
   "https://techno-japan.media/en/artists/chaos-in-the-cbd.html": {
-    "hash": "43bb6699877502aae6962a1d2e5cc1ef21fbc0555d56befcfe575d5c400a23d9",
+    "hash": "29be234ba21bbd90c5a713123eed3220424f03256f080a18da7cff3d87b066ea",
     "date": "2026-12-15"
   },
   "https://techno-japan.media/en/artists/chida.html": {
@@ -1060,7 +1080,7 @@
     "date": "2026-12-06"
   },
   "https://techno-japan.media/en/artists/dea.html": {
-    "hash": "7f589b0efe8c4537e1497fecf6a9970234f341fda906552024e374c6abd03cc7",
+    "hash": "5475c7b7f7c0ec7dcc52dbf9d4310814ca58b76f6ee7ffac070ea5d181f6245b",
     "date": "2026-12-15"
   },
   "https://techno-japan.media/en/artists/dj-hi-c.html": {
@@ -1084,8 +1104,8 @@
     "date": "2026-12-16"
   },
   "https://techno-japan.media/en/artists/dj-maria.html": {
-    "hash": "dd24289eef8b15938df16306cd51be949d436ed4a79528f73c0bb86024a423da",
-    "date": "2026-12-16"
+    "hash": "517e20936cc18f66cb7491dda56530b8733b128b1dd7df4574df5949fa8a4ace",
+    "date": "2026-12-23"
   },
   "https://techno-japan.media/en/artists/dj-masda.html": {
     "hash": "1ea4f026838ce4f93856fa2440fe541a5447f049c3ed5842d240e0178ff06dd6",
@@ -1096,7 +1116,7 @@
     "date": "2026-12-16"
   },
   "https://techno-japan.media/en/artists/dj-nobu.html": {
-    "hash": "32e63fc703dc1704c604bc055925748a2c6403060154c8bc130641bf87b9768e",
+    "hash": "f5c8f9e3a0df4e1f51160009694b0d1fa0759613ce1e7d39b387ff751bfecbcc",
     "date": "2026-12-16"
   },
   "https://techno-japan.media/en/artists/dj-sodeyama.html": {
@@ -1104,8 +1124,8 @@
     "date": "2026-12-16"
   },
   "https://techno-japan.media/en/artists/dj-yazi.html": {
-    "hash": "13f39447ef676429f1ee3ebe3a1e673082de1fb22fbda3c1b696267729c72d4e",
-    "date": "2026-12-16"
+    "hash": "655ed853957d912f9a0c22166159d8116ec2e5ce591960acd15f64e77ba6600e",
+    "date": "2026-12-23"
   },
   "https://techno-japan.media/en/artists/dj-yogurt.html": {
     "hash": "28386ba64ace2766e0adec7adf9f2ccc9da57fc249a11ef6cc65513f0b97249a",
@@ -1116,8 +1136,8 @@
     "date": "2026-12-15"
   },
   "https://techno-japan.media/en/artists/doltz.html": {
-    "hash": "a5cba247f581647a4f78e24bd2a40ea20f09baa8db8092d3a3b90faf6c4d8527",
-    "date": "2026-12-15"
+    "hash": "28466f218a218d02a2494ad3d3e88d1159776b9aa5496906080cb04f3a883541",
+    "date": "2026-12-23"
   },
   "https://techno-japan.media/en/artists/donato-dozzy.html": {
     "hash": "23cd9917d833f4ff9ce010e76db80ce4241c38eb05b2fcca0ec03b2ad08d4144",
@@ -1156,7 +1176,7 @@
     "date": "2026-12-16"
   },
   "https://techno-japan.media/en/artists/four-tet.html": {
-    "hash": "f3413191f0cb8eeb792daf76d2cbca5ee4bd1ad5f287c417dbc12d75fecd6bdc",
+    "hash": "90716064fd5633daee0f909012845b8d1caf0bd2b32251c769f04458738ec1fc",
     "date": "2026-12-15"
   },
   "https://techno-japan.media/en/artists/fuji.html": {
@@ -1300,8 +1320,8 @@
     "date": "2026-12-05"
   },
   "https://techno-japan.media/en/artists/kuniyuki.html": {
-    "hash": "97209cdf489121b8131bc22c8cd6255f07747812c2455a43f6ab270fc26b6459",
-    "date": "2026-12-18"
+    "hash": "2c6f9070c1b4bc782fc7b3e461eb28aacc647b48a018994f1ee7a2311cc68003",
+    "date": "2026-12-23"
   },
   "https://techno-japan.media/en/artists/kuo-from-sunset-rollercoaster.html": {
     "hash": "bb156ea021c190ba6c0b12601c8d7c2a9848adea1913c4ef1a8f1735beabb08b",
@@ -1352,7 +1372,7 @@
     "date": "2026-12-05"
   },
   "https://techno-japan.media/en/artists/mimu.html": {
-    "hash": "19127f95e23a6e62ed8f2fc535e60c7cf4f45183759d40318e65e22bd8c0b601",
+    "hash": "2e2b32ecd225e407b72a5a6532c06805e1770b32f2064567df9418bbf249be6a",
     "date": "2026-12-16"
   },
   "https://techno-japan.media/en/artists/moodman.html": {
@@ -1376,7 +1396,7 @@
     "date": "2026-10-22"
   },
   "https://techno-japan.media/en/artists/noco.html": {
-    "hash": "f38804041e077f201a8bf65d3d25e9b6195e9ec2985360e3151ef3389c2699c2",
+    "hash": "7d17e27c502ae17ec343dc257eb2408920970ca300679af39e76850fe87489ec",
     "date": "2026-12-16"
   },
   "https://techno-japan.media/en/artists/ntski.html": {
@@ -1404,7 +1424,7 @@
     "date": "2026-12-15"
   },
   "https://techno-japan.media/en/artists/palms-trax.html": {
-    "hash": "66780308f3f2ae7a436fa22f61aeee047bd2f93de4ac7544eb2fe5f4bb40d6fb",
+    "hash": "1c9594de939f2e9d79da8c5e7a0ddd6039527a1c21f1ef1fcf7379e8e4b0cff2",
     "date": "2026-12-15"
   },
   "https://techno-japan.media/en/artists/paquita-gordon.html": {
@@ -1471,6 +1491,10 @@
     "hash": "9c86c5ec77287a3034ad83c156e2ae4ce188e01e6dfbf3ba4682f0c837f9d9f2",
     "date": "2026-12-15"
   },
+  "https://techno-japan.media/en/artists/satoshi-tomiie.html": {
+    "hash": "5fbfb0d4390fcef43cb7c15e238edbfeca9bbeafa22335928fd284387cdd8bb5",
+    "date": "2026-12-23"
+  },
   "https://techno-japan.media/en/artists/sherelle.html": {
     "hash": "559c4ad575d070956415f07260008b8e1f94f725240ce54145440b98567f2c78",
     "date": "2026-12-15"
@@ -1523,6 +1547,10 @@
     "hash": "db71115e9cd438ddd9d599fd98b5f84a21db2fdef9283a66054a69c5fa693857",
     "date": "2026-12-16"
   },
+  "https://techno-japan.media/en/artists/takaaki-itoh.html": {
+    "hash": "f3323e5ff0542f040a23f538f5a1bd21468268ad41738d07eb4dca2f7c2821b6",
+    "date": "2026-12-23"
+  },
   "https://techno-japan.media/en/artists/the-master-musicians-of-joujouka.html": {
     "hash": "9484b05e5a3d3c45534d0bcd77e18abbc8687b6919e9b4316c3693d9d4407bec",
     "date": "2026-12-16"
@@ -1530,6 +1558,10 @@
   "https://techno-japan.media/en/artists/timothy-really-lab.html": {
     "hash": "ea66f6ec34d1c2ca64f3b17afc8da51986706d2223d9661ab919b2503842a86b",
     "date": "2026-12-16"
+  },
+  "https://techno-japan.media/en/artists/tomoki-tamura.html": {
+    "hash": "b490dbec6e6b0e1c8fc222b872af3d428a6b12a15742e1d2a90c08c3fce052fd",
+    "date": "2026-12-23"
   },
   "https://techno-japan.media/en/artists/tonbo.html": {
     "hash": "fc9791bfd7c57cca2987149f24167ce769eb617ba8c3f2f812f3e8b095b76bba",
@@ -1580,16 +1612,16 @@
     "date": "2026-12-16"
   },
   "https://techno-japan.media/en/artists/yuta.html": {
-    "hash": "dcb81b6131697492b457af6cdb2dfb24738b5602b1fff57b07c4fd5826f15527",
-    "date": "2026-12-07"
+    "hash": "47e7c66c2cd18a763e969520846fed13e626a8a97f2bc85c6bdab3755b10c38c",
+    "date": "2026-12-23"
   },
   "https://techno-japan.media/en/artists/zundoko-disco.html": {
     "hash": "1f0a5940d6684813664ca68efc75ec4796d3387834f71ee734a5be62a6528287",
     "date": "2026-12-06"
   },
   "https://techno-japan.media/en/festivals.html": {
-    "hash": "26a5779f3fe2db9ccee22ffb2d8e88f0d5b65d96003c13218fe4ee99e0750041",
-    "date": "2026-12-22"
+    "hash": "376dd18e6c9b9789c01f269b00e5d70bb132eda94575fcac96d898acfb7c7a93",
+    "date": "2026-12-23"
   },
   "https://techno-japan.media/en/festivals/99flags.html": {
     "hash": "e1dea0b518b3298278b47b2e39ffb22c3af27fa0e184b0f85a72542cf51c1d30",
@@ -1668,16 +1700,20 @@
     "date": "2026-12-12"
   },
   "https://techno-japan.media/en/festivals/dream-festival.html": {
-    "hash": "a875e8efae656018be014a2852adfb1041b0679755d5586a18c1d173ebef33aa",
+    "hash": "d0e0cf78e822dc025fae2ab65272d99d743675adba057db33740e87669219865",
     "date": "2026-12-06"
   },
   "https://techno-japan.media/en/festivals/e-groove.html": {
-    "hash": "ec0594e0c964e4a43a9c26ac2606f7479b31896e37d03fa028568ee686f421f2",
+    "hash": "b62698ea06b2e3040de7984eac646109726548c2d2c8e02f26c945881d6d92f7",
     "date": "2026-12-06"
   },
   "https://techno-japan.media/en/festivals/each-story.html": {
-    "hash": "bee1b0798f0a41b30a72e576e4f4547306817f83b6b9dd796330dc8bf0480873",
+    "hash": "164ff13479df8be99143012024f67f8d84638ed41467f4dea75ff5ac211f1060",
     "date": "2026-12-20"
+  },
+  "https://techno-japan.media/en/festivals/eden.html": {
+    "hash": "0d93083af5fde8c0df68e8082b65a4d240941d5b754f10464394a9d995a63431",
+    "date": "2026-12-23"
   },
   "https://techno-japan.media/en/festivals/ensou.html": {
     "hash": "af19e04be9824c252b8805effdedac003af2a448c0523a98b7e6bcc0fc81b3d2",
@@ -1804,8 +1840,8 @@
     "date": "2026-12-06"
   },
   "https://techno-japan.media/en/festivals/mutek.html": {
-    "hash": "786893e6ba11d46602a6d44857087b7e4f6f6f9521e34287c3e89b05cc5e0ebd",
-    "date": "2026-12-20"
+    "hash": "5dd18e080f7d63ed13982d296c41135ee94faaa27b6ee56e4f9e55b52c354f02",
+    "date": "2026-12-23"
   },
   "https://techno-japan.media/en/festivals/nippachi.html": {
     "hash": "d0050b4393e3d1b0be93adb3278ab78275df217cf8e1c78cbe084cb260d0fc06",
@@ -1840,8 +1876,8 @@
     "date": "2026-12-06"
   },
   "https://techno-japan.media/en/festivals/otsukimi.html": {
-    "hash": "5e4d187a33f37be4e9ca2330fb82371ce6cd84b23e5b8f6992df8d7eb9719523",
-    "date": "2026-12-07"
+    "hash": "f6daf852916a5d145704a452a2f4e49f378a3204fecaf5d197876278445cba23",
+    "date": "2026-12-23"
   },
   "https://techno-japan.media/en/festivals/parallel-world.html": {
     "hash": "ae14eef9832e6bf365590d44a934a9b365720c2c9a784a5f7bd304b727195b4e",
@@ -1872,8 +1908,8 @@
     "date": "2026-12-06"
   },
   "https://techno-japan.media/en/festivals/re-birth-festival.html": {
-    "hash": "a8a1d37e9e20141fbe126af19580de7bc4722c19ad2fc42a5853b5349376c719",
-    "date": "2026-12-16"
+    "hash": "994d27315c4b21a38ec4e13382400efc452de493099d59300572fee5cd066b2d",
+    "date": "2026-12-23"
   },
   "https://techno-japan.media/en/festivals/resonance.html": {
     "hash": "6fa3aa42d950d1ef071ba8136b1337a91fdb7a558e64315bdf59e8f767b29e97",
@@ -1884,8 +1920,8 @@
     "date": "2026-12-06"
   },
   "https://techno-japan.media/en/festivals/rural.html": {
-    "hash": "ea89c2e0f6a5eaf1bb220e89e4c9db9eb05be6edef399205c4fae6c3ba094bd6",
-    "date": "2026-12-07"
+    "hash": "64a8175eb2e691e8273f6c03b165d8d022dac94b100a5f4f1918a2d167c74136",
+    "date": "2026-12-23"
   },
   "https://techno-japan.media/en/festivals/samsara.html": {
     "hash": "ead930b1e8ff5eda0e2b052e4d3dfe4f4d3adca9c88f2e5d9dc69655e79b4c06",
@@ -1896,8 +1932,8 @@
     "date": "2026-12-06"
   },
   "https://techno-japan.media/en/festivals/sawagi-festival.html": {
-    "hash": "ce87ebeab6f9f6ddfab860cf9f3915a7df5fe7088d93af41ec9d3f3def7c9606",
-    "date": "2026-12-16"
+    "hash": "44154dbf5d7a0fb52888f5556b19fffbe449a3b2d6a43a230a55f456ad77bf94",
+    "date": "2026-12-23"
   },
   "https://techno-japan.media/en/festivals/signal.html": {
     "hash": "961258d639ff07b8f8652e6fbcf21a99ec8fb64ea8d60aa27cae30ad4544fdd2",
@@ -1912,8 +1948,8 @@
     "date": "2026-12-06"
   },
   "https://techno-japan.media/en/festivals/spring-love-harukaze.html": {
-    "hash": "cb0041d229cab6e8a976cf956a1dabbe9b0183dae71bc68583f024856e2c5d02",
-    "date": "2026-12-07"
+    "hash": "c043f1a06fbcce6f0b885daf4782730960b9864ad03e84a26bb81d4f84edc5b9",
+    "date": "2026-12-23"
   },
   "https://techno-japan.media/en/festivals/sub-tide.html": {
     "hash": "ba12ce9a21645738940c3faac48a85de908aeca826f2eb4fe0def29130214e6c",
@@ -1932,8 +1968,8 @@
     "date": "2026-12-06"
   },
   "https://techno-japan.media/en/festivals/the-star-festival.html": {
-    "hash": "c6830ce2b0e823046f9b8ab52043b3e88cdb53441b3c5041fd2484a5ed8bad7b",
-    "date": "2026-12-16"
+    "hash": "4dfebb377b801f10dac91fc1975e3bfc46a1e19336eccdee262068547b9b34bb",
+    "date": "2026-12-23"
   },
   "https://techno-japan.media/en/festivals/topia.html": {
     "hash": "8e9f60404bbbd955f66209bdd5f9f8ffbcc5a90db6a492a09d40b0bb58cf8599",
@@ -1944,8 +1980,8 @@
     "date": "2026-12-07"
   },
   "https://techno-japan.media/en/festivals/treks.html": {
-    "hash": "bdafb2c26d3d25052010b1a6ec6265ad09bb7a95f854388a9e20477dc35bb369",
-    "date": "2026-12-20"
+    "hash": "1c53393cb12d2d3b9b3a238ca619448da3f5194cb176800f720bc772b5b09e2e",
+    "date": "2026-12-23"
   },
   "https://techno-japan.media/en/festivals/ultra-japan.html": {
     "hash": "692d61f739056007866e84dbda525d7dc7ea7cfc01d7952e6968f38ea2dc4210",
@@ -1968,12 +2004,12 @@
     "date": "2026-12-16"
   },
   "https://techno-japan.media/en/index.html": {
-    "hash": "b0f66cd5256575782839d23fbb6f9ef6a8ab2a49bc858424e83c1e5065983b12",
-    "date": "2026-12-21"
+    "hash": "46393b3a6d178572bfecb8068f680f9126313c7f4948eb434227856b357e1b7d",
+    "date": "2026-12-23"
   },
   "https://techno-japan.media/en/news.html": {
-    "hash": "2d58f93213c9f981109b616709fd9696b2acb6f422b286620410e14be5975949",
-    "date": "2026-12-21"
+    "hash": "88e9c5f43dded56228553afc30d92ac897b7514820be858ff86a1f26d5229eef",
+    "date": "2026-12-23"
   },
   "https://techno-japan.media/en/submit.html": {
     "hash": "199c2b5515989dc304385676865198a6f7d88005ab7c8086507364f8f315aae2",
@@ -2136,7 +2172,7 @@
     "date": "2026-12-12"
   },
   "https://techno-japan.media/en/venues/mitsuki.html": {
-    "hash": "87255dda1682c11fb781c54f326a04b293217d93fcb51ee3f0c862e4fd2bfcc6",
+    "hash": "41ff8ba8a52a3488995fb490bdd42864812efa7c958755e9a0786deb27815604",
     "date": "2026-12-10"
   },
   "https://techno-japan.media/en/venues/noon.html": {
@@ -2232,7 +2268,7 @@
     "date": "2026-12-12"
   },
   "https://techno-japan.media/en/venues/the-room.html": {
-    "hash": "99dc09f5ead929c7832a2ff92a8c482800b904866143f02802a0d2547434c5f1",
+    "hash": "9fd93fd5f04411b6ad5af65c71f6858311edd5808b2a310d3a5c93a4baaab229",
     "date": "2026-12-10"
   },
   "https://techno-japan.media/en/venues/traffic.html": {
@@ -2252,7 +2288,7 @@
     "date": "2026-12-10"
   },
   "https://techno-japan.media/en/venues/womb.html": {
-    "hash": "473cdbb8f904d707264eca3f17f0b715be917c9e585fc3a1b721974b8c3a4d48",
+    "hash": "9e6b7684b836b4a3acb384612d3e9a58cd5d83a269e47082816b09548874fa4c",
     "date": "2026-12-10"
   },
   "https://techno-japan.media/en/venues/www.html": {
@@ -2276,8 +2312,8 @@
     "date": "2026-12-21"
   },
   "https://techno-japan.media/festivals.html": {
-    "hash": "e4d809a67c4809b40fc5f047e779dbcb54539927bd2ee0e9660cfd2f6e8b5f40",
-    "date": "2026-12-22"
+    "hash": "ae6ff148b37870e3eb9467714b7cfe89a25abdfc5eafa5b6a2c96ac3a0fb957d",
+    "date": "2026-12-23"
   },
   "https://techno-japan.media/festivals/99flags.html": {
     "hash": "3b8fabff6da6c6a6c32396955da4765b07dbcf886e9869ed71e458b4f654b34b",
@@ -2356,16 +2392,20 @@
     "date": "2026-12-12"
   },
   "https://techno-japan.media/festivals/dream-festival.html": {
-    "hash": "b80d2f451077be29f4636a248fd4c1b37e3dccbbc34cb10df16986b2c455b7ec",
+    "hash": "eb1c978c3531a54eb521417339ebd78916708cfcb489ec52cfd335693d1acd69",
     "date": "2026-12-06"
   },
   "https://techno-japan.media/festivals/e-groove.html": {
-    "hash": "12ad0b3102c712795e4e4967dd7414647f8d020ad51c4274f2bf82df10536b5e",
+    "hash": "5ce53cd87738f8747d0b5e3f9bf5e5014f2bdb346a344d00a273dbae0a11fc7e",
     "date": "2026-12-06"
   },
   "https://techno-japan.media/festivals/each-story.html": {
-    "hash": "ad189be1c6239217ecf35469a12d0533c1a430118ac6b8761924791699c1e223",
+    "hash": "52bd7ceca58fba690d46cc18bfee210eec1ec93cc1bc455960250914f0313e75",
     "date": "2026-12-20"
+  },
+  "https://techno-japan.media/festivals/eden.html": {
+    "hash": "cc2fcd5601df4e84f651f0ae1a0b4df5a0610cd51cd0bf4db54e77a760acb094",
+    "date": "2026-12-23"
   },
   "https://techno-japan.media/festivals/ensou.html": {
     "hash": "b21a512400412387c30e70d48d65814e7e6018dee6d078c6d3e0848afaf1793e",
@@ -2492,8 +2532,8 @@
     "date": "2026-12-06"
   },
   "https://techno-japan.media/festivals/mutek.html": {
-    "hash": "276340f06734140dc0a7c5e8aa2a836d43a1cdc885819152b4c092d05fc6de1c",
-    "date": "2026-12-20"
+    "hash": "536076e26aeae9ce6fd0cd7192dadddffa00d4cd740e4341953e6db17a71f474",
+    "date": "2026-12-23"
   },
   "https://techno-japan.media/festivals/nippachi.html": {
     "hash": "d18eb8e2f2188c541927551c900dc11f938bf88a4ea728a6f3a877f7ff646e58",
@@ -2528,8 +2568,8 @@
     "date": "2026-12-06"
   },
   "https://techno-japan.media/festivals/otsukimi.html": {
-    "hash": "7ba75f5f7aade7c082958909555cda803af45a574d1f812e3ce1bf8046e93227",
-    "date": "2026-12-07"
+    "hash": "65a83ac566307acd17e52e63126b4a5663c13bcccf176322e107c5a4707ceb11",
+    "date": "2026-12-23"
   },
   "https://techno-japan.media/festivals/parallel-world.html": {
     "hash": "b50cfc5043abe29f6b34215d92fc2d64d508eefb1d8a251d538ce93808747ffb",
@@ -2560,8 +2600,8 @@
     "date": "2026-12-06"
   },
   "https://techno-japan.media/festivals/re-birth-festival.html": {
-    "hash": "a75a079127c4ca889073a0ab8f2a2fa4f829b5ad9fa9ed5d2b3890a4d7cf73e4",
-    "date": "2026-12-16"
+    "hash": "dfedefabda2ca8868b57eeac987db5cbb2c8f75189585964085d2afa76e1c244",
+    "date": "2026-12-23"
   },
   "https://techno-japan.media/festivals/resonance.html": {
     "hash": "533e2370797fc9ab964d176f80866992bde3ac2feb7b7dad64dfb38d2f4756e0",
@@ -2572,8 +2612,8 @@
     "date": "2026-12-06"
   },
   "https://techno-japan.media/festivals/rural.html": {
-    "hash": "0030d75845b4e127338c740b7997c12b30bf6d70542a57b3b91444575967edef",
-    "date": "2026-12-07"
+    "hash": "11918157f75e12ad097f8b1a1f10bc8c5e4c672882e10f46de0de587673193b9",
+    "date": "2026-12-23"
   },
   "https://techno-japan.media/festivals/samsara.html": {
     "hash": "7762453aaa63397930dd3820e3260ea35698b195b637ad0f936942febbcc415a",
@@ -2584,8 +2624,8 @@
     "date": "2026-12-06"
   },
   "https://techno-japan.media/festivals/sawagi-festival.html": {
-    "hash": "96a340319ba2ae5c3bb65d17274a64a7c29b2676197d2dd79fb015cf7909b92a",
-    "date": "2026-12-16"
+    "hash": "c36c9b586bc23a4b9971b2e759a38b0ec5ef2fd63a7e665c9e934d105852d1f4",
+    "date": "2026-12-23"
   },
   "https://techno-japan.media/festivals/signal.html": {
     "hash": "81d31b2dacacff6be7b5346dc6cc10efd42df3ed590a04b22aa84072422e6eb8",
@@ -2600,8 +2640,8 @@
     "date": "2026-12-06"
   },
   "https://techno-japan.media/festivals/spring-love-harukaze.html": {
-    "hash": "6eb3c1c76ee5e5854738cbd2d741f2f9c763ef8c3bc6e6389e954c180cce9118",
-    "date": "2026-12-07"
+    "hash": "b115ffce4be125d18a0d7222d586b59245f1e74184b22703fa40edcce9cbe117",
+    "date": "2026-12-23"
   },
   "https://techno-japan.media/festivals/sub-tide.html": {
     "hash": "a4a489a5b5458e7c795caefb7a2f2cbab77c64bf2d021601bff61b5a4deb0354",
@@ -2620,8 +2660,8 @@
     "date": "2026-12-06"
   },
   "https://techno-japan.media/festivals/the-star-festival.html": {
-    "hash": "3a87ea5d505f33c952fb05b176afa642be276909412ede5674297f45ca137de1",
-    "date": "2026-12-16"
+    "hash": "008e758bc7ce0bb5a7a9252ade152cc3be12dc27732ad1cf76de94ab39b7396e",
+    "date": "2026-12-23"
   },
   "https://techno-japan.media/festivals/topia.html": {
     "hash": "3dce964bb3629e95666f5b7e87bf4c5ac8fc831e4c2e1d2b9879b53cb2d4efa2",
@@ -2632,8 +2672,8 @@
     "date": "2026-12-07"
   },
   "https://techno-japan.media/festivals/treks.html": {
-    "hash": "2b259578553681e5e616118b5d9d83e8eada1f719a73423829ce0f4862b76ffd",
-    "date": "2026-12-20"
+    "hash": "07f13e8830c51eb2c1df321cd5db37b6f0653eb4fd585d271741377c52fa8793",
+    "date": "2026-12-23"
   },
   "https://techno-japan.media/festivals/ultra-japan.html": {
     "hash": "53ce497d4ef951af0bc542745893dc75e0867ba102617f2bf88ea6ace40b48c8",
@@ -2656,8 +2696,8 @@
     "date": "2026-12-16"
   },
   "https://techno-japan.media/news.html": {
-    "hash": "0c3889d3356b716be8087b08fec0bf7a5c1fed3952ceaf76f59b3ecd3bbe6724",
-    "date": "2026-12-21"
+    "hash": "ca9d7a35cfb60f2681317be1fd4370e71315cf8efcfc9ccd77f7c91932d22e59",
+    "date": "2026-12-23"
   },
   "https://techno-japan.media/submit.html": {
     "hash": "47ef5a8ea94f6e82870f2523a1df33cadb8b5ea230eff558a219d8cd8e92d170",
@@ -2820,7 +2860,7 @@
     "date": "2026-12-12"
   },
   "https://techno-japan.media/venues/mitsuki.html": {
-    "hash": "a3f29d0ed93ddbb5d8a0ed2f9c7406ba16ad795f19399a7355f202e1fa7473b2",
+    "hash": "b077c5f3737e4e0a52b3b1c5bd3ab8e1883406c6cb04dfbc47b1e4959534c3de",
     "date": "2026-12-10"
   },
   "https://techno-japan.media/venues/noon.html": {
@@ -2916,7 +2956,7 @@
     "date": "2026-12-12"
   },
   "https://techno-japan.media/venues/the-room.html": {
-    "hash": "89a45fa0008cbfd276f1c699057f7e4e7f11f09e9fc53accb4e6d1dccd79224c",
+    "hash": "b7be807357045cff9461778c898a4812dd177e9bac6e69d5c75ff3a27baf848d",
     "date": "2026-12-10"
   },
   "https://techno-japan.media/venues/traffic.html": {
@@ -2936,7 +2976,7 @@
     "date": "2026-12-10"
   },
   "https://techno-japan.media/venues/womb.html": {
-    "hash": "4c48844d9827ed613cbff410c2d88a47f5b111e0f0d513b062bc277b2a7f5c5a",
+    "hash": "0aa363e882da15d3d88a793bd805fcc72298b6eb591cf6eb5b81e4d7b3395ccb",
     "date": "2026-12-10"
   },
   "https://techno-japan.media/venues/www.html": {

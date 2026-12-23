@@ -5,8 +5,8 @@
     <link>https://techno-japan.media</link>
     <description>Japan&apos;s underground techno and house music media platform.</description>
     <language>ja-JP</language>
-    <lastBuildDate>Sun, 20 Dec 2026 21:51:46 +0900</lastBuildDate>
-    <!-- items-hash: eff185193f1a79ae3c84aba790dff2ca41033dff438e3ff0520fc8c158360f15 -->
+    <lastBuildDate>Wed, 23 Dec 2026 16:58:52 +0900</lastBuildDate>
+    <!-- items-hash: 15c740f856516759a845c4afa9b6fa1e225f8b58b77068e95294e06854329f0a -->
     <atom:link href="https://techno-japan.media/rss.xml" rel="self" type="application/rss+xml"/>
     <item>
       <title>Nippachi Festival</title>
@@ -422,6 +422,14 @@
       <guid isPermaLink="true">https://techno-japan.media/articles/synthasia-chamber-matricaria-2026-info.html</guid>
       <pubDate>Fri, 18 Dec 2026 00:00:00 +0900</pubDate>
       <category>NEWS</category>
+      <description></description>
+    </item>
+    <item>
+      <title>Satelles Records | DJ MARIA.が立ち上げる、音楽を通じて自然に還元するレーベル</title>
+      <link>https://techno-japan.media/articles/satelles-records-2026-interview.html</link>
+      <guid isPermaLink="true">https://techno-japan.media/articles/satelles-records-2026-interview.html</guid>
+      <pubDate>Wed, 23 Dec 2026 00:00:00 +0900</pubDate>
+      <category>INTERVIEW</category>
       <description></description>
     </item>
   </channel>
