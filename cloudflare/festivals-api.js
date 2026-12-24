@@ -1,3 +1,4 @@
+import { trigramFold } from './sqlite-trigram-fold.js';
 import genreGroups from './genre-groups.json' with { type: 'json' };
 
 const ROOT = '/api/festivals';
@@ -20,7 +21,11 @@ const festivalFields = [
 ];
 
 function response(body, status, head, extra) {
-  return new Response(head ? null : JSON.stringify(body), {
+  return jsonResponse(head ? null : JSON.stringify(body), status, extra);
+}
+
+function jsonResponse(body, status, extra) {
+  return new Response(body, {
     status,
     headers: {
       'Content-Type': 'application/json; charset=utf-8',
@@ -109,133 +114,323 @@ function editionValue(field, alias, brand) {
   return `${alias}.${field}`;
 }
 
-function summaryEdition(alias) {
-  const properties = editionFields.map(field => `'${field}', ${editionValue(field, alias, 'f')}`);
-  return `CASE WHEN ${alias}.edition_id IS NOT NULL THEN json_object(${properties.join(', ')}) END`;
-}
-
 function festival(row) {
-  const item = Object.fromEntries(festivalFields.map(field => [field, row[field]]));
-  const { last_verified_at, ...fields } = item;
-  const has_page = item.coverage_tier === 'editorial';
+  const {
+    festival_id, name, name_ja, country, city, genres, genre_groups, setting,
+    coverage_tier, official_url, instagram, last_verified_at,
+  } = row;
+  const has_page = coverage_tier === 'editorial';
   return {
-    ...fields,
-    genres: JSON.parse(item.genres),
-    genre_groups: JSON.parse(item.genre_groups),
-    has_page,
-    page_url: has_page ? `/festivals/${item.festival_id}.html` : null,
+    festival_id, name, name_ja, country, city,
+    genres: JSON.parse(genres), genre_groups: JSON.parse(genre_groups),
+    setting, coverage_tier, official_url, instagram, has_page,
+    page_url: has_page ? `/festivals/${festival_id}.html` : null,
     last_verified: last_verified_at,
   };
 }
 
 const visible = "f.coverage_tier IN ('directory', 'editorial') AND NULLIF(TRIM(f.merged_into), '') IS NULL";
 
-async function listFestivals(db, filters, today) {
-  const bound = [];
-  const bind = value => {
-    bound.push(value);
-    return `?${bound.length}`;
+const snapshotTtl = 6 * 60 * 60 * 1000;
+const snapshotRetry = 30 * 1000;
+const snapshots = new WeakMap();
+// 公開 URL と応答キャッシュから分ける。
+const snapshotUrl = 'https://festival-snapshot.invalid/api/_internal/festivals-snapshot-v3';
+const snapshotFestivalFields = [...festivalFields, 'aliases'];
+const snapshotEditionFields = ['festival_id', ...editionFields];
+const snapshotTimeout = 5000;
+
+// 保存形式ではフィールド名を省き、開催回をブランドごとにまとめる。
+function packBrand(brand) {
+  const {
+    festival_id, name, name_ja, country, city, genres, genre_groups, setting,
+    coverage_tier, official_url, instagram, last_verified_at, aliases, editions,
+  } = brand;
+  return [
+    festival_id, name, name_ja, country, city, genres, genre_groups, setting,
+    coverage_tier, official_url, instagram, last_verified_at, aliases,
+    editions.map(row => [
+      row.edition_id, row.date_start, row.date_end, row.date_precision, row.event_status,
+      row.ticket_status, row.city, row.country, row.source_url,
+    ]),
+  ];
+}
+
+function unpackBrand(values) {
+  if (!Array.isArray(values) || values.length !== 14) throw new Error('Invalid snapshot brand');
+  const [
+    festival_id, name, name_ja, country, city, genres, genre_groups, setting,
+    coverage_tier, official_url, instagram, last_verified_at, aliases, rows,
+  ] = values;
+  if (typeof festival_id !== 'string' || typeof name !== 'string' || !TIERS.includes(coverage_tier)
+    || !Array.isArray(rows)) throw new Error('Invalid snapshot brand');
+  const editions = rows.map(row => {
+    if (!Array.isArray(row) || row.length !== 9) throw new Error('Invalid snapshot edition');
+    return {
+      edition_id: row[0], date_start: row[1], date_end: row[2], date_precision: row[3],
+      event_status: row[4], ticket_status: row[5], city: row[6], country: row[7], source_url: row[8],
+    };
+  });
+  return {
+    festival_id, name, name_ja, country, city, genres, genre_groups, setting,
+    coverage_tier, official_url, instagram, last_verified_at, aliases, editions,
   };
-  const asOf = bind(today);
+}
+
+async function readSnapshot(db, cache, key, pending) {
+  try {
+    const cached = await cache?.match(key);
+    if (cached?.status === 200) {
+      const copy = await cached.json();
+      const { created, festivals } = copy;
+      const now = Date.now();
+      if (Number.isFinite(created) && created <= now && now - created < snapshotTtl
+        && Array.isArray(festivals)) {
+        return { copy: { created, festivals: festivals.map(unpackBrand), restored: true } };
+      }
+    }
+  } catch {
+    // 壊れたコピーは D1 で作り直す。
+  }
+
+  if (pending.expired) throw new Error('Snapshot read timed out');
+  const created = Date.now();
+  const [brands, events] = await db.batch([
+    db.prepare(`SELECT ${snapshotFestivalFields.join(', ')} FROM festivals f NOT INDEXED WHERE ${visible}`),
+    db.prepare(`SELECT ${snapshotEditionFields.join(', ')} FROM editions NOT INDEXED`),
+  ]);
+  if (!brands.success || !events.success) throw new Error('Snapshot query failed');
+  const byId = new Map();
+  for (const brand of brands.results) {
+    brand.editions = [];
+    byId.set(brand.festival_id, brand);
+  }
+  for (const row of events.results) byId.get(row.festival_id)?.editions.push(row);
+  return { copy: { created, festivals: brands.results }, fromD1: true };
+}
+
+function expireSnapshot(state, pending) {
+  if (state.pending !== pending) return;
+  pending.expired = true;
+  state.pending = null;
+}
+
+async function refreshSnapshot(state, pending, db, cache, key, ctx, invalidCopy) {
+  try {
+    const { copy, fromD1 } = await readSnapshot(db, invalidCopy ? null : cache, key, pending);
+    // 期限切れの読み込みは、遅れて完了しても新しいコピーを書き換えない。
+    if (state.pending !== pending || Date.now() >= pending.deadline) {
+      throw new Error('Snapshot read timed out');
+    }
+    state.copy = copy;
+    state.retryAt = 0;
+    if (fromD1 && cache) {
+      const store = async () => {
+        try {
+          const packed = { created: copy.created, festivals: copy.festivals.map(packBrand) };
+          await cache.put(key, new Response(JSON.stringify(packed), {
+            headers: { 'Cache-Control': `public, max-age=${Math.floor(snapshotTtl / 1000)}` },
+          }));
+        } catch {
+          // コピーはメモリからも使える。
+        }
+      };
+      if (ctx?.waitUntil) ctx.waitUntil(store());
+      else await store();
+    }
+    return copy;
+  } catch (cause) {
+    if (!state.copy) throw cause;
+    if (state.pending === pending) state.retryAt = Date.now() + snapshotRetry;
+    return state.copy;
+  } finally {
+    if (state.pending === pending) state.pending = null;
+  }
+}
+
+// 開始側が中断されても、待つリクエスト自身のタイマーで共有の読み込みを解除する。
+async function waitForSnapshot(state, pending) {
+  let timer;
+  try {
+    const timeout = new Promise((resolve, reject) => {
+      timer = setTimeout(() => {
+        expireSnapshot(state, pending);
+        if (state.copy) resolve(state.copy);
+        else reject(new Error('Snapshot read timed out'));
+      }, Math.max(0, pending.deadline - Date.now()));
+    });
+    return await Promise.race([pending.promise, timeout]);
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+function loadSnapshot(db, cache, ctx, invalidCopy) {
+  let state = snapshots.get(db);
+  if (!state) {
+    state = {};
+    snapshots.set(db, state);
+  }
+  if (invalidCopy && state.copy === invalidCopy) {
+    state.copy = null;
+    state.retryAt = 0;
+  }
+  const now = Date.now();
+  if (state.pending && now >= state.pending.deadline) expireSnapshot(state, state.pending);
+  if (state.copy && (now - state.copy.created < snapshotTtl || now < state.retryAt)) return state.copy;
+  if (state.pending) return waitForSnapshot(state, state.pending);
+  const pending = { deadline: now + snapshotTimeout };
+  state.pending = pending;
+  pending.promise = refreshSnapshot(state, pending, db, cache, new Request(snapshotUrl), ctx, invalidCopy);
+  const waiting = waitForSnapshot(state, pending);
+  ctx?.waitUntil?.(waiting.catch(() => {}));
+  return waiting;
+}
+
+const nonAscii = /[^\x00-\x7F]/;
+const asciiLower = value => nonAscii.test(value) ? value.replace(/[A-Z]+/g, chars => chars.toLowerCase()) : value.toLowerCase();
+const asciiUpper = value => value.replace(/[a-z]+/g, chars => chars.toUpperCase());
+function trimSpaces(value) {
+  if (!value) return null;
+  return value[0] === ' ' || value.at(-1) === ' ' ? value.replace(/^ +| +$/g, '') || null : value;
+}
+function beforeNul(value) {
+  if (!value) return '';
+  const index = value.indexOf('\0');
+  return index < 0 ? value : value.slice(0, index);
+}
+
+const surrogate = /[\uD800-\uDBFF]/;
+
+function binaryOrder(a, b, hasSurrogate) {
+  if (a === b) return 0;
+  if (a === null) return -1;
+  if (b === null) return 1;
+  if (!(hasSurrogate ?? (surrogate.test(a) || surrogate.test(b)))) return a < b ? -1 : 1;
+  // UTF-8 はコードポイント順。
+  let i = 0;
+  while (i < a.length && a.charCodeAt(i) === b.charCodeAt(i)) i++;
+  if (i === a.length) return -1;
+  if (i === b.length) return 1;
+  return a.codePointAt(i) - b.codePointAt(i);
+}
+
+const utf8 = new TextEncoder();
+function monthOf(date) {
+  const text = beforeNul(date);
+  return surrogate.test(text) ? [...text].slice(5, 7).join('') : text.slice(5, 7);
+}
+
+function editionSummary(row, brand) {
+  if (!row) return null;
+  const { edition_id, date_start, date_end, date_precision, event_status, ticket_status, source_url } = row;
+  return {
+    edition_id, date_start, date_end, date_precision, event_status, ticket_status,
+    city: trimSpaces(row.city) ?? brand.city, country: row.country ?? brand.country, source_url,
+  };
+}
+
+function lastEdition(editions, today) {
+  let last = null;
+  let lastEnd = null;
+  for (const edition of editions) {
+    const end = edition.date_end ?? edition.date_start;
+    if (end === null || end >= today || edition.event_status === null
+      || edition.event_status === 'cancelled' || edition.event_status === 'postponed') continue;
+    if (!last || (binaryOrder(end, lastEnd) || binaryOrder(edition.date_start, last.date_start)
+      || binaryOrder(edition.edition_id, last.edition_id)) > 0) {
+      last = edition;
+      lastEnd = end;
+    }
+  }
+  return last;
+}
+
+function searchColumns(brand) {
+  return [brand.name, brand.name_ja, brand.aliases, brand.city, brand.country];
+}
+
+function listFestivals(copy, filters, today) {
   const { country, month, from, to, status, genre, setting, tier, terms, page, limit } = filters;
-  const upcoming = `e.event_status = 'scheduled' AND e.date_start >= ${asOf}
-    AND COALESCE(e.date_end, e.date_start) >= ${asOf}
-    AND NULLIF(TRIM(e.date_precision), '') IS NOT NULL
-    AND COALESCE(NULLIF(TRIM(e.city), ''), NULLIF(TRIM(f.city), '')) IS NOT NULL
-    AND COALESCE(NULLIF(TRIM(e.source_url), ''), NULLIF(TRIM(f.official_url), '')) IS NOT NULL`;
-  const past = `COALESCE(e.date_end, e.date_start) < ${asOf}
-    AND e.event_status NOT IN ('cancelled', 'postponed')`;
-  const editionFilters = [];
-  const countryChoices = country.map(bind).join(', ');
-  const editionCountry = editionValue('country', 'e', 'f');
-  const nextCountry = country.length ? `AND ${editionCountry} IN (${countryChoices})` : '';
-  if (month) {
-    const mm = bind(String(month).padStart(2, '0'));
-    editionFilters.push(`(${mm} = SUBSTR(e.date_start, 6, 2) OR ${mm} = SUBSTR(e.date_end, 6, 2))`);
+  const long = [];
+  const short = [];
+  for (const term of terms) {
+    if ([...term].length >= 3) long.push(trigramFold(term));
+    else short.push(asciiLower(term));
   }
-  if (from) editionFilters.push(`COALESCE(e.date_end, e.date_start) >= ${bind(from)}`);
-  if (to) editionFilters.push(`e.date_start <= ${bind(to)}`);
-  if (status === 'upcoming') editionFilters.push(upcoming);
-  if (status === 'past') editionFilters.push(past);
-  const matchingEdition = editionFilters.join(' AND ') || '1';
+  const requiresEdition = Boolean(month || from || to || status !== 'all');
+  const mm = String(month).padStart(2, '0');
+  const counts = new Map();
+  const matches = [];
+  for (const brand of copy.festivals) {
+    if (!tier.includes(brand.coverage_tier)) continue;
+    if (setting && asciiLower(trimSpaces(brand.setting) ?? '') !== setting) continue;
+    if (genre.length) {
+      const groups = JSON.parse(brand.genre_groups);
+      const values = groups && typeof groups === 'object' ? Object.values(groups) : [groups];
+      if (!values.some(group => typeof group === 'string' && genre.includes(asciiUpper(group)))) continue;
+    }
+    // 検索語に空白はないので、改行で列を区切る。
+    if (short.length || long.length) {
+      const columns = searchColumns(brand);
+      if (short.length) {
+        const text = asciiLower(columns.map(beforeNul).join('\n'));
+        if (!short.every(term => text.includes(term))) continue;
+      }
+      if (long.length) {
+        const text = trigramFold(columns.join('\n').replaceAll('\0', ''));
+        if (!long.every(term => text.includes(term))) continue;
+      }
+    }
 
-  const where = [visible, `f.coverage_tier IN (${tier.map(bind).join(', ')})`];
-  if (genre.length) {
-    where.push(`EXISTS (SELECT 1 FROM json_each(f.genre_groups) g
-      WHERE UPPER(g.value) IN (${genre.map(bind).join(', ')}))`);
+    const editions = brand.editions;
+    const codes = new Set();
+    if (!editions.length && !requiresEdition) codes.add(brand.country);
+    let next = null;
+    for (const edition of editions) {
+      const start = edition.date_start;
+      const end = edition.date_end ?? start;
+      if (month && monthOf(start) !== mm && monthOf(edition.date_end) !== mm) continue;
+      if (from && (end === null || end < from)) continue;
+      if (to && (start === null || start > to)) continue;
+      const upcoming = edition.event_status === 'scheduled' && start !== null && start >= today
+        && end >= today && trimSpaces(edition.date_precision)
+        && (trimSpaces(edition.city) || trimSpaces(brand.city))
+        && (trimSpaces(edition.source_url) || trimSpaces(brand.official_url));
+      if (status === 'upcoming' && !upcoming) continue;
+      if (status === 'past' && (end === null || end >= today || edition.event_status === null
+        || edition.event_status === 'cancelled' || edition.event_status === 'postponed')) continue;
+      const code = edition.country ?? brand.country;
+      codes.add(code);
+      if (upcoming && (!country.length || country.includes(code))
+        && (!next || (binaryOrder(start, next.date_start) || binaryOrder(edition.edition_id, next.edition_id)) < 0)) {
+        next = edition;
+      }
+    }
+    for (const code of codes) {
+      if (ISO_COUNTRIES.has(code)) counts.set(code, (counts.get(code) ?? 0) + 1);
+    }
+    if (country.length ? !country.some(code => codes.has(code)) : requiresEdition && !codes.size) continue;
+    const name = beforeNul(brand.name);
+    const nameSuffixBytes = name.length === brand.name.length ? 0 : utf8.encode(brand.name.slice(name.length)).length;
+    const foldedName = asciiLower(name);
+    matches.push({
+      brand, next, start: next?.date_start ?? null, name: foldedName,
+      nameSuffixBytes, wideName: surrogate.test(foldedName),
+    });
   }
-  if (setting) where.push(`LOWER(TRIM(f.setting)) = ${bind(setting)}`);
-
-  const long = terms.filter(term => [...term].length >= 3);
-  const short = terms.filter(term => [...term].length < 3);
-  if (long.length) {
-    const match = long.map(term => `"${term.replaceAll('"', '""')}"`).join(' AND ');
-    where.push(`f.festival_id IN (SELECT festival_id FROM festivals_fts WHERE festivals_fts MATCH ${bind(match)})`);
-  }
-  if (short.length) {
-    const patterns = short.map(term => `%${term.replace(/[\\%_]/g, '\\$&')}%`);
-    const columns = ['name', 'name_ja', 'aliases', 'city', 'country'];
-    where.push(`NOT EXISTS (SELECT 1 FROM json_each(${bind(JSON.stringify(patterns))}) term
-      WHERE NOT (${columns.map(column => `COALESCE(f.${column}, '') LIKE term.value ESCAPE '\\'`).join(' OR ')}))`);
-  }
-
-  const requiresEdition = status !== 'all' || month || from || to;
-  const withoutEdition = requiresEdition ? '' : `
-      UNION ALL
-      SELECT f.festival_id, f.country FROM eligible f
-      WHERE NOT EXISTS (SELECT 1 FROM editions e WHERE e.festival_id = f.festival_id)`;
-  const countryMatch = country.length ? `AND c.code IN (${countryChoices})` : '';
-  const matchingFestival = country.length || requiresEdition
-    ? `WHERE EXISTS (SELECT 1 FROM matching_countries c WHERE c.festival_id = f.festival_id ${countryMatch})`
-    : '';
-  const validCountries = bind(JSON.stringify([...ISO_COUNTRIES]));
-  const order = 'n.date_start IS NULL, n.date_start, f.name COLLATE NOCASE, f.festival_id';
-  const { results } = await db.prepare(`
-    WITH eligible AS (
-      SELECT f.* FROM festivals f WHERE ${where.join(' AND ')}
-    ), matching_countries AS (
-      SELECT f.festival_id, ${editionCountry} AS code
-      FROM eligible f JOIN editions e ON e.festival_id = f.festival_id
-      WHERE ${matchingEdition}
-      ${withoutEdition}
-    ), country_counts AS (
-      SELECT json_group_array(json_object('code', code, 'count', count)) AS countries
-      FROM (
-        SELECT code, COUNT(DISTINCT festival_id) AS count FROM matching_countries
-        WHERE code IN (SELECT value FROM json_each(${validCountries}))
-        GROUP BY code ORDER BY code
-      )
-    ), matches AS (
-      SELECT f.*, (
-        SELECT e.edition_id FROM editions e
-        WHERE e.festival_id = f.festival_id AND ${matchingEdition} ${nextCountry} AND ${upcoming}
-        ORDER BY e.date_start, e.edition_id LIMIT 1
-      ) AS next_id
-      FROM eligible f ${matchingFestival}
-    ), page_items AS (
-      SELECT f.festival_id FROM matches f LEFT JOIN editions n ON n.edition_id = f.next_id
-      ORDER BY ${order} LIMIT ${bind(limit)} OFFSET ${bind((page - 1) * limit)}
-    )
-    SELECT (SELECT COUNT(*) FROM matches) AS total,
-      (SELECT countries FROM country_counts) AS countries,
-      ${festivalFields.map(field => `f.${field}`).join(', ')},
-      ${summaryEdition('n')} AS next_edition, ${summaryEdition('l')} AS last_edition
-    FROM (SELECT 1) LEFT JOIN page_items p ON 1
-    LEFT JOIN matches f ON f.festival_id = p.festival_id
-    LEFT JOIN editions n ON n.edition_id = f.next_id
-    LEFT JOIN editions l ON l.edition_id = (
-      SELECT e.edition_id FROM editions e WHERE e.festival_id = f.festival_id AND ${past}
-      ORDER BY COALESCE(e.date_end, e.date_start) DESC, e.date_start DESC, e.edition_id DESC LIMIT 1
-    )
-    ORDER BY ${order}
-  `).bind(...bound).all();
-  const total = results[0].total;
-  const items = results.filter(row => row.festival_id !== null).map(row => ({
-    ...festival(row),
-    next_edition: JSON.parse(row.next_edition),
-    last_edition: JSON.parse(row.last_edition),
+  matches.sort((a, b) => (a.start === b.start ? 0
+    : a.start === null ? 1 : b.start === null ? -1 : binaryOrder(a.start, b.start))
+    || binaryOrder(a.name, b.name, a.wideName || b.wideName) || a.nameSuffixBytes - b.nameSuffixBytes
+    || binaryOrder(a.brand.festival_id, b.brand.festival_id));
+  const total = matches.length;
+  const items = matches.slice((page - 1) * limit, page * limit).map(({ brand, next }) => ({
+    ...festival(brand),
+    next_edition: editionSummary(next, brand),
+    last_edition: editionSummary(lastEdition(brand.editions, today), brand),
   }));
-  return { items, total, page, limit, pages: Math.ceil(total / limit), as_of: today, countries: JSON.parse(results[0].countries) };
+  const countries = [...counts.keys()].sort().map(code => ({ code, count: counts.get(code) }));
+  return { items, total, page, limit, pages: Math.ceil(total / limit), as_of: today, countries };
 }
 
 async function festivalDetail(db, id) {
@@ -291,17 +486,29 @@ export async function festivalsApi(request, env, ctx) {
   }
 
   let data;
+  let snapshot;
   try {
-    data = listing ? await listFestivals(env.DB, filters, today) : await festivalDetail(env.DB, id);
+    if (listing) {
+      snapshot = await loadSnapshot(env.DB, cache, ctx);
+      try {
+        data = listFestivals(snapshot, filters, today);
+      } catch (cause) {
+        if (!snapshot.restored) throw cause;
+        snapshot = await loadSnapshot(env.DB, cache, ctx, snapshot);
+        data = listFestivals(snapshot, filters, today);
+      }
+    } else {
+      data = await festivalDetail(env.DB, id);
+    }
   } catch {
     return unavailable();
   }
   if (!data) return notFound();
-  const result = response(data, 200, false);
-  if (cache) {
+  const body = JSON.stringify(data);
+  if (cache && (!snapshot || Date.now() - snapshot.created < snapshotTtl)) {
     const store = async () => {
       try {
-        await cache.put(key, result.clone());
+        await cache.put(key, jsonResponse(body, 200));
       } catch {
         // キャッシュの書き込み失敗は API 応答に影響させない。
       }
@@ -309,5 +516,7 @@ export async function festivalsApi(request, env, ctx) {
     if (ctx?.waitUntil) ctx.waitUntil(store());
     else await store();
   }
-  return head ? new Response(null, { status: 200, headers: result.headers }) : result;
+  return jsonResponse(head ? null : body, 200);
 }
+
+export { editionFields, editionValue, festival, festivalFields, ISO_COUNTRIES, parameters, visible };
