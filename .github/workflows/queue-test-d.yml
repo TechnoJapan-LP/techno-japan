@@ -1,0 +1,15 @@
+name: queue-test-d
+on:
+  push:
+    branches: ['test/actions-queue-max']
+permissions:
+  contents: read
+concurrency:
+  group: queue-test
+  queue: max
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - run: sleep 10
