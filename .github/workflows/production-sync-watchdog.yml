@@ -15,7 +15,8 @@ permissions:
   actions: read
 
 concurrency:
-  group: production-sync-watchdog
+  # 完了通知は定期照合や別の通知と独立して届ける。
+  group: ${{ github.event_name == 'workflow_run' && format('production-sync-watchdog-{0}', github.run_id) || 'production-sync-watchdog' }}
   cancel-in-progress: true
 
 jobs:
@@ -38,15 +39,21 @@ jobs:
         run: node scripts/check_production_sync.mjs
 
   workflow-failure:
-    if: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.conclusion != 'success' && github.event.workflow_run.conclusion != 'cancelled' }}
+    if: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.conclusion != 'success' && (github.event.workflow_run.conclusion != 'cancelled' || github.event.workflow_run.name == 'Publish pipeline') }}
     runs-on: ubuntu-latest
     steps:
       - name: Explain the failed run
         env:
           GH_TOKEN: ${{ github.token }}
           RUN_ID: ${{ github.event.workflow_run.id }}
+          CONCLUSION: ${{ github.event.workflow_run.conclusion }}
           RUN_URL: ${{ github.event.workflow_run.html_url }}
         run: |
+          if [ "$CONCLUSION" = cancelled ]; then
+            echo "::error::公開がキャンセルされた。Publish pipeline を再実行 | Run: $RUN_URL"
+            exit 1
+          fi
+
           FAILED_STEPS="$(gh run view "$RUN_ID" --json jobs --jq '[.jobs[].steps[] | select(.conclusion=="failure") | .name] | join(", ")' 2>/dev/null || true)"
           # --log-failed は「ジョブ名<TAB>ステップ名<TAB>時刻 本文」。3列目を取り、先頭の時刻を落とす。
           # （sed の \t は macOS では効かないので awk で列を切る）

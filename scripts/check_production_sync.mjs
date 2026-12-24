@@ -30,7 +30,7 @@ import crypto from 'node:crypto';
 
 const WORKFLOWS = [
   { file: 'publish-pipeline.yml', label: 'Publish pipeline' },
-  { file: 'generate-meta.yml', label: 'sitemap / RSS' },
+  { file: 'generate-meta.yml', label: 'sitemap / RSS', ignoreCancelled: true },
 ];
 
 /* 公開を本番へ届ける経路。これが動いている最中の不一致は異常ではない。 */
@@ -44,38 +44,50 @@ function sha256(value) {
   return crypto.createHash('sha256').update(value).digest('hex');
 }
 
-function parseRuns(payload) {
-  const runs = Array.isArray(payload?.workflow_runs) ? payload.workflow_runs : [];
-  return runs
-    .filter((run) => run && run.status === 'completed' && run.conclusion !== 'cancelled')
-    .sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+function compareRunOrder(a, b) {
+  return Date.parse(a.created_at) - Date.parse(b.created_at) || (a.id ?? 0) - (b.id ?? 0);
 }
 
-function summarizeWorkflow(payload, label) {
-  const latest = parseRuns(payload)[0];
+function parseRuns(payload, { ignoreCancelled = false } = {}) {
+  const runs = Array.isArray(payload?.workflow_runs) ? payload.workflow_runs : [];
+  return runs
+    .filter((run) => run && run.status === 'completed' && (!ignoreCancelled || run.conclusion !== 'cancelled'))
+    .sort((a, b) => compareRunOrder(b, a));
+}
+
+function summarizeWorkflow(payload, workflow) {
+  const { label } = workflow;
+  const latest = parseRuns(payload, workflow)[0];
   if (!latest) return `${label}: completed run が見つかりません`;
   return `${label}: ${latest.conclusion} / ${latest.created_at} / ${latest.html_url || 'URLなし'}`;
 }
 
-function evaluateWorkflows(publish, meta) {
+function evaluateWorkflows(publish, meta, activePublish) {
   const latestPublish = parseRuns(publish)[0];
-  const latestMeta = parseRuns(meta)[0];
+  const latestMeta = parseRuns(meta, WORKFLOWS[1])[0];
+  let publishMessage;
+  if (latestPublish?.conclusion === 'cancelled') {
+    if (!hasRunInFlight(activePublish, latestPublish)) {
+      return { ok: false, message: `公開がキャンセルされた。Publish pipeline を再実行。 ${latestPublish.html_url || ''}` };
+    }
+    publishMessage = 'キャンセル後の Publish pipeline が待機中または実行中です。';
+  }
   const started = run => Date.parse(run.run_started_at || run.created_at);
   for (const [latest, { label }] of [[latestPublish, WORKFLOWS[0]], [latestMeta, WORKFLOWS[1]]]) {
     if (!latest) return { ok: false, message: `${label}の完了済みrunがありません。` };
-    if (latest.conclusion === 'success') continue;
+    if (latest.conclusion === 'success' || (latest === latestPublish && publishMessage)) continue;
     if (latest === latestMeta && latestPublish.conclusion === 'success' && started(latestPublish) > started(latestMeta)) {
       return { ok: true, message: 'sitemap / RSS の失敗後に Publish pipeline が成功しました。' };
     }
     return { ok: false, message: `${label}の最新runが${latest.conclusion}です。${latest.html_url || ''}` };
   }
-  return { ok: true };
+  return { ok: true, message: publishMessage };
 }
 
 /* 進行中・待機中の run があるか。completed 以外をすべて拾う。 */
-function hasRunInFlight(payload) {
+function hasRunInFlight(payload, after) {
   const runs = Array.isArray(payload?.workflow_runs) ? payload.workflow_runs : [];
-  return runs.some((run) => run && run.status !== 'completed');
+  return runs.some((run) => run && run.status !== 'completed' && (!after || compareRunOrder(run, after) > 0));
 }
 
 /* コミット時刻が猶予内か。時刻が読めなければ猶予を与えない（安全側）。 */
@@ -169,12 +181,17 @@ async function check() {
 
   const api = makeApi(token, repository, apiBase);
 
+  let activePublish;
+  const loadActivePublish = async () => activePublish ??=
+    await api('/actions/workflows/publish-pipeline.yml/runs?branch=main&per_page=10');
   let publishInFlight = false;
   let dataJsWithinGrace = false;
   if (expectedHash !== liveHash) {
     /* 不一致のときだけ追加で問い合わせる。通常時のAPI消費を増やさない。 */
     for (const file of DEPLOYING_WORKFLOWS) {
-      const payload = await api(`/actions/workflows/${file}/runs?branch=main&per_page=10`);
+      const payload = file === WORKFLOWS[0].file
+        ? await loadActivePublish()
+        : await api(`/actions/workflows/${file}/runs?branch=main&per_page=10`);
       if (hasRunInFlight(payload)) { publishInFlight = true; break; }
     }
     if (!publishInFlight) {
@@ -187,21 +204,22 @@ async function check() {
 
   const verdict = evaluateSync({ expectedHash, liveHash, publishInFlight, dataJsWithinGrace });
   console.log(verdict.message);
-  if (!verdict.ok) throw new Error(verdict.message);
 
   const payloads = [];
   for (const workflow of WORKFLOWS) {
     let payload;
     for (let page = 1; ; page++) {
       payload = await api(`/actions/workflows/${workflow.file}/runs?branch=main&status=completed&per_page=100&page=${page}`);
-      if (parseRuns(payload).length || (payload?.workflow_runs?.length ?? 0) < 100) break;
+      if (parseRuns(payload, workflow).length || (payload?.workflow_runs?.length ?? 0) < 100) break;
     }
-    console.log(summarizeWorkflow(payload, workflow.label));
+    console.log(summarizeWorkflow(payload, workflow));
     payloads.push(payload);
   }
-  const workflows = evaluateWorkflows(...payloads);
+  if (parseRuns(payloads[0])[0]?.conclusion === 'cancelled') await loadActivePublish();
+  const workflows = evaluateWorkflows(...payloads, activePublish);
   if (!workflows.ok) throw new Error(workflows.message);
   if (workflows.message) console.log(workflows.message);
+  if (!verdict.ok) throw new Error(verdict.message);
 }
 
 /* 検知そのものが壊れていないかを確かめる。
@@ -235,9 +253,19 @@ function selfTest() {
   assert(!evaluateWorkflows(workflow(), failedMeta).ok, 'Publishの履歴なし');
   assert(!evaluateWorkflows(workflow(run('failure', '08')), workflow(run('success', '09'))).ok,
     'Publish失敗後のmeta成功');
-  assert(evaluateWorkflows(workflow(run('success', '09'), run('cancelled', '10')),
-    workflow(run('failure', '08'), run('cancelled', '11'))).ok, '両方のcancelledを飛ばす');
-  assert(!evaluateWorkflows(workflow(run('cancelled', '10'), run('timed_out', '09'), run('success', '07')),
+  const cancelledPublish = workflow(run('success', '09'), run('cancelled', '10'));
+  const cancelledMeta = workflow(run('success', '08'), run('cancelled', '11'));
+  assert(!evaluateWorkflows(cancelledPublish, cancelledMeta).ok, '最新Publishのキャンセルを検知');
+  assert(evaluateWorkflows(workflow(...cancelledPublish.workflow_runs, run('success', '12')),
+    cancelledMeta).ok, '後続Publishの成功で復旧し、metaのキャンセルは飛ばす');
+  for (const status of ['queued', 'pending', 'in_progress']) {
+    const active = (hour) => workflow({ ...run(null, hour), status });
+    const deferred = evaluateWorkflows(cancelledPublish, cancelledMeta, active('12'));
+    assert(deferred.ok && deferred.message?.includes('待機中または実行中'), `後続Publishが${status}なら理由を報告`);
+    assert(!evaluateWorkflows(cancelledPublish, cancelledMeta, active('09')).ok,
+      `先行Publishが${status}でもキャンセルを検知`);
+  }
+  assert(!evaluateWorkflows(workflow(run('cancelled', '09'), run('timed_out', '10'), run('success', '07')),
     workflow(run('success', '11'))).ok, 'timed_outを失敗として扱う');
 
   /* ここが本体。2026-08-14〜24 の10日間の障害と同じ形。 */
