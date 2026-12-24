@@ -20871,3 +20871,31 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 ### 次の担当への注意・判断待ち
 - CMS で画像を記事から外しても、`LP/images/articles/` のファイルは残る。公開をやめるときは Drive の元画像も消す（残っていると `sync-drive-images.yml` が2時間おきに復元する）。
 - 英語本文（BODY_EN）は日本語本文と別に画像を持つ。外すときは両方を確認する。
+
+## 2026-12-24 Publish の順番待ちが取り消される問題を修正
+
+### 実施
+- Deploy の実行中に CMS が `5bd7f3357` を push し、同じ pages グループに並んだ Publish（run 51547216592）を後から並んだ Deploy が取り消した。後続の Deploy は CMS コミットをスキップするため、公開内容が反映されなかった。
+- pages の4本に `queue: max` を設定。Publish・popular・定期画像同期は実行開始時の main を取得し、Deploy は main の SHA を一度取得して検査と配信に共用する。
+- 見張り番は pages の後続を残し、先頭の queued / pending / requested は作成時刻と直前の実処理の完了時刻の遅い方から待ち時間を数える。外せた Publish は、後続 Publish や同じ SHA の手動起動がなければ1回だけ起動する。
+
+### コミット
+- このエントリを含むコミット。
+
+### 検証
+- `node scripts/check_unstick_queue.mjs` と `node scripts/check_production_sync.mjs --self-test` は成功。
+- 変更した YAML 7本を PyYAML で読み込み、Deploy の回帰検査と配信が同じ SHA を受け取ること、lint の除外パターンが対象メッセージに一致することを確認。`git diff --check` も成功。
+- 控えのコピーで、`queue: max` を1本外す・別の workflow を pages に入れる・後続を守る判定を外す、の3通りとも検査が落ちることを確認。
+- 省略なしの `scripts/preflight.sh` は push 時の pre-push で実行（1件でも失敗すれば push されない）。actionlint は push 後に GitHub の Lint GitHub Actions で確認する。
+
+### 変更したパターン
+- 待ち行列に入る4本の concurrency、待機後の checkout、Deploy の detached HEAD からの生成物 push と競合時の警告。
+- 実行中・先頭・後続・孤立 pending の判定、直前の完了時刻による猶予、phantom の保留、Publish の復旧起動と重複防止。
+- Publish のキャンセル通知と定期検知。後続の Publish が進行中なら定期監視に理由を表示する。sitemap / RSS のキャンセルは従来どおり除外し、通知は別の監視 run に取り消されないよう分離した。
+
+### 未確認の類似パターン
+- GitHub 上での `queue: max` の実際の動作、実際のキャンセル通知・復旧起動、本番の Publish pipeline と CMS 実機は未確認。
+
+### 次の担当への注意・判断待ち
+- 今回の作業ではワークフローの手動起動や本番操作は行っていない。
+- 2026-12-24 08:37Z の Publish（run 51547216592）は cancelled のまま。その後に成功した Publish がない状態で main に入れると、定期の見張り番は次の Publish が成功するまで異常を通知する。本番の data.js は後続の Deploy で反映済み。main に入れた後、Publish pipeline を1回流す必要がある。
