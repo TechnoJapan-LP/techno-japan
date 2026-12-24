@@ -20789,7 +20789,7 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 - 監視は cancelled を飛ばし、generate-meta の失敗後に開始した Publish の成功を復旧として扱う。data.js のハッシュ照合と既存の猶予は維持。
 
 ### コミット
-- 今回のフェス API レビュー対応は未コミット。
+- ブランチ `fix/d1-reads-and-watchdog`（main へは未マージ・本番未反映）: 23e0aed54（同期時刻）、baffccf72（見張り番）、95156af86（AGENTS.md）、e74a29113（フェス一覧 API）、EN 可視日本語の基準の更新、このエントリの仕上げを含むコミット。
 
 ### 検証
 - `node scripts/check_festivals_api.mjs /private/tmp/claude-501/s/309410148694/scratchpad/d/r.db` と `node scripts/check_cloudflare_worker.mjs` は成功。旧 SQL と合成 SQLite 408 件、指定 SQLite は開催日の中央値（2026-03-20）619 件、日本時間の今日（2026-12-24）620 件が一致。中央値の `upcoming` は 1 件以上。レビュー時の旧 main 比較も同じローカル SQLite で再実行し、6,528 条件でステータス・本文・ヘッダーが全件一致。合成 SQLite の走査は初回 2,108 行、再利用は追加 0 行。
@@ -20807,17 +20807,19 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 - 前回の同期関連検査は `node scripts/check_production_sync.mjs --self-test` と `python3 -B scripts/test_d1_sync.py` が成功（後者9件）。
 - レビュー側の再確認: main の旧版（`git show origin/main:cloudflare/festivals-api.js`）と、2026-12-23 時点の同期 SQL から作った手元の SQLite（736フェス・1,370開催回）で比較。日付3通り（2026-12-23 / 2026-06-15 / 2025-08-01）、のべ6,528条件（結果あり6,300件）の本文・ステータス・ヘッダーが全件一致。
 - レビュー側の CPU 再計測（新プロセス初回、`limit=100`、各25回の中央値 / 最大）: Cache API 検索なし 6.63 / 9.24 ms、`techno` 5.92 / 10.30 ms、D1相当 検索なし 6.08 / 8.32 ms、`techno` 5.17 / 5.76 ms。メモリ利用時の中央値は 0.77〜1.43 ms。上限 10 ms に対し、起動直後の1回目だけ余裕が小さい。
+- 手元の D1（Miniflare）で最終版の `meta.rows_read` は、コピー作成時2,108行、別条件でのメモリ利用と Cache API 復元は各0行。
+- `bash scripts/preflight.sh`（省略なし）1回目: 成功139・失敗1。失敗は「EN画面の可視日本語」で、今回の変更とは無関係。CMS で直した記事2本（ondoland1012-2026-info / otsukimi-2026-info）の英文が基準に残る旧文と違うため。日本語部分（食品まつり・御月民）は同一と確認し、基準の該当2件だけを新しい文に置き換えた。その後の全件実行は push 時の pre-push で行う（1件でも失敗すれば push されない）。
 
 ### 変更したパターン
 - 一覧の条件別検索、国別件数、ページング、同時読み込み、取得後6時間での期限切れ、障害時の期限切れコピーと30秒の再試行間隔、回復、不正なキャッシュ、読み込みのタイムアウト。条件別の応答キャッシュは既存の as_of と max-age を維持。
 - JST 9:30 の定期同期。後続の Publish 成功による generate-meta の復旧判定、cancelled の除外、timed_out の検知。
-
 - コピー内の開催回をブランドごとにまとめ、フィールド名を省く形式に更新。外形を確認して読み込み、使用時の例外は D1 からの再取得で回復。ASCII の名前・検索語の畳み込みと比較、応答生成を軽量化。
 - 待機側のタイマーで期限切れの共有読み込みを解除。開始側のタイマーを止めたまま後続が復帰し、遅れて終了した処理が新しい読み込みを消さないことを確認。
 
 ### 未確認の類似パターン
-- 未確認: Cloudflare 本番の CPU 時間・読み取り行数・キャッシュ挙動。今回のローカル D1 実測、全件 preflight、GitHub Actions 上の定期起動と通知は未実施。前回のローカル D1 では `meta.rows_read` 初回2,108行、別条件でのメモリ利用と Cache API 復元は各0行。
+- 未確認: Cloudflare 本番の CPU 時間・読み取り行数・キャッシュ挙動。GitHub Actions 上の定期起動と通知。
 
 ### 次の担当への注意・判断待ち
 - 実データのローカル SQLite は `node scripts/check_festivals_api.mjs <SQLiteファイル>` または `FESTIVALS_API_SQLITE` で指定できる。ローカル D1 の実測は、既存 Wrangler 環境の Miniflare エントリを `FESTIVALS_API_MINIFLARE` に指定する。
-- コミットと公開はレビュー担当。今回の検査は本番データや設定への操作を伴わない。
+- D1 の同期後、検索結果に反映されるまで最長で約7時間（コピー6時間＋応答キャッシュ1時間）。
+- 今回の検査は本番データや設定への操作を伴わない。
