@@ -31,13 +31,9 @@ concurrency:
   # 実行中を殺すと、後続がスキップ／GitHub側の一時障害で失敗したとき、
   # 良いデプロイまで一緒に失われる。AUDIT §9-50。
   #
-  # false の実際の挙動（GitHub 仕様）:
-  #   ・実行中の run は最後まで完走する（絶対に kill されない）
-  #   ・push が重なると、新しい run が pending になり、
-  #     それより前の pending は自動キャンセルされる
-  #   → 「実行中1本 ＋ 最新の待機1本」だけが残り、最新は必ず後で公開される。
-  #     連続 push でもデプロイが N 本積み上がらず、最新状態に必ず追いつく。
+  # 実行中の1本に加え、最大100本を並んだ順に待たせる。
   cancel-in-progress: false
+  queue: max
 
 # CMS の Publish（`cms: publish data.js`）はこのワークフローでは扱わない。
 # data.js だけが新しく生成物が追従していない状態なので、regression-check の
@@ -52,16 +48,33 @@ concurrency:
 # サイトが更新されなくなる回帰なので、判定は job の if で行う。
 # 経緯は AUDIT §9-39。
 jobs:
+  resolve-main:
+    if: "${{ !startsWith(github.event.head_commit.message, 'cms: publish') }}"
+    runs-on: ubuntu-latest
+    outputs:
+      sha: ${{ steps.main.outputs.sha }}
+    steps:
+      - name: Resolve main
+        id: main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sha="$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq '.object.sha')"
+          test -n "$sha"
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+
   regression:
+    needs: resolve-main
     if: "${{ !startsWith(github.event.head_commit.message, 'cms: publish') }}"
     uses: ./.github/workflows/regression-check.yml
     with:
+      ref: ${{ needs.resolve-main.outputs.sha }}
       # main のデプロイは生成差分を後続の deploy ジョブで解消する。
       # PR の回帰検査は既定値 true のまま厳格にする。
       fail_on_generated_drift: false
 
   deploy:
-    needs: regression
+    needs: [resolve-main, regression]
     if: "${{ !startsWith(github.event.head_commit.message, 'cms: publish') }}"
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -69,6 +82,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
+          ref: ${{ needs.resolve-main.outputs.sha }}
           fetch-depth: 0        # sitemap の git lastmod fallback に全履歴が必要
 
       - name: Set up Node
@@ -101,7 +115,7 @@ jobs:
             git commit -m "chore: sync generated LP before deploy [skip ci]"
             # 同時 push があっても、本番への配信自体は止めない。
             # 次回の push または日次生成で再同期される。
-            git push || echo "::warning::生成物コミットのpushに失敗しました。配信は続行します。"
+            git push origin HEAD:main || echo "::warning::生成物コミットのpushに失敗しました。配信は続行します。"
           fi
 
       # 開発中のコンパニオンアプリは本番に出さない（リポジトリ/ローカルには残す）。

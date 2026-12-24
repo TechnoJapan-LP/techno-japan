@@ -23,4 +23,7 @@ jobs:
       - name: Check workflow files
         uses: docker://rhysd/actionlint:1.7.12
         with:
-          args: -color
+          # actionlint 1.7.12 は concurrency の queue に未対応。
+          args: >-
+            -color
+            -ignore "^unexpected key \"queue\" for \"concurrency\" section\. expected one of \"cancel-in-progress\", \"group\"$"
