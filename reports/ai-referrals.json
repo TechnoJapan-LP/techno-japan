@@ -1,32 +1,32 @@
 {
-  "generatedAt": "2026-12-23T23:17:20.383Z",
+  "generatedAt": "2026-12-24T23:15:47.902Z",
   "propertyId": "535755449",
   "periods": {
     "current": {
-      "startDate": "2026-11-27",
-      "endDate": "2026-12-24",
+      "startDate": "2026-11-28",
+      "endDate": "2026-12-25",
       "label": "直近28日"
     },
     "previous": {
-      "startDate": "2026-10-30",
-      "endDate": "2026-11-26",
+      "startDate": "2026-10-31",
+      "endDate": "2026-11-27",
       "label": "前の28日"
     }
   },
   "current": {
-    "sessions": 135,
-    "totalUsers": 128,
-    "share": 0.059973345179920035,
+    "sessions": 137,
+    "totalUsers": 129,
+    "share": 0.06264288980338363,
     "bySource": [
       {
         "source": "chatgpt.com",
-        "sessions": 127,
-        "totalUsers": 120
+        "sessions": 130,
+        "totalUsers": 122
       },
       {
         "source": "gemini.google.com",
-        "sessions": 8,
-        "totalUsers": 8
+        "sessions": 7,
+        "totalUsers": 7
       }
     ],
     "topLandingPages": [
@@ -66,6 +66,11 @@
         "totalUsers": 4
       },
       {
+        "landingPage": "/en/articles/the-vault-denki-bodhisattva-2026-info.html",
+        "sessions": 4,
+        "totalUsers": 2
+      },
+      {
         "landingPage": "/en/venues/dj-bar-steam.html",
         "sessions": 4,
         "totalUsers": 3
@@ -84,11 +89,6 @@
         "landingPage": "/en/articles/asia-festival-2026-second.html",
         "sessions": 3,
         "totalUsers": 3
-      },
-      {
-        "landingPage": "/en/articles/the-vault-denki-bodhisattva-2026-info.html",
-        "sessions": 3,
-        "totalUsers": 2
       },
       {
         "landingPage": "/en/articles/topia-2026-info.html",
@@ -126,13 +126,13 @@
         "totalUsers": 2
       },
       {
-        "landingPage": "/en/articles/denki-bodhisattva-2026-info.html",
+        "landingPage": "/en/articles/forest-sound-camp-info.html",
         "sessions": 2,
         "totalUsers": 2
       }
     ],
-    "allSessions": 2251,
-    "allTotalUsers": 1815
+    "allSessions": 2187,
+    "allTotalUsers": 1765
   },
   "previous": {
     "sessions": 0,
@@ -163,11 +163,6 @@
       },
       {
         "landingPage": "/articles/dei-fest-2026-info.html",
-        "sessions": 0,
-        "totalUsers": 0
-      },
-      {
-        "landingPage": "/articles/denki-bodhisattva-2026-info.html",
         "sessions": 0,
         "totalUsers": 0
       },
@@ -248,6 +243,11 @@
       },
       {
         "landingPage": "/en/articles/dei-fest-2026-info.html",
+        "sessions": 0,
+        "totalUsers": 0
+      },
+      {
+        "landingPage": "/en/articles/forest-sound-camp-info.html",
         "sessions": 0,
         "totalUsers": 0
       }
