@@ -1,5 +1,5 @@
 {
-  "_generatedAt": "2026-12-11T18:22:10.956Z",
+  "_generatedAt": "2026-12-24T06:57:32.551Z",
   "count": 71,
   "items": [
     {
@@ -49,7 +49,7 @@
       "access": "JR渋谷駅新南口から徒歩約5分",
       "access_en": "About 5 min walk from Shibuya Station (JR New South Exit)",
       "address_en": "1F & B1F, 3-26-16 Shibuya, Shibuya-ku, Tokyo",
-      "metaDescription_en": "CIRCUS TOKYO is a club in Shibuya, Tokyo, 5 min walk from Shibuya Station's New South Exit. Sister club of CIRCUS Osaka, open since 2015; techno, house, bass."
+      "metaDescription_en": "CIRCUS TOKYO is a club in Shibuya, Tokyo, 5 min walk from Shibuya Station's New South Exit. Sister club of CIRCUS Osaka since 2015; techno, house, bass."
     },
     {
       "ID": "saloon",
@@ -122,7 +122,7 @@
       "access": "東急東横線代官山駅から徒歩2分",
       "access_en": "2 min walk from Daikanyama Station (Tokyu Toyoko Line)",
       "address_en": "B2F, Za HOUSE Building, 1-34-17 Ebisu-Nishi, Shibuya-ku, Tokyo",
-      "metaDescription_en": "UNIT is a live venue and club in Daikanyama, Tokyo, 2 min walk from Daikanyama Station. Open since 2004, with SALOON downstairs; late-night techno and house."
+      "metaDescription_en": "UNIT is a live venue and club in Daikanyama, Tokyo, 2 min walk from Daikanyama Station. Open since 2004, with SALOON downstairs; late-night techno, house."
     },
     {
       "ID": "liquidroom",
@@ -344,7 +344,7 @@
       "access": "京王新線幡ヶ谷駅北口から徒歩1分",
       "access_en": "1 min walk from Hatagaya Station (Keio New Line, North Exit)",
       "address_en": "B1F-102, Hatagaya KODA Building, 2-8-15 Hatagaya, Shibuya-ku, Tokyo",
-      "metaDescription_en": "FORESTLIMIT is an experimental music space in Hatagaya, Tokyo, 1 min walk from Hatagaya Station North Exit. Open since 2010; live sets, parties, exhibitions."
+      "metaDescription_en": "FORESTLIMIT is an experimental music space in Hatagaya, Tokyo, 1 min walk from Hatagaya Station North Exit. Since 2010; live sets, parties, exhibitions."
     },
     {
       "ID": "vent",
@@ -418,7 +418,7 @@
       "access": "Osaka Metro四つ橋線四ツ橋駅から徒歩5分、御堂筋線心斎橋駅から徒歩6分",
       "access_en": "5 min walk from Yotsubashi Station (Osaka Metro Yotsubashi Line); 6 min from Shinsaibashi Station (Osaka Metro Midosuji Line)",
       "address_en": "2F–4F, 2-11-7 Nishishinsaibashi, Chuo-ku, Osaka",
-      "metaDescription_en": "clubJOULE is a club in Nishi-Shinsaibashi, Osaka, 5 min walk from Yotsubashi Station or 6 min from Shinsaibashi Station. Founded in 1999; atrium main floor."
+      "metaDescription_en": "clubJOULE is a club in Nishi-Shinsaibashi, Osaka, 5 min walk from Yotsubashi or 6 min from Shinsaibashi Station. Founded in 1999; atrium main floor."
     },
     {
       "ID": "compufunk",
@@ -443,7 +443,7 @@
       "access": "京阪・大阪メトロ天満橋駅から徒歩約5分、北浜駅から徒歩約6分",
       "access_en": "About 5 min walk from Temmabashi Station, 6 min from Kitahama Station",
       "address_en": "2F, GROW Kitahama Building (Kitahama Building No. 2), 1-29 Kitahama-Higashi, Chuo-ku, Osaka",
-      "metaDescription_en": "COMPUFUNK RECORDS is a record shop with a bar and event space in Kitahama, Osaka, about 5 min walk from Temmabashi Station. Founded in 1996; parties at night."
+      "metaDescription_en": "COMPUFUNK RECORDS is a record shop with a bar and event space in Kitahama, Osaka, 5 min walk from Temmabashi Station. Founded in 1996; parties at night."
     },
     {
       "ID": "noon",
@@ -541,7 +541,7 @@
       "access": "京阪神宮丸太町駅2番出口直結",
       "access_en": "Directly connected to Exit 2 of Jingu-Marutamachi Station (Keihan Line)",
       "address_en": "B1F, Ebisu Building, 82 Shimotsutsumi-cho, Kawabata-Marutamachi-sagaru, Sakyo-ku, Kyoto",
-      "metaDescription_en": "METRO is a club in Jingu-Marutamachi, Kyoto, directly connected to Exit 2 of Jingu-Marutamachi Station. Open since 1990; techno, house, live shows, hip-hop."
+      "metaDescription_en": "METRO is a club in Jingu-Marutamachi, Kyoto, directly connected to Exit 2 of Jingu-Marutamachi Station. Since 1990; techno, house, live shows, hip-hop."
     },
     {
       "ID": "enbeach",
@@ -743,7 +743,7 @@
       "GALLERY": "images/venues/grand-space-quark-2.webp",
       "address_en": "1-11-3 Ekimae-Odori, Toyohashi, Aichi 440-0888",
       "GALLERY_POSITION": "center bottom",
-      "metaDescription_en": "grand space Quark is a club by Toyohashi Station (JR and Meitetsu) in Aichi. Started in 2009, at its current site since 2012; visiting artists and local DJs."
+      "metaDescription_en": "grand space Quark is a club by Toyohashi Station (JR and Meitetsu) in Aichi. Since 2009, at its current site since 2012; visiting artists and local DJs."
     },
     {
       "ID": "yakuzen-bar",
@@ -848,7 +848,7 @@
       "access_en": "About 5 min walk from the Tsugaike Kogen stop (express bus from Nagano Station)",
       "GALLERY": "images/venues/dj-bar-steam-2.webp, images/venues/dj-bar-steam-3.webp",
       "address_en": "496-1 Chikuni-Otsu, Otari-mura, Kitaazumi-gun, Nagano 399-9422 (former Tsugaike Onsen)",
-      "metaDescription_en": "DJ Bar Steam is a winter-only DJ bar in Tsugaike Kogen, Nagano, 5 min walk from Tsugaike Kogen bus stop. In a former hot-spring bathhouse; techno and house."
+      "metaDescription_en": "DJ Bar Steam is a winter-only DJ bar in Tsugaike Kogen, Nagano, 5 min walk from Tsugaike Kogen bus stop. In a former hot-spring bathhouse; techno, house."
     },
     {
       "ID": "hertzz",
@@ -948,7 +948,7 @@
       "access_en": "About 5 min walk from Kyoto-Kawaramachi Station (Hankyu)",
       "GALLERY": "images/venues/cavalier-2.webp",
       "address_en": "5F, Hikari Bldg., 188-3 Zaimoku-cho, Nakagyo-ku, Kyoto 604-8017",
-      "metaDescription_en": "CAVALIER is a cocktail and music bar in Kyoto's Kiyamachi area, 5 min walk from Kyoto-Kawaramachi Station. No menu, drinks made to order; ambient and techno."
+      "metaDescription_en": "CAVALIER is a cocktail and music bar in Kiyamachi, Kyoto, 5 min walk from Kyoto-Kawaramachi Station. No menu, drinks made to order; ambient and techno."
     },
     {
       "ID": "bar-inc",
@@ -1025,7 +1025,7 @@
       "access_en": "8 min walk from Namba or Shinsaibashi Station (Osaka Metro Midosuji Line)",
       "GALLERY": "images/venues/area51-osaka-2.webp",
       "address_en": "Royal Kitagawa (via SEVENTEEN MAP), 2-3-7 Shinsaibashisuji, Chuo-ku, Osaka 542-0085",
-      "metaDescription_en": "area51 is a hidden DJ bar behind the restaurant SEVENTEEN MAP on Shinsaibashisuji, Osaka, 8 min walk from Namba or Shinsaibashi Station. House and techno DJs."
+      "metaDescription_en": "area51 is a hidden DJ bar behind the restaurant SEVENTEEN MAP on Shinsaibashisuji, Osaka, 8 min walk from Namba or Shinsaibashi Station. House, techno."
     },
     {
       "ID": "technobar-dfloor",
@@ -1126,7 +1126,7 @@
       "access": "小田急線・京王井の頭線下北沢駅が最寄り",
       "access_en": "Nearest station: Shimokitazawa Station (Odakyu Line / Keio Inokashira Line)",
       "address_en": "3F, Daini Katayanagi Bldg., 2-33-8 Kitazawa, Setagaya-ku, Tokyo",
-      "metaDescription_en": "MEIMEI is a DJ bar inside Nomouze Yokocho in Shimokitazawa, Tokyo; the nearest station is Shimokitazawa. Opened in December 2023, focused on house and techno."
+      "metaDescription_en": "MEIMEI is a DJ bar inside Nomouze Yokocho in Shimokitazawa, Tokyo; the nearest station is Shimokitazawa. Opened in 2023, focused on house and techno."
     },
     {
       "ID": "spread",
@@ -1201,7 +1201,7 @@
       "access": "北千住駅西口から徒歩約3分",
       "access_en": "Approx. 3 min walk from Kita-Senju Station (West Exit)",
       "address_en": "3F, Igarashi Bldg., 2-65 Senju, Adachi-ku, Tokyo 120-0034",
-      "metaDescription_en": "OUTPUT is a music bar in Kita-Senju, Tokyo, 3 min walk from Kita-Senju Station West Exit. Opened in 2018; techno, ambient and experimental on Focal speakers."
+      "metaDescription_en": "OUTPUT is a music bar in Kita-Senju, Tokyo, 3 min walk from Kita-Senju Station West Exit. Since 2018; techno, ambient and experimental on Focal speakers."
     },
     {
       "ID": "debris-daikanyama",
@@ -1253,7 +1253,7 @@
       "access_en": "Approx. 5 min walk from JR Hachioji Station (North Exit)",
       "GALLERY": "images/venues/shelter-2.webp, images/venues/shelter-3.webp",
       "address_en": "B1F, NK Bldg., 1-1 Yokamachi, Hachioji, Tokyo 192-0071",
-      "metaDescription_en": "SHeLTeR is a DJ bar in Hachioji, Tokyo, 5 min walk from JR Hachioji Station North Exit. Open since 1989, with a Bozak mixer, JBL speakers and Accuphase amps."
+      "metaDescription_en": "SHeLTeR is a DJ bar in Hachioji, Tokyo, 5 min walk from JR Hachioji Station North Exit. Since 1989, with a Bozak mixer, JBL speakers and Accuphase amps."
     },
     {
       "ID": "soup",
@@ -1328,7 +1328,7 @@
       "access": "小田急線・京王井の頭線下北沢駅が最寄り",
       "access_en": "Nearest station: Shimokitazawa (Odakyu Line / Keio Inokashira Line)",
       "address_en": "B1F, Kitazawa Bldg., 2-18-5 Kitazawa, Setagaya-ku, Tokyo 155-0031",
-      "metaDescription_en": "suns Music Club & Bar is a basement club and bar in Shimokitazawa, Tokyo; the nearest station is Shimokitazawa. Opened in 2025; house, techno and bass music."
+      "metaDescription_en": "suns Music Club & Bar is a basement club and bar in Shimokitazawa, Tokyo; the nearest station is Shimokitazawa. Since 2025; house, techno and bass."
     },
     {
       "ID": "flo-soak-in",
@@ -1432,7 +1432,7 @@
       "access_en": "8 min walk from Shibuya Station",
       "GALLERY": "images/venues/oiran-shibuya-2.webp, images/venues/oiran-shibuya-3.webp",
       "address_en": "2-22-6 Dogenzaka, Shibuya-ku, Tokyo 150-0043",
-      "metaDescription_en": "SHIBUYA OIRAN is a warm-up bar on Dogenzaka, Shibuya, Tokyo, 8 min walk from Shibuya Station. Opened in 2010 by VENUS Yuki Kawamura in a converted old house."
+      "metaDescription_en": "SHIBUYA OIRAN is a warm-up bar on Dogenzaka, Shibuya, Tokyo, 8 min walk from Shibuya Station. Opened in 2010 by VENUS Yuki Kawamura in an old house."
     },
     {
       "ID": "88block",
@@ -1457,7 +1457,7 @@
       "GALLERY": "images/venues/88block-2.jpg, images/venues/88block-3.jpg",
       "address_en": "B1F, Shinto Bldg., 2-14-7 Takadanobaba, Shinjuku-ku, Tokyo 169-0075",
       "GALLERY_POSITION": "|",
-      "metaDescription_en": "88block is a basement club in Takadanobaba, Tokyo, 3 min walk from Takadanobaba Station. Sound system by Sushi Audio Workshop; hip-hop, dub, house and techno."
+      "metaDescription_en": "88block is a basement club in Takadanobaba, Tokyo, 3 min walk from Takadanobaba Station. Sound by Sushi Audio Workshop; hip-hop, dub, house and techno."
     },
     {
       "ID": "publichouse-ageya",
@@ -1635,7 +1635,7 @@
       "access_en": "7 min walk from Roppongi Station",
       "GALLERY": "images/venues/cube-2.webp, images/venues/cube-3.webp",
       "address_en": "B1F, Chuo Iikura Bldg., 3-4-11 Azabudai, Minato-ku, Tokyo 106-0041",
-      "metaDescription_en": "CUBE is a club and event space in Azabudai, Tokyo, 7 min walk from Roppongi Station. Funktion-One, Martin Audio and d&b speakers, with wall-wide projection."
+      "metaDescription_en": "CUBE is a club and event space in Azabudai, Tokyo, 7 min walk from Roppongi Station. Funktion-One, Martin Audio and d&b speakers; wall-wide projection."
     },
     {
       "ID": "hven",
@@ -1687,7 +1687,7 @@
       "access_en": "1 min walk from Seibu-Shinjuku Station (Seibu Shinjuku Line); 7 min walk from JR Shinjuku Station; 8 min walk from Shinjuku-sanchome Station (Tokyo Metro Marunouchi / Fukutoshin Lines, Toei Shinjuku Line)",
       "GALLERY": "images/venues/zerotokyo-2.webp, images/venues/zerotokyo-3.webp",
       "address_en": "B1–B4, Tokyu Kabukicho Tower, 1-29-1 Kabukicho, Shinjuku-ku, Tokyo 160-0021",
-      "metaDescription_en": "ZEROTOKYO is a nightlife venue under Tokyu Kabukicho Tower, Shinjuku, Tokyo, 1 min walk from Seibu-Shinjuku Station or 7 min from JR Shinjuku. Opened in 2023."
+      "metaDescription_en": "ZEROTOKYO is a nightlife venue under Tokyu Kabukicho Tower, Shinjuku, Tokyo, 1 min walk from Seibu-Shinjuku or 7 min from JR Shinjuku. Opened in 2023."
     },
     {
       "ID": "ohjo-bldg",
@@ -1740,7 +1740,7 @@
       "access_en": "8 min walk from Shibuya Station",
       "GALLERY": "images/venues/redbar-2.webp",
       "address_en": "1F, Aoyama Bldg., 4-5-9 Shibuya, Shibuya-ku, Tokyo 150-0002",
-      "metaDescription_en": "REDBAR is a DJ bar near Aoyama, Shibuya, Tokyo, 8 min walk from Shibuya Station. Since 2003, at the Aoyama Building since 2018; red walls, house and techno."
+      "metaDescription_en": "REDBAR is a DJ bar near Aoyama, Shibuya, Tokyo, 8 min walk from Shibuya Station. Since 2003, in the Aoyama Building since 2018; red walls, house, techno."
     },
     {
       "ID": "aoyama-hachi",
@@ -1766,7 +1766,7 @@
       "access_en": "9 min walk from Shibuya Station",
       "GALLERY": "images/venues/aoyama-hachi-2.webp",
       "address_en": "2F–4F, Aoyama Bldg., 4-5-9 Shibuya, Shibuya-ku, Tokyo 150-0002",
-      "metaDescription_en": "Aoyama Hachi is a club on the border of Shibuya and Aoyama, Tokyo, 9 min walk from Shibuya Station. Running since the mid-1990s, with sound by KAWAMOTO AUDIO."
+      "metaDescription_en": "Aoyama Hachi is a club on the border of Shibuya and Aoyama, Tokyo, 9 min walk from Shibuya Station. Running since the mid-1990s; sound by KAWAMOTO AUDIO."
     },
     {
       "ID": "aoyama-tunnel",
