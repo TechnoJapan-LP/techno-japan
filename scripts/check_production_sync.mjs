@@ -47,7 +47,7 @@ function sha256(value) {
 function parseRuns(payload) {
   const runs = Array.isArray(payload?.workflow_runs) ? payload.workflow_runs : [];
   return runs
-    .filter((run) => run && run.status === 'completed')
+    .filter((run) => run && run.status === 'completed' && run.conclusion !== 'cancelled')
     .sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
 }
 
@@ -55,6 +55,21 @@ function summarizeWorkflow(payload, label) {
   const latest = parseRuns(payload)[0];
   if (!latest) return `${label}: completed run が見つかりません`;
   return `${label}: ${latest.conclusion} / ${latest.created_at} / ${latest.html_url || 'URLなし'}`;
+}
+
+function evaluateWorkflows(publish, meta) {
+  const latestPublish = parseRuns(publish)[0];
+  const latestMeta = parseRuns(meta)[0];
+  const started = run => Date.parse(run.run_started_at || run.created_at);
+  for (const [latest, { label }] of [[latestPublish, WORKFLOWS[0]], [latestMeta, WORKFLOWS[1]]]) {
+    if (!latest) return { ok: false, message: `${label}の完了済みrunがありません。` };
+    if (latest.conclusion === 'success') continue;
+    if (latest === latestMeta && latestPublish.conclusion === 'success' && started(latestPublish) > started(latestMeta)) {
+      return { ok: true, message: 'sitemap / RSS の失敗後に Publish pipeline が成功しました。' };
+    }
+    return { ok: false, message: `${label}の最新runが${latest.conclusion}です。${latest.html_url || ''}` };
+  }
+  return { ok: true };
 }
 
 /* 進行中・待機中の run があるか。completed 以外をすべて拾う。 */
@@ -174,15 +189,19 @@ async function check() {
   console.log(verdict.message);
   if (!verdict.ok) throw new Error(verdict.message);
 
+  const payloads = [];
   for (const workflow of WORKFLOWS) {
-    const payload = await api(`/actions/workflows/${workflow.file}/runs?branch=main&per_page=20`);
-    console.log(summarizeWorkflow(payload, workflow.label));
-    const latest = parseRuns(payload)[0];
-    if (!latest) throw new Error(`${workflow.label}の完了済みrunがありません。`);
-    if (latest.conclusion !== 'success') {
-      throw new Error(`${workflow.label}の最新runが${latest.conclusion}です。${latest.html_url || ''}`);
+    let payload;
+    for (let page = 1; ; page++) {
+      payload = await api(`/actions/workflows/${workflow.file}/runs?branch=main&status=completed&per_page=100&page=${page}`);
+      if (parseRuns(payload).length || (payload?.workflow_runs?.length ?? 0) < 100) break;
     }
+    console.log(summarizeWorkflow(payload, workflow.label));
+    payloads.push(payload);
   }
+  const workflows = evaluateWorkflows(...payloads);
+  if (!workflows.ok) throw new Error(workflows.message);
+  if (workflows.message) console.log(workflows.message);
 }
 
 /* 検知そのものが壊れていないかを確かめる。
@@ -205,6 +224,22 @@ function selfTest() {
   assert(hasRunInFlight({ workflow_runs: [{ status: 'completed', conclusion: 'success' }] }) === false,
     '完了のみのときに進行中と誤判定しない');
 
+  const run = (conclusion, hour, started = hour) => ({
+    status: 'completed', conclusion, created_at: `2026-12-20T${hour}:00:00Z`,
+    run_started_at: `2026-12-20T${started}:00:00Z`,
+  });
+  const workflow = (...workflow_runs) => ({ workflow_runs });
+  const failedMeta = workflow(run('failure', '08'));
+  assert(evaluateWorkflows(workflow(run('success', '07', '09')), failedMeta).ok, 'meta失敗後にPublishが開始して成功');
+  assert(!evaluateWorkflows(workflow(run('success', '07')), failedMeta).ok, 'meta失敗後にPublishなし');
+  assert(!evaluateWorkflows(workflow(), failedMeta).ok, 'Publishの履歴なし');
+  assert(!evaluateWorkflows(workflow(run('failure', '08')), workflow(run('success', '09'))).ok,
+    'Publish失敗後のmeta成功');
+  assert(evaluateWorkflows(workflow(run('success', '09'), run('cancelled', '10')),
+    workflow(run('failure', '08'), run('cancelled', '11'))).ok, '両方のcancelledを飛ばす');
+  assert(!evaluateWorkflows(workflow(run('cancelled', '10'), run('timed_out', '09'), run('success', '07')),
+    workflow(run('success', '11'))).ok, 'timed_outを失敗として扱う');
+
   /* ここが本体。2026-08-14〜24 の10日間の障害と同じ形。 */
   const stale = evaluateSync({ expectedHash: 'aaa', liveHash: 'bbb' });
   assert(stale.ok === false && stale.reason === 'stale', '未公開状態を異常として検知する');
@@ -226,7 +261,7 @@ function selfTest() {
   assert(isWithinGrace('', now) === false, '時刻が読めないときは猶予を与えない');
   assert(isWithinGrace('2026-08-24T12:30:00Z', now) === false, '未来日時に猶予を与えない');
 
-  console.log('✅ 本番同期監視の自己テスト成功（不一致検知・猶予判定を含む15項目）');
+  console.log('✅ 本番同期監視の自己テスト成功（不一致検知・猶予・ワークフロー判定）');
 }
 
 if (process.argv.includes('--self-test')) selfTest();
