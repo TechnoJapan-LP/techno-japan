@@ -2,7 +2,7 @@ name: D1 festival sync
 
 on:
   schedule:
-    - cron: '0 21 * * *' # JST 6:00
+    - cron: '30 0 * * *' # JST 9:30（D1 無料枠のリセット後）
   workflow_dispatch:
     inputs:
       mode:
