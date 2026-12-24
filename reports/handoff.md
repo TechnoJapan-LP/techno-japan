@@ -20823,3 +20823,25 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 - 実データのローカル SQLite は `node scripts/check_festivals_api.mjs <SQLiteファイル>` または `FESTIVALS_API_SQLITE` で指定できる。ローカル D1 の実測は、既存 Wrangler 環境の Miniflare エントリを `FESTIVALS_API_MINIFLARE` に指定する。
 - D1 の同期後、検索結果に反映されるまで最長で約7時間（コピー6時間＋応答キャッシュ1時間）。
 - 今回の検査は本番データや設定への操作を伴わない。
+
+## 2026-12-24 記事の書式仕様を1つに統合
+
+### 実施
+- `docs/writing/ARTICLE_BODY_SPEC_FOR_AI.md` を、Perkey の 2026-12-23 版を基準に統合した版へ差し替え（Perkey の指示）。TITLE の形、写真メモ、ダッシュ不使用、イベントカードの標準形などの編集ルールが入った。
+- META の `RELATED_ARTISTS` は CMS の項目名に合わせて `artistIds` とし、従来版の `venueIds` を残した。`[[sub]]` と、公開が止まる書き方・埋め込みの対応サービスを `LP/article-shortcodes.js` の実際の処理に合わせて記載。
+
+### コミット
+- この追記と同じコミット。文書のみで、サイトの表示とコードは変更なし。
+
+### 検証
+- 仕様書 §3-7 と §6 の記入例を `renderArticleShortcodes` で変換し、エラーと記号の残りが0件。
+- `scripts/preflight.sh`（基準 ef3d40cb）は139件成功、「EN画面の可視日本語」1件が失敗。基準値は main の 06314917 で更新済みで、13d23cbd に載せ替えてこの検査だけ再実行し成功。載せ替え後の全件再実行はしていない。
+
+### 変更したパターン
+- なし（文書のみ）。
+
+### 未確認の類似パターン
+- 確認済み・0件（`RELATED_ARTISTS` の表記は docs / scripts / LP/cms.js に残っていない）。
+
+### 次の担当への注意・判断待ち
+- 記事の書式はこのファイルを正とする。プロジェクト側の写しを直したら、こちらも同じ内容にそろえる。
