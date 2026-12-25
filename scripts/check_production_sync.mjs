@@ -62,15 +62,20 @@ function summarizeWorkflow(payload, workflow) {
   return `${label}: ${latest.conclusion} / ${latest.created_at} / ${latest.html_url || 'URLなし'}`;
 }
 
-function evaluateWorkflows(publish, meta, activePublish) {
+function evaluateWorkflows(publish, meta, activePublish, successfulDeploys, syncReason) {
   const latestPublish = parseRuns(publish)[0];
   const latestMeta = parseRuns(meta, WORKFLOWS[1])[0];
   let publishMessage;
   if (latestPublish?.conclusion === 'cancelled') {
-    if (!hasRunInFlight(activePublish, latestPublish)) {
+    if (hasRunInFlight(activePublish, latestPublish)) {
+      publishMessage = 'キャンセル後の Publish pipeline が待機中または実行中です。';
+    } else if (syncReason === 'match' && parseRuns(successfulDeploys).some(
+      (run) => run.conclusion === 'success' && compareRunOrder(run, latestPublish) > 0,
+    )) {
+      publishMessage = 'キャンセル後に作成された Deploy が成功し、本番と main の data.js が一致しています。';
+    } else {
       return { ok: false, message: `公開がキャンセルされた。Publish pipeline を再実行。 ${latestPublish.html_url || ''}` };
     }
-    publishMessage = 'キャンセル後の Publish pipeline が待機中または実行中です。';
   }
   const started = run => Date.parse(run.run_started_at || run.created_at);
   for (const [latest, { label }] of [[latestPublish, WORKFLOWS[0]], [latestMeta, WORKFLOWS[1]]]) {
@@ -215,8 +220,15 @@ async function check() {
     console.log(summarizeWorkflow(payload, workflow));
     payloads.push(payload);
   }
-  if (parseRuns(payloads[0])[0]?.conclusion === 'cancelled') await loadActivePublish();
-  const workflows = evaluateWorkflows(...payloads, activePublish);
+  const latestPublish = parseRuns(payloads[0])[0];
+  let successfulDeploys;
+  if (latestPublish?.conclusion === 'cancelled') {
+    await loadActivePublish();
+    if (verdict.reason === 'match' && !hasRunInFlight(activePublish, latestPublish)) {
+      successfulDeploys = await api('/actions/workflows/deploy-pages.yml/runs?branch=main&status=success&per_page=100');
+    }
+  }
+  const workflows = evaluateWorkflows(...payloads, activePublish, successfulDeploys, verdict.reason);
   if (!workflows.ok) throw new Error(workflows.message);
   if (workflows.message) console.log(workflows.message);
   if (!verdict.ok) throw new Error(verdict.message);
@@ -281,6 +293,27 @@ function selfTest() {
 
   const grace = evaluateSync({ expectedHash: 'aaa', liveHash: 'bbb', dataJsWithinGrace: true });
   assert(grace.ok === true && grace.reason === 'grace', '直近の公開は異常にしない');
+
+  const laterDeploy = workflow(run('success', '11'));
+  const recovered = evaluateWorkflows(cancelledPublish, cancelledMeta, undefined, laterDeploy, matched.reason);
+  assert(recovered.ok && recovered.message?.includes('Deploy が成功'), '後続Deployの成功と一致で復旧理由を報告');
+  const sameTimePublish = workflow({ ...run('cancelled', '10'), id: 2 });
+  for (const id of [1, 2, 3]) {
+    const sameTimeDeploy = workflow({ ...run('success', '10'), id });
+    assert(evaluateWorkflows(sameTimePublish, cancelledMeta, undefined, sameTimeDeploy, matched.reason).ok === (id > 2),
+      `同時刻のDeployはIDで順序を判定: ${id}`);
+  }
+  for (const { reason } of [stale, grace, inFlight]) {
+    assert(!evaluateWorkflows(cancelledPublish, cancelledMeta, undefined, laterDeploy, reason).ok,
+      `後続Deployが成功してもdata.jsの判定が${reason}なら異常`);
+  }
+  for (const deploy of [run('skipped', '11'), run('failure', '11'), run('success', '09', '11')]) {
+    assert(!evaluateWorkflows(cancelledPublish, cancelledMeta, undefined, workflow(deploy), matched.reason).ok,
+      `復旧とみなせないDeployを除外: ${deploy.conclusion} / ${deploy.created_at}`);
+  }
+  const failedMetaAfterDeploy = evaluateWorkflows(cancelledPublish, failedMeta, undefined, laterDeploy, matched.reason);
+  assert(!failedMetaAfterDeploy.ok && failedMetaAfterDeploy.message.includes('sitemap / RSS'),
+    '後続Deployの成功と一致で復旧してもmetaの失敗は検知');
 
   const now = Date.parse('2026-08-24T12:00:00Z');
   assert(isWithinGrace('2026-08-24T11:55:00Z', now) === true, '5分前は猶予内');
