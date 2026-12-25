@@ -139,7 +139,7 @@ async function checkMobileNewsLayout() {
           return {
             ready: document.readyState,
             newsCount: rows.length,
-            newsRows: rows.filter((row) => /^ニュース/.test(row.querySelector('.top2-label')?.textContent.trim() || '')).length,
+            newsRows: rows.filter((row) => /^News\\b/.test(row.querySelector('.top2-label')?.textContent.trim() || '')).length,
             widths: titles.map((title) => Math.round(title.getBoundingClientRect().width)),
             scrollWidth: document.documentElement.scrollWidth,
             innerWidth: window.innerWidth,
@@ -204,9 +204,9 @@ async function checkNewsMorePlacesBrowser() {
       const live = (typeof ARTICLES !== 'undefined' ? ARTICLES : []).filter((a) => String(a?.status || '').toLowerCase() !== 'draft');
       const publishedNews = live.filter((a) => String(a?.category || '').toUpperCase() === 'NEWS').length;
       // 2026-12 読みやすさ改修 ユニット4で仕様変更。前はカードの札の英字「NEWS ·」を数えていた。
-      // 日本語ページの札は日本語名（運営の決定）なので「ニュース ·」も数える。英語ページは「News ·」。
+      // 仕様変更: 編集部の決定（2026-12-23）で日本語ページの札も英語だけ。日英とも「News ·」を数える。
       const listedNews = [...document.querySelectorAll('.news-card .news-meta')]
-        .filter((el) => /^(NEWS|News|ニュース)\\s*[··]/.test(el.textContent.trim())).length;
+        .filter((el) => /^News\\s*[··]/.test(el.textContent.trim())).length;
       return { ready: document.readyState, publishedNews, listedNews };
     })()`);
     if (newsResult.publishedNews > 0) {

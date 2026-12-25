@@ -51,9 +51,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/common.css?v=66">
+<link rel="stylesheet" href="/common.css?v=70">
 <script>document.documentElement.classList.add('tj-artists-hydrating');</script>
-<link rel="stylesheet" href="/artists-phase3.css?v=17">
+<link rel="stylesheet" href="/artists-phase3.css?v=18">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -142,7 +142,7 @@
 </div>
 <!-- PAGE HEADER -->
 <header id="artists-phase3-head" class="wrap">
-  <h1 class="disp pagehead">Artists</h1>
+  <h1 class="disp pagehead" id="main-content" tabindex="-1">Artists</h1>
   <div class="artists-phase3-meta">
     <span class="mono">Japan's underground, indexed</span>
   </div>
@@ -152,7 +152,7 @@
   <section id="artists-toolbar" aria-label="Artist filters">
     <div class="wrap">
       <div class="artists-toolbar-row">
-        <input class="artists-search" id="artists-search" type="search" placeholder="アーティスト名・都市・ジャンル">
+        <input class="artists-search" id="artists-search" type="search" placeholder="Artist, city or genre">
         <div class="artists-chip-row" id="artists-origin-chips" data-filter-group="origin"></div>
       </div>
       <div class="artists-chip-row" id="artists-genre-chips" data-filter-group="genre"></div>
@@ -328,6 +328,9 @@
   <li><a href="/en/artists/stanislav-tolkachev.html">Stanislav Tolkachev</a></li>
   <li><a href="/en/artists/akuma-no-numa.html">Akuma No Numa</a></li>
   <li><a href="/en/artists/sunju-hargun.html">Sunju Hargun</a></li>
+  <li><a href="/en/artists/takaaki-itoh.html">Takaaki Itoh</a></li>
+  <li><a href="/en/artists/satoshi-tomiie.html">Satoshi Tomiie</a></li>
+  <li><a href="/en/artists/tomoki-tamura.html">Tomoki Tamura</a></li>
 </ul>
 <!-- STATIC_LINKS:ARTISTS:END -->
     </div>
@@ -376,13 +379,13 @@
 <!-- tj:footer:end -->
 
 <script src="/common.js?v=25" defer></script>
-<script src="/favorites.js?v=6"></script>
-<script src="/search.js?v=13" defer></script>
+<script src="/favorites.js?v=7"></script>
+<script src="/search.js?v=15" defer></script>
 <!-- localize.js は defer にしない。下のインライン描画が同期実行で tjLocalized を呼ぶ -->
 <script src="/localize.js?v=16"></script>
-<script src="/image-derivatives.js?v=116"></script>
+<script src="/image-derivatives.js?v=119"></script>
 <script src="/data-hub.js?v=11"></script>
-<script src="/image-dimensions.js?v=156"></script>
+<script src="/image-dimensions.js?v=161"></script>
 <script>
 (function () {
   const nav = document.querySelector('nav');
@@ -393,8 +396,8 @@
   window.addEventListener('resize', update, {passive: true});
 }());
 </script>
-<script src="/magazine.js?v=12"></script>
-<script src="/artists-phase3.js?v=13"></script>
+<script src="/magazine.js?v=13"></script>
+<script src="/artists-phase3.js?v=14"></script>
 <!-- Service Worker registration -->
 <script>
   if ('serviceWorker' in navigator) {

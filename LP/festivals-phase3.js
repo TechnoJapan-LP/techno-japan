@@ -58,9 +58,9 @@
   var todayJst = typeof window.tjMagTodayJst === 'function' ? window.tjMagTodayJst() : today;
   var taxLabel = window.tjTaxLabel || function (item) { return esc(item.en); };
   var LABELS = {
-    upcoming: ['これから', 'Upcoming'], archive: ['過去', 'Archive'], all: ['すべて', 'All'],
-    grid: ['写真', 'Grid'], list: ['一覧', 'List'],
-    'type-all': ['すべての種類', 'All types'], festival: ['フェス', 'Festival'], rave: ['レイヴ', 'Rave']
+    upcoming: 'Upcoming', archive: 'Archive', all: 'All',
+    grid: 'Grid', list: 'List',
+    'type-all': 'All types', festival: 'Festival', rave: 'Rave'
   };
   var festivals = (typeof FESTIVALS !== 'undefined' ? FESTIVALS : [])
     .map(function (festival) {
@@ -207,7 +207,7 @@
   function renderTaxFilters() {
     var box = root.querySelector('#festival-phase3-tax');
     if (!box) return;
-    var allLabel = isEn ? 'All' : 'すべて';
+    var allLabel = 'All';
     var html = '';
     if (state.season === 'upcoming') {
       /* 時期のボタンも次の開催も無い時（地域を絞って0件など）は、空の「時期」の札だけを残さない。 */
@@ -218,8 +218,8 @@
         return chipLink('data-when', period.value, taxLabel(period), count, state.when === period.value, filterHref({ when: period.value }));
       }).join('');
       var nextFestival = whenPool.slice().sort(function (a, b) { return a.range.start.localeCompare(b.range.start); })[0];
-      if (whenChips || nextFestival) html += '<div class="phase3-filter-group phase3-tax-group" data-tax="when" role="group" aria-label="' + (isEn ? 'When' : '時期') + '">'
-        + '<span class="tax-label">' + (isEn ? 'When' : '時期 <span class="tj-en">WHEN</span>') + '</span>'
+      if (whenChips || nextFestival) html += '<div class="phase3-filter-group phase3-tax-group" data-tax="when" role="group" aria-label="' + 'When' + '">'
+        + '<span class="tax-label">' + 'When' + '</span>'
         + (whenChips
           ? chipLink('data-when', 'all', allLabel, whenPool.length, state.when === 'all', filterHref({ when: 'all' })) + whenChips
           : (nextFestival ? '<span class="phase3-when-next" id="festival-phase3-when-next">' + nextLine(nextFestival) + '</span>' : ''))
@@ -233,8 +233,8 @@
       if (!count && state.region !== region.value) return '';
       return chipLink('data-region', region.value, taxLabel(region), count, state.region === region.value, filterHref({ region: region.value }));
     }).join('');
-    html += '<div class="phase3-filter-group phase3-tax-group" data-tax="region" role="group" aria-label="' + (isEn ? 'Region' : '地域') + '">'
-      + '<span class="tax-label">' + (isEn ? 'Region' : '地域 <span class="tj-en">REGION</span>') + '</span>'
+    html += '<div class="phase3-filter-group phase3-tax-group" data-tax="region" role="group" aria-label="' + 'Region' + '">'
+      + '<span class="tax-label">' + 'Region' + '</span>'
       + chipLink('data-region', 'all', allLabel, regionPool.length, state.region === 'all', filterHref({ region: 'all' })) + regionChips + '</div>';
     box.innerHTML = html;
     var note = root.querySelector('#festival-phase3-when-note');
@@ -256,7 +256,7 @@
     if (!past) return esc(base);
     return esc(isEn ? 'No upcoming festivals listed in this region yet.' : 'この地域のこれからの開催は、まだ掲載がありません。')
       + ' <a href="' + esc(filterHref({ season: 'all', when: 'all' })) + '" data-show-all-seasons>'
-      + esc(isEn ? 'See ' + past + ' past ' + (past === 1 ? 'festival' : 'festivals') : '過去のフェス ' + past + '件を見る') + '</a>';
+      + esc('See ' + past + ' past ' + (past === 1 ? 'festival' : 'festivals')) + '</a>';
   }
   function applyStaticLabels() {
     root.querySelectorAll('[data-filter] button').forEach(function (button) {
@@ -264,7 +264,7 @@
       var key = group === 'type' && button.dataset.value === 'all' ? 'type-all' : button.dataset.value;
       var label = LABELS[key];
       if (!label) return;
-      button.innerHTML = isEn ? esc(label[1]) : esc(label[0]);
+      button.innerHTML = esc(label);
     });
   }
 
@@ -290,7 +290,7 @@
     results.innerHTML = state.view === 'grid'
       ? '<div class="phase3-grid">' + visible.map(card).join('') + '</div>'
       : '<div class="phase3-list"><div class="phase3-list-head mono"><span>Date</span><span>Festival</span><span class="phase3-hide">Location</span><span class="phase3-hide">Type</span><span>Status</span></div>' + visible.map(row).join('') + '</div>';
-    root.querySelector('#festival-phase3-count').textContent = isEn ? items.length + (items.length === 1 ? ' result' : ' results') : items.length + '件';
+    root.querySelector('#festival-phase3-count').textContent = items.length + (items.length === 1 ? ' result' : ' results');
     root.querySelector('#festival-phase3-empty').innerHTML = items.length ? '' : emptyMessage();
     root.querySelectorAll('[data-fav-mount]').forEach(function (mount) {
       window.tjFav?.attachHeart(mount, 'festival', mount.dataset.favId, { size: 'sm' });
@@ -336,11 +336,9 @@
     render();
   });
   root.querySelector('#festival-phase3-head .phase3-meta').innerHTML = '<span class="mono red">'
-    + (isEn
-      ? festivals.filter(isUpcoming).length + ' upcoming · ' + festivals.length + ' indexed'
-      : 'これから ' + festivals.filter(isUpcoming).length + '件 · 掲載 ' + festivals.length + '件')
+    + festivals.filter(isUpcoming).length + ' upcoming · ' + festivals.length + ' indexed'
     + '</span><span class="mono">'
-    + (extra.updated ? (isEn ? 'Updated ' : '更新 ') + extra.updated.replace(/-/g, '.') : '') + '</span></div>';
+    + (extra.updated ? 'Updated ' + extra.updated.replace(/-/g, '.') : '') + '</span></div>';
   applyStaticLabels();
   root.addEventListener('click', function (event) {
     var link = event.target.closest('[data-festival-detail-link]');

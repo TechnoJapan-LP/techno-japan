@@ -6,7 +6,8 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
-import { editionEventLd, festivalPage, prepareContentDateSnapshots } from './build-detail-pages.mjs';
+import { scheduleTimes } from './fetch-data.mjs';
+import { artistPage, editionEventLd, festivalPage, prepareContentDateSnapshots } from './build-detail-pages.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const modulePath = path.join(root, 'LP', 'festival-programs.js');
@@ -113,11 +114,13 @@ function testModels() {
   assert.match(Programs.renderFactCell(mutekRender.model, helpers), /festival-program-fact/);
   const undated = render(fixtures['undated-program.json'], 'programs');
   assert.match(undated.html, /Night Walk/);
-  assert.match(undated.html, /日程未定/);
+  // 仕様変更: プログラム表の札は日英とも英語だけ（編集部の決定（2026-12-23））
+  assert.match(undated.html, /TBA/);
+  assert.doesNotMatch(undated.html, /日程未定|その他/);
   assert.match(render(fixtures['undated-program.json'], 'programs', 'en').html, /TBA/);
   const venueTba = render(fixtures['venue-tba.json'], 'programs');
   assert.match(venueTba.html, /Secret Show/);
-  assert.match(venueTba.html, /会場未定/);
+  assert.match(venueTba.html, /Venue TBA/);
   assert.match(render(fixtures['venue-tba.json'], 'programs', 'en').html, /Venue TBA/);
   for (const fixture of Object.values(fixtures)) {
     const layout = fixture.edition.PROGRAM_LAYOUT || 'programs';
@@ -127,6 +130,94 @@ function testModels() {
   console.log('check_festival_programs: model/render PASS');
 }
 
+function testScheduleDetails() {
+  for (const sheet of ['PROGRAMS', 'LINEUPS']) {
+    const warnings = [];
+    for (const START of ['9:30', '09:30', '09:30:00', 'Sat Dec 30 1899 09:30:00 GMT+0900 (日本標準時)']) {
+      assert.deepEqual(scheduleTimes(sheet, 'test', { START, END: '25:00:00' }, warnings),
+        { START: '09:30', END: '25:00' });
+    }
+    assert.equal(warnings.length, 0);
+    assert.deepEqual(scheduleTimes(sheet, 'test', { START: '9:61', END: '' }, warnings), { START: '', END: '' });
+    assert.equal(warnings.length, 1);
+  }
+  const fixture = fixtures['mutek-2026.json'];
+  const first = { ...fixture.programs[0], START: '9:30', DESC: '注記', DESC_EN: 'Note', TICKET: 'Ticket' };
+  for (const lang of ['ja', 'en']) {
+    const { html, lineup } = render({ ...fixture, programs: [first, ...fixture.programs.slice(1)],
+      lineups: [{ ...fixture.lineups[0], START: '9:30' }] }, 'programs', lang);
+    assert.match(lineup, />09:30</);
+    assert.doesNotMatch(html, /festival-program-series/);
+    for (const grid of html.split('<div class="festival-program-mobile">')) {
+      const note = lang === 'ja' ? '注記' : 'Note';
+      const cell = grid.split('<div class="festival-program-cell">')[1].split('</div>')[0];
+      assert.match(cell, /A\/Visions · 09:30–22:00.*A\/Visions 1.*Act 01/);
+      assert.ok(cell.includes('<span class="mono">A/Visions · 09:30–22:00</span>'));
+      assert.ok(grid.includes('<span class="mono">Play · 18:00</span>'));
+      assert.ok(grid.includes('<span class="mono"><span class="red">SPECIAL</span> · 21:00–23:00</span>'));
+      assert.ok(grid.includes('<span class="mono"><span class="red">Talks</span></span>'));
+      assert.ok(cell.indexOf(note) > cell.indexOf('Act 01') && cell.indexOf('Ticket') > cell.indexOf(note));
+      assert.equal(grid.split(note).length, 2);
+      assert.match(grid, /festival-program-band".*Talks and ideas\..*Free/);
+    }
+    assert.match(html, /class="festival-program-grid-cell"><\/div>/);
+  }
+  const workshop = { ...first, TYPE: 'other', SERIES: 'Pro & Lab' };
+  const workshopHtml = render({ ...fixture, programs: [workshop] }, 'programs').html;
+  assert.ok(workshopHtml.includes('<span class="mono"><span class="red">Pro &amp; Lab</span> · 09:30–22:00</span>'));
+  const programs = ['Outside','B','A','C','A','Outside'].map((ROOM, i) => ({
+    ...first, ROOM, PROGRAM_ID: String(i), TYPE: ROOM === 'Outside' ? 'other' : 'show', SORT: [1,9,8,4,6,2][i],
+  }));
+  const { html } = render({ ...fixture, programs, lineups: [] }, 'programs');
+  for (const grid of html.split('<div class="festival-program-mobile">')) {
+    const labels = [...grid.matchAll(/>(Outside|A|B|C)</g)].map((m) => m[1]);
+    assert.deepEqual(labels, ['A', 'C', 'B', 'Outside']);
+  }
+  const css = fs.readFileSync(path.join(root, 'LP/festival-programs.css'), 'utf8');
+  assert.match(css, /festival-program-grid-cell:empty\s*\{\s*border: 0/);
+  assert.match(css, /festival-program-grid-cell:not\(:empty\)\s*\{\s*border-color: var\(--line-strong\)/);
+  console.log('check_festival_programs: times, descriptions, borders and space order PASS');
+}
+
+function testArtistPrograms() {
+  const { edition, programs } = fixtures['mutek-2026.json'];
+  const artist = { id: 'max-cooper', name: 'Max Cooper' };
+  const festival = { id: edition.FESTIVAL_ID, name: 'MUTEK.JP' };
+  const past = { ...edition, EDITION: '2025', EDITION_ID: 'mutek-2025', DATE_START: '2025-11-20' };
+  const editions = new Map([[festival.id, [edition, past]]]);
+  for (const upcoming of [false, true]) {
+    const appearances = new Map([[artist.id, [{ festival, edition: past, upcoming: false },
+      { festival, edition, upcoming, programIds: [programs[0].PROGRAM_ID] }]]]);
+    prepareContentDateSnapshots({ pubFests: [festival], pubArtists: [artist], pubVenues: [],
+      editionsByFestival: editions, lineupsByEdition: new Map(), artistAppearances: appearances });
+    for (const lang of ['ja', 'en']) {
+      const { html } = artistPage(artist, new Map([[artist.id, artist]]), lang, appearances, editions, [], [], programs);
+      assert.match(html, /class="artist-appearance-festival">MUTEK\.JP 2026 · A\/Visions 1</);
+      if (upcoming) assert.match(html, /class="artist-appearance-festival">MUTEK\.JP</);
+      else assert.match(html, /class="mono">2026 · 2025</);
+    }
+  }
+  const profile = { ...artist, bio: 'プロフィール', bio_en: 'Artist profile' };
+  const appearances = new Map([[artist.id, [
+    { festival, edition, upcoming: false, programIds: [programs[0].PROGRAM_ID] },
+    { festival, edition: { ...edition }, upcoming: false, programIds: [programs[0].PROGRAM_ID, programs[1].PROGRAM_ID] },
+    { festival, edition: past, upcoming: false },
+    { festival, edition: { ...past }, upcoming: false },
+  ]]]);
+  prepareContentDateSnapshots({ pubFests: [festival], pubArtists: [profile], pubVenues: [],
+    editionsByFestival: editions, lineupsByEdition: new Map(), artistAppearances: appearances });
+  for (const lang of ['ja', 'en']) {
+    const { html } = artistPage(profile, new Map([[profile.id, profile]]), lang, appearances, editions, [], [], programs);
+    assert.match(html, /data-edition-id="mutek-2026,mutek-2025"/);
+    assert.match(html, /class="mono">2026 · 2025</);
+    assert.match(html, /class="artist-appearance-festival">MUTEK\.JP 2026 · A\/Visions 1 \/ A\/Visions 2</);
+    // 英語ページに「・」を出さない（2026-12 読みやすさ改修）。英語は年をかっこの中に「, 」で並べる。
+    assert.match(html, lang === 'ja' ? /class="festival-faq-answer"><p>MUTEK\.JP 2026・2025<\/p>/ : /class="festival-faq-answer"><p>MUTEK\.JP \(2026, 2025\)<\/p>/);
+    assert.ok(html.includes(lang === 'ja' ? 'Max Cooperはどんなフェスに出演している？' : 'What festivals has Max Cooper played?'));
+  }
+  console.log('check_festival_programs: artist appearances JA/EN PASS');
+}
+
 function testBlankTimetableStages() {
   const oneDay = fixtures['stage-one-day.json'];
   const twoDays = fixtures['stage-only.json'];
@@ -134,8 +225,8 @@ function testBlankTimetableStages() {
   const withStart = { ...oneDay, edition: { ...oneDay.edition, DATE_START: first } };
   const partialDay = { ...oneDay, lineups: [{ ...oneDay.lineups[0], DAY: first }, oneDay.lineups[1]] };
   for (const lang of ['ja', 'en']) {
-    const others = lang === 'en' ? 'Others' : 'その他';
-    const undated = lang === 'en' ? 'TBA' : '日程未定';
+    const others = 'Others';
+    const undated = 'TBA';
     for (const [fixture, blankIndexes, expectedGroups] of [
       [oneDay, [1], [['', 'Main', ['A']], ['', others, ['B']]]],
       [oneDay, [0, 1], [['', others, ['A', 'B']]]],
@@ -304,6 +395,8 @@ function buildFixture(output) {
 }
 
 testModels();
+testScheduleDetails();
+testArtistPrograms();
 testBlankTimetableStages();
 testJourneyMapScripts();
 testProgramJsonLd();

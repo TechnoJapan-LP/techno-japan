@@ -15,7 +15,7 @@ if(!chrome){console.log('⚠️ CMS公開待ちの変更 実ブラウザ検査�
 
 const hash=text=>crypto.createHash('sha256').update(text).digest('hex');
 const sharedHash=hash('shared-pass'), editorHash=hash('abcdefgh');
-const today='2026-12-15T09:00:00.000Z';
+const today=new Date().toISOString();
 const sheets={
   FESTIVALS:[{_row:2,id:'festival-one',name:'Test Festival',date:'2026-12-20',status:'published'}],
   ARTISTS:[{_row:2,id:'artist-one',name:'Test Artist',status:'published'}],

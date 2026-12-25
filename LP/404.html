@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/common.css?v=66">
+<link rel="stylesheet" href="/common.css?v=70">
 <style>
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -39,16 +39,7 @@
   position: relative;
   overflow: hidden;
 }
-.notfound-grid {
-  position: absolute; inset: 0; z-index: 0; pointer-events: none;
-  background-image:
-    repeating-linear-gradient(90deg, rgba(240,237,232,0.04) 0, rgba(240,237,232,0.04) 1px, transparent 1px, transparent),
-    repeating-linear-gradient(0deg,  rgba(240,237,232,0.04) 0, rgba(240,237,232,0.04) 1px, transparent 1px, transparent);
-  background-size: 80px 80px;
-  animation: drift 20s linear infinite;
-  opacity: 0.6;
-}
-@keyframes drift { to { background-position: 80px 80px; } }
+/* 格子の線は全ページ共通の線の背景（common.css の .tj-bg）で出す。このページだけの線は二重になるので外した（2026-12-23）。 */
 .notfound-eyebrow {
   position: relative; z-index: 1;
   font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.3em;
@@ -99,7 +90,7 @@
 }
 </style>
 </head>
-<body>
+<body><div class="tj-bg" aria-hidden="true"><div class="tj-scan"></div></div>
 <a href="#main-content" class="skip-to-content">Skip to content</a>
 
 <div class="cursor-dot"></div>
@@ -138,8 +129,7 @@
   </div>
 </div>
 
-<main class="notfound">
-  <div class="notfound-grid"></div>
+<main class="notfound" id="main-content" tabindex="-1">
   <div class="notfound-eyebrow">● ERROR / OFF THE GRID</div>
   <div class="notfound-num">404</div>
   <h1 class="notfound-title">PAGE NOT FOUND</h1>
@@ -151,7 +141,7 @@
 </main>
 
 <script src="/common.js?v=25" defer></script>
-<script src="/search.js?v=13" defer data-hub-src="/data-hub.js?v=11"></script>
+<script src="/search.js?v=15" defer data-hub-src="/data-hub.js?v=11"></script>
 <!-- tj:footer:start -->
 <footer>
   <div class="footer-top">

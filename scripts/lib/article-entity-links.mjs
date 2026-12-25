@@ -2,11 +2,31 @@ import { isArticleLive } from "../article-visibility.mjs";
 
 const ENTITY_ID_RE = /^[a-z0-9-]+$/;
 
+/* 記事の本文の [[festival:id]] / [[artist:id]] / [[venue:id|見せる名前]] / [[article:id]] の印の読み方。
+   詳細ページへのリンクに変える所（build-detail-pages.mjs の makeEntityResolver）と、下の articleVenueMarkIds が同じ物を使う。 */
+export const ENTITY_MARK_RE = /\[\[(festival|artist|venue|article):([a-z0-9-]+)(?:\|([^\]]+))?\]\]/g;
+
 export function articleRefIds(article, field) {
   const value = article?.[field];
   const values = Array.isArray(value) ? value : String(value || '').split(',');
   return [...new Set(values.map((id) => String(id || '').trim().toLowerCase())
     .filter((id) => ENTITY_ID_RE.test(id)))];
+}
+
+/* 本文（日英のどちらか）で [[venue:id|…]] と名指しした会場の ID（2026-12）。
+   編集部が会場を名指しした印なので、会場ページの Stories では venueIds と同じ明示の指定として数える。
+   前は venueIds と名前の一致だけを見ていたため、本文の書き方が会場の名前と大文字小文字だけ違う記事
+   （名前は MITSUKI、本文は [[venue:mitsuki|Mitsuki]]）が、会場のページに出なくなっていた。 */
+export function articleVenueMarkIds(article) {
+  return [...new Set([article?.body, article?.body_en]
+    .flatMap((body) => [...String(body || '').matchAll(ENTITY_MARK_RE)])
+    .filter((match) => match[1] === 'venue')
+    .map((match) => match[2]))];
+}
+
+/* 会場ページの Stories に出すと編集部が決めた会場の ID（venueIds と、本文の印）。 */
+export function articleExplicitVenueIds(article) {
+  return [...new Set([...articleRefIds(article, 'venueIds'), ...articleVenueMarkIds(article)])];
 }
 
 export function articleEntityRefWarnings(articlesBlock, entityBlock, fieldName) {
@@ -21,7 +41,8 @@ export function prioritizeEntityArticles(articles, entityId, field, automaticMat
   const id = String(entityId || '').trim().toLowerCase();
   const published = (articles || []).filter((article) => article && isArticleLive(article)
     && (includeNews || String(article.category || '').toUpperCase() !== 'NEWS'));
-  const explicit = published.filter((article) => articleRefIds(article, field).includes(id));
+  const explicitIds = (article) => (field === 'venueIds' ? articleExplicitVenueIds(article) : articleRefIds(article, field));
+  const explicit = published.filter((article) => explicitIds(article).includes(id));
   const automatic = published.filter((article) => !explicit.includes(article) && automaticMatch(article));
   return [...explicit, ...automatic].slice(0, max);
 }
@@ -31,7 +52,7 @@ export function prioritizeEntityArticles(articles, entityId, field, automaticMat
    UNIT が community・United States・unity に、Enter・VENT・SPREAD・THE ROOM が普通の英単語に当たっていた。
    - 大文字小文字を区別し、前後が英数字でない「単語としての一致」だけを数える。本文の HTML タグは外してから見る。
    - 書いた形のままで普通の文に出てくる名前（全部小文字、または頭だけ大文字の1語）の会場は自動判定から外し、
-     記事の venueIds があるときだけ出す。WOMB・VENT・UNIT のように全部大文字で書く名前は、大文字小文字を区別するので
+     記事の venueIds か本文の [[venue:id]] の印があるときだけ出す。WOMB・VENT・UNIT のように全部大文字で書く名前は、大文字小文字を区別するので
      普通の英単語（vent・unit）には当たらない。外さない（2026-12 検収: 外していたため、VENT で開く回の記事が
      VENT の会場ページに出なくなっていた）。
      一覧は下の1か所。決め方: 2026-12 の会場の名前のうち、英語の辞書（macOS の /usr/share/dict/words）にある

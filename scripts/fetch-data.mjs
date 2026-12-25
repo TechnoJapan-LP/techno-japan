@@ -19,11 +19,20 @@
  *    シートに published を一括入力し終えたら false にしてスキーマ準拠へ。
  */
 
+import '../LP/festival-programs.js';
 import { writeFile, mkdir, readFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { ID_RE, normalizeLineupRowMarkers, resolveActLabel, splitCompositeActLabel, splitLineupComposite, stripLeadingLineupMarkers } from './lineup-label-resolution.mjs';
+
+export function scheduleTimes(sheet, id, row, warnings) {
+  const times = globalThis.TJFestivalPrograms.normalizeTimes(row);
+  for (const key of ['START', 'END']) {
+    if (String(row[key] ?? '').trim() && !times[key]) warnings.push(`${sheet} ${id}: ${key}形式不正 "${row[key]}"`);
+  }
+  return { START: times.START, END: times.END };
+}
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -467,10 +476,9 @@ async function main() {
       if (!editionIds.has(eid)) { warnings.push(`PROGRAMS ${id}: EDITION_ID参照切れ "${eid}"`); continue; }
       const typeRaw = programKey(r, 'TYPE').toLowerCase();
       const type = TYPES_ALLOWED.has(typeRaw) ? typeRaw : (typeRaw ? (warnings.push(`PROGRAMS ${id}: TYPE不正 "${typeRaw}"`), 'other') : 'other');
-      const time = key => { const v = programKey(r, key); if (!v) return ''; if (/^\d{2}:\d{2}$/.test(v)) return v; warnings.push(`PROGRAMS ${id}: ${key}形式不正 "${v}"`); return ''; };
       programs.push(stripMeta({ PROGRAM_ID:id, EDITION_ID:eid, NAME:programKey(r,'NAME'), NAME_JA:programKey(r,'NAME_JA'), SERIES:programKey(r,'SERIES'), TYPE:type,
         DATE:normalizeDate('PROGRAMS', id, programKey(r,'DATE')), DATE_END:normalizeDate('PROGRAMS', id, programKey(r,'DATE_END')),
-        START:time('START'), END:time('END'), ROOM:programKey(r,'ROOM'), PLACE:programKey(r,'PLACE'), VENUE_ID:programKey(r,'VENUE_ID'),
+        ...scheduleTimes('PROGRAMS', id, { START: programKey(r,'START'), END: programKey(r,'END') }, warnings), ROOM:programKey(r,'ROOM'), PLACE:programKey(r,'PLACE'), VENUE_ID:programKey(r,'VENUE_ID'),
         LAT:normalizeCoordinate('PROGRAMS', id, 'LAT', programKey(r,'LAT')), LNG:normalizeCoordinate('PROGRAMS', id, 'LNG', programKey(r,'LNG')),
         TICKET:programKey(r,'TICKET'), DESC:programKey(r,'DESC'), DESC_EN:programKey(r,'DESC_EN'), URL:programKey(r,'URL'), HIGHLIGHT:programKey(r,'HIGHLIGHT') === '1' ? '1' : '', SORT:programKey(r,'SORT'), STATUS:programKey(r,'STATUS') }));
     }
@@ -557,7 +565,7 @@ async function main() {
         EDITION_ID:editionId, ARTIST_ID:artistId, ACT_LABEL:actLabel,
         ...(composite ? { ACT_PARTS: composite.parts, ACT_JOINS: composite.joins } : {}),
         SET_TYPE:normalizedRow.SET_TYPE || 'dj', STAGE:normalizedRow.STAGE || '', DAY:normalizedRow.DAY || '',
-        START:normalizedRow.START || '', END:normalizedRow.END || '', SORT:normalizedRow.SORT || '',
+        ...scheduleTimes('LINEUPS', editionId, normalizedRow, warnings), SORT:normalizedRow.SORT || '',
         ...(String(normalizedRow.PROGRAM_ID || '').trim() && programIds.has(String(normalizedRow.PROGRAM_ID).trim()) ? { PROGRAM_ID:String(normalizedRow.PROGRAM_ID).trim() } : {}),
       }));
       if (String(normalizedRow.PROGRAM_ID || '').trim() && !programIds.has(String(normalizedRow.PROGRAM_ID).trim())) warnings.push(`LINEUPS ${editionId}: PROGRAM_ID参照切れ "${normalizedRow.PROGRAM_ID}"`);

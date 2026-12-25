@@ -1,5 +1,6 @@
 /* TOP（2026-12 読みやすさ改修）
-   並び: 何のサイトかの1行と件数（黒）→ 主役1本＋新着4本（黒）→ これからのフェス・レイヴ → 読み物 → ツアーの枠 → ニュースレター（黒）→ フッター。
+   並び: 何のサイトかの1行と件数 → 主役1本＋新着4本 → これからのフェス・レイヴ → 読み物 → ツアーの枠 → ニュースレター → フッター。
+   色は全部黒い地（編集部の決定（2026-12-23）で黒基調に戻した）。区画に地を敷かず、後ろの線の背景を見せる。
    5秒の演出（#tj-intro）・横に流れる4枚（.top2-lead / .top2-panel）・流れる文字（.top2-marquee）の指定は外した。 */
 #main-content > :not(#top-phase2){display:none!important}
 html:not(.tj-home-js) #main-content > #top-ssr-links{display:block!important}
@@ -9,7 +10,6 @@ html.tj-home-js #main-content > #top-ssr-links{display:none!important}
 #top-phase2 a{color:inherit;text-decoration:none}
 #top-phase2 a:hover{color:var(--accent-ink)}
 .top2-wrap{max-width:1360px;margin:0 auto;padding:0 40px;box-sizing:border-box}
-.top2-en{font:400 12px var(--font-mono);letter-spacing:.14em;color:var(--meta);text-transform:uppercase;margin-left:8px;white-space:nowrap}
 .top2-empty{grid-column:1/-1;padding:22px 0;color:var(--meta);font-size:14px;line-height:1.6}
 
 /* 1. 何のサイトかの1行と件数（見本の .what） */
@@ -46,7 +46,7 @@ html.tj-home-js #main-content > #top-ssr-links{display:none!important}
 .top2-feature-row-sub{margin-top:2px!important;font-size:13px;line-height:1.6;color:var(--meta);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .top2-feature-row:hover h3{color:var(--accent-ink)}
 
-/* 3〜5. 明るい地の区画 */
+/* 3〜5. フェス・読み物・ツアーの枠 */
 .top2-section{margin-top:88px}
 .top2-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;border-top:1px solid var(--text-a14);padding-top:18px;margin-bottom:28px}
 .top2-head h2{position:relative;padding-bottom:10px;font:700 26px/1.35 var(--font-body);color:var(--text)}
@@ -77,7 +77,6 @@ html.tj-home-js #main-content > #top-ssr-links{display:none!important}
 .top2-cats{list-style:none;margin:0 0 40px;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
 .top2-cat{display:grid;grid-template-columns:1fr auto;gap:6px 8px;box-sizing:border-box;height:100%;padding:16px;border:1px solid var(--text-a14);background:var(--surface)}
 .top2-cat-name{font:700 15px/1.45 var(--font-body);color:var(--text)}
-.top2-cat-name .top2-en{display:block;margin:2px 0 0}
 .top2-cat-count{font:400 24px/1 var(--font-display);color:var(--text)}
 .top2-cat-desc{grid-column:1/-1;font-size:13px;line-height:1.6;color:var(--meta)}
 .top2-cat:hover{border-color:var(--accent)}
@@ -96,6 +95,15 @@ html.tj-home-js #main-content > #top-ssr-links{display:none!important}
 
 .top2-tour-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px}
 .top2-tour-card{box-sizing:border-box;display:flex;color:var(--text);flex-direction:column;gap:10px;padding:28px;border:1px solid var(--text-a14);background:var(--surface)}
+/* 背景の写真（tour.json の block_image。空なら .has-photo が付かず、上の面だけ）。
+   黒の重ねは一番薄い所でも .62。写真が真っ白でも、文字（--text）との比が 4.5 を割らない（写真を差し替えても同じ）。
+   写真は枠の中に絶対配置で敷くので、読み込みで高さは動かない。読めない時は黒い面に文字だけが残る。 */
+.top2-tour-card.has-photo{position:relative;isolation:isolate;overflow:hidden;min-height:360px;justify-content:flex-end;background:#0b0b0b}
+.top2-tour-photo{position:absolute;inset:0;z-index:-2}
+.top2-tour-photo img{display:block;width:100%;height:100%;object-fit:cover}
+.top2-tour-card.has-photo::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(8,8,8,.62) 0%,rgba(8,8,8,.8) 100%)}
+.has-photo .top2-tour-kicker{color:var(--text)}
+#top-phase2 .top2-tour-card.has-photo:hover .top2-tour-more,#top-phase2 .top2-tour-card.has-photo:focus-visible .top2-tour-more{color:var(--text)}
 .top2-tour-kicker{font:12px var(--font-mono);letter-spacing:.14em;color:var(--meta)}
 .top2-tour-name{font:400 44px/1 var(--font-display);color:var(--text)}
 .top2-tour-lead{font-size:16px;line-height:1.8;color:var(--text)}
@@ -108,7 +116,7 @@ html.tj-home-js #main-content > #top-ssr-links{display:none!important}
 .top2-tour-city-list a{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--text-a10);font-size:15px;font-weight:700}
 .top2-tour-city-count{font:400 22px/1 var(--font-display)}
 
-/* ニュースレター: フッターのすぐ上に、フッターと同じ黒でつなげる（運営の決定） */
+/* ニュースレター: フッターのすぐ上に、フッターとつなげる（運営の決定） */
 .top2-newsletter{margin-top:104px;padding:16px 40px 0}
 .top2-newsletter .mag-newsletter{max-width:1280px;margin:0 auto;border-bottom:0}
 
@@ -143,6 +151,7 @@ html.tj-home-js #main-content > #top-ssr-links{display:none!important}
   .top2-card-sub{font-size:13px}
   .top2-tour-grid{grid-template-columns:1fr}
   .top2-tour-name{font-size:36px}
+  .top2-tour-card.has-photo{min-height:400px;padding:24px 20px}
   .top2-newsletter{margin-top:72px;padding:8px 16px 0}
 }
 @media (prefers-reduced-motion:reduce){.top2-fx,.top2-fx.is-in{opacity:1;transform:none}.top2-image img{transition:none}}

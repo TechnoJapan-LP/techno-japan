@@ -13,24 +13,21 @@
 
 /* ===================== ROOT / RESET ===================== */
 :root {
-  /* 2026-12 読みやすさ改修: 中は明るい地（#f4f2ed）に黒い文字。外枠（上のメニュー・
-     携帯のメニュー・フッター・写真の上の題）は下の「黒い区画」の塊で黒に戻す。
-     色の値は、運営が選んだ見本（外枠は黒・中は明るい）にそろえた。 */
-  --bg: #f4f2ed;
-  --text: #151515;
+  /* 編集部の決定（2026-12-23）で黒基調に戻した。全ページが黒い地（#080808）に明るい文字（#f0ede8）。
+     文字の大きさ・行間などは 2026-12 の読みやすさ改修のまま。色を足す時はこの変数を使う。 */
+  --bg: #080808;
+  --text: #f0ede8;
   --accent: #ff2d2d;          /* sharp neon — small accents, dots, active states */
   --accent-soft: #a82f31;     /* editorial wine — warmer hovers, section tints */
-  --ink: #151515;
-  --meta: #5b5953;
-  --line: rgba(21, 21, 21, .16);
-  --line-strong: rgba(21, 21, 21, .32);
-  --surface: #fff;
-  /* 赤い文字。#ff2d2d は明るい地で比 3.31 で読めないので、明るい地では #a82f31（比 6.02）。
-     赤い点と線は今までどおり --accent（#ff2d2d）。 */
-  --accent-ink: #a82f31;
+  --ink: #f0ede8;
+  --meta: #b7b3ab;            /* 補助の文字（日付・札・説明）。黒い地で比 9.58 */
+  --line: rgba(240, 237, 232, .18);
+  --line-strong: rgba(240, 237, 232, .3);
+  --surface: #141414;         /* 札・入力欄などの面 */
+  --accent-ink: #ff2d2d;      /* 赤い文字（黒い地で比 5.40）。赤は点・線・短い文字だけで、面には使わない */
   /* Design tokens: preserve existing rendered values while making the next
      visual system changeable from one place. */
-  --bg-rgb: 244, 242, 237; --text-rgb: 21, 21, 21;
+  --bg-rgb: 8, 8, 8; --text-rgb: 240, 237, 232;
   --accent-rgb: 255, 45, 45; --accent-soft-rgb: 168, 47, 49;
   --black: #000; --white: #fff;
   --text-a01: rgba(var(--text-rgb), .01); --text-a02: rgba(var(--text-rgb), .02); --text-a025: rgba(var(--text-rgb), .025); --text-a03: rgba(var(--text-rgb), .03); --text-a035: rgba(var(--text-rgb), .035); --text-a04: rgba(var(--text-rgb), .04); --text-a05: rgba(var(--text-rgb), .05); --text-a06: rgba(var(--text-rgb), .06); --text-a065: rgba(var(--text-rgb), .065); --text-a075: rgba(var(--text-rgb), .075); --text-a08: rgba(var(--text-rgb), .08); --text-a10: rgba(var(--text-rgb), .1); --text-a11: rgba(var(--text-rgb), .11); --text-a12: rgba(var(--text-rgb), .12); --text-a14: rgba(var(--text-rgb), .14); --text-a15: rgba(var(--text-rgb), .15); --text-a16: rgba(var(--text-rgb), .16); --text-a18: rgba(var(--text-rgb), .18); --text-a20: rgba(var(--text-rgb), .2); --text-a22: rgba(var(--text-rgb), .22); --text-a25: rgba(var(--text-rgb), .25); --text-a28: rgba(var(--text-rgb), .28); --text-a30: rgba(var(--text-rgb), .3); --text-a35: rgba(var(--text-rgb), .35); --text-a40: rgba(var(--text-rgb), .4); --text-a45: rgba(var(--text-rgb), .45); --text-a48: rgba(var(--text-rgb), .48); --text-a50: rgba(var(--text-rgb), .5); --text-a55: rgba(var(--text-rgb), .55); --text-a60: rgba(var(--text-rgb), .6); --text-a62: rgba(var(--text-rgb), .62); --text-a72: rgba(var(--text-rgb), .72); --text-a75: rgba(var(--text-rgb), .75); --text-a78: rgba(var(--text-rgb), .78); --text-a80: rgba(var(--text-rgb), .8); --text-a85: rgba(var(--text-rgb), .85); --text-a90: rgba(var(--text-rgb), .9);
@@ -53,20 +50,11 @@
   --safe-r: env(safe-area-inset-right, 0px);
 }
 
-/* ===================== 黒い区画（外枠） =====================
-   2026-12 読みやすさ改修。黒い区画はここに1か所でまとめる。境目が増えたら、ここと
-   scripts/check_contrast_theme.mjs の DARK の両方に足す。
-   ⚠ 派生の変数（--text-a85 など）は :root で中身が決まり、決まった色のまま子に
-   受け継がれる。--text-rgb だけ置き直しても黒い区画で明るい地用の色が残るので、
-   :root と同じ並びの派生の宣言をここでもう一度書く（片方だけ足さないこと）。 */
-.tj-dark, body > nav, .nav-overlay, footer,
+/* ===================== 写真と地図の区画 =====================
+   写真や地図の上に文字を置く区画は、写真が出るまで・出ない時も文字が読めるよう、自前の不透明な地を持つ。
+   区画を足した時は scripts/check_contrast_theme.mjs の PHOTO_BLOCK にも足す。
+   それ以外の区画には地を敷かない（後ろの線の背景 .tj-bg を隠さないため）。 */
 .article-hero, .festival-detail-hero, .tj-map, .festival-map, .venue-map {
-  --bg: #080808; --bg-rgb: 8, 8, 8; --text: #f0ede8; --text-rgb: 240, 237, 232; --ink: #f0ede8;
-  --meta: #b7b3ab; --line: rgba(240, 237, 232, .18); --line-strong: rgba(240, 237, 232, .3); --accent-ink: #ff2d2d;
-  --surface: #141414;
-  --text-a01: rgba(var(--text-rgb), .01); --text-a02: rgba(var(--text-rgb), .02); --text-a025: rgba(var(--text-rgb), .025); --text-a03: rgba(var(--text-rgb), .03); --text-a035: rgba(var(--text-rgb), .035); --text-a04: rgba(var(--text-rgb), .04); --text-a05: rgba(var(--text-rgb), .05); --text-a06: rgba(var(--text-rgb), .06); --text-a065: rgba(var(--text-rgb), .065); --text-a075: rgba(var(--text-rgb), .075); --text-a08: rgba(var(--text-rgb), .08); --text-a10: rgba(var(--text-rgb), .1); --text-a11: rgba(var(--text-rgb), .11); --text-a12: rgba(var(--text-rgb), .12); --text-a14: rgba(var(--text-rgb), .14); --text-a15: rgba(var(--text-rgb), .15); --text-a16: rgba(var(--text-rgb), .16); --text-a18: rgba(var(--text-rgb), .18); --text-a20: rgba(var(--text-rgb), .2); --text-a22: rgba(var(--text-rgb), .22); --text-a25: rgba(var(--text-rgb), .25); --text-a28: rgba(var(--text-rgb), .28); --text-a30: rgba(var(--text-rgb), .3); --text-a35: rgba(var(--text-rgb), .35); --text-a40: rgba(var(--text-rgb), .4); --text-a45: rgba(var(--text-rgb), .45); --text-a48: rgba(var(--text-rgb), .48); --text-a50: rgba(var(--text-rgb), .5); --text-a55: rgba(var(--text-rgb), .55); --text-a60: rgba(var(--text-rgb), .6); --text-a62: rgba(var(--text-rgb), .62); --text-a72: rgba(var(--text-rgb), .72); --text-a75: rgba(var(--text-rgb), .75); --text-a78: rgba(var(--text-rgb), .78); --text-a80: rgba(var(--text-rgb), .8); --text-a85: rgba(var(--text-rgb), .85); --text-a90: rgba(var(--text-rgb), .9);
-  --text-a65: rgba(var(--text-rgb), .65); --text-a92: rgba(var(--text-rgb), .92);
-  --bg-a02: rgba(var(--bg-rgb), .02); --bg-a06: rgba(var(--bg-rgb), .06); --bg-a10: rgba(var(--bg-rgb), .1); --bg-a12: rgba(var(--bg-rgb), .12); --bg-a18: rgba(var(--bg-rgb), .18); --bg-a30: rgba(var(--bg-rgb), .3); --bg-a34: rgba(var(--bg-rgb), .34); --bg-a40: rgba(var(--bg-rgb), .4); --bg-a55: rgba(var(--bg-rgb), .55); --bg-a58: rgba(var(--bg-rgb), .58); --bg-a62: rgba(var(--bg-rgb), .62); --bg-a70: rgba(var(--bg-rgb), .7); --bg-a78: rgba(var(--bg-rgb), .78); --bg-a80: rgba(var(--bg-rgb), .8); --bg-a82: rgba(var(--bg-rgb), .82); --bg-a85: rgba(var(--bg-rgb), .85); --bg-a90: rgba(var(--bg-rgb), .9); --bg-a92: rgba(var(--bg-rgb), .92); --bg-a95: rgba(var(--bg-rgb), .95); --bg-a97: rgba(var(--bg-rgb), .97);
   background-color: var(--bg);
   color: var(--text);
 }
@@ -109,23 +97,16 @@
 .btn2:hover { border-color: var(--accent-soft); color: var(--text); }
 
 /* 一覧の分け方の絞り込み（2026-12 読みやすさ改修 ユニット4）。名前は magazine.js の TJ_TAXONOMY。
-   日本語ページは「日本語＋小さい英字」。12px の下限は守る。 */
+   名前は日英のページとも英語だけ（編集部の決定（2026-12-23））。12px の下限は守る。 */
 .tax-chip { font: 500 13px var(--font-body); letter-spacing: .04em; text-transform: none; gap: 6px; text-decoration: none; }
-.tax-chip .tj-en { font: 12px var(--font-mono); letter-spacing: .1em; }
 .tax-count { font: 12px var(--font-mono); letter-spacing: .04em; color: var(--meta); }
 .tax-chip.is-active .tax-count, .tax-chip[aria-current="true"] .tax-count { color: inherit; }
 .tax-label { display: inline-flex; align-items: center; min-height: 36px; margin-right: 6px; font: 700 13px var(--font-body); color: var(--text); white-space: nowrap; }
-.tax-label .tj-en { margin-left: 6px; font: 400 12px var(--font-mono); letter-spacing: .1em; color: var(--meta); }
 .tax-note { margin: 14px 0 0; font-size: 15px; line-height: 1.7; color: var(--text); }
-/* 一覧の題: 日本語ページは日本語を大きく、英字を小さく添える（英語ページは今の大きな英字のまま）。 */
-h1.pagehead.pagehead-ja { font-family: var(--font-body); font-weight: 700; font-size: 56px; line-height: 1.15; letter-spacing: .02em; text-transform: none; }
-.pagehead-ja .pagehead-en { display: block; margin-top: 10px; font: 400 22px/1 var(--font-display); letter-spacing: .08em; color: var(--meta); }
 
 @media (max-width: 900px) {
   .wrap { padding-left: 16px; padding-right: 16px; }
   .pagehead { font-size: 88px; }
-  h1.pagehead.pagehead-ja { font-size: 34px; }
-  .pagehead-ja .pagehead-en { margin-top: 8px; font-size: 18px; }
 }
 
 /* Cross-page fade (MPA View Transitions — progressive enhancement,
@@ -153,6 +134,10 @@ html { scroll-behavior: smooth; }
   transition: transform 0.2s ease;
 }
 .skip-to-content:focus-visible { transform: translateY(0); outline: 2px solid var(--accent); outline-offset: 2px; }
+/* 位置へ飛ぶリンクの行き先。上に固定したメニューの下に隠れないだけの間を、ここ1か所で決める
+   （行き先が本当にあるかは scripts/check_anchor_targets.mjs が見る）。 */
+#main-content { scroll-margin-top: calc(var(--tj-nav-height, 64px) + 24px); }
+#statement { scroll-margin-top: 24px; }   /* 区画が自分の余白（上に 48〜96px）を持つので、足すのは 24px だけ */
 /* LINE / Instagram等のアプリ内ブラウザはタップ後もリンクの :focus を
    保持することがある。タッチ操作では補助リンクを画面に残さない。 */
 @media (hover: none) and (pointer: coarse) {
@@ -163,8 +148,7 @@ html { scroll-behavior: smooth; }
 body {
   margin: 0;
   position: relative;
-  /* 2026-12: 明るい地では赤いにじみが汚れに見えるので外した（赤は点と線だけ）。 */
-  background: var(--bg);
+  background: radial-gradient(circle at 85vw 15vw, rgba(255,45,45,.07) 0, transparent 21vw) no-repeat, var(--bg);
   color: var(--text);
   font-family: var(--font-body);
   overflow-x: hidden;
@@ -224,8 +208,7 @@ button:not(:disabled):active,
 }
 .cursor-dot {
   width: 6px; height: 6px;
-  /* 引き算（difference）で描くので白に固定。変数にしない。--text を黒にすると
-     明るい地でも黒いメニューでも地とほぼ同じ色になり、印が見えなくなる（2026-12）。 */
+  /* 引き算（difference）で描くので白に固定。変数にしない。地の色と変数が変わっても印が消えない（2026-12）。 */
   background: #fff;
   transform: translate(-50%, -50%);
   transition: transform 0.1s ease;
@@ -430,8 +413,6 @@ footer .footer-social a:hover { color: var(--accent-ink); opacity: 1; }
 .nav-ov-item > span:first-child{display:flex;align-items:baseline;gap:14px}
 .nav-ov-num{font-family:var(--font-mono);font-size:12px;letter-spacing:.15em;color:var(--meta);width:22px;flex:0 0 22px}
 .nav-ov-label{font-family:var(--font-display);font-size:52px;line-height:.95;letter-spacing:.01em;text-transform:uppercase;color:var(--text)}
-/* 2026-12: 日本語ページの携帯のメニューは日本語を大きく（Bebas に和字が無いので本文の書体で）。 */
-.nav-ov-label.nav-ov-label-ja{font:700 30px/1.2 var(--font-body);letter-spacing:0;text-transform:none}
 .nav-ov-item[aria-current="page"] .nav-ov-label{color:var(--accent-ink)}
 .nav-ov-item:hover .nav-ov-label{color:var(--accent-ink)}
 .nav-ov-note{margin-left:auto;font-family:var(--font-mono);font-size:12px;letter-spacing:.15em;text-transform:uppercase;color:var(--meta);text-align:right}
@@ -615,7 +596,7 @@ footer {
   color: var(--text); padding: 14px 20px;
 }
 .newsletter-form input::placeholder { color: var(--meta); }
-/* 入力欄の薄い字。ブラウザの決まりの #757575 は明るい地で比 4.12 なので、地に合わせた --meta にする（明るい地 6.26・黒い地 9.58。2026-12 検収） */
+/* 入力欄の薄い字。ブラウザの決まりの #757575 は黒い地で比 4.35 なので、--meta にする（比 9.58。2026-12 検収） */
 input::placeholder, textarea::placeholder { color: var(--meta); opacity: 1; }
 .newsletter-form button {
   background: var(--text); color: var(--bg); border: none;
@@ -732,10 +713,11 @@ html[lang="en"] .event-signup-label [lang="en"] { display: inline; }
   letter-spacing: .15em;
   cursor: pointer;
 }
+/* 赤は点と線だけ。乗せた時も面にしない（フェスの OFFICIAL SITE のボタンと同じ形） */
 .mag-newsletter button:hover {
-  background: var(--accent);
+  background: transparent;
   border-color: var(--accent);
-  color: var(--white);
+  color: var(--text);
 }
 .mag-newsletter-preferred-source {
   grid-column: 2;
@@ -896,9 +878,6 @@ footer         { contain-intrinsic-size: auto 320px; }
    モック実測は黒地（#080808）に平均輝度14.1・ばらつき3.8。
    ========================================================== */
 .tj-bg {
-  /* 2026-12: 明るい地の上では出さない（格子が黒い線になり、赤い光が面で漂うため。
-     赤は点と線だけの決まり）。印は生成物に残っているが、ここで止める。 */
-  display: none;
   position: fixed;
   inset: 0;
   z-index: 0;
@@ -1067,7 +1046,7 @@ body > nav {
   height: var(--tj-nav-height);
   box-sizing: border-box;
   padding: var(--safe-t) calc(40px + var(--safe-r)) 0 calc(40px + var(--safe-l)) !important;
-  /* 2026-12: 不透明の黒。明るい地の上で半透明だと、下の文字が透けてメニューの文字が沈む。 */
+  /* 2026-12: 不透明の黒。半透明だと、下を明るい写真や大きい字が通る時にメニューの補助の文字が 4.5 を割る。 */
   background: #080808 !important;
   border-bottom: 1px solid var(--line);
   backdrop-filter: blur(12px);
@@ -1078,18 +1057,16 @@ body > nav {
 }
 body > nav .logo, body > nav .logo img { flex-shrink: 0; }
 body > nav .nav-links { gap: 20px; }
-/* 2026-12 読みやすさ改修: 日本語ページは日本語 14px 500 の下に英字 10px（.nav-en）。
-   英語ページは英語だけ 14px 500。見本 build.mjs 70〜72行。高さ 64px に収まる
-   （14 + 間 5 + 10 + 上下 8）。今いるページは下に赤い 2px の線。 */
+/* 2026-12 読みやすさ改修: 英語だけの1段（編集部の決定（2026-12-23）で、日本語と英字の2段をやめた）。
+   日本語ページは改修前と同じ等幅の大文字（13px）、英語ページは 14px 500。今いるページは下に赤い 2px の線。 */
 body > nav .nav-links > a {
-  display: flex; flex-direction: column; justify-content: center; gap: 5px; padding: 8px 0;
+  display: flex; align-items: center; padding: 8px 0;
   font: 500 14px/1 var(--font-body); letter-spacing: 0; text-transform: none; white-space: nowrap;
   color: var(--text); opacity: 1;
 }
 body > nav .nav-links > a:hover { color: var(--text); opacity: 1; box-shadow: inset 0 -2px 0 var(--line-strong); }
 body > nav .nav-links > a[aria-current="page"] { color: var(--text); opacity: 1; box-shadow: inset 0 -2px 0 var(--accent); }
-body > nav .nav-en { display: block; font: 400 10px/1 var(--font-mono); letter-spacing: .12em; color: var(--meta); }
-body > nav .nav-ja { display: block; }
+html[lang="ja"] body > nav .nav-links > a { font: 400 13px/1 var(--font-mono); letter-spacing: .12em; }
 body > nav .nav-links > .nav-lang > *, body > nav .nav-links > .nav-lang { font-family: var(--font-mono); font-size: 12px; letter-spacing: .12em; }
 body > nav .nav-links .nav-lang a { color: var(--meta); }
 body > nav .nav-social { display: none !important; }
@@ -1098,7 +1075,7 @@ body > nav .gs-trigger {
   color: var(--text); background: transparent; border: 1px solid var(--line);
   cursor: pointer; opacity: 1; font: 500 14px/1 var(--font-body); letter-spacing: 0; white-space: nowrap;
 }
-body > nav .gs-trigger .nav-gs-label { display: flex; flex-direction: column; gap: 5px; text-align: left; }
+html[lang="ja"] body > nav .gs-trigger { font: 400 13px/1 var(--font-mono); letter-spacing: .12em; }
 body > nav .gs-trigger svg { width: 15px; height: 15px; }
 body > nav .gs-trigger:hover { opacity: 1; border-color: var(--line-strong); }
 
@@ -1107,17 +1084,16 @@ html.nav-open body { overflow: hidden; }
 footer { padding: 52px 40px 28px !important; border-top-color: var(--text-a08); }
 .footer-top { align-items: center; margin-bottom: 52px; }
 .footer-links { gap: 18px; flex-wrap: wrap; }
-.footer-links a { min-height: 32px; font: 400 13px/1.4 var(--font-body); letter-spacing: 0; text-transform: none; opacity: .78; } /* 2026-12: 10px の英字 → 13px（日本語ページは日本語だけ） */
+.footer-links a { min-height: 32px; font: 400 13px/1.4 var(--font-body); letter-spacing: 0; text-transform: none; opacity: .78; } /* 2026-12: 10px の英字 → 13px */
 footer .footer-social a, .preferred-source-footer { font-size: 12px; }
 .footer-copy { display: flex; gap: 12px; align-items: center; opacity: .62; }
 footer .footer-copy { justify-content: space-between; opacity: 1; font-size: 12px; }
 footer .footer-copy span:first-child { color: var(--meta); }
 footer .footer-copy span:last-child { color: var(--text); }
 
-/* 三本線に切り替える幅。2026-12-18 に日本語の2段のメニュー（ツアーを含む6項目＋検索＋言語）を
-   901〜1401px で 20px 刻みに描いて測った（node scripts/check_nav_fit.mjs --sweep）。
-   ロゴとの間 16px 以上で収まる一番狭い幅は 961px（英語ページは 901px）。余裕を 60px ほど取り、
-   1024px（横向きのタブレット）からメニューを出す。フッターの崩れ方は 900px のまま。 */
+/* 三本線に切り替える幅。編集部の決定（2026-12-23）で日本語ページも英語だけの1段のメニューにした後、
+   901〜1401px を 20px 刻みに描いて測った（node scripts/check_nav_fit.mjs --sweep）。日英とも 901px から
+   ロゴとの間 16px 以上で収まる。1024px（横向きのタブレット）からメニューを出す幅は変えていない。フッターの崩れ方は 900px のまま。 */
 @media (max-width: 1023px) {
   body > nav { padding: var(--safe-t) calc(16px + var(--safe-r)) 0 calc(16px + var(--safe-l)) !important; }
   body > nav .nav-links { display: none; }

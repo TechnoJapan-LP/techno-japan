@@ -52,9 +52,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/common.css?v=66">
+<link rel="stylesheet" href="/common.css?v=70">
 <link rel="stylesheet" href="/vendor/leaflet-1.9.4/leaflet.css?v=2" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="/venues-phase3.css?v=17">
+<link rel="stylesheet" href="/venues-phase3.css?v=19">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -150,7 +150,7 @@
 </div>
 <main id="venues-list-view" class="venues-phase3">
   <section class="wrap venues-head">
-    <h1 class="disp pagehead">Venues</h1>
+    <h1 class="disp pagehead" id="main-content" tabindex="-1">Venues</h1>
     <div class="venues-meta"><span class="mono red" id="venues-total"></span><span class="mono">Clubs · Livehouses · Bars</span></div>
   </section>
   <section class="wrap venues-filters rule" aria-label="Venue filters">
@@ -283,16 +283,16 @@
 <!-- tj:footer:end -->
 
 <script src="/common.js?v=25" defer></script>
-<script src="/magazine.js?v=12"></script>
-<script src="/favorites.js?v=6"></script>
-<script src="/search.js?v=13" defer></script>
+<script src="/magazine.js?v=13"></script>
+<script src="/favorites.js?v=7"></script>
+<script src="/search.js?v=15" defer></script>
 <!-- localize.js は defer にしない。下の描画スクリプトが同期実行で tjLocalized を呼ぶ -->
 <script src="/localize.js?v=16"></script>
-<script src="/image-derivatives.js?v=116"></script>
-<script src="/image-dimensions.js?v=156"></script>
+<script src="/image-derivatives.js?v=119"></script>
+<script src="/image-dimensions.js?v=161"></script>
 <script src="/data-hub.js?v=11"></script>
 <script src="/map-tiles.js?v=2"></script>
-<script src="/venues-phase3.js?v=16"></script>
+<script src="/venues-phase3.js?v=18"></script>
 <!-- Service Worker registration -->
 <script>
   if ('serviceWorker' in navigator) {

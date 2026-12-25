@@ -37,12 +37,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/common.css?v=66">
+<link rel="stylesheet" href="/common.css?v=70">
 <style>
 *,*::before,*::after{box-sizing:border-box}
 body{overflow-x:hidden}
 .apply-page{position:relative;overflow:clip;padding-bottom:40px}
-.apply-page::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:repeating-linear-gradient(90deg,var(--text-a03) 0 1px,transparent 1px 80px),repeating-linear-gradient(0deg,var(--text-a03) 0 1px,transparent 1px 80px)}
+/* 格子の線は全ページ共通の線の背景（common.css の .tj-bg）で出す。このページだけの線は二重になるので外した（2026-12-23）。 */
 .apply-wrap{position:relative;width:100%;max-width:1360px;margin:0 auto;padding:0 40px}
 .disp{font-family:var(--font-display);font-weight:400;line-height:.95;text-transform:uppercase;margin:0}
 .mono{font-family:var(--font-mono);font-size:12px;letter-spacing:.15em;text-transform:uppercase;color:var(--meta)}
@@ -53,7 +53,7 @@ body{overflow-x:hidden}
 .apply-head-actions{display:flex;gap:10px;justify-self:end;flex-wrap:wrap}
 .apply-head-grid{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:48px}
 .btn{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 28px;border:0;background:var(--text);color:var(--bg);font:12px var(--font-mono);letter-spacing:.2em;text-transform:uppercase;cursor:pointer}
-.btn:hover{background:var(--accent);color:var(--text)}
+.btn:hover{background:transparent;color:var(--text);box-shadow:inset 0 0 0 1px var(--accent)}
 .btn2{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 24px;border:1px solid var(--text-a40);background:none;color:var(--text);font:12px var(--font-mono);letter-spacing:.2em;text-transform:uppercase;cursor:pointer}
 .btn2:hover{border-color:var(--accent);color:var(--accent-ink)}
 .apply-section{padding-top:96px}
@@ -132,7 +132,7 @@ body{overflow-x:hidden}
 })();
 </script>
 </head>
-<body>
+<body><div class="tj-bg" aria-hidden="true"><div class="tj-scan"></div></div>
 <a href="#main-content" class="skip-to-content">Skip to content</a>
 <div class="cursor-dot"></div><div class="cursor-ring"></div>
 <nav>
@@ -173,13 +173,13 @@ body{overflow-x:hidden}
     <h1 class="disp">APPLY</h1>
     <div class="apply-head-grid">
       <p class="apply-lead">Techno Japan lists techno and underground electronic music festivals and events held in Japan. Listing is free of charge. Please apply using the form below.</p>
-      <div class="apply-head-actions"><a class="btn" href="#form">Application form</a><a class="btn2" href="/about.html#statement">STATEMENT →</a></div>
+      <div class="apply-head-actions"><a class="btn" href="#form">Application form</a><a class="btn2" href="/en/about.html#statement">STATEMENT →</a></div>
     </div>
   </section>
 
   <section class="apply-wrap apply-section">
     <div class="apply-section-grid">
-      <div class="apply-sec apply-sec-head"><span class="mono red">01 — About listings</span><h2 class="disp">How it works</h2><p class="apply-body">The editorial team reviews festival and event listings against the direction of the media. For our approach, see  <a href="/about.html#statement">STATEMENT</a> .</p></div>
+      <div class="apply-sec apply-sec-head"><span class="mono red">01 / About listings</span><h2 class="disp">How it works</h2><p class="apply-body">The editorial team reviews festival and event listings against the direction of the media. For our approach, see  <a href="/en/about.html#statement">STATEMENT</a> .</p></div>
       <div class="apply-list">
         <div class="apply-list-item"><span class="mono">01</span><span>Listing is free. There is no charge for publication.</span></div>
         <div class="apply-list-item"><span class="mono">02</span><span>We cannot guarantee that every submitted event will be listed.</span></div>
@@ -192,15 +192,15 @@ body{overflow-x:hidden}
 
   <section class="apply-wrap apply-section">
     <div class="apply-section-grid">
-      <div class="apply-sec apply-sec-head"><span class="mono red">02 — What we list</span><h2 class="disp">Genres</h2><p class="apply-body">We focus on festivals and events centered on electronic music, including techno, house, minimal, ambient and experimental music.</p><div class="apply-chips"><span class="chip on">Techno</span><span class="chip on">House</span><span class="chip on">Minimal</span><span class="chip on">Ambient</span><span class="chip on">Experimental</span><span class="chip on">Electronic</span></div></div>
-      <div class="apply-sec apply-sec-head"><span class="mono red">03 — How it works</span><h2 class="disp">Flow</h2><div class="apply-list"><div class="apply-list-item"><span class="mono">01</span><span>Submit the form</span></div><div class="apply-list-item"><span class="mono">02</span><span>The editorial team reviews your information</span></div><div class="apply-list-item"><span class="mono">03</span><span>If approved, your event will be published on the site<br>(If your request is urgent, please note that in the comments.)</span></div></div><p class="apply-body">We also accept updates after publication, including newly announced lineups.<br>Please contact us using the same form.</p></div>
+      <div class="apply-sec apply-sec-head"><span class="mono red">02 / What we list</span><h2 class="disp">Genres</h2><p class="apply-body">We focus on festivals and events centered on electronic music, including techno, house, minimal, ambient and experimental music.</p><div class="apply-chips"><span class="chip on">Techno</span><span class="chip on">House</span><span class="chip on">Minimal</span><span class="chip on">Ambient</span><span class="chip on">Experimental</span><span class="chip on">Electronic</span></div></div>
+      <div class="apply-sec apply-sec-head"><span class="mono red">03 / How it works</span><h2 class="disp">Flow</h2><div class="apply-list"><div class="apply-list-item"><span class="mono">01</span><span>Submit the form</span></div><div class="apply-list-item"><span class="mono">02</span><span>The editorial team reviews your information</span></div><div class="apply-list-item"><span class="mono">03</span><span>If approved, your event will be published on the site<br>(If your request is urgent, please note that in the comments.)</span></div></div><p class="apply-body">We also accept updates after publication, including newly announced lineups.<br>Please contact us using the same form.</p></div>
     </div>
   </section>
 
   <section class="apply-wrap apply-section" id="form">
     <div class="apply-sec apply-form-head">
       <div class="apply-sec-head">
-        <span class="mono red">04 — Application form</span>
+        <span class="mono red">04 / Application form</span>
         <h2 class="disp">Submit an event</h2>
       </div>
     </div>
@@ -310,7 +310,7 @@ body{overflow-x:hidden}
 
 <script src="/common.js?v=25" defer></script>
 <script src="/data-hub.js?v=11"></script>
-<script src="/submit-form.js?v=4"></script>
+<script src="/submit-form.js?v=5"></script>
 <script>
   (() => {
     const list = document.getElementById('recent-festivals');
@@ -333,6 +333,6 @@ body{overflow-x:hidden}
     }).join('');
   })();
 </script>
-<script src="/search.js?v=13" defer></script>
+<script src="/search.js?v=15" defer></script>
 </body>
 </html>

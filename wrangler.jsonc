@@ -11,5 +11,13 @@
     // .html URLを維持し、missはWorkerでGitHub Pages互換に補完する。
     "html_handling": "none",
     "not_found_handling": "none"
-  }
+  },
+  // 世界フェス検索（/api/festivals）が読む D1。書き込みは d1-sync.yml だけが行う。
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "techno-japan-db",
+      "database_id": "2e87dcf3-6c80-4eb3-821e-7a34d71380e7"
+    }
+  ]
 }

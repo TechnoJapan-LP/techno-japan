@@ -102,7 +102,10 @@
         if (requested || img.dataset.crop) return;
         if (!img.naturalWidth || !img.naturalHeight) return;
         if (img.naturalWidth >= img.naturalHeight * 1.9) fig.classList.add('fx-bleed');
-        else if (img.naturalHeight > img.naturalWidth * 1.15) fig.classList.add('fx-portrait');
+        else if (img.naturalHeight > img.naturalWidth * 1.15) {
+          fig.style.setProperty('--portrait-ratio', img.naturalWidth / img.naturalHeight);
+          fig.classList.add('fx-portrait');
+        }
       };
       if (img.complete && img.naturalWidth) classify(); else img.addEventListener('load', classify, { once:true });
     });
@@ -218,26 +221,12 @@
     targets.forEach(function(t){ io.observe(t); });
     state.io = io;
 
-    /* ---------- 4. パララックス（画像内部のみ transform） ---------- */
-    var pxFrames = [].slice.call(document.querySelectorAll('.fx-frame')).filter(function(f){ return !f.closest('.fx-image-pair'); });
+    /* ---------- 4. ヒーローのパララックスと読了進捗 ---------- */
     var heroImg = hero ? hero.querySelector('img') : null;
     if (hero) requestAnimationFrame(function(){ hero.classList.add('fx-on'); }); // ヒーローは即リビール
     var ticking = false;
     function parallax(){
       ticking = false;
-      var vh = window.innerHeight;
-      pxFrames.forEach(function(f){
-        var r = f.getBoundingClientRect();
-        if (r.bottom < -80 || r.top > vh + 80) return;
-        // フレームのビューポート内進行度 -1..1 → 内部画像をスライド。
-        // 全幅(fx-bleed)はスケール・振幅を抑えめに（拡大ボケと酔いを防ぐ）
-        var bleed = f.parentNode.classList.contains('fx-bleed');
-        var amp = bleed ? 3 : 5;
-        var scale = bleed ? 1.06 : 1.11;
-        var prog = ((r.top + r.height / 2) - vh / 2) / (vh / 2 + r.height / 2);
-        var img = f.firstElementChild;
-        if (img) img.style.transform = 'translateY(' + (prog * amp).toFixed(2) + '%) scale(' + scale + ')';
-      });
       if (hero && heroImg) {
         var hr = hero.getBoundingClientRect();
         if (hr.bottom > 0) heroImg.style.transform = 'translateY(' + Math.min(18, -hr.top / 14).toFixed(2) + 'px) scale(1.04)';

@@ -52,25 +52,25 @@
   /* TJ_TAXONOMY:START */
   window.TJ_TAXONOMY = {
     categories: [
-      { value: 'NEWS', ja: 'ニュース', sub: 'NEWS', en: 'News', enLabel: 'News', jaDesc: '出演者の発表や開催の決定など、決まった事を短く伝える', enDesc: 'Line-ups, dates and announcements, kept short' },
-      { value: 'FESTIVAL&RAVE', ja: 'フェス・レイヴ', sub: 'FESTIVAL & RAVE', en: 'Festivals & Raves', enLabel: 'Festival & Rave', jaDesc: '開催前に、日程・場所・出演者・行き方をまとめた紹介', enDesc: 'Before the gates open: dates, site, line-up and how to get there' },
-      { value: 'INTERVIEW', ja: 'インタビュー', sub: 'INTERVIEW', en: 'Interviews', enLabel: 'Interview', jaDesc: 'アーティストや主催者に話を聞いた記事', enDesc: 'Conversations with artists and organisers' },
-      { value: 'REPORT', ja: 'レポート', sub: 'REPORT', en: 'Reports', enLabel: 'Report', jaDesc: '現場に行って見た事を書いた記事', enDesc: 'What we saw on the floor' },
-      { value: 'GUIDE', ja: 'ガイド', sub: 'GUIDE', en: 'Guides', enLabel: 'Guide', jaDesc: 'これからのフェスを月ごとや地域ごとにまとめた記事', enDesc: 'Round-ups of upcoming festivals, by month and by region' }
+      { value: 'NEWS', en: 'News', enLabel: 'News', jaDesc: '出演者の発表や開催の決定など、決まった事を短く伝える', enDesc: 'Line-ups, dates and announcements, kept short' },
+      { value: 'FESTIVAL&RAVE', en: 'Festivals & Raves', enLabel: 'Festival & Rave', jaDesc: '開催前に、日程・場所・出演者・行き方をまとめた紹介', enDesc: 'Before the gates open: dates, site, line-up and how to get there' },
+      { value: 'INTERVIEW', en: 'Interviews', enLabel: 'Interview', jaDesc: 'アーティストや主催者に話を聞いた記事', enDesc: 'Conversations with artists and organisers' },
+      { value: 'REPORT', en: 'Reports', enLabel: 'Report', jaDesc: '現場に行って見た事を書いた記事', enDesc: 'What we saw on the floor' },
+      { value: 'GUIDE', en: 'Guides', enLabel: 'Guide', jaDesc: 'これからのフェスを月ごとや地域ごとにまとめた記事', enDesc: 'Round-ups of upcoming festivals, by month and by region' }
     ],
     regions: [
-      { value: 'tokyo', ja: '東京', sub: 'TOKYO', en: 'Tokyo', places: ['tokyo', 'shibuya', 'ebisu', 'daikanyama', 'nakameguro', 'omotesando', 'jingumae', 'hatagaya'] },
-      { value: 'kansai', ja: '大阪・関西', sub: 'OSAKA / KANSAI', en: 'Osaka & Kansai', places: ['osaka', 'kyoto', 'hyogo', 'nara', 'shiga', 'wakayama', 'kobe', 'shinsaibashi', 'umeda', 'kitahama', 'jingu-marutamachi'] },
-      { value: 'japan', ja: 'その他の日本', sub: 'ELSEWHERE IN JAPAN', en: 'Elsewhere in Japan', places: [] },
-      { value: 'asia', ja: 'アジア', sub: 'ASIA', en: 'Asia', places: ['asia', 'taiwan', 'thailand', 'korea', 'china', 'hongkong', 'vietnam', 'indonesia', 'philippines', 'singapore', 'malaysia', 'bali'], countries: ['TW', 'TH', 'KR', 'CN', 'HK', 'MO', 'VN', 'ID', 'PH', 'SG', 'MY', 'KH', 'LA', 'MM', 'MN', 'IN', 'LK', 'NP'] }
+      { value: 'tokyo', en: 'Tokyo', places: ['tokyo', 'shibuya', 'ebisu', 'daikanyama', 'nakameguro', 'omotesando', 'jingumae', 'hatagaya'] },
+      { value: 'kansai', en: 'Osaka & Kansai', places: ['osaka', 'kyoto', 'hyogo', 'nara', 'shiga', 'wakayama', 'kobe', 'shinsaibashi', 'umeda', 'kitahama', 'jingu-marutamachi'] },
+      { value: 'japan', en: 'Elsewhere in Japan', places: [] },
+      { value: 'asia', en: 'Asia', places: ['asia', 'taiwan', 'thailand', 'korea', 'china', 'hongkong', 'vietnam', 'indonesia', 'philippines', 'singapore', 'malaysia', 'bali'], countries: ['TW', 'TH', 'KR', 'CN', 'HK', 'MO', 'VN', 'ID', 'PH', 'SG', 'MY', 'KH', 'LA', 'MM', 'MN', 'IN', 'LK', 'NP'] }
     ],
     periods: [
-      { value: 'weekend', ja: '今週末', sub: 'THIS WEEKEND', en: 'This weekend' },
-      { value: 'month', ja: '今月', sub: 'THIS MONTH', en: 'This month' },
-      { value: 'next-month', ja: '来月', sub: 'NEXT MONTH', en: 'Next month' }
+      { value: 'weekend', en: 'This weekend' },
+      { value: 'month', en: 'This month' },
+      { value: 'next-month', en: 'Next month' }
     ],
     tags: [
-      { value: 'visiting-japan', ja: '日本で遊ぶ', sub: 'VISITING JAPAN', en: 'Visiting Japan' }
+      { value: 'visiting-japan', en: 'Visiting Japan' }
     ],
     placeNames: {
       hokkaido: '北海道', aomori: '青森', iwate: '岩手', miyagi: '宮城', akita: '秋田', yamagata: '山形', fukushima: '福島',
@@ -87,26 +87,23 @@
   };
   /* TJ_TAXONOMY:END */
 
-  function taxIsEn() { return typeof document !== 'undefined' && document.documentElement.lang === 'en'; }
   function taxEsc(value) {
     return String(value == null ? '' : value).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; });
   }
   function taxRegion(value) { return window.TJ_TAXONOMY.regions.filter(function (r) { return r.value === value; })[0] || null; }
 
-  /* 名前の HTML。日本語ページは「日本語＋小さい英字」、英語ページは英語だけ。 */
+  /* 名前の HTML。日英のページで同じ英語（編集部の決定（2026-12-23））。 */
   window.tjTaxLabel = function (item) {
-    if (!item) return '';
-    return taxIsEn() ? taxEsc(item.en) : taxEsc(item.ja) + ' <span class="tj-en">' + taxEsc(item.sub) + '</span>';
+    return item ? taxEsc(item.en) : '';
   };
   window.tjTaxCategory = function (value) {
     var key = String(value || '').toUpperCase();
     return window.TJ_TAXONOMY.categories.filter(function (c) { return c.value === key; })[0] || null;
   };
-  /* カードの札の短い名前（日本語ページは日本語だけ）。知らない種類はデータの値のまま。 */
+  /* カードの札の短い名前（日英で同じ英語）。知らない種類はデータの値のまま。 */
   window.tjTaxCategoryName = function (value) {
     var c = window.tjTaxCategory(value);
-    if (!c) return String(value || '');
-    return taxIsEn() ? c.enLabel : c.ja;
+    return c ? c.enLabel : String(value || '');
   };
   window.tjTaxPlaceName = function (value) {
     var key = String(value || '').trim().toLowerCase();
@@ -240,7 +237,7 @@
       + '<button type="submit">SUBSCRIBE</button>'
       + '</form>'
       + '<p class="mag-newsletter-preferred-source"><a href="' + PREFERRED_SOURCE_URL + '" target="_blank" rel="noopener">'
-      + (isEn ? 'Add TECHNO JAPAN to favorites on Google' : 'Google で TECHNO JAPAN をお気に入りに追加')
+      + 'Add TECHNO JAPAN to favorites on Google'
       + ' ↗</a></p>'
       + '</div>';
   };

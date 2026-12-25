@@ -499,10 +499,6 @@
     1920,
     1280
   ],
-  "images/articles/fly-to-the-moon-2026-info-1796922292433.webp": [
-    1920,
-    1440
-  ],
   "images/articles/fly-to-the-moon-2026-info-1796922320026.webp": [
     1920,
     1280
@@ -546,10 +542,6 @@
   "images/articles/fly-to-the-moon-2026-info-body02-df1df1ff.webp": [
     1920,
     1280
-  ],
-  "images/articles/fly-to-the-moon-2026-info-body03-1b813307.webp": [
-    1920,
-    1440
   ],
   "images/articles/fly-to-the-moon-2026-info-body04-ee88524c.webp": [
     1920,
@@ -1819,6 +1811,66 @@
     1920,
     2558
   ],
+  "images/articles/satelles-records-2026-interview-1797951364745.webp": [
+    1920,
+    1440
+  ],
+  "images/articles/satelles-records-2026-interview-1797952388732.webp": [
+    1920,
+    2400
+  ],
+  "images/articles/satelles-records-2026-interview-1797952521821.webp": [
+    1920,
+    1080
+  ],
+  "images/articles/satelles-records-2026-interview-1797952662747.webp": [
+    1920,
+    1080
+  ],
+  "images/articles/satelles-records-2026-interview-1797952697181.webp": [
+    1920,
+    2400
+  ],
+  "images/articles/satelles-records-2026-interview-1797952738163.webp": [
+    1920,
+    2400
+  ],
+  "images/articles/satelles-records-2026-interview-1797952788517.webp": [
+    1920,
+    2400
+  ],
+  "images/articles/satelles-records-2026-interview-body01-3e8c96eb.webp": [
+    1920,
+    1440
+  ],
+  "images/articles/satelles-records-2026-interview-body02-ac544444.webp": [
+    1536,
+    1920
+  ],
+  "images/articles/satelles-records-2026-interview-body03-d19e1cc6.webp": [
+    1920,
+    1080
+  ],
+  "images/articles/satelles-records-2026-interview-body04-f7bed435.webp": [
+    1920,
+    1080
+  ],
+  "images/articles/satelles-records-2026-interview-body05-5ad46732.webp": [
+    1536,
+    1920
+  ],
+  "images/articles/satelles-records-2026-interview-body06-09c46e1e.webp": [
+    1536,
+    1920
+  ],
+  "images/articles/satelles-records-2026-interview-body07-f4a421df.webp": [
+    1536,
+    1920
+  ],
+  "images/articles/satelles-records-2026-interview.webp": [
+    1920,
+    1080
+  ],
   "images/articles/sawagi-festival-2026-info-1792397850629.webp": [
     1920,
     1282
@@ -2867,6 +2919,10 @@
     1280,
     720
   ],
+  "images/artists/satoshi-tomiie.webp": [
+    1000,
+    1002
+  ],
   "images/artists/sherelle.webp": [
     1442,
     811
@@ -2919,6 +2975,10 @@
     800,
     800
   ],
+  "images/artists/takaaki-itoh.webp": [
+    399,
+    501
+  ],
   "images/artists/the-master-musicians-of-joujouka.webp": [
     447,
     447
@@ -2926,6 +2986,10 @@
   "images/artists/timothy-really-lab.webp": [
     1920,
     2880
+  ],
+  "images/artists/tomoki-tamura.webp": [
+    554,
+    554
   ],
   "images/artists/tonbo.webp": [
     1365,
@@ -4703,22 +4767,6 @@
     240,
     160
   ],
-  "images/derivatives/card/articles/fly-to-the-moon-2026-info-1796922292433--19e626cd-lg.webp": [
-    960,
-    720
-  ],
-  "images/derivatives/card/articles/fly-to-the-moon-2026-info-1796922292433--19e626cd-md.webp": [
-    720,
-    540
-  ],
-  "images/derivatives/card/articles/fly-to-the-moon-2026-info-1796922292433--19e626cd-sm.webp": [
-    480,
-    360
-  ],
-  "images/derivatives/card/articles/fly-to-the-moon-2026-info-1796922292433--19e626cd-xs.webp": [
-    240,
-    180
-  ],
   "images/derivatives/card/articles/fly-to-the-moon-2026-info-1796922320026--f9fdd062-lg.webp": [
     960,
     640
@@ -4882,18 +4930,6 @@
   "images/derivatives/card/articles/fly-to-the-moon-2026-info-body02-df1df1ff--16b9bdb5-body-xl.webp": [
     1440,
     960
-  ],
-  "images/derivatives/card/articles/fly-to-the-moon-2026-info-body03-1b813307--94de9257-body-lg.webp": [
-    1200,
-    900
-  ],
-  "images/derivatives/card/articles/fly-to-the-moon-2026-info-body03-1b813307--94de9257-body-md.webp": [
-    800,
-    600
-  ],
-  "images/derivatives/card/articles/fly-to-the-moon-2026-info-body03-1b813307--94de9257-body-xl.webp": [
-    1440,
-    1080
   ],
   "images/derivatives/card/articles/fly-to-the-moon-2026-info-body04-ee88524c--4b721e01-body-lg.webp": [
     1200,
@@ -9355,6 +9391,238 @@
     1440,
     1801
   ],
+  "images/derivatives/card/articles/satelles-records-2026-interview--48b1fd9f-fourThree-center.webp": [
+    1200,
+    900
+  ],
+  "images/derivatives/card/articles/satelles-records-2026-interview--48b1fd9f-lg.webp": [
+    960,
+    540
+  ],
+  "images/derivatives/card/articles/satelles-records-2026-interview--48b1fd9f-md.webp": [
+    720,
+    405
+  ],
+  "images/derivatives/card/articles/satelles-records-2026-interview--48b1fd9f-sm.webp": [
+    480,
+    270
+  ],
+  "images/derivatives/card/articles/satelles-records-2026-interview--48b1fd9f-square-center.webp": [
+    1200,
+    1200
+  ],
+  "images/derivatives/card/articles/satelles-records-2026-interview--48b1fd9f-wide-center.webp": [
+    1200,
+    675
+  ],
+  "images/derivatives/card/articles/satelles-records-2026-interview--48b1fd9f-xl.webp": [
+    1440,
+    810
+  ],
+  "images/derivatives/card/articles/satelles-records-2026-interview--48b1fd9f-xs.webp": [
+    240,
+    135
+  ],
+  "images/derivatives/card/articles/satelles-records-2026-interview--48b1fd9f-xxl.webp": [
+    1920,
+    1080
+  ],
+  "images/derivatives/card/articles/satelles-records-2026-interview-1797951364745--dea32bc1-lg.webp": [
+    960,
+    720
+  ],
+  "images/derivatives/card/articles/satelles-records-2026-interview-1797951364745--dea32bc1-md.webp": [
+    720,
+    540
+  ],
+  "images/derivatives/card/articles/satelles-records-2026-interview-1797951364745--dea32bc1-sm.webp": [
+    480,
+    360
+  ],
+  "images/derivatives/card/articles/satelles-records-2026-interview-1797951364745--dea32bc1-xs.webp": [
+    240,
+    180
+  ],
+  "images/derivatives/card/articles/satelles-records-2026-interview-1797952388732--925dd266-lg.webp": [
+    768,
+    960
+  ],
+  "images/derivatives/card/articles/satelles-records-2026-interview-1797952388732--925dd266-md.webp": [
+    576,
+    720
+  ],
+  "images/derivatives/card/articles/satelles-records-2026-interview-1797952388732--925dd266-sm.webp": [
+    384,
+    480
+  ],
+  "images/derivatives/card/articles/satelles-records-2026-interview-1797952388732--925dd266-xs.webp": [
+    192,
+    240
+  ],
+  "images/derivatives/card/articles/satelles-records-2026-interview-1797952521821--de39fb61-lg.webp": [
+    960,
+    540
+  ],
+  "images/derivatives/card/articles/satelles-records-2026-interview-1797952521821--de39fb61-md.webp": [
+    720,
+    405
+  ],
+  "images/derivatives/card/articles/satelles-records-2026-interview-1797952521821--de39fb61-sm.webp": [
+    480,
+    270
+  ],
+  "images/derivatives/card/articles/satelles-records-2026-interview-1797952521821--de39fb61-xs.webp": [
+    240,
+    135
+  ],
+  "images/derivatives/card/articles/satelles-records-2026-interview-1797952662747--2a796dd4-lg.webp": [
+    960,
+    540
+  ],
+  "images/derivatives/card/articles/satelles-records-2026-interview-1797952662747--2a796dd4-md.webp": [
+    720,
+    405
+  ],
+  "images/derivatives/card/articles/satelles-records-2026-interview-1797952662747--2a796dd4-sm.webp": [
+    480,
+    270
+  ],
+  "images/derivatives/card/articles/satelles-records-2026-interview-1797952662747--2a796dd4-xs.webp": [
+    240,
+    135
+  ],
+  "images/derivatives/card/articles/satelles-records-2026-interview-1797952697181--b6640f8a-lg.webp": [
+    768,
+    960
+  ],
+  "images/derivatives/card/articles/satelles-records-2026-interview-1797952697181--b6640f8a-md.webp": [
+    576,
+    720
+  ],
+  "images/derivatives/card/articles/satelles-records-2026-interview-1797952697181--b6640f8a-sm.webp": [
+    384,
+    480
+  ],
+  "images/derivatives/card/articles/satelles-records-2026-interview-1797952697181--b6640f8a-xs.webp": [
+    192,
+    240
+  ],
+  "images/derivatives/card/articles/satelles-records-2026-interview-1797952738163--b7da68f2-lg.webp": [
+    768,
+    960
+  ],
+  "images/derivatives/card/articles/satelles-records-2026-interview-1797952738163--b7da68f2-md.webp": [
+    576,
+    720
+  ],
+  "images/derivatives/card/articles/satelles-records-2026-interview-1797952738163--b7da68f2-sm.webp": [
+    384,
+    480
+  ],
+  "images/derivatives/card/articles/satelles-records-2026-interview-1797952738163--b7da68f2-xs.webp": [
+    192,
+    240
+  ],
+  "images/derivatives/card/articles/satelles-records-2026-interview-1797952788517--ce59e42c-lg.webp": [
+    768,
+    960
+  ],
+  "images/derivatives/card/articles/satelles-records-2026-interview-1797952788517--ce59e42c-md.webp": [
+    576,
+    720
+  ],
+  "images/derivatives/card/articles/satelles-records-2026-interview-1797952788517--ce59e42c-sm.webp": [
+    384,
+    480
+  ],
+  "images/derivatives/card/articles/satelles-records-2026-interview-1797952788517--ce59e42c-xs.webp": [
+    192,
+    240
+  ],
+  "images/derivatives/card/articles/satelles-records-2026-interview-body01-3e8c96eb--1f60d316-body-lg.webp": [
+    1200,
+    900
+  ],
+  "images/derivatives/card/articles/satelles-records-2026-interview-body01-3e8c96eb--1f60d316-body-md.webp": [
+    800,
+    600
+  ],
+  "images/derivatives/card/articles/satelles-records-2026-interview-body01-3e8c96eb--1f60d316-body-xl.webp": [
+    1440,
+    1080
+  ],
+  "images/derivatives/card/articles/satelles-records-2026-interview-body02-ac544444--ffae3800-body-lg.webp": [
+    1200,
+    1500
+  ],
+  "images/derivatives/card/articles/satelles-records-2026-interview-body02-ac544444--ffae3800-body-md.webp": [
+    800,
+    1000
+  ],
+  "images/derivatives/card/articles/satelles-records-2026-interview-body02-ac544444--ffae3800-body-xl.webp": [
+    1440,
+    1800
+  ],
+  "images/derivatives/card/articles/satelles-records-2026-interview-body03-d19e1cc6--424a048b-body-lg.webp": [
+    1200,
+    675
+  ],
+  "images/derivatives/card/articles/satelles-records-2026-interview-body03-d19e1cc6--424a048b-body-md.webp": [
+    800,
+    450
+  ],
+  "images/derivatives/card/articles/satelles-records-2026-interview-body03-d19e1cc6--424a048b-body-xl.webp": [
+    1440,
+    810
+  ],
+  "images/derivatives/card/articles/satelles-records-2026-interview-body04-f7bed435--6f09a9ce-body-lg.webp": [
+    1200,
+    675
+  ],
+  "images/derivatives/card/articles/satelles-records-2026-interview-body04-f7bed435--6f09a9ce-body-md.webp": [
+    800,
+    450
+  ],
+  "images/derivatives/card/articles/satelles-records-2026-interview-body04-f7bed435--6f09a9ce-body-xl.webp": [
+    1440,
+    810
+  ],
+  "images/derivatives/card/articles/satelles-records-2026-interview-body05-5ad46732--c1131026-body-lg.webp": [
+    1200,
+    1500
+  ],
+  "images/derivatives/card/articles/satelles-records-2026-interview-body05-5ad46732--c1131026-body-md.webp": [
+    800,
+    1000
+  ],
+  "images/derivatives/card/articles/satelles-records-2026-interview-body05-5ad46732--c1131026-body-xl.webp": [
+    1440,
+    1800
+  ],
+  "images/derivatives/card/articles/satelles-records-2026-interview-body06-09c46e1e--76c5b3c8-body-lg.webp": [
+    1200,
+    1500
+  ],
+  "images/derivatives/card/articles/satelles-records-2026-interview-body06-09c46e1e--76c5b3c8-body-md.webp": [
+    800,
+    1000
+  ],
+  "images/derivatives/card/articles/satelles-records-2026-interview-body06-09c46e1e--76c5b3c8-body-xl.webp": [
+    1440,
+    1800
+  ],
+  "images/derivatives/card/articles/satelles-records-2026-interview-body07-f4a421df--be143373-body-lg.webp": [
+    1200,
+    1500
+  ],
+  "images/derivatives/card/articles/satelles-records-2026-interview-body07-f4a421df--be143373-body-md.webp": [
+    800,
+    1000
+  ],
+  "images/derivatives/card/articles/satelles-records-2026-interview-body07-f4a421df--be143373-body-xl.webp": [
+    1440,
+    1800
+  ],
   "images/derivatives/card/articles/sawagi-festival-2026-info--96f703c5-fourThree-center.webp": [
     1200,
     900
@@ -13339,6 +13607,22 @@
     240,
     135
   ],
+  "images/derivatives/card/artists/satoshi-tomiie--1688b2f6-lg.webp": [
+    958,
+    960
+  ],
+  "images/derivatives/card/artists/satoshi-tomiie--1688b2f6-md.webp": [
+    719,
+    720
+  ],
+  "images/derivatives/card/artists/satoshi-tomiie--1688b2f6-sm.webp": [
+    479,
+    480
+  ],
+  "images/derivatives/card/artists/satoshi-tomiie--1688b2f6-xs.webp": [
+    240,
+    240
+  ],
   "images/derivatives/card/artists/sherelle--b538e117-lg.webp": [
     960,
     540
@@ -13547,6 +13831,22 @@
     240,
     240
   ],
+  "images/derivatives/card/artists/takaaki-itoh--02173efe-lg.webp": [
+    399,
+    501
+  ],
+  "images/derivatives/card/artists/takaaki-itoh--02173efe-md.webp": [
+    399,
+    501
+  ],
+  "images/derivatives/card/artists/takaaki-itoh--02173efe-sm.webp": [
+    382,
+    480
+  ],
+  "images/derivatives/card/artists/takaaki-itoh--02173efe-xs.webp": [
+    191,
+    240
+  ],
   "images/derivatives/card/artists/the-master-musicians-of-joujouka--0a97c308-lg.webp": [
     447,
     447
@@ -13577,6 +13877,22 @@
   ],
   "images/derivatives/card/artists/timothy-really-lab--22fd52b9-xs.webp": [
     160,
+    240
+  ],
+  "images/derivatives/card/artists/tomoki-tamura--c6d50544-lg.webp": [
+    554,
+    554
+  ],
+  "images/derivatives/card/artists/tomoki-tamura--c6d50544-md.webp": [
+    554,
+    554
+  ],
+  "images/derivatives/card/artists/tomoki-tamura--c6d50544-sm.webp": [
+    480,
+    480
+  ],
+  "images/derivatives/card/artists/tomoki-tamura--c6d50544-xs.webp": [
+    240,
     240
   ],
   "images/derivatives/card/artists/tonbo--04ab2e95-lg.webp": [
@@ -14494,6 +14810,26 @@
   "images/derivatives/card/festivals/each-story-flyer--36b61da6-xs.webp": [
     193,
     240
+  ],
+  "images/derivatives/card/festivals/eden--b236d8bb-lg.webp": [
+    960,
+    640
+  ],
+  "images/derivatives/card/festivals/eden--b236d8bb-md.webp": [
+    720,
+    480
+  ],
+  "images/derivatives/card/festivals/eden--b236d8bb-sm.webp": [
+    480,
+    320
+  ],
+  "images/derivatives/card/festivals/eden--b236d8bb-xl.webp": [
+    1440,
+    960
+  ],
+  "images/derivatives/card/festivals/eden--b236d8bb-xs.webp": [
+    240,
+    160
   ],
   "images/derivatives/card/festivals/ensou--c26d58c5-lg.webp": [
     960,
@@ -19187,6 +19523,10 @@
     1920,
     1277
   ],
+  "images/festivals/eden.webp": [
+    1920,
+    1280
+  ],
   "images/festivals/ensou-flyer.webp": [
     1920,
     1358
@@ -19775,9 +20115,33 @@
     600,
     400
   ],
+  "images/newsletter/2027-01/fly-to-the-moon-2026-info.webp": [
+    600,
+    400
+  ],
+  "images/newsletter/2027-01/nippachi-2026-info.webp": [
+    600,
+    400
+  ],
+  "images/newsletter/2027-01/rdc-2027-lineup.webp": [
+    600,
+    400
+  ],
+  "images/newsletter/2027-01/rural-2027-lineup.webp": [
+    600,
+    400
+  ],
   "images/og-default.png": [
     1200,
     630
+  ],
+  "images/tour/tour-block-mobile.webp": [
+    800,
+    1000
+  ],
+  "images/tour/tour-block.webp": [
+    1600,
+    750
   ],
   "images/venues/88block-2.webp": [
     750,
@@ -20331,6 +20695,10 @@
     1080,
     1350
   ],
+  "https://lh3.googleusercontent.com/d/13D92bR3hzCzS56zAOraGBr2chs7F2v4k=w2000": [
+    1920,
+    1080
+  ],
   "https://lh3.googleusercontent.com/d/13dRTor9t8l6Z1CuMclLrOLbxJBwlGVk1=w2000": [
     1280,
     1280
@@ -20386,6 +20754,10 @@
   "https://lh3.googleusercontent.com/d/16GxAAmxcwt6QgFV9kse0bRcGPeMNkDRN=w2000": [
     1045,
     1567
+  ],
+  "https://lh3.googleusercontent.com/d/16UaYovK5cFMsxjJ0RezFvQbJSAY6GMwb=w2000": [
+    1920,
+    2400
   ],
   "https://lh3.googleusercontent.com/d/16dKsaqORZ5KmW2pNXtM71ET4akP8cALL=w2000": [
     700,
@@ -20586,6 +20958,10 @@
   "https://lh3.googleusercontent.com/d/1JHxFQs-Dz59fp_Mp3PSaZ8aTwA3LJAhz=w2000": [
     1920,
     1280
+  ],
+  "https://lh3.googleusercontent.com/d/1JRHwJBc6iMWRMs8WPgmNPn0E9k4Rzj3y=w2000": [
+    1920,
+    2400
   ],
   "https://lh3.googleusercontent.com/d/1JoQLmFJGF8PWj82bJI7qvGOe6iCM-3CT=w2000": [
     1365,
@@ -21035,6 +21411,10 @@
     1920,
     2368
   ],
+  "https://lh3.googleusercontent.com/d/1i0XpSqLI1R3CgXfKc_3JIMomzXN1KFZe=w2000": [
+    1920,
+    1080
+  ],
   "https://lh3.googleusercontent.com/d/1i58-mVglmU0X3nUg1MHMYmTL79Ej1Wm_=w2000": [
     1477,
     1108
@@ -21126,6 +21506,10 @@
   "https://lh3.googleusercontent.com/d/1mMutbd2CITy-sINmpcBwXRLZA_TgbdAZ=w2000": [
     1920,
     1280
+  ],
+  "https://lh3.googleusercontent.com/d/1mceXDlZ4-bostpwuIh27p60X4eyWV55J=w2000": [
+    1920,
+    2400
   ],
   "https://lh3.googleusercontent.com/d/1mfJkAJcn75eIhXjViQ1uQuYW0aUxb2f2=w2000": [
     1920,
@@ -21231,6 +21615,10 @@
     1920,
     1280
   ],
+  "https://lh3.googleusercontent.com/d/1tX8ATkI8dBIHy_CXlRspw1kmREsQo1Um=w2000": [
+    1920,
+    2400
+  ],
   "https://lh3.googleusercontent.com/d/1tlSGPJs5LzyqZ5l8UpE0Krka2huduEwh=w2000": [
     1200,
     1200
@@ -21254,6 +21642,10 @@
   "https://lh3.googleusercontent.com/d/1vQN-yvcWDFsod4kU_NfdudNEQFpQgR4A=w2000": [
     750,
     1126
+  ],
+  "https://lh3.googleusercontent.com/d/1vqKYi9mTIReFBgAvoOVxsDeiXGSJ6R6b=w2000": [
+    1920,
+    1440
   ],
   "https://lh3.googleusercontent.com/d/1vxvNZJ4ixD5AEddVuSItNbbLPeCDPYbn=w2000": [
     1920,
@@ -21298,10 +21690,6 @@
   "https://lh3.googleusercontent.com/d/1yazzMuasBfPqO0SRUZCtVd8KOXa-IrRu=w2000": [
     1920,
     1280
-  ],
-  "https://lh3.googleusercontent.com/d/1yllqdUZ7ZyD7g5eLSh7wMKutPrgEAwXM=w2000": [
-    1920,
-    1440
   ],
   "https://lh3.googleusercontent.com/d/1yuENpyZiOlIvWcNfpY9fW1PheUoUZVcm=w2000": [
     1920,

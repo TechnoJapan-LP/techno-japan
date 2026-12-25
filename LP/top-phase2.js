@@ -47,11 +47,9 @@
   var TAX = window.TJ_TAXONOMY || { categories: [], periods: [], regions: [] };
   var CATEGORIES = TAX.categories;
   function categoryOf(a) { var value = String(a && a.category || '').toUpperCase(); return CATEGORIES.filter(function (c) { return c.value === value; })[0] || null; }
-  function categoryLabel(a, long) {
+  function categoryLabel(a) {
     var c = categoryOf(a);
-    if (!c) return esc(a && a.category || 'STORY');
-    if (isEn) return esc(c.enLabel);
-    return esc(c.ja) + (long ? ' <span class="top2-en">' + esc(c.sub) + '</span>' : '');
+    return esc(c ? c.enLabel : (a && a.category || 'STORY'));
   }
   function title(a) { var p = tjMagSplitTitle(loc(a.title, '', a.title_en)); return {main: p.main, sub: p.sub}; }
   function dateText(d) { return tjMagDot(d); }
@@ -70,9 +68,7 @@
   /* 1. 件数の1行（数はデータから数える。手で書かない）。 */
   var counts = document.getElementById('top2-counts');
   if (counts) {
-    counts.innerHTML = isEn
-      ? '<span>Listed</span> <a href="' + prefix + '/festivals.html">' + plural(allFestivals.length, 'festival', 'festivals') + '</a> · <a href="' + prefix + '/artists.html">' + plural(artists.length, 'artist', 'artists') + '</a> · <a href="' + prefix + '/venues.html">' + plural(venues.length, 'venue', 'venues') + '</a>'
-      : '<span>掲載中</span> <a href="/festivals.html">フェス ' + allFestivals.length + '</a>・<a href="/artists.html">アーティスト ' + artists.length + '</a>・<a href="/venues.html">会場 ' + venues.length + '</a>';
+    counts.innerHTML = '<span>Listed</span> <a href="' + prefix + '/festivals.html">' + plural(allFestivals.length, 'festival', 'festivals') + '</a> · <a href="' + prefix + '/artists.html">' + plural(artists.length, 'artist', 'artists') + '</a> · <a href="' + prefix + '/venues.html">' + plural(venues.length, 'venue', 'venues') + '</a>';
   }
 
   /* 2. 主役1本＋新着4本。新着は NEWS も含む。
@@ -102,7 +98,7 @@
     if (lt.sub && /^[【\[［(（][^】\]］)）]*[】\]］)）]$/.test(String(lt.main || '').trim())) lt = {main: String(lt.main).trim() + lt.sub, sub: ''};
     leadBox.innerHTML = '<a class="top2-feature-item top2-feature-main" href="' + detailHref('articles', lead.id) + '">'
       + '<div class="top2-feature-photo">' + img(lead.image, '(max-width: 860px) calc(100vw - 32px), 60vw', true, true, lead.imagePosition, 1600, 900) + '</div>'
-      + '<p class="top2-feature-meta"><span class="top2-label">' + categoryLabel(lead, true) + '</span><time datetime="' + esc(lead.date || '') + '">' + esc(dateText(lead.date)) + '</time></p>'
+      + '<p class="top2-feature-meta"><span class="top2-label">' + categoryLabel(lead) + '</span><time datetime="' + esc(lead.date || '') + '">' + esc(dateText(lead.date)) + '</time></p>'
       + '<h2 class="top2-feature-title">' + esc(lt.main) + '</h2>'
       + (lt.sub ? '<p class="top2-feature-sub">' + esc(lt.sub) + '</p>' : '')
       + '</a>';
@@ -113,14 +109,14 @@
       var t = title(a);
       return '<li><a class="top2-feature-item top2-feature-row" href="' + detailHref('articles', a.id) + '">'
         + '<div class="top2-feature-thumb">' + img(a.image, '104px', false, false, a.imagePosition, 400, 300) + '</div>'
-        + '<div class="top2-feature-row-text"><p class="top2-feature-meta"><span class="top2-label">' + categoryLabel(a, false) + '</span><time datetime="' + esc(a.date || '') + '">' + esc(dateText(a.date)) + '</time></p>'
+        + '<div class="top2-feature-row-text"><p class="top2-feature-meta"><span class="top2-label">' + categoryLabel(a) + '</span><time datetime="' + esc(a.date || '') + '">' + esc(dateText(a.date)) + '</time></p>'
         + '<h3>' + esc(t.main) + '</h3>' + (t.sub ? '<p class="top2-feature-row-sub">' + esc(t.sub) + '</p>' : '') + '</div></a></li>';
     }).join('');
   }
 
-  /* 3. これからのフェス・レイヴ。時期は日本時間で数え、0件のボタンは出さない。 */
-  var PERIODS = [{key: 'all', ja: 'すべて', en: 'All', jaCount: 'これから', enCount: 'upcoming'}].concat(TAX.periods.map(function (p) {
-    return {key: p.value, ja: p.ja, en: p.en, jaCount: p.ja, enCount: p.en.toLowerCase()};
+  /* 3. Upcoming Festival & Rave。時期は日本時間で数え、0件のボタンは出さない。 */
+  var PERIODS = [{key: 'all', en: 'All', count: 'upcoming'}].concat(TAX.periods.map(function (p) {
+    return {key: p.value, en: p.en, count: p.en.toLowerCase()};
   }));
   function inPeriod(f, key) {
     if (key === 'all') return true;
@@ -129,8 +125,8 @@
   }
   function festivalKind(f) {
     var type = String(f.type || 'festival').toLowerCase();
-    if (type === 'rave') return isEn ? 'Rave' : 'レイヴ';
-    if (type === 'festival') return isEn ? 'Festival' : 'フェス';
+    if (type === 'rave') return 'Rave';
+    if (type === 'festival') return 'Festival';
     return type;
   }
   function place(f) { return typeof window.tjMagFestivalPlace === 'function' ? window.tjMagFestivalPlace(f) : [f.location_ja || f.location, f.city].filter(Boolean).join(' · '); }
@@ -160,15 +156,13 @@
       ? selected.slice(0, MAX_FESTIVALS).map(festivalCard).join('')
       : '<p class="top2-empty">' + (isEn ? 'No upcoming events.' : '開催予定のイベントはありません。') + '</p>';
     var period = PERIODS.filter(function (p) { return p.key === key; })[0];
-    root.querySelector('.top2-upcoming-count').textContent = isEn
-      ? plural(selected.length, 'event', 'events') + ' · ' + period.enCount
-      : selected.length + '件 · ' + period.jaCount;
+    root.querySelector('.top2-upcoming-count').textContent = plural(selected.length, 'event', 'events') + ' · ' + period.count;
     observe();
   }
   var available = PERIODS.filter(function (p) { return p.key === 'all' || futureFestivals.some(function (f) { return inPeriod(f, p.key); }); });
   if (available.length > 1) {
     chips.innerHTML = available.map(function (p, i) {
-      return '<button type="button" class="chip' + (i === 0 ? ' is-on' : '') + '" data-filter="' + p.key + '" aria-pressed="' + (i === 0) + '">' + esc(isEn ? p.en : p.ja) + '</button>';
+      return '<button type="button" class="chip' + (i === 0 ? ' is-on' : '') + '" data-filter="' + p.key + '" aria-pressed="' + (i === 0) + '">' + esc(p.en) + '</button>';
     }).join('');
     chips.querySelectorAll('.chip').forEach(function (b) {
       b.addEventListener('click', function () {
@@ -183,14 +177,14 @@
   }
   renderFestivals('all');
 
-  /* 4. 読み物: 5種類の入口と、主役・新着に出していない記事のカード。 */
+  /* 4. Stories: 5種類の入口と、主役・新着に出していない記事のカード。 */
   var cats = document.getElementById('top2-cats');
   if (cats) {
     cats.innerHTML = CATEGORIES.map(function (c) {
       var n = articles.filter(function (a) { return String(a.category || '').toUpperCase() === c.value; }).length;
       if (!n) return '';
       return '<li><a class="top2-cat" href="' + prefix + '/news.html?category=' + encodeURIComponent(c.value) + '">'
-        + '<span class="top2-cat-name">' + (isEn ? esc(c.en) : esc(c.ja) + ' <span class="top2-en">' + esc(c.sub) + '</span>') + '</span>'
+        + '<span class="top2-cat-name">' + esc(c.en) + '</span>'
         + '<span class="top2-cat-count">' + n + '</span>'
         + '<span class="top2-cat-desc">' + esc(isEn ? c.enDesc : c.jaDesc) + '</span></a></li>';
     }).join('');
@@ -200,21 +194,21 @@
     var t = title(a);
     return '<a class="top2-card top2-fx top2-story-card" href="' + detailHref('articles', a.id) + '"><div class="top2-image">'
       + img(a.image, '(max-width: 860px) 50vw, 33vw', false, false, a.imagePosition) + '</div><p class="top2-card-meta"><span class="top2-label">'
-      + categoryLabel(a, false) + '</span><time datetime="' + esc(a.date || '') + '">' + esc(dateText(a.date)) + '</time></p><h3>' + esc(t.main) + '</h3>'
+      + categoryLabel(a) + '</span><time datetime="' + esc(a.date || '') + '">' + esc(dateText(a.date)) + '</time></p><h3>' + esc(t.main) + '</h3>'
       + (t.sub ? '<p class="top2-card-sub">' + esc(t.sub) + '</p>' : '') + '</a>';
   }).join('');
 
-  /* 5. ツアーの枠（日本で遊ぶ）。街の会場の数は VENUES から数える。
+  /* 5. ツアーの枠（Visiting Japan）。街の会場の数は VENUES から数える。
      東京は東京都だけ（運営の決定）。地域の対応表は TJ_TAXONOMY（会場一覧の ?region= と同じ数え方）。 */
   var cityList = document.getElementById('top2-tour-cities');
   if (cityList) {
     var venueRegion = window.tjVenueRegion || function () { return ''; };
     var cityRows = [
-      {region: 'tokyo', ja: '東京の会場', en: 'Venues in Tokyo', n: venues.filter(function (v) { return venueRegion(v) === 'tokyo'; }).length},
-      {region: 'kansai', ja: '大阪・関西の会場', en: 'Venues in Osaka & Kansai', n: venues.filter(function (v) { return venueRegion(v) === 'kansai'; }).length}
+      {region: 'tokyo', en: 'Venues in Tokyo', n: venues.filter(function (v) { return venueRegion(v) === 'tokyo'; }).length},
+      {region: 'kansai', en: 'Venues in Osaka & Kansai', n: venues.filter(function (v) { return venueRegion(v) === 'kansai'; }).length}
     ];
     cityList.innerHTML = cityRows.filter(function (c) { return c.n > 0; }).map(function (c) {
-      return '<li><a href="' + prefix + '/venues.html?region=' + c.region + '"><span>' + esc(isEn ? c.en : c.ja) + '</span><span class="top2-tour-city-count">' + c.n + '</span></a></li>';
+      return '<li><a href="' + prefix + '/venues.html?region=' + c.region + '"><span>' + esc(c.en) + '</span><span class="top2-tour-city-count">' + c.n + '</span></a></li>';
     }).join('');
   }
 
@@ -228,9 +222,9 @@
     if (nextTour) {
       var tp = nextTour.split('-').map(Number);
       var tw = new Date(Date.UTC(tp[0], tp[1] - 1, tp[2])).getUTCDay();
-      tourNext.textContent = isEn
-        ? 'Next date: ' + ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][tw] + ' ' + tp[2] + ' ' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][tp[1] - 1] + ' ' + tp[0]
-        : '次の日程: ' + tp[0] + '年' + tp[1] + '月' + tp[2] + '日（' + ['日', '月', '火', '水', '木', '金', '土'][tw] + '）';
+      tourNext.textContent = 'Next date: ' + (isEn
+        ? ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][tw] + ' ' + tp[2] + ' ' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][tp[1] - 1] + ' ' + tp[0]
+        : tp[0] + '年' + tp[1] + '月' + tp[2] + '日（' + ['日', '月', '火', '水', '木', '金', '土'][tw] + '）');
       tourNext.hidden = false;
     }
   }

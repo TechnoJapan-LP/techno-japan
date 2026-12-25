@@ -147,10 +147,9 @@ def strip_scripts(html):
 
 def heading_chunk(html, label):
     """<h2>…label… から次の <h2 までを返す。見出しが無ければ空。
-    2026-12 読みやすさ改修で仕様変更。前は <h2> の直後の文字だけを見ていた。日本語ページの区画の見出しは
-    <h2><span class="sec-ja">出演</span> <span class="sec-en">LINEUP</span></h2> の形になったので、
-    頭の <span class="sec-ja"> を1つ読み飛ばす。数える物と基準の数は変えていない。"""
-    m = re.search(r'<h2[^>]*>\s*(?:<span class="sec-ja">)?' + re.escape(label), html)
+    仕様変更: 編集部の決定（2026-12-23）で日本語ページの区画の見出しも英語だけになり、日本語の span を読み飛ばす
+    形をやめた。数える物と基準の数は変えていない。"""
+    m = re.search(r'<h2[^>]*>\s*' + re.escape(label), html)
     if not m:
         return ""
     nxt = re.search(r'<h2\b', html[m.end():])
@@ -203,7 +202,7 @@ def festival_features(spa, static):
                         count_class(st_ed, "lineup-item")),
         # FAQ は静的が <dl><dt>、SPA は未実装。
         "faq_qa": (count_class(spa, "faq-item"),
-                   len(re.findall(r'<(?:dt|summary)\b', heading_chunk(static, "よくある質問")))),
+                   len(re.findall(r'<(?:dt|summary)\b', heading_chunk(static, "FAQ") or heading_chunk(static, "FREQUENTLY ASKED QUESTIONS") or heading_chunk(static, "よくある質問")))),
         # V2 pages use the editorial DESC in the hero and retain the generated
         # summary only as a fallback when DESC is empty. Both fulfil the same
         # visible lead-text role that this metric protects.

@@ -53,7 +53,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/common.css?v=66">
+<link rel="stylesheet" href="/common.css?v=70">
 
 <!-- Google Analytics 4 -->
 <script>
@@ -198,7 +198,7 @@ nav .nav-links { align-items: center; }
 }
 </script>
 </head>
-<body>
+<body><div class="tj-bg" aria-hidden="true"><div class="tj-scan"></div></div>
 <a href="#main-content" class="skip-to-content">Skip to content</a>
 
 <div class="cursor-dot"></div>
@@ -219,7 +219,7 @@ nav .nav-links { align-items: center; }
   <button class="nav-hamburger" aria-label="Open menu"><span></span><span></span><span></span></button>
 </nav>
 <header class="page-header">
-  <h1 class="page-title">FAVORITES</h1>
+  <h1 class="page-title" id="main-content" tabindex="-1">FAVORITES</h1>
   <div class="page-subtitle" id="page-subtitle">YOUR SAVED FESTIVALS · ARTISTS · VENUES</div>
 </header>
 <div class="nav-overlay" role="dialog" aria-modal="true" aria-label="Menu">
@@ -267,8 +267,8 @@ nav .nav-links { align-items: center; }
 
 <script src="/common.js?v=25" defer></script>
 <script src="/data-hub.js?v=11"></script>
-<script src="/favorites.js?v=6"></script>
-<script src="/search.js?v=13" defer></script>
+<script src="/favorites.js?v=7"></script>
+<script src="/search.js?v=15" defer></script>
 <script>
 const gradients = [
   'linear-gradient(135deg, #1a0533 0%, #4a1942 40%, #c2185b 100%)',

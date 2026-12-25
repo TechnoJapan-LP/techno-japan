@@ -3,7 +3,8 @@
    2026-12 読みやすさ改修で仕様変更。前はボタン「All / This week（今日から7日）/ Festival / Rave」と
    件数の表示「N events · this week」を見ていた。運営が決めた分け方のとおり、ボタンは
    「すべて／今週末／今月／来月」（範囲は日本時間）になり、件数0のボタンは出さず、全部0の時は
-   「次の開催は M月D日、名前」の1行を出す。日付を固定して試す作り（fixedDate・emptyDate）は残した。 */
+   「次の開催は M月D日、名前」の1行を出す。日付を固定して試す作り（fixedDate・emptyDate）は残した。
+   仕様変更: ボタンと件数の言葉は日英とも英語（編集部の決定（2026-12-23））。「次の開催は…」の1行は文なので日本語のまま。 */
 import http from 'node:http';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -74,7 +75,7 @@ if (!emptyDate) throw new Error('今週末・今月・来月が全部0件で、�
 const fixedIso = `${fixedDate}T03:00:00.000Z`;
 // 日本時間の確かめ: UTC では前日の 16:00（日本時間では fixedDate の 01:00、ロサンゼルスでは前日の 08:00）
 const jstEdgeIso = `${addDays(fixedDate, -1)}T16:00:00.000Z`;
-const LABELS = { all: ['すべて', 'All', 'これから', 'upcoming'], weekend: ['今週末', 'This weekend', '今週末', 'this weekend'], month: ['今月', 'This month', '今月', 'this month'], 'next-month': ['来月', 'Next month', '来月', 'next month'] };
+const LABELS = { all: ['All', 'upcoming'], weekend: ['This weekend', 'this weekend'], month: ['This month', 'this month'], 'next-month': ['Next month', 'next month'] };
 const MONTHS_EN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const MAX = 18;
 
@@ -182,7 +183,7 @@ async function chipState() {
     return { hidden: chips.hidden, keys: [...chips.querySelectorAll('.chip')].map((b) => b.dataset.filter), labels: [...chips.querySelectorAll('.chip')].map((b) => b.textContent.trim()), next: next.hidden ? '' : next.textContent.trim() };
   })()`);
 }
-const countText = (lang, n, key) => lang === 'en' ? `${n} ${n === 1 ? 'event' : 'events'} · ${LABELS[key][3]}` : `${n}件 · ${LABELS[key][2]}`;
+const countText = (lang, n, key) => `${n} ${n === 1 ? 'event' : 'events'} · ${LABELS[key][1]}`;
 
 try {
   const port = await freePort();
@@ -211,7 +212,7 @@ try {
         const label = `${iso} ${pathname} ${width}px`;
         const chips = await chipState();
         if (JSON.stringify(chips.keys) !== JSON.stringify(shownKeys)) failures.push(`${label}: ボタン ${JSON.stringify(chips.keys)} / 期待 ${JSON.stringify(shownKeys)}（0件のボタンは出さない）`);
-        const expectedLabels = shownKeys.map((key) => LABELS[key][lang === 'en' ? 1 : 0]);
+        const expectedLabels = shownKeys.map((key) => LABELS[key][0]);
         if (JSON.stringify(chips.labels) !== JSON.stringify(expectedLabels)) failures.push(`${label}: ボタンの名前 ${JSON.stringify(chips.labels)}`);
         if (chips.hidden || chips.next) failures.push(`${label}: ボタンがあるのに次の開催の1行が出ている ${JSON.stringify(chips)}`);
         for (const key of [...shownKeys.slice(1), 'all']) {

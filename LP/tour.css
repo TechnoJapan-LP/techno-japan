@@ -1,5 +1,5 @@
 /* TOKYO PARTY TOUR（/tour.html・/en/tour.html）。2026-12 読みやすさ改修 ユニット6。
-   ページは全部明るい地（写真が無いので黒い区画は作らない）。赤 #ff2d2d は日程の小さな点と線だけ。
+   地はほかのページと同じ黒（編集部の決定（2026-12-23）で黒基調に戻した）。赤 #ff2d2d は日程の小さな点と線だけ。
    赤い文字は --accent-ink。本文はパソコン 17px・行間1.95、携帯 16px・行間1.9。英語は1行60〜75字。
    生成は scripts/build-detail-pages.mjs の tourPage()。 */
 .tour-page { max-width: 880px; margin: 0 auto; padding: 88px 40px 72px; color: var(--text); }
@@ -11,7 +11,8 @@
 .tour-kicker { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; font: 400 12px/1.4 var(--font-mono); letter-spacing: .16em; color: var(--meta); }
 .tour-kicker::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); flex: none; }
 .tour-title { margin: 0 0 14px; font: 400 clamp(48px, 7vw, 80px)/.95 var(--font-display); letter-spacing: .01em; text-transform: uppercase; color: var(--text); }
-.tour-title-ja { display: block; margin-top: 10px; font: 700 16px/1.5 var(--font-body); letter-spacing: .04em; text-transform: none; color: var(--meta); }
+/* 日本語ページだけ: 英語の題の下に置く、何のツアーかの一言（見出しではなく文） */
+.tour-page .tour-title-ja { margin: 0 0 14px; font: 700 16px/1.5 var(--font-body); letter-spacing: .04em; color: var(--meta); }
 .tour-lead { max-width: 40em; margin: 0 0 20px; font-size: 18px; line-height: 1.8; }
 html[lang="en"] .tour-lead { max-width: 36em; }
 .tour-facts { display: grid; margin: 0 0 24px; border-top: 1px solid var(--line); }
@@ -27,7 +28,7 @@ html[lang="en"] .tour-lead { max-width: 36em; }
 .tour-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; border: 1px solid var(--text); font: 700 15px/1.2 var(--font-body); letter-spacing: .02em; text-decoration: none; box-sizing: border-box; }
 .tour-btn-primary { background: var(--text); color: var(--bg); }
 .tour-page a.tour-btn-primary, .tour-page button.tour-btn-primary { color: var(--bg); }
-/* 押す時・選んだ時も黒い面のまま（赤は点と線だけ。赤い面にしない）。下線と赤い細い枠線で示す */
+/* 押す時・選んだ時も明るい面のまま（赤は点と線だけ。赤い面にしない）。下線と赤い細い枠線で示す */
 .tour-btn-primary:hover, .tour-btn-primary:focus-visible { background: var(--text); border-color: var(--text); text-decoration: underline; text-underline-offset: 4px; }
 .tour-btn-primary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .tour-btn-ghost { background: transparent; color: var(--text); }
@@ -41,7 +42,6 @@ html[lang="en"] .tour-cta-note { max-width: 36em; }
 /* 区画2〜10 */
 .tour-section { padding-top: 8px; }
 .tour-h2 { margin: 48px 0 18px; padding-top: 18px; border-top: 1px solid var(--line-strong); font: 400 clamp(26px, 3.4vw, 34px)/1.1 var(--font-display); letter-spacing: .02em; color: var(--text); scroll-margin-top: 88px; }
-.tour-h2 .sec-ja { font-size: .8em; }
 .tour-prose, .tour-steps li, .tour-rules li, .tour-faq-item p, .tour-pending, .tour-dates-empty { font-size: 17px; line-height: 1.95; }
 .tour-prose, .tour-steps, .tour-rules, .tour-faq, .tour-pending, .tour-dates-empty { max-width: 40em; }
 html[lang="en"] .tour-prose, html[lang="en"] .tour-steps, html[lang="en"] .tour-rules, html[lang="en"] .tour-faq, html[lang="en"] .tour-pending, html[lang="en"] .tour-dates-empty { max-width: 36em; }
@@ -133,6 +133,10 @@ html[lang="en"] .tour-operator { max-width: 36em; }
   .tour-prose, .tour-steps li, .tour-rules li, .tour-faq-item p, .tour-pending, .tour-dates-empty { font-size: 16px; line-height: 1.9; }
   .tour-incl { grid-template-columns: 1fr; }
   .tour-h2 { margin-top: 40px; }
+  /* 日本語ページだけ: ボタンは英語（Requests open soon）なので、下の文の「受付は準備中です。」まで最初の画面に入れる。
+     上と間の余白だけを詰める（幅 390x844・375x812 で実測。英語ページとパソコンは変えない）。 */
+  html[lang="ja"] .tour-page { padding-top: 40px; }
+  html[lang="ja"] .tour-cta { margin-bottom: 8px; }
 }
 /* 幅 380px 以下（360x800 など）: 申込のボタンまで最初の画面に入るよう、上の余白と事実の表の行の間だけを少し詰める。
    文字の大きさと行間は変えない（2026-12 検収の参考の指摘。幅 360x800 で実測）。 */

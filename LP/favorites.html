@@ -53,7 +53,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/common.css?v=66">
+<link rel="stylesheet" href="/common.css?v=70">
 
 <!-- Google Analytics 4 -->
 <script>
@@ -198,7 +198,7 @@ nav .nav-links { align-items: center; }
 }
 </script>
 </head>
-<body>
+<body><div class="tj-bg" aria-hidden="true"><div class="tj-scan"></div></div>
 <a href="#main-content" class="skip-to-content">Skip to content</a>
 
 <div class="cursor-dot"></div>
@@ -207,37 +207,37 @@ nav .nav-links { align-items: center; }
 <nav>
   <a href="/" class="logo"><img src="/images/logo-wordmark.png?v=1" alt="TECHNO JAPAN" width="158" height="13" decoding="async"></a>
   <div class="nav-links">
-    <a href="/news.html"><span class="nav-ja">ニュース</span><span class="nav-en">NEWS</span></a>
-    <a href="/festivals.html"><span class="nav-ja">フェス・レイヴ</span><span class="nav-en">FESTIVALS</span></a>
-    <a href="/artists.html"><span class="nav-ja">アーティスト</span><span class="nav-en">ARTISTS</span></a>
-    <a href="/venues.html"><span class="nav-ja">会場</span><span class="nav-en">VENUES</span></a>
-    <a href="/tour.html"><span class="nav-ja">ツアー</span><span class="nav-en">TOUR</span></a>
-    <a href="/about.html"><span class="nav-ja">私たちについて</span><span class="nav-en">ABOUT</span></a>
-    <button class="gs-trigger" type="button" aria-label="検索"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.35-4.35M11 19a8 8 0 1 1 0-16 8 8 0 0 1 0 16Z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span class="nav-gs-label"><span class="nav-ja">検索</span><span class="nav-en">SEARCH</span></span></button>
+    <a href="/news.html">NEWS</a>
+    <a href="/festivals.html">FESTIVALS</a>
+    <a href="/artists.html">ARTISTS</a>
+    <a href="/venues.html">VENUES</a>
+    <a href="/tour.html">TOUR</a>
+    <a href="/about.html">ABOUT</a>
+    <button class="gs-trigger" type="button" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.35-4.35M11 19a8 8 0 1 1 0-16 8 8 0 0 1 0 16Z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>SEARCH</span></button>
     <span class="nav-lang"><span class="nav-lang-cur">JA</span><span class="nav-lang-sep">/</span><a href="/en/favorites.html">EN</a></span>
   </div>
   <button class="nav-hamburger" aria-label="メニューを開く"><span></span><span></span><span></span></button>
 </nav>
 <header class="page-header">
-  <h1 class="page-title">FAVORITES</h1>
+  <h1 class="page-title" id="main-content" tabindex="-1">FAVORITES</h1>
   <div class="page-subtitle" id="page-subtitle">YOUR SAVED FESTIVALS · ARTISTS · VENUES</div>
 </header>
 <div class="nav-overlay" role="dialog" aria-modal="true" aria-label="Menu">
   <div class="nav-ov-top"><a href="/" class="nav-ov-logo" aria-label="TECHNO JAPAN"><img src="/images/logo-wordmark.png?v=1" alt="TECHNO JAPAN" width="158" height="13"></a><button class="nav-close" type="button" aria-label="メニューを閉じる"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15"/></svg></button></div>
-  <button class="nav-search-link" type="button"><svg class="nav-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><span>フェス、アーティスト、会場、都市…</span></button>
+  <button class="nav-search-link" type="button"><svg class="nav-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><span>Festival, artist, venue, city…</span></button>
   <nav class="nav-ov-main" aria-label="Main">
-    <a href="/" class="nav-ov-item" style="animation-delay:0.06s"><span class="nav-ov-num">01</span><span class="nav-ov-label nav-ov-label-ja">トップ</span><span class="nav-ov-note">TOP</span></a>
-    <a href="/news.html" class="nav-ov-item" style="animation-delay:0.12s"><span class="nav-ov-num">02</span><span class="nav-ov-label nav-ov-label-ja">ニュース</span><span class="nav-ov-note">NEWS</span></a>
-    <a href="/festivals.html" class="nav-ov-item" style="animation-delay:0.18s"><span class="nav-ov-num">03</span><span class="nav-ov-label nav-ov-label-ja">フェス・レイヴ</span><span class="nav-ov-note">FESTIVALS</span></a>
-    <a href="/artists.html" class="nav-ov-item" style="animation-delay:0.24s"><span class="nav-ov-num">04</span><span class="nav-ov-label nav-ov-label-ja">アーティスト</span><span class="nav-ov-note">ARTISTS</span></a>
-    <a href="/venues.html" class="nav-ov-item" style="animation-delay:0.30s"><span class="nav-ov-num">05</span><span class="nav-ov-label nav-ov-label-ja">会場</span><span class="nav-ov-note">VENUES</span></a>
-    <a href="/tour.html" class="nav-ov-item" style="animation-delay:0.36s"><span class="nav-ov-num">06</span><span class="nav-ov-label nav-ov-label-ja">ツアー</span><span class="nav-ov-note">TOUR</span></a>
-    <a href="/about.html" class="nav-ov-item" style="animation-delay:0.42s"><span class="nav-ov-num">07</span><span class="nav-ov-label nav-ov-label-ja">私たちについて</span><span class="nav-ov-note">ABOUT</span></a>
+    <a href="/" class="nav-ov-item" style="animation-delay:0.06s"><span class="nav-ov-num">01</span><span class="nav-ov-label">Top</span><span class="nav-ov-note"></span></a>
+    <a href="/news.html" class="nav-ov-item" style="animation-delay:0.12s"><span class="nav-ov-num">02</span><span class="nav-ov-label">News</span><span class="nav-ov-note">Stories</span></a>
+    <a href="/festivals.html" class="nav-ov-item" style="animation-delay:0.18s"><span class="nav-ov-num">03</span><span class="nav-ov-label">Festivals</span><span class="nav-ov-note">Index</span></a>
+    <a href="/artists.html" class="nav-ov-item" style="animation-delay:0.24s"><span class="nav-ov-num">04</span><span class="nav-ov-label">Artists</span><span class="nav-ov-note">Database</span></a>
+    <a href="/venues.html" class="nav-ov-item" style="animation-delay:0.30s"><span class="nav-ov-num">05</span><span class="nav-ov-label">Venues</span><span class="nav-ov-note">Clubs & sites</span></a>
+    <a href="/tour.html" class="nav-ov-item" style="animation-delay:0.36s"><span class="nav-ov-num">06</span><span class="nav-ov-label">Tour</span><span class="nav-ov-note"></span></a>
+    <a href="/about.html" class="nav-ov-item" style="animation-delay:0.42s"><span class="nav-ov-num">07</span><span class="nav-ov-label">About</span><span class="nav-ov-note"></span></a>
   </nav>
   <div class="nav-ov-foot">
-    <div class="nav-ov-sub"><a href="/submit.html">掲載申請</a><a href="/writers.html">ライター募集</a><a href="/favorites.html">お気に入り</a></div>
+    <div class="nav-ov-sub"><a href="/submit.html">Apply</a><a href="/writers.html">Writer</a><a href="/favorites.html">Favorites</a></div>
     <div class="nav-ov-row"><div class="nav-lang" role="group" aria-label="Language"><span class="nav-ov-lang-current" aria-current="true">JA</span><a href="/en/favorites.html" class="nav-ov-lang">EN</a></div><div class="nav-ov-social"><a href="https://www.instagram.com/techno.japan_/" target="_blank" rel="noopener">Instagram</a><a href="https://www.threads.net/@techno.japan_" target="_blank" rel="noopener">Threads</a></div></div>
-    <span class="nav-ov-tag">日本のアンダーグラウンドを、キュレーションする。</span>
+    <span class="nav-ov-tag">Japan's Underground, Curated.</span>
   </div>
 </div>
 <main class="fav-main" id="fav-main"></main>
@@ -247,17 +247,17 @@ nav .nav-links { align-items: center; }
     <div class="footer-logo"><img src="/images/logo-wordmark.png?v=1" alt="TECHNO JAPAN" width="158" height="13" loading="lazy" decoding="async"></div>
     <div class="footer-link-group">
       <div class="footer-links">
-        <a href="/news.html">ニュース</a>
-        <a href="/festivals.html">フェス・レイヴ</a>
-        <a href="/artists.html">アーティスト</a>
-        <a href="/venues.html">会場</a>
-        <a href="/tour.html">ツアー</a>
-        <a href="/about.html">私たちについて</a>
-        <a href="/submit.html">掲載申請</a>
-        <a href="/writers.html">ライター募集</a>
-        <a href="/favorites.html">お気に入り</a>
+        <a href="/news.html">NEWS</a>
+        <a href="/festivals.html">FESTIVALS</a>
+        <a href="/artists.html">ARTISTS</a>
+        <a href="/venues.html">VENUES</a>
+        <a href="/tour.html">TOUR</a>
+        <a href="/about.html">ABOUT</a>
+        <a href="/submit.html">APPLY</a>
+        <a href="/writers.html">WRITER</a>
+        <a href="/favorites.html">FAVORITES</a>
       </div>
-      <a class="preferred-source preferred-source-footer" href="https://www.google.com/preferences/favorites?q=techno-japan.media" target="_blank" rel="noopener">Google で TECHNO JAPAN をお気に入りに追加 ↗</a>
+      <a class="preferred-source preferred-source-footer" href="https://www.google.com/preferences/favorites?q=techno-japan.media" target="_blank" rel="noopener">Add TECHNO JAPAN to favorites on Google ↗</a>
     </div>
     <span class="footer-social"><a href="https://www.instagram.com/techno.japan_/" target="_blank" rel="noopener">Instagram</a><a href="https://www.threads.net/@techno.japan_" target="_blank" rel="noopener">Threads</a></span>
   </div>
@@ -267,8 +267,8 @@ nav .nav-links { align-items: center; }
 
 <script src="/common.js?v=25" defer></script>
 <script src="/data-hub.js?v=11"></script>
-<script src="/favorites.js?v=6"></script>
-<script src="/search.js?v=13" defer></script>
+<script src="/favorites.js?v=7"></script>
+<script src="/search.js?v=15" defer></script>
 <script>
 const gradients = [
   'linear-gradient(135deg, #1a0533 0%, #4a1942 40%, #c2185b 100%)',

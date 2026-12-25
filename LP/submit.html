@@ -37,12 +37,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/common.css?v=66">
+<link rel="stylesheet" href="/common.css?v=70">
 <style>
 *,*::before,*::after{box-sizing:border-box}
 body{overflow-x:hidden}
 .apply-page{position:relative;overflow:clip;padding-bottom:40px}
-.apply-page::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:repeating-linear-gradient(90deg,var(--text-a03) 0 1px,transparent 1px 80px),repeating-linear-gradient(0deg,var(--text-a03) 0 1px,transparent 1px 80px)}
+/* 格子の線は全ページ共通の線の背景（common.css の .tj-bg）で出す。このページだけの線は二重になるので外した（2026-12-23）。 */
 .apply-wrap{position:relative;width:100%;max-width:1360px;margin:0 auto;padding:0 40px}
 .disp{font-family:var(--font-display);font-weight:400;line-height:.95;text-transform:uppercase;margin:0}
 .mono{font-family:var(--font-mono);font-size:12px;letter-spacing:.15em;text-transform:uppercase;color:var(--meta)}
@@ -53,7 +53,7 @@ body{overflow-x:hidden}
 .apply-head-actions{display:flex;gap:10px;justify-self:end;flex-wrap:wrap}
 .apply-head-grid{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:48px}
 .btn{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 28px;border:0;background:var(--text);color:var(--bg);font:12px var(--font-mono);letter-spacing:.2em;text-transform:uppercase;cursor:pointer}
-.btn:hover{background:var(--accent);color:var(--text)}
+.btn:hover{background:transparent;color:var(--text);box-shadow:inset 0 0 0 1px var(--accent)}
 .btn2{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 24px;border:1px solid var(--text-a40);background:none;color:var(--text);font:12px var(--font-mono);letter-spacing:.2em;text-transform:uppercase;cursor:pointer}
 .btn2:hover{border-color:var(--accent);color:var(--accent-ink)}
 .apply-section{padding-top:96px}
@@ -132,54 +132,54 @@ body{overflow-x:hidden}
 })();
 </script>
 </head>
-<body>
-<a href="#main-content" class="skip-to-content">本文へ移動</a>
+<body><div class="tj-bg" aria-hidden="true"><div class="tj-scan"></div></div>
+<a href="#main-content" class="skip-to-content">Skip to content</a>
 <div class="cursor-dot"></div><div class="cursor-ring"></div>
 <nav>
   <a href="/" class="logo"><img src="/images/logo-wordmark.png?v=1" alt="TECHNO JAPAN" width="158" height="13" decoding="async"></a>
   <div class="nav-links">
-    <a href="/news.html"><span class="nav-ja">ニュース</span><span class="nav-en">NEWS</span></a>
-    <a href="/festivals.html"><span class="nav-ja">フェス・レイヴ</span><span class="nav-en">FESTIVALS</span></a>
-    <a href="/artists.html"><span class="nav-ja">アーティスト</span><span class="nav-en">ARTISTS</span></a>
-    <a href="/venues.html"><span class="nav-ja">会場</span><span class="nav-en">VENUES</span></a>
-    <a href="/tour.html"><span class="nav-ja">ツアー</span><span class="nav-en">TOUR</span></a>
-    <a href="/about.html"><span class="nav-ja">私たちについて</span><span class="nav-en">ABOUT</span></a>
-    <button class="gs-trigger" type="button" aria-label="検索"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.35-4.35M11 19a8 8 0 1 1 0-16 8 8 0 0 1 0 16Z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span class="nav-gs-label"><span class="nav-ja">検索</span><span class="nav-en">SEARCH</span></span></button>
+    <a href="/news.html">NEWS</a>
+    <a href="/festivals.html">FESTIVALS</a>
+    <a href="/artists.html">ARTISTS</a>
+    <a href="/venues.html">VENUES</a>
+    <a href="/tour.html">TOUR</a>
+    <a href="/about.html">ABOUT</a>
+    <button class="gs-trigger" type="button" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.35-4.35M11 19a8 8 0 1 1 0-16 8 8 0 0 1 0 16Z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>SEARCH</span></button>
     <span class="nav-lang"><span class="nav-lang-cur">JA</span><span class="nav-lang-sep">/</span><a href="/en/submit.html">EN</a></span>
   </div>
   <button class="nav-hamburger" aria-label="メニューを開く"><span></span><span></span><span></span></button>
 </nav>
 <div class="nav-overlay" role="dialog" aria-modal="true" aria-label="Menu">
   <div class="nav-ov-top"><a href="/" class="nav-ov-logo" aria-label="TECHNO JAPAN"><img src="/images/logo-wordmark.png?v=1" alt="TECHNO JAPAN" width="158" height="13"></a><button class="nav-close" type="button" aria-label="メニューを閉じる"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15"/></svg></button></div>
-  <button class="nav-search-link" type="button"><svg class="nav-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><span>フェス、アーティスト、会場、都市…</span></button>
+  <button class="nav-search-link" type="button"><svg class="nav-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><span>Festival, artist, venue, city…</span></button>
   <nav class="nav-ov-main" aria-label="Main">
-    <a href="/" class="nav-ov-item" style="animation-delay:0.06s"><span class="nav-ov-num">01</span><span class="nav-ov-label nav-ov-label-ja">トップ</span><span class="nav-ov-note">TOP</span></a>
-    <a href="/news.html" class="nav-ov-item" style="animation-delay:0.12s"><span class="nav-ov-num">02</span><span class="nav-ov-label nav-ov-label-ja">ニュース</span><span class="nav-ov-note">NEWS</span></a>
-    <a href="/festivals.html" class="nav-ov-item" style="animation-delay:0.18s"><span class="nav-ov-num">03</span><span class="nav-ov-label nav-ov-label-ja">フェス・レイヴ</span><span class="nav-ov-note">FESTIVALS</span></a>
-    <a href="/artists.html" class="nav-ov-item" style="animation-delay:0.24s"><span class="nav-ov-num">04</span><span class="nav-ov-label nav-ov-label-ja">アーティスト</span><span class="nav-ov-note">ARTISTS</span></a>
-    <a href="/venues.html" class="nav-ov-item" style="animation-delay:0.30s"><span class="nav-ov-num">05</span><span class="nav-ov-label nav-ov-label-ja">会場</span><span class="nav-ov-note">VENUES</span></a>
-    <a href="/tour.html" class="nav-ov-item" style="animation-delay:0.36s"><span class="nav-ov-num">06</span><span class="nav-ov-label nav-ov-label-ja">ツアー</span><span class="nav-ov-note">TOUR</span></a>
-    <a href="/about.html" class="nav-ov-item" style="animation-delay:0.42s"><span class="nav-ov-num">07</span><span class="nav-ov-label nav-ov-label-ja">私たちについて</span><span class="nav-ov-note">ABOUT</span></a>
+    <a href="/" class="nav-ov-item" style="animation-delay:0.06s"><span class="nav-ov-num">01</span><span class="nav-ov-label">Top</span><span class="nav-ov-note"></span></a>
+    <a href="/news.html" class="nav-ov-item" style="animation-delay:0.12s"><span class="nav-ov-num">02</span><span class="nav-ov-label">News</span><span class="nav-ov-note">Stories</span></a>
+    <a href="/festivals.html" class="nav-ov-item" style="animation-delay:0.18s"><span class="nav-ov-num">03</span><span class="nav-ov-label">Festivals</span><span class="nav-ov-note">Index</span></a>
+    <a href="/artists.html" class="nav-ov-item" style="animation-delay:0.24s"><span class="nav-ov-num">04</span><span class="nav-ov-label">Artists</span><span class="nav-ov-note">Database</span></a>
+    <a href="/venues.html" class="nav-ov-item" style="animation-delay:0.30s"><span class="nav-ov-num">05</span><span class="nav-ov-label">Venues</span><span class="nav-ov-note">Clubs & sites</span></a>
+    <a href="/tour.html" class="nav-ov-item" style="animation-delay:0.36s"><span class="nav-ov-num">06</span><span class="nav-ov-label">Tour</span><span class="nav-ov-note"></span></a>
+    <a href="/about.html" class="nav-ov-item" style="animation-delay:0.42s"><span class="nav-ov-num">07</span><span class="nav-ov-label">About</span><span class="nav-ov-note"></span></a>
   </nav>
   <div class="nav-ov-foot">
-    <div class="nav-ov-sub"><a href="/submit.html">掲載申請</a><a href="/writers.html">ライター募集</a><a href="/favorites.html">お気に入り</a></div>
+    <div class="nav-ov-sub"><a href="/submit.html">Apply</a><a href="/writers.html">Writer</a><a href="/favorites.html">Favorites</a></div>
     <div class="nav-ov-row"><div class="nav-lang" role="group" aria-label="Language"><span class="nav-ov-lang-current" aria-current="true">JA</span><a href="/en/submit.html" class="nav-ov-lang">EN</a></div><div class="nav-ov-social"><a href="https://www.instagram.com/techno.japan_/" target="_blank" rel="noopener">Instagram</a><a href="https://www.threads.net/@techno.japan_" target="_blank" rel="noopener">Threads</a></div></div>
-    <span class="nav-ov-tag">日本のアンダーグラウンドを、キュレーションする。</span>
+    <span class="nav-ov-tag">Japan's Underground, Curated.</span>
   </div>
 </div>
 <main id="main-content" class="apply-page">
   <section class="apply-wrap apply-head">
-    <span class="mono">SUBMISSION · 掲載は無料</span>
+    <span class="mono">SUBMISSION · Listing is free</span>
     <h1 class="disp">APPLY</h1>
     <div class="apply-head-grid">
       <p class="apply-lead">Techno Japanでは、日本国内で開催されるテクノおよびアンダーグラウンドなエレクトロニックミュージックのフェスティバル・イベント情報を掲載しています。掲載は無料です。下記フォームよりご申請ください。</p>
-      <div class="apply-head-actions"><a class="btn" href="#form">応募フォームへ</a><a class="btn2" href="/about.html#statement">STATEMENT →</a></div>
+      <div class="apply-head-actions"><a class="btn" href="#form">Application form</a><a class="btn2" href="/about.html#statement">STATEMENT →</a></div>
     </div>
   </section>
 
   <section class="apply-wrap apply-section">
     <div class="apply-section-grid">
-      <div class="apply-sec apply-sec-head"><span class="mono red">01 — 掲載について</span><h2 class="disp">How it works</h2><p class="apply-body">掲載するフェスティバル・イベントは、編集部がメディアの方向性に照らして判断しています。掲載の考え方は <a href="/about.html#statement">STATEMENT</a> をご覧ください。</p></div>
+      <div class="apply-sec apply-sec-head"><span class="mono red">01 / About listings</span><h2 class="disp">How it works</h2><p class="apply-body">掲載するフェスティバル・イベントは、編集部がメディアの方向性に照らして判断しています。掲載の考え方は <a href="/about.html#statement">STATEMENT</a> をご覧ください。</p></div>
       <div class="apply-list">
         <div class="apply-list-item"><span class="mono">01</span><span>掲載は無料です。掲載に伴う費用は一切発生しません</span></div>
         <div class="apply-list-item"><span class="mono">02</span><span>申請いただいたすべてのイベントの掲載をお約束するものではありません</span></div>
@@ -192,15 +192,15 @@ body{overflow-x:hidden}
 
   <section class="apply-wrap apply-section">
     <div class="apply-section-grid">
-      <div class="apply-sec apply-sec-head"><span class="mono red">02 — 掲載の目安</span><h2 class="disp">Genres</h2><p class="apply-body">テクノ、ハウス、ミニマル、アンビエント、エクスペリメンタルなど、エレクトロニックミュージックを軸としたフェスティバル・イベントを対象としています。</p><div class="apply-chips"><span class="chip on">Techno</span><span class="chip on">House</span><span class="chip on">Minimal</span><span class="chip on">Ambient</span><span class="chip on">Experimental</span><span class="chip on">Electronic</span></div></div>
-      <div class="apply-sec apply-sec-head"><span class="mono red">03 — 掲載までの流れ</span><h2 class="disp">Flow</h2><div class="apply-list"><div class="apply-list-item"><span class="mono">01</span><span>フォームより申請</span></div><div class="apply-list-item"><span class="mono">02</span><span>編集部で内容を確認</span></div><div class="apply-list-item"><span class="mono">03</span><span>掲載が決定した場合、サイトに公開されます<br>(お急ぎの場合は備考欄にその旨をお書きください)</span></div></div><p class="apply-body">掲載後の情報更新、ラインナップの追加発表なども随時受け付けています。<br>同じフォームよりご連絡ください。</p></div>
+      <div class="apply-sec apply-sec-head"><span class="mono red">02 / What we list</span><h2 class="disp">Genres</h2><p class="apply-body">テクノ、ハウス、ミニマル、アンビエント、エクスペリメンタルなど、エレクトロニックミュージックを軸としたフェスティバル・イベントを対象としています。</p><div class="apply-chips"><span class="chip on">Techno</span><span class="chip on">House</span><span class="chip on">Minimal</span><span class="chip on">Ambient</span><span class="chip on">Experimental</span><span class="chip on">Electronic</span></div></div>
+      <div class="apply-sec apply-sec-head"><span class="mono red">03 / How it works</span><h2 class="disp">Flow</h2><div class="apply-list"><div class="apply-list-item"><span class="mono">01</span><span>フォームより申請</span></div><div class="apply-list-item"><span class="mono">02</span><span>編集部で内容を確認</span></div><div class="apply-list-item"><span class="mono">03</span><span>掲載が決定した場合、サイトに公開されます<br>(お急ぎの場合は備考欄にその旨をお書きください)</span></div></div><p class="apply-body">掲載後の情報更新、ラインナップの追加発表なども随時受け付けています。<br>同じフォームよりご連絡ください。</p></div>
     </div>
   </section>
 
   <section class="apply-wrap apply-section" id="form">
     <div class="apply-sec apply-form-head">
       <div class="apply-sec-head">
-        <span class="mono red">04 — 申請フォーム</span>
+        <span class="mono red">04 / Application form</span>
         <h2 class="disp">Submit an event</h2>
       </div>
     </div>
@@ -274,7 +274,7 @@ body{overflow-x:hidden}
       <div class="apply-field full" data-question="15"><label for="apply-remarks"><span class="apply-field-number">15</span> 備考・特記事項</label><textarea id="apply-remarks" name="entry.1816401197" aria-describedby="apply-note-15 apply-error-15"></textarea><p class="apply-field-note" id="apply-note-15">※ 掲載にあたってお伝えしたいことがあればご自由にどうぞ</p><p class="apply-error" id="apply-error-15" role="alert" hidden></p></div>
       <fieldset class="apply-field checkbox-group full" data-question="16" data-checkbox-group="entry.974040165" data-required="true"><legend><span class="apply-field-number">16</span> 掲載許諾</legend><div class="apply-options"><label class="apply-option"><input type="checkbox" name="entry.974040165" value="提供した画像・情報のTechno Japan上での掲載に許諾します（I grant permission to publish the submitted images and information on Techno Japan）" required><span>提供した画像・情報のTechno Japan上での掲載に許諾します</span></label></div><p class="apply-error" id="apply-error-16" role="alert" hidden></p></fieldset>
       <div class="apply-field apply-honeypot" aria-hidden="true"><label for="apply-website">Website</label><input id="apply-website" type="text" name="website" tabindex="-1" autocomplete="off"></div>
-      <div class="apply-form-actions"><button id="apply-submit" class="btn" type="submit">申請する</button><span class="mono">フライヤー画像はフォーム送信後にメールで受け付けます</span></div>
+      <div class="apply-form-actions"><button id="apply-submit" class="btn" type="submit">Apply</button><span class="mono">フライヤー画像はフォーム送信後にメールで受け付けます</span></div>
     </form>
     <p class="apply-fallback">うまく送れない場合は <a href="https://docs.google.com/forms/d/e/1FAIpQLSfh7ahIgtN5zflxeSbKBGLqTB07SS1DbCFpm0SrCU-5-PLDvg/viewform" target="_blank" rel="noopener">Google フォームから</a></p>
   </section>
@@ -290,17 +290,17 @@ body{overflow-x:hidden}
     <div class="footer-logo"><img src="/images/logo-wordmark.png?v=1" alt="TECHNO JAPAN" width="158" height="13" loading="lazy" decoding="async"></div>
     <div class="footer-link-group">
       <div class="footer-links">
-        <a href="/news.html">ニュース</a>
-        <a href="/festivals.html">フェス・レイヴ</a>
-        <a href="/artists.html">アーティスト</a>
-        <a href="/venues.html">会場</a>
-        <a href="/tour.html">ツアー</a>
-        <a href="/about.html">私たちについて</a>
-        <a href="/submit.html">掲載申請</a>
-        <a href="/writers.html">ライター募集</a>
-        <a href="/favorites.html">お気に入り</a>
+        <a href="/news.html">NEWS</a>
+        <a href="/festivals.html">FESTIVALS</a>
+        <a href="/artists.html">ARTISTS</a>
+        <a href="/venues.html">VENUES</a>
+        <a href="/tour.html">TOUR</a>
+        <a href="/about.html">ABOUT</a>
+        <a href="/submit.html">APPLY</a>
+        <a href="/writers.html">WRITER</a>
+        <a href="/favorites.html">FAVORITES</a>
       </div>
-      <a class="preferred-source preferred-source-footer" href="https://www.google.com/preferences/favorites?q=techno-japan.media" target="_blank" rel="noopener">Google で TECHNO JAPAN をお気に入りに追加 ↗</a>
+      <a class="preferred-source preferred-source-footer" href="https://www.google.com/preferences/favorites?q=techno-japan.media" target="_blank" rel="noopener">Add TECHNO JAPAN to favorites on Google ↗</a>
     </div>
     <span class="footer-social"><a href="https://www.instagram.com/techno.japan_/" target="_blank" rel="noopener">Instagram</a><a href="https://www.threads.net/@techno.japan_" target="_blank" rel="noopener">Threads</a></span>
   </div>
@@ -310,7 +310,7 @@ body{overflow-x:hidden}
 
 <script src="/common.js?v=25" defer></script>
 <script src="/data-hub.js?v=11"></script>
-<script src="/submit-form.js?v=4"></script>
+<script src="/submit-form.js?v=5"></script>
 <script>
   (() => {
     const list = document.getElementById('recent-festivals');
@@ -333,6 +333,6 @@ body{overflow-x:hidden}
     }).join('');
   })();
 </script>
-<script src="/search.js?v=13" defer></script>
+<script src="/search.js?v=15" defer></script>
 </body>
 </html>

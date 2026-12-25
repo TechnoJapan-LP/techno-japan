@@ -26,7 +26,7 @@
 .article-main-grid { display: grid; grid-template-columns: minmax(0, 1fr) 300px; column-gap: 56px; align-items: start; }
 .article-content { min-width: 0; max-width: 720px; }
 .article-sidebar { position: sticky; top: 88px; align-self: start; min-width: 0; display: flex; flex-direction: column; gap: 28px; }
-/* 本文（2026-12 読みやすさ改修 ユニット3。運営の決定・見本 theme b）: パソコン 17px・行間 1.95・1行 40字前後。
+/* 本文（2026-12 読みやすさ改修 ユニット3。運営の決定。色は 2026-12-23 に黒基調へ戻した）: パソコン 17px・行間 1.95・1行 40字前後。
    幅は 38em（646px）: 日本語だけの行は 38字、英数字の混じる普通の行は 41〜43字（全34本の最初の行で実測。中央値 41〜43）。
    携帯（900px 以下）は 16px・1.9（下の @media）。英語は1行 60〜75字（34em。実測の中央値 約69字）。前は 16px・最大 720px。
    2026-12 ユニットFで、写真と図の幅だけを改修前（本文の箱 720px が基準。10月に決まった写真の大きさ）に戻した。
@@ -58,9 +58,9 @@
 .article-body figcaption { font-family: var(--font-mono); font-size: 13px; letter-spacing: .08em; color: var(--meta); margin-top: 10px; text-align: left; }
 .article-body .info { clear: both; }
 /* 2026-12 読みやすさ改修: 記事の本文には CMS（Quill）から貼られた色が残っている
-   （2026-12-18 時点で25ページ127か所。白系の rgba(240,237,232,.85) など）。明るい地では
-   白い文字が消えるので、本文の中の直書きの色と背景を打ち消す。データは編集部の持ち物なので
-   書き換えず、表示だけで直す。CMS のプレビューも detail.css を読むので同じ見え方になる。 */
+   （2026-12-18 時点で25ページ127か所。白系の rgba(240,237,232,.85)・純白・貼り付け元の青）。
+   段落ごとに文字の濃さが変わらないよう、本文の中の直書きの色と背景を打ち消し、--text にそろえる。
+   データは編集部の持ち物なので書き換えず、表示だけで直す。CMS のプレビューも detail.css を読むので同じ見え方になる。 */
 .article-body [style*="color"] { color: inherit !important; }
 .article-body [style*="background"] { background-color: transparent !important; }
 .article-body a[style*="color"] { color: var(--text) !important; }
@@ -77,7 +77,7 @@
 .article-body .tj-embed--audio-list .tj-embed-frame { height: 450px; }
 .article-body :is(.tj-embed--audio-mix, .tj-embed--audio-bandcamp) .tj-embed-frame { height: 120px; }
 /* 2026-12 読みやすさ改修: Bandcamp のプレーヤーは bgcol=111111・transparent=true（暗い地用の明るい文字）で呼ぶ。
-   本文が明るい地になったので、枠の地を呼び出しの bgcol と同じ暗い色にする（前は明るい灰の上に明るい文字で比 1.2）。 */
+   枠の地も呼び出しの bgcol と同じ暗い色にそろえる。 */
 .article-body .tj-embed--bandcamp .tj-embed-frame { background: #111111; }
 .article-body .tj-embed figcaption { margin-top: 8px; text-transform: none; }
 .article-body .tj-embed figcaption a { color: inherit; }
@@ -147,7 +147,7 @@
 .article-body .tj-artist-card-links { margin: 0; display: flex; flex-wrap: wrap; gap: 6px 16px; }
 .article-body .tj-artist-card-link { font-family: var(--font-mono); font-size: 12px; letter-spacing: .15em; text-transform: uppercase; color: var(--text); opacity: .6; border-bottom: none; }
 .article-body .tj-artist-card-link:hover { color: var(--accent-ink); opacity: 1; }
-.article-body .tj-artist-card-page { color: var(--accent-ink); opacity: .85; }
+.article-body .tj-artist-card-page { color: var(--accent-ink); opacity: 1; } /* 赤い字は薄めない（.85 だと黒い地で比 4.1） */
 @media (max-width: 600px) {
   .article-body .tj-event.has-photo { grid-template-columns: 1fr; }
   .article-body .tj-event-photo { order: -1; margin: 2px 0 12px; }
@@ -247,15 +247,6 @@
 }
 
 .detail-section-label { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent-ink); margin: 40px 0 -24px; }
-/* 区画の見出し（日本語ページ）: 日本語を大きく、英字を小さく添える（運営の決定。台本の SECTION_HEADINGS。2026-12 読みやすさ改修 ユニット3）。
-   英字は 12px mono の --meta（見本 .sec-t small。12px の下限に合わせて 11→12px）。 */
-.sec-ja { font-family: var(--font-body); font-weight: 700; letter-spacing: .02em; text-transform: none; }
-.disp .sec-ja { font-size: .72em; }
-.mono .sec-ja, .tab .sec-ja { font-size: 14px; letter-spacing: .04em; }
-.sec-en { display: inline-block; margin-left: .35em; font: 400 12px/1 var(--font-mono); letter-spacing: .14em; color: var(--meta); text-transform: uppercase; overflow-wrap: anywhere; vertical-align: middle; }
-.tab .sec-en { margin-left: .5em; }
-/* 携帯のフェスのタブは日本語だけ（英字まで並べると4つ目のタブが横にはみ出して隠れる。幅 390 で実測） */
-@media (max-width: 600px) { .tab .sec-en { display: none; } }
 
 .detail-page h2 {
   font-family: var(--font-display); font-size: clamp(22px, 3vw, 30px);
@@ -273,7 +264,7 @@
 a.lineup-item:hover { border-color: var(--accent); color: var(--accent-ink); opacity: 1; }
 .lineup-item[data-lineup-composite] a { color: inherit; text-decoration: none; }
 .lineup-item[data-lineup-composite] a:hover { color: var(--accent-ink); }
-/* 出演のつなぎの文字（x・&・b2b）。薄くするのは opacity でなく --meta の色で（明るい地で opacity .55 だと比 2.40 で読めなかった。2026-12 段D の検収） */
+/* 出演のつなぎの文字（x・&・b2b）。薄くするのは opacity でなく --meta の色で（2026-12 段D の検収） */
 .lineup-join { color: var(--meta); margin: 0 .28em; }
 
 .detail-links { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 40px; }
@@ -351,7 +342,7 @@ a.lineup-item:hover { border-color: var(--accent); color: var(--accent-ink); opa
   position: relative; left: 50%; transform: translateX(-50%);
   width: 100vw; height: clamp(480px, 80vh, 920px);
   aspect-ratio: auto; overflow: hidden;
-  margin-bottom: 0; background: var(--bg); /* 黒い区画の地（#080808）。写真が出るまで・出ない時も白い字が読める。前は --text-a04 で明るいページの上ではほぼ明るい地だった（2026-12 検収） */
+  margin-bottom: 0; background: var(--bg); /* 自前の不透明な地。写真が出るまで・出ない時も字が読める（2026-12 検収） */
 }
 .article-hero[data-ratio="auto"] { width: min(96vw, 1100px); height: auto; }
 .article-hero img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -381,8 +372,8 @@ a.lineup-item:hover { border-color: var(--accent); color: var(--accent-ink); opa
 .article-body h2:not(:where([data-hl])) .tj-clause, .article-body h3:not(:where([data-hl])) .tj-clause, .article-body :is(h2,h3,h4):where([data-hl="2"],[data-hl="3"]) .tj-clause, .article-title-sub .tj-clause {
   display: inline-block; max-width: 100%;
 }
-/* 題のすぐ下の1行（日付・書いた人・読む時間）。写真の上の黒い区画（.article-hero）の中なので --text は明るい字。
-   写真の無い記事では明るい地の上に出る（同じ変数で読める）。2026-12 読みやすさ改修 ユニット3。前は携帯だけの縦書き .article-hero-meta */
+/* 題のすぐ下の1行（日付・書いた人・読む時間）。写真の上（.article-hero）でも、写真の無い記事の地の上でも同じ変数で読める。
+   2026-12 読みやすさ改修 ユニット3。前は携帯だけの縦書き .article-hero-meta */
 .article-byline { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin: 16px 0 0; font-family: var(--font-body); font-size: 13px; font-weight: 400; line-height: 1.6; letter-spacing: .02em; color: var(--text); text-transform: none; }
 .article-byline time { font-family: var(--font-mono); letter-spacing: .08em; }
 .article-byline-sep { margin-right: 10px; color: var(--meta); }
@@ -397,6 +388,8 @@ h1 + .article-byline { margin: 12px 0 36px; }
   text-transform: uppercase; color: var(--text);
   border: 1px solid var(--text-a35); padding: 5px 12px;
 }
+/* 写真の上では、上のほうの幕が薄く、明るい写真で札の字が読めない。札に自前の暗い地を敷く（白い写真でも比 6 以上） */
+.article-hero .article-chips .cat-pill { background: var(--bg-a70); }
 .article-chips .cat-pill::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
 
 .article-specs {
@@ -579,7 +572,7 @@ h1 + .article-byline { margin: 12px 0 36px; }
 .nav-lang { display: inline-flex; align-items: center; gap: 8px; margin-left: 18px; padding-left: 18px; border-left: 1px solid var(--text-a15); font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.15em; }
 .nav-lang a { opacity: 0.45; transition: opacity 0.2s ease, color 0.2s ease; }
 .nav-lang a:hover { opacity: 1; color: var(--accent-ink); }
-/* 携帯のメニューの言語の切替は黒い地。今いない側を .45 で薄めると比 3.99 になるので、薄めずに --meta で控えめにする（2026-12 検収） */
+/* 携帯のメニューの言語の切替。今いない側を .45 で薄めると比 3.99 になるので、薄めずに --meta で控えめにする（2026-12 検収） */
 .nav-overlay .nav-lang a.nav-ov-lang { opacity: 1; color: var(--meta); }
 .nav-lang-cur { color: var(--accent-ink); }
 .nav-lang-sep { opacity: 0.25; }
@@ -1529,7 +1522,7 @@ h1 + .article-byline { margin: 12px 0 36px; }
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  /* 赤は点と線だけ（運営の決定）。前は赤い面のボタンだった。黒い面に明るい字（2026-12 検収） */
+  /* 赤は点と線だけ（運営の決定）。前は赤い面のボタンだった。明るい面に黒い字（2026-12 検収） */
   background: var(--text);
   color: var(--bg);
   border: 1px solid var(--text);
@@ -1656,7 +1649,7 @@ h1 + .article-byline { margin: 12px 0 36px; }
   aspect-ratio: 4 / 3;
   margin-bottom: 14px;
   overflow: hidden;
-  background-color: var(--bg); /* 黒い区画の地。地図が出るまで・出ない時に明るい地にしない（前は --text-a03。2026-12 検収の直しで検査が拾った） */
+  background-color: var(--bg); /* 自前の不透明な地。地図が出るまで・出ない時も後ろの線と重ならない（2026-12 検収） */
   background-image:
     repeating-linear-gradient(90deg, var(--text-a08) 0 1px, transparent 1px 48px),
     repeating-linear-gradient(0deg, var(--text-a08) 0 1px, transparent 1px 48px);
@@ -1816,7 +1809,7 @@ h1 + .article-byline { margin: 12px 0 36px; }
   bottom: 4px;
   padding: 3px 4px;
   background: rgba(8,8,8,.72);
-  /* 札の地はいつも暗いので、字は明るい色に決めて置く（--text は明るい地では黒になり、暗い札の上で比 1.11 だった。2026-12 段D の検収） */
+  /* 写真の上の暗い札の字。明るい色に決めて置く（2026-12 段D の検収） */
   color: #f0ede8;
   font-size: 12px;
   line-height: 1;
@@ -2174,7 +2167,7 @@ h1 + .article-byline { margin: 12px 0 36px; }
 /* 小見出し h3: 20px 太字・本文の書体・文字の色（2026-12 読みやすさ改修。前は mono 13px の赤） */
 .article-body h3:not(:where([data-hl])), .article-body :is(h2,h3,h4):where([data-hl="3"]) { clear: both; font: 700 20px/1.5 var(--font-body); letter-spacing: 0; color: var(--text); text-transform: none; }
 .article-body h4:not(:where([data-hl])), .article-body :is(h2,h3,h4):where([data-hl="4"]) { clear: both; font: 400 24px/.95 var(--font-display); }
-/* 引用: 左に赤い細い線（3px・点と線だけの赤）、文字は --text（運営の決定・見本 theme b） */
+/* 引用: 左に赤い細い線（3px・点と線だけの赤）、文字は --text（運営の決定） */
 .article-body blockquote { clear: both; border-left: 3px solid var(--accent); padding: 4px 0 4px 22px; margin: 2em 0; font-style: normal; font-size: 18px; line-height: 1.9; font-weight: 500; color: var(--text); text-align: left; }
 .article-body blockquote::before, .article-body blockquote::after { display: none; }
 /* article-fx.css は線を ::before の動きで描き、border-left を透明にする。上の行で ::before を消しているため、

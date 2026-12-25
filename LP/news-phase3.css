@@ -305,12 +305,7 @@ html.tj-news-hydrating:not(.tj-news-rendered) .news-list-section {
     min-height: calc((100vw - 32px) * 2 / 3 + 405px);
   }
   .news-head-row { gap: 8px; }
-  /* 2026-12 ユニット4: 日本語の題「ニュース・記事」は件数の横に置くと折れて、件数が入った時に1行ずれる（CLS 0.17）。
-     携帯では題を1行に通し、件数はその下に置く。 */
   .news-head-row { flex-wrap: wrap; align-items: flex-start; }
-  .news-head-row .pagehead-ja { flex: 1 0 100%; }
-  /* 件数の2行（描いた後 48px。2026-12 の実測）の場所を、データが来る前から取っておく */
-  .news-head-row .pagehead-ja + .news-count { min-height: 48px; box-sizing: border-box; }
   .news-count { align-items: flex-start; }
   .news-count .mono { font-size: 12px; }
   .news-list-card .news-title { font-size: 20px; }

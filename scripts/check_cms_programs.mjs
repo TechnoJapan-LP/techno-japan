@@ -6,6 +6,7 @@ import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
 
 const root=path.dirname(path.dirname(fileURLToPath(import.meta.url)));
+const renderer=fs.readFileSync(path.join(root,'LP/festival-programs.js'),'utf8');
 const source=fs.readFileSync(path.join(root,'LP/cms.js'),'utf8');
 const bridge=`;globalThis.__T={
  get programSheetRows(){return programSheetRows},set programSheetRows(v){programSheetRows=v},
@@ -14,15 +15,15 @@ const bridge=`;globalThis.__T={
  get lineupSheetRows(){return lineupSheetRows},set lineupSheetRows(v){lineupSheetRows=v},
  get lineupSheetMaxRow(){return lineupSheetMaxRow},set lineupSheetMaxRow(v){lineupSheetMaxRow=v},
  get editionSheetLoaded(){return editionSheetLoaded},set editionSheetLoaded(v){editionSheetLoaded=v},
- syncProgramRowsForEdition,syncLineupRowsForEdition,validateEditionSyncBeforeSave,
+ updateProgramField,updateLineupMetaField,syncProgramRowsForEdition,syncLineupRowsForEdition,validateEditionSyncBeforeSave,
  fetchAllSheets,fetchOptionalSheetInto,fetchOptionalSheetsInto,buildFullDataJs,
  get editions(){return editions}
 };`;
 function context(){
-  const calls=[]; const element=()=>({value:'',style:{},classList:{add(){},remove(){},toggle(){}},querySelectorAll:()=>[],addEventListener(){}});
-  const c={console,document:{documentElement:{lang:'ja'},getElementById:element,querySelector:()=>null,querySelectorAll:()=>[],createElement:element,addEventListener(){},body:{appendChild(){},classList:{add(){},remove(){},toggle(){}}},head:{appendChild(){}}},window:null,globalThis:null,
+  const calls=[]; const element=()=>({value:'',style:{},classList:{add(){},remove(){},toggle(){},contains:()=>false},querySelectorAll:()=>[],addEventListener(){}});
+  const c={console,document:{documentElement:{lang:'ja'},getElementById:element,querySelector:()=>null,querySelectorAll:()=>[],createElement:element,addEventListener(){},body:{appendChild(){},classList:{add(){},remove(){},toggle(){},contains:()=>false}},head:{appendChild(){}}},window:null,globalThis:null,
     fetch:async(_u,o)=>{if(o?.body)calls.push(JSON.parse(o.body));return{json:async()=>({status:'ok'})}},navigator:{userAgent:'node',onLine:true},location:{href:'http://localhost/cms.html',origin:'http://localhost',search:'',hash:''},localStorage:{getItem:()=>null,setItem(){},removeItem(){}},sessionStorage:{getItem:()=>null,setItem(){},removeItem(){}},prompt:()=>'',confirm:()=>true,alert(){},addEventListener(){},removeEventListener(){},matchMedia:()=>({matches:false,addEventListener(){},addListener(){}}),requestAnimationFrame:f=>f(),scrollTo(){},getComputedStyle:()=>({}),history:{replaceState(){},pushState(){}},IntersectionObserver:class{observe(){}unobserve(){}disconnect(){}},URL,URLSearchParams,TextEncoder,TextDecoder,crypto:{subtle:{digest:async()=>new ArrayBuffer(32)},getRandomValues:a=>a},Promise,Date,Math,JSON,Object,Array,String,Number,Boolean,RegExp,Error,Map,Set,setTimeout,clearTimeout,setInterval,clearInterval};
-  c.window=c;c.globalThis=c;vm.createContext(c);vm.runInContext(source+bridge,c,{filename:'cms.js'});c.calls=calls;return c;
+  c.window=c;c.globalThis=c;vm.createContext(c);vm.runInContext(renderer,c);vm.runInContext(source+bridge,c,{filename:'cms.js'});c.calls=calls;return c;
 }
 const columns=['PROGRAM_ID','EDITION_ID','NAME','NAME_JA','SERIES','TYPE','DATE','DATE_END','START','END','ROOM','PLACE','VENUE_ID','LAT','LNG','TICKET','DESC','DESC_EN','URL','HIGHLIGHT','SORT','STATUS'];
 const program=(id,row)=>Object.assign({_row:row,PROGRAM_ID:id,EDITION_ID:'fest-2026',NAME:id,TYPE:'show',DATE:'2026-04-16',STATUS:'published',VENUE_ID:'venue-kept'},Object.fromEntries(columns.filter(k=>!['PROGRAM_ID','EDITION_ID','NAME','TYPE','DATE','STATUS','VENUE_ID'].includes(k)).map(k=>[k,''])));
@@ -60,6 +61,27 @@ async function readPublishData(programResponse){
 {
  const {content}=await readPublishData({status:'ok',rows:[program('fest-2026-program',12)]});
  check('PROGRAMS取得成功時はdata.jsにconst PROGRAMSを出す',content.includes('const PROGRAMS = ['),content.slice(-180));
+}
+{
+ const date='Sat Dec 30 1899 09:30:00 GMT+0900 (日本標準時)';
+ const row={...program('fest-2026-test',12),START:date,END:'17:00:00'};
+ const {c,d,content}=await readPublishData({status:'ok',rows:[row]});
+ const [published]=vm.runInNewContext(content+';PROGRAMS');
+ check('PROGRAMSのDate文字列と秒付き時刻を正規化',published.START==='09:30'&&published.END==='17:00',JSON.stringify(published));
+ c.fetch=async()=>({json:async()=>({status:'ok',rows:[{start:'9:30',end:date}]})});
+ await c.__T.fetchOptionalSheetInto(d,'LINEUPS');
+ check('LINEUPSの小文字列名でも開始と終了を正規化',d.LINEUPS[0].START==='09:30'&&d.LINEUPS[0].END==='09:30',JSON.stringify(d.LINEUPS));
+ check('直接のdata.js生成も1桁時刻を正規化',c.__T.buildFullDataJs({PROGRAMS:[{...row,START:'9:30'}]}).includes('"START":"09:30"'),row.START);
+}
+{
+ const c=context(), ed={programs:[program('fest-2026-test',12)],lineup:['Artist']};
+ c.__T.editions.push(ed);
+ const index=c.__T.editions.length-1;
+ c.__T.updateProgramField(index,0,'START','9:3');
+ check('編集中の時刻を消さない',ed.programs[0].START==='9:3',ed.programs[0].START);
+ c.__T.updateProgramField(index,0,'START','9:30');
+ c.__T.updateLineupMetaField(index,0,'END','9:45:00');
+ check('手入力したPROGRAMSとLINEUPSの時刻も正規化',ed.programs[0].START==='09:30'&&ed.lineupMeta.artist[0].END==='09:45',JSON.stringify(ed.lineupMeta));
 }
 {
  const names=['publishDataJs','viewPendingChanges','exportDataJs'];

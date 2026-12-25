@@ -1,5 +1,5 @@
 {
-  "_generatedAt": "2026-12-21T03:49:02.284Z",
+  "_generatedAt": "2026-12-22T02:30:29.216Z",
   "count": 35,
   "items": [
     {
@@ -9,6 +9,7 @@
       "SERIES": "Pro",
       "TYPE": "other",
       "DATE": "2026-11-20",
+      "START": "09:30",
       "END": "17:00",
       "PLACE": "TUNNEL TOKYO",
       "URL": "https://tokyo.mutek.org/en/schedule/festival",
@@ -66,6 +67,7 @@
       "SERIES": "Pro",
       "TYPE": "other",
       "DATE": "2026-11-21",
+      "START": "09:30",
       "PLACE": "TUNNEL TOKYO",
       "URL": "https://tokyo.mutek.org/en/schedule/festival",
       "SORT": "5",

@@ -54,7 +54,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/common.css?v=66">
+<link rel="stylesheet" href="/common.css?v=70">
 <style>
 *, *::before, *::after {
   box-sizing: border-box;
@@ -80,8 +80,7 @@ body {
 .about-hero h1 {
   white-space: nowrap;
 }
-/* 2026-12 ユニット5: h1 を「TECHNO JAPAN について」（英語は About TECHNO JAPAN）にした。長くなったので折り返してよい */
-.about-hero h1.pagehead-ja,
+/* 2026-12 ユニット5: h1 は About TECHNO JAPAN（日英とも）。長くなったので折り返してよい */
 .about-hero h1.about-title-en {
   white-space: normal;
 }
@@ -361,13 +360,6 @@ body {
   font: 700 clamp(32px, 4vw, 48px)/1.15 var(--font-body);
   letter-spacing: .02em;
 }
-.about-team-en {
-  display: block;
-  margin-top: 8px;
-  color: var(--meta);
-  font: 400 20px/1 var(--font-display);
-  letter-spacing: .08em;
-}
 .about-team-list {
   margin: 0;
   padding: 0;
@@ -642,7 +634,7 @@ body {
   </section>
 
   <!-- 02 STATEMENT -->
-  <section class="about-section wrap">
+  <section class="about-section wrap" id="statement">
     <div class="about-section-head about-rule">
       <span class="num red">02 / Statement</span>
       <span class="mono">4 principles</span>
@@ -844,9 +836,9 @@ body {
 </footer>
 <!-- tj:footer:end -->
 <script src="/common.js?v=25" defer></script>
-<script src="/magazine.js?v=12"></script>
-<script src="/favorites.js?v=6" defer></script>
-<script src="/search.js?v=13" defer></script>
+<script src="/magazine.js?v=13"></script>
+<script src="/favorites.js?v=7" defer></script>
+<script src="/search.js?v=15" defer></script>
 <script src="/data-hub.js?v=11"></script>
 <script>
 (() => {

@@ -195,9 +195,9 @@
     const countOf = (value) => pool.filter((article) => matchesCategory(article, value)).length;
     const knownTag = state.tag ? TAX.tags.find((item) => item.value === state.tag.toLowerCase()) : null;
     const tagChip = state.tag
-      ? `<button class="chip is-active tag-filter-chip" type="button" data-clear-tag aria-label="${isEnglish ? 'Clear tag filter' : 'タグの絞り込みを解除'}" aria-pressed="true">${knownTag ? taxLabel(knownTag) : `#${escapeHtml(state.tag)}`} ×</button>`
+      ? `<button class="chip is-active tag-filter-chip" type="button" data-clear-tag aria-label="Clear tag filter" aria-pressed="true">${knownTag ? taxLabel(knownTag) : `#${escapeHtml(state.tag)}`} ×</button>`
       : '';
-    const allLabel = isEnglish ? 'All' : 'すべて';
+    const allLabel = 'All';
     nav.innerHTML = `${tagChip}${chipLink('data-category', 'ALL', allLabel, pool.length, state.category === 'ALL' && !state.tag, filterHref({ category: 'ALL', tag: null }))}${values.map((value) => {
       const count = countOf(value);
       if (!count && state.category !== value) return '';
@@ -218,7 +218,7 @@
         if (!count && state.region !== item.value) return '';
         return chipLink('data-region', item.value, taxLabel(item), count, state.region === item.value, filterHref({ region: item.value }));
       }).join('');
-      regionNav.innerHTML = `<span class="tax-label">${isEnglish ? 'Region' : '地域 <span class="tj-en">REGION</span>'}</span>${chipLink('data-region', 'ALL', allLabel, regionPool.length, state.region === 'ALL', filterHref({ region: 'ALL' }))}${chips}`;
+      regionNav.innerHTML = `<span class="tax-label">Region</span>${chipLink('data-region', 'ALL', allLabel, regionPool.length, state.region === 'ALL', filterHref({ region: 'ALL' }))}${chips}`;
     }
     const sort = document.getElementById('news-sort');
     if (sort) {
@@ -232,7 +232,7 @@
         ? ''
         : popularityError || !popularity
           ? (isEnglish ? 'Popularity data is not ready yet (showing latest).' : '集計データを準備中です（新着順で表示しています）')
-          : (isEnglish ? `Most read in the last 30 days · Updated ${popularity.updated}` : `過去30日の閲覧数順 · 更新 ${popularity.updated}`);
+          : `Most read in the last 30 days · Updated ${popularity.updated}`;
     }
   }
 

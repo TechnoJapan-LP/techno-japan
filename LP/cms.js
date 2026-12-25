@@ -1310,7 +1310,7 @@ function cmsVenueInstagramHandle_(url){ const m=String(url||'').match(/instagram
 function cmsVenuePreviewNode_(doc,html){ const holder=doc.createElement('div'); holder.innerHTML=html.trim(); return holder.firstElementChild; }
 function renderFestivalTemplatePreview_(){
   const doc=detailPreviewTemplateDoc;
-  if(doc?.head && !doc.head.querySelector('link[data-festival-programs-css]')){ const link=doc.createElement('link'); link.rel='stylesheet'; link.href='/festival-programs.css?v=3'; link.dataset.festivalProgramsCss=''; doc.head.appendChild(link); }
+  if(doc?.head && !doc.head.querySelector('link[data-festival-programs-css]')){ const link=doc.createElement('link'); link.rel='stylesheet'; link.href='/festival-programs.css?v=5'; link.dataset.festivalProgramsCss=''; doc.head.appendChild(link); }
   const page=doc?.querySelector('.festival-detail-page.festival-design-v2');
   const hero=page?.querySelector('.festival-detail-hero');
   if(!page || !hero) throw new Error('フェスティバルテンプレートが不正です');
@@ -2898,7 +2898,10 @@ function renderArticleFxPreview(root){
     if (img.dataset.pairSize) fig.dataset.pairSize = img.dataset.pairSize;
     fig.style.setProperty('--crop-x', (img.dataset.x || '50') + '%');
     fig.style.setProperty('--crop-y', (img.dataset.y || '50') + '%');
-    fig.style.setProperty('--crop-zoom', img.dataset.zoom || '1');
+    if (img.dataset.zoom) {
+      fig.dataset.zoom = img.dataset.zoom;
+      fig.style.setProperty('--crop-zoom', img.dataset.zoom);
+    }
     img.style.objectPosition = `var(--crop-x) var(--crop-y)`;
     if (img.dataset.crop && img.dataset.crop !== 'none') img.style.objectFit = 'cover';
     if (p && p.textContent.trim() === '' && p.querySelectorAll('img').length === 1) p.parentNode.replaceChild(fig, p);
@@ -2917,7 +2920,10 @@ function renderArticleFxPreview(root){
     const classify = () => {
       if (requested || img.dataset.crop || !img.naturalWidth || !img.naturalHeight) return;
       if (img.naturalWidth >= img.naturalHeight * 1.9) fig.classList.add('preview-fx-bleed');
-      else if (img.naturalHeight > img.naturalWidth * 1.15) fig.classList.add('preview-fx-portrait');
+      else if (img.naturalHeight > img.naturalWidth * 1.15) {
+        fig.style.setProperty('--portrait-ratio', img.naturalWidth / img.naturalHeight);
+        fig.classList.add('preview-fx-portrait');
+      }
     };
     if (img.complete) classify(); else img.addEventListener('load', classify, {once:true});
   });
@@ -3045,7 +3051,7 @@ function previewRenderBody_(body){
 function writeArticleSimplePreview_(win, title, body){
   const safeBody = String(body || '').replace(/<script/gi, '&lt;script');
   win.document.open();
-      win.document.write(`<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title><link rel="stylesheet" href="/common.css?v=66"><link rel="stylesheet" href="/detail.css?v=119"><link rel="stylesheet" href="/article-fx.css?v=28"><style>/* フォールバックでは common.js を読まないためネイティブカーソルに戻す */*{cursor:auto !important}a,button,[role="button"],summary{cursor:pointer !important}</style></head><body><main class="article-detail"><div class="article-detail-inner"><div class="article-meta-top"><span class="cat-pill">ARTICLE PREVIEW</span></div><h1>${esc(title)}</h1><div class="article-body">${safeBody}</div></div></main><script src="/article-fx.js?v=20"><\/script></body></html>`);
+      win.document.write(`<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title><link rel="stylesheet" href="/common.css?v=70"><link rel="stylesheet" href="/detail.css?v=122"><link rel="stylesheet" href="/article-fx.css?v=29"><style>/* フォールバックでは common.js を読まないためネイティブカーソルに戻す */*{cursor:auto !important}a,button,[role="button"],summary{cursor:pointer !important}</style></head><body><main class="article-detail"><div class="article-detail-inner"><div class="article-meta-top"><span class="cat-pill">ARTICLE PREVIEW</span></div><h1>${esc(title)}</h1><div class="article-body">${safeBody}</div></div></main><script src="/article-fx.js?v=21"><\/script></body></html>`);
   win.document.close();
 }
 async function openArticleGeneratedPreview(){
@@ -5381,11 +5387,25 @@ function renderEditionLineupMetaHtml_(ei,ed){
     + '<th>DAY</th><th>START</th><th>END</th></tr></thead>'
     + `<tbody>${rows}</tbody></table></details>`;
 }
+// 編集中の入力や形式不正の値を消さず、保存前検査で確認できるようにする。
+function scheduleFieldValue_(key,value){
+  if(key!=='START' && key!=='END') return value;
+  return window.TJFestivalPrograms.normalizeTime(value) || value;
+}
+function scheduleSheetRows_(rows){
+  return canonicalizeRows(rows).map(row=>{
+    const out={...row};
+    for(const key of ['START','END']){
+      if(row[key]) out[key]=scheduleFieldValue_(key,row[key]);
+    }
+    return out;
+  });
+}
 function updateProgramField(ei,pi,key,value){
   const ed=editions[ei];
   const p=ed?.programs?.[pi];
   if(!p) return;
-  p[key]=value;
+  p[key]=scheduleFieldValue_(key,value);
   if(key==='NAME'&&!p._row){
     const id=programSlugSuggestion_(value,editionProgramId_(ed),pi);
     if(!p.PROGRAM_ID||/^.+-p\d+$/.test(p.PROGRAM_ID)){
@@ -5457,7 +5477,7 @@ function updateLineupMetaField(ei,rowIndex,key,value){
   ed.lineupMeta=ed.lineupMeta||{};
   const current=ed.lineupMeta[target.k];
   const bucket=Array.isArray(current)?current:(current?[current]:[]);
-  bucket[target.occurrence]={...(bucket[target.occurrence]||{}),[key]:value};
+  bucket[target.occurrence]={...(bucket[target.occurrence]||{}),[key]:scheduleFieldValue_(key,value)};
   ed.lineupMeta[target.k]=bucket;
   markFormDirty();
   refreshDetailPreviewSafely_();
@@ -5490,8 +5510,8 @@ async function loadEditionsFromSheet(festivalId){
     /* get_sheet は列名を小文字で返す（EDITION_ID→edition_id）。
        正規化しないと以降の照合が全滅する（§9-97 の根本原因）。 */
     if(er&&Array.isArray(er.rows)) er.rows=canonicalizeRows(er.rows);
-    if(lr&&Array.isArray(lr.rows)) lr.rows=canonicalizeRows(lr.rows);
-    if(pr&&Array.isArray(pr.rows)) pr.rows=canonicalizeRows(pr.rows);
+    if(lr&&Array.isArray(lr.rows)) lr.rows=scheduleSheetRows_(lr.rows);
+    if(pr&&Array.isArray(pr.rows)) pr.rows=scheduleSheetRows_(pr.rows);
     programSheetAvailable=pr?.status==='ok'&&Array.isArray(pr.rows);
     programSheetRows=programSheetAvailable?pr.rows:[];
     programSheetMaxRow=Math.max(1,...programSheetRows.map(r=>Number(r._row)||0));
@@ -9248,7 +9268,8 @@ function fetchAllSheets(sheetNames, opts){
 function fetchOptionalSheetInto(data, sheet, opts){
   opts = opts || {};
   return fetch(GAS_URL+'?action=get_sheet&sheet='+sheet).then(r=>r.json()).then(x=>{
-    if(x.status==='ok' && Array.isArray(x.rows)) data[sheet] = canonicalizeRows(x.rows);
+    if(x.status==='ok' && Array.isArray(x.rows)) data[sheet] = ['LINEUPS','PROGRAMS'].includes(sheet)
+      ? scheduleSheetRows_(x.rows) : canonicalizeRows(x.rows);
     else if(opts.warn) console.warn('PROGRAMS を取得できませんでした（シート未作成なら正常）');
     else if(opts.fallback) data[sheet] = opts.fallback;
     return data;
@@ -11286,7 +11307,12 @@ function buildFestivalsJs(rows){
 }
 function buildProgramsJs(rows){
   const fields=['PROGRAM_ID','EDITION_ID','NAME','NAME_JA','SERIES','TYPE','DATE','DATE_END','START','END','ROOM','PLACE','VENUE_ID','LAT','LNG','TICKET','DESC','DESC_EN','URL','HIGHLIGHT','SORT','STATUS'];
-  const items=(rows||[]).filter(r=>{const s=String(r.STATUS||'').toLowerCase();return String(r.PROGRAM_ID||'').trim()&&s!=='draft'&&s!=='archived';}).map(r=>{const out={};fields.forEach(k=>{if(r[k]!==undefined&&r[k]!=='' )out[k]=r[k];});return JSON.stringify(out);});
+  const items=(rows||[]).filter(r=>{const s=String(r.STATUS||'').toLowerCase();return String(r.PROGRAM_ID||'').trim()&&s!=='draft'&&s!=='archived';}).map(row=>{
+    const r=window.TJFestivalPrograms.normalizeTimes(row);
+    const out={};
+    fields.forEach(k=>{if(r[k]!==undefined&&r[k]!=='')out[k]=r[k];});
+    return JSON.stringify(out);
+  });
   return 'const PROGRAMS = ['+items.join(',')+'];';
 }
 function buildVenuesJs(rows){

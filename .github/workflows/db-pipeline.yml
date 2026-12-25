@@ -1,7 +1,8 @@
 # TECHNO JAPAN DB（Airtable）の承認制更新パイプライン。
 #
-# workflow_dispatch は dry_run が既定で、「書き込む」を明示的に選んだときだけ本体へ反映する。
-# sync-site は日次 cron 済み。公開済みサイトの状態を冪等に自動反映する。
+# workflow_dispatch は dry-run が既定で、execute を明示したときだけ書き込む。
+# 日次実行では承認済み提案を反映してから、公開済みサイトの状態を同期する。
+# apply が失敗しても同期し、ジョブには apply の失敗を残す。
 # サイト（LP / Publish 経路）には一切触れない。
 name: DB Pipeline (Airtable)
 
@@ -36,18 +37,28 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-      - name: Run pipeline
+        id: checkout
+      - name: Apply approved proposals
+        if: ${{ github.event_name == 'schedule' }}
+        env:
+          AIRTABLE_TOKEN: ${{ secrets.AIRTABLE_TOKEN }}
+        run: python3 scripts/db/airtable_pipeline.py apply --execute
+      - name: Sync published site
+        if: ${{ !cancelled() && github.event_name == 'schedule' && steps.checkout.outcome == 'success' }}
         env:
           AIRTABLE_TOKEN: ${{ secrets.AIRTABLE_TOKEN }}
         run: |
-          if [ "${{ github.event_name }}" = "schedule" ]; then
-            TASK="sync-site"
-            FLAG="--execute"
-          else
-            TASK="${{ inputs.task }}"
-            FLAG="--dry-run"
-            if [ "${{ inputs.mode }}" = "execute" ]; then FLAG="--execute"; fi
-          fi
+          node scripts/db/export_site_festivals.mjs > /tmp/site-festivals.json
+          python3 scripts/db/airtable_pipeline.py sync-site --input /tmp/site-festivals.json --execute
+      - name: Run pipeline
+        if: ${{ github.event_name == 'workflow_dispatch' }}
+        env:
+          AIRTABLE_TOKEN: ${{ secrets.AIRTABLE_TOKEN }}
+          TASK: ${{ inputs.task }}
+          MODE: ${{ inputs.mode }}
+        run: |
+          FLAG="--dry-run"
+          if [ "$MODE" = "execute" ]; then FLAG="--execute"; fi
           if [ "$TASK" = "sync-site" ]; then
             node scripts/db/export_site_festivals.mjs > /tmp/site-festivals.json
             python3 scripts/db/airtable_pipeline.py "$TASK" --input /tmp/site-festivals.json "$FLAG"

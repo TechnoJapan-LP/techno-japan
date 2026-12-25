@@ -76,4 +76,26 @@ await checkConditional('/en', 301, '');
 await checkWorkerHeaders('/');
 await checkWorkerHeaders('/nope');
 
+// DB 設定前も API だけが JSON を返し、静的アセットへの問い合わせをしない。
+let assetRequests = 0;
+const noDb = { ASSETS: { async fetch(request) {
+  assetRequests++;
+  return env.ASSETS.fetch(request);
+} } };
+for (const [path, expected] of [['/api/festivals', 503], ['/api/missing', 404]]) {
+  const response = await worker.fetch(new Request(origin + path), noDb);
+  if (response.status !== expected || response.headers.get('X-Robots-Tag') !== 'noindex'
+      || !response.headers.get('Content-Type')?.startsWith('application/json')) {
+    throw new Error(`${path}: expected API JSON ${expected}`);
+  }
+}
+if (assetRequests) throw new Error('API hit the asset binding');
+const staticResponse = await worker.fetch(new Request(origin + '/festivals/rural'), {
+  ...noDb,
+  get DB() { throw new Error('Static routing accessed the DB binding'); },
+});
+if (await staticResponse.text() !== 'RURAL' || staticResponse.headers.has('X-Robots-Tag')) {
+  throw new Error('API routing changed the static response');
+}
+
 console.log('✅ Cloudflare worker routing');

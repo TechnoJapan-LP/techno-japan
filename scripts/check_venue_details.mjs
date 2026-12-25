@@ -16,12 +16,12 @@ const venues = context.__out.VENUES.filter(v => v.name && v.city && v.city !== '
 const festivals = context.__out.FESTIVALS.filter(f => f.name && f.id);
 const practical = new Set(['cash-only','cashless-only','id-required','no-photo','smoking','no-reentry']);
 const practicalLabels = {
-  'cash-only': ['現金のみ', 'CASH ONLY'], 'cashless-only': ['キャッシュレスのみ', 'CASHLESS ONLY'],
-  'id-required': ['要ID', 'ID REQUIRED'], 'no-photo': ['撮影禁止', 'NO PHOTOS'],
-  smoking: ['喫煙可', 'SMOKING'], 'no-reentry': ['再入場不可', 'NO RE-ENTRY'],
+  // 仕様変更: 表の項目名・札・見出しは日英とも英語だけ（編集部の決定（2026-12-23））
+  'cash-only': 'CASH ONLY', 'cashless-only': 'CASHLESS ONLY', 'id-required': 'ID REQUIRED',
+  'no-photo': 'NO PHOTOS', smoking: 'SMOKING', 'no-reentry': 'NO RE-ENTRY',
 };
 const featureLabels = { 'after-hours': 'After-hours', daytime: 'Daytime', vinyl: 'Vinyl', outdoor: 'Outdoor', rooftop: 'Rooftop', listening: 'Listening', 'no-cover': 'No cover' };
-const featureLabel = (feature, lang) => practicalLabels[feature]?.[lang === 'en' ? 1 : 0] || featureLabels[feature] || feature;
+const featureLabel = (feature) => practicalLabels[feature] || featureLabels[feature] || feature;
 const failures = [];
 let nearbyCount = 0;
 let eventSections = 0, upcomingVenues = 0;
@@ -48,18 +48,18 @@ for (const lang of ['ja', 'en']) {
       const labelRe = new RegExp(`<dt[^>]*>\\s*${label.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\$&')}\\s*<\\/dt>([\\s\\S]*?)<\\/div>`);
       return html.match(labelRe)?.[0] || '';
     };
-    const hoursFact = factFor(lang === 'en' ? 'Hours' : '営業時間');
-    const chargeFact = factFor(lang === 'en' ? 'Cover charge' : '料金');
+    const hoursFact = factFor('Hours') || factFor('営業時間');
+    const chargeFact = factFor('Cover charge') || factFor('料金');
     if (hoursFact || chargeFact) failures.push(`${lang}/${venue.id}: 営業時間または料金のFacts行がある`);
     const features = (Array.isArray(venue.features) ? venue.features : String(venue.features || '').split(/[;,]/)).map(x => String(x).trim()).filter(Boolean);
     const genres = (Array.isArray(venue.genre) ? venue.genre : String(venue.genre || '').split('/')).map(x => String(x).trim()).filter(Boolean);
-    const genreLabel = lang === 'en' ? 'Genre' : 'ジャンル';
+    const genreLabel = 'Genre';
     if (genres.length && !new RegExp(`<dt[^>]*>\\s*${genreLabel}\\s*<\\/dt>[\\s\\S]*?${esc(genres[0])}`).test(html)) failures.push(`${lang}/${venue.id}: GENREが基本スペック表に無い`);
-    const featureLabelText = lang === 'en' ? 'Features' : '特徴';
+    const featureLabelText = 'Features';
     const featureFact = factFor(featureLabelText);
     if (features.length) {
       if (!featureFact.includes('venue-feature-list')) failures.push(`${lang}/${venue.id}: Featuresが基本スペック表に無い`);
-      for (const feature of features) if (!featureFact.includes(`>${esc(featureLabel(feature, lang))}<`)) failures.push(`${lang}/${venue.id}: Featuresの${feature}がpillに無い`);
+      for (const feature of features) if (!featureFact.includes(`>${esc(featureLabel(feature))}<`)) failures.push(`${lang}/${venue.id}: Featuresの${feature}がpillに無い`);
     } else if (featureFact) failures.push(`${lang}/${venue.id}: featuresが空なのにFeatures行がある`);
     const mapQuery = venue.lat && venue.lng ? `${venue.lat},${venue.lng}` : (venue.address || '');
     if (mapQuery && !html.includes('>Google Maps ↗</a>')) failures.push(`${lang}/${venue.id}: Google Mapsリンクが無い`);
@@ -74,8 +74,8 @@ for (const lang of ['ja', 'en']) {
     const faqJson = faqLd?.mainEntity?.length || 0;
     if (faqVisible !== faqJson) failures.push(`${lang}/${venue.id}: FAQの表示数(${faqVisible})とJSON-LD(${faqJson})が不一致`);
     /* SEO A6（2026-12 読みやすさ改修で仕様変更。前は見出しを見ていなかった。見出しは常に「Upcoming at 名前」だった）:
-       予定が1件以上 → 見出しは「この会場の予定」（英語 Upcoming at 名前）で Upcoming のボタンあり。
-       予定が0件 → 見出しは「これまでの開催」（英語 Past events at 名前）で Upcoming のボタンも Upcoming の文字も無い。 */
+       予定が1件以上 → 見出しは「Upcoming at 名前」で Upcoming のボタンあり。
+       予定が0件 → 見出しは「Past events at 名前」で Upcoming のボタンも Upcoming の文字も無い。 */
     const events = html.match(/<section class="venue-events"[\s\S]*?<\/section>/)?.[0];
     if (events) {
       eventSections += 1;
@@ -84,12 +84,12 @@ for (const lang of ['ja', 'en']) {
       const hasUpcomingButton = events.includes('data-venue-event-toggle="upcoming"');
       if (upcomingRows) {
         upcomingVenues += 1;
-        const want = lang === 'en' ? 'Upcoming at ' : 'この会場の予定';   // 英語の会場名は表示用の名前（例 Spotify O-EAST）なので頭だけ見る
+        const want = 'Upcoming at ';   // 英語の会場名は表示用の名前（例 Spotify O-EAST）なので頭だけ見る
         if (!heading.includes(want)) failures.push(`${lang}/${venue.id}: 予定${upcomingRows}件なのに見出しが「${heading}」`);
         if (!hasUpcomingButton) failures.push(`${lang}/${venue.id}: 予定があるのに Upcoming のボタンが無い`);
         if (!events.includes('data-venue-event-default="upcoming"')) failures.push(`${lang}/${venue.id}: 予定があるのに最初に過去の回を出す`);
       } else {
-        const want = lang === 'en' ? 'Past events at ' : 'これまでの開催';
+        const want = 'Past events at ';
         if (!heading.includes(want) || /upcoming|この会場の予定|これからの予定/i.test(heading)) failures.push(`${lang}/${venue.id}: 予定0件なのに見出しが「${heading}」`);
         if (hasUpcomingButton) failures.push(`${lang}/${venue.id}: 予定0件なのに Upcoming のボタンがある`);
       }

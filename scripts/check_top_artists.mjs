@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-/* TOP の件数の1行（「掲載中 フェス N・アーティスト N・会場 N」）を確かめる。
+/* TOP の件数の1行（「Listed N festivals · N artists · N venues」）を確かめる。
+   仕様変更: 日本語ページも英語ページと同じ言葉（編集部の決定（2026-12-23））。前は「掲載中 フェス N・…」。
    2026-12 読みやすさ改修で仕様変更。前はトップのアーティストの欄（Playing soon・6人・Shuffle）が
    出演予定を優先し、品切れ時も補充できるかを見ていた。運営の決定（トップの演出と欄を減らす）でアーティストと会場の欄を
    トップから外し、件数の1行から各一覧へ行く形にしたので、次を確かめる形に書き換えた。
@@ -47,12 +48,11 @@ function render(lang, source) {
 }
 function check(label, html, lang, counts) {
   const p = lang === 'en' ? '/en' : '';
-  const expected = lang === 'en'
-    ? [[`${p}/festivals.html`, `${counts.f} festival${counts.f === 1 ? '' : 's'}`], [`${p}/artists.html`, `${counts.a} artist${counts.a === 1 ? '' : 's'}`], [`${p}/venues.html`, `${counts.v} venue${counts.v === 1 ? '' : 's'}`]]
-    : [['/festivals.html', `フェス ${counts.f}`], ['/artists.html', `アーティスト ${counts.a}`], ['/venues.html', `会場 ${counts.v}`]];
+  const expected = [[`${p}/festivals.html`, `${counts.f} festival${counts.f === 1 ? '' : 's'}`], [`${p}/artists.html`, `${counts.a} artist${counts.a === 1 ? '' : 's'}`], [`${p}/venues.html`, `${counts.v} venue${counts.v === 1 ? '' : 's'}`]];
   const links = [...html.matchAll(/<a href="([^"]+)">([^<]+)<\/a>/g)].map((match) => [match[1], match[2]]);
   if (JSON.stringify(links) !== JSON.stringify(expected)) failures.push(`${label}: ${JSON.stringify(links)} / 期待 ${JSON.stringify(expected)}`);
-  if (!html.includes(lang === 'en' ? 'Listed' : '掲載中')) failures.push(`${label}: 「${lang === 'en' ? 'Listed' : '掲載中'}」が無い`);
+  if (!html.includes('Listed')) failures.push(`${label}: 「Listed」が無い`);
+  if (/[぀-ヿ一-鿿]/.test(html.replace(/<[^>]+>/g, ''))) failures.push(`${label}: 件数の1行に日本語が残っている`);
 }
 const real = {f: festivals.length, a: artists.length, v: venues.length};
 check('実データ JA', render('ja', dataSource), 'ja', real);

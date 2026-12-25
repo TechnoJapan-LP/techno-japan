@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
-import { articleEntityRefWarnings, articleRefIds, prioritizeEntityArticles, VENUE_AUTO_MATCH_EXCLUDE, venueAutoMatchName, venueNameMatches, venueStoryNames } from './lib/article-entity-links.mjs';
+import { articleEntityRefWarnings, articleExplicitVenueIds, articleRefIds, articleVenueMarkIds, prioritizeEntityArticles, VENUE_AUTO_MATCH_EXCLUDE, venueAutoMatchName, venueNameMatches, venueStoryNames } from './lib/article-entity-links.mjs';
 import { isArticleLive } from './article-visibility.mjs';
 
 const articles = [
@@ -72,6 +72,22 @@ assert.equal(venueStoryNames({ name: 'BONOBO', desc: 'bar bonobo' }).some((n) =>
 assert.deepEqual(prioritizeEntityArticles([{ id: 'x', status: 'published', title: 'Enter the room', venueIds: [] }], 'enter', 'venueIds',
   (article) => venueNameMatches(article.title, 'Enter')).map((a) => a.id), []);
 
+/* 本文の [[venue:id|…]] の印は、venueIds と同じ明示の指定（2026-12 仕様変更。前は venueIds だけを明示と数えていた）。
+   印の読み方は、本文の印をリンクに変える所と同じ（小文字の id。日英どちらの本文でもよい）。
+   印が無ければ、大文字小文字だけ違う書き方や、自動判定から外した会場の名前には、今までどおり当たらない。 */
+assert.deepEqual(articleVenueMarkIds({ body: '<p>[[venue:mitsuki|Mitsuki]]と[[venue:vent]]、[[artist:womb]]</p>', body_en: '[[venue:mitsuki]] [[venue:club-metro|METRO]]' }), ['mitsuki', 'vent', 'club-metro']);
+assert.deepEqual(articleVenueMarkIds({ body: '[[venue:MITSUKI]] [[venue:]] [venue:vent] /venues/womb.html', body_en: null }), []);
+assert.deepEqual(articleExplicitVenueIds({ venueIds: ['womb'], body: '[[venue:womb|WOMB]] [[venue:mitsuki]]' }), ['womb', 'mitsuki']);
+const markArticles = [
+  { id: 'plain', status: 'published', body: 'at Mitsuki, Enter the room' },
+  { id: 'draft-mark', status: 'draft', body: '[[venue:mitsuki]]' },
+  { id: 'ja-mark', status: 'published', body: '[[venue:mitsuki|Mitsuki]] [[venue:enter]]' },
+  { id: 'en-mark', status: 'published', body_en: '[[venue:mitsuki|Mitsuki]]' },
+];
+assert.deepEqual(prioritizeEntityArticles(markArticles, 'mitsuki', 'venueIds', () => false).map((a) => a.id), ['ja-mark', 'en-mark']);
+assert.deepEqual(prioritizeEntityArticles(markArticles, 'enter', 'venueIds', () => false).map((a) => a.id), ['ja-mark']);
+assert.deepEqual(prioritizeEntityArticles(markArticles, 'mitsuki', 'artistIds', () => false), [], '会場の印は会場だけに効く');
+
 // 生成された会場ページの Stories を、記事のデータと突き合わせる（日英）。
 const LP = path.join(process.cwd(), 'LP');
 const ctx = {};
@@ -81,6 +97,8 @@ const { VENUES, ARTICLES } = ctx.__out;
 const articleById = new Map(ARTICLES.map((a) => [String(a.id), a]));
 const storyFailures = [];
 let storyPairs = 0;
+let markPairs = 0;
+const STORIES_MAX = 3;   // 会場ページの Stories の本数（prioritizeEntityArticles の初期値と同じ）
 for (const venue of VENUES) {
   for (const dir of ['venues', 'en/venues']) {
     const file = path.join(LP, dir, `${venue.id}.html`);
@@ -92,19 +110,30 @@ for (const venue of VENUES) {
       storyPairs += 1;
       const article = articleById.get(id);
       if (!article || !isArticleLive(article)) { storyFailures.push(`${dir}/${venue.id}: 公開されていない記事 ${id}`); continue; }
-      const explicit = articleRefIds(article, 'venueIds').includes(String(venue.id).toLowerCase());
+      const explicit = articleExplicitVenueIds(article).includes(String(venue.id).toLowerCase());
       const names = venueStoryNames(venue);
       const word = [article.title, article.title_en, article.body, article.body_en].some((value) => names.some((n) => venueNameMatches(value, n)));
       if (!explicit && !word) storyFailures.push(`${dir}/${venue.id}: 会場名が単語として出てこない記事 ${id}`);
     }
-    // 自動判定から外した会場（2026-12 検収で仕様変更。前は unit だけを見ていた）は、venueIds の記事だけ
-    if (!venueAutoMatchName(venue.name) && ids.length && !ids.every((id) => articleRefIds(articleById.get(id), 'venueIds').includes(String(venue.id).toLowerCase()))) {
-      storyFailures.push(`${dir}/${venue.id}: 自動判定から外した会場に venueIds の無い記事が Stories に出ている（${ids.join(', ')}）`);
+    // 本文に会場の印がある記事は、その会場のページの Stories に出る（2026-12 で追加）。
+    // 明示の指定の記事が3本を超える時だけ、3本とも明示の記事である事を見る（全部は入らないため）
+    const venueId = String(venue.id).toLowerCase();
+    const explicitArticles = ARTICLES.filter((a) => isArticleLive(a) && articleExplicitVenueIds(a).includes(venueId));
+    for (const article of explicitArticles.filter((a) => articleVenueMarkIds(a).includes(venueId))) {
+      markPairs += 1;
+      if (ids.includes(String(article.id))) continue;
+      if (explicitArticles.length > STORIES_MAX && ids.length === STORIES_MAX && ids.every((id) => explicitArticles.some((a) => String(a.id) === id))) continue;
+      storyFailures.push(`${dir}/${venue.id}: 本文に [[venue:${venueId}]] の印がある記事 ${article.id} が Stories に出ていない`);
+    }
+    // 自動判定から外した会場（2026-12 検収で仕様変更。前は unit だけを見ていた）は、明示の指定（venueIds か本文の印）の記事だけ
+    if (!venueAutoMatchName(venue.name) && ids.length && !ids.every((id) => articleExplicitVenueIds(articleById.get(id)).includes(venueId))) {
+      storyFailures.push(`${dir}/${venue.id}: 自動判定から外した会場に、venueIds も本文の印も無い記事が Stories に出ている（${ids.join(', ')}）`);
     }
   }
 }
 assert.deepEqual(storyFailures, [], storyFailures.join('\n'));
-console.log(`venue stories: ${storyPairs} 組（日英）すべて venueIds か単語としての一致`);
+console.log(`venue stories: ${storyPairs} 組（日英）すべて venueIds・本文の印・単語としての一致のどれか`);
+console.log(`venue marks: ${markPairs} 組（日英）すべて Stories に出ている`);
 
 // 新しい会場の名前が普通の英単語なら知らせる（辞書がある環境だけ。止めない。外すかは人が決めて上の一覧に足す）
 const DICT = '/usr/share/dict/words';

@@ -23,14 +23,15 @@ import re
 import subprocess
 import unicodedata
 from collections import Counter
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
-
-import openpyxl
 
 ROOT = Path(__file__).resolve().parents[2]
 XLSX = ROOT / 'data/migration/Techno.Japan.xlsx'
 OUT = ROOT / 'data/migration/out'
-OUT.mkdir(parents=True, exist_ok=True)
+E_HEADER = ['edition_id', 'Festival', 'year', 'date_start_d', 'date_end_d',
+            'date_precision', 'country', 'city', 'location', 'source_url',
+            'event_status', 'ticket_status', 'source_tab', 'confidence']
 
 # ---- 語彙の変換表（2026-08-19 ユーザー確定）----
 # 大分類4つ（TECHNO/HOUSE/AMBIENT/DOWNTEMPO）＋独立2つ（DEEP/HARD TECHNO）。
@@ -172,7 +173,38 @@ def write_csv(path, header, rows):
         w = csv.writer(f); w.writerow(header); w.writerows(rows)
     print(f'  {path.name:<22} {len(rows)}行')
 
+def confirmed_date(value):
+    if not value or not re.fullmatch(r'[0-9]{4}-[0-9]{2}-[0-9]{2}', value):
+        return ''
+    try:
+        return date.fromisoformat(value).isoformat()
+    except ValueError:
+        return ''
+
+
+def build_edition_rows(fest_rows, today=None):
+    if today is None:
+        today = datetime.now(timezone(timedelta(hours=9))).date()
+    cutoff = today.isoformat()
+    rows = []
+    for row in fest_rows:
+        name, slug, tier = row[:3]
+        start, end, precision = row[13:16]
+        if tier != 'directory' or not start or not slug:
+            continue
+        year = start[:4]
+        start_day = confirmed_date(start) if precision == 'confirmed' else ''
+        end_day = confirmed_date(end) if precision == 'confirmed' else ''
+        status = 'scheduled' if (end_day or start_day) >= cutoff else 'unknown'
+        rows.append([f'{slug}-{year}', name, year, start_day, end_day, precision,
+                     row[4], row[6], '', '', status, '', row[18], 'low'])
+    return rows
+
+
 def main():
+    import openpyxl
+
+    OUT.mkdir(parents=True, exist_ok=True)
     wb = openpyxl.load_workbook(XLSX, read_only=True, data_only=True)
     site = site_data()
     used_slugs = {}
@@ -320,18 +352,7 @@ def main():
     write_csv(OUT/'media.csv', M_HEADER, med_rows)
 
     # ---------- Editions（日付が取れた directory フェスのみ）----------
-    E_HEADER = ['edition_id','Festival','year','date_start','date_end','date_precision',
-                'edition_status','source_tab','confidence']
-    ed_rows = []
-    for r in fest_rows:
-        name, slug, tier = r[0], r[1], r[2]
-        ds, de, prec = r[13], r[14], r[15]
-        if tier != 'directory' or not ds or not slug:
-            continue
-        year = ds[:4]
-        status = 'finished' if ds < '2026-08-19' else 'announced'
-        ed_rows.append([f'{slug}-{year}', name, year, ds, de, prec, status, r[18], 'low'])
-    write_csv(OUT/'editions.csv', E_HEADER, ed_rows)
+    write_csv(OUT/'editions.csv', E_HEADER, build_edition_rows(fest_rows))
 
     # ---------- issues / pilot ----------
     write_csv(OUT/'issues.csv', ['タブ','名前','種類','詳細'], issues)

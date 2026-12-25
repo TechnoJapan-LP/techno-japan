@@ -1,6 +1,6 @@
 {
-  "_generatedAt": "2026-12-15T09:56:37.253Z",
-  "count": 160,
+  "_generatedAt": "2026-12-23T07:38:55.794Z",
+  "count": 163,
   "items": [
     {
       "ID": "dj-nobu",
@@ -2679,6 +2679,66 @@
       "imagePosition": "center top",
       "BOOKING_AGENCY": "Interbeing Agency",
       "BOOKING_CHECKED": "2026-12"
+    },
+    {
+      "ID": "takaaki-itoh",
+      "NAME": "Takaaki Itoh",
+      "CITY": "SENDAI",
+      "COUNTRY": "JAPAN",
+      "GENRE": "TECHNO",
+      "IMAGE": "images/artists/takaaki-itoh.jpg",
+      "BIO": "テクノDJ／プロデューサー。90年代初頭に日本のテクノシーンに関わり始め、1994年から北日本でパーティーを開いた。1996年に制作を始め、1998年に英国の Electracom から初の EP『Byte』を発表。2002年に Anti と共同でレーベル Wols を立ち上げた。Modularz や Planet Rhythm にも作品があり、2017年に Att Series から『Overdue Notification』、2018年に Mord から『Disciplinary Synthetics』を発表。rural（2015、2016、2025）、御月民 -OTSUKIMI-（2020、2021）、Re:birth Festival（2017、2021）、SPRING LOVE 春風（2023）、EDEN（2024）、Sawagi Festival（2024、2025）に出演。",
+      "INSTAGRAM": "https://www.instagram.com/wolstakaakiitoh/",
+      "SOUNDCLOUD": "https://soundcloud.com/takaaki_itoh",
+      "BANDCAMP": "https://wolsrecords.bandcamp.com/",
+      "STATUS": "published",
+      "metaDescription": "日本のテクノを牽引するDJ／プロデューサー、Takaaki Itohのプロフィール。1998年の初EP発表からWols設立、MordやModularzでのリリース、ruralやRe:birth Festivalなど主要フェス出演まで、30年の歩みを総覧。",
+      "name_en": "Takaaki Itoh",
+      "bio_en": "Takaaki Itoh is a techno DJ and producer. He got involved in Japan's techno scene in the early '90s and began throwing parties in northern Japan in 1994. He started producing in 1996, and his first EP, Byte, came out on the UK label Electracom in 1998. In 2002 he co-founded the label Wols with Anti. He has also released on Modularz and Planet Rhythm, along with Overdue Notification on Att Series (2017) and Disciplinary Synthetics on Mord (2018). He has played rural (2015, 2016, 2025), OTSUKIMI (2020, 2021), Re:birth Festival (2017, 2021), SPRING LOVE Harukaze (2023), EDEN (2024) and Sawagi Festival (2024, 2025).",
+      "BOOKING_ASIA_AGENCY": "WOLS",
+      "BOOKING_ASIA_URL": "wolsbooking@gmail.com",
+      "BOOKING_ASIA_TERRITORY": "JAPAN"
+    },
+    {
+      "ID": "satoshi-tomiie",
+      "NAME": "Satoshi Tomiie",
+      "CITY": "NEW YORK",
+      "COUNTRY": "USA",
+      "GENRE": "HOUSE",
+      "IMAGE": "images/artists/satoshi-tomiie.jpg",
+      "BIO": "東京出身、ニューヨークを拠点とするDJ／プロデューサー。1989年に Frankie Knuckles との共作で Robert Owens が歌う「Tears」を FFRR から発表し、その後ニューヨークに移って Def Mix の一員として制作やリミックスを手がけた。90年代初頭には坂本龍一のツアーにキーボードで参加。U2、Mariah Carey、David Bowie らのリミックスも担当。Sony から初のアルバム『Full Lick』を発表し、Hector Romero とレーベル SAW Recordings を立ち上げた。2002年に Global Underground『Nubreed 006』のミックスを担当。2015年には自身のレーベル Abstract Architecture から2作目のアルバム『New Day』を発表。2025年に MUTEK.JP に出演。",
+      "INSTAGRAM": "https://www.instagram.com/satoshi_tomiie/",
+      "SOUNDCLOUD": "https://soundcloud.com/satoshitomiie",
+      "BANDCAMP": "https://satoshitomiie.bandcamp.com/",
+      "STATUS": "published",
+      "metaDescription": "東京出身・NY拠点のDJ／プロデューサー Satoshi Tomiie。Frankie Knuckles との名曲 Tears から Def Mix、坂本龍一ツアー参加、U2やDavid Bowieのリミックス、Global Underground、最新作 New Day、2025年MUTEK.JP出演まで軌跡を辿る。",
+      "name_en": "Satoshi Tomiie",
+      "bio_en": "Satoshi Tomiie is a Tokyo-born DJ and producer based in New York. In 1989 he released Tears on FFRR, co-produced with Frankie Knuckles and sung by Robert Owens, then moved to New York and worked as a producer and remixer as part of Def Mix. In the early '90s he toured with Ryuichi Sakamoto as a keyboard player. His remix credits include U2, Mariah Carey and David Bowie. He released his debut album Full Lick on Sony, and launched the label SAW Recordings with Hector Romero. In 2002 he mixed Nubreed 006 for Global Underground. In 2015 he released his second album, New Day, on his own label Abstract Architecture. He played MUTEK.JP in 2025.",
+      "BOOKING_AGENCY": "Interwave",
+      "BOOKING_URL": "booking@interwave.live",
+      "BOOKING_TERRITORY": "https://interwave.live/",
+      "BOOKING_ASIA_AGENCY": "JAPAN",
+      "BOOKING_ASIA_URL": "seijihitomi@i.softbank.jp",
+      "BOOKING_ASIA_TERRITORY": "JAPAN"
+    },
+    {
+      "ID": "tomoki-tamura",
+      "NAME": "Tomoki Tamura",
+      "CITY": "BERLIN",
+      "COUNTRY": "GERMANY",
+      "GENRE": "HOUSE",
+      "IMAGE": "images/artists/tomoki-tamura.jpg",
+      "BIO": "大阪出身、ベルリンを拠点とするDJ／プロデューサー。ロンドンに移り、2004年にパーティー HOLIC を始めた。HOLIC は2007年から2009年まで The End / AKA でレジデントを持ち、その後、東京の WOMB でも開かれた。ロンドンでは Fabric や Ministry of Sound でもプレイしている。2012年にレーベル Holic Trax を立ち上げ、サブレーベルとして Boothoic、Monoklo、Tom Tam Club を持つ。Four:Twenty、SAW Recordings、Nite Grooves、Classic などからも作品を出し、Tuccillo とのデュオ Doublet でも活動する。THE STAR FESTIVAL（2013、2016）、TREKs（2022、2023）に出演。",
+      "INSTAGRAM": "https://www.instagram.com/tomoooooki__tamura/",
+      "SOUNDCLOUD": "https://soundcloud.com/tomoki-tamura",
+      "BANDCAMP": "https://tomokitamura.bandcamp.com/",
+      "STATUS": "published",
+      "metaDescription": "大阪出身でベルリンを拠点に活動するDJ兼プロデューサー、Tomoki Tamura。ロンドンで立ち上げたパーティーHOLICからFabricやMinistry of Soundでのプレイ、レーベルHolic Trax設立、Tuccilloとのデュオ Doubletまで、その軌跡と作品を紹介。",
+      "name_en": "Tomoki Tamura",
+      "bio_en": "Tomoki Tamura is an Osaka-born DJ and producer based in Berlin. After moving to London he started the party HOLIC in 2004, which held a residency at The End / AKA from 2007 to 2009 and later also ran at WOMB in Tokyo. In London he has also played Fabric and Ministry of Sound. In 2012 he launched the label Holic Trax, which he runs alongside the sub-labels Boothoic, Monoklo and Tom Tam Club. He has also released on Four:Twenty, SAW Recordings, Nite Grooves and Classic, among others, and works with Tuccillo as the duo Doublet. He has played THE STAR FESTIVAL (2013, 2016) and TREKs (2022, 2023).",
+      "BOOKING_AGENCY": "Interwave",
+      "BOOKING_URL": "https://interwave.live/",
+      "BOOKING_TERRITORY": "WORLDWIDE"
     }
   ]
 }

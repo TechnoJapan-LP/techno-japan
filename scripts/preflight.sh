@@ -92,6 +92,7 @@ run "記事の開催回と出演者の自動紐づけ"    node scripts/test_arti
 run "記事シェア画像"                    node scripts/check_article_share_card.mjs
 run "記事とアーティスト・会場の明示リンク" node scripts/check_article_entity_links.mjs
 run "内部リンクが生きている"            python3 scripts/check_internal_links.py
+run "位置へ飛ぶリンクの行き先がある"      node scripts/check_anchor_targets.mjs   # 2026-12: href="#x"・"ページ#x" の id があるか（上の検査は # から後ろを見ない）
 run "日本語・英語トップURL"              python3 scripts/check_top_links.py
 run "構造化データと AI 向けファイル"       node scripts/check_jsonld.mjs
 run "タイトル長と終了年"                  node scripts/check_titles.mjs
@@ -116,6 +117,8 @@ run "LINEUP 非公開アーティストの参照判定" node scripts/check_lineu
 run "フェス PROGRAMS 共有レンダラー"       node scripts/check_festival_programs.mjs
 run "EDITIONS欠落フェスの公開補完"        node scripts/check_fetch_data_editions.mjs
 run "次回開催の提案と反映（模擬GAS）"       node scripts/test_edition_proposals.mjs
+run "Airtable 提案反映と開催回の変換"      python3 -B scripts/test_airtable_pipeline.py
+run "D1 読み取りコピー SQL"                 python3 -B scripts/test_d1_sync.py
 run "開催回フライヤー選択"                  node scripts/test_pick_flyer.mjs
 run "preflight runner 自己テスト"             bash scripts/test_preflight_runner.sh
 run "preflight の同時実行ロック" bash scripts/check_preflight_lock.sh
@@ -126,6 +129,7 @@ run "?v の上げ忘れが無い"               python3 scripts/check_asset_vers
 run "生成側に ?v のべた書きが無い"      python3 scripts/check_no_hardcoded_versions.py
 run "Service Worker の経路"             node scripts/check_sw_routing.mjs
 run "Cloudflare Worker の経路"          node scripts/check_cloudflare_worker.mjs
+run "世界フェス検索 API"                node scripts/check_festivals_api.mjs
 run "Cloudflare のヘッダー"             node scripts/check_cloudflare_headers.mjs
 run "CSS / JS の参照先が実在する"       python3 scripts/check_asset_paths.py
 run "APPLY Google Form 対応"            node scripts/check_apply_form.mjs
@@ -195,6 +199,7 @@ echo
 echo "▸ 実際に描画して見るもの"
 if [ "$FAST" = "1" ]; then
   skip "ハブページが JS 込みで描ける"
+  skip "世界フェス検索の実ブラウザ操作"
   skip "CMS フォームの重なり"
   skip "CMS動画・音源の埋め込み"
   skip "地図が全国の会場を出す"
@@ -205,6 +210,7 @@ else
   wait_for_low_load_
   run_timeout 480 "ハブページが JS 込みで描ける"    python3 scripts/check_hub_pages.py --budget 15000
   run "全ページのスクロール"            node scripts/check_page_scroll.mjs
+  run "世界フェス検索の実ブラウザ操作"    node scripts/check_festival_finder.mjs
   run_timeout 600 "読み込み中のずれ（CLS）"       node scripts/check_hub_cls.mjs
   run_timeout 600 "EN画面の可視日本語"       node scripts/check_en_visible_japanese.mjs
   run "CMS フォームの重なり"            node scripts/check_cms_layout.mjs
@@ -224,7 +230,7 @@ run "ARTICLE本番表示プレビュー"          node scripts/check_cms_article
   run "記事シェアボタンの描画サイズ"          node scripts/check_article_share.mjs
   run_timeout 120 "記事見出しの折り返し"        node scripts/check_article_heading_breaks.mjs
   run_timeout 120 "TOP THIS WEEK"             node scripts/check_top_this_week.mjs
-run "TOP ARTISTSランダム表示"             node scripts/check_top_artists.mjs
+run "TOP の件数の1行"                    node scripts/check_top_artists.mjs
   run "TOP 最初の画面"                    node scripts/check_top_intro.mjs   # 2026-12 演出をやめたので名前を変えた（前は「TOP オープニング」）
   run "フェス詳細の行動計測"                node scripts/check_festival_tracking.mjs
   run "地図が全国の会場を出す"          node scripts/check_map_nationwide.mjs
@@ -240,12 +246,14 @@ run "TOP ARTISTSランダム表示"             node scripts/check_top_artists.m
     && run "モバイル検索モーダル"         node scripts/check_search_modal.mjs
   [ -f scripts/check_safe_area_header.mjs ] \
     && run "safe-area ヘッダー"            node scripts/check_safe_area_header.mjs
-  # 2026-12 読みやすさ改修: 2段の日本語のメニューがロゴと重ならず1行に収まるか、マウスの印が白の引き算か
+  # 上のメニュー（日英とも英語だけの1段。2026-12-23 に2段から変えた）がロゴと重ならず1行に収まるか、マウスの印が白の引き算か
   run_timeout 300 "上のメニューの収まり"       node scripts/check_nav_fit.mjs
+  # 編集部の決定（2026-12-23）: 日本語ページの案内（メニュー・見出し・札・絞り込み・ボタン）が英語だけか。全種類のページ × 幅2。実測 約2分
+  run_timeout 420 "日本語ページの案内は英語だけ"  node scripts/check_ja_nav_english.mjs
   # 2026-12 ユニット6: ツアーのページ。受付の栓（準備中）・日程の出し分け（日付を固定）・禁止語・フォーム（送らずに確かめる）
   run_timeout 300 "ツアーのページ"             node scripts/check_tour_page.mjs
-  # 2026-12 読みやすさ改修: 102ページ × 幅2（1366・390）で、明るい地と黒い地の文字の比（4.5 / 大きい字 3）と
-  # 12px 未満の文字を数える。1回 約2分（実測 1分50秒前後）。重いので FAST では省き、時間切れは 600 秒にした。
+  # 2026-12 読みやすさ改修: 全種類のページ × 幅2（1366・390）で、黒い地の文字の比（4.5 / 大きい字 3）、明るい面の残り、線の背景（.tj-bg）と
+  # 12px 未満の文字を数える。ボタンなどを乗せた時・押した時・選んだ時の色と、赤い面も見る。1回 約4分（実測 241秒）。重いので FAST では省き、時間切れは 600 秒にした。
   run_timeout 600 "文字と地の色の比（全ページ）"  node scripts/check_contrast_theme.mjs
 fi
 

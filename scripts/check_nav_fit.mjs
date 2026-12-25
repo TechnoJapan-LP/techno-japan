@@ -2,11 +2,12 @@
 /* 上のメニューが、ロゴとぶつからず1行に収まるか。マウスの印が見える色か。
 
    ■ なぜ必要か（2026-12 読みやすさ改修）
-   上のメニューを「日本語 14px の下に英字 10px」の2段にし、項目にツアーを足した。
+   項目にツアーを足した。2026-12-18 は「日本語の下に英字」の2段だったが、編集部の決定（2026-12-23）で
+   日本語ページも英語だけの1段にした（仕様変更。2段の印が残っていない事と、1段で折れない事を見る）。
    幅が足りない所ではロゴとメニューが重なる。check_header_logo.mjs はロゴの幅を
    文字で見るだけで、描画した重なりは測らない。そこで幅ごとに描いて数える。
    あわせて、自前のマウスの印（.cursor-dot / .cursor-ring）は色の引き算で描くので、
-   白で描かないと明るい地でも黒いメニューでも見えなくなる。比の検査は文字しか
+   白で描かないと地の上でもメニューの上でも見えなくなる。比の検査は文字しか
    見ないので、ここで印の色を見る。
 
    ■ 何を見るか（日本語ページと英語ページ。トップ・ニュース一覧・記事・About）
@@ -14,6 +15,7 @@
    1. 三本線が出ていない幅では、ロゴの右端 + 16px ≦ メニューの最初の項目の左端
    2. メニューの項目どうしが重ならず、文字が箱からはみ出さない
    2b. メニューの項目の縦の中心のずれが 8px 以内（折り返していない）
+   2c. メニューの項目がどれも1行で、日本語を含まない（日本語ページも）。並びは News から About までの6つ
    3. 上のメニューの高さが 64px
    4. 三本線が出る幅では、メニューの項目が見えず三本線が見える。押すと携帯のメニューが開く
    5. 幅 1366 で .cursor-dot の背景が白、.cursor-ring の線が白、どちらも mix-blend-mode: difference。
@@ -34,6 +36,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const LP = path.join(ROOT, 'LP');
+const NAV_LABELS = ['news', 'festivals', 'artists', 'venues', 'tour', 'about'];
 const SWEEP = process.argv.includes('--sweep');
 const PAGES = ['/', '/news.html', '/articles/bondisco-2026-info.html', '/about.html',
   '/en/index.html', '/en/news.html', '/en/articles/bondisco-2026-info.html', '/en/about.html',
@@ -68,7 +71,7 @@ const ADD_TOUR = `(() => {
   const t = about.cloneNode(true);
   t.removeAttribute('aria-current');
   t.setAttribute('href', document.documentElement.lang === 'en' ? '/en/tour.html' : '/tour.html');
-  if (t.querySelector('.nav-ja')) { t.querySelector('.nav-ja').textContent = 'ツアー'; t.querySelector('.nav-en').textContent = 'TOUR'; } else t.textContent = 'Tour';
+  t.textContent = document.documentElement.lang === 'en' ? 'Tour' : 'TOUR';
   about.before(t);
   return true;
 })()`;
@@ -80,6 +83,10 @@ const MEASURE = `(() => {
   const vis = (e) => { if (!e) return false; const s = getComputedStyle(e); const r = e.getBoundingClientRect(); return s.display !== 'none' && s.visibility !== 'hidden' && r.width > 0 && r.height > 0; };
   const items = links ? [...links.children].filter(vis) : [];
   const mids = items.map(i => { const b = i.getBoundingClientRect(); return Math.round((b.top + b.bottom) / 2); });
+  /* 1項目の文字が何行か（文字の四角の上端の種類を数える） */
+  const lines = items.map(i => { const tops = new Set(); const w = document.createTreeWalker(i, NodeFilter.SHOW_TEXT); while (w.nextNode()) { const r = document.createRange(); r.selectNodeContents(w.currentNode); for (const q of r.getClientRects()) if (q.width > 0) tops.add(Math.round(q.top / 4)); } return tops.size; });
+  const labels = links ? [...links.querySelectorAll(':scope > a')].map(a => a.textContent.replace(/\\s+/g, ' ').trim()) : [];
+  const jaInNav = [...nav.querySelectorAll('.nav-links > *')].map(e => e.textContent).filter(t => /[\\u3040-\\u30ff\\u4e00-\\u9fff]/.test(t) && t.trim() !== '日本語');
   /* 項目どうしが重なっていないか、項目の中の文字が箱からはみ出していないか */
   let squeezed = 0;
   items.forEach((it, i) => {
@@ -95,7 +102,7 @@ const MEASURE = `(() => {
   return {
     navH: Math.round(nav.getBoundingClientRect().height), linksVisible: vis(links), burgerVisible: vis(burger),
     gap: first ? Math.round(first.left - lr.right) : null, logoRight: Math.round(lr.right),
-    squeezed, midSpread: mids.length ? Math.max(...mids) - Math.min(...mids) : 0, mids, itemCount: items.length, overflow: links ? links.scrollWidth > links.clientWidth + 1 : false,
+    lines, labels, jaInNav, oldTwoLine: document.querySelectorAll('.nav-ja, .nav-en').length, squeezed, midSpread: mids.length ? Math.max(...mids) - Math.min(...mids) : 0, mids, itemCount: items.length, overflow: links ? links.scrollWidth > links.clientWidth + 1 : false,
     cursor: dot ? { dotBg: ds.backgroundColor, dotBlend: ds.mixBlendMode, ringBorder: rs.borderTopColor, ringBlend: rs.mixBlendMode, dotZ: Number(ds.zIndex), navZ: Number(getComputedStyle(nav).zIndex) } : null,
   };
 })()`;
@@ -148,6 +155,9 @@ try {
           const m = await evaluate(MEASURE);
           const tag = `${p} @${w}${withTour ? '（ツアー込み）' : ''}`;
           checks++;
+          if (m.jaInNav.length) failures.push(`${tag}: メニューに日本語 ${JSON.stringify(m.jaInNav)}`);
+          if (m.oldTwoLine) failures.push(`${tag}: 2段のメニューの印（.nav-ja / .nav-en）が ${m.oldTwoLine} 個残っている`);
+          if (!withTour && m.labels.slice(0, NAV_LABELS.length).map((t) => t.toLowerCase()).join() !== NAV_LABELS.join()) failures.push(`${tag}: メニューの並び ${m.labels.join(' / ')}`);
           if (m.navH !== 64) failures.push(`${tag}: メニューの高さ ${m.navH}px（64px 必須）`);
           if (w <= BP) {
             if (m.linksVisible) failures.push(`${tag}: 三本線の幅（${BP}px 以下）なのにメニューの項目が見える`);
@@ -156,6 +166,7 @@ try {
             if (!m.linksVisible) failures.push(`${tag}: メニューの項目が見えない`);
             if (m.burgerVisible) failures.push(`${tag}: 三本線の幅でないのに三本線が見える`);
             if (m.gap === null || m.gap < 16) failures.push(`${tag}: ロゴとメニューの間が ${m.gap}px（16px 以上必須）`);
+            if (m.lines.some((n) => n > 1)) failures.push(`${tag}: メニューの項目の中で折り返している（行数 ${m.lines.join(',')}）`);
             if (m.midSpread > 8) failures.push(`${tag}: メニューの項目が折り返している（縦の中心 ${m.mids.join(',')}）`);
             if (m.overflow) failures.push(`${tag}: メニューの項目がはみ出している`);
             if (m.squeezed) failures.push(`${tag}: メニューの項目が押しつぶされて重なっている（${m.squeezed}か所）`);

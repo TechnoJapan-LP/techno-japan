@@ -55,6 +55,14 @@ assert.throws(
   () => renderArticleShortcodes('No cards here\n[[calendar]]'),
   /eventカードが0件/
 );
+// 月の絞り込みは「〜」と「..」のどちらでも同じ結果になる
+const rangeSource = '[[event|A|2026-12-28|Tokyo]]\n[[event|B|2027-03-01|Tokyo]]\n';
+const waveRange = renderArticleShortcodes(rangeSource + '[[calendar|2026-12〜2027-02]]', { lang: 'ja' }).html;
+assert.match(waveRange, /href="#ev-a-1"/);
+assert.doesNotMatch(waveRange, /href="#ev-b-2"/);
+assert.equal(waveRange, renderArticleShortcodes(rangeSource + '[[calendar|2026-12..2027-02]]', { lang: 'ja' }).html);
+assert.throws(() => renderArticleShortcodes(rangeSource + '[[calendar|2027-02〜2026-12]]'), /期間が逆順/);
+assert.throws(() => renderArticleShortcodes(rangeSource + '[[calendar|2026-12-2027-02]]'), /期間が不正/);
 assert.equal(safeUrl('https://example.com/a?b=1'), 'https://example.com/a?b=1');
 assert.equal(safeUrl('javascript:alert(1)'), '');
 

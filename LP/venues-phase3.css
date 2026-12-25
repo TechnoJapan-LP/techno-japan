@@ -44,7 +44,7 @@ html.tj-venues-hydrating:not(.tj-venues-rendered) .venues-grid-section {
 .venues-map-icon { font-size: 14px; line-height: 1; }
 .venues-featured-section { padding-top: 40px; }
 .venues-featured { display: grid; grid-template-columns: 7fr 5fr; gap: 40px; align-items: stretch; }
-/* 地は黒い区画の #080808。地図が出るまで・出ない時に明るい地にしない（前は rgba(240,237,232,.03)。2026-12 検収の直しで検査が拾った） */
+/* 自前の不透明な地。地図が出るまで・出ない時も後ろの線と重ならない（2026-12 検収） */
 .venue-map { position: relative; z-index: 0; aspect-ratio: 4 / 3; min-width: 0; overflow: hidden; background: #080808; background-image: repeating-linear-gradient(90deg, rgba(240,237,232,.06) 0 1px, transparent 1px 48px), repeating-linear-gradient(0deg, rgba(240,237,232,.06) 0 1px, transparent 1px 48px); }
 .venue-map[data-map-status="loading"] { cursor: progress; }
 .tjmap { position: absolute; inset: 0; overflow: hidden; background: #080808; }
@@ -136,12 +136,6 @@ html.tj-venues-hydrating:not(.tj-venues-rendered) .venues-grid-section {
   .venues-grid { grid-template-columns: 1fr; gap: 32px; }
   .venue-grid-title { font-size: 32px; }
   .venues-grid-section { padding-top: 48px; }
-}
-/* 2026-12 ユニット7: 携帯（幅 430 以下）では、地域の札の小さな英字（OSAKA / KANSAI など）を出さない。
-   幅 360〜390 では「その他の日本 ELSEWHERE IN JAPAN 14」が段の見える幅（MAP の手前）より広く、選んでも件数まで入らなかったため。
-   段の名前「地域 REGION」の英字は残す。並べ方（横に送る1行）は変えない。英語ページの札には小さな英字が無いので変わらない。 */
-@media (max-width: 430px) {
-  .venues-region-chips .tax-chip .tj-en { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .venues-filters { transition: none; }

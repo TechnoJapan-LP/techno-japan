@@ -7,7 +7,8 @@
  *   2. 中身が運営の決定の分だけある: 編集長と名前（台本の定数 EDITOR_IN_CHIEF から読む。検査に名前を書かない）、
  *      開始 2024年2月、拠点 日本、公式 Instagram @techno.japan_、広告・協賛を明記する一文（id="ads"、区画の中）
  *   3. 確かめていないつなぎ（「Instagram で始まった」）を書いていない
- *   4. h1 が1つで「TECHNO JAPAN について（ABOUT）」／英語は「About TECHNO JAPAN」、題も SEO A1 の文
+ *   4. h1 が1つで日英とも「About TECHNO JAPAN」、題は SEO A1 の文（日本語ページの題は日本語のまま）
+ *      仕様変更: 編集部の決定（2026-12-23）で、日本語ページも見出しと項目名は英語だけ。文と値は日本語のまま
  *   5. 画面に出る文にエムダッシュが無い（編集の決まり）。英語ページの運営の区画に日本語が無い
  *   6. ツアーのページが無い間は、ツアーへのリンクを置かない（リンク切れを作らない）。できた後は運営の区画から同じ言語のツアーへ1本
  *
@@ -65,8 +66,8 @@ const PAGES = [
   {
     rel: 'about.html', lang: 'ja',
     title: 'TECHNO JAPAN について｜運営と編集方針',
-    h1: 'TECHNO JAPAN について ABOUT',
-    words: ['2024年2月', '明記', '拠点', '日本', '公式 Instagram', '@techno.japan_'],
+    h1: 'About TECHNO JAPAN',
+    words: ['Started 2024年2月', '明記', 'Based in 日本', 'Official Instagram @techno.japan_'],
     name: editor.ja,
   },
   {
@@ -103,7 +104,7 @@ for (const page of PAGES) {
   for (const word of page.words) check(`${label} の運営の区画に「${word}」`, teamText.includes(word), teamText.slice(0, 120));
   if (hasEditor) {
     // 肩書きと名前は定数から（名前の定数が空の時は、行ごと出さない作り）
-    check(`${label} の運営の区画に編集長の名前（定数どおり）`, teamText.includes(`${page.lang === 'en' ? editor.titleEn : editor.titleJa} ${page.name}`), teamText.slice(0, 120));
+    check(`${label} の運営の区画に編集長の名前（定数どおり）`, teamText.includes(`${editor.titleEn} ${page.name}`), teamText.slice(0, 120));
     check(`${label} の編集長の行に id="editor-in-chief"`, (team.match(/id="editor-in-chief"/g) || []).length === 1);
   } else {
     check(`${label} の名前の定数が空なら編集長の行を出さない`, !team.includes('id="editor-in-chief"'));

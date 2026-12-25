@@ -8,8 +8,8 @@
 
    ■ 何を見るか
    1. 今のページ（LP/tour.html・LP/en/tour.html。データは LP/data/tour.json）
-      - 栓が閉じている間（状態 A）: はじめの画面のボタンは押せない形（a でも button でもない）で「受付は準備中です」
-        ／「Requests open soon」、フォームが無い、日程の札のボタンが無い、準備中の文に tour.json の最初の開催の時期
+      - 栓が閉じている間（状態 A）: はじめの画面のボタンは押せない形（a でも button でもない）で「Requests open soon」、
+        フォームが無い、日程の札のボタンが無い、準備中の文に tour.json の最初の開催の時期
       - 案内役: tour.json の名前が出る。本人が確かめる前（confirmed:false）は「紹介は準備中です」／「Profile coming soon」
         で、写真（img）が無い。編集長の案内役の名前は About の定数（EDITOR_IN_CHIEF）と同じ表記
       - 本文・題・説明・構造化データに、WhatsApp の番号・円・エムダッシュ・最上級・「選」の字と select/curate/pick・
@@ -27,7 +27,10 @@
       - 日付を固定して、過ぎた札を隠す・今日と先の札は出す。全部過ぎたら状態 B の文とボタンの言葉に変わる（日英とも）
       - トップ（日英）の「日本で遊ぶ」の枠の「次の日程」: 過ぎた日を飛ばして一番早い日。全部過ぎたら出さない
       - 状態 A の今のページ: 日程0件の文が見える、フォームが無い、最初の画面（1366×768・390×844）に
-        名前・US$80・金土・22時ごろ・渋谷・人数・申込のボタンが入る
+        名前・US$80・金土・22時ごろ・渋谷・人数・申込のボタンが入る。日本語ページは携帯の2幅で「受付は準備中です。」も入る
+      - トップの枠の写真（tour.json の block_image）: 日英・幅1366と390で写真が出て、文字と背景の比が 4.5 以上（写真の一番明るい画素で測る）。
+        欄が空なら写真の印ごと消える。写真を読めない時も文字が読め、枠の高さが変わらない
+   仕様変更: 編集部の決定（2026-12-23）で、日本語ページも見出し・項目名・ボタンは英語だけ（文は日本語のまま）。言葉の期待を英語に書き換えた。
       - フォーム: 空で送ると5か所に印が付き送らない。ロボットよけの欄に中身があると送らない。正しく入れると
         送り先へ1回だけ、entry の番号で送り、受付の文を出す。utm の印が流入元の隠し欄に入る。札のボタンでその日に印
 
@@ -47,7 +50,7 @@ const failures = [];
 let checks = 0;
 const check = (name, ok, detail = '') => { checks += 1; if (!ok) failures.push(`${name}${detail ? ` : ${detail}` : ''}`); };
 
-const { normalizeTour, tourPage, TOUR_FORM_FIELDS } = await import(pathToFileURL(path.join(ROOT, 'scripts', 'build-detail-pages.mjs')).href);
+const { normalizeTour, tourPage, fillTopTour, TOUR_FORM_FIELDS } = await import(pathToFileURL(path.join(ROOT, 'scripts', 'build-detail-pages.mjs')).href);
 const tourJson = JSON.parse(fs.readFileSync(path.join(LP, 'data', 'tour.json'), 'utf8'));
 const buildSource = fs.readFileSync(path.join(ROOT, 'scripts', 'build-detail-pages.mjs'), 'utf8');
 const editorMatch = buildSource.match(/const EDITOR_IN_CHIEF = Object\.freeze\(\{([^}]*)\}\);/);
@@ -121,7 +124,9 @@ for (const [lang, html] of Object.entries(pages)) {
   if (tour.state === 'A') {
     const cta = (main.match(/<([a-z]+)[^>]*data-tour-cta[^>]*>([^<]*)</) || []);
     check(`${label} のはじめの画面のボタンが押せない形（a でも button でもない）`, cta[1] === 'span' && /aria-disabled="true"/.test(cta[0] || ''), cta[0] || '');
-    check(`${label} のボタンの言葉が「受付は準備中です」`, cta[2] === (en ? 'Requests open soon' : '受付は準備中です'), cta[2] || '');
+    check(`${label} のボタンの言葉が「Requests open soon」`, cta[2] === 'Requests open soon', cta[2] || '');
+    // ボタンは日英とも英語なので、日本語ページは同じ画面の文でも準備中と分かるようにする（2026-12-23 検収）
+    if (!en) check(`${label} のボタンの下の文が「受付は準備中です。」で始まる`, textOf(between(main, 'class="tour-cta-note"', '</p>')).replace(/^[^>]*>/, '').trim().startsWith('受付は準備中です。'));
     check(`${label} にフォームが無い（状態 A）`, !/<form\b/.test(main));
     check(`${label} に日程の札のボタンが無い（状態 A）`, !main.includes('tour-date-btn'));
     const first = en ? tourJson.first_tours_en : tourJson.first_tours_ja;
@@ -150,7 +155,7 @@ for (const rel of ['index.html', 'en/index.html']) {
   const html = fs.readFileSync(path.join(LP, rel), 'utf8');
   const section = html.match(/<section class="top2-wrap top2-section" id="top2-tour"( hidden)?>/);
   check(`${rel} の「日本で遊ぶ」の枠が出ている`, !!section && !section[1]);
-  check(`${rel} の枠がツアーへのリンクで TECHNO JAPAN PRESENTS の表記`, new RegExp(`<a class="top2-tour-card" href="${rel.startsWith('en/') ? '/en' : ''}/tour\\.html" data-tour-dates="[^"]*"><span class="top2-tour-kicker">TECHNO JAPAN PRESENTS</span>`).test(html));
+  check(`${rel} の枠がツアーへのリンクで TECHNO JAPAN PRESENTS の表記`, new RegExp(`<a class="top2-tour-card(?: has-photo)?" href="${rel.startsWith('en/') ? '/en' : ''}/tour\\.html" data-tour-dates="[^"]*">(?:<picture class="top2-tour-photo">.*?</picture>)?<span class="top2-tour-kicker">TECHNO JAPAN PRESENTS</span>`).test(html));
   const want = tour.dates.filter((d) => d.status === 'open' || d.status === 'few').map((d) => d.date).join(' ');
   check(`${rel} の data-tour-dates が tour.json の受付中の日`, html.includes(`data-tour-dates="${want}"`));
   check(`${rel} の枠に東京と大阪・関西の会場へのつなぎ（会場一覧の絞り込み）`, html.includes('id="top2-tour-cities"'));
@@ -159,6 +164,19 @@ for (const rel of ['index.html', 'en/index.html']) {
   const firstTours = rel.startsWith('en/') ? tourJson.first_tours_en : tourJson.first_tours_ja;
   check(`${rel} の枠の最初のツアーの行が tour.json の first_tours と合う（${firstTours || '空なので行なし'}）`, firstTours ? facts.includes(`<br>`) && facts.includes(firstTours) : !facts.includes('<br>'));
 }
+
+/* トップの枠の写真（編集部の決定（2026-12-23））。tour.json の欄と一致し、空なら印ごと消える。ツアーのページには入れない */
+const PHOTO_RE = /<picture class="top2-tour-photo">.*?<\/picture>/;
+const jaTop = fs.readFileSync(path.join(LP, 'index.html'), 'utf8');
+for (const rel of ['index.html', 'en/index.html']) {
+  const html = fs.readFileSync(path.join(LP, rel), 'utf8');
+  const photo = (html.match(PHOTO_RE) || [])[0] || '';
+  check(`${rel} の枠の写真が tour.json の欄と合う`, tourJson.block_image ? photo.includes(`src="/${tourJson.block_image}"`) && photo.includes(`srcset="/${tourJson.block_image_mobile}"`) && /<img [^>]*width="\d+"[^>]*height="\d+"|<img width="\d+" height="\d+"/.test(photo) && photo.includes('loading="lazy"') && photo.includes('alt=""') && html.includes('top2-tour-card has-photo') : !photo && !html.includes('has-photo'), photo);
+}
+for (const rel of ['tour.html', 'en/tour.html']) check(`${rel} に枠の写真を入れない`, !fs.readFileSync(path.join(LP, rel), 'utf8').includes('images/tour/tour-block'));
+const emptyTop = fillTopTour(jaTop, normalizeTour({ ...tourJson, block_image: '', block_image_mobile: '' }));
+check('枠の写真の欄が空なら、写真と has-photo が消えて、ほかは同じ', !PHOTO_RE.test(emptyTop) && !emptyTop.includes('has-photo') && emptyTop === jaTop.replace(PHOTO_RE, '').replace('top2-tour-card has-photo', 'top2-tour-card'));
+check('枠の写真の欄を戻すと元の HTML に戻る', fillTopTour(emptyTop, normalizeTour(tourJson)) === jaTop);
 
 /* ---------- 2. 台本の関数を作りのデータで ---------- */
 const ACTION = 'https://docs.google.com/forms/d/e/TJCHECKONLY/formResponse';
@@ -194,13 +212,13 @@ for (const lang of ['ja', 'en']) {
   const c = tourPage(lang, normalizeTour(openData([D('2027-01-22'), D('2027-01-23', { status: 'full' })]))).html;
   const a = tourPage(lang, normalizeTour(base({ sales_open: false }))).html;
   const en = lang === 'en';
-  check(`${lang} 状態 B のボタン「次の日程を知らせてもらう」`, b.includes(en ? '>Get the next dates</a>' : '>次の日程を知らせてもらう</a>'));
+  check(`${lang} 状態 B のボタン「Get the next dates」`, b.includes('>Get the next dates</a>'));
   check(`${lang} 状態 B のフォームは「次の日程を知らせてほしい」だけで印が付いている`, (b.match(/type="radio"/g) || []).length === 1 && /value="next dates" data-next checked/.test(b));
   check(`${lang} 状態 B に availability が無い`, !b.includes('schema.org/InStock'));
   const firstTours = en ? tourJson.first_tours_en : tourJson.first_tours_ja;
   const bText = firstTours ? (en ? `The first tours run from ${firstTours}. Leave your email` : `最初のツアーは${firstTours}からです。メールアドレスを残してもらえれば`) : (en ? 'No dates are open right now.' : 'いま受付中の日程はありません。');
   check(`${lang} 状態 B の日程0件の文`, b.includes(bText));
-  check(`${lang} 状態 C のボタン「予約をリクエストする」と札のボタン`, c.includes(en ? '>Request a spot</a>' : '>予約をリクエストする</a>') && (c.match(/class="tour-date-btn"/g) || []).length === 1);
+  check(`${lang} 状態 C のボタン「Request a spot」と札のボタン`, c.includes('>Request a spot</a>') && (c.match(/class="tour-date-btn"/g) || []).length === 1);
   check(`${lang} 状態 C は満員の日に札のボタンを出さない・希望日の選択肢にも出さない`, !c.includes('data-tour-date="2027-01-23"') && !c.includes('data-date="2027-01-23"><input') && !/value="2027-01-23/.test(c));
   check(`${lang} 状態 C の Offer に availability InStock`, c.includes('"availability":"https://schema.org/InStock"'));
   check(`${lang} 状態 C の送り先は data-action で、formsubmit が無い`, c.includes(`data-action="${ACTION}"`) && !/formsubmit/.test(mainOf(c)));
@@ -227,7 +245,7 @@ const VIRTUAL = {
    今のトップ（日英）の data-tour-dates だけを差し替えた写しを、同じ固定の今日で開く。 */
 const topWithDates = (rel, dates) => {
   const html = fs.readFileSync(path.join(LP, rel), 'utf8');
-  const out = html.replace(/(<a class="top2-tour-card" href="[^"]*" data-tour-dates=")[^"]*(")/, `$1${dates}$2`);
+  const out = html.replace(/(<a class="top2-tour-card(?: has-photo)?" href="[^"]*" data-tour-dates=")[^"]*(")/, `$1${dates}$2`);
   if (out === html && !html.includes(`data-tour-dates="${dates}"`)) throw new Error(`${rel} に data-tour-dates がありません`);
   return out;
 };
@@ -235,6 +253,9 @@ for (const [key, rel] of [['top-ja', 'index.html'], ['top-en', path.join('en', '
   VIRTUAL[`/__tourcheck/${key}/index.html`] = topWithDates(rel, '2027-01-22 2027-01-29 2027-02-06');
   VIRTUAL[`/__tourcheck/${key}-past/index.html`] = topWithDates(rel, '2027-01-22 2027-01-23');
 }
+VIRTUAL['/__tourcheck/photo-none-ja/index.html'] = emptyTop;
+VIRTUAL['/__tourcheck/photo-none-en/index.html'] = fs.readFileSync(path.join(LP, 'en', 'index.html'), 'utf8').replace(PHOTO_RE, '').replace('top2-tour-card has-photo', 'top2-tour-card');
+for (const [key, rel] of [['ja', 'index.html'], ['en', 'en/index.html']]) VIRTUAL[`/__tourcheck/photo-broken-${key}/index.html`] = fs.readFileSync(path.join(LP, rel), 'utf8').replaceAll('/images/tour/', '/images/tour-missing/');
 const MIME = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json', '.png': 'image/png', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.ico': 'image/x-icon' };
 const server = http.createServer((req, res) => {
   let p; try { p = decodeURIComponent(new URL(req.url, 'http://x').pathname); } catch { res.writeHead(400); return res.end(); }
@@ -248,6 +269,7 @@ const server = http.createServer((req, res) => {
 const freePort = () => new Promise((res, rej) => { const s = createNetServer(); s.once('error', rej); s.listen(0, '127.0.0.1', () => { const p = s.address().port; s.close(() => res(p)); }); });
 function chromePath() { for (const p of [process.env.CHROME, '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', 'google-chrome', 'chromium'].filter(Boolean)) { try { execFileSync(p, ['--version'], { stdio: 'ignore' }); return p; } catch {} } throw new Error('Chrome が見つかりません'); }
 
+let photoMin = Infinity;
 const FIXED_NOW = '2027-01-29T03:00:00.000Z';   // 日本時間 2027-01-29（金）12時
 /* 日付の固定と、送信の差し替え（実際には送らない。送った回数と中身を記録する） */
 const PRELUDE = `(() => {
@@ -328,7 +350,7 @@ try {
     empty: document.querySelector('[data-tour-empty]').hidden, cta: document.querySelector('[data-tour-cta]').textContent }))()`);
   check('ブラウザ（日本語）: 過ぎた札（01-22）を隠し、今日（01-29）と先（02-06）は出す', JSON.stringify(r.shown) === JSON.stringify(['2027-01-29', '2027-02-06']), JSON.stringify(r.shown));
   check('ブラウザ（日本語）: 過ぎた日は希望日の選択肢からも外す', JSON.stringify(r.choices) === JSON.stringify([['2027-01-22', false, false], ['2027-01-29', true, true], ['2027-02-06', true, true]]), JSON.stringify(r.choices));
-  check('ブラウザ（日本語）: 受付中の日がある間は日程0件の文を隠し、ボタンは「予約をリクエストする」', r.empty === true && r.cta === '予約をリクエストする', JSON.stringify(r));
+  check('ブラウザ（日本語）: 受付中の日がある間は日程0件の文を隠し、ボタンは「Request a spot」', r.empty === true && r.cta === 'Request a spot', JSON.stringify(r));
 
   // ロボットよけ
   await open('/__tourcheck/c-ja/tour.html', 1366, 900);
@@ -351,10 +373,10 @@ try {
   await open('/__tourcheck/past-ja/tour.html', 1366, 900);
   r = await evaluate(`(() => ({ listHidden: document.querySelector('[data-tour-dates]').hidden, empty: !document.querySelector('[data-tour-empty]').hidden,
     cta: document.querySelector('[data-tour-cta]').textContent, next: document.querySelector('input[data-next]').checked }))()`);
-  check('ブラウザ（日本語）: 日程が全部過ぎたら札を隠し、日程0件の文とボタン「次の日程を知らせてもらう」', r.listHidden && r.empty && r.cta === '次の日程を知らせてもらう' && r.next, JSON.stringify(r));
+  check('ブラウザ（日本語）: 日程が全部過ぎたら札を隠し、日程0件の文とボタン「Get the next dates」', r.listHidden && r.empty && r.cta === 'Get the next dates' && r.next, JSON.stringify(r));
 
   // 3-4. トップの枠の「次の日程」（日英）。今日（固定）01-29 → 一番早いのは今日の 01-29。全部過ぎたら出さない
-  for (const [key, want] of [['top-ja', '次の日程: 2027年1月29日（金）'], ['top-en', 'Next date: Fri 29 Jan 2027']]) {
+  for (const [key, want] of [['top-ja', 'Next date: 2027年1月29日（金）'], ['top-en', 'Next date: Fri 29 Jan 2027']]) {
     await open(`/__tourcheck/${key}/index.html`, 1366, 900);
     r = await evaluate(`(() => { const n = document.querySelector('#top2-tour .top2-tour-next'); return n ? { hidden: n.hidden, text: n.textContent } : null; })()`);
     check(`ブラウザ: トップ（${key}）の「次の日程」が過ぎた日を飛ばして一番早い日`, !!r && r.hidden === false && r.text === want, JSON.stringify(r));
@@ -386,6 +408,60 @@ try {
       }
     }
   }
+
+  // 3-3b. 日本語ページの携帯の最初の画面に「受付は準備中です。」が全部入る（ボタンは英語なので、日本語でも準備中だと分かるように）
+  for (const [w, h] of [[390, 844], [375, 812]]) {
+    await open('/tour.html', w, h, true);
+    r = await evaluate(`(() => { const word = '受付は準備中です。'; const t = document.querySelector('.tour-cta-note').firstChild;
+      if (document.querySelector('.tour-page').dataset.tourState !== 'A') return { state: 'open' };
+      if (!t || !t.data || !t.data.startsWith(word)) return { state: 'A', bottom: null };
+      const g = document.createRange(); g.setStart(t, 0); g.setEnd(t, word.length); const b = g.getBoundingClientRect();
+      return { state: 'A', top: Math.round(b.top), bottom: Math.round(b.bottom), vh: innerHeight }; })()`);
+    check(`ブラウザ: /tour.html @${w}×${h} の最初の画面に「受付は準備中です。」が全部入る`, r.state !== 'A' || (r.bottom !== null && r.top > 64 && r.bottom <= r.vh - 4), JSON.stringify(r));
+  }
+
+  // 3-5. トップの枠の写真。文字を消して枠を写し、文字の四角の中の一番明るい画素と文字の色で比を測る
+  const lum = (c) => { const f = c.map((v) => { const x = v / 255; return x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4; }); return 0.2126 * f[0] + 0.7152 * f[1] + 0.0722 * f[2]; };
+  const heights = {};
+  for (const [lang, top] of [['ja', '/index.html'], ['en', '/en/index.html']]) {
+    for (const [w, h, mobile] of [[1366, 768, false], [390, 844, true]]) {
+      for (const kind of ['photo', 'none', 'broken']) {
+        const p = kind === 'photo' ? top : `/__tourcheck/photo-${kind}-${lang}/index.html`;
+        const tag = `トップの枠 ${lang} @${w} ${kind === 'photo' ? '写真あり' : kind === 'none' ? '欄が空' : '写真を読めない'}`;
+        await open(p, w, h, mobile);
+        const m = await evaluate(`(async () => {
+          const card = document.querySelector('.top2-tour-card'); document.documentElement.style.scrollBehavior = 'auto';
+          const settle = async () => { let last = null; for (let i = 0; i < 40; i++) { card.scrollIntoView({ block: 'center', behavior: 'instant' }); await new Promise(r => setTimeout(r, 100)); const t = card.getBoundingClientRect().top; if (last !== null && Math.abs(t - last) < 0.5 && i > 8) return; last = t; } };
+          await settle();
+          const img = card.querySelector('.top2-tour-photo img');
+          for (let i = 0; i < 40 && img && !img.complete; i++) await new Promise(r => setTimeout(r, 50));
+          await settle();
+          const c = card.getBoundingClientRect();
+          const texts = [...card.querySelectorAll('span')].filter(e => !e.hidden && e.textContent.trim()).map(e => { const r = document.createRange(); r.selectNodeContents(e); const b = r.getBoundingClientRect(); return { cls: e.className, color: getComputedStyle(e).color, x: b.left - c.left, y: b.top - c.top, w: b.width, h: b.height, inside: b.left >= c.left && b.right <= c.right + 1 && b.top >= c.top && b.bottom <= c.bottom + 1 }; });
+          const st = document.createElement('style'); st.textContent = '.top2-tour-card > span{opacity:0!important;transition:none!important}.cursor-dot,.cursor-ring{display:none!important}'; document.head.appendChild(st);
+          await new Promise(r => setTimeout(r, 400));
+          const c2 = card.getBoundingClientRect();
+          return { x: c2.left, y: c2.top, w: c2.width, h: c2.height, inScreen: c2.top >= 64 && c2.bottom <= innerHeight, texts, loaded: !!img && img.naturalWidth > 0, src: img ? img.currentSrc : '', overflow: document.documentElement.scrollWidth > innerWidth + 1 };
+        })()`);
+        heights[`${lang}${w}${kind}`] = m.h;
+        check(`${tag}: 写真の出し分け`, m.loaded === (kind === 'photo' && !!tourJson.block_image), JSON.stringify([m.loaded, m.src]));
+        if (kind === 'photo' && tourJson.block_image) check(`${tag}: 幅に合う写真`, m.src.endsWith(w < 861 ? tourJson.block_image_mobile : tourJson.block_image), m.src);
+        check(`${tag}: 横にはみ出さず、文字が枠の中`, !m.overflow && m.texts.length >= 4 && m.texts.every((t) => t.inside), JSON.stringify(m.texts.filter((t) => !t.inside)));
+        check(`${tag}: 枠が画面の中に収まる（メニューに隠れない）`, m.inScreen, JSON.stringify([m.y, m.h]));
+        const shot = (await send('Page.captureScreenshot', { format: 'png' })).data;
+        const worst = await evaluate(`(async () => { const i = new Image(); i.src = 'data:image/png;base64,${shot}'; await i.decode(); const c = document.createElement('canvas'); c.width = i.width; c.height = i.height; const g = c.getContext('2d'); g.drawImage(i, 0, 0);
+          return ${JSON.stringify(m.texts)}.map(t => { const d = g.getImageData(Math.max(0, Math.floor(${m.x} + t.x)), Math.max(0, Math.floor(${m.y} + t.y)), Math.max(1, Math.ceil(t.w)), Math.max(1, Math.ceil(t.h))).data; let best = [0, 0, 0], s = -1; for (let k = 0; k < d.length; k += 4) { const v = d[k] * .2126 + d[k + 1] * .7152 + d[k + 2] * .0722; if (v > s) { s = v; best = [d[k], d[k + 1], d[k + 2]]; } } return best; }); })()`);
+        m.texts.forEach((t, i) => {
+          const fg = lum((t.color.match(/[\d.]+/g) || []).slice(0, 3).map(Number)), bg = lum(worst[i]);
+          const ratio = (Math.max(fg, bg) + 0.05) / (Math.min(fg, bg) + 0.05);
+          check(`${tag}: ${t.cls} の文字の比 4.5 以上`, ratio >= 4.5, `${ratio.toFixed(2)}（${t.color} / 一番明るい背景 rgb(${worst[i].join(',')})）`);
+          if (kind === 'photo') photoMin = Math.min(photoMin, ratio);
+        });
+      }
+      check(`トップの枠 ${lang} @${w}: 写真を読めない時も枠の高さが同じ`, Math.abs(heights[`${lang}${w}photo`] - heights[`${lang}${w}broken`]) < 1, JSON.stringify(heights));
+      check(`トップの枠 ${lang} @${w}: 枠が画面より高くならない`, heights[`${lang}${w}photo`] <= h * 0.7, String(heights[`${lang}${w}photo`]));
+    }
+  }
   ws.close();
 } finally {
   chrome.kill('SIGTERM');
@@ -398,4 +474,4 @@ if (failures.length) {
   console.error(`❌ ツアーのページ: ${failures.length}件 失敗（${checks}件中）`);
   process.exit(1);
 }
-console.log(`✅ ツアーのページ: ${checks}件 成功（状態 ${tour.state}・日程 ${tour.dates.length}件・ブラウザの日付は ${FIXED_NOW.slice(0, 10)} に固定）`);
+console.log(`✅ ツアーのページ: ${checks}件 成功（状態 ${tour.state}・日程 ${tour.dates.length}件・ブラウザの日付は ${FIXED_NOW.slice(0, 10)} に固定・トップの枠の写真の上の文字の比は最小 ${photoMin.toFixed(1)}）`);

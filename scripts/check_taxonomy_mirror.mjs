@@ -45,7 +45,9 @@ for (const outside of ['kanagawa', 'chiba', 'saitama', 'kanto', 'yokohama', 'kaw
   assert.ok(!tokyo.places.includes(outside), `「東京」は東京都だけ（${outside} を入れない。運営の決定）`);
 }
 for (const item of [...t.categories, ...t.regions, ...t.periods, ...t.tags]) {
-  for (const key of ['ja', 'sub', 'en']) assert.ok(String(item[key] || '').trim(), `${item.value} の ${key} が空`);
+  // 仕様変更: 編集部の決定（2026-12-23）で日英とも英語の名前だけ。日本語の名前（ja）と小さい英字（sub）の欄は持たない
+  assert.ok(String(item.en || '').trim(), `${item.value} の en が空`);
+  for (const key of ['ja', 'sub']) assert.ok(!(key in item), `${item.value} に使わない ${key} の欄が残っている`);
   assert.ok(!/[぀-ヿ一-鿿]/.test(item.en), `${item.value} の英語の名前に日本語: ${item.en}`);
   assert.ok(!/—/.test(JSON.stringify(item)), `${item.value} にエムダッシュ`);
 }
@@ -91,7 +93,7 @@ for (const [page, blocks] of Object.entries(NOSCRIPT_FILTERS)) {
       assert.ok(!/[?&](?:amp;)?when=/.test(block), `${rel}: ${marker} に日付で変わる時期のリンク（?when=）がある`);
       const expectPrefix = rel.startsWith('en/') ? '/en/' : '/';
       for (const href of hrefs) assert.ok(href.startsWith(expectPrefix) && !(rel.startsWith('en/') ? false : href.startsWith('/en/')), `${rel}: ${marker} のリンク先の言語が違う ${href}`);
-      if (rel.startsWith('en/')) assert.ok(!/[぀-ヿ一-鿿]/.test(block.replace(/<[^>]*>/g, '')), `${rel}: ${marker} の英語のリンクに日本語`);
+      assert.ok(!/[぀-ヿ一-鿿]/.test(block.replace(/<[^>]*>/g, '')), `${rel}: ${marker} の絞り込みのリンクに日本語（日英とも英語だけ。2026-12-23）`);
       noscriptLinks += filters.length;
     }
   }

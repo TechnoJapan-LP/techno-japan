@@ -163,7 +163,7 @@
     } catch {
       document.getElementById('apply-error').hidden = false;
       submit.disabled = false;
-      submit.textContent = isEnglish ? 'Apply' : '申請する';
+      submit.textContent = 'Apply';
     }
   });
 })();

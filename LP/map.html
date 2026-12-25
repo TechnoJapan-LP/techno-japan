@@ -60,7 +60,7 @@
 </script>
 <link rel="preload" as="font" type="font/woff2" href="/fonts/dm-sans-v17-latin.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="/fonts/bebas-neue-v16-latin.woff2" crossorigin>
-<link rel="stylesheet" href="/common.css?v=66">
+<link rel="stylesheet" href="/common.css?v=70">
 <style>
 /* common.js を読まないページなので、common.css の cursor: none を打ち消して普通のカーソルを表示する。 */
 body {
@@ -168,9 +168,11 @@ body { background: var(--bg); color: var(--text); font-family: var(--font-body);
 }
 
 /* INFO CARD */
+/* 位置は id で指定する。class だと common.css の body > div:not(…)（position: relative; z-index: 1）に負けて、
+   窓が上のメニューと絞り込みに重なり、× や WEBSITE が押せなかった。 */
+#info-card { position: fixed; bottom: 32px; left: 32px; z-index: 1100; }
 .info-card {
-  position: fixed; bottom: 32px; left: 32px; z-index: 1100;
-  width: 320px; background: #0f0f0f;
+  width: 320px; max-height: calc(100vh - 216px); overflow-y: auto; background: #0f0f0f;
   border: 1px solid rgba(240,237,232,0.15); border-left: 3px solid var(--red);
   padding: 28px; opacity: 0; transform: translateY(8px);
   transition: opacity 0.3s ease, transform 0.3s ease;
@@ -178,13 +180,14 @@ body { background: var(--bg); color: var(--text); font-family: var(--font-body);
 }
 .info-card.visible { opacity: 1; transform: translateY(0); pointer-events: auto; }
 .info-card-close {
-  position: absolute; top: 16px; right: 16px;
+  position: absolute; top: 4px; right: 4px;
   font-family: var(--font-mono); font-size: 12px; color: var(--meta);
-  cursor: pointer; background: none; border: none; padding: 4px 6px;
+  cursor: pointer; background: none; border: none; padding: 16px 18px;   /* 見た目の位置は同じで、押せる範囲を 44px に */
   transition: color 0.2s ease; line-height: 1;
 }
 .info-card-close:hover { color: var(--text); }
 .info-card-area { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.2em; color: var(--red); text-transform: uppercase; }
+.info-card-type { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.15em; color: var(--meta); margin-top: 4px; text-transform: uppercase; }
 .info-card-name { font-family: var(--font-display); font-size: 32px; color: var(--text); line-height: 1; margin-top: 6px; }
 .info-card-genres { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
 .info-card-genre {
@@ -198,13 +201,14 @@ body { background: var(--bg); color: var(--text); font-family: var(--font-body);
 .info-card-link {
   display: inline-block; margin-top: 14px;
   font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.15em; text-transform: uppercase;
-  color: var(--red); text-decoration: none; opacity: 0.7; transition: opacity 0.2s ease;
+  color: var(--red); text-decoration: none;   /* 薄くしない。.7 だと地との比が 3.0 で読みにくい */
 }
-.info-card-link:hover { opacity: 1; }
+.info-card-link:hover { text-decoration: underline; text-underline-offset: 4px; }
 
 /* LEGEND */
+/* 凡例と操作の案内は、絞り込みの下・左端（ヘッダーの余白と同じ）。会場の窓は下から出るので重ならない。 */
+#map-legend { position: fixed; top: 131px; left: 28px; z-index: 1050; }
 .map-legend {
-  position: fixed; bottom: 48px; right: 24px; z-index: 1050;
   display: flex; flex-direction: column; gap: 10px;
   font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.15em;
   text-transform: uppercase; color: var(--meta);
@@ -220,8 +224,8 @@ body { background: var(--bg); color: var(--text); font-family: var(--font-body);
 }
 
 /* HINT STRIP */
+#hint-strip { position: fixed; top: 207px; left: 28px; z-index: 1050; }
 .hint-strip {
-  position: fixed; bottom: 16px; right: 24px; z-index: 1050;
   font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.15em;
   color: var(--meta); text-transform: uppercase;
   transition: opacity 1s ease; pointer-events: none;
@@ -240,16 +244,18 @@ body { background: var(--bg); color: var(--text); font-family: var(--font-body);
   .header-title { font-size: 14px; }
   .filter-bar { padding: 0 16px; gap: 8px; }
   .filter-pill { font-size: 12px; padding: 5px 12px; }
+  #info-card { left: 0; right: 0; bottom: 0; }
   .info-card {
-    left: 0; right: 0; bottom: 0; width: 100%;
+    width: 100%;
     border-left: none; border-top: 3px solid var(--red);
     border-radius: 0; max-height: 55vh; overflow-y: auto;
   }
+  #map-legend { top: 133px; left: 16px; }
   .hint-strip { display: none; }
 }
 </style>
 </head>
-<body class="tj-dark">
+<body><div class="tj-bg" aria-hidden="true"><div class="tj-scan"></div></div>
 
 <!-- CARTO が読めないときの OSM を、CARTO の配色（陸 #0e0e0e・海 #2c353c）に寄せる。
      B−R で水域だけを明るくする色行列。CARTO のタイルには適用しない。 -->
@@ -287,7 +293,7 @@ body { background: var(--bg); color: var(--text); font-family: var(--font-body);
 <div class="info-card" id="info-card">
   <button class="info-card-close" id="info-card-close">&times;</button>
   <div class="info-card-area" id="card-area"></div>
-  <div class="info-card-type" id="card-type" style="font-family:var(--font-mono);font-size:8px;letter-spacing:0.15em;color:rgba(240,237,232,0.3);margin-top:4px;text-transform:uppercase"></div>
+  <div class="info-card-type" id="card-type"></div>
   <div class="info-card-name" id="card-name"></div>
   <div class="info-card-genres" id="card-genres"></div>
   <div class="info-card-divider"></div>
@@ -297,7 +303,7 @@ body { background: var(--bg); color: var(--text); font-family: var(--font-body);
   <a class="info-card-link" id="card-link" href="#" target="_blank" rel="noopener">WEBSITE &rarr;</a>
 </div>
 
-<div class="map-legend">
+<div class="map-legend" id="map-legend">
   <div class="legend-item"><div class="legend-icon-club"></div> NIGHTCLUB</div>
   <div class="legend-item"><div class="legend-icon-bar"></div> MUSIC BAR</div>
 </div>
@@ -438,7 +444,13 @@ function openCard(club) {
   } else {
     link.style.display = 'none';
   }
+  document.getElementById('hint-strip').classList.add('hidden');   // ピンを押した人には案内はもう要らない
+  card.scrollTop = 0;
   card.classList.add('visible');
+  /* 携帯の幅では窓が下の半分を覆う。押したピンが窓の下に隠れる時だけ、見える所まで地図を動かす。 */
+  if (window.innerWidth <= 640) {
+    map.panInside([club.lat, club.lng], { paddingTopLeft: [24, 24], paddingBottomRight: [24, card.offsetHeight + 24] });
+  }
   activeMarkerId = club.id;
   updatePinStates();
 }

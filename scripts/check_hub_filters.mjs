@@ -66,7 +66,8 @@ const articleRegions = (a) => {
   return [...out];
 };
 const CATEGORY_ORDER = ['NEWS', 'FESTIVAL&RAVE', 'INTERVIEW', 'REPORT', 'GUIDE'];
-const CATEGORY_JA = { NEWS: 'ニュース', 'FESTIVAL&RAVE': 'フェス・レイヴ', INTERVIEW: 'インタビュー', REPORT: 'レポート', GUIDE: 'ガイド' };
+// 仕様変更: 編集部の決定（2026-12-23）で、日本語ページも札と件数は英語だけ（説明の文は日本語のまま）。日英で同じ言葉を確かめる。
+const CATEGORY_LABEL = { ALL: 'All', NEWS: 'News', 'FESTIVAL&RAVE': 'Festivals & Raves', INTERVIEW: 'Interviews', REPORT: 'Reports', GUIDE: 'Guides' };
 
 // ---- 時期の範囲（日本時間の日付で数える） ----
 const range = (value) => {
@@ -204,15 +205,18 @@ try {
     for (const chip of chips) {
       const n = chip.value === 'ALL' ? ARTICLES.length : catCount(chip.value);
       if (!chip.text.endsWith(` ${n}`)) failures.push(`${pathname} ${chip.value}: 件数 ${chip.text} / 期待 ${n}`);
-      if (chip.value !== 'ALL' && lang === 'ja' && !chip.text.startsWith(CATEGORY_JA[chip.value])) failures.push(`${pathname} ${chip.value}: 日本語名が先頭にない ${chip.text}`);
-      if (lang === 'en' && JA_RE.test(chip.text)) failures.push(`${pathname}: 英語ページのボタンに日本語 ${chip.text}`);
+      if (chip.text !== `${CATEGORY_LABEL[chip.value]} ${n}`) failures.push(`${pathname} ${chip.value}: 札の言葉 ${chip.text} / 期待 ${CATEGORY_LABEL[chip.value]} ${n}`);
+      if (JA_RE.test(chip.text)) failures.push(`${pathname}: 種類のボタンに日本語 ${chip.text}`);
       if (chip.value !== 'ALL' && !chip.href.startsWith(`${lang === 'en' ? '/en' : ''}/news.html?category=${encodeURIComponent(chip.value)}`)) failures.push(`${pathname} ${chip.value}: href ${chip.href}`);
     }
+    const regionBefore = await evaluate(chipsIn('#region-nav a[data-region]'));
+    if (regionBefore.length < 3 || regionBefore.some((c) => JA_RE.test(c.text))) failures.push(`${pathname}: 地域のボタンに日本語、または数が足りない ${JSON.stringify(regionBefore.map((c) => c.text))}`);
     const clicked = await evaluate(`(() => { document.querySelector('#category-nav a[data-category="GUIDE"]').click(); const d = document.getElementById('news-category-desc'); return { url: location.search, desc: d.hidden ? '' : d.textContent, count: document.getElementById('news-count').textContent }; })()`);
     if (!/category=GUIDE/.test(clicked.url) || !clicked.desc || !clicked.count.startsWith(String(catCount('GUIDE')))) failures.push(`${pathname}: ガイドを押した後 ${JSON.stringify(clicked)}`);
-    if (lang === 'en' && JA_RE.test(clicked.desc)) failures.push(`${pathname}: 英語ページの説明に日本語 ${clicked.desc}`);
+    if (JA_RE.test(clicked.desc) !== (lang === 'ja')) failures.push(`${pathname}: 種類の説明の言語が違う ${clicked.desc}`);
+    if (JA_RE.test(clicked.count)) failures.push(`${pathname}: 件数に日本語 ${clicked.count}`);
     const regionChips = await evaluate(chipsIn('#region-nav a[data-region]'));
-    if (lang === 'en' && regionChips.some((c) => JA_RE.test(c.text))) failures.push(`${pathname}: 地域のボタンに日本語`);
+    if (regionChips.some((c) => JA_RE.test(c.text))) failures.push(`${pathname}: 種類を選んだ後の地域のボタンに日本語 ${JSON.stringify(regionChips.map((c) => c.text))}`);
   }
   for (const region of ['tokyo', 'kansai', 'asia']) {
     await open(`/news.html?region=${region}`, 1366, '!!document.querySelector("#region-nav a[data-region]")');
@@ -238,14 +242,14 @@ try {
       const n = chip.value === 'all' ? upcomingOn(emptyDate).length : festRegionCount(emptyDate, chip.value);
       if (!chip.text.endsWith(` ${n}`)) failures.push(`${pathname} 地域 ${chip.value}: ${chip.text} / 期待 ${n}`);
       if (chip.tag !== 'A' || !chip.href.includes(chip.value === 'all' ? 'festivals.html' : `region=${chip.value}`)) failures.push(`${pathname} 地域 ${chip.value}: <a href> でない ${JSON.stringify(chip)}`);
-      if (lang === 'en' && JA_RE.test(chip.text)) failures.push(`${pathname}: 英語ページの地域のボタンに日本語 ${chip.text}`);
+      if (JA_RE.test(chip.text)) failures.push(`${pathname}: 地域のボタンに日本語 ${chip.text}`);
     }
     // ?when=weekend で来て0件: 「この期間の掲載はまだありません」とこれから全部
     await open(`${pathname}?when=weekend`, 390, '!!document.querySelector("#festival-phase3-tax [data-tax=region] a")');
     const empty = await evaluate(`({ note: document.getElementById('festival-phase3-when-note').hidden ? '' : document.getElementById('festival-phase3-when-note').textContent, count: document.getElementById('festival-phase3-count').textContent, regionAll: document.querySelector('#festival-phase3-tax [data-tax=region] a[data-region=all]')?.textContent.replace(/\\s+/g, ' ').trim() || '' })`);
     // 地域の「すべて」の件数も、並べている数（時期を外した数）と同じ
     if (!empty.regionAll.endsWith(` ${upcomingOn(emptyDate).length}`)) failures.push(`${pathname}?when=weekend ${emptyDate}: 地域の「すべて」が並べている数と違う ${empty.regionAll}`);
-    const expectedCount = lang === 'en' ? `${upcomingOn(emptyDate).length} results` : `${upcomingOn(emptyDate).length}件`;
+    const expectedCount = `${upcomingOn(emptyDate).length} results`;
     if (!empty.note.includes(lang === 'en' ? 'Nothing listed for this period yet' : 'この期間の掲載はまだありません') || empty.count !== expectedCount) failures.push(`${pathname}?when=weekend ${emptyDate}: ${JSON.stringify(empty)} / 期待 ${expectedCount}`);
   }
   await setFixedDate(`${fixedDate}T03:00:00.000Z`);
@@ -257,7 +261,7 @@ try {
     for (const chip of when) {
       const n = chip.value === 'all' ? upcomingOn(fixedDate).length : upcomingOn(fixedDate).filter((f) => inPeriod(f, chip.value, fixedDate)).length;
       if (!chip.text.endsWith(` ${n}`)) failures.push(`${pathname} 時期 ${chip.value}: ${chip.text} / 期待 ${n}`);
-      if (lang === 'en' && JA_RE.test(chip.text)) failures.push(`${pathname}: 英語ページの時期のボタンに日本語 ${chip.text}`);
+      if (JA_RE.test(chip.text)) failures.push(`${pathname}: 時期のボタンに日本語 ${chip.text}`);
     }
     const key = expectedKeys[1];
     const after = await evaluate(`(() => { document.querySelector('#festival-phase3-tax a[data-when=${JSON.stringify(key)}]').click(); return { url: location.search, count: document.getElementById('festival-phase3-count').textContent, links: [...document.querySelectorAll('#festival-phase3-next a[data-festival-detail-link], #festival-phase3-results a[data-festival-detail-link]')].map((a) => new URL(a.href).pathname) }; })()`);
@@ -267,7 +271,8 @@ try {
   }
   await open('/festivals.html?region=tokyo', 1366, '!!document.querySelector("#festival-phase3-tax [data-tax=region] a")');
   const tokyoFest = await evaluate(`document.getElementById('festival-phase3-count').textContent`);
-  if (tokyoFest !== `${festRegionCount(fixedDate, 'tokyo')}件`) failures.push(`/festivals.html?region=tokyo: ${tokyoFest} / 期待 ${festRegionCount(fixedDate, 'tokyo')}件`);
+  const tokyoWant = `${festRegionCount(fixedDate, 'tokyo')} ${festRegionCount(fixedDate, 'tokyo') === 1 ? 'result' : 'results'}`;
+  if (tokyoFest !== tokyoWant) failures.push(`/festivals.html?region=tokyo: ${tokyoFest} / 期待 ${tokyoWant}`);
 
   // ---------- 会場 ----------
   const venueCount = (region) => VENUES.filter((v) => placeRegion(v.city, v.country) === region).length;
@@ -279,7 +284,7 @@ try {
     for (const chip of chips) {
       const n = chip.value === 'ALL' ? VENUES.length : venueCount(chip.value);
       if (!chip.text.endsWith(` ${n}`)) failures.push(`${pathname} ${chip.value}: ${chip.text} / 期待 ${n}`);
-      if (lang === 'en' && JA_RE.test(chip.text)) failures.push(`${pathname}: 英語ページの地域のボタンに日本語 ${chip.text}`);
+      if (JA_RE.test(chip.text)) failures.push(`${pathname}: 地域のボタンに日本語 ${chip.text}`);
     }
   }
   await open('/venues.html?area=TOKYO', 1366, '!!document.querySelector("#venues-region-chips a[data-value]")');
@@ -287,6 +292,7 @@ try {
   if (legacy.active !== 'tokyo' || !legacy.subarea || legacy.grid !== `${venueCount('tokyo') - 1} / ${VENUES.length}`) failures.push(`/venues.html?area=TOKYO（会場ページのパンくず）: ${JSON.stringify(legacy)} / 期待 東京 ${venueCount('tokyo')}`);
   await open('/venues.html?region=kansai', 1366, '!!document.querySelector("#venues-region-chips a[data-value]")');
   const kansai = await evaluate(`({ cities: ${chipsIn('#venues-city-chips a[data-value]')}, hidden: document.getElementById('venues-city-chips').hidden, grid: document.getElementById('venues-grid-count').textContent })`);
+  if (kansai.cities.some((c) => JA_RE.test(c.text))) failures.push(`/venues.html?region=kansai: 都市のボタンに日本語 ${JSON.stringify(kansai.cities.map((c) => c.text))}`);
   const kansaiCities = [...new Set(VENUES.filter((v) => placeRegion(v.city) === 'kansai').map((v) => v.city))];
   if (kansai.hidden || kansai.cities.length !== kansaiCities.length + 1 || kansai.grid !== `${venueCount('kansai') - 1} / ${VENUES.length}`) failures.push(`/venues.html?region=kansai: ${JSON.stringify(kansai)} / 期待 都市 ${kansaiCities.join('・')}`);
   // 都市の段（2段目）のボタンを実際に押し、一覧がその都市だけに絞られ、アドレスに ?area= が付く事。

@@ -1,0 +1,145 @@
+name: D1 festival sync
+
+on:
+  schedule:
+    - cron: '30 0 * * *' # JST 9:30（D1 無料枠のリセット後）
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'dry-run（確認のみ）または execute（D1 に反映）'
+        type: choice
+        options: [dry-run, execute]
+        default: dry-run
+      allow_shrink:
+        description: '20%を超える件数の減少を許可する'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: d1-festival-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Set up Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: '20'
+      - name: Copy festival data to D1
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          MODE: ${{ inputs.mode }}
+          ALLOW_SHRINK: ${{ inputs.allow_shrink }}
+          AIRTABLE_TOKEN: ${{ secrets.AIRTABLE_TOKEN }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_D1_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        shell: bash
+        run: |
+          if [[ "$EVENT_NAME" == schedule ]]; then MODE=execute; fi
+          if [[ "$MODE" == execute && ( -z "$CLOUDFLARE_API_TOKEN" || -z "$CLOUDFLARE_ACCOUNT_ID" ) ]]; then
+            echo "::notice::D1 のトークンまたはアカウント ID が未登録のため同期を省略します。"
+            exit 0
+          fi
+
+          work=$(mktemp -d "$RUNNER_TEMP/d1-sync.XXXXXXXX")
+          run_id="gha-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          flags=()
+          if [[ "$ALLOW_SHRINK" == true ]]; then flags+=(--allow-shrink); fi
+
+          d1() {
+            npx --yes wrangler@4.20.0 d1 execute techno-japan-db --remote --yes "$@"
+          }
+
+          fail_sync() {
+            local reason="$1"
+            if [[ "$MODE" == execute ]]; then
+              if ! python3 scripts/db/d1_sync.py --run-id "$run_id" --failure "$reason" \
+                   --out "$work/failure.sql" >"$work/failure.log" 2>&1 ||
+                 ! d1 --file "$work/failure.sql" >"$work/failure.log" 2>&1; then
+                echo "::warning::sync_runs への記録に失敗しました。"
+              fi
+            fi
+            echo "::error::$reason"
+            exit 1
+          }
+
+          read_counts() {
+            d1 --json --command 'SELECT
+              (SELECT COUNT(*) FROM festivals) AS festivals,
+              (SELECT COUNT(*) FROM editions) AS editions,
+              (SELECT COUNT(*) FROM lineups) AS lineups,
+              (SELECT COUNT(*) FROM articles_links) AS articles_links' >"$work/counts-raw.json" 2>"$work/counts.log" ||
+              return 1
+            python3 - "$work/counts-raw.json" "$1" <<'PY'
+          import json
+          import sys
+
+          with open(sys.argv[1]) as stream:
+              result, = json.load(stream)
+          assert result["success"] is True
+          counts, = result["results"]
+          assert set(counts) == {"festivals", "editions", "lineups", "articles_links"}
+          assert all(type(value) is int and value >= 0 for value in counts.values())
+          with open(sys.argv[2], "w") as stream:
+              json.dump(counts, stream)
+          PY
+          }
+
+          node scripts/db/export_site_d1.mjs >"$work/site.json" 2>"$work/export.log" ||
+            fail_sync site_export_failed
+          if [[ "$MODE" == execute ]]; then
+            read_counts "$work/previous.json" 2>"$work/parse.log" || fail_sync previous_counts_failed
+            flags+=(--previous "$work/previous.json")
+          else
+            flags+=(--dry-run)
+          fi
+          if ! python3 scripts/db/d1_sync.py --site "$work/site.json" --out "$work/sync.sql" \
+            --run-id "$run_id" "${flags[@]}" >"$work/summary.json" 2>"$work/sync.log"; then
+            reason=$(python3 - "$work/sync.log" 2>/dev/null <<'PY'
+          import json
+          import re
+          import sys
+
+          with open(sys.argv[1], encoding="utf-8", errors="replace") as stream:
+              for line in stream:
+                  try:
+                      entry = json.loads(line)
+                  except (ValueError, RecursionError):
+                      continue
+                  reason = entry.get("error") if isinstance(entry, dict) else None
+                  if isinstance(reason, str) and re.fullmatch(r"[a-z_]+", reason):
+                      print(reason)
+                      break
+          PY
+            ) || reason=
+            fail_sync "${reason:-sync_prepare_failed}"
+          fi
+          log_token=$(cat /proc/sys/kernel/random/uuid)
+          echo "::stop-commands::$log_token"
+          awk '/^festival_id なし: /' "$work/sync.log"
+          echo "::$log_token::"
+
+          if [[ "$MODE" == execute ]]; then
+            d1 --file "$work/sync.sql" >"$work/apply.log" 2>&1 || fail_sync d1_apply_failed
+            read_counts "$work/actual.json" 2>"$work/parse.log" || fail_sync result_counts_failed
+          fi
+          python3 - "$work" "$MODE" <<'PY' || fail_sync count_mismatch
+          import json
+          import sys
+          from pathlib import Path
+
+          work = Path(sys.argv[1])
+          expected = json.loads((work / "summary.json").read_text())["counts"]
+          print("想定件数", json.dumps(expected, sort_keys=True))
+          if sys.argv[2] == "execute":
+              actual = json.loads((work / "actual.json").read_text())
+              print("反映件数", json.dumps(actual, sort_keys=True))
+              sys.exit(actual != expected)
+          PY

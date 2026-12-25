@@ -15,10 +15,8 @@
      古い ?area=TOKYO（会場ページのパンくず）は「地域 東京＋都市 東京」として読む。 */
   var TAX = window.TJ_TAXONOMY || { regions: [] };
   var taxLabel = window.tjTaxLabel || function (item) { return esc(item.en); };
-  var placeName = window.tjTaxPlaceName || function (value) { return String(value || ''); };
   function regionOf(venue) { return typeof window.tjVenueRegion === 'function' ? window.tjVenueRegion(venue) : ''; }
   function titleCase(value) { return String(value || '').toLowerCase().replace(/(^|[\s-])([a-z])/g, function (m, a, b) { return a + b.toUpperCase(); }); }
-  var TYPE_JA = { club: 'クラブ', bar: 'バー', livehouse: 'ライブハウス' };
   var stateKey = 'tj:venue-hub-state:v1';
   var mapWrap = document.getElementById('venue-map');
   var mapSurface = document.getElementById('venue-map-surface');
@@ -304,14 +302,12 @@
       + '>' + labelHtml + (!count ? '' : ' <span class="tax-count">' + count + '</span>') + '</a>';
   }
   function placeLabel(value) {
-    var ja = placeName(value);
-    if (isEn) return esc(titleCase(value));
-    return ja && ja !== String(value || '').trim() ? esc(ja) : esc(value);
+    return esc(titleCase(value));
   }
   function renderChips() {
-    var allLabel = isEn ? 'All' : 'すべて';
+    var allLabel = 'All';
     var typed = venues.filter(function (venue) { return state.type === 'ALL' || venue.type === state.type; });
-    document.getElementById('venues-region-chips').innerHTML = '<span class="tax-label">' + (isEn ? 'Region' : '地域 <span class="tj-en">REGION</span>') + '</span>'
+    document.getElementById('venues-region-chips').innerHTML = '<span class="tax-label">' + 'Region' + '</span>'
       + chipLink('ALL', allLabel, typed.length, state.region === 'ALL', filterHref({ region: 'ALL', city: 'ALL', subarea: 'ALL' }))
       + TAX.regions.map(function (region) {
         var count = typed.filter(function (venue) { return regionOf(venue) === region.value; }).length;
@@ -337,7 +333,7 @@
       return chipLink(area, placeLabel(area), null, state.subarea === area, filterHref({ subarea: area }));
     })).join('') : '';
     document.getElementById('venues-type-chips').innerHTML = ['ALL'].concat(typeValues()).map(function (type) {
-      var label = type === 'ALL' ? (isEn ? 'ALL' : 'すべての種類') : (isEn ? type.toUpperCase() : (TYPE_JA[type] || type.toUpperCase()));
+      var label = type === 'ALL' ? 'ALL' : type.toUpperCase();
       return chip(type, label, state.type);
     }).join('');
   }
@@ -356,7 +352,7 @@
     var cards = list.filter(function (venue) { return !featured || venue.id !== featured.id; });
     var grid = document.getElementById('venues-grid');
     grid.innerHTML = cards.length ? cards.map(function (venue) {
-      return '<a class="venue-grid-card" data-venue-detail-link data-type="' + esc(venue.type || '') + '" href="' + detailHref(venue) + '"><div class="venue-grid-image">' + imageMarkup(venue, '(max-width: 900px) calc(100vw - 32px), (max-width: 1360px) calc(25vw - 40px), 302px', false) + '<span class="venue-fav-mount" data-fav-mount="venue" data-fav-id="' + esc(venue.id) + '"></span></div><div class="venue-grid-title-row"><h3 class="disp venue-grid-title">' + esc(loc(venue.name, '', venue.name_en)) + '</h3><span class="mono venue-grid-city">' + (isEn ? esc(venue.city || '') : esc(placeName(venue.city))) + '</span></div><span class="mono venue-grid-meta">' + esc(typeLine(venue)) + '</span><span class="mono venue-grid-genre">' + esc(genreLine(venue)) + '</span></a>';
+      return '<a class="venue-grid-card" data-venue-detail-link data-type="' + esc(venue.type || '') + '" href="' + detailHref(venue) + '"><div class="venue-grid-image">' + imageMarkup(venue, '(max-width: 900px) calc(100vw - 32px), (max-width: 1360px) calc(25vw - 40px), 302px', false) + '<span class="venue-fav-mount" data-fav-mount="venue" data-fav-id="' + esc(venue.id) + '"></span></div><div class="venue-grid-title-row"><h3 class="disp venue-grid-title">' + esc(loc(venue.name, '', venue.name_en)) + '</h3><span class="mono venue-grid-city">' + esc(venue.city || '') + '</span></div><span class="mono venue-grid-meta">' + esc(typeLine(venue)) + '</span><span class="mono venue-grid-genre">' + esc(genreLine(venue)) + '</span></a>';
     }).join('') : '<p class="venues-empty">' + (isEn ? 'No venues match.' : '該当する会場はありません。') + '</p>';
     document.getElementById('venues-grid-count').textContent = cards.length + ' / ' + venues.length;
     grid.querySelectorAll('[data-fav-mount]').forEach(function (mount) { window.tjFav?.attachHeart(mount, 'venue', mount.dataset.favId, { size: 'sm' }); });
@@ -508,7 +504,7 @@
     if (leafletMap) renderLeaflet();
     else if (mapWrap.dataset.mapStatus === 'offline') renderLocal();
     scheduleMapTopAlignment();
-    document.getElementById('venues-total').textContent = isEn ? venues.length + ' venues' : '会場 ' + venues.length + '件';
+    document.getElementById('venues-total').textContent = venues.length + ' venues';
     document.querySelectorAll('#venues-type-chips button').forEach(function (button) {
       button.setAttribute('aria-pressed', String(button.dataset.value === state.type));
     });

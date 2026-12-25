@@ -1,8 +1,7 @@
 #!/usr/bin/env node
 /* フェス詳細 ACCESS MAP の遅延初期化、座標、操作性、フォールバックと、
  * 会場座標なしでは ACCESS 地図を出さず、経路地図とタイル用スクリプトを共有することを確認する。
- * 2026-12 読みやすさ改修で仕様変更。前は日英とも見出しの文字が `Access` であることを見ていた。
- * 今は英語ページは `Access` のまま、日本語ページは「アクセス ACCESS」（台本の SECTION_HEADINGS）を求める。地図・住所の確かめは変えていない。 */
+ * 見出しの文字は日英とも `Access` を求める（編集部の決定（2026-12-23）で、日本語ページの案内も英語だけにした）。 */
 import http from 'node:http';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -325,7 +324,7 @@ function checkMapScripts(html, hasCoordinateMap, hasRouteMap, label) {
 
 function inspectStaticPages() {
   const locales = [
-    { label: 'JA', dir: path.join(ROOT, 'festivals'), urlPrefix: '/festivals/', heading: '<span class="sec-ja">アクセス</span> <span class="sec-en">ACCESS</span>' },
+    { label: 'JA', dir: path.join(ROOT, 'festivals'), urlPrefix: '/festivals/', heading: 'Access' },   // 仕様変更: 日本語ページの見出しも英語だけ（編集部の決定（2026-12-23））
     { label: 'EN', dir: path.join(ROOT, 'en', 'festivals'), urlPrefix: '/en/festivals/', heading: 'Access' },
   ];
   let coordinateCount = 0;
@@ -416,7 +415,7 @@ try {
       access: !!document.querySelector('aside.festival-access'),
       heading: (() => {
         var heading = document.querySelector('aside.festival-access .festival-panel-heading h2');
-        return heading && heading.textContent.trim() === 'アクセス ACCESS';
+        return heading && heading.textContent.trim() === 'Access';
       })(),
       venue: (() => {
         var venue = document.querySelector('aside.festival-access .festival-panel-heading + .mono');

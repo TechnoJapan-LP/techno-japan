@@ -11,6 +11,8 @@
    2026-12 読みやすさ改修 ユニットFで 4 を仕様変更。前は「featured 0本の模擬で一番新しい記事が主役」だけを見ていた。
    運営の決定（featured の一番新しい記事が日本時間の今日から30日以内ならそれ、31日目以降と印が無い時は一番新しい記事）
    に合わせ、日付を固定して「30日以内」「31日目」「印が無い」の3通りを描き、主役と新着4本（主役を除いた新しい順）を見る。 */
+// 5. 仕様変更（編集部の決定（2026-12-23））: 日本語ページの h1 は英語ページと同じ英語の文、これからのフェスの見出しは日英とも
+//    一字一句「Upcoming Festival & Rave」、区画の見出しは日英で同じ英語。
 import http from 'node:http';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -36,9 +38,19 @@ for (const file of ['index.html', 'en/index.html']) {
   const h1s = html.match(/<h1\b/g) || [];
   if (h1s.length !== 1) failures.push(`${file}: h1 が ${h1s.length} 個（1個必須）`);
   if (/<h1[^>]*>[^<]*—/.test(html)) failures.push(`${file}: h1 にエムダッシュ`);
-  if (!/<section class="top2-what tj-dark">/.test(html)) failures.push(`${file}: h1 と件数の黒い帯（.top2-what.tj-dark）が無い`);
-  if (!/<section class="top2-feature tj-dark" id="top2-feature">/.test(html)) failures.push(`${file}: 主役の黒い区画（#top2-feature.tj-dark）が無い`);
+  if (!/<section class="top2-what">/.test(html)) failures.push(`${file}: h1 と件数の1行（.top2-what）が無い`);
+  if (!/<section class="top2-feature" id="top2-feature">/.test(html)) failures.push(`${file}: 主役の区画（#top2-feature）が無い`);
+  if (/tj-dark/.test(html)) failures.push(`${file}: 使わなくなった黒い区画の印（tj-dark）が残っている（全ページが黒い地。2026-12-23）`);
   if (!/<aside class="[^"]*top2-sponsor[^"]*" id="top2-sponsor" hidden/.test(html)) failures.push(`${file}: 協賛の枠が hidden で置かれていない`);
+}
+{
+  const heads = (file, tag) => [...fs.readFileSync(path.join(LP, file), 'utf8').matchAll(new RegExp(`<${tag}\\b[^>]*>([\\s\\S]*?)</${tag}>`, 'g'))].map((m) => m[1].replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim());
+  const jaH1 = heads('index.html', 'h1')[0], enH1 = heads('en/index.html', 'h1')[0];
+  if (jaH1 !== enH1 || jaH1 !== 'Covering techno and house festivals, clubs and artists in Japan') failures.push(`トップの h1 が日英で違うか、決めた英文でない: 「${jaH1}」/「${enH1}」`);
+  for (const file of ['index.html', 'en/index.html']) if (heads(file, 'h2').filter((t) => t === 'Upcoming Festival & Rave').length !== 1) failures.push(`${file}: 見出し「Upcoming Festival & Rave」が1つでない ${JSON.stringify(heads(file, 'h2'))}`);
+  // 置いてある見出しに日本語が無い（ニュースレターの見出しは文なので日本語のまま。ブラウザで描くのでここには出ない）
+  const ja = heads('index.html', 'h2').filter((t) => /[぀-ヿ一-鿿]/.test(t));
+  if (ja.length) failures.push(`index.html: 日本語の見出し ${JSON.stringify(ja)}`);
 }
 // 協賛の札は「協賛」（運営の決定。「広告 PR」にしない）
 if (!fs.readFileSync(path.join(LP, 'index.html'), 'utf8').includes('<span class="top2-sponsor-label">協賛</span>')) failures.push('index.html: 協賛の枠の札が「協賛」でない');
