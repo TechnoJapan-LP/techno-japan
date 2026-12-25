@@ -20178,6 +20178,325 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 ### 次の担当への注意・判断待ち
 - `DETAIL_SPEC_LABELS_JA` のフェス用ラベル（festivalLocation 等）は cms.js との一致検査の都合で残っている。未使用だが害は無い。
 
+## 2026-12-18 読みやすさ改修 ユニット1 全ページ共通（枝 redesign/readable-20261218・push していない）
+
+### 実施
+- 色: `:root` を明るい地（#f4f2ed・文字 #151515・`--meta` #5b5953・`--surface`・`--accent-ink` #a82f31）に。黒い区画は1か所の選択子 `.tj-dark, body > nav, .nav-overlay, footer, .article-hero, .festival-detail-hero, .tj-map, .festival-map, .venue-map` で、派生の変数（`--text-a*`・`--bg-a*`）を同じ並びで書き直した。body の赤いにじみを外した。動く背景 `.tj-bg` は出さない（決定事項 §7）。
+- 上のメニュー: 不透明な #080808・高さ 64px のまま。日本語ページは「ニュース NEWS」の2段（14px 500＋10px の `.nav-en`）、英語ページは英語だけ。今いる項目に赤い2pxの線。「トップ」は上のメニューに出さない（携帯のメニューには残す）。ツアーの項目は `SHOW_TOUR_NAV=false` で隠したまま（ユニット6で true）。
+- 三本線に切り替える幅を 900px → **1023px** に（901〜1401px を 20px 刻みで実測。ツアー込みで収まる一番狭い幅は日本語 961px・英語 901px。1024px＝横向きのタブレットからメニューを出す）。フッターの崩れ方は 900px のまま。
+- フッター: 日本語ページは日本語だけ・英語ページは英語だけ（13px）。「2024」は書いていない。
+- `enHubFromJa`: 上のメニューを英語版に差し替え（置き換え数が1でなければビルドを止める）。英語の一覧8枚で携帯のメニューの「JA」が自分自身を指していた不具合を直した。日英9枚の行数は全部一致。
+- 言語の切替で、一覧の絞り込み（`?category=` など）と `#…` を引き継ぐ（`LP/common.js` の末尾）。表は `検収/unit1-2/日英切替の表.md`（repo の外）。
+- 文字の下限 12px（`.nav-en` 10px だけ例外）。本文の太さ 300/350 → 400。記事の `figcaption` 13px。
+- 直書きの色: 赤い文字は `--accent-ink`、薄い文字（`--text-a**` が .65 未満・`opacity` で薄めた文字）は `--meta`、白の直書きは `--text`。手書きのページ（about・submit・writers・favorites・404・map）の `<style>` も同じ。地図の枠は黒い区画（`map.html` の body に `.tj-dark`）。
+- 記事本文の CMS 由来の色を CSS で打ち消し（`.article-body [style*="color"]` ほか3行）。見出しの中の斜体と `ql-font-*` も打ち消し。
+- マウスの印: 白に固定・`difference` のまま。**z-index を 99999 → 100001 に上げた**（メニューを不透明にしたら、メニューの下に潜って見えなくなった）。最初にマウスが動くまでは隠す（`html.tj-cursor-on`）。
+- 携帯のメニューの「Favorites」を日本語ページでは「お気に入り」に。
+- お気に入りのハート（`favorites.js` が書く CSS）の色を白に固定（自前の黒い地の上なので）。
+- 版: common.css 63・detail.css 112・common.js 25・article-fx.css 27・detail.js 6（share-sheet.css v4）・favorites.js 6・festival-programs.css 2・各ハブの CSS、cms.js の 3045行の3つ、cms.html の `cms.js?v=290`、sw.js v1.17.0。
+- 新しい検査: `scripts/check_contrast_theme.mjs`（明るい地と黒い地の両方で文字の比と 12px 未満を数える。102ページ×幅2）、`scripts/check_nav_fit.mjs`（メニューの収まり・高さ・三本線・印の色と重なり順。preflight の FAST でない側に追加）。`check_mobile_language_toggles.mjs` に行き先の確かめを足した。
+
+### コミット
+- このエントリを含むコミット（ユニット1）。前のコミット fb7658f（日本語のフォルダ名で検査が落ちないようにする）。
+
+### 検証
+- `bash scripts/preflight.sh --fast`: 102件成功・5件省略（省略はブラウザ検査。FAST の仕様）。改修前（bf62136）は日本語のフォルダ名が原因で3件失敗していた（fb7658f で直した）。
+- `node scripts/check_contrast_theme.mjs`: 204画面（102ページ×1366/390）・34,525文字で、比の失敗 4件（**全部トップ**の流れる文字 `.top2-marquee`。ユニット2で外す）・12px 未満 0件。改修の途中では 656件あった。
+- `node scripts/check_nav_fit.mjs`: 88件すべて合格（幅 1023・1024・1100・1280・1366、日英4ページ、ツアーを足した形も）。
+- `node scripts/check_mobile_language_toggles.mjs`: 40/40（行き先の確かめ込み）。
+- `python3 scripts/check_asset_versions.py`: 正常。`check_shared_chrome.py`: 737ページ・フッター1種類。
+- FAST で省かれるブラウザ検査のうちメニューに関わる物を手で走らせた: `check_safe_area_header.mjs` 合格、`check_en_visible_japanese.mjs` 368ページ・増加0件、`check_search_modal.mjs` 合格、`check_hub_cls.mjs` 28ページ（しきい値 0.05 以下）。
+- 画面の写し（repo の外 `検収/unit1-2/`）: 一覧・記事・フェス・アーティスト・会場・About・掲載申請・お気に入り・地図・404 の 1366/390、英語の一覧と記事、フッター、メニューの 1023/1024/1100/1280（日英）、マウスの印3か所（明るい地・黒いメニュー・写真の上）。
+- 実ブラウザで操作して確かめたのは headless Chrome（手元の Chrome を CDP で動かした）。本物の端末・実機の Safari は**未確認**。
+
+### 変更したパターン
+- 黒い区画の選択子（common.css の1か所）と、check_contrast_theme.mjs の `DARK` を同じ並びにした（片方だけ直さない）。
+- 「赤い文字 → `--accent-ink`」「薄い文字 → `--meta`」の置き換えを、各 CSS と手書きページの `<style>` に機械で当てた（`color:` の行だけ。`border` や `background` の赤は触っていない）。
+- 文字の大きさ 8〜11.x px → 12px（`font` と `font-size`。`.nav-en` だけ除く）。
+
+### 未確認の類似パターン
+- JS が描く文字の色: `share-card.js`（共有画像を絵として描く。黒のまま）は意図して残した。それ以外は検査で 0件。
+- 文字でない物（アイコン・入力欄の枠）は比の検査の外。画面の写しで目で見たのは上の一覧のページだけ。CMS の画面（cms.html）は明るい地にしていない・見ていない（cms.css は対象外）。
+- `opacity` で薄めた文字は、検査で引っかかった所だけ `--meta` に直した。黒い区画の中で `opacity` を使っている所は比が足りているので残した。
+
+### 次の担当への注意・判断待ち
+- **cms.js は版番号の1行だけ（3045行のプレビュー用 CSS の版）と cms.html の `cms.js?v` を変えた。AGENTS.md の Publish の経路に当たる。Publish の実機確認は未確認。本番に出す前に編集部の手で Publish を1回。**
+- トップの比の失敗4件（`.top2-marquee` の流れる文字）はユニット2で外して 0件にし、その時に `check_contrast_theme.mjs` を preflight に足す。
+- 1024〜1100px の画面ではメニューが出る（前は 900px より広ければ出ていた。901〜1023px は三本線になった）。
+
+## 2026-12-18 読みやすさ改修 ユニット2 トップ（枝 redesign/readable-20261218・push していない）
+
+### 実施
+- トップの演出を外した: 5秒のロゴの動き（`#tj-intro` の style・script・template）、横に流れる4枚（`.top2-lead` と `tjMagPinnedCarousel` の呼び出し）、流れる文字（`.top2-marquee`）、隠した h1（`.top2-site-title`）。`magazine.js` の `tjMagPinnedCarousel` 本体は `artists-phase3.js` が使うので残した。`/images/intro/` の画像も残した。
+- 並びを決定どおりに: 黒い帯「h1（15px 700）＋件数の1行」→ 黒い区画「主役1本＋新着4本」（1.75fr : 1fr・間 40px、行は写真 104px 4:3、携帯は主役の下に縦の行・写真 88px）→ 明るい地「これからのフェス・レイヴ」→ 隠した協賛の枠（札は「協賛」）→「読み物」（5種類の入口＋カード6枚）→ ツアーの枠（`hidden`）→ ニュースレター（黒でフッターにつなげる）→ フッター。
+- 主役は featured の一番新しい1本、無ければ一番新しい記事。新着4本は NEWS も含む。読み物のカードは主役と新着に出した記事を除く。
+- 件数の1行は `data-hub.js` から数える（今はフェス 93・アーティスト 160・会場 71）。各一覧へのリンク。
+- フェスの区画のボタンは「すべて／今週末／今月／来月」。範囲は日本時間（`magazine.js` に `tjMagTodayJst`・`tjMagPeriodRange` を足した。`tjMagToday` は差し替えていない）。0件のボタンは出さず、全部0件の時は「次の開催は 3月2日、Snow Machine Japan」（英語 "Next up: …, from 2 March"）をデータから作る。今日（12/18）は全部0件なので、その1行と「すべて」の13件が出る。並べるのは最大18件。
+- 種類の札は日本語名（主役は「ガイド GUIDE」の形、行とカードは「ニュース」など）。英語ページは英語（News / Festival & Rave …）。
+- ツアーの枠: 「日本で遊ぶ VISITING JAPAN」、TECHNO JAPAN PRESENTS・TOKYO PARTY TOUR・1人 US$80（各店の入場料は別）・最初のツアーは2027年1月後半から、「東京の会場 41」「大阪・関西の会場 16」（`/venues.html?region=tokyo|kansai`）。区画ごと `hidden`。ツアーのページがまだ無いので、カードはリンクにしていない（`div` と `data-tour-page="tour"`。HTML のコメントに戻し方を書いた）。
+- `index.html` の title・og:title・twitter:title を「TECHNO JAPAN｜日本のテクノ・ハウスのフェス、クラブ、アーティスト」、description を日本語だけ（「網羅」を外した）に。英語は `EN_PAGE_TEXT['index.html']`（17組）と `EN_HUB_DESC['index.html']`（エムダッシュを外した）。
+- ニュースレターの英語の見出し "outdoor festivals" を "open-air festivals" に（編集の決まり）。
+- 読み込み中のずれ: 主役の写真・題・新着4本・件数の1行の場所を JS が描く前から取る（`top-phase2.css` の末尾）。取らないとトップの CLS が 0.44 だった。
+- 版: `top-phase2.css` 22、`top-phase2.js` 16、`magazine.js` 9（198枚。台本の `MAGAZINE_JS_VERSION` も 9）。`common.css` は触っていない（流れる文字の共通の指定が `common.css` 111〜142行に残っている。下の「未確認の類似パターン」）。
+
+#### 実施の続き: 検査の書き換え（どれも頭に「2026-12 読みやすさ改修で仕様変更。前は〜を見ていた」）
+- `check_top_intro.mjs`（preflight の名前「TOP 最初の画面」）: 演出の部品が index・en/index・top-phase2.css/js に無い／1366×768 と 390×844 でスクロール0の時に h1・件数・主役の題が画面の中／h1 は1つ／横はみ出し0／featured 0本の模擬で主役が一番新しい記事。
+- `check_top_this_week.mjs`（「TOP これからのフェス・レイヴ」）: 範囲は検査側で別に書いた。固定日は月の1日（前日と今月・来月の中身が変わる日）を選び、端末の時計をロサンゼルスにしても同じ結果か（日本時間で数えているか）を見る。全部0件の日は次の開催の1行。`magazine.js` を端末の日付に戻すと落ちる事を確かめた。
+- `check_top_artists.mjs`（「TOP 件数の1行」）: 件数の1行の数とリンク。データを減らした模擬で数が追従する。
+- `check_news_flash.mjs`: トップの部分だけ（主役＋新着に NEWS が入る・読み物と重ならない・種類の入口の `%26`）。NEWS 一覧側はそのまま。
+- `check_safe_area_header.mjs`: 流れる文字の代わりに h1 がメニューの下に隠れていないか、スクロール後もメニューが上に残るか。
+- `.github/regression-thresholds.yml`: index と en/index の入れ物を `top2-feature`（`top2-feature-item` 5）・`top2-festival-grid`・`top2-story-grid` に、`top2-head` の下限を 2 に（ツアーの枠は hidden でも DOM にあるので実測は3）。`max_ja_chars 27` はそのまま。
+- `scripts/preflight.sh`: `check_contrast_theme.mjs` を FAST でない側に `run_timeout 600` で足した（1回 約2分）。
+
+### コミット
+- このエントリを含むコミット（ユニット2）。前のコミット 4830426（ユニット1）。
+
+### 検証
+- `bash scripts/preflight.sh --fast`（.venv を PATH の先頭）: 102件成功・5件省略（省略はブラウザ検査）。途中で「内部リンクが生きている」が隠したツアーの枠の `/tour.html` で落ちたので、リンクにしない形に直して通した。
+- FAST で省かれるブラウザ検査を手で個別に走らせた（全部 exit 0）: `check_top_intro`（4画面）、`check_top_this_week`（JA/EN×390/1440・固定日 2026-05-01・全部0件の日 2026-01-01）、`check_top_artists`、`check_news_flash`、`check_safe_area_header`、`check_nav_fit`（88件）、`check_page_scroll`（58ページ）、`check_mobile_language_toggles`（40/40）、`check_en_visible_japanese`（368ページ・増加0）、`check_hub_pages.py --budget 15000`（index 見出し3・入れ物すべて ✅）、`check_hub_cls`（28ページ・0.05 以下。トップは PC 0.021・携帯 0.004）、`check_preferred_source`。
+- `check_contrast_theme.mjs`: 204画面・34,391文字で比の失敗 0・12px 未満 0（ユニット1で残したトップの4件が0に）。
+- `check_asset_versions.py`: 正常。日英9枚の行数は一致。en/index の本文に日本語0（ssr のリンク一覧を除く）。
+- 画面の写し（repo の外 `検収/unit1-2/`）: `u2_top_{1366,390}_first.png`・`u2_top_en_{1366,390}_first.png`（最初の画面に h1・件数・主役の題）、`u2_top_*_full.png`（全体）、`u2_top_*_stories.png`、`u2_top_tour_枠_仮表示_1366.png`。headless Chrome（手元の Chrome）で見た。実機の Safari・Android は未確認。
+
+### 変更したパターン
+- 「JS が後から描く区画は、描く前から場所を取る」（`:empty` で写真と行の高さを先に取る）。トップ以外のハブは確認済み・CLS 0.05 以下（`check_hub_cls.mjs` 28ページ）。
+- 「日本語ページの固定の文を変えたら `EN_PAGE_TEXT` の対訳も変える」（1件だけ一致の置換。`">すべて見る</a>` のように前後の文字で1件に絞った）。
+- 「まだ無いページへのリンクは置かない」（`check_internal_links.py` はコメントや `data-*` の中の `href="` も数える）。
+
+### 未確認の類似パターン
+- `common.css` 111〜142行の `.top2-marquee` の共通の指定は、使う所が0件になったが残した（消すと `common.css` の版が上がり 738 枚を作り直すため。次に `common.css` を触る人が一緒に消す）。
+- `check_newsletter.mjs` は preflight に入っておらず、改修前（bf62136）から落ちる: ライター応募のフォームが Google フォームに変わっていて formsubmit が0件、`reports/newsletter/2026-11-*.html` が repo に無い。トップに関わる所（6枚の `data-tj-newsletter`・日英の行数・`magazine.js` の文）は、その2か所を飛ばした写しで通る事を確かめた。直すのは検査の持ち主（編集部の運用の確認が要る）。
+- ツアーの枠の中身と英語は、`hidden` を外した仮の表示を画面の写しで見ただけ（`検収/unit1-2/u2_top_tour_枠_仮表示_1366.png`）。色の比の検査は hidden の物を測らない。
+- 会場一覧の `?region=` はまだ読まれない（地域の絞り込みは後のユニット）。ツアーの枠を出す時に、行き先で 41・16 件に絞られる事を確かめる。
+- 英語のツアーの枠のリンクの /en/ 付け替え（`EN_PAGES` と正規表現に tour を足す）はユニット6。
+
+### 次の担当への注意・判断待ち
+- ユニット6: `#top2-tour` の `hidden` を外し、`.top2-tour-card` を `<a href="/tour.html">` に戻す（HTML のコメント参照）。`EN_PAGE_TEXT['index.html']` の「ツアーを見る」の対訳は `>ツアーを見る<` で探しているので、a 要素にしても通る。日程の文はユニット6の tour.json と同じ中身にする。
+- 要確認（運営・編集部）: トップから Festival Index の表とアーティスト・会場の欄を外した（決定事項 §7「編集部に報告する」）。ニュースレターの置き場は決定（フッターの上・黒）。協賛の枠の札は「協賛」。主役が featured の付け方で決まる（今は 10/30 の「2026年11月」のガイド。新しい記事を主役にしたい時は CMS で featured を付け替える）。
+- 公開・push はしていない。本番に出す前に省略なしの `bash scripts/preflight.sh` を通す（このエントリの検証は FAST と、ブラウザ検査を手で個別に走らせたもの）。
+
+## 2026-12-18 読みやすさ改修 段A 検収1回目の差し戻しの直し（ユニット1・2。枝 redesign/readable-20261218・push していない）
+
+### 実施（指摘ごと）
+- **must 検索の窓（全ページ共通）:** `search.js` で窓に `tj-dark` を付け、黒い区画にした（前の改修までの見え方に戻る）。札と日付（`.gs-result-meta`）と `SEARCH` の色を `--accent-ink`（黒い地では #ff2d2d、比 5.40）に、窓の中の 9〜10px（札・日付・見出し・タブ・CLOSE・Try の語）を全部 12px に。大きな入力欄の薄い字を `--meta` に（比 9.58）。`search.js` の版 11→12（手書き10枚と台本の `SEARCH_JS_VERSION`）。
+- **should 記事の写真の上の区画の地:** `detail.css` の `.article-hero` の地を `var(--text-a04)` → `var(--bg)`（#080808）。写真が出るまで・出ない時も黒い帯になる。
+- **should 携帯の記事の縦書き:** `.article-hero-meta`（携帯）に黒い幕 `var(--bg-a85)` と内側の余白 10px 6px。白い写真の上でも値の比 約14、見出し 約6.6。
+- **should 入力欄の薄い字:** `common.css` に `input::placeholder, textarea::placeholder { color: var(--meta); opacity: 1 }`（明るい地 6.26、黒い地 9.58）。入力欄の枠は指摘どおり変えていない。
+- **should フェスの OFFICIAL SITE の赤い面:** `.festival-design-v2 .festival-action-buttons .btn` を黒い面（`--text`）に明るい字（`--bg`）。hover は地なし・字は `--text`・赤い線。
+- **should 携帯のメニューの JA（比 3.99）:** 原因は `detail.css` の `.nav-lang a { opacity: .45 }` が携帯のメニューにも効いていた事（生成ページだけ。手書きの一覧は 1）。`.nav-overlay .nav-lang a.nav-ov-lang { opacity: 1; color: var(--meta) }` を足した（比 9.58）。
+- **should トップの主役の題:** 題の前半が【2026年11月】のような札だけの時は、後半とつないで大きい題1つにする（`top-phase2.js`。データの題は変えない）。版 16→17。**主役の選び方（featured の一番新しい1本）は計画どおりで変えていない。** 12/18 に 10/30 の11月のガイドが主役なのは CMS の featured の付け方による（下の判断待ち）。
+- **should `cms.js` の `festival-programs.css?v=1`:** `?v=2` に。同じ行ではないが、3045行のプレビュー用の版も `common.css?v=64`・`detail.css?v=113` に合わせ、`cms.html` の `cms.js?v` を 290→291。
+- **should 回帰のしきい値:** `index.html`・`en/index.html` の `min_markers` と `top2.min_heads` を 2→3（実測と同じ。hidden のツアーの枠も数えるため）。
+- **should `check_news_flash.mjs`:** 英語トップをブラウザで開き、種類の入口が `/en/news.html?category=NEWS` と `FESTIVAL%26RAVE` を含み、全部 `/en/news.html?category=` で始まる事を確かめる assert を足した。
+- **should `check_contrast_theme.mjs`（対象を減らさず、見る物を足した）:**
+  - 写真の上の文字: 文字の後ろの写真（img・video・背景画像）を見つけたら、文字と写真の間の幕を重ねて「白い写真（明るい字の時）／黒い写真（暗い字の時）」で比を出す。幕が無ければ `photo-no-scrim` で失敗。幕がグラデーションだけの時は今までどおり黒い区画なら #080808 とみなす。
+  - 黒い区画の地を、区画の要素で止めずに本当の祖先までたどる。見えている一番外の黒い区画は地の濃さ .95 以上（`dark-block-not-opaque`）。
+  - 入力欄の薄い字（placeholder）も測る。
+  - 開いて出る窓も測る: 検索の窓（news・en/index × 空・tokyo × 2幅）と携帯のメニュー（en/news・festivals/ensou・en/festivals/ensou）。窓は1つのタブを前に出して順に測る（後ろのタブでは窓の出る動きが進まず文字0件になった）。窓の中の文字が0件なら失敗。
+  - 前の値に一時的に戻して、縦書き・`.article-hero`・JA を拾う事を確かめた（M1・入力欄は直す前の状態で拾った）。
+- **検査が新しく拾った同じ種類の物（指摘の外だが同じ不具合）:** フェスの地図の枠 `.festival-design-v2 .festival-map`（`--text-a03`）と会場一覧の `.venue-map`（rgba(240,237,232,.03)）も地が半透明だった。地図が出るまで・出ない時に明るい地になる。どちらも #080808（`var(--bg)`／直書き）に。`venues-phase3.css` の版 13→14。
+
+### 版
+- `common.css` 63→64、`detail.css` 112→113、`search.js` 11→12、`top-phase2.js` 16→17、`venues-phase3.css` 13→14、`cms.js` 290→291。台本の定数も合わせ、`node scripts/build-detail-pages.mjs` で作り直した（生成物は手で直していない）。
+
+### 検証
+- 数字と写し: repo の外 `検収/stageA/fix1/`（`測った数字.json` と写し 19枚）。
+- `check_contrast_theme.mjs`（全ページ・窓を足した後）: 215画面（102ページ × 2幅 ＋ 窓 11）・約35,000文字で比の失敗 0・12px 未満 0（地図の枠2か所を直した後）。
+- `bash scripts/preflight.sh --fast`（.venv を PATH の先頭）: 102件成功・5件省略。
+- 省略なしの `bash scripts/preflight.sh`: 133件成功・**1件失敗「会場一覧の地図が全都市を出す」（`check_venue_maps.mjs`）**。今回の直しの前の HEAD（cba6206）の写しでも同じく落ち、元の bf62136 の写しでは通る。原因はユニット1で `.leaflet-control-attribution`（地図の右下の出典）を 10px→12px にして高さが 18→21px になり、上の「Open full map」の当たり判定の下の端（::after で下に 10px 広げてある）に重なった事（1366 で出典の上端 884→881.3px）。今回の指摘の外なので直していない（直すなら出典かラベルの位置を数 px ずらす。12px の下限は下げない）。
+
+### 未確認の類似パターン
+- `check_asset_versions.py` は `src="…"`／`href="…"` の形しか見ないので、JS の中の `link.href='/x.css?v=1'` のような書き方の版の上げ忘れは拾わない（今回の cms.js 1313行）。検査は変えていない。
+- 写真の上の文字の比は「白い写真／黒い写真」の一番悪い場合で測るが、幕がグラデーションだけの所（記事とフェスの写真の上の題）は値を測れず #080808 とみなしている。
+- `common.css` 111〜142行の `.top2-marquee` の残り（ユニット2の申し送り）は、今回の指摘の外なので消していない。
+- 色の比の検査は赤い面（ボタンの地）を見ない。OFFICIAL SITE は手で直しただけ。
+
+### 次の担当への注意・判断待ち
+- **cms.js を触った（版の2行だけ）。AGENTS.md の Publish の経路に当たる。Publish の実機確認は未確認。本番に出す前に編集部の手で Publish を1回。**
+- 要確認（運営・編集部）: トップの主役は CMS の featured で決まる。今は 10/30 の「2026年11月」のガイドに featured が付いていて、12月に見ると先月のまとめが主役になる。新しい記事を主役にするなら CMS で付け替える（選び方を変えるかは運営の判断）。
+- 公開・push はしていない。
+
+## 2026-12-18 読みやすさ改修 段A 検収2回目の差し戻しの直し（ユニット1・2。枝 redesign/readable-20261218・push していない）
+
+### 実施（指摘ごと）
+- **must 会場一覧の地図「Open full map」の当たり判定（省略なしの preflight で `check_venue_maps.mjs` が落ちていた）:** 現物で再現した（HEAD で exit 1「Open full map の中心・上下44px当たり判定がリンクではない」）。原因はユニット1で地図の出典を 10px→12px にして高さが約 21px になり、ラベルの当たり判定（`::after` で下に 10px）の下の端に重なった事。12px の下限は下げず、`LP/venues.html` の地図の下のラベル2つ（`#venue-map-featured`・`.maplbl-full-map`）を `bottom:30px`→`34px` に上げた。`en/venues.html` は台本で作り直した（手で直していない）。当たり判定は 46px のまま、出典との間 3.2px。
+- **should 一覧の絞り込みの帯が上に止まった時の地:** 現物の値で確かめた（.85 の地の下が #080808 の時、赤い札 #a82f31 は比 4.32）。`venues-phase3.css`・`festivals-phase3.css`・`artists-phase3.css` の `.is-stuck` を `var(--bg-a85)`→`var(--bg-a95)`。一番悪い時（下が #080808）でも 5.42。版 venues 14→15、festivals 15→16、artists 16→17。
+- **should 検索の窓の入力欄の青い「×」:** 現物の写しで確かめた。`search.js` の窓の CSS に `#gs-input::-webkit-search-cancel-button` を足し、Chrome の部品の見た目をやめて、細い「×」を `--meta`（黒い窓では #b7b3ab）、hover で `--text` にした。押すと消える働きは残した（押した後に入力値が空になる事を確かめた）。`search.js` 12→13（手書き10枚と台本の `SEARCH_JS_VERSION`）。
+- **should `check_news_flash.mjs` の Chrome の待ち時間:** 立ち上がりを待つ回数を 50→150（5秒→15秒）。2か所。確かめる中身・しきい値は変えていない。
+- **should 合格の報告の仕方:** この項の「検証」に `--fast` と省略なしの両方の結果を書いた。以後もそうする。
+- **should トップの主役の記事: 直していない。** 指摘の事実（12/18 に 10/30 の11月のまとめが主役）は正しい。ただ、主役の選び方は計画（`設計/実装計画.md` 207行「featured が true の記事の一番新しい1本。無ければ一番新しい記事」）どおりで、決定事項 §1 には「主役1本＋新着4本」とだけあり「今の記事を主役に」という決まりは無い。選び方を変える（日付で切る等）のは新しい決まりを作る事になるので、運営の判断待ちのまま残す。データ（CMS の featured）も触っていない。
+
+### コミット
+- このエントリを含むコミット（`fix: 読みやすさ改修 段A 検収2回目の差し戻しの直し`）。
+
+### 検証
+- 数字と写し: repo の外 `検収/stageA/fix2/`（`測った数字.json`、写し 10枚、preflight の全文ログ2本）。手元のサーバー 127.0.0.1:8781、Chrome（playwright、channel chrome）。
+- 地図: venues 日英 × 1366・1440 で、Open full map の中心・上10px・下9px がどれもリンク、出典の中心は出典、出典 12px・高さ 20.8px。`node scripts/check_venue_maps.mjs` 全部 ✅。
+- 止まった帯: venues・festivals・artists × 日英 × 1366・390 の12画面で、帯が止まった状態の地 rgba(244,242,237,.95)、下が #080808 の一番悪い時の比の最小 5.42（赤い札 ALL／Upcoming）、4.5 未満 0件。
+- 検索の窓: news・en/index × 1366・390 で「tokyo」を入れて写し。青い「×」は出ず、細い明るい灰の「×」。押すと入力が空になる。
+- `check_news_flash.mjs` 単独で3回続けて exit 0。
+- `bash scripts/preflight.sh --fast`（.venv を PATH の先頭）: **102件成功・5件省略・失敗0**。
+- 省略なしの `bash scripts/preflight.sh`: **134件すべて成功**（前回は 133成功・1失敗。「会場一覧の地図が全都市を出す」が通るようになった）。
+
+### 変更したパターン
+- 地図の下のラベルの位置（HTML の inline style、`venues.html` と生成の `en/venues.html`）。
+- 一覧の止まる帯の地 `.is-stuck` 3か所（.85→.95）。
+- 検索の入力欄の Chrome の消すボタンの見た目（`::-webkit-search-cancel-button`）。
+- 検査の Chrome の立ち上がり待ち（`check_news_flash.mjs` のみ）。
+
+### 未確認の類似パターン
+- 同じ「50×100ms」の Chrome 待ちは `check_safe_area_header.mjs`・`check_mobile_language_toggles.mjs`・`check_venue_maps.mjs`・`check_article_image_fit.mjs`・`check_search_modal.mjs` にもある。今回落ちたのは news_flash だけなので、ほかは変えていない。
+- 色の比の検査 `check_contrast_theme.mjs` は、スクロールして止まった帯の状態を測らない（ページを開いた状態だけ）。今回は手元の測りで確かめた。検査には足していない。
+- 地図の出典と重なる位置関係は `/map.html`（全画面の地図）では確かめていない（指摘の外。検査も無い）。
+- Firefox の入力欄の消すボタン（`type=search`）は見ていない（Chrome の部品のみ直した）。
+
+### 次の担当への注意・判断待ち
+- 要確認（運営）: トップの主役の選び方。今は「featured の一番新しい1本」。12月に見ると 10/30 の11月のまとめが主役。CMS で featured を付け替えるか、選び方に日付の条件を足すかは運営の判断。
+- 前回からの申し送り（cms.js の版の2行を触った件の Publish の実機確認は未確認）はそのまま。
+- 公開・push はしていない。
+
+## 2026-12-18 読みやすさ改修 ユニット3 記事と個別ページ（枝 redesign/readable-20261218・push していない）
+
+### 実施
+- 記事の本文（`LP/detail.css`）: パソコン 17px・行間 1.95・太さ 400・`--text`、幅 38em（646px）。英語は 34em（578px）。携帯（900px 以下）16px・1.9。
+- 記事の本文の見出し: h2 は上に 2px の線＋34px（携帯 28px。幅 360 だけ `min(28px, 7.3vw)`＝26.3px）。h3 は 20px 700・本文の書体・`--text`（携帯 18px。前は mono 13px の赤）。引用は左に 3px の赤い線・文字は `--text`・18px 500（携帯 16.5px）。
+- 引用の線は前は出ていなかった（`article-fx.css` が border-left を透明にして ::before で描き、`detail.css` がその ::before を消していた）。`.article-detail .article-body blockquote { border-left-color: var(--accent) }` で常に出す。
+- h2 の下の赤い線（`article-fx.css` の ::after の動き）は、見本どおり「上に線」だけにするため `detail.css` で出さないようにした（`article-fx.css` は触っていない）。
+- 記事の最初の画面: 題のすぐ下（写真の上の黒い区画の中）に、横書きの1行「日付 · 書いた人 · 読む時間」13px（`.article-byline`）。携帯だけの縦書き `.article-hero-meta` は外した。書いた人の無い記事は「TECHNO JAPAN 編集部」／"TECHNO JAPAN Editorial"（前からの `authorPresentation`）。写真の大きさ・置き方は変えていない（10月の却下）。
+- 読む時間（台本 `articleReadMinutes`）: データの `readTime`（CMS が本文から数えて入れる値）があればそれ。英語ページで `body_en` がある時は英語の語数 ÷ 230。どちらも無い時だけ日本語 500字／分。サイドの READING TIME も同じ値。
+- 区画の見出し: 台本に表 `SECTION_HEADINGS` と `sectionHeadingHtml()` を作り、日本語ページは `<span class="sec-ja">出演</span> <span class="sec-en">LINEUP</span>` の形、英語ページは今の英語のまま。対象: 記事（概要・フェスの情報・関連記事）、フェス（アクセス・出演・開催の記録・タイムテーブル／プログラム・記事・ほかのフェス・タブ）、アーティスト（出演の記録・拠点の会場・関連アーティスト・記事・よくある質問）、会場（これからの予定・近くの会場・記事・レジデント・よくある質問）、書き手（記事）、パンくず（アーティスト・会場）。携帯（600px 以下）のフェスのタブは日本語だけ（英字まで並べると4つ目が横にはみ出した）。
+- `page()` の中身を `<main id="main-content">` で囲んだ（SEO A11。`common.css` の `body > main` は前から重ねの指定にある）。
+- 検査の仕様変更（頭のコメントに1行）: `check_festival_access_map.mjs`（日本語ページは「アクセス ACCESS」、英語ページは `Access`）、`audit_spa_vs_static.py`（見出しの頭の `<span class="sec-ja">` を読み飛ばし、日本語の新しい見出しを探し先に足した。数える物と基準は同じ）。
+- 版: `detail.css` 113→114（台本の `DETAIL_CSS_VERSION`、`cms.js` 3045行のプレビュー用）、`cms.html` の `cms.js?v` 291→292。`node scripts/build-detail-pages.mjs` で作り直した（生成物は手で直していない）。
+
+### コミット
+- このエントリを含むコミット（`feat: 読みやすさ改修 ユニット3 記事と個別ページ …`）。
+
+### 検証
+- 写しと数字: repo の外 `検収/unit3/`（写し 26枚、`測った数字_記事.json`、`spa_vs_static_after.txt`、preflight の全文ログ3本）。手元のサーバー 127.0.0.1:8781、Chrome（playwright、channel chrome）。
+- 記事 68画面 × 幅4（1366・360・390・414）を描画して測った: 本文 1366 は全部 17px・1.95・400、携帯は全部 16px・1.9。最初の段落の1行目の字数の中央値 日本語 41字・英語 70字（日本語だけの行は 38字。英数字が混じると増える）。スクロール0で題・日付・書いた人・読む時間が画面の中: 全幅で外れ 0件。横のはみ出し 0件。記事の中の 12px 未満 0件。`body > main#main-content > article` 全部。縦書きの `.article-hero-meta` 0件。
+- 日本語の詳細ページ（記事・フェス・アーティスト・会場・書き手）の h2 で英字だけの物: 前 1,154か所（例 `ensou` Access・Lineup・Editions・More festivals）→ **0件**（生成物を python3 -I で数えた）。
+- `audit_spa_vs_static.py --after`: 直す前の HEAD の写しと出力が1字も違わない（数える物が減っていない）。
+- `bash scripts/preflight.sh --fast`（.venv を PATH の先頭）: **102件成功・5件省略・失敗0**。
+- 省略なしの `bash scripts/preflight.sh`: 1回目 133成功・1失敗（記事見出しの折り返し。幅 360 で synapse-2026-info の h2「…コミュニティギャザリング」がカタカナの途中で折れた）→ 携帯の h2 を `min(28px, 7.3vw)` にして直し、2回目 **134件すべて成功**。色の比の検査は 215画面・35,604字で比の失敗 0・12px 未満 0（記事 136画面を含む）。
+
+### 変更したパターン
+- 記事の本文の CSS（本文・h2・h3・引用・携帯の上書き）、題の下の1行、縦書きの外し。
+- 区画の見出しの文字を台本の表1か所から出す形（h2・フェスのタブ・パンくず）。
+- 詳細ページを `<main>` で囲む。
+- 見出しの文字で区画を探す検査2本の書き換え。
+
+### 未確認の類似パターン
+- `check_artist_venue_links.mjs` は会場ページに `RESIDENTS` の文字があるかで「空の節」を見ている。日本語ページも小さい英字に `RESIDENTS` を残したので、今も同じく働く（確認済み・preflight 成功）。
+- `check_venue_details.mjs` の小さい札 `>Lineup</span>`・`>Editions</span>`（フェスの数字の札）は変えていない（計画どおり。見出しではない）。
+- フェスの数字の札（Date・Location・Prefecture・Genre）、アーティストの Based in・Genre、一覧の列の名前（DATE・FESTIVAL・LOCATION・STATUS）、「All stories →」などのリンクの文字、記事のサイドの WORDS BY・PUBLISHED・READING TIME と DATE・VENUE・ARTISTS は英字のまま（h2 ではないため今回の外）。
+- CMS の本番表示プレビュー（`cms.js` の `previewHero_`）は写真の上の区画を自前で作り直すので、題の下の1行が出ない。プレビューだけの事で、公開されるページは台本が作る。`cms.js` は版の1行しか触っていない。
+- 記事の本文のデータの中の見出し `INFORMATION`（CMS の型）は変えていない（編集部の確認待ち）。
+- 抜粋（`.article-excerpt`、18px）の幅は 720px のまま。本文（646px）より少し広い。
+- 日本語の h2（本文の中）は Bebas に字が無く本文の書体に落ち、太字は合成（前と同じ）。
+
+### 次の担当への注意・判断待ち
+- **cms.js を触った（版の1行）。Publish の実機確認は未確認**（前のユニットからの申し送りと同じ。本番の前に編集部の手で Publish を1回）。
+- 要確認（運営・編集部）: 区画の見出しの日本語は仮（「出演」「開催の記録」「拠点の会場」「これからの予定」「レジデント」など）。差し替えは台本の `SECTION_HEADINGS` 1か所。
+- 要確認: 読む時間はデータの `readTime` を優先した（計画は「本文から計算」だったが、データに CMS が数えた値が既にあり、サイドの表示・CMS と食い違わないため）。「〇分で読めます」の言い方も仮。
+- 要確認: h2 の下の赤い線の動き（article-fx）を出さなくした。見本に合わせた判断。戻すなら `detail.css` の2行を消す。
+- `sw.js` は変えていない（HTML はネットから先に取り、CSS は `?v` で切り替わるため）。
+- 公開・push はしていない。
+
+## 2026-12-18 読みやすさ改修 ユニット4（一覧と分け方）
+
+### 実施
+- 分け方の表 `TJ_TAXONOMY`（記事の種類5つ・地域4つ・時期3つ・タグ visiting-japan・地名の日本語表）を `LP/magazine.js` と `scripts/build-detail-pages.mjs` の2か所に同じ文字列で置いた（`/* TJ_TAXONOMY:START */`〜`END`）。地域の関数 `tjFestivalRegion`・`tjVenueRegion`・`tjArticleRegions` も magazine.js に。東京は東京都だけ（決定事項 §7）。アジアのボタンは件数0なら出ない。
+- ニュース一覧: 種類のボタンを決まった順・日本語名＋小さい英字・件数つきの `<a href="?category=…">` に（0件は隠す）。押すと一言の説明。地域の段（?region=）を追加。カードの札を日本語名に。
+- フェス一覧: 時期の段（「これから」の時だけ。0件のボタンは出さない。全部0件なら「次の開催は M月D日、名前」の1行）と地域の段。?when= で来て0件の時は「この期間の掲載はまだありません」＋これから全部を並べる（地域の件数も並べている数で数える）。ボタンの名前を日本語に。
+- 会場一覧: 地域の段を先に、都市が2つ以上の地域（関西）だけ都市の段。古い ?area=TOKYO は「地域 東京」として開く。
+- 記事ページ（生成物）: 写真の上の種類の札を一覧へのリンク（`/news.html?category=…`、& は %26）に。関連記事の札も日本語名。フッターの「日本で遊ぶ」はタグ visiting-japan の記事が1本以上の時だけ（今は0本で出ない）。
+- 一覧4枚の題・説明（SEO A1）を日本語に、h1 を「日本語 大＋英字 小」に。英語ページは `EN_HUB_TITLE` で title・og・twitter・CollectionPage.name を英語に、h1 は英語のまま。EN の説明からエムダッシュと definitive を外した。
+- トップ: 「これからのフェス・レイヴ」の3列の幅をそろえた（top-phase2.css。列の間を column-gap にして縦線を擬似要素に）。top-phase2.js の種類・時期・地域の表を TJ_TAXONOMY に寄せた（段Aの時期のボタン・種類の入口・日本時間の今日の関数は作り直していない）。
+- 携帯のニュースの題が件数の横で折れて CLS 0.174 になったので、携帯では題を1行・件数をその下に。会場の地域の札が縮んで縦書きになったのを直した。
+- 版: common.css 65・magazine.js 10・top-phase2.css 23/js 18・news-phase3.js 11/css 10・festivals-phase3.js 14/css 17・venues-phase3.js 13/css 16・cms.js 293（cms.js はプレビューの common.css の版の1行だけ）。
+
+### コミット
+- この項を含む1コミット（feat: 読みやすさ改修 ユニット4 …）。push はしていない。
+
+### 検証
+- トップの格子（playwright・chrome、`検収/unit4/トップ格子_直した後.json`）: 直す前 1366/1440 で写真の幅 左 406.7・中右 385.7、日付の上端 左だけ 14px 下 → 直した後 日英 × 1366・1440 で 3列とも 400px・日付の上端そろう、1024 で 288px そろう。
+- 件数（データから数えた数と画面が一致）: 記事 すべて34（ニュース5・フェス・レイヴ22・インタビュー1・レポート2・ガイド4）、記事の地域 東京7・大阪・関西5・その他の日本14・アジア2・無し7。会場 東京41・大阪・関西16・その他の日本14。フェス（12/18 時点のこれから）13件 = 東京4・その他の日本9。
+- 新しい検査: `scripts/check_taxonomy_mirror.mjs`（表が2か所で同じ・東京に神奈川等が無い・sitemap の ? 入り0・一覧8枚の canonical）、`scripts/check_hub_filters.mjs`（実ブラウザ。種類の並びと件数・説明・?region、フェスの時期と地域を固定日 2026-04-01 と全部0件の日 2026-01-01 で、?when=weekend の空の時、会場の2段・?area=TOKYO・?region=kansai、記事の札のリンク）。両方とも片方だけ壊すと落ちる事を確かめた（表の1字・地域の件数の数え方）。
+- 書き換えた検査（頭に仕様変更の注記）: `check_venue_maps.mjs`（都市のボタン → 地域の a）、`check_news_flash.mjs`（判定を matchesCategory に切り出した・札が日本語名）、`check_cms_detail_preview.mjs`（地名表を TJ_TAXONOMY.placeNames から読む）。
+- 個別に走らせた実ブラウザの検査: check_top_this_week・check_venue_type_filters・check_mobile_language_toggles・check_en_visible_japanese・check_venue_maps・check_hub_filters・check_hub_pages.py すべて成功。check_contrast_theme 215画面・35,756字で比の失敗0・12px 未満0。check_hub_cls: 1回目 携帯の /news.html だけ CLS 0.174（日本語の題が件数の横で折れた）→ 題を1行・件数を下にして 0.162（件数の2行が後から入る）→ 件数の場所 48px を先に取って **28ページすべて 0.05 以下（携帯 news 0.010）**。
+- `bash scripts/preflight.sh --fast`（.venv を PATH の先頭）: **103件成功・5件省略・失敗0**（途中の回で落ちた2本 NEWS速報・CMSフェス・会場プレビューは上の書き換えで直した）。省略なしの preflight は走らせていない（--fast の外のブラウザ検査は上のとおり個別に走らせた）。
+- 日英の一覧9枚の行数は一致（index 255・news 233・festivals 322・venues 300・artists 404 ほか）。
+- 画面の写し: `検収/unit4/`（日英 × 1366・390。トップの格子・種類の入口、news の ?category=GUIDE・?region=kansai、festivals の地域・時期・?when=weekend・?region=tokyo、venues の ?region=kansai・?area=TOKYO、記事の種類の札）。
+
+### 変更したパターン
+- 一覧の絞り込みのボタンを button から `<a href="?…">`（JS なしでも辿れる・Cmd クリックは止めない）に: news の種類と地域、festivals の時期と地域、venues の地域・都市・エリア。種類（クラブ・バー等）とフェスの「これから／過去」「写真／一覧」は button のまま。
+- 一覧の題・説明・h1 の日本語化（4枚）と、英語ページの題の差し替え（enHubFromJa の replaceHubTitle。JSON-LD は JSON として読んで name を確かめてから置換。見つからなければビルドを止める）。
+- 種類の名前を出す所（記事の札・関連記事・ニュースのカード・トップの入口）を TJ_TAXONOMY から。
+
+### 未確認の類似パターン
+- アーティスト一覧には地域の段を足していない（計画の範囲外。拠点の都市のデータが揃っていない）。
+- 詳細ページのエリアの札（SHINJUKU・AOYAMA など）は地名表に無いので英字のまま（地名を足すと詳細ページの表示が変わるので見送り）。会場一覧のエリアの段にも英字が残る。
+- 会場一覧の上の「会場 71件」は絞っても変わらない（下の数が変わる。前と同じ）。
+- 携帯のニュースの絞り込みは札が折り返して5〜6段になる（横に送る形にはしていない）。
+- sw.js は変えていない（HTML はネットから先に取る・CSS/JS は ?v で切り替わる）。
+
+### 次の担当への注意・判断待ち
+- **cms.js を触った（プレビューの common.css の版の1行と cms.html の版）。Publish の実機確認は未確認**。本番の前に編集部の手で Publish を1回。
+- 要確認（編集部）: 種類の一言の説明、地域の対応表（神奈川・千葉・埼玉・関東は「その他の日本」）、タグ名 visiting-japan、一覧の題と説明の言葉（A1 の見本どおり）。表は magazine.js と台本の2か所を同時に直す（check_taxonomy_mirror が見張る）。
+- 記事の地域の数え方は「festivalId のフェスの場所を先、無ければタグの地名」。設計書の表（東京8）と1本違う（東京7）。数え方の違いで、データの誤りではない。
+- 公開・push はしていない。
+
+## 2026-12-18 読みやすさ改修 段B 検収1回目の差し戻しの直し（ユニット3・4）
+
+### 実施
+- must 1（本文の見出しの大きさ）: 本文の h2・h3・h4 の中に CMS が残した `ql-size-large/huge`・`ql-font-mono` の大きさと、`strong`（500）・`ql-size-huge`（400）の太さを `detail.css` で打ち消した（`font-size/line-height/font-weight/letter-spacing: inherit`）。データは触っていない。
+- must 2（本文の書体）: 段落と箇条書きの中の `ql-font-condensed`（Arial Narrow）と `ql-font-mono`（Space Mono）を `detail.css` で打ち消し、本文の書体と大きさに戻した。
+- must 3（JS なしの絞り込み）: 一覧4枚（トップ・記事・フェス・会場）の絞り込みの入れ物に、台本が `<noscript>` の `<a href>` のボタンを書く（印 `STATIC_LINKS:FILTER_*`）。件数0の物は出さない（数え方は magazine.js と同じ規則を台本にも置いた: `taxRegionOfPlace`・`taxArticleRegions`・`taxPeriodRange`）。件数は出さない（JS の数え方と日付で変わるため）。英語ページは `EN_HUB_FILTERS` で英語の名前に差し替え、リンク先は /en/。フェスの地域のリンクは `?season=all&region=…`（0件にならないように）。JS が動く時は JS が同じ入れ物を描き直すので画面は変わらない。
+- should: 戻るで前の絞り込みに戻る（news・festivals・venues の `<a>` の絞り込みを押した時だけ `pushState`、`popstate` で読み直して描き直す。季節・種類・並べ替えのボタンは今までどおり置き換え）。
+- should: フェスの ?region= で掲載0の地域（今はアジア）は選ばず「すべて」に戻し、アドレスからも外す。
+- should: フェスで「これから」×地域が0件の時、「この地域のこれからの開催は、まだ掲載がありません。過去のフェス N件を見る」（`?season=all&region=…` へのリンク）を出す。時期のボタンも次の開催も無い時は空の「時期 WHEN」の札を出さない。
+- should: ガイドの一言の説明を今ある記事に合わせた（「これからのフェスを月ごとや地域ごとにまとめた記事」/ "Round-ups of upcoming festivals, by month and by region"）。表は magazine.js と台本の2か所。
+- should: 写真の説明文 `figure.fx-img .fx-fig` を 12px → 13px（article-fx.css）。
+- should: 英語のアーティストページの FAQ の「出たフェス」の年の区切り「・」をやめ、`Name (2020, 2021)` の形に（日本語は今のまま）。
+- 検査（足した・強めた。弱めた物なし）: `check_hub_filters.mjs` に、記事の札が無いページは転送ページ以外なら落とす／会場の都市の段（2段目）のボタンを押して一覧が絞られ ?area= が付く事と「戻る」で ?region=kansai に戻る事／記事の種類を2回押して「戻る」で1つ前の種類／フェスの掲載0の地域を ?region= で開いてもボタンが出ない事／JS を止めて一覧4枚の日英で見える絞り込みのリンクが2本以上。`check_taxonomy_mirror.mjs`（--fast でも走る）に、一覧4枚の日英の `FILTER_*` の印が `<noscript>` で囲まれ、絞り込みのリンクが2本以上、英語ページに日本語が無く /en/ へ向く事。
+- 版: detail.css 115・article-fx.css 28・magazine.js 11・news-phase3.js 12・festivals-phase3.js 15 / css 18・venues-phase3.js 14・cms.js 294（cms.js はプレビューの detail.css・article-fx.css の版の1行と cms.html の版だけ）。
+
+### コミット
+- この項を含む1コミット（fix: 読みやすさ改修 段B 検収1回目の差し戻しの直し …）。push はしていない。
+
+### 検証
+- 記事 69枚 × 1366・390（`検収/stageB/fix1/measure_body.mjs` → `body_after.json`・`body_after_summary.json`）: 本文の直下の見出しで、中の文字の見えている大きさが見出しとそろう。1366 で h2 34px（371個）・h3 20px 700（108個）・h4 24px（17個）、390 で h2 28px・h3 18px。前は h2 28.9/45.9px・h3 27px・h4 32.4〜45.6px が 27本。残る違いは feature-yuta の h3 の中の図番号「FIG.03」12px（日英2個、ql ではなく本文の部品）と、data-hl で段を直した見出し（h3→h4 の見た目 24px 29個、h2→h3 の見た目 20px 2個。前からの作り）。横のはみ出し 0ページ。
+- 英語の本文の1行の字数の中央（1366）: 検収で 91〜95字だった5本が 69〜70字（asia-festival-2026-second 70・forest-sound-camp-info 70・japan-festival-2026-september 70・rebirth-2026-info 69・shifumiz-2026-info 69）。段落の中に残る Space Mono は写真の説明文（figcaption.fx-fig）だけで、`ql-font-mono` は 0。英語の本文が日本語のままの2本（post-20251120・transcendence-2025-report）は 33〜34字（前から。データ）。
+- JS なし（playwright・chrome、javaScriptEnabled:false、`verify_fix1.json` と `shots/jsoff_*.png`）: news 11本・festivals 4本・venues 4本・トップ 5本、英語4枚も同じ本数で /en/ 向き・英語の名前。アジアはフェスと会場では出ない（掲載0）、記事は2本あるので出る。
+- 戻る（検収と同じ手順）: news.html → ガイド → レポート → 戻る で `/news.html?category=GUIDE`（ガイドが選ばれ 4 stories）。festivals ?season=all → 大阪・関西 → 東京 → 戻る で `?season=all&region=kansai`。
+- フェス: すべて → 大阪・関西 → これから で案内の1行と下線つきのリンク（過去のフェス 10件）、空の「時期」の札なし（`shots/festivals_kansai_upcoming_empty_1366.png`）。?region=asia は日英とも「すべて 13」が選ばれ、アジアのボタンなし、アドレスから region を外す。
+- 検査を壊して落ちる事を確かめた: news の pushState を外す・会場の pushState を外す・英語の会場一覧の `<noscript>` を消す → `check_hub_filters.mjs` が3つとも落ちた（戻した後は成功）。
+- 省略なしの `bash scripts/preflight.sh`（.venv を PATH の先頭）1回目: 成功135・失敗1（CLS: 携帯の会場一覧 0.183・英語 0.107）。原因は下の「直さなかった物」の会場の地域の段の折り返し。戻した後 `check_hub_cls.mjs` 単体で 28ページすべて 0.05 以下（携帯 venues 0.025・en 0.020。前と同じ）。
+- 省略なしの2回目（戻した後）: 成功135・失敗1。落ちたのは `safe-area ヘッダー` の「Chrome DevTools のページに接続できません」（ブラウザに繋がらなかっただけ。1回目は成功、単体で2回走らせて2回とも成功・終了コード0）。ブラウザで描く検査の塊（ハブの描画・CLS・地図・会場の地図・分け方・見出しの折り返し・写真の収まり・色の比 ほか）は全部成功。
+- その後に足したのはフェスの0件の案内のリンクに下線を引く CSS 1行（festivals-phase3.css 18）だけ。足した後: `bash scripts/preflight.sh --fast` **103件成功・5件省略・失敗0**（終了コード0）、`check_hub_filters.mjs` 成功。ログは `検収/stageB/fix1/`（preflight_full.log・preflight_full_2.log・preflight_fast.log・check_hub_cls_1.out/_2.out・check_hub_filters.out・check_safe_area_header.out）。
+
+### 変更したパターン
+- 一覧の絞り込みのボタン: JS が描く `<a href>` に加えて、JS が無い時の `<noscript>` の `<a href>`（4枚 × 日英、印 `STATIC_LINKS:FILTER_NEWS_CATEGORY`・`FILTER_NEWS_REGION`・`FILTER_FESTIVALS`・`FILTER_VENUES_REGION`・`FILTER_TOP_CATEGORIES`）。`check_regressions.py` の STATIC_LINKS の数え方（日英の本数一致・英語の日本語の字数）にもそのまま乗る。
+- 絞り込みの URL の書き方: リンクを押した時は pushState、ほかは replaceState（3枚）。
+- 本文の中の CMS の大きさ・書体の印を、見出しと段落で表示だけ打ち消す（detail.css）。
+
+### 未確認の類似パターン
+- 本文の段落の中の `<strong class="ql-size-large">`（1.35em、8か所）は残した（指摘の外。小見出しの代わりに使っている所がある）。段落の中の `ql-font-bebas`（2か所）も残した。
+- トップの時期のボタン（#top2-chips）とフェスの「これから／過去」「種類」「写真／一覧」のボタン（button）は JS なしの代わりを足していない（指摘の外）。
+- 会場一覧の都市の段・エリアの段は、携帯で横に送る作りのまま（地域の段と同じ。下の判断待ち）。
+- 英語の記事本文のデータの中にエムダッシュが残る（例 japan-festival-2026-september の "all at once — from"。データは編集部の持ち物で、今回は触っていない）。
+
+### 次の担当への注意・判断待ち
+- **直さなかった should（理由つき）**
+  - 会場一覧の携帯の地域の段（390px で選んだ地域やほかの地域が右に隠れる）: 折り返す形にすると、JS が描いた後に段が3行に増えて携帯の CLS が 0.183（しきい値 0.05）になり、上に止まる絞り込みの帯も3行ぶん高くなる。戻した。名前を短くする（携帯は英字を隠す等）か、選ぶ形にするかを決めてから直す。
+  - 本文の写真が約1割小さい（本文の列 720→646px に合わせて）: 10月の却下（写真の幅）に当たる。本文の写真だけ前の幅に戻すか、このままにするかを運営が決める。
+  - レポートの説明「現場に行って見た事を書いた記事」: 今あるレポート2本（transcendence-2025-report・MUTEK.JP 2025 の現地レポート）は実際に振り返りの記事で、説明は中身と合っている。編集ルール §1（振り返り記事は作らない）との食い違いは記事の側の話なので、編集部に確認する。
+  - 個別ページの小さなリンク（高さ 17〜20px）: 合格線に数字が無く、パンくず・「All artists →」など全種類のページに広く当たるので今回は触らない。
+- **cms.js を触った（版の1行と cms.html の版）。Publish の実機確認は未確認**（本番の前に編集部の手で Publish を1回）。
+- 地域・時期の数え方が magazine.js と台本の2か所になった（台本は JS なしのリンクの「0件を出さない」ためだけ）。片方を直したらもう片方も直す。表そのものは `check_taxonomy_mirror.mjs` が見張るが、関数の中身は見張っていない。
+- 公開・push はしていない。
+
 ## 2026-12-18 / Codex / 記事本文の動画・音源埋め込み（未公開）
 
 ### 実施
@@ -20430,6 +20749,287 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 ### 次の担当への注意・判断待ち
 - **main への直接 push は技術的に止まっていない。** ルールセット「main: 強制上書きと削除を禁止」（id 29879761）のみ。プルリクエスト必須にするには、`GITHUB_TOKEN` で main に push する4本（deploy-pages / publish-pipeline / edition-proposals / generate-meta）を管理者の鍵（`GH_TOKEN`）に切り替える作業が先に要る（個人アカウントでは Actions を例外にできないため）。未着手・ユーザー判断待ち。
 - write 権限のメンバーは Actions の手動実行（Publish pipeline 等）もできる。文書で禁止しているが、技術的な制限ではない。
+
+## 2026-12-18 読みやすさ改修 ユニットM main の最新を取り込む（枝 redesign/readable-20261218・push していない）
+
+### 実施
+- `git fetch origin main` → `git merge origin/main`（rebase していない・強制上書きなし）。取り込んだのは origin/main 089c37d まで（bf62136 から 29コミット・935ファイル）。マージコミットは1つ（4a833f9）。
+- ぶつかった所の決め方（記録は repo の外 `検収/unitM/ぶつかった所.md`、main で変わった物の一覧は同じ所の `mainで変わった物.md`）:
+  - データ（data.js・data-hub.js・LP/data・sitemap・rss・articles.xml・events.json・llms.txt・画像の寸法）: main と同じ（`git diff origin/main -- LP/data.js LP/data-hub.js` は空）。
+  - 生成物 720 枚: main 側を取ってから、取り込んだ台本で作り直した（手で混ぜていない）。
+  - 手書きの元: 両方を生かした。main 側の記事本文のプレーヤー（`article-shortcodes.js`・`detail.css` の `.tj-embed`）、プログラムの JSON-LD、経路地図の出力条件、タイムテーブルの二重表示の直し、preflight の順番待ち（`scripts/lib/preflight-lock.sh`）と、枝の色・見出し・絞り込み・検査。`check_festival_access_map.mjs` は頭のコメントだけ手で合わせた（main の説明＋枝の仕様変更の注記）。
+  - 公開の仕組み: `cms.css`・`.github/`・`scripts/fetch-data.mjs` は main と同じ。`cms.html` と `cms.js` は main を取ったうえで版の行だけ（下の「次の担当への注意」）。
+  - `reports/handoff.md`: 両方の追記を残した（枝の記録 → main の記録の順。どちらの行も消していない）。
+- 版: `detail.css` 117（main の 112 と枝の 112〜115 が別の中身で重なったため両方より上に。台本の `DETAIL_CSS_VERSION` も）、`cms.js` 296、`festival-programs.js` 2（main）・`festival-programs.css` 2（枝）、`image-dimensions.js` 154・`image-derivatives.js` 114・`article-shortcodes.js` 13（main）。
+- 取り込みの後の直し（017e335）: main で入った Bandcamp のプレーヤーは `bgcol=111111`・`transparent=true`（暗い地用の明るい文字）で呼ぶので、明るい本文の上では枠の地が明るい灰になり、明るい文字との比が 1.2 だった。`.tj-embed--bandcamp .tj-embed-frame` の地を `#111111` に（比 16.57、赤いリンク #ff3333 とは 5.19）。
+
+### コミット
+- 4a833f9（マージ）、017e335（Bandcamp の枠の地）、このエントリを含むコミット。push はしていない。
+
+### 検証
+- ビルド: マージの後に `node scripts/build-detail-pages.mjs` を2回。2回目の差分 0件。直しの後も2回走らせて2回目は 0件。
+- `git diff origin/main -- LP/data.js LP/data-hub.js`: 空。LP/data・sitemap・rss・articles.xml・events.json・llms.txt・画像の寸法も main と同じ。
+- main にある LP のファイルのうち枝に無い物: 0件（`git ls-tree -r --name-only origin/main LP` と `git ls-files LP` を比べた）。改修で消した物は無い。
+- main が足した行を枝が消していないか（手書きの元。bf62136→origin/main で足された行が今のファイルに残っているか）: 残っていない行は4行だけで、どれも意図した物（`cms.html` の `cms.js?v=290`、`cms.js` のプレビューの版の行、台本の `DETAIL_CSS_VERSION = 112`、`check_festival_access_map.mjs` の頭のコメントの閉じ）。逆向き（枝が足した行が残っているか）も同じ4行だけ。
+- 記事本文のプレーヤー（実ブラウザ・手元の Chrome、127.0.0.1:8781、記事 feature-yuta の日英 × 1366・390 に YouTube・SoundCloud・Mixcloud・Bandcamp の4つを差し込んで測った。外のサイトへの通信は止めた）: 「YouTube で開く」などの説明の行 13px・比 6.26、枠の幅は本文の列と同じ（1366 で日本語 646px・英語 578px、390 で 358px）。Bandcamp の枠の地は直す前 rgb(222,220,215)・直した後 #111111。数字と写しは repo の外 `検収/unitM/`（`embed_before.json`・`embed_after.json`・写し）。
+- タイムテーブル（main の直し）: `/festivals/mutek.html` と `/en/festivals/mutek.html` の PROGRAMS を 1366・390 で開いて写し（`検収/unitM/after_programs_*.png`）。134 行、明るい地で読める。
+- 省略なしの `bash scripts/preflight.sh`（.venv を PATH の先頭、017e335 の上で）: **全138件 成功**（終了コード 0、走らせた後の `git status` は空）。main で入った検査（記事イベントショートコード・CMS動画・音源の埋め込み・フェス PROGRAMS 共有レンダラー・LINEUPの表示数・preflight の同時実行ロック）と、改修の検査（文字と地の色の比 143秒・上のメニューの収まり・一覧の分け方）を含む。ログは `検収/unitM/preflight_full.log`。同じ機械の別の preflight が終わるのを待ってから走らせた。
+
+### 変更したパターン
+- 版番号が main と枝で同じ数のまま別の中身になった物（`detail.css` 112）は、両方より上げて台本の定数と cms.js のプレビューの行をそろえた。
+- 暗い地用の色で呼ぶ外の部品（Bandcamp の `bgcol`）は、枠の地を呼び出しの色に合わせる（detail.css の1行）。
+
+### 未確認の類似パターン
+- プレーヤーの中身（YouTube・SoundCloud・Mixcloud・Bandcamp の iframe の中）は外のサイトなので読み込んでいない。Bandcamp の `transparent=true` で枠の地が透けて見える事は、実物では確かめていない（枠の地の値だけ測った）。今のデータに `[[embed|…]]` を使う記事は 0本。
+- SoundCloud の呼び出しの `color=%23ff3333` は再生ボタンなどを赤い面で塗る（main 側の決め。赤は点と線だけという編集の決まりと当たるかは、記事で使い始める前に編集部で確かめる）。触っていない。
+- CMS のプレビュー（cms.js の版の行）は CMS の画面を開いて確かめていない。
+
+### 次の担当への注意・判断待ち
+- **公開の仕組みで触った行（要確認）: `LP/cms.html` の `cms.js?v=296`（main は 290）、`LP/cms.js` 3045行のプレビュー用の CSS の版（common.css 65・detail.css 117・article-fx.css 28）と 1313行の `festival-programs.css?v=2`（後者は前のユニットから）。AGENTS.md の Publish の経路に当たる。Publish の実機確認は未確認。本番の前に運営側で Publish を1回通す。**
+- main は自動処理でも進む。この枝を出す直前に、もう一度 main を取り込んでから作り直し、省略なしの preflight を通す（版が重なったら両方より上げる）。
+- 生成物は台本で作り直した。生成物を手で直していない。
+- 公開・push はしていない。
+
+## 2026-12-18 読みやすさ改修 ユニットF 小さな直しと決定の反映（枝 redesign/readable-20261218・push していない）
+
+### 実施
+- 人の名前を役割の名前に（単独のコミット 82ec275）: 枝が main に足した行のうち、ページに載せない物（コメント・この記録・回帰のしきい値のコメント）の名前を「運営」「編集部」に置き換えた（27行）。main から来た行は触っていない。
+- トップの主役の選び方（運営の決定）: featured の一番新しい記事が、日本時間の今日（`tjMagTodayJst`）から30日以内ならそれ、31日目以降と印が無い時は一番新しい記事。新着4本は主役を除いた新しい順のまま（`LP/top-phase2.js` の `pickLead`）。今日（12/18）は featured の一番新しい記事が 10/30 なので、主役は一番新しい記事（12/18）になる。
+- 英語トップの h1 を "Covering techno and house festivals, clubs and artists in Japan" に（台本の `EN_PAGE_TEXT`）。title と description は変えていない。
+- 会場一覧（携帯）: 読み込みの時と選び直した時に、選んだ地域・都市・エリアの札が見えるまで、その段だけを横に送る（`revealActiveChips`。並べ方と縦の位置は変えない）。
+- 件数が0の札に「0」を出さない（フェス・会場・ニュースの一覧の `chipLink`）。
+- 記事本文の写真と図を改修前（bf62136）の幅に戻した: 本文の箱を 720px に戻し、写真を含まない段だけを `--tj-measure`（646px、英語 578px、769〜900px は 608px・544px、768px 以下は狭めない）に狭める（`LP/detail.css`）。
+- 単独の小さなリンク（パンくず・「All artists →」などの一覧へのリンク・一覧へ戻るリンク・地図のリンク・Festival details）の押せる高さを 24px 以上に。上下 4px の余白を足し、同じ分だけ外の余白を引いた（一覧へ戻るリンクは生成物が `style="margin:0"` を直に書いているので、外の余白だけ !important）。行の中のリンク（Google Maps・Booking・本文のイベントの名前）は余白だけ。
+- 段落・箇条の中の `ql-font-bebas` を本文の書体に（見出しの中は前のユニットで打ち消し済み）。
+- 版: `detail.css` 118（台本の `DETAIL_CSS_VERSION`・`cms.js` のプレビューの行も）、`top-phase2.js` 19、`festivals-phase3.js` 16、`venues-phase3.js` 15、`news-phase3.js` 13、`cms.js` 297（`cms.html`）。生成物は台本で作り直した（手で直していない）。
+
+### コミット
+- 82ec275（名前の置き換え）、df2e8e5（直しと作り直し）、このエントリを含むコミット。push はしていない。
+
+### 検証
+- 名前の残り: `git diff origin/main HEAD` で枝が足した行を機械で数えて 0件（名字・ローマ字・手元のパス・メールアドレス。生成ページの中で main のデータにある物は除いた）。
+- ビルド: 2回走らせて2回目の差分 0件。`check_asset_versions.py` 正常。
+- 主役の選び方（`check_top_intro.mjs` を書き換え。Date.now を固定し、3番目に新しい記事1本だけに featured を付けて描く）: 「30日以内（印から30日目）」で印の記事、「31日目」と「印が無い」で一番新しい記事、新着4本は主役を除いた新しい順、を確かめた。わざと「日付の条件なし」と「30日未満」に壊すと落ちる事を確かめてから戻した。`check_news_flash.mjs` も同じ決まりで主役と新着を計算する形に。
+- 実ブラウザ（手元の Chrome、127.0.0.1。直す前は 82ec275 の写し、改修前は bf62136 の写しを別のポートで並べた）:
+  - 写真の枠の幅: 記事3本（japan-festival-2026-september・mutek-jp-2026-info・labyrinth-2026-info）× 日英 × 1366・390 の 174枚で、bf62136 と ±2px 一致 174枚（直す前は 61枚が約1割小さかった）。文字の段は 1366 で 646px（英語 578px）のまま。
+  - 小さなリンク: 詳細ページ 18枚（フェス・アーティスト・会場・書き手・記事の日英）× 1366・390 で、高さ 24px 未満の単独のリンク 144 → 50（残りは下の「未確認の類似パターン」）。フェス・アーティスト・会場・書き手の 28画面で、ページの高さと main の中のリンク・見出しの位置が直す前と同じ（28/28）。
+  - 会場 390px `?region=kansai`: 選んだ「大阪・関西」の札の右端 577 → 283（段の右端 299 の内側）。英語も 391 → 283。
+  - 一覧の札の「0」: 日英のフェス・会場・ニュース × 地域と時期の組み合わせ 42画面で、「0」と出た札 2（フェスの `?region=other-japan&when=next-month` の「来月 0」日英）→ 0。
+  - 段落の中の Bebas: 全記事の日英・1366 で 2個（英語 loa-lost-paradise）→ 0。
+  - 英語トップの h1 と主役（12/18 の記事）を 1366・390 で写した。
+- 省略なしの `bash scripts/preflight.sh`（.venv を PATH の先頭、df2e8e5 の上、同じ機械の別の preflight が無いのを確かめてから）: **全138件 成功**（終了コード 0、走らせた後の `git status` は空）。
+- 数字・写し・測った台本は repo の外（`検収/unitF/`）。
+
+### 変更したパターン
+- トップの主役: 「featured の一番新しい1本」→「featured の一番新しい記事が日本時間で30日以内ならそれ、それ以外は一番新しい記事」。
+- 本文の幅: 「本文の箱を 38em」→「本文の箱は 720px、写真を含まない段だけ 38em 相当（px で固定）」。
+- 単独の小さなリンク: 余白を足して同じ分だけ外の余白を引く形（並びを変えない）。
+- 件数の札: 0 の時は数字を出さない（3つの一覧で同じ）。
+- 選んだ札を段の見える所へ横に送る（会場一覧の3つの段）。
+
+### 未確認の類似パターン
+- 24px 未満で残る単独でないリンク（50）: 記事の書いた人のリンク（写真の上の行。下に線があり、余白を足すと線が 4px 下がって見た目が変わるので外した）、本文のイベントのカードの名前（行の中。余白を足しても 21px の物がある）、フェスの公式サイトの URL（段落の中）、Booking のリンク、記事の概要の出演者の札（`.ent`）。合格線に無い。
+- フェス一覧の地域の段は携帯で折り返す形なので、選んだ札が外に出る事は無い（写しで確かめた）。ニュース一覧の種類の段の横送りは確かめていない。
+- 写真を含む段落（`p` や `h3` の中に写真がある物、19＋2か所）は、文字も 720px の幅になる（改修前と同じ）。
+- 写真の横に文字が回り込む左右の配置（fx-left・fx-right）で、文字の段（646px）と写真（720px の箱の 46%）の間が改修前より狭くなる所がある。labyrinth は回り込む文字が無く、見た目は改修前と同じだった。ほかの記事は全部は見ていない。
+- 主役の30日は記事の `date`（公開日）で数える。`publishAt` など別の日付は見ていない。
+
+### 次の担当への注意・判断待ち
+- **公開の仕組みで触った行（要確認）: `LP/cms.js` 3048行のプレビュー用の CSS の版（detail.css 118）と `LP/cms.html` の `cms.js?v=297`。版の行だけ。Publish の実機確認は未確認。本番の前に運営側で Publish を1回通す。**
+- 主役の選び方の変更で、今日見ると 10/30 の「2026年11月」のガイドではなく、一番新しい記事が主役になる。featured の付け方は CMS のまま。
+- main は自動処理でも進む。この枝を出す直前に、もう一度 main を取り込んでから作り直し、省略なしの preflight を通す。
+- 上のメニューの「ツアー TOUR」とトップのツアーの枠のリンクは触っていない（ユニット6）。
+- 公開・push はしていない。
+
+## 2026-12-19 読みやすさ改修 段M・F 検収の直し（枝 redesign/readable-20261218・push していない）
+
+### 実施
+- **枝の履歴から人の名前を外した（まだ一度も GitHub に出していないので、手元の枝の書き換えで直した）。** 前のエントリの「名前の置き換え」は今のファイルだけを直していて、枝の前のコミットの差分（ユニット1〜4と段A・B の直し、7コミット・25行）に名前が残っていた。push の後では強制上書きでしか消せないため、push の前に `git filter-branch --index-filter` で、枝だけにあるコミット（main の側のコミットは対象外）の8ファイル（`LP/detail.css`・`scripts/build-detail-pages.mjs`・`scripts/check_contrast_theme.mjs`・`scripts/check_news_flash.mjs`・`scripts/check_top_artists.mjs`・`scripts/check_top_intro.mjs`・`.github/regression-thresholds.yml`・この記録）の中の名前を、前のエントリと同じ「運営」「編集部」に置き換えた。
+  - main との取り込みはマージのまま（rebase していない。main の側のコミットの番号は変わらない）。コミットの文・書いた人・日時は元のまま。最後の中身（ツリー）は書き換えの前と1文字も違わない（ツリーの番号が同じ）。
+  - 名前を置き換えるだけだったコミット（前の記録の 82ec275）は、中身が前のコミットに入ったので空になり、外した。
+  - 番号の対応（前の記録に出てくる番号）: fb7658f はそのまま／4830426 → a53dc3d／cba6206 → 95efd43／6f71832 → d8316d0／c11aa1a → 991fcc6／0cc6cc8 → b5ef075／a83b67b → fa6b70e／8e6b5ec → be5b073／4a833f9 → 5def78a／017e335 → 724b0fa／06f56ef → adff378／82ec275 → なし／df2e8e5 → 53cde92／ee35c73 → 9312fcf。
+  - 書き換えの前の枝は、リポジトリの外に bundle で残した（元に戻せる）。filter-branch が作る `refs/original` は消した。
+- 写真の欄が空のフェス（今は KYOTOPHONIE）のカードで、`<img src="">` の壊れた画像を出さない。トップ（`LP/top-phase2.js` の `img()`）とフェス一覧（`LP/festivals-phase3.js` の `image()`）で、写真が無い時は img を出さずに枠だけ残す（カードの大きさは変わらない）。データは触っていない（写真を入れるのは CMS で）。版: `top-phase2.js` 20、`festivals-phase3.js` 17。en/ は台本で作り直した（版の行だけ）。
+- `scripts/preflight.sh`: 「TOP THIS WEEK」「TOP ARTISTSランダム表示」の2行を main と同じ文字に戻した。
+- コメントの直し: 枝が足したコメントのうち、リポジトリの外の資料（決定事項・作業場所の見本）を指していた所を、運営の決定として読める形に直した（`scripts/build-detail-pages.mjs` のメニューの言葉の説明、`.github/regression-thresholds.yml` の2か所、`check_top_intro.mjs`・`check_news_flash.mjs`・`check_top_artists.mjs`・`LP/festivals-phase3.js`）。
+
+### コミット
+- 履歴の書き換え（上の番号の対応）、18a7424（直し）、このエントリを含むコミット。push はしていない。
+
+### 検証
+- 名前: 枝だけにあるコミット 13本の差分で、名前の入った足した行 0（前は 7コミット・25行）。コミットの文・書いた人も 0。枝だけにある中身（7072個）を全部読んで、名前の入った物 0。
+- 壊れた画像（手元の Chrome、直した後と直す前を別のポートで並べた）: トップ日英・フェス一覧日英・関西の絞り込み2つ × 1366・390 で、直す前は各1件 → 直した後は 0件。KYOTOPHONIE のカードと写真の枠の大きさは直す前と同じ（例 1366 のトップ 400×433、枠 400×267）。フェスの詳細ページは前も後も 0件。
+- ビルド: 作り直しで変わったのは en/index.html と en/festivals.html の版の行だけ。`check_asset_versions.py` 正常。
+- 省略なしの `bash scripts/preflight.sh`（.venv を PATH の先頭、18a7424 の上、同じ機械の別の preflight が無いのを確かめてから）: **全138件 成功**（終了コード 0。警告は cms.js の版の行に当たる Publish の経路の注意だけで、前のエントリと同じ。走らせた後の `git status` は空）。
+
+### 変更したパターン
+- 写真の欄が空のデータ: img を出さず、枠（同じ大きさ）だけ残す（トップとフェス一覧の2か所で同じ）。
+
+### 未確認の類似パターン
+- `LP/common.css` 18行のコメントにも作業場所の名前が残る（今回の指摘の範囲の外。直すと common.css の版を全ページで上げる事になるので、次に common.css を直す時に一緒に直す）。
+- 枝が足したコメントには、ほかにも「決定事項 §1」「設計/分け方の設計.md」などリポジトリの外の資料を指す書き方が20か所あまり残る（今回の指摘の範囲の外）。
+- フェス一覧では写真の枠の地が透明なので、写真の無いカードは枠の所が空いて見える（トップは薄い灰色）。
+- 写真の無いフェスの詳細ページ・地図の吹き出しは、前も壊れた画像が出ていない事だけ確かめた。
+
+### 次の担当への注意・判断待ち
+- **公開の仕組みで main と違う行（要確認）**:
+  - `scripts/preflight.sh`: 足した検査の行（分け方の表と絞り込みの URL・一覧の分け方・上のメニューの収まり・文字と地の色の比、とその説明のコメント）と、計画どおり名前を変えた1行（「TOP オープニング」→「TOP 最初の画面」）。「TOP THIS WEEK」「TOP ARTISTSランダム表示」は main の文字のまま（中身はそれぞれ「今週末・今月・来月のボタン」「件数の1行」を確かめる検査に変わっている）。
+  - `LP/cms.js` のプレビュー用 CSS の版の行と `LP/cms.html` の `cms.js?v`（前のエントリのまま。今回は触っていない）。
+- 枝の履歴を書き換えた。まだ GitHub に出していないので強制上書きは要らない。手元にこの枝の古い写しがある所（別の作業場所など）があれば、古い枝から push しない。
+- KYOTOPHONIE の写真は CMS で入れるのが本筋（データは運営の持ち物）。
+- 公開・push はしていない。
+
+## 2026-12-19 読みやすさ改修 ユニット5 About の運営の区画（枝 redesign/readable-20261218・push していない）
+
+### 実施
+- 始める前: `git fetch origin main` で origin/main は 089c37d のまま（枝に取り込み済み）。取り込みは不要だった。前の担当の未コミットの変更は無かった。
+- About に「運営」の区画（`section#team.about-section`、見出し「03 / Team」「運営 TEAM」）を足した。中身は運営の決定の分だけ: 編集長と名前、開始 2024年2月、拠点 日本、公式 Instagram @techno.japan_、「広告や協賛を受けた記事と投稿には、そのことを明記します。」（`p#ads`）。主催イベント・確かめていないつなぎ（「Instagram で始まった」など）は書いていない。Statement の文は触っていない。
+- 名前は台本 `scripts/build-detail-pages.mjs` の定数 `EDITOR_IN_CHIEF`（1か所）から、日本語は `fixJaHub`（`fillAboutTeam`）、英語は `enHubFromJa` が `about.html` の `TJ_ABOUT_TEAM` の印の間に毎ビルド書き込む（`aboutTeamHtml`）。定数の `ja` を空にすると、編集長の行・Person・組織の employee を出さない。
+- ツアーへのリンクは `SHOW_TOUR_NAV` が true になるまで出さない（ツアーのページが無い間にリンク切れを作らない。ユニット6でフラグを変えると出る）。
+- h1: 日本語「TECHNO JAPAN について」＋小さく ABOUT（一覧と同じ `pagehead-ja`）、英語「About TECHNO JAPAN」（`EN_PAGE_TEXT['about.html']`）。題は SEO A1 の文（日本語「TECHNO JAPAN について｜運営と編集方針」、英語「About TECHNO JAPAN | Who We Are」）、説明は日英それぞれ1言語に（英語は `EN_HUB_DESC`）。
+- About の画面のエムダッシュを外した: 「Media — est. 2024」→「Media / 2024年2月から」（英語 Since February 2024）、見出しの番号「01 — About」などを「01 / About」に（運営の区画を3番目に入れて 4〜6 に送った）、英語の問い合わせの文（`ABOUT_EN_TEXT` の対訳）。
+- JSON-LD（SEO A3）: `ORG_JSONLD` に `foundingDate "2024-02"`・`address`（JP）・`masthead`（about.html#team）・`employee`（編集長の Person の @id）。`ownershipFundingInfo` は入れていない（運営の決定。中身が決まるまで）。About にだけ編集長の Person（`worksFor` は #org、英語ページは英語の表記と Editor-in-Chief、sameAs なし）。`about.html` の `@id` の無い Organization を消し、`WebSite.publisher` を `{"@id": "#org"}` に（index も）、about の `WebSite.inLanguage` を `["ja","en"]` に。
+- `ensureNewsMediaOrganization` を「もう入っていれば何もしない」から「既存の塊を JSON として読んで今の ORG_JSONLD に置き換える」形に。記事ページは ORG_JSONLD を埋めているので、作り直しで 68枚（日英）の組織の塊も新しくなった。
+- 検査: `check_hub_head.py`（仕様変更。前は about に `@id` の無い Organization 型を求めていた。今は index・about の日英で「#org の NewsMediaOrganization がちょうど1つ」「@id の無い Organization が無い」「WebSite.publisher が #org」）、`check_jsonld.mjs`（組織の foundingDate・拠点・masthead・TikTok が sameAs に無い・ownershipFundingInfo が無い、About の Person と employee。名前は台本の定数から読む）、新しく `check_about_team.mjs`（区画・中身・h1・題・画面のエムダッシュ・英語の区画に日本語が無い・ツアーのページが無い間はリンクなし）を preflight に足した。
+- CSS は about.html の中の style だけ（共有の CSS・JS は触っていないので ?v は上げていない）。sitemap は作り直さなかった（データは main と同じのまま）。
+
+### コミット
+- ba9d42a（実装と作り直し）、このエントリを含むコミット。push はしていない。
+
+### 検証
+- ビルド: `node scripts/build-detail-pages.mjs` を3回。2回目・3回目の差分 0件。JA と EN の行数: about 899/899、index 259/259。`check_asset_versions.py` 正常。
+- `check_about_team.mjs` 41件 成功。`check_jsonld.mjs` 成功（Person・employee・組織の項目を含む）。`check_hub_head.py` 12ページ OK。
+- 壊して落ちる事を確かめてから戻した: 「Instagram で始まりました」を入れる・hero にエムダッシュを戻す・ownershipFundingInfo を足す（check_about_team と check_jsonld が落ちる）、sameAs に TikTok を足す（check_jsonld）、`@id` の無い Organization を戻す（check_hub_head）。名前の定数を空にした作り直しでは、編集長の行・Person・employee が全ページから消え、3つの検査は「出さない」側で通った（戻して作り直し、差分 0件）。
+- 実ブラウザ（手元の Chrome、127.0.0.1:8781、`/about.html` と `/en/about.html`、幅 1366×900 と 390×844、最初の画面・`#team` に飛んだ画面・全体）: h1 は 1366 で1行（日本語）／2行（英語）、390 で日本語は「TECHNO JAPAN / について」の2行・英語は2行で、はみ出しなし。`#team` へ飛ぶと運営の区画が最初の画面に出る。運営の区画の文字は明るい地に黒い文字、項目名は薄い文字（--meta）、Instagram のリンクは下線つきで出る（リンクを押す操作はしていない。リンク先は外のサイト）。写しは repo の外 `検収/unit5/`。
+- 省略なしの `bash scripts/preflight.sh`（.venv を PATH の先頭、ba9d42a の上、同じ機械の別の preflight が終わってから）: **全139件 成功**（終了コード 0。前の 138件に「About の運営の区画」を足した。文字と地の色の比 144秒・EN画面の可視日本語・全ページのスクロールを含む。警告は cms.js の版の行に当たる Publish の経路の注意だけで、前のエントリと同じ。走らせた後の `git status` は空）。ログは repo の外 `検収/unit5/preflight_full.log`。
+
+### 変更したパターン
+- 手書きのページの中に、台本が定数から書き込む印（`TJ_ABOUT_TEAM:START/END`）を置き、日英を同じ関数から作る（英語は固定文字列で1件だけ置き換え、無ければビルドを止める）。
+- 組織の JSON-LD: 「無ければ足す」→「あれば今の定数に置き換える」。組織は #org の1つだけ、WebSite.publisher は @id で指す。
+- About の見出しの番号の区切り: 「NN — 名前」→「NN / 名前」。
+
+### 未確認の類似パターン
+- ライター募集（writers.html と `EN_PAGE_TEXT['writers.html']`）にも「01 — About」「02 — Why write」などの見出しの番号と、英文のエムダッシュ（「followers — people who…」「editors — you…」など）が残る。今回の範囲（About）の外なので触っていない。
+- `EN_HUB_TEXT` の「Counting in progress — ranked by…」と、全ページの head の RSS の title 属性「TECHNO JAPAN — RSS」（画面には出ない）にエムダッシュ。触っていない。
+- 署名の無い記事の author を #org につなぐ件（SEO A4）は、このユニットの範囲の外。触っていない。
+- Google のリッチリザルトテスト・schema.org の検証の画面では読んでいない（外のサービスに通していない）。JSON として読めて、型と参照が合う事を検査で確かめただけ。
+- 運営の区画の Instagram のリンクの先（外のサイト）は開いていない。
+
+### 次の担当への注意・判断待ち
+- **編集長の名前を本番（main）に出すのは、取り込む前に本人の確認を取ってから**（運営の決定）。英語の表記（姓名の順を含む）は仮で、本人の確認待ち。直す時は `EDITOR_IN_CHIEF` の1か所だけを直して作り直す。名前だけ外す時は `ja` を空にして作り直す。
+- お金の出どころの説明（`ownershipFundingInfo`）は、中身が決まるまで入れない。訂正の受け付け方の一文と `correctionsPolicy` も、決まっていないので書いていない。
+- ユニット6: ツアーのページを作ったら `SHOW_TOUR_NAV` を true にする。About の運営の区画にツアーへのリンク（「TECHNO JAPAN PRESENTS / TOKYO PARTY TOUR →」）が出る。英語は `/en/tour.html` を直に書いているので、内部リンクの付け替え（EN_PAGES と正規表現）とは別。`check_about_team.mjs` は tour.html ができると「リンクが無い」の確かめをやめる。
+- **公開の仕組みで main と違う行（要確認）**: `scripts/preflight.sh` に「About の運営の区画」の1行を足した。`LP/cms.js`・`LP/cms.html` は前のエントリのまま（今回は触っていない）。Publish の実機確認は未確認。
+- main は自動処理でも進む。この枝を出す直前に、もう一度 main を取り込んでから作り直し、省略なしの preflight を通す。
+- 公開・push はしていない。
+
+## 2026-12-19 読みやすさ改修 ユニット6 ツアーのページ（日英・受付は準備中の栓つき）（枝 redesign/readable-20261218・push していない）
+
+### 実施
+- 始める前: 枝は redesign/readable-20261218、`git status` は空（前の担当の未コミットの変更は無かった）。
+- `/tour.html` と `/en/tour.html`（TOKYO PARTY TOUR）を台本 `scripts/build-detail-pages.mjs` の `tourPage(lang, tour)` で作るようにした。区画はツアー文面 §1 の10個（はじめの画面・日程・一晩の流れ・含む物・案内役・参加の条件・申し込みの流れとフォーム・キャンセル・よくある質問14問・運営の明記）。文は §2 の載せる文だけ（【仮】【提案】は載せていない）。題・説明・og は §3。
+- データの置き場は新しい `LP/data/tour.json`（`sales_open`・Google フォームの送り先と entry の番号・値段 80・3〜10人・集合 22:00 と渋谷エリア・最初の開催の時期・案内役2人・`dates`）。読むのは `loadTour` → `normalizeTour`。今は `sales_open:false`、送り先と entry は空、`dates` は空。
+- 受付の栓（状態）: A＝`sales_open` が true でない、または送り先が Google フォームの formResponse でない、または entry の番号が1つでも欠ける → はじめの画面のボタンは押せない形（span、`aria-disabled`）で「受付は準備中です / Requests open soon」、フォームは出さず準備中の文「最初のツアーは2027年1月後半からです。…」、日程の札のボタン無し、Offer に availability 無し。B＝受付中で受付中の日が0件 → 「次の日程を知らせてもらう」とメールを残すフォーム。C＝受付中で日程あり → 「予約をリクエストする」、札ごとの「この日をリクエストする」、Offer に InStock。今は A。
+- 日付の決まり: 金曜と土曜以外・存在しない日付・同じ日付が2つ・知らない案内役・知らない状態はビルドを止める。tour.json が読めない時は止めずに A。パーティの名前は `organiser_ok:true` の物だけ出す。「残りわずか」は残りの数（`spots_left`）がある時だけ。曜日は日付から計算。
+- 過ぎた日はビルドで外さず、新しい `LP/tour.js` が日本時間の今日で隠す（ビルドの時刻で生成ページを変えない決まり）。全部過ぎたら日程0件の文を出し、C ならボタンを B の言葉に変える。フォームは確かめてから Google フォームの formResponse へ `no-cors` で送り、GA4 には `generate_lead`（form_id tour）だけ。utm を `sessionStorage`（`tj_tour_source`）に覚えて隠し欄へ。ロボットよけの欄あり。formsubmit には送らない。
+- 案内役: 決定事項でページに載せると決まった2人の表示名を tour.json に入れた（英語の表記は About の編集長の定数と同じ。もう1人は英字のまま）。紹介文と写真は本人の確認（`confirmed:true`）まで出さず「紹介は準備中です / Profile coming soon」。写真の枠は作らない。tour.json が読めない時の控えは台本の `TOUR_FALLBACK_GUIDES`（編集長は `EDITOR_IN_CHIEF` から作る）。
+- JSON-LD: `TouristTrip`（@id `…/tour.html#tour`、provider は #org、Offer は US$ と "80"、availability は C の時だけ）と `BreadcrumbList`。口コミの星・日付ごとの Event・店の itinerary は作らない。hreflang は ja・en・x-default（en）。
+- `page()` に `ogTitle`・`ogDesc`・`gaInHead`・`csp` を足した（ほかのページの出力は変わらない）。ツアーだけ CSP の connect-src に `https://docs.google.com`。
+- メニュー: `SHOW_TOUR_NAV = true`。上のメニュー・携帯のメニュー・フッターに「ツアー TOUR」（英語は Tour）が全ページに入った。About の運営の区画からツアーへのリンクも出る（ユニット5の作り）。`EN_PAGES` に tour.html、`enHubFromJa` の内部リンクの正規表現に `tour`。
+- トップ: 「日本で遊ぶ / Visiting Japan」の枠の hidden を外し、カードを `/tour.html`（英語は `/en/tour.html`）へのリンクにした。枠に「TECHNO JAPAN PRESENTS」。右に「街から探す」で東京・大阪と関西の会場一覧（`venues.html?region=`）へのつなぎ（ユニット4の作りのまま）。hidden と受付中の日（`data-tour-dates`）は台本の `fillTopTour` が毎ビルド書く。`LP/top-phase2.js` が今日以降で一番早い日を「次の日程: …」で出す（今は日程が無いので出ない）。
+- 見た目: 新しい `LP/tour.css`（明るい地、最大 880px、本文 17px/1.95・携帯 16px/1.9。パソコンでは事実の表を2列にして、1366×768 の最初の画面にボタンまで入れた）。
+- 版: `TOUR_CSS_VERSION`・`TOUR_JS_VERSION`（1）を台本に。`top-phase2.css` 23→24・`top-phase2.js` 20→21。`LP/sw.js` の VERSION v1.17.0→v1.18.0（PRECACHE には足していない）。sitemap の台本 `scripts/generate-sitemap.py` の STATIC_PAGES に2件（sitemap.xml そのものは公開の時に作られるので作り直していない）。
+- `bump_asset_versions.py --base bf62136` は、今回触っていない物（cms.css・cms.js・article-shortcodes.js・festival-programs.js・common.css などの HTML 側の ?v、cms.html を含む）まで上げたので、それらは元の値に戻し、top-phase2 の2つだけ残した（`check_asset_versions.py` 正常）。`LP/cms.html` は結果として触っていない。
+- `LP/common.css` は触っていない（18行付近のコメントの直しは、common.css を触る時だけの指示なので今回は無し）。
+
+### コミット
+- このエントリを含む1コミット（実装・作り直し・検査）。push はしていない。
+
+### 検証
+- ビルド: 作り直し2回目の差分 0件。JA と EN の行数 tour 228/228、index 262/262。`TJ_BUILD_NOW` を 2026-12-19・2027-01-19 にして作り直すと `git diff --quiet -- LP/` が通る。2027-12-19 では 106 ファイルが変わるが、全部アーティストの詳細の Booking の行が期限で消える物（前からある作り。ツアーと関係する差分は0件）。
+- 新しい `scripts/check_tour_page.mjs`: 203件 成功。今のページ（状態 A のボタン・フォーム無し・札のボタン無し・準備中の文の日付・案内役の名前は tour.json から読む・紹介は準備中の数・写真なし・編集長の表記が About の定数と同じ・題・og・hreflang 3行・canonical・区画10・質問14問・トップの枠）、台本の関数を作りのデータで（A/B/C、送り先が空・entry が欠けると A、formsubmit の送り先は A、読めない時は A、木曜・日曜・存在しない日・重なる日・知らない案内役と状態でビルドが止まる、few の扱い、OK の無いパーティの名前を出さない、ビルドの時刻3通りで同じ HTML）、禁止の言葉（電話番号の形・円・エムダッシュ・最上級・「選」と select/curate/pick・許可・水曜・日本語も話せる・ハッシュタグ）を A/B/C の日英で0件、ブラウザ（手元の Chrome、日付を 2027-01-29 に固定、docs.google.com への通信は止めて送信は差し替え）で過去の札を隠す・今日と先は出す・全部過ぎたら状態 B の文とボタン・utm が隠し欄に入る・札のボタンでその日に印・空で送ると5か所に印・正しく入れると entry の番号で1回だけ送る・ロボットよけ、1366×768 と 390×844 の最初の画面に名前・US$80・金土・集合・人数・ボタン。preflight の FAST の分岐の中に足した。
+- 壊して落ちる事を確かめてから戻した: tour.html に「—」「最高」「円」を入れる、準備中のボタンを a にする → 6件落ちた。
+- 既存の検査に足した: `check_nav_fit.mjs`（幅 1440 を足し、tour の日英を測る。70件 成功）、`check_mobile_language_toggles.mjs`（tour の日英。44/44）、`check_page_scroll.mjs`（tour の日英。62ページ）、`check_hub_head.py`（tour の日英と型 TouristTrip・BreadcrumbList。14ページ OK）、`check_shared_chrome.py`（tour.html がある間は全ページの上のメニューと携帯のメニューにツアー。743ページ）、`check_jsonld.mjs`（TouristTrip・Offer・availability は C だけ・星と Event が無い）、`check_about_team.mjs`（tour.html があれば運営の区画から同じ言語のツアーへ1本。41件）。`check_internal_links.py` 768ページ正常、`check_en_visible_japanese.mjs` 371ページ 増加0件（en/tour.html を含む）。
+- 画面の写し（手元の Chrome、127.0.0.1:8781、repo の外 `検収/unit6/`）: tour の日英 1366×768 と 390×844 の最初の画面、日本語 1366 と英語 390 の全体、上のメニューの4つの幅（1024・1280・1366・1440、日英。折れも重なりも無し）、携帯のメニュー（日英、06 ツアー）、トップの「日本で遊ぶ」の枠（日英、1366 と 390）。
+- 省略なしの `bash scripts/preflight.sh`: **全140件 成功**（終了コード 0。前の139件に「ツアーのページ」を足した。.venv を PATH の先頭、同じ機械の別の preflight が無いのを確かめてから。警告は cms.js の版の行に当たる Publish の経路の注意だけで、前のエントリと同じ。走らせた後の `git status` は空）（ログは repo の外 `検収/unit6/preflight_full.log`）。
+
+### 変更したパターン
+- ツアーの日程・受付の栓・案内役を `LP/data/tour.json` に置き、台本が日英を同じ関数から作る。過ぎた日はブラウザで隠す（生成物を日付で変えない）。
+- 受付の栓は「sales_open が true」かつ「送り先と entry が全部そろう」の両方で開く。片方でも欠けたら準備中。
+- 一覧の head の検査・メニューの検査・言語切替の検査の対象にツアーの日英を足した。メニューの検査の幅に 1440 を足した。
+
+### 未確認の類似パターン
+- 実際の Google フォームへの送信はしていない（送り先が無い。検査では通信を止めて差し替えた）。Google フォームが no-cors の POST を受ける事、entry の番号の当て方は、フォームができてから確かめる。
+- 個人情報の扱いのページと特定商取引法の表記のページはまだ無い。受付を開く前に作ってリンクする（フォームの同意の文の近く）。
+- Google のリッチリザルトテストでは読んでいない。JSON として読めて型と参照が合う事を検査で確かめただけ。
+- Instagram のリンク（外のサイト）は開いていない。トップの「街から探す」のリンクの先（会場一覧の絞り込み）はユニット4の検査の範囲で、今回は写しで数が出る事だけ見た。
+- `TJ_BUILD_NOW` を1年後にした時のアーティストの Booking の行の消え方（上の検証の1行）は前からの作りで、今回は触っていない。
+
+### 次の担当への注意・判断待ち
+- **受付を開けるのは運営の決定の後**: Google フォームの実物と entry の番号、個人情報の扱いのページ、特定商取引法の表記、旅行業の窓口の答えがそろってから。開け方は tour.json の `form_action`・`form_view_url`・`form_entries`（10項目）を入れて `sales_open:true`。日程は `dates` に `{date, guides, parties, status, spots_left}`。
+- **編集部の確認が要る事**: 案内役2人の紹介文・写真・名前の書き方（紹介文と写真は本人からもらうまで空）。tour.json を日程の置き場にする事は「スプレッドシートが唯一のデータの元」という決まりと当たるので、続けるか CMS とシートに移すかを決めてもらう。日程を増やす時の Publish の経路も同じ。
+- **公開の仕組みで main と違う行（要確認）**: `scripts/preflight.sh` に「ツアーのページ」の1行（FAST の分岐の中）。`LP/sw.js` の VERSION を上げた。`LP/cms.js`・`LP/cms.html`・`.github/workflows`・`scripts/fetch-data.mjs` は触っていない。
+- 計画から変えた所: JS のファイル名は計画の tour-form.js でなく `tour.js`（日程の出し分けもするため）。編集長の案内役の肩書きの英語は About の定数に大文字をそろえた。運営の明記の行に「私たちについて / About Techno Japan」のリンク。状態 A で日程0件の時の日程の区画の文は、準備中の文から「受付は準備中」を除いた形。BreadcrumbList を足した。ツアーのページにもサービスワーカーの登録を入れた（一覧と同じ）。C の availability はビルドの時の日程で決まるので、受付中の日が全部過ぎても作り直すまで InStock が残る。
+- main は自動処理でも進む。この枝を出す直前に、もう一度 main を取り込んでから作り直し、省略なしの preflight を通す。
+- 公開・push はしていない。
+
+## 2026-12-19 読みやすさ改修 ユニット7 SEO の A の残り（A4〜A7・A12・A13）と段M の検収の小さな直し（枝 redesign/readable-20261218・push していない）
+
+### 実施
+- 始める前: 枝は redesign/readable-20261218、`git status` は空（前の担当の未コミットの変更は無かった）。`git fetch origin main` で origin/main は 4f622ed（GA4 の月間人気の自動更新1件）で、枝には未取り込み。今回は取り込んでいない（下の注意）。
+- **A4**: 署名の無い記事（組織が著者）の author に `"@id": "#org"` を足した（`scripts/build-detail-pages.mjs` の記事の JSON-LD）。日英 66ページ。Person が著者の 2ページはそのまま。編集長個人は著者にしていない。
+- **A5**: `breadcrumbLd(sectionPath, name, canonical, lang)` に変え、区画の名前を表 `BREADCRUMB_SECTIONS`（1か所）に。英語ページは1段目 `/en/index.html`、2段目 `/en/<一覧>.html`、名前は News・Festivals・Artists・Venues・Writers。日本語ページはニュース・フェス・アーティスト・会場・ライター。呼ぶ5か所（記事・フェス・アーティスト・会場・書き手）に lang を渡した。英語の一覧は `enHubFromJa` の新しい `localizeHubJsonLd` が JSON として読んで値を確かめてから、その値の文字列だけを差し替える（パンくずの name と item、CollectionPage・WebPage の url。掲載申請の WebPage の inLanguage "ja" も "en" に）。見つからない・2つ以上ある時はビルドを止める。日本語の一覧の手書きのパンくず（news・festivals・artists・venues・about・submit・map）の1段目を「TECHNO JAPAN」に、2段目を日本語に（map の「CLUB MAP」は表に無いのでそのまま）。画面のパンくず（会場・アーティスト）はユニット3で済んでいた。
+- **A6**: 会場ページの開催の区画の見出しを、予定が1件以上なら「この会場の予定 UPCOMING」（英語 Upcoming at 名前）、0件なら「これまでの開催 PAST」（英語 Past events at 名前）にし、0件の時は Upcoming のボタンを出さない（`SECTION_HEADINGS` に `pastAt`）。予定の判定・行・構造化データの event・FAQ は変えていない。
+- **A7**: 会場の Stories の自動判定を、大文字小文字を区別した単語としての一致に（`scripts/lib/article-entity-links.mjs` の `venueNameMatches`。HTML のタグと主な文字参照を外してから見る）。普通の英単語と同じ名前の会場は自動判定せず、記事の venueIds がある時だけ出す（一覧 `VENUE_AUTO_MATCH_EXCLUDE` 1か所。会場71件の名前を macOS の英語の辞書と照らして1語で辞書にある名前16件と、設計の候補の THE ROOM・Mago）。`prioritizeEntityArticles` は変えていない。開催回の場所の照合（`venueNameForMatch`）は変えていない。アーティスト側（`articleMatchReason`）は前から単語の一致と開催回の文脈を見ているので変えていない。
+- **A12**: 台本に `AUTO_FAQ = { venue: true, artist: true, festival: true }` を置き、3つの自動FAQの呼び出しを止められるようにした。値は true のまま。
+- **A13**: 空白入りのファイル名14件は触っていない事を確かめただけ（コミットなし）。
+- **段M の直し(1)**: フェス一覧（日英・`?region=` を含む）の写真の枠に、トップの `.top2-image` と同じ薄い灰色の地（`--text-a04`）。写真の無いフェスは枠の中央に名前を小さく（13px、主役は 15px、色は `--meta`、`aria-hidden`）。赤は使っていない。画像は作っていない。データは触っていない。
+- **段M の直し(2)**: 会場一覧の携帯（幅 430 以下）で、地域の札の小さな英字（OSAKA / KANSAI・ELSEWHERE IN JAPAN など）を出さない（日本語ページだけに当たる。英語ページの札には小さな英字が無い）。選んだ札を段に入れて送る `revealActiveChips` の余白を、札が段の幅に近い時は左右どちらもはみ出さない値に縮めた。段の右に 2px（最後の札まで送った時に右の線が画素の端数で切れないように）。並べ方（横に送る1行）は変えていない。
+- 版: `festivals-phase3.css` 18→19、`festivals-phase3.js` 17→18、`venues-phase3.css` 16→17、`venues-phase3.js` 15→16（en/ は台本で作り直し）。台本・JSON-LD だけの A4〜A12 では `?v` は変わらない。
+
+### コミット
+- db5aa5b（A4）、ac5464e（A5）、f3b6cf4（A6）、3e451b6（A7）、f494dff（A12）、27ea9a2（段M の直し）、このエントリを含むコミット。push はしていない。
+
+### 検証
+- ビルド: 各コミットの前に `node scripts/build-detail-pages.mjs`。A5 は2回続けて作り直して差分 0件。JA と EN の行数（index 262・news 241・festivals 328・artists 407・venues 305・about 903・submit 338・writers 273・favorites 414・tour 228）は全部一致。`check_asset_versions.py` 正常。
+- A4: `check_jsonld.mjs` に「組織の author が #org」（66ページ）と空回りの確かめを足した。en の1ページの @id を外すと落ちる事を確かめて戻した。
+- A5: 全ページのパンくずを読んで、英語 368ページの item に `/en/` で始まらない物 0（前は 734個）、日本語 369ページに `/en/` 0、最後の段は canonical、日本語ページの区画の名前は日本語。英語の一覧の CollectionPage.url は4枚とも `/en/`。`check_jsonld.mjs` に足した確かめは、en の会場1ページの2段目を日本語の URL に戻すと落ちる。`check_hub_head.py` OK。
+- A6: 会場は71件×日英 142ページ、開催の区画があるのは24ページ。予定ありは8ページ（4会場: club-metro 1・enter 2・mago 1・vent 1件）で、行の数は前と同じ。予定0件なのに Upcoming の見出しは 16ページ → 0。`check_venue_details.mjs` に見出しとボタンの確かめを足し、直す前のページでは16ページ分落ちる事を確かめた。画面の写し（unit と enter、日英、390 と 1366）。
+- A7: 会場の Stories（日本語）は 17会場31組 → 8会場11組（英語も同じ）。UNIT は空。残った組は全部「venueIds か、単語としての一致」（`check_article_entity_links.mjs` に単体の確かめと生成ページの突き合わせを足し、直す前のページでは落ちる事を確かめた）。`audit_spa_vs_static.py --after` は正常（基準の数は触っていない）。
+- A12: true で作り直して出力の差分 0、FAQPage 650（日英。会場142・アーティスト320・フェス188。計画の 648 からデータが増えた分）。試しに全部 false で作り直すと FAQPage 0・見える FAQ 0 で `check_jsonld.mjs` の「見える数と一致」と `check_venue_details.mjs` が通った。true に戻して作り直し、差分 0。
+- A13: `find LP -name "* *"` 14件。sitemap.xml 738件・sitemap-news.xml に空白入りの URL 0、全 754ページの内部リンクに空白入り 0。14件は origin/main と差分 0。
+- 段M の直し(1)（手元の Chrome、127.0.0.1:8781）: `festivals.html?region=kansai`（日英）幅 1366 の主役の枠 827×551、390 で 358×239、一覧の幅 1366 のカード 302×201 に、地 `rgba(21,21,21,.04)` と名前 KYOTOPHONIE（色 #5b5953）。壊れた画像 0。直す前と後の写しは repo の外 `検収/unit7/before/`・`after/`。`check_hub_cls.mjs` 28ページ成功（festivals PC 0.014・mobile en 0.001 など、しきい値 0.05 以下）。
+- 段M の直し(2)（dpr 2・タッチあり、`venues.html` と `en/venues.html` の `?region=kansai`・`?region=japan`）: 段の見える範囲は 16〜269.1（幅 360）・16〜284.1（375）・16〜299.1（390）で、MAP の左端は 277・292・307。選んだ札の左端〜右端は、日本語 関西 136.7〜251.8／152.7〜267.8／167.7〜282.8、日本語 その他の日本 137.8〜267.3／152.8〜282.3／167.8〜297.3、英語 関西 97.2〜253／112.2〜268／127.2〜283、英語 その他の日本 83〜266.7／98〜281.7／113〜296.7。12通りとも件数まで段の中。直す前は、日本語 その他の日本 は札の幅 289 で見える幅（253〜283）より広く3つの幅とも入らず、日本語 関西 の幅 360 は左端 11 で段の外だった。
+- 省略なしの `bash scripts/preflight.sh`（.venv を PATH の先頭、27ea9a2 の上、同じ機械の別の preflight が無いのを確かめてから）: **成功 139 / 失敗 1**。落ちたのは「CMS 記事画像レイアウト」（`check_cms_image_layouts.mjs`。`initArticleEditor is not defined`）。この検査はページを開いて 3.5秒の固定の待ちの後に CMS の関数を呼ぶ作りで、今回 `LP/cms.js`・`LP/cms.html` は触っていない。単独で3回走らせて3回とも成功。このエントリのコミットの上でもう一度省略なしで走らせた結果は、下の追記に書く。ログは repo の外 `検収/unit7/preflight_full.log`。
+
+### 変更したパターン
+- パンくずの JSON-LD: 「区画の英字の名前と日本語の URL を固定で渡す」→「区画のパスと lang を渡し、名前と URL は表から言語ごとに作る」。英語の一覧は JSON として読んでから値の文字列だけを差し替える。
+- 記事の author（組織）: `@id` で #org を指す（publisher と同じ）。
+- 会場の開催の区画: 見出しとボタンを予定の数で出し分ける。
+- 会場の記事の自動判定: 部分一致（大文字小文字を区別しない）→ 単語としての一致（区別する）＋普通の英単語の名前は除外の一覧。
+- 自動FAQ: 定数の切替で止められる形。
+- 写真の無い枠: 透明 → 薄い灰色の地と名前（フェス一覧。トップは前から灰色の地）。
+- 携帯の地域の札: 小さな英字を幅 430 以下で出さない（会場一覧だけ）。
+
+### 未確認の類似パターン
+- 会場ページの開催の一覧（A6 の中身）を作る「開催回の場所の照合」も、会場名の部分一致（大文字小文字を区別しない）のまま。名前が普通の英単語の会場（about など）で関係ない開催回が入る可能性は数えていない（A6 の指示は判定を変えない事なので触っていない）。
+- フェス一覧の地域の札（`?region=`）とニュース一覧の札も、携帯で「その他の日本 ELSEWHERE IN JAPAN」のような長い札が段の幅に入るかは測っていない（今回の指示は会場一覧だけ）。フェス一覧は携帯で折り返す並びなので同じ事故は起きにくい見込み（推測）。
+- 会場一覧の都市・エリアの段（`venues-city-chips`・`venues-subarea-chips`）の札は、送る時の余白の直しは同じ関数で当たるが、幅は測っていない。
+- 会場の Stories から外れた組のうち、本当に関係のある物が3組ある見込み: WOMB と VENT（querico-yoyaku-2026-info。本文に大文字の WOMB・VENT がある）、BONOBO（treak-2026-info。本文は小文字の「bar bonobo」）。記事の venueIds に入れれば出る（データは運営の持ち物なので触っていない）。
+- Google のリッチリザルトテストでは読んでいない（外のサービスに通していない）。
+- A5 の画面のパンくず（会場・アーティスト）の英語の見た目は前のまま（ユニット3）。記事とフェスに画面のパンくずは足していない（SEO 上は必須でない）。
+
+### 次の担当への注意・判断待ち
+- **運営の確認が要る事**: (1) `VENUE_AUTO_MATCH_EXCLUDE`（普通の英単語と同じ名前の会場18件）でよいか。WOMB・VENT・BONOBO は上のとおり関係のある記事が自動で出なくなったので、出したい時は記事の venueIds に入れる。(2) 会場一覧の携帯で地域の札の小さな英字を出さない形でよいか（運営の決定「日本語を大きく、英字を小さく添える」はメニューと見出しの決まりとして読んだ。札にも残すなら、札を短くする別の形が要る）。(3) 自動FAQを外すか（SEO B1。外す時は `AUTO_FAQ` の値を false にして作り直すだけ）。
+- 新しい会場の名前が普通の英単語の時は、`check_article_entity_links.mjs` が辞書のある環境で「⚠」の1行で知らせる（止めない）。足すかは人が決めて一覧に足す。
+- main は自動処理で進んでいる（今 4f622ed。GA4 の月間人気の更新1件で、枝に未取り込み）。この枝を出す直前に main を取り込んでから作り直し、省略なしの preflight を通す。
+- **公開の仕組みで main と違う行（要確認）**: 今回は `LP/cms.js`・`LP/cms.html`・`.github/workflows`・`scripts/fetch-data.mjs`・`scripts/preflight.sh` を触っていない（前のエントリの分はそのまま）。
+- 公開・push はしていない。
+
+### 追記（省略なしの preflight の2回目）
+- c37d406（このエントリの最初のコミット）の上で、同じ機械の別の preflight が無いのを確かめ、手元のサーバーを止めてから省略なしの `bash scripts/preflight.sh` をもう一度走らせた: **全140件 成功**（終了コード 0。「CMS 記事画像レイアウト」も成功 11秒。1回目の失敗は 5秒で落ちていて、3.5秒の固定の待ちの間に cms.js の読み込みが終わらなかった物と見ている。推測。検査は触っていない）。走らせた後の `git status` は空。ログは repo の外 `検収/unit7/preflight_full_2.log`。
+- 「CMS 記事画像レイアウト」の固定の待ちは、機械が混んでいると落ちる作り。直すなら検査を持つ運営の判断で、待ちを「関数ができるまで待つ」形にする（弱めるのではなく、測る前の準備の待ち方の直し）。
+
 ## 2026-12-18 Claude: 予約公開した記事の公開日時を、実際の公開時刻にそろえる（未マージ / PR）
 
 ### 実施
@@ -20612,6 +21212,141 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 
 ### 次の担当への注意・判断待ち
 - 公開前に preflight を通し、反映後に両経路で Cloudflare への配信を確認する。切り戻し時は段階5を revert して Pages の配信成功を確認してから DNS を戻す。Netlify の DNS ゾーン削除と Pages の無効化はユーザー判断で未実施。
+
+## 2026-12-21 読みやすさ改修 段D main の取り込み（7c0ab9e9）と、段C の検収の直しの仕上げ（枝 redesign/readable-20261218・push していない）
+
+### 実施
+- 始める前: 枝は redesign/readable-20261218、先頭 63afa03d、`git status` は空（前の担当の未コミットの変更は無かった）。63afa03d（段C の検収の直し）は handoff の記録と省略なしの preflight が済んでいなかったので、このエントリでまとめて記録する。origin/main は 7c0ab9e9 で、枝より 25 コミット先（お気に入りリンクの直し、記事メイン画像の検査、GAS の自動やり直し、Cloudflare 移行の段階5、自動の生成と Publish）。
+- **main の取り込み**（`git merge origin/main`。rebase しない・マージコミットは1つ）: ぶつかったのは 225 ファイル。
+  - 生成物 217 枚（記事・フェス・アーティスト・会場・書き手と en/）: 枝の側を取ってから台本で作り直した。
+  - データ（data.js・data-hub.js・LP/data・sitemap・rss・人気記事・画像の寸法）: main 側のまま。
+  - 公開の仕組み（cms.js・workflows・fetch-data.mjs・preflight.sh の main 側の変更）: main 側をそのまま取った。付け直したのは版番号の行だけ（下の「要確認」）。
+  - 手書きの一覧6枚と台本の版の定数: 版の行だけがぶつかった。magazine.js は両方が中身を変えたので 12（main 9・枝 11）。image-dimensions.js は main の 156。
+  - main の新しい物（Google の「お気に入り」リンクと文言、Awakenings Upclose の記事、記事メイン画像の切り抜きの検査、GAS Publish の自動やり直しの検査）は全部残した。
+- **63afa03d の直しを検収1回目の指摘と1つずつ照らした**（現物で確かめた結果は「検証」）。足りなかったのは「BONOBO の会場の Stories に関係のある記事が出ない」の1つで、下のとおり直した。
+- **会場の Stories の自動判定**（`scripts/lib/article-entity-links.mjs` の新しい `venueStoryNames`）: 大文字小文字を区別する一致にしたため、名前は BONOBO、紹介文と記事では「bar bonobo」と書く会場の記事が出なくなっていた。会場の紹介文（desc・desc_en・metaDescription・metaDescription_en・name_en）の中に単語として出てくる、名前と大文字小文字だけが違う書き方も判定に使う。名前の一覧をコードに足さず、データから決める。頭だけ大文字の1語（Triangle など）は文の頭や別の固有名詞に当たるので足さない。`VENUE_AUTO_MATCH_EXCLUDE` の5つは今までどおり外す。台本と `check_article_entity_links.mjs` は同じ関数を使う。
+- **フェス一覧で結果が1件の時の空き**: 中身の無い案内の段（`#festival-phase3-empty`）と空の格子は場所を取らない（`festivals-phase3.css` の `:empty` に `display:none`）。
+- **common.css の頭のコメント**: 作業場所のフォルダ名を指していた所を「運営が選んだ見本（外枠は黒・中は明るい）」に。magazine.js のコメントの外の資料の名指しも「運営の決定」に。
+- **ツアーの幅 360x800**: 幅 380px 以下だけ、上の余白（80→40px）、事実の表の行の上下（7→6px）、題の下の小さな行・導入文・事実の表の下の間を少し詰めた。文字の大きさと行間は変えていない。
+- **「2日以内に返事します」の一文**: 運営の決定（12/21 に整理）で、今はページに書かない。ツアーのページは日英とも 0件のまま。
+- 版: `common.css` 65→66、`festivals-phase3.css` 19→20、`tour.css` 2→3、`magazine.js` 11→12、`cms.js` 297→298（cms.html の中の版）。台本の定数（COMMON_CSS_VERSION・TOUR_CSS_VERSION・MAGAZINE_JS_VERSION）も合わせて作り直した。
+
+### コミット
+- 1672dd8e（main の取り込みと、上の直し。マージコミット1つ）、このエントリを含むコミット。push はしていない。
+- 63afa03d（前の担当の段C の検収の直し）の記録もこのエントリ。
+
+### 検証
+- 作り直し: マージの後に `node scripts/build-detail-pages.mjs` を3回。最後の2回の間の差分 0件。JA と EN の行数は10枚とも一致（index 262・news 242・festivals 328・artists 407・venues 305・about 903・submit 338・writers 273・favorites 414・tour 228）。
+- 取り込みの確かめ: `git diff origin/main HEAD -- LP/data.js LP/data-hub.js` は空。LP/data で main と違うのは tour.json の追加だけ。main にあって枝に無い LP のファイル 0件。main が e8747966 から足した行のうち HEAD に無いのは版番号の行8本だけ（magazine.js?v=9 の6枚、cms.js?v=292、MAGAZINE_JS_VERSION = 9）。workflows と fetch-data.mjs は main と差0。
+- 日付で生成物が変わらない事: `TJ_BUILD_NOW` を 2026-12-21・12-22・12-24・2027-01-04 にして作り直し、4つとも `git diff --quiet -- LP/` が通った（新しいファイルも 0）。確かめた後は `git checkout -- LP/` で戻した。コミットした生成物は今の時刻で作った物。
+- 63afa03d の直しの現物での確かめ:
+  - 英語のツアーの description は 156字で運営の決めた文のまま、「…」0件。og:description・twitter:description は 118字で切れていない。`check_tour_page.mjs` が3つとも1字ずつ比べる。
+  - 英語の言い回し「At least four days before the tour, we'll tell you which parties ...」がページに4か所。
+  - 申込ボタンの押す時・選んだ時: `tour.css` の背景は var(--text)（黒）で下線、選んだ時は赤い細い枠線。赤を面に使う指定は点（kicker の丸・札の丸）だけ。
+  - tour.json は `main()` の最初の行で読む（記事などを書き出す前）。
+  - `check_tour_page.mjs`: 日本語のページの過ぎた札、全部過ぎた時の状態、トップ（日英）の「次の日程」をブラウザで確かめる物が入っている。
+  - 会場の開催の照合は単語としての一致。Enter・Mago・VENT の会場ページに、その会場で開かれないフェスは 0件（club-metro の KYOTOPHONIE だけ残る。正しい）。
+  - 記事のイベントカードの is-past は生成ページに 0件。手元の Chrome で `/articles/querico-yoyaku-2026-info.html` と英語版を開くと、終わった2枚（12-18・12-19 終わり）に detail.js が is-past を付けた。
+  - 会場の Stories: WOMB と VENT に querico-yoyaku-2026-info、BONOBO に treak-2026-info（日英）。`check_article_entity_links.mjs` は 28組（日英）すべて「venueIds か単語としての一致」。
+- フェス一覧の1件の時（手元の Chrome、127.0.0.1:8781、`/festivals.html?region=kansai` と `/en/festivals.html?region=kansai`）: 主役の枠の下から件数の行までの空き 幅1366 で 216px → 0、幅390 で 200px → 0（日英とも）。件数の行の上の 40px は前からの作りのまま。写しは repo の外 `検収/unitD/before_festivals_*`・`after_festivals_*`。
+- ツアーの申込ボタン（同じ Chrome、`/tour.html`・`/en/tour.html`、最初の画面の下端との比べ）: 幅 360x800 で 日本語 855 → 791、英語 825 → 763（画面の高さ 800。前は日本語が外）。390x844（827・825）と 1366x768（667・684）は変わらない。写しは `検収/unitD/before_tour_*`・`after_tour_*`。
+- 版: `check_asset_versions.py` は比べる元を origin/main・63afa03d・HEAD にしても正常。`check_no_hardcoded_versions.py` 正常。
+- 省略なしの `bash scripts/preflight.sh`（.venv を PATH の先頭、同じ機械の別の preflight が無いのを確かめ、手元のサーバーを止めてから、1672dd8e の上）: **全142件 成功**（終了コード 0、約29分。main で足された「記事メイン画像の切り抜き」「GAS Publishの自動やり直し」の2本を含む。ツアーのページ・上のメニューの収まり・文字と地の色の比・ビルドの冪等性も成功）。走らせた後の `git status` は空。ログは repo の外 `検収/unitD/preflight_full.log`。
+
+### 会場の Stories から外れた組（SEO A7。main の生成ページと今の生成ページの比べ、日本語。英語も同じ）
+- main 31組（17会場）→ 今 14組（11会場）。外れた 19組と、main で当たっていた所（どれも会場ではない普通の言葉か別の名前）:
+  - about × asia-festival-2026-second（"conversation about"）、× synapse-2026-info（"about 30 minutes"）、× transcendence-2025-report（"about a quarter"）
+  - Enter × bondisco-2026-info（"centered"）、× forest-sound-camp-info（"city center"）、× snow-mashine-2027-info（"entering a venue"）
+  - Mago × japan-festival-2026-october（"TSUMAGOI RESORT"）
+  - SPREAD × forest-sound-camp-info・japan-festival-2026-september・shifumiz-2026-info（どれも動詞の spread）
+  - THE ROOM × kyotophonie-2027-info（"listening in the room"）
+  - UNIT × asia-festival-2026-second（"community"）、× japan-festival-2026-september（"United States"・"unity"）、× rebirth-2026-info（"United States"）
+  - VENT × asia-festival-2026-second（記事のイベントカードの "[[event|"）、× snow-mashine-2027-info（"Side Events"）、× transcendence-2025-report（"event"）
+  - WWW × asia-festival-2026-second・japan-festival-2026-october（URL の "https://www."）
+- 増えた 2組: VENT × querico-yoyaku-2026-info（本文に VENT。main では3件の上限に関係ない記事が先に入っていた）、WWW × topia-2026-info（渋谷 WWW の公演）。
+- 残った 12組: bonobo×treak、circus-osaka×querico、club-metro×kyotophonie、enbeach×rural-2027、forestlimit×resonance、hven×synthasia、o-east×post-20251120、precious-hall×japan-festival-2026-september・sawagi・synapse、womb×querico、www×post-20251120。
+
+### LP/data/sitemap-dates.json について
+- 段C の時点では main と 740件違っていた（ユニット6で sitemap の台本を走らせた結果が入っていた）。今回の取り込みで main 側の中身になり、**今は main と差0**。
+- このファイルは `scripts/generate-sitemap.py` の出力（生成物）で、公開の時に `deploy-pages.yml` が作り直してコミットする。手元で作り直すと、中身を変えたページのハッシュと日付、ツアーの2件が変わる。データの決まり（main 側を取る）に合わせ、枝では作り直していない。sitemap.xml にツアーの2件が入るのも公開の時。
+
+### 変更したパターン
+- 会場の Stories の自動判定: 名前だけ → 名前と、会場の紹介文の中の大文字小文字だけ違う書き方（頭だけ大文字の1語は除く）。
+- フェス一覧: 中身の無い案内の段と空の格子は場所を取らない。
+- ツアー: 幅 380px 以下で、余白だけを詰める。
+- main の取り込み: データと公開の仕組みは main 側、生成物は台本で作り直し、版は両方より上。
+
+### 未確認の類似パターン
+- フェス一覧の「List」表示で結果が1件の時は、見出しの行だけの空の表が出る（今回の直しは格子の表示だけ）。英語の件数の「1 results」の単数形も前からのまま。
+- コメントで repo の外の資料を名指しする「決定事項 §N」が、前の段の分で LP/detail.css（5か所）・LP/top-phase2.css・LP/top-phase2.js に残っている（今回は版を上げる common.css と magazine.js だけ直した）。ページには出ない。
+- ニュース一覧の地域の札の携帯の幅は測っていない（前の段からの残り）。
+- 会場の紹介文に「大文字小文字だけ違う書き方」がある会場は、今は clubasia・Spotify O-EAST・bonobo・forestlimit（triangle の Triangle は足さない）。記事の組が増えたのは bonobo×treak だけ（確認済み）。新しい会場で、紹介文の書き方が普通の英単語（小文字）になる時の当たりは数えていない。
+- Google のリッチリザルトテストは通していない（外のサービス）。
+
+### 次の担当への注意・判断待ち
+- **要確認（公開の仕組みで main と違う行）**: `LP/cms.html` の `cms.js?v=298`（main 292）と、`LP/cms.js` の中のプレビュー用 CSS の版の2行（`festival-programs.css?v=2`、`common.css?v=66`・`detail.css?v=118`・`article-fx.css?v=28`）。中身の変更は無い。cms.js を触ったので、Publish の経路は**実機未確認**。出す時は運営が Publish の経路を1回通して確かめる（AGENTS.md）。`scripts/preflight.sh` の差は枝で足した検査の行だけ。workflows と fetch-data.mjs は main と差0。
+- **要確認（編集部が作った main の機能を変えた所）**: 記事のイベントカード（`[[event|…]]`）の「過ぎた」印 is-past。main の作りは、ビルドの時刻で生成ページに is-past を書く（`LP/article-shortcodes.js` の renderEvent）。この枝は台本でその印を外し、`LP/detail.js` がページを開いた時の日本時間の今日で付ける（63afa03d）。理由: ビルドの時刻で生成ページが変わると、`regression-check.yml` の「作り直しとコミット済みの一致」の検査が日付が過ぎただけで落ちるため。見た目（写真を薄くする）は同じ。CMS のプレビューは `article-shortcodes.js` のまま（触っていない）。日付の比べ方は main の UTC の日付から日本時間の日付に変わる。
+- **要確認（運営）**: (1) `VENUE_AUTO_MATCH_EXCLUDE`（about・Buddha・daphnia・Enter・Mago）をコードに持つ形でよいか（データはスプレッドシートが元という決まり）。(2) ツアーの日程を `LP/data/tour.json` に置く形でよいか（同じ決まり）。(3) 「2日以内に返事します」は受付を開ける時に入れる。
+- 手元のサーバー（8781）は止めた。push・PR はしていない。
+- 出す直前にもう一度 main を取り込み、作り直してから省略なしの preflight を通す（main は自動処理で毎日進む）。
+
+## 2026-12-21 読みやすさ改修 段D 検収1回目の直し（枝 redesign/readable-20261218・push していない）
+
+### 実施
+- 始める前: 枝の先頭 e7a8e3a8、`git status` は空。`git fetch origin` の後も origin/main は 7c0ab9e9 のまま（1672dd8e で取り込み済み。新しく取り込む物は 0）。
+- **出演のつなぎの文字（must）**: `LP/detail.css` の `.lineup-join` を `opacity: .55` から `color: var(--meta)` に。明るい地 #f4f2ed の上のプログラム表（14px）で比 2.40 → 6.26。開催の記録の出演の並び（30px・携帯 24px。親の `.lineup-item` の opacity .75 込み）は 2.61 → 3.57（大きい字の基準 3.0 以上）。
+- **色の比の検査の見る範囲を足した**: `check_contrast_theme.mjs` は最初に開く概要のタブしか測っていなかったので、フェスのタブ（プログラム・出演・開催の記録）を押して開いた区画も測る（mutek は3つ、wonderfruit-kyoto は2つ、日英×2幅で 20画面）。足した範囲で見つかった2件も直した:
+  - 開催の記録の写真の上の番号の札（`.festival-act-number-label`）: 地は暗い札（rgba(8,8,8,.72)）なのに字が `var(--text)`（明るい地では黒）で比 1.11。字を #f0ede8 に固定。
+  - プログラムの道順の地図（`.festival-route-map`）の出典の表示: Leaflet の既定の白い札に青い字で比 3.14。会場の地図（`.festival-map`）と同じ暗い札の指定に足した。
+- **SPECIAL の枠**: `LP/festival-programs.css` の `.festival-program-cell.is-highlight` の薄い赤の地（accent 8%）を外した。赤は 1px の線だけ。
+- **JS なしの「時期」のリンク**: `scripts/build-detail-pages.mjs` の `hubFilterBlocks` が、これからのフェスが今週末・今月・来月にあるかを実時計で見てフェス一覧の `<noscript>` に出し分けていた（ビルドの時刻で生成ページが変わる作り。運営の決定に反する）。時期のリンクは生成ページに書かない形にし、使わなくなった `taxPeriodRange` を外した。時期のボタンは前からページのスクリプト（`festivals-phase3.js`）が日本時間の今日で出す。地域のリンクはそのまま。`check_taxonomy_mirror.mjs` が「生成ページの FILTER_FESTIVALS に ?when= が無い」を確かめる。
+- **トップのツアーの枠の「最初のツアーは…から」**: 手書きの `LP/index.html` と英語の対訳に日付を書いていたので、`tour.json` の `first_tours_*` を空にしてもトップに残っていた。台本の `topTourFactsHtml` が `price_usd` と `first_tours_ja`・`first_tours_en` から日英の行を作る（今の生成物は差0）。`check_tour_page.mjs` が枠の行と tour.json が合う事を確かめる。
+- **英語の件数の単数形**: `festivals-phase3.js` で1件の時は「1 result」。
+- **コメントの外の資料の名指し**: `LP/detail.css` 5か所・`LP/top-phase2.css` 1か所・`LP/top-phase2.js` 1か所を「運営の決定」に。LP/ と scripts/ で外の資料の節を名指しするコメントは 0件（git grep で確かめた）。
+- 版: `detail.css` 118→119、`festival-programs.css` 2→3、`top-phase2.css` 24→25、`top-phase2.js` 22→23、`festivals-phase3.js` 18→19、`cms.js` 298→299（`cms.html` の中の版。`cms.js` の中はプレビュー用の CSS の版2行だけ: `festival-programs.css?v=3`・`detail.css?v=119`）。生成物は台本で作り直した。
+
+### コミット
+- 07815e11（つなぎの文字・番号の札・地図の出典・SPECIAL の枠・時期のリンク・単数形・コメント・検査2本・版）
+- f2cb553b（トップのツアーの枠の行を tour.json から作る・検査）
+- このエントリを含むコミット。push はしていない。
+
+### 検証
+- 色の比（`ONLY=` で mutek・wonderfruit-kyoto の日英、タブ20画面を含む28画面）: 直す前の detail.css に戻して測ると比の失敗 24件（つなぎの文字 2.39・2.61、番号の札 1.11・1.97、地図の出典 3.14）。直した後は 0件。
+- 手元の Chrome（127.0.0.1:8781、幅 1366x768 と 390x844）で開いて数えた: mutek（日英）のプログラムの「Daito Manabe x ELEVENPLAY」の x が比 6.26（14px）、SPECIAL の枠の地 rgba(0,0,0,0)・線 rgb(255,45,45) 1px。wonderfruit-kyoto の「&」6.26。開催の記録の番号の札 rgb(240,237,232) on rgba(8,8,8,.72)。道順の地図の出典は暗い札。`/en/festivals.html?region=kansai` の件数「1 result」、日本語は「1件」。写しと数えは repo の外 `検収/stageD/fix1/`。
+- 日付で生成物が変わらない事（前のエントリの `TJ_BUILD_NOW` だけの確かめは、`jstToday()`・`todayInJapan()`・`new Date()` が実時計を読むので不十分だった。今回はやり直した）: node の `--import` で `Date` を置き換えて実時計ごと日本時間の 2026-12-22・2027-01-04・2027-02-01・2027-03-15・2027-12-21 にし、`TJ_BUILD_NOW` も同じ日にして作り直した。
+  - 枝（07815e11）: 12-22・01-04・02-01 は LP の差 0件。03-15 は 75ファイル、12-21 は 253ファイル変わる。
+  - 同じやり方で origin/main（7c0ab9e9）: 03-15 は 75、12-21 は 253 で、**変わるファイルは枝と1枚も違わない**（記事の関連カードの「開催予定」、フェスの終わった印と FAQ、アーティストの予定・過去の出演、events.json、llms.txt。どれも main からある日付の出し分け）。02-01 は main だけ 4ファイル変わる（記事のイベントカードの is-past。枝ではページのスクリプトが付ける）。
+  - 直す前の枝（e7a8e3a8）を 02-01 で作ると、フェス一覧の日英の `<noscript>` に「時期 / 来月」が出て変わった。直した後は 0件。
+  - 確かめた後は `git checkout -- LP/` と一時の worktree の片付けをした。
+- tour.json の `first_tours_ja`・`first_tours_en` を "" にして作り直すと、ツアーのページ（日英）とトップの枠（日英）の「2027年1月後半」「late January」が 0件。枠の行は「1人 US$80（各店の入場料は別）」だけになる。確かめた後は元に戻した。
+- 作り直しを2回続けて差分 0件。JA と EN の行数は index 262・festivals 328 で一致。`check_asset_versions.py`・`check_no_hardcoded_versions.py`・`check_taxonomy_mirror.mjs`・`check_tour_page.mjs`（221件）は正常。
+- 省略なしの `bash scripts/preflight.sh`（.venv を PATH の先頭、同じ機械の別の preflight が無いのを確かめ、手元のサーバーを止めてから、f2cb553b の上）: **全142件 成功**（終了コード 0、約30分。タブを足した「文字と地の色の比（全ページ）」202秒、ビルドの冪等性、分け方、ツアーのページも成功）。走らせた後の `git status` は空。ログは repo の外 `検収/stageD/fix1/preflight_full.log`。
+
+### 変更したパターン
+- 明るい地の上で、薄く見せる字を opacity で作らず --meta の色で作る（つなぎの文字）。
+- 暗い札の上の字は、地の切り替えで変わる変数でなく明るい色に固定（写真の上の番号の札）。
+- 地図の出典の表示: 会場の地図と道順の地図を同じ指定に。
+- 生成ページに、今日の日付で変わる中身を書かない（JS なしの時期のリンクを外した）。
+- 手書きのページに書いていたデータ由来の文（最初のツアーの時期）を、データから台本で作る。
+
+### 未確認の類似パターン
+- 色の比の検査でタブを開いて測るのはフェス2枚（mutek・wonderfruit-kyoto の日英）だけ。ほかのフェスのタブは、同じ部品を使う事だけ確かめた（つなぎの文字が出る所は4つ: プログラム表・携帯のプログラムのカード・出演のタブの並び・開催の記録の並び。どれも見本2枚の中にある）。アーティスト・会場のページにタブは無い。
+- `.lineup-item` に opacity .75 が掛かる所（開催の記録の出演の並び）のつなぎの文字は比 3.57。大きい字（24px 以上）の基準 3.0 は満たすが、4.5 には届かない。
+- ページに出るエムダッシュ（記事の関連カードの日付と場所、artists の「A — Z」、submit・writers の見出しの番号、題の末尾「 — TECHNO JAPAN」）は main と同じ数で、今回の範囲外。題の末尾は SEO B2 の判断待ち。
+- favorites・map の日本語ページの英語の題と説明、submit・writers・404 の英字だけの題は main のまま（SEO A1 の範囲外）。
+- 英語の artists 3枚（kyomi・suimin・tsutomu）の description の日本語はデータ（スプレッドシート）由来。データは直していない。
+- 前のエントリの記録（「TJ_BUILD_NOW を…にして作り直し差分0」など、外の資料の節を名指しした書き方）は、既存エントリを改変しない決まりのため直していない。正しい確かめ方と結果はこのエントリ。
+
+### 次の担当への注意・判断待ち
+- **PR 本文に載せる要確認（運営）**:
+  1. 公開の仕組みで main と違う行: `LP/cms.html` の `cms.js?v=299`（main 292）と、`LP/cms.js` の中のプレビュー用 CSS の版の行（`festival-programs.css?v=3`・`detail.css?v=119`・`common.css?v=66`・`article-fx.css?v=28`）。中身の変更は無い。cms.js を触ったので Publish の経路は**実機未確認**。出す時は運営が Publish の経路を1回通して確かめる（AGENTS.md）。
+  2. 編集部が作った main の機能を変えた所: 記事のイベントカード（`[[event|…]]`）の「過ぎた」印 is-past を、ビルドの時刻で生成ページに書く形から、`LP/detail.js`（markPastEvents）がページを開いた時の日本時間の今日で付ける形に変えた（台本は生成ページから is-past を外す）。CMS のプレビュー（`LP/article-shortcodes.js` の renderEvent）は前の UTC の作りのまま（触っていない）ので、日本時間の 0〜9時は、プレビューと公開ページで「過ぎた」の判定が1日ずれる事がある。
+  3. 会場の Stories の自動判定: `scripts/lib/article-entity-links.mjs` の `VENUE_AUTO_MATCH_EXCLUDE`（about・Buddha・daphnia・Enter・Mago）を、コードに名前の一覧として持つ形でよいか（データはスプレッドシートが元という決まり）。会場の紹介文の小文字の書き方（例 bonobo）も判定に使う。今の記事で当たるのは正しい1組（BONOBO × treak-2026-info）だけだが、小文字の名前は普通の英単語にも当たり得る。
+  4. ツアーの日程を `LP/data/tour.json` に置く形でよいか（同じ決まり）。
+  5. 「2日以内に返事します」は受付を開ける時に入れる。
+- **最初のツアーが済んだら**: `LP/data/tour.json` の `first_tours_ja` と `first_tours_en` を "" にして `node scripts/build-detail-pages.mjs` で作り直す。ツアーのページ（日英）の「金曜と土曜。2027年1月後半から」「最初のツアーは…からです」と、トップの枠の「最初のツアーは…から」が一緒に消える（値で出し分けるので、日付が過ぎただけでは消えない）。
+- 手元のサーバー（8781）は止めた。push・PR はしていない。
+- 出す直前にもう一度 main を取り込み、作り直してから省略なしの preflight を通す（main は自動処理で毎日進む）。
 
 ## 2026-12-21 PROGRAMS 修正その1（未マージ / PR・実機未確認）
 
@@ -20871,3 +21606,372 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 ### 次の担当への注意・判断待ち
 - CMS で画像を記事から外しても、`LP/images/articles/` のファイルは残る。公開をやめるときは Drive の元画像も消す（残っていると `sync-drive-images.yml` が2時間おきに復元する）。
 - 英語本文（BODY_EN）は日本語本文と別に画像を持つ。外すときは両方を確認する。
+
+## 2026-12-23 main の取り込みと、黒基調への戻し（枝 redesign/readable-20261218）
+
+### 実施
+- origin/main（9eff6a88）を取り込んだ。フェスの PROGRAMS（日程 × 空間）、記事本文の画像の端が切れない直しを含む。`LP/data.js`・`LP/data-hub.js` は main と同じ。
+- 編集部の決定（2026-12-23）で、明るい地をやめて全ページを黒基調に戻した。地 #080808・文字 #f0ede8。改修前の線の背景（`.tj-bg` の粒・80px の格子・走査線）を戻し、無かった 404・submit・writers・favorites・map・ツアーにも足した。本文の段に無地は敷いていない。
+- 字の大きさ、行間、1行の幅、見出し、題の下の1行、トップの並び（演出なし）は改修のまま。メニューや見出しの言葉も変えていない。
+- 404・submit・writers にあったページ専用の格子は、共通の線の背景と二重になるので外した。
+
+### コミット
+- 66f851e0（main の取り込み）／ 6bfa20a1（黒基調に戻す）／ db8f184d（記事プレビューの版番号の行）／ このエントリのコミット。push はしていない。
+
+### 検証
+- `bash scripts/preflight.sh`（省略なし）: 1回目は 成功142 / 失敗1（ARTICLE本番表示プレビュー。`cms.js` の中の article-fx.js の版が 20 のままだった）。21 に直した後の2回目: 全143件 成功（省略0）。
+- `check_contrast_theme.mjs`: 247画面・文字42,708で、比の不足0、12px未満0、明るい面0、線の背景の欠け0。線を消す・格子を消す・上に地を敷く・明るい面を置く・地を明るくする・メニューを半透明にする、の6通りにわざと壊し、どれも失敗になる事を確かめた。
+- 日英の全種類のページ × 幅1366・390（68画面）: 横はみ出し0、画像切れ0。コンソールのエラーは地図タイルの403だけ。
+- 記事3本 × 日英 × 2幅: PC 17px・行間1.95・太さ400、携帯 16px・1.9、本文の字は #f0ede8。
+- 作り直し2回で差分0。時計を 12/24・12/26・1/6 に変えた作り直しでも差分0。
+- 改修前の本番の見た目と17ページ × 2幅で並べ、黒の調子と線の背景を目で比べた。
+
+### 変更したパターン
+- `common.css` の `:root` を黒い地の値にし、黒い区画だけ色を替える塊と `tj-dark` の印をなくした。自前の不透明な地を持つのは、写真と地図の区画（`.article-hero, .festival-detail-hero, .tj-map, .festival-map, .venue-map`）だけ。
+- `check_contrast_theme.mjs` を全ページ黒い地として測る形に書き換え、ページの地・明るい面・線の背景・線を隠す大きな地の4つの確かめを足した。しきい値と対象は変えていない。
+- 改修前の本番と違う所: 上のメニューの地は不透明（写真が下を通る時に補助の文字の比が足りなくなるため）。補助の文字は #b7b3ab、線は .18 で前より少し濃い。フェスのボタンと SPECIAL の枠に赤い面は戻していない（赤は点と線だけ）。
+
+### 未確認の類似パターン
+- 認証済み CMS でのプレビュー・保存・Publish、iPhone 実機の Safari は未確認。`cms.js`・`cms.html` の main との違いは版番号の行だけ。
+- 線の背景は固定の層なので、性能の低い携帯でのスクロールの重さは実機で見ていない。
+
+### 次の担当への注意・判断待ち
+- 新しい区画に `background: var(--bg)` を敷くと線が隠れる。検査の covers-lines が落ちたら地を透明にする。
+- 判断待ち（運営・編集部）: 改修前と同じ、右上などのごく薄い赤いにじみも戻した。「赤は点と線だけ」に合わせて消すなら、`common.css` の body の radial-gradient と `.tj-bg` の赤い光の2か所。
+- 公開する時は、Publish の経路を運営が1回通して確かめる。
+
+## 2026-12-23 日本語ページの案内を英語だけに、トップのツアーの枠に写真（枝 redesign/readable-20261218）
+
+### 実施
+- 編集部の決定（2026-12-23）で、日本語ページのメニュー・見出し・札・絞り込み・件数・ボタンを英語だけにした。改修前の本番に同じ物があればその言葉、改修で足した物は英語ページと同じ言葉。文章（題・本文・説明・ツアーの文・FAQ・注意書き）、`<title>`、検索用の説明文、構造化データは日本語のまま。
+- 上のメニューを日本語と英字の2段から英語の1段に戻した。日本語ページは改修前の本番と同じ等幅の大文字、英語ページは今の形のまま。
+- トップの h1 を英語ページと同じ文に、これからのフェスの見出しを日英とも `Upcoming Festival & Rave` にした。
+- トップのツアーの枠（日英）に背景の写真を入れた。`LP/data/tour.json` の `block_image`（1600x750）と `block_image_mobile`（800x1000）で出し分け、空なら背景なし。`/tour.html` には入れていない。
+- 前の言葉 → 今の言葉
+
+| 場所 | 前の言葉 | 今の言葉 |
+| --- | --- | --- |
+| 上のメニュー・フッター | ニュース / フェス・レイヴ / アーティスト / 会場 / ツアー / 私たちについて / 検索 | NEWS / FESTIVALS / ARTISTS / VENUES / TOUR / ABOUT / SEARCH |
+| 携帯のメニュー | トップ / 掲載申請 / ライター募集 / お気に入り | Top / Apply / Writer / Favorites |
+| 携帯のメニュー | 日本のアンダーグラウンドを、キュレーションする。 | Japan's Underground, Curated. |
+| トップの一番上 | 日本のテクノ・ハウスのフェス、クラブ、アーティストを伝えるメディア | Covering techno and house festivals, clubs and artists in Japan |
+| トップ | 新着記事 / すべて見る | Latest / See all |
+| トップ | これからのフェス・レイヴ / フェス・レイヴをすべて見る | Upcoming Festival & Rave / All festivals and raves |
+| トップ | 読み物 / 記事をすべて見る | Stories / All stories |
+| トップ | 日本で遊ぶ / ツアーを見る / 街から探す | Visiting Japan / See the tour / Explore by city |
+| 記事の種類 | ニュース / フェス・レイヴ / インタビュー / レポート / ガイド | News / Festivals & Raves（札は Festival & Rave） / Interviews / Reports / Guides |
+| 絞り込み | 地域 / すべて / 東京 / 大阪・関西 / その他の日本 / アジア | Region / All / Tokyo / Osaka & Kansai / Elsewhere in Japan / Asia |
+| 絞り込み | 時期、クラブ / バー / ライブハウス、14件 | When、Club / Bar / Live House、14 results |
+| 記事 | 3分で読めます / この記事に登場する / 関連記事 / 関連フェスティバル / 開催予定・過去 | 3 min read / In this story / Related Stories / Related festivals / Upcoming・Archive |
+| フェス | 概要 / プログラム / 出演 / 開催の記録 / アクセス / ほかのフェス | Overview / Programs / Lineup / Editions / Access / More festivals |
+| フェス | 日程 × 空間 / 過去の出演者 / 全48組を表示 / 開催ヒストリー | Days × spaces / Past lineups / SHOW ALL 48 ARTISTS / PAST EDITIONS |
+| 会場 | 基本スペック / エリア・住所・アクセス・タイプ・ジャンル・特徴 / 要ID | Basic information / Area・Address・Access・Type・Genre・Features / ID REQUIRED |
+| 会場 | この会場の予定 / これまでの開催 / 近くの会場 / レジデント | Upcoming at 名前 / Past events at 名前 / Nearby · Tokyo / RESIDENTS |
+| アーティスト | 出演の記録 / 関連アーティスト | Appearances / Related |
+| About | TECHNO JAPAN について / 運営 / 編集長 / 開始 / 拠点 / 公式 Instagram / 続きを読む | About TECHNO JAPAN / Team / Editor-in-Chief / Started / Based in / Official Instagram / Read more |
+| ツアー | 参加費 / 含む物 / 開催 / 集合 / 人数 / 年齢 / 言葉 | Price / Includes / Nights / Meet / Group / Age / Language |
+| ツアー | 受付は準備中です / 日程を見る / 予約をリクエストする / 次の日程を知らせてもらう | Requests open soon / See dates / Request a spot / Get the next dates |
+| ツアー | 日程 / 一晩の流れ / 参加費に含む物 / 案内役 / 参加の条件 / 申し込みの流れ / キャンセル / よくある質問 | Dates / How the night goes / What US$80 covers / Your guides / Before you book / How to book / Cancellations / FAQ |
+| 掲載の申請 | 応募フォームへ / 掲載について / 掲載の目安 / 掲載までの流れ / 申請する | Application form / About listings / What we list / How it works / Apply |
+| ライター | ライター募集 / 書くと / 書いている人 / 応募する | Write for TECHNO JAPAN / What you get / Our writers / Apply to write |
+| 検索の窓 | 京都（語の見本） | Kyoto（押すと前と同じ「京都」で探す。15件） |
+
+### コミット
+- 11278bf8（本体・検査・生成物）／ f8c42952（版番号と検査の直し）／ このエントリのコミット。push はしていない。
+
+### 検証
+- `bash scripts/preflight.sh`（省略なし）: 1回目は 成功139 / 失敗5（地図などの版番号の上げ忘れ1、案内の言葉を前のまま見ていた検査4。4つのうち共有の窓は、読み上げ用の名前まで英語にしていた本体の側も直した）。直した後の2回目: 全144件 成功（省略0）。文字と地の色の比の検査も、10px の英字の例外を外した形で通った。
+- `check_ja_nav_english.mjs`（新しい検査）: 日本語ページ64枚 × 幅1366・390、開くと出る物9つ、ツアーの受付中の形2つ、生成した HTML 383枚で、案内に日本語0。案内19か所に日本語を差し込むと、どれも失敗になる事も毎回確かめる。
+- 文章の前後比較（日本語ページ388枚。前の版と e3515c97 の両方）: `<title>`・説明文・OG の違い0。消えた日本語は案内の言葉だけで、文は0（e3515c97 との違いは main の取り込みで入ったフェスの表とデータだけ）。構造化データの違いは前の版と0。
+- 英語ページ381枚の HTML の文は、見出し1か所のほか違いなし。ブラウザで描く検索の窓の見本だけ、`京都` が `Kyoto` になった。
+- `check_nav_fit.mjs`: 70件。幅 1024・1100・1280・1366・1440 で折れない・重ならない。日英とも 901px から収まる。
+- `check_tour_page.mjs`: 335件。枠の文字の比は、写真の一番明るい画素で測って最小 8.1。写真が無い時・読めない時も読め、枠の高さは同じ。
+- `check_hub_filters.mjs`: 札の言葉・件数・0件のボタンなし・戻る・JS なしのリンク。日英の切替で `?category=GUIDE&region=tokyo` が保たれる。
+- 14種類 × 幅1366・390: 横はみ出し0、画像切れ0、CLS 最大 0.04（携帯は0）。コンソールのエラーは地図タイルの403だけ（手元のアドレスからは鍵が通らない。前からの形）。
+- 作り直しで差分0。時計を 12/24・12/26・1/6 に変えた作り直しでも差分0。
+
+### 変更したパターン
+- 分け方の表（`LP/magazine.js` と `scripts/build-detail-pages.mjs` の `TJ_TAXONOMY`）から日本語の名前（ja）と小さい英字（sub）の欄を外した。種類の一言の説明は日英の2つを持つ。
+- `nav-ja` / `nav-en`、`sec-ja` / `sec-en`、`pagehead-ja` / `pagehead-en`、`tj-en`、`top2-en` の印と CSS を外した。
+- 検査を新しい言葉に書き換えた: about_team、tour_page、hub_filters、taxonomy_mirror、top_intro、nav_fit、news_flash、festival_programs、festival_access_map、venue_details、top_artists、top_this_week、article_share_card、cms_detail_preview、contrast_theme（10px の英字の例外を外した）、audit_spa_vs_static（見出しの探し方だけ）。しきい値と対象は減らしていない。
+- 公開の仕組みで変えたのは版番号だけ: `cms.js` の下見の行の common.css 68・detail.css 121、`cms.html` の festival-programs.js 4・cms.js 301。
+
+### 未確認の類似パターン
+- CMS の会場の下見は、`cms.js` が表の項目名を日本語（ジャンル・特徴など）で作る。公開したページは英語。公開の仕組みなので触っていない。`check_cms_detail_preview.mjs` は、前は下見と公開ページの項目名が同じ事を見ていたが、今は「下見は日本語の札のまま・公開ページは英語」を確かめて、違いを毎回知らせる形にした。下見も英語にする時は、この検査を台本との比較に戻す。
+- 認証済み CMS での下見・保存・Publish、iPhone 実機の Safari は未確認。
+- 会場の表の「住所」「最寄り」などの値、フェスのカードの会場の名前は、元のデータの表記のまま。
+
+### 次の担当への注意・判断待ち
+- 日本語ページに案内を足す時は英語で書く。日本語の文を出す新しい要素を足した時は、`check_ja_nav_english.mjs` の `ALLOW` に、文字に一番近い印で1つ足す（囲みの大きい印を足すと検査が空振りする）。
+- 日本語のまま残した物: ニュースレターの見出しと説明（改修前から日本語の文）、「次の開催は…」の1行と0件の時の文、協賛の札（隠れている枠）、申請・応募・ツアーのフォームの項目名と選択肢と注記、案内役の肩書き、カードと表の値（地名・日付・会場の名前）、FAQ の質問、記事の本文の部品、お知らせの文（コピーできた時など）、aria-label と alt、言語の切り替え。
+
+#### プルリクエストに載せる要確認（運営）
+1. トップのツアーの枠の写真は仮。出どころは会場ページ CIRCUS TOKYO の写真（`LP/images/venues/circus-tokyo.webp`）で、人の顔と店の印が分からないようにぼかして暗くした。このままでよいか、差し替えるか。差し替えは、`LP/images/tour/` に写真を2枚（パソコン用の横長と携帯用の縦長）置き、`LP/data/tour.json` の `block_image` と `block_image_mobile` を新しい名前にして作り直す。空にすると写真なしになる。
+2. 写真はトップの枠だけ。ツアーのページ（`/tour.html`）には入れていない。
+3. 日本語ページの `<title>` と検索用の説明文は日本語のまま。検索の結果には日本語で出る。
+4. 見出しは指定の綴り `Upcoming Festival & Rave`（単数）のまま。英語ページも同じにそろえた。
+5. 英語にした案内の一覧は、上の「前の言葉 → 今の言葉」の表。検索の窓の見本の `Kyoto` は英語ページにも効く。
+6. 全ページを黒基調に戻した。読みやすさの数字は改修のまま: 記事の本文はパソコン 17px・行間1.95・太さ400、携帯 16px・行間1.9。文字と地の色の比は 4.5 以上（大きい字は 3 以上）、12px 未満の文字は0。
+7. メニューの字は、日本語ページが改修前の等幅の大文字、英語ページは普通の書体。そろえるかは任せる。
+8. CMS の会場の下見だけ、表の項目名と札が日本語のまま（公開したページは英語）。そろえるには `cms.js` の変更が要るので、運営の判断を待つ。
+9. 前の版から残る物: 公開の仕組み（`cms.js`・`cms.html`）の版番号の行、記事の中のイベントカードの過ぎた印、会場の自動判定、`tour.json` の置き場、画面の端のごく薄い赤いにじみを残すか。
+10. 公開の前に、Publish の経路を運営が1回通して確かめる。
+11. 日本語ページのフォーム（掲載申請・ライターの応募・ツアー）の項目名と選択肢は日本語のまま。入力する人に向けた説明として残した。札と同じく英語にするか。
+12. ツアーの案内役の肩書きは、日本語ページでは「TECHNO JAPAN 編集長」「案内役」のまま。About は `Editor-in-Chief` なので、そろえるか。変える場所は `LP/data/tour.json` の `role_ja`。
+13. ツアーの日本語ページの最初の画面は、ボタンが英語（Requests open soon）になったので、すぐ下の文の頭に「受付は準備中です。」を足した。同じページの申し込みの区画にある文と同じ言葉で、受付を開けると消える。
+
+## 2026-12-23 黒基調と英語の案内の検収1回目の直し（枝 redesign/readable-20261218）
+
+### 実施
+- 乗せた時に全面が赤くなるボタンを直した: SUBSCRIBE（`common.css`）、掲載申請とライター募集の APPLICATION FORM・APPLY（日英）。地は透明、字は #f0ede8、赤は枠の線だけ。フェスの OFFICIAL SITE と同じ形。大きさは変わらない。
+- 日本語の会場一覧のカードの街の札を、改修前の本番と同じ英語（TOKYO / OSAKA / AICHI / KYOTO / HOKKAIDO / HAKUBA）に戻した。
+- 掲載申請の区画の札4つを「01 / About listings」の形にし、エムダッシュを外した（日英）。
+- 記事の写真の上の種類の札に、暗い地（濃さ .7）を敷いた。
+- 地図のページの凡例と操作の案内の左端を、ヘッダーの余白にそろえた。前は左へ 24px はみ出し、頭の字が切れていた。
+- ツアーの日本語ページの最初の画面に「受付は準備中です。」を足した。
+- 上の「プルリクエストに載せる要確認」に 11〜13 を足した。
+
+### コミット
+- 7b094ff3（本体・検査・生成物）／ このエントリのコミット（記録と、preflight の注釈1行）。push はしていない。
+
+### 検証
+- `bash scripts/preflight.sh`（省略なし）: 全144件 成功・失敗0・省略0。「全ページのスクロール」は1回目が240秒で時間切れ、再試行で成功（96秒）。
+- 直す前に、強くした検査が落ちる事を確かめた: 色の検査は SUBSCRIBE（比 3.0）と申請・応募のボタン（比 3.17）を日英とも拾い、英語の案内の検査は会場一覧の街の札を拾った。直した後はどちらも失敗0。
+- 乗せた時の字の比（10か所を実際にマウスを乗せて測った）: SUBSCRIBE 12.3、申請・応募 17.2。
+- 会場一覧の街の札70枚に日本語0（幅1366・390）。
+- 写真の上の種類の札（記事4本 × 日英 × 2幅を画素で測った）: 一番低い画素で 9.4。直す前は rural 2027 の英語で中央値 3.5。
+- 地図の凡例の左端: 幅1366 で 28px、390 で 16px。横はみ出し0。
+- HTML の文の前後比較: 作り直した747枚のうち、文が変わったのは申請の日英とツアーの日本語の3枚だけ。
+
+### 変更したパターン
+- `check_contrast_theme.mjs`: 22ページで、リンク・ボタン・入力欄と CSS に :hover のある要素を、乗せた時・押した時・選んだ時の状態にして色の比を測る。赤い面（濃さ .15 以上・縦横 14px 超）は、ふだんの状態の全画面でも失敗にする。対象としきい値は減らしていない。1回 約4分。
+- `check_ja_nav_english.mjs`: 会場一覧の街の札を許す印から外した。記事に出てくる物の行は「Venue · 地名」の形だけ、会場の表は Area・Address・Access の値だけ日本語を許す。種類の札を「会場」「アーティスト」「クラブ」に戻すと落ちる事も毎回確かめる。
+- 同じ検査の空振りの反対も直した: 会場一覧の「注目の会場」は開くたびに変わり、名前が日本語の会場が出た時だけ落ちる作りだった。会場の名前として許した。
+- 公開の仕組みで変えたのは版番号だけ: `cms.js` の下見の行の common.css 69・detail.css 122、`cms.html` の cms.js 302。
+
+### 未確認の類似パターン
+- 乗せた時の見た目を JavaScript だけで変える所は、乗せた時の検査では見えない（CSS の :hover だけを見る）。
+- `/writers.html` の区画の札（01 — About など）と、申請のカードの日付（2027.03.02 — 2027.03.07）、`<title>` のエムダッシュは改修前からの形で、今回は触っていない。
+- 地図のページの会場の札（ピンを押すと出る窓）は、凡例と同じ `common.css` の指定に負けて、決めた左下でなく上のほうに出る作りになっている。改修前の本番も同じ。実際に押した時の見え方は確かめていない。
+- 認証済み CMS での下見・保存・Publish、iPhone 実機の Safari は未確認。
+
+### 次の担当への注意・判断待ち
+- `check_cms_detail_preview.mjs` は、下見と公開ページの項目名が同じ事をまだ見ていない（要確認の 8）。`cms.js` を英語にすると決まったら、台本との比較に戻す。
+- `LP/magazine.js` の `tjTaxPlaceName` は、使う所が無くなった。次に `magazine.js` を直す時に消してよい。
+- 携帯（幅390・高さ844）では、ツアーの「受付は準備中です。」の文はボタンのすぐ下で、最初の画面の下の端から始まる。
+
+## 2026-12-23 main（c0682247）の取り込み（枝 redesign/readable-20261218）
+
+### 実施
+- origin/main の c0682247 を取り込んだ（前に取り込んだ 9eff6a88 から12コミット）。入った物: 世界フェス検索の API・D1 の同期・試作ページ（未リンク・noindex）、開催カレンダーの月の絞り込みの「〜」、記事1本（satelles-records-2026-interview）、アーティスト3組（satoshi-tomiie・takaaki-itoh・tomoki-tamura）、フェス1件（eden）、自動の作り直し。
+- ぶつかった91ファイルの決め方:
+  - 生成ページ: 台本で作り直した。sitemap・rss・日付の記録（`LP/data/sitemap-dates.json`）は、main の記録を元に台本で作り直した。
+  - 版番号だけがぶつかった手書きの4枚（index・news・venues・cms）: main と枝の大きい方。
+  - `image-dimensions.js`: main の新しい画像と、枝のツアーの写真2枚の両方を入れ、どちらとも中身が違うので 158 → 159。
+  - この記録: main 側の3つの記録の後ろに、枝の記録を続けた。main の行は1行も消していない。
+- main の新しい物と枝の作りが食い違った所:
+  1. `LP/festival-finder.html` の共通の CSS・JS の版（common.css 62→69、common.js 24→25、favorites.js 5→7、search.js 11→15）。版が古いままだと検査が落ち、一度来た人に古い CSS が残るため。main から変えたのはこの4行だけ。
+  2. 同じページのメニューにはツアーが無い。「全ページのメニューにツアーを出す」検査（`check_shared_chrome.py`）で、理由つきで許した。
+  3. main で英語の本文2段落の文が直されていた。英語ページの日本語の基準（`en-visible-japanese-baseline.json`）のその2件を、今の文に置き換えた。中の日本語は「食品まつり」「御月民」のままで、件数は増えていない。
+
+### コミット
+- 52c08d61（取り込み。親は a830e44a と c0682247）／ 70bb4235（メニューの検査）／ 2135dcba（英語ページの日本語の基準）／ 3ebc94ef とその次のコミット（この記録）。push はしていない。
+
+### 検証
+- `bash scripts/preflight.sh`（省略なし、全147件）:
+  - 1回目（70bb4235）: 成功146・失敗1（EN画面の可視日本語。上の3で直した）。
+  - 2回目（2135dcba）: 成功146・失敗1（記事シェア画像。最初のページで、共有の窓の絵ができる前に読みに行った）。同じ中身の1回目では成功し、単独で6回続けて走らせて6回とも成功。`share-card.js`・`share-sheet.js`・`detail.js`・この検査は、今回どれも変えていない。
+  - 3回目（3ebc94ef。2回目との違いはこの記録だけ）: 全147件 成功・失敗0・省略0。
+- main との差: `data.js`・`data-hub.js`・`.github/workflows`・`cloudflare`・`wrangler.jsonc`・`migrations`・`scripts/db`・`fetch-data.mjs` は 0。`LP/data` は tour.json と sitemap-dates.json だけ。main にあって枝に無いファイル 0。
+- sitemap は main の750件を全部含み 752件（増えた2件はツアーの日英）。日付が main より古くなったページ 0。rss・articles.xml・llms.txt・robots.txt は main と同じ。
+- 作り直し2回で差分0。時計を 12/24・12/26・1/6 に変えた作り直しでも差分0。
+- 「〜」: 枝の台本が使う `renderArticleShortcodes` で `2026-12〜2027-02` と `2026-12..2027-02` の結果が同じ。月で絞った開催カレンダーを使う記事は今は0本なので、ページでは見ていない。
+- 新しい5ページ × 日英と、トップ・一覧・記事を、手元の Chrome（幅 1366x768 と 390x844）で開いた: 地 #080808、線の背景あり、横はみ出し0、画像切れ0。コンソールのエラーは地図タイルの403だけ。記事3本の本文は 17px・行間1.95（携帯 16px・1.9）。
+- 色の比の検査: 273画面・文字43,077で、比の不足0、12px未満0。
+- 世界フェス検索の試作ページ（日英、同じ2幅、架空の応答を返す手元のサーバー）を改修前の本番と並べた: 絞り込み・件数・カード・リンクは同じに出る。`check_festival_finder.mjs` も成功。違いは下の要確認の1。
+
+### 変更したパターン
+- `check_shared_chrome.py`: ツアーがメニューに無くてよいページを、理由つきの一覧（`TOUR_MENU_ALLOW`。今は試作ページ1枚）にした。許すのは noindex の間だけで、noindex を外した時、ツアーが入った時、ページが無くなった時は落ちる。ほかの確かめは試作ページにも効く。noindex を外すと落ちる事、別のページからツアーを消すと落ちる事を確かめた。
+- `check_ja_nav_english.mjs`: 頭の説明に、試作ページを見ていない事と理由を書いた（HTML が英語で、`?lang=ja` の時だけブラウザで日本語に変わるため、もともと対象に入らない）。確かめの中身は変えていない。
+
+### 未確認の類似パターン
+- 認証済み CMS での下見・保存・Publish、iPhone 実機の Safari は未確認。
+- 世界フェス検索の本物の API（D1）とのつながりは、手元からは確かめていない。
+- `check_article_share_card.mjs` は決まった秒数だけ待つ作りなので、機械が重い時に落ちる事がある。待ち方は変えていない。
+
+### 次の担当への注意・判断待ち
+- 要確認（運営）:
+  1. 世界フェス検索の試作ページの案内の言葉は main のまま（`?lang=ja` の時は携帯のメニューの注記・絞り込み・ボタンが日本語。ツアーの項目も無い）。共通の CSS が変わった分だけ、上のメニューの字が等幅の小さい字から普通の書体に、小さい字が 12px 以上になり、ページの高さが 2〜13px 伸びた。線の背景は main にも無い。公開する時に、メニューと言葉をほかのページにそろえるか。
+  2. 公開の仕組みで main と違うのは版番号だけ: `cms.html` の festival-programs.js 4・cms.js 302、`cms.js` の下見の行の common.css 69・detail.css 122・article-fx.css 29・festival-programs.css 5。
+- 版の今の値: common.css 69、common.js 25、detail.css 122、article-fx.css 29、article-fx.js 21、festival-programs.css 5、festival-programs.js 4、tour.css 5、magazine.js 13、favorites.js 7、search.js 15、top-phase2.js 24、image-dimensions.js 159、image-derivatives.js 118、article-shortcodes.js 14、cms.js 302。`common.css`・`common.js`・`favorites.js`・`search.js` を上げる時は、台本が作らない `festival-finder.html` の版も手で上げる。
+- 出す直前に、もう一度 main が進んでいないかを見る。
+
+## 2026-12-23 行き先の無いリンク13か所と、残りの直し（枝 redesign/readable-20261218）
+
+### 実施
+- 別の点検で見つかった、ページの中の位置へ飛ぶリンクのうち行き先が無い13本を直した。改修前の本番に前からある物で、今回の改修で壊した物ではない。
+  - 「本文へ移動」9ページ（404、artists・favorites・festivals・venues の日英）: 行き先に `id="main-content"` と `tabindex="-1"` を付けた。404 は `<main>`、ほかの8枚は一番上の `<h1>`（`<main>` に別の id があるページが多く、リンクの書き方を全ページで同じ `#main-content` に保つため）。
+  - 掲載申請から About の Statement へのリンク4本（日英 × 2本）: About の Statement の区画に `id="statement"` を付けた。英語の掲載申請の2本は、英語の About（`/en/about.html#statement`）へ行く。
+  - 台本: 英語ページへのリンクの書き換えが、`#` から後ろの付いたリンクを素通りさせていたのを直した。この直しでリンクが変わった生成ページは `LP/en/submit.html` の1枚（2本）だけ。
+  - 行き先の上の間（`scroll-margin-top`）は `common.css` の1か所にまとめた。
+- アーティスト一覧（日英）: 幅 382px 以下だけ、見出しの横の補足を次の行に回した。前は幅 360px で右へ 7px はみ出していた。
+- 地図（`/map.html`。日英で同じ1枚）: ピンを押すと出る会場の窓を、画面の下（パソコンは左下、携帯は下の端）に出した。前は共通の CSS に負けて上のメニューと絞り込みに重なり、パソコンでは ×、携帯では WEBSITE が押せなかった。種類の字は 8px → 12px、WEBSITE は薄くするのをやめた（比 3.0 → 5 以上）。× の押せる範囲を約 44px にした（見た目の位置は同じ）。携帯では、押したピンが窓の下に隠れる時だけ地図を動かす。凡例は今の場所のまま。
+- ツアーの日本語ページの携帯（幅 760px 以下）: 上の余白と、ボタンの下の間を詰めて、「受付は準備中です。」を最初の画面に入れた。文は変えていない。英語ページとパソコンは同じ見た目。
+- ライター募集（日英）の区画の札4つを「01 / About」の形にした。
+
+### コミット
+- 92cff4d0（本体・検査・生成物）／ このエントリのコミット。push はしていない。
+
+### 検証
+- 新しい検査 `check_anchor_targets.mjs`: 直す前の版で行き先の無いリンク13本（と、英語のページから日本語へ飛ぶ物2本）で失敗、直した後は0本。LP の HTML 781枚を見る。
+- 「本文へ移動」9ページ（幅1366、キーボードの Tab → Enter）: どれも `#main-content` にフォーカスが移り、見出しの上端 88px（メニューの下端は 64px）。404 は `<main>` の上端がメニューの下端と同じ 64px。次の Tab は本文の中へ進む。幅390 では前と同じくリンクは隠れたままで、行き先はある。
+- STATEMENT の4本（幅1366・390）: 同じ言葉の About に着き、札「02 / Statement」の上端は 139px・91px（メニューの下端は 64px）。
+- 地図: 幅1366・390 で会場5つ（東京2・大阪3）のピンを実際に押し、WEBSITE で会場のアドレスが新しいタブに開き、× で閉じる事を確かめた（外のサイトへは手元で止めて、アドレスだけ見た）。さらに検査で71件のピン全部 × 2幅: 重なり0、窓の字は 12px 以上、比は一番低い所で 4.73。直す前の版では、この検査が落ちる。
+- ツアー: 「受付は準備中です。」の字の下端は、幅390x844 で 824px、375x812 で 802px。直す前の CSS では検査が落ちる事を確かめた。
+- 触ったページの前後の写し（17ページ × 幅1366・390）: 画素で比べて、違いはライター募集の札の区切り、地図の操作の案内、ツアーの日本語の携帯だけ。ほかは同じ。360px のアーティスト一覧は折り返しだけ。
+- 生成物の前後: 版番号だけの違いが744件。ほかは上に書いたページだけ。
+- 作り直し2回で差分0。時計を 12/24・12/26・1/6 に変えた作り直しでも差分0。
+- `bash scripts/preflight.sh`（省略なし、92cff4d0）: 全148件 成功・失敗0・省略0。走った後の `git status` も空。文字と地の色の比・日本語ページの案内・EN画面の可視日本語・本文の画像の検査も含む。
+
+### 変更したパターン
+- `href="#x"` と `href="ページ#x"` の行き先の id は、`check_anchor_targets.mjs` が毎回見る（preflight に入れた）。id でなく JavaScript が受ける2つ（`/news.html#tag/events`、アプリの `#/`）は、受ける側の書き方も確かめる形で1つずつ書いた。
+- `check_map_nationwide.mjs`: ピンを全部押して、会場の窓の × とリンク・重なり・字の大きさ・比を見る確かめを足した。前からの確かめは変えていない。
+- `check_tour_page.mjs`: 日本語ページの携帯の最初の画面（390x844・375x812）に「受付は準備中です。」が入る事を足した。
+- 版番号: common.css 70、artists-phase3.css 18、tour.css 6、cms.js 303。`cms.js` は下見の行の common.css の版、`cms.html` は cms.js の版だけを変えた。
+
+### 未確認の類似パターン
+- `/submit.html#form` と `/about.html#team` は、区画の余白でメニューの下に収まる前からの作り。`#main-content` の `tabindex` が無い前からのページ（トップ・ニュース・About・申請・ライター・詳細ページ）は、押すと次の Tab が本文へ進むが、フォーカスの印は付かない。今回は触っていない。
+- 幅 360x800 のツアーの日本語ページは、ボタンが2段になるので「受付は準備中です。」が最初の画面に入らない（前から）。ボタンの Requests open soon も画面の下にかかる。
+- 地図の窓の種類は、ライブハウスの会場でも NIGHTCLUB と出る（改修前からの作り）。
+- 認証済み CMS での下見・保存・Publish、iPhone 実機の Safari は未確認。
+
+### 次の担当への注意・判断待ち
+- `<body>` のすぐ下の `<div>` は、共通の CSS（`body > div:not(…)`）で position と z-index が決まる。固定したい時は id で指定する（class だと負ける）。
+- favorites の見出しは、台本（`fixJaHub`）が作り直す。手書きのページだけ直しても戻る。
+- 判断待ちは、下の最新の一覧にまとめた。
+
+#### プルリクエストに載せる要確認（運営）: 最新の一覧（前の一覧はこれに置き換わる）
+
+**A. 決めてほしい事**
+1. **トップのツアーの枠の写真は仮。** 元の写真は CIRCUS TOKYO の会場ページの写真（`LP/images/venues/circus-tokyo.webp`）。ぼかして暗くした。このままでよいか、差し替えるか。差し替えは `LP/images/tour/` に2枚（パソコン用の横長、携帯用の縦長）を置き、`LP/data/tour.json` の `block_image` と `block_image_mobile` を新しい名前にして作り直す。2つとも空にすると写真なしになる。`/tour.html` の中には写真を入れていない。
+2. **CMS の会場の下見の項目名。** 下見は日本語、公開したページは英語。そろえるには `cms.js` の変更が要る。
+3. **日本語のまま残した案内。** フォーム（掲載申請・ライターの応募・ツアー）の項目名と選択肢、ツアーの案内役の肩書き（`LP/data/tour.json` の `role_ja`）。英語にするか。
+4. **ページに載る名前。** About の編集長と、ツアーの案内役の名前（英語の表記を含む）は、本番に出す前に本人の確認が要る。案内役の紹介文と写真は空のまま。
+5. **ツアーの文のうち仮の所。** 集合時刻と返金の期限を返事のメールに書く事、WhatsApp を使わない人にはメールで案内する事、身分証が無くて入れなかった時は返金しない事。「2日以内に返事します」は、受付を開ける時に入れる。
+6. **データの置き場。** ツアーの日程（`LP/data/tour.json`）と、会場の自動判定から外す名前の一覧（`scripts/lib/article-entity-links.mjs` の `VENUE_AUTO_MATCH_EXCLUDE`）を、スプレッドシートでなくリポジトリに持つ形でよいか。
+
+**B. 見た目と言葉で変わった事（知らせ）**
+7. **色。** 全ページを黒基調（地 #080808、文字 #f0ede8）と細い線の背景に戻した。改修前の本番と違えた所は3つ。(a) 上のメニューの地を不透明にした。写真が下を通ると、メニューの字が読みにくくなるため。(b) 補助の文字（#b7b3ab）と線を少し濃くした。小さい字の比を 4.5 以上にするため。(c) 赤い面をやめ、赤は点と線だけにした（フェスのボタン、SPECIAL の枠、乗せた時のボタン）。画面の端のごく薄い赤いにじみは、改修前と同じく残した。
+8. **言葉。** 日本語ページのメニュー・見出し・札・絞り込み・件数・ボタンを英語にした。前の言葉と今の言葉の一覧は、この記録の「日本語ページの案内を英語だけに、トップのツアーの枠に写真」の表。日本語のまま残した物: 題と本文、説明の文、ツアーの決まりの文、FAQ、注意書き、ニュースレターの見出しと説明、フォームの項目名、カードと表の値（地名・日付・会場の名前）、読み上げ用の名前。
+9. **日本語ページの `<title>` と検索用の説明文は日本語のまま。** 検索の結果には日本語で出る。
+10. **トップの見出し `Upcoming Festival & Rave`** は、指示の綴りのまま（単数）。英語ページも同じ。
+11. **日本語ページのメニューは等幅の大文字、英語ページは普通の書体。** 改修前の本番の日本語ページに合わせた。そろえる時は言ってほしい。
+12. **トップから外した欄。** Festival Index の表、アーティストと会場の欄、5秒のロゴの動き、横に流れる写真。件数の1行から各一覧へ行ける。
+
+**C. ついでに直した物（要らなければ外せる）**
+13. **改修前の本番に前からあるリンク切れ13か所。** 別の点検で見つかった。触ったファイル: `LP/404.html`・`LP/artists.html`・`LP/favorites.html`・`LP/festivals.html`・`LP/venues.html`・`LP/about.html`・`LP/common.css`・`LP/artists-phase3.css`・`scripts/build-detail-pages.mjs`・`scripts/preflight.sh`、新しい検査 `scripts/check_anchor_targets.mjs`。作り直しで変わる物: `LP/en/` の artists・favorites・festivals・venues・about・submit と、全ページの common.css の版番号。
+14. **地図の会場の窓。** 上のメニューに隠れて × や WEBSITE が押せなかったのを、画面の下に出す形にした（`LP/map.html`）。
+15. **ツアーの日本語ページの携帯の最初の画面。** 余白を詰めて「受付は準備中です。」が見えるようにした（`LP/tour.css`）。
+16. **ライター募集の札4つ**を「01 / About」の形にした（`LP/writers.html` と英語ページ）。
+
+**D. 触っていない事**
+17. **エムダッシュが残っている所（改修前からの形）。**
+    - `/en/writers.html` の説明文5か所: 「Your piece reaches … — people who love dance music — directly」「Editing, photo layout … — you focus on writing」「Reports from festivals and parties — sound, …」「Guides by city, season and genre — for first-timers …」「Thanks — we've received your application.」（応募の後のお知らせ）
+    - 掲載申請（日英）のカードの日付「2027.03.02 — 2027.03.07」
+    - `<title>` の末尾「 — TECHNO JAPAN」（全ページ）
+18. **世界フェス検索の試作ページ（`/festival-finder.html`）は main のまま。** 共通の CSS・JS の版番号だけをそろえた。案内の言葉（`?lang=ja` の時の日本語）とメニュー（ツアーが無い）も main のまま。
+
+**E. 公開の前にしてほしい事**
+19. **公開の仕組みに触れた所。** `LP/cms.html` は読み込む2つの版番号（festival-programs.js 4・cms.js 303）、`LP/cms.js` は下見の行の CSS の版番号（common.css 70・detail.css 122・article-fx.css 29・festival-programs.css 5）だけ。中身は main と同じ。`.github/workflows` と `scripts/fetch-data.mjs` は main と差が無い。**Publish を1回通して確かめてほしい。**
+20. **記事のイベントカードの「過ぎた」印。** ビルドの時でなく、ページを開いた時の日本時間で付ける形に変えた。CMS の下見は前の作り（UTC）のままで、日本時間の 0〜9時は判定が1日ずれる事がある。
+21. **確かめていない事。** ログインした CMS での下見・保存・Publish、iPhone 実機の Safari、性能の低い携帯でのスクロールの重さ。
+
+## 2026-12-24 会場ページの Stories の取りこぼしと、要確認の一覧の補足（枝 redesign/readable-20261218）
+
+### 実施
+- 記事の本文で `[[venue:id|…]]` と名指しした会場を、`venueIds` と同じ明示の指定として数え、その会場のページの Stories に出すようにした。前は、本文の書き方が会場の名前と大文字小文字だけ違うと出なかった（名前は MITSUKI、本文は Mitsuki）。
+- 名前での自動判定の決まり（大文字小文字の区別、外した5つの名前）は変えていない。
+- 印の読み方は `scripts/lib/article-entity-links.mjs` の `ENTITY_MARK_RE` 1か所にまとめ、本文の印をリンクに変える所（`makeEntityResolver`）も同じ物を使う。
+- 作り直しで変わった生成ページは4枚: `LP/venues/mitsuki.html`・`LP/en/venues/mitsuki.html`（Stories の区画が増えた）、`LP/venues/precious-hall.html`・`LP/en/venues/precious-hall.html`（1本入れ替わった）。CSS・JS は変えていないので、版番号は上げていない。
+- 「プルリクエストに載せる要確認」の最新の一覧への補足を、下に足した。
+
+### コミット
+- c6c580c9（本体・検査・生成物）／ このエントリのコミット。push はしていない。
+- 始める前に origin/main を見た。c0682247 のままで、取り込みはしていない。
+
+### 検証
+- `check_article_entity_links.mjs`: 直す前の判定でも、直す前の生成ページ（mitsuki と precious-hall の日英4枚）でも落ち、直した後は通る。本文に会場の印がある記事は6会場 × 日英の12組で、全部 Stories に出ている。
+- 変わった4枚は、Stories の区画を除くと直す前と同じ（機械で比べた）。
+- 手元の Chrome（幅 1366x768 と 390x844）で、6会場（circus-osaka・vent・club-metro・mitsuki・womb・precious-hall）× 日英を開いた: 印のある記事が出る、画像切れ0、横はみ出し0、区画の字は 12px 以上。mitsuki は改修前の本番と同じ並び・同じ見出しで、カードを押すと記事が開く（日英 × 2幅）。
+- 会場・アーティスト・フェスの676ページで、記事へのリンクを main と比べた: main 364、枝 328。main にあって枝に無い物は42（日英を合わせた数）で、全部が会場のページの Stories。アーティストとフェスのページは同じ。一覧は下の補足。
+- 作り直しで差分0（コミットの後に、preflight の中と、時計を今・1日後・3日後・14日後にした4回。どれも最後まで走った事を終了の番号で確かめた）。
+- `bash scripts/preflight.sh`（省略なし、c6c580c9）: 全148件 成功・失敗0・省略0。色の比・日本語ページの案内・リンクの行き先・地図・ツアーの検査も含む。走った後の `git status` は空。この記録のコミットの後は走らせていない（違いはこの記録だけ）。
+
+### 変更したパターン
+- 会場ページの Stories に出る順番: 明示の指定（`venueIds` か本文の印）→ 名前の一致。上限3本は前のまま。
+- `check_article_entity_links.mjs`: 「本文に会場の印がある記事は、その会場のページの Stories に出る」を足した。明示の記事が3本を超える会場だけは全部は入らないので、出ている3本が全部明示の記事である事を見る。自動判定から外した会場に出てよい記事は、`venueIds` だけから、`venueIds` か本文の印に変えた。
+
+### 未確認の類似パターン
+- 記事のページの構造化データ（mentions）と関連記事は、今までどおり `venueIds` だけを見る。本文の印は数えていない。
+- アーティストのページは、本文の `[[artist:id]]` の印を明示の指定とは数えない（main と同じ）。main と比べて欠けた記事は、確認済み・0件。
+- 認証済み CMS での下見・保存・Publish、iPhone 実機の Safari は未確認。
+
+### 次の担当への注意・判断待ち
+- 名前が普通の英語の言葉の会場（THE ROOM・UNIT など）に記事を出したい時は、本文に `[[venue:the-room|…]]` のように書くか、`venueIds` に入れる。
+- 判断待ちは、下の補足にまとめた。
+
+#### プルリクエストに載せる要確認（運営）: 最新の一覧への補足（2026-12-23 の一覧に足して読む）
+
+- **18 の補足（世界フェス検索の試作ページ）。** ページの中身は変えていないが、共通の CSS・JS が変わった分だけ見た目が少し変わった。上のメニューの字が 10px から 13〜14px、ページの高さが 2〜13px、`?lang=ja` の時の携帯のメニューの検索欄の文が英語。崩れは無い。
+- **19 の補足（公開の前の検査が使う下限の表）。** `.github/regression-thresholds.yml` を、トップの新しい並びに合わせて変えてある。トップの見出しの区画の下限が 6 → 3、見る入れ物が前の並び（横に流れる写真・Festival Index・アーティストと会場の欄など）から今の並び（主役1本＋新着4本・フェス・読み物）に替わった。前の段での変更で、落ちた検査を通すために弱めた物ではない。`.github/workflows` は main と差が無い。
+- **「本文へ移動」のリンクについての書き直し。** 記事・フェス・アーティスト・会場の個別ページとツアーのページには、「本文へ移動」のリンクそのものが無い。個別ページにリンクが無いのは改修前の本番も同じ。枝で行き先の `id="main-content"` だけを付けた。1つ前の記録の「未確認の類似パターン」で、詳細ページを「押すと次の Tab が本文へ進む」ページに入れたのは、現物と違っていた。
+- **22. 会場ページの Stories の直し。** 本文で会場を名指しした記事が、その会場のページに出るようにした（MITSUKI）。Precious Hall は、名指しした記事（satelles-records-2026-interview）が先頭に入り、上限3本のため sawagi-festival-2026-info が外れた。3本のままでよいか。
+- **23. 改修前の本番には出ていて、今は出ない記事。** 下のとおり。本番は、会場の名前が文字の一部に含まれるだけで記事を出していた。今は、名前が大文字小文字まで同じ単語として出てくる時と、名指しがある時だけ出す。出したい物があれば、記事の `venueIds` か本文の印で指定できる。日英とも同じ。
+
+| 会場 | 出なくなった記事 | 本番で当たっていた言葉 | 外れた決まり |
+|---|---|---|---|
+| about | transcendence-2025-report、asia-festival-2026-second、synapse-2026-info | 英語の about | 自動判定から外した名前 |
+| Enter | bondisco-2026-info、snow-mashine-2027-info、forest-sound-camp-info | centered、entering、center | 自動判定から外した名前 |
+| Mago | japan-festival-2026-october | TSUMAGOI | 自動判定から外した名前 |
+| SPREAD | forest-sound-camp-info、japan-festival-2026-september、shifumiz-2026-info | spreading、spread、spreads | 大文字小文字の区別・単語としての一致 |
+| THE ROOM | kyotophonie-2027-info、satelles-records-2026-interview | 英語の the room（本文に会場の印は無い） | 大文字小文字の区別 |
+| UNIT | asia-festival-2026-second、rebirth-2026-info、japan-festival-2026-september | community、United、unity | 大文字小文字の区別・単語としての一致 |
+| VENT | transcendence-2025-report、snow-mashine-2027-info、asia-festival-2026-second | event、Events | 大文字小文字の区別・単語としての一致 |
+| WWW | asia-festival-2026-second、japan-festival-2026-october | アドレスの www. | 大文字小文字の区別 |
+| Precious Hall | sawagi-festival-2026-info | （今も名前は当たる） | 名指しの記事が先に入り、上限3本から外れた |
+
+かわりに、VENT には querico-yoyaku-2026-info、WWW には topia-2026-info、Precious Hall には satelles-records-2026-interview が新しく出ている。
+
+## 2026-12-25 main（515dd941・811d2505）の取り込みと、権利者の指摘で消された写真の削除（枝 redesign/readable-20261218）
+
+### 実施
+- origin/main を2回取り込んだ。1回目は 515dd941（c0682247 から17コミット）、2回目は検査の間に進んだ 811d2505（自動の作り直し1件）。
+- main の f7ebaec5 が権利者の指摘で消した Fly To The Moon の記事の写真を、枝からも消した。原本2点と縮小版7点の9ファイルと、日英の記事ページ・`data.js`・`article-image-map.json`・`image-derivatives.js`・`image-dimensions.js`・`image-dimensions.json` の参照。
+- ほかに入った物: 会場の文の直し、記事の書式仕様、フェス一覧の API の読み取り削減、D1 の同期の時刻、見張り番の修正、人気記事、ニュースレター用の画像4枚。
+- ぶつかった所の決め方: データと日付の記録は main 側。生成ページと sitemap は台本で作り直し。手書きの一覧は版番号だけがぶつかり、大きい方。この記録は、main 側の3つの記録の後ろに枝の記録を続けた（main の行は1行も消していない）。
+- `image-dimensions.js` は、main の 160 と枝の中身が違う（枝にはツアーの写真2枚がある）ので 161 に上げた。`image-derivatives.js` は main と同じ中身で 119。
+
+### コミット
+- 7620ea27（515dd941 の取り込み）／ 27a2acab（811d2505 の取り込み）／ このエントリのコミット。push はしていない。
+
+### 検証
+- 消した写真: 枝のファイル 9 → 0、この記録を除いた参照 7ファイル → 0。
+- main との差: `data.js`・`data-hub.js`・`.github/workflows`・`cloudflare`・`wrangler.jsonc`・`migrations`・`scripts/db`・`fetch-data.mjs`・`image-derivatives.js`・rss は 0。`LP/data` は tour.json と sitemap-dates.json だけ。main にあって枝に無いファイル 0。sitemap は main の750件を全部含み752件で、main より古い日付は 0。
+- 会場・アーティスト・フェスの676ページの記事リンクは、取り込みの前と同じ（328。main にだけある42も、前の補足の表のまま）。
+- 作り直し2回で差分0。時計を今・1日後・3日後・14日後にした作り直しでも差分0。
+- Fly To The Moon の記事（日英 × 幅 1366 と 390）を手元の Chrome で最後までスクロールした: 消した写真 0、画像切れ 0、隠れたままの段落 0、横はみ出し 0。
+- `bash scripts/preflight.sh`（省略なし、7620ea27）: 全148件 成功・失敗0・省略0。27a2acab での違いは、一覧10枚の `image-dimensions.js` の版番号だけ。
+  - 2回目（9b66c7f4。2つの取り込みとこの記録を入れた版）: 全148件 成功・失敗0・省略0。この後に変えたのは、この結果の行だけ。
+
+### 変更したパターン
+- なし（台本と検査は変えていない）。
+
+### 未確認の類似パターン
+- 認証済み CMS での下見・保存・Publish、iPhone 実機の Safari は未確認。
+- ほかの記事の写真の利用許諾は確かめていない。
+
+### 次の担当への注意・判断待ち
+- GitHub に今ある作業用の枝（611af5e6）には、消した写真の9ファイルがまだある。この版を出すと、枝の最新からは消える。
+- 前のコミットの履歴には、main でも枝でも写真が残る。履歴からも消すかは編集部の判断（強制上書きが要るので、この枝ではしない）。
+- 版の今の値で前の記録と違うのは、image-dimensions.js 161 と image-derivatives.js 119。
+- main は自動処理でも進む。出す直前に、もう一度 main を見る。

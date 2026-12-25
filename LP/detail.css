@@ -8,7 +8,7 @@
 .article-detail-inner { max-width: 1360px; margin: 0 auto; padding: 0 40px; }
 .article-back {
   display: inline-flex; align-items: center; gap: 12px;
-  font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.15em;
+  font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.15em;
   text-transform: uppercase; opacity: 0.62; transition: opacity 0.3s ease;
   margin-bottom: 60px;
 }
@@ -19,34 +19,53 @@
 .article-meta-top { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; padding: 120px 0 40px; }
 .article-detail h1 { word-break: keep-all; overflow-wrap: anywhere; text-wrap: balance; }
 .article-excerpt {
-  margin: 0 0 36px; max-width: 720px; font-family: var(--font-body); font-weight: 300;
+  margin: 0 0 36px; max-width: 720px; font-family: var(--font-body); font-weight: 400;
   font-size: 18px; line-height: 1.8; color: var(--text); text-wrap: pretty;
   word-break: normal; overflow-wrap: normal;
 }
 .article-main-grid { display: grid; grid-template-columns: minmax(0, 1fr) 300px; column-gap: 56px; align-items: start; }
 .article-content { min-width: 0; max-width: 720px; }
 .article-sidebar { position: sticky; top: 88px; align-self: start; min-width: 0; display: flex; flex-direction: column; gap: 28px; }
-.article-body { max-width: 720px; margin: 0; font-family: var(--font-body); font-weight: 300; font-size: 16px; line-height: 1.95; color: var(--text-a85); text-wrap: pretty; }
+/* 本文（2026-12 読みやすさ改修 ユニット3。運営の決定。色は 2026-12-23 に黒基調へ戻した）: パソコン 17px・行間 1.95・1行 40字前後。
+   幅は 38em（646px）: 日本語だけの行は 38字、英数字の混じる普通の行は 41〜43字（全34本の最初の行で実測。中央値 41〜43）。
+   携帯（900px 以下）は 16px・1.9（下の @media）。英語は1行 60〜75字（34em。実測の中央値 約69字）。前は 16px・最大 720px。
+   2026-12 ユニットFで、写真と図の幅だけを改修前（本文の箱 720px が基準。10月に決まった写真の大きさ）に戻した。
+   本文の箱は 720px のまま、写真を含まない段（文字の段・引用・イベントのカードなど）だけを 38em に狭める。
+   38em は本文の文字 17px で 646px、英語の 34em は 578px（子の文字の大きさで em が変わらないよう px で置く）。 */
+.article-body { --tj-measure: 646px; max-width: 720px; margin: 0; font-family: var(--font-body); font-weight: 400; font-size: 17px; line-height: 1.95; color: var(--text); text-wrap: pretty; }
+.article-body:lang(en) { --tj-measure: 578px; }
+.article-body > :not(figure.fx-img, :is(p, h2, h3, h4, div):has(img)) { max-width: var(--tj-measure); }
+/* 769〜900px は本文の文字が 16px（下の @media）なので、38em・34em は 608px・544px。768px 以下は狭めない（下の @media で none）。 */
+@media (min-width: 769px) and (max-width: 900px) { .article-body { --tj-measure: 608px; } .article-body:lang(en) { --tj-measure: 544px; } }
 .article-body p { margin-bottom: 1.6em; }
 /* 日本語見出しの折り返し位置は、生成時にBudouXの<wbr>として埋め込む。 */
 /* スマホで読点・句点のまとまりが1行に入るよう6vw（390pxで約15文字）。7.5vwでは塊の途中で折れて行が増えた（2026-11-03実測186→149行）。 */
-.article-body h2:not(:where([data-hl])), .article-body :is(h2,h3,h4):where([data-hl="2"]) { clear: both; font-family: var(--font-display); font-size: clamp(21px, 6vw, 34px); text-transform: uppercase; line-height: 1.1; margin: 2.8em 0 1em; color: var(--text); text-wrap: balance; word-break: keep-all; overflow-wrap: anywhere; }
-.article-body .tj-subhead { margin: 1.6em 0; font-size: clamp(16px, 4.2vw, 19px); font-weight: 350; line-height: 1.6; color: rgba(var(--text-rgb), .78); text-wrap: balance; overflow-wrap: anywhere; }
+.article-body h2:not(:where([data-hl])), .article-body :is(h2,h3,h4):where([data-hl="2"]) { clear: both; font-family: var(--font-display); font-size: 34px; text-transform: uppercase; line-height: 1.15; letter-spacing: .02em; margin: 2.4em 0 .8em; padding-top: 18px; border-top: 2px solid var(--text); color: var(--text); text-wrap: balance; word-break: keep-all; overflow-wrap: anywhere; }
+.article-body .tj-subhead { margin: 1.6em 0; font-size: clamp(16px, 4.2vw, 19px); font-weight: 400; line-height: 1.6; color: var(--text); text-wrap: balance; overflow-wrap: anywhere; }
 .article-body h2:not(:where([data-hl])) + .tj-subhead, .article-body :is(h2,h3,h4):where([data-hl="2"]) + .tj-subhead { margin-top: -.4em; margin-bottom: 1.6em; }
-.article-body h3:not(:where([data-hl])), .article-body :is(h2,h3,h4):where([data-hl="3"]) { clear: both; font-family: var(--font-mono); font-weight: 400; font-size: 13px; line-height: 1.45; letter-spacing: .12em; margin: 2.4em 0 .75em; color: var(--accent); text-transform: uppercase; text-wrap: balance; word-break: keep-all; overflow-wrap: anywhere; }
+.article-body h3:not(:where([data-hl])), .article-body :is(h2,h3,h4):where([data-hl="3"]) { clear: both; font-family: var(--font-body); font-weight: 700; font-size: 20px; line-height: 1.5; letter-spacing: 0; margin: 2em 0 .7em; color: var(--text); text-transform: none; text-wrap: balance; word-break: keep-all; overflow-wrap: anywhere; }
 .article-body h4:not(:where([data-hl])), .article-body :is(h2,h3,h4):where([data-hl="4"]) { clear: both; font-family: var(--font-display); font-size: 24px; line-height: .95; margin: 2.5em 0 .75em; color: var(--text); text-wrap: balance; }
 .article-body ul, .article-body ol { margin: 0 0 24px 24px; padding: 0; }
 .article-body li { margin-bottom: 8px; }
 .article-body a { color: var(--text); border-bottom: 1px solid var(--text-a30); transition: border-color 0.2s ease; }
 .article-body a:hover { border-bottom-color: var(--text); }
-.article-body a.entity-link, .article-body a.ent { color: var(--accent); border-bottom: 1px dotted var(--accent-a50); }
+.article-body a.entity-link, .article-body a.ent { color: var(--accent-ink); border-bottom: 1px dotted var(--accent-a50); }
 .article-body strong { color: var(--text); font-weight: 500; }
 .article-body em { font-style: italic; }
 .article-body blockquote { clear: both; border-left: 2px solid var(--accent); padding: 8px 0 8px 24px; margin: 32px 0; font-style: italic; opacity: .85; }
 .article-body img { max-width: 100%; height: auto; display: block; margin: 2.6em auto; border-radius: 0; }
 .article-body figure { margin: 32px 0; }
-.article-body figcaption { font-family: var(--font-mono); font-size: 10px; letter-spacing: .08em; color: var(--text-a50); margin-top: 10px; text-align: left; }
+.article-body figcaption { font-family: var(--font-mono); font-size: 13px; letter-spacing: .08em; color: var(--meta); margin-top: 10px; text-align: left; }
 .article-body .info { clear: both; }
+/* 2026-12 読みやすさ改修: 記事の本文には CMS（Quill）から貼られた色が残っている
+   （2026-12-18 時点で25ページ127か所。白系の rgba(240,237,232,.85)・純白・貼り付け元の青）。
+   段落ごとに文字の濃さが変わらないよう、本文の中の直書きの色と背景を打ち消し、--text にそろえる。
+   データは編集部の持ち物なので書き換えず、表示だけで直す。CMS のプレビューも detail.css を読むので同じ見え方になる。 */
+.article-body [style*="color"] { color: inherit !important; }
+.article-body [style*="background"] { background-color: transparent !important; }
+.article-body a[style*="color"] { color: var(--text) !important; }
+/* 見出しの中の斜体と Quill の書体の指定（ql-font-bebas など）は日本語が傾く・崩れるので打ち消す。 */
+.article-body :is(h2, h3, h4) em, .article-body :is(h2, h3, h4) [class*="ql-font-"] { font-style: normal; font-family: inherit; }
 
 /* 動画の比率は通常フローの block で確保し、iframe 自体は寸法計算に参加させない。 */
 .article-body .tj-embed { clear: both; margin: 40px 0; }
@@ -57,6 +76,9 @@
 .article-body .tj-embed--audio .tj-embed-frame { height: 166px; }
 .article-body .tj-embed--audio-list .tj-embed-frame { height: 450px; }
 .article-body :is(.tj-embed--audio-mix, .tj-embed--audio-bandcamp) .tj-embed-frame { height: 120px; }
+/* 2026-12 読みやすさ改修: Bandcamp のプレーヤーは bgcol=111111・transparent=true（暗い地用の明るい文字）で呼ぶ。
+   枠の地も呼び出しの bgcol と同じ暗い色にそろえる。 */
+.article-body .tj-embed--bandcamp .tj-embed-frame { background: #111111; }
 .article-body .tj-embed figcaption { margin-top: 8px; text-transform: none; }
 .article-body .tj-embed figcaption a { color: inherit; }
 
@@ -84,7 +106,7 @@
 .article-body .tj-event-place {
   margin: 0 0 8px;
   font-family: var(--font-body); font-size: 14px; line-height: 1.5;
-  color: var(--text); opacity: .7;
+  color: var(--meta);
 }
 .article-body .tj-event-lineup {
   margin: 0 0 8px;
@@ -92,40 +114,40 @@
   color: var(--text);
 }
 .article-body .tj-event-lineup-label {
-  font-family: var(--font-mono); font-size: 9px; letter-spacing: .15em;
-  text-transform: uppercase; opacity: .55; margin-right: 10px;
+  font-family: var(--font-mono); font-size: 12px; letter-spacing: .15em;
+  text-transform: uppercase; color: var(--meta); margin-right: 10px;
 }
-.article-body .tj-event-artist-sep { opacity: .4; }
+.article-body .tj-event-artist-sep { color: var(--meta); }
 .article-body .tj-event-link {
   display: inline-block; margin: 0;
-  font-family: var(--font-mono); font-size: 9px; letter-spacing: .15em;
-  text-transform: uppercase; color: var(--text); opacity: .6;
+  font-family: var(--font-mono); font-size: 12px; letter-spacing: .15em;
+  text-transform: uppercase; color: var(--meta);
 }
-.article-body .tj-event-link:hover { color: var(--accent); }
+.article-body .tj-event-link:hover { color: var(--accent-ink); }
 /* イベントカード → フェス詳細への内部リンク。サイト内リンクの慣習（アクセント色）に合わせる */
 .article-body .tj-event-name-link { color: inherit; border-bottom: none; text-decoration: none; transition: color .2s ease; }
-.article-body .tj-event-name-link:hover { color: var(--accent); }
-.article-body .tj-event-festival-link { color: var(--accent); opacity: .8; margin-right: 16px; }
-.article-body .tj-event-festival-link:hover { color: var(--accent); opacity: 1; }
+.article-body .tj-event-name-link:hover { color: var(--accent-ink); }
+.article-body .tj-event-festival-link { color: var(--accent-ink); margin-right: 16px; }
+.article-body .tj-event-festival-link:hover { color: var(--accent-ink); opacity: 1; }
 .article-body .tj-event.has-photo { display: grid; grid-template-columns: minmax(0,1fr) 220px; gap: 8px 24px; align-items: start; }
 .article-body .tj-event-photo { display: block; margin: 4px 0; border-bottom: none; }
 .article-body .tj-event-photo img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 4px; display: block; margin: 0; }
-.article-body .tj-event-lineup-more { opacity: .55; font-size: .85em; margin-left: 6px; }
+.article-body .tj-event-lineup-more { color: var(--meta); font-size: max(12px, .85em); margin-left: 6px; }
 .article-body .tj-artist-card { margin: 24px 0; padding: 14px 18px 16px 20px; border-left: 2px solid var(--accent); border-top: 1px solid var(--text-a08); border-bottom: 1px solid var(--text-a08); }
 .article-body .tj-artist-card.has-photo { display: grid; grid-template-columns: 132px minmax(0,1fr); gap: 8px 20px; align-items: start; }
 .article-body .tj-artist-card-photo { display: block; margin: 2px 0 0; border-bottom: none; }
 .article-body .tj-artist-card-photo img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 4px; display: block; margin: 0; }
-.article-body .tj-artist-card-kicker { margin: 0 0 6px; font-family: var(--font-mono); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; opacity: .6; }
-.article-body .tj-artist-card-sep { opacity: .5; }
+.article-body .tj-artist-card-kicker { margin: 0 0 6px; font-family: var(--font-mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--meta); }
+.article-body .tj-artist-card-sep { color: var(--meta); }
 .article-body .tj-artist-card-name { margin: 0 0 8px; font-family: var(--font-display); font-size: clamp(26px, 3.2vw, 36px); font-weight: normal; line-height: .95; text-transform: uppercase; color: var(--text); word-break: keep-all; word-break: auto-phrase; overflow-wrap: anywhere; }
 .article-body .tj-artist-card-name a { color: inherit; border-bottom: none; text-decoration: none; transition: color .2s ease; }
-.article-body .tj-artist-card-name a:hover { color: var(--accent); }
+.article-body .tj-artist-card-name a:hover { color: var(--accent-ink); }
 .article-body .tj-artist-card-note, .article-body .tj-artist-card-bio { margin: 0 0 10px; font-family: var(--font-body); font-size: 14px; line-height: 1.7; color: var(--text); opacity: .8; }
 .article-body .tj-artist-card-note { font-style: italic; }
 .article-body .tj-artist-card-links { margin: 0; display: flex; flex-wrap: wrap; gap: 6px 16px; }
-.article-body .tj-artist-card-link { font-family: var(--font-mono); font-size: 9px; letter-spacing: .15em; text-transform: uppercase; color: var(--text); opacity: .6; border-bottom: none; }
-.article-body .tj-artist-card-link:hover { color: var(--accent); opacity: 1; }
-.article-body .tj-artist-card-page { color: var(--accent); opacity: .85; }
+.article-body .tj-artist-card-link { font-family: var(--font-mono); font-size: 12px; letter-spacing: .15em; text-transform: uppercase; color: var(--text); opacity: .6; border-bottom: none; }
+.article-body .tj-artist-card-link:hover { color: var(--accent-ink); opacity: 1; }
+.article-body .tj-artist-card-page { color: var(--accent-ink); opacity: 1; } /* 赤い字は薄めない（.85 だと黒い地で比 4.1） */
 @media (max-width: 600px) {
   .article-body .tj-event.has-photo { grid-template-columns: 1fr; }
   .article-body .tj-event-photo { order: -1; margin: 2px 0 12px; }
@@ -158,8 +180,8 @@
 .article-body .tj-cal-month + .tj-cal-month { border-top: 1px solid var(--text-a08); }
 .article-body .tj-cal-month h3:not(:where([data-hl])), .article-body .tj-cal-month :is(h2,h3,h4):where([data-hl="3"]) {
   margin: 0; padding: 18px 0 12px;
-  font-family: var(--font-mono); font-size: 10px; letter-spacing: .18em; font-weight: normal; /* h3の基底太さを打ち消す */
-  text-transform: uppercase; color: var(--accent);
+  font-family: var(--font-mono); font-size: 12px; letter-spacing: .18em; font-weight: normal; /* h3の基底太さを打ち消す */
+  text-transform: uppercase; color: var(--accent-ink);
 }
 .article-body .tj-cal-month ol { margin: 0; padding: 0; list-style: none; }
 .article-body .tj-cal-month li {
@@ -169,19 +191,19 @@
 }
 .article-body .tj-cal-month li time,
 .article-body .tj-cal-month li span {
-  font-family: var(--font-mono); font-size: 9px; letter-spacing: .1em;
-  text-transform: uppercase; opacity: .55;
+  font-family: var(--font-mono); font-size: 12px; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--meta);
 }
 .article-body .tj-cal-month li a {
   border-bottom: 0; color: var(--text); font-family: var(--font-body);
   font-size: 15px; opacity: .9;
 }
-.article-body .tj-cal-month li a:hover { color: var(--accent); }
+.article-body .tj-cal-month li a:hover { color: var(--accent-ink); }
 
 .article-footer { margin-top: 60px; padding-top: 40px; border-top: 1px solid var(--text-a10); }
 .article-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 32px; }
 .article-tag {
-  font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.15em; text-transform: uppercase;
+  font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.15em; text-transform: uppercase;
   padding: 6px 12px; border: 1px solid var(--text-a15);
   opacity: 0.6; display: inline-block;
 }
@@ -190,12 +212,12 @@
 .detail-page { padding: 96px 0 80px; max-width: 860px; margin: 0 auto; }
 .detail-inner { padding: 0 40px; }
 .detail-eyebrow {
-  font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.2em;
-  text-transform: uppercase; color: var(--accent); margin-bottom: 16px;
+  font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.2em;
+  text-transform: uppercase; color: var(--accent-ink); margin-bottom: 16px;
 }
 .detail-chips { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 32px; }
 .detail-chip {
-  font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.15em; text-transform: uppercase;
+  font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.15em; text-transform: uppercase;
   padding: 6px 12px; border: 1px solid var(--text-a15); opacity: 0.7;
 }
 .detail-hero { margin: 0 -40px 48px; aspect-ratio: 16/9; overflow: hidden; background: var(--text-a04); }
@@ -214,17 +236,17 @@
 .venue-detail .detail-hero { margin-bottom: 48px; }
 
 .detail-body {
-  font-family: var(--font-body); font-weight: 300; font-size: 16px;
-  line-height: 1.85; color: var(--text-a85); margin-bottom: 40px;
+  font-family: var(--font-body); font-weight: 400; font-size: 16px;
+  line-height: 1.85; color: var(--text); margin-bottom: 40px;
 }
 .detail-body p { margin-bottom: 24px; }
 
 .festival-summary {
   margin: -8px 0 24px; font-family: var(--font-body); font-size: clamp(16px, 2.2vw, 19px);
-  font-weight: 300; line-height: 1.75; color: var(--text-a90);
+  font-weight: 400; line-height: 1.75; color: var(--text);
 }
 
-.detail-section-label { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); margin: 40px 0 -24px; }
+.detail-section-label { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent-ink); margin: 40px 0 -24px; }
 
 .detail-page h2 {
   font-family: var(--font-display); font-size: clamp(22px, 3vw, 30px);
@@ -232,25 +254,26 @@
 }
 .lineup-list { display: flex; flex-wrap: wrap; gap: 10px; }
 .lineup-item {
-  font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
+  font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase;
   padding: 8px 14px; border: 1px solid var(--text-a15); opacity: 0.75;
   transition: border-color 0.2s ease, opacity 0.2s ease, color 0.2s ease;
 }
 /* フェスのLINE UPは見た目を優先し、共通の44pxタップ領域を適用しない。
    後段のフェス専用ルールで padding 9px 16px の約32px枠に戻す。 */
 .festival-design-v2 .detail-lineup-list .lineup-item { align-items: center; display: inline-flex; }
-a.lineup-item:hover { border-color: var(--accent); color: var(--accent); opacity: 1; }
+a.lineup-item:hover { border-color: var(--accent); color: var(--accent-ink); opacity: 1; }
 .lineup-item[data-lineup-composite] a { color: inherit; text-decoration: none; }
-.lineup-item[data-lineup-composite] a:hover { color: var(--accent); }
-.lineup-join { opacity: .55; margin: 0 .28em; }
+.lineup-item[data-lineup-composite] a:hover { color: var(--accent-ink); }
+/* 出演のつなぎの文字（x・&・b2b）。薄くするのは opacity でなく --meta の色で（2026-12 段D の検収） */
+.lineup-join { color: var(--meta); margin: 0 .28em; }
 
 .detail-links { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 40px; }
 .detail-link {
-  font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase;
+  font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.15em; text-transform: uppercase;
   padding: 10px 16px; border: 1px solid var(--text-a20); opacity: 0.8;
   transition: border-color 0.2s ease, color 0.2s ease, opacity 0.2s ease;
 }
-.detail-link:hover { border-color: var(--accent); color: var(--accent); opacity: 1; }
+.detail-link:hover { border-color: var(--accent); color: var(--accent-ink); opacity: 1; }
 .festival-external-links {
   display: flex;
   align-items: center;
@@ -288,7 +311,7 @@ a.lineup-item:hover { border-color: var(--accent); color: var(--accent); opacity
 }
 .festival-social-link:hover {
   border-color: var(--accent);
-  color: var(--accent);
+  color: var(--accent-ink);
   opacity: 1;
 }
 
@@ -307,6 +330,7 @@ a.lineup-item:hover { border-color: var(--accent); color: var(--accent); opacity
   .article-detail .article-back { padding: 10px 0; margin-bottom: 20px; }
   .article-hero-img, .detail-hero { margin-left: -24px; margin-right: -24px; }
   .article-excerpt, .article-body { max-width: none; text-wrap: wrap; }
+  .article-body, .article-body:lang(en) { --tj-measure: none; }
 }
 
 
@@ -318,7 +342,7 @@ a.lineup-item:hover { border-color: var(--accent); color: var(--accent); opacity
   position: relative; left: 50%; transform: translateX(-50%);
   width: 100vw; height: clamp(480px, 80vh, 920px);
   aspect-ratio: auto; overflow: hidden;
-  margin-bottom: 0; background: var(--text-a04);
+  margin-bottom: 0; background: var(--bg); /* 自前の不透明な地。写真が出るまで・出ない時も字が読める（2026-12 検収） */
 }
 .article-hero[data-ratio="auto"] { width: min(96vw, 1100px); height: auto; }
 .article-hero img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -338,7 +362,7 @@ a.lineup-item:hover { border-color: var(--accent); color: var(--accent); opacity
 }
 .article-title-short { display: block; }
 .article-title-sub {
-  display: block; margin-top: .35em; font-family: var(--font-body); font-weight: 300;
+  display: block; margin-top: .35em; font-family: var(--font-body); font-weight: 400;
   font-size: .42em; line-height: 1.35; text-transform: none; letter-spacing: 0;
   color: var(--text); opacity: .9; word-break: keep-all; overflow-wrap: anywhere; text-wrap: balance;
 }
@@ -348,13 +372,24 @@ a.lineup-item:hover { border-color: var(--accent); color: var(--accent); opacity
 .article-body h2:not(:where([data-hl])) .tj-clause, .article-body h3:not(:where([data-hl])) .tj-clause, .article-body :is(h2,h3,h4):where([data-hl="2"],[data-hl="3"]) .tj-clause, .article-title-sub .tj-clause {
   display: inline-block; max-width: 100%;
 }
+/* 題のすぐ下の1行（日付・書いた人・読む時間）。写真の上（.article-hero）でも、写真の無い記事の地の上でも同じ変数で読める。
+   2026-12 読みやすさ改修 ユニット3。前は携帯だけの縦書き .article-hero-meta */
+.article-byline { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin: 16px 0 0; font-family: var(--font-body); font-size: 13px; font-weight: 400; line-height: 1.6; letter-spacing: .02em; color: var(--text); text-transform: none; }
+.article-byline time { font-family: var(--font-mono); letter-spacing: .08em; }
+.article-byline-sep { margin-right: 10px; color: var(--meta); }
+.article-byline-author, .article-byline-read { white-space: nowrap; }
+.article-byline a { color: inherit; border-bottom: 1px solid var(--text-a30); }
+.article-byline a:hover { border-bottom-color: var(--accent); }
+h1 + .article-byline { margin: 12px 0 36px; }
 .article-chips { display: flex; gap: 10px; margin-bottom: 14px; }
 .article-chips .cat-pill {
   display: inline-flex; align-items: center; gap: 6px;
-  font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.15em;
+  font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.15em;
   text-transform: uppercase; color: var(--text);
   border: 1px solid var(--text-a35); padding: 5px 12px;
 }
+/* 写真の上では、上のほうの幕が薄く、明るい写真で札の字が読めない。札に自前の暗い地を敷く（白い写真でも比 6 以上） */
+.article-hero .article-chips .cat-pill { background: var(--bg-a70); }
 .article-chips .cat-pill::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
 
 .article-specs {
@@ -365,25 +400,33 @@ a.lineup-item:hover { border-color: var(--accent); color: var(--accent); opacity
 .article-specs > div { flex: 1 1 0; min-width: 140px; padding: 18px 20px 16px; border-right: 1px solid var(--text-a12); }
 .article-specs > div:first-child { padding-left: 0; }
 .article-specs > div:last-child { border-right: none; }
-.article-specs dt { font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase; opacity: 0.62; margin-bottom: 6px; }
-.article-specs dd { font-family: var(--font-body); font-weight: 300; font-size: 14px; letter-spacing: 0.02em; margin: 0; text-transform: uppercase; }
-.article-updated { display: block; margin-top: 4px; font-size: 11px; opacity: .55; text-transform: none; }
+.article-specs dt { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 6px; }
+.article-specs dd { font-family: var(--font-body); font-weight: 400; font-size: 14px; letter-spacing: 0.02em; margin: 0; text-transform: uppercase; }
+.article-updated { display: block; margin-top: 4px; font-size: 12px; color: var(--meta); text-transform: none; }
 
 .article-body .ql-size-small { font-size: 0.85em; }
 .article-body .ql-size-large { font-size: 1.35em; line-height: 1.6; }
-.article-body .ql-size-huge  { font-size: 1.9em;  line-height: 1.35; font-weight: 200; }
+.article-body .ql-size-huge  { font-size: 1.9em;  line-height: 1.35; font-weight: 400; }
 .article-body .ql-align-center { text-align: center; }
 .article-body .ql-align-right  { text-align: right; }
 .article-body .ql-font-bebas { font-family: var(--font-display); text-transform: uppercase; letter-spacing: 0.02em; }
 .article-body .ql-font-mono  { font-family: var(--font-mono); font-size: 0.85em; letter-spacing: 0.05em; }
 .article-body .ql-font-serif { font-family: Georgia, 'Times New Roman', serif; }
 .article-body .ql-font-condensed { font-family: 'Arial Narrow', 'Roboto Condensed', Arial, sans-serif; letter-spacing: -0.02em; }
+/* 2026-12 読みやすさ改修 段B の直し: 本文の見出しの中に CMS（Quill）が残した大きさ・太さ（ql-size-large 1.35em・
+   ql-size-huge 1.9em・ql-font-mono .85em、strong 500）は打ち消し、見出しの大きさ（h2 34px・h3 20px 700・h4 24px。
+   携帯は h2 28px・h3 18px）にそろえる。データは編集部の持ち物なので書き換えず、表示だけで直す。 */
+.article-body :is(h2, h3, h4) :is([class*="ql-size-"], [class*="ql-font-"], strong, b, em) { font-size: inherit; line-height: inherit; font-weight: inherit; letter-spacing: inherit; }
+/* 本文の段落の中の細い書体（ql-font-condensed = Arial Narrow）と ql-font-mono（Space Mono）は打ち消し、
+   本文の書体（DM Sans / Noto Sans JP）と大きさにそろえる。英語の1行 60〜75字を保つため（運営の決定）。 */
+/* 2026-12 ユニットFで ql-font-bebas（Bebas Neue・大文字）も足した。段落の中の文は本文の書体のまま読ませる（見出しの中は上の行で打ち消し済み）。 */
+.article-body :is(p, li) :is(.ql-font-condensed, .ql-font-mono, .ql-font-bebas) { font-family: inherit; font-size: inherit; letter-spacing: inherit; text-transform: none; }
 
 .article-body a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 
 .article-body blockquote {
   border-left: none; padding: 8px 0; margin: 56px 0;
-  font-family: var(--font-body); font-weight: 200; font-style: normal;
+  font-family: var(--font-body); font-weight: 400; font-style: normal;
   font-size: clamp(22px, 3vw, 30px); line-height: 1.45;
   color: var(--text); opacity: 1; text-align: center; position: relative;
   word-break: keep-all; word-break: auto-phrase; overflow-wrap: anywhere; text-wrap: balance;
@@ -394,28 +437,28 @@ a.lineup-item:hover { border-color: var(--accent); color: var(--accent); opacity
 .article-body .tj-pullquote { margin: 56px 0; padding: 8px 0; text-align: center; }
 .article-body .tj-pullquote::before, .article-body .tj-pullquote::after { content: ''; display: block; width: 48px; height: 2px; background: var(--accent); margin: 0 auto 24px; }
 .article-body .tj-pullquote::after { margin: 24px auto 0; }
-.article-body .tj-pullquote-text { margin: 0; font-family: var(--font-body); font-weight: 200; font-size: clamp(22px, 3vw, 30px); line-height: 1.45; color: var(--text); word-break: keep-all; word-break: auto-phrase; overflow-wrap: anywhere; text-wrap: balance; }
-.article-body .tj-pullquote-source { margin: 14px 0 0; font-family: var(--font-mono); font-size: 10px; letter-spacing: .15em; text-transform: uppercase; opacity: .6; }
+.article-body .tj-pullquote-text { margin: 0; font-family: var(--font-body); font-weight: 400; font-size: clamp(22px, 3vw, 30px); line-height: 1.45; color: var(--text); word-break: keep-all; word-break: auto-phrase; overflow-wrap: anywhere; text-wrap: balance; }
+.article-body .tj-pullquote-source { margin: 14px 0 0; font-family: var(--font-mono); font-size: 12px; letter-spacing: .15em; text-transform: uppercase; opacity: .6; }
 /* インタビュー用の短い発言・質問・年表・プロフィール */
 .article-body .tj-quote { margin: 28px 0; padding: 2px 0 2px 20px; border-left: 2px solid var(--text-a20); }
 .article-body .tj-quote-text { margin: 0; font-size: 18px; line-height: 1.65; font-weight: 400; overflow-wrap: anywhere; }
-.article-body .tj-quote-speaker { margin-top: 8px; font-family: var(--font-mono); font-size: 10px; letter-spacing: .15em; opacity: .6; }
+.article-body .tj-quote-speaker { margin-top: 8px; font-family: var(--font-mono); font-size: 12px; letter-spacing: .15em; color: var(--meta); }
 .article-body .tj-q { display: flex; gap: 12px; margin: 40px 0 10px; font-size: 17px; line-height: 1.55; font-weight: 600; color: var(--text); overflow-wrap: anywhere; }
-.article-body .tj-q-mark { flex: 0 0 auto; font-family: var(--font-mono); color: var(--accent); }
+.article-body .tj-q-mark { flex: 0 0 auto; font-family: var(--font-mono); color: var(--accent-ink); }
 .article-body .tj-q-text { min-width: 0; overflow-wrap: anywhere; }
 .article-body .tj-timeline { display: grid; gap: 0; margin: 32px 0; padding: 0; list-style: none; }
 .article-body .tj-timeline-item { display: grid; grid-template-columns: minmax(0, 6em) minmax(0, 1fr); gap: 16px; padding: 0; margin: 0; }
-.article-body .tj-timeline-year { padding-bottom: 14px; font-family: var(--font-mono); color: var(--accent); overflow-wrap: anywhere; }
+.article-body .tj-timeline-year { padding-bottom: 14px; font-family: var(--font-mono); color: var(--accent-ink); overflow-wrap: anywhere; }
 .article-body .tj-timeline-text { min-width: 0; padding: 0 0 14px 16px; border-left: 1px solid var(--text-a12); overflow-wrap: anywhere; }
 .article-body .tj-timeline-item:last-child .tj-timeline-year,
 .article-body .tj-timeline-item:last-child .tj-timeline-text { padding-bottom: 0; }
 .article-body .tj-profile { margin: 40px 0; padding: 18px 0 22px; border-top: 1px solid var(--text-a12); border-bottom: 1px solid var(--text-a12); }
-.article-body .tj-profile-kicker { margin: 0 0 6px; font-family: var(--font-mono); font-size: 10px; letter-spacing: .15em; opacity: .6; }
+.article-body .tj-profile-kicker { margin: 0 0 6px; font-family: var(--font-mono); font-size: 12px; letter-spacing: .15em; color: var(--meta); }
 .article-body .tj-profile-name { margin: 0 0 18px; font-family: var(--font-display); font-size: clamp(26px, 3vw, 30px); line-height: 1; overflow-wrap: anywhere; }
 .article-body .tj-profile-name:last-child { margin-bottom: 0; }
 .article-body .tj-profile-list { display: grid; gap: 10px; margin: 0; }
 .article-body .tj-profile-row { display: grid; grid-template-columns: minmax(6em, 1fr) minmax(0, 3fr); gap: 16px; }
-.article-body .tj-profile-row dt { font-family: var(--font-mono); font-size: 10px; letter-spacing: .08em; opacity: .6; }
+.article-body .tj-profile-row dt { font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em; opacity: .6; }
 .article-body .tj-profile-row dd { min-width: 0; margin: 0; overflow-wrap: anywhere; }
 @media (max-width: 600px) {
   .article-body .tj-quote { margin: 24px 0; padding-left: 14px; }
@@ -428,15 +471,15 @@ a.lineup-item:hover { border-color: var(--accent); color: var(--accent); opacity
 .article-body .tj-details { margin: 32px 0; border-top: 1px solid var(--text-a12); border-bottom: 1px solid var(--text-a12); }
 .article-body .tj-details-summary { list-style: none; cursor: pointer; display: flex; align-items: baseline; gap: 14px; padding: 16px 0; font-family: var(--font-body); font-weight: 500; font-size: 15px; letter-spacing: .02em; color: var(--text); word-break: keep-all; word-break: auto-phrase; overflow-wrap: anywhere; }
 .article-body .tj-details-summary::-webkit-details-marker { display: none; }
-.article-body .tj-details-summary::before { content: '+'; flex: 0 0 auto; width: 18px; font-family: var(--font-mono); font-size: 16px; line-height: 1; color: var(--accent); }
+.article-body .tj-details-summary::before { content: '+'; flex: 0 0 auto; width: 18px; font-family: var(--font-mono); font-size: 16px; line-height: 1; color: var(--accent-ink); }
 .article-body .tj-details[open] > .tj-details-summary::before { content: '−'; }
-.article-body .tj-details-summary:hover { color: var(--accent); }
+.article-body .tj-details-summary:hover { color: var(--accent-ink); }
 .article-body .tj-details-summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 .article-body .tj-details-body { padding: 0 0 20px 32px; }
 .article-body .tj-details-body > :first-child { margin-top: 0; }
 .article-body .tj-details-body > :last-child { margin-bottom: 0; }
 
-.article-body .entity-link { color: var(--accent); border-bottom: 1px dotted var(--accent-a50); transition: border-bottom-color 0.2s ease; }
+.article-body .entity-link { color: var(--accent-ink); border-bottom: 1px dotted var(--accent-a50); transition: border-bottom-color 0.2s ease; }
 .article-body .entity-link:hover { border-bottom-color: var(--accent); border-bottom-style: solid; }
 
 /* ----- フェス詳細: 関連記事 ----- */
@@ -454,8 +497,8 @@ a.lineup-item:hover { border-color: var(--accent); color: var(--accent); opacity
    2026-09-21 に記事ページの関連記事サムネが 120×648px に伸びた
    （フェス詳細は .festival-design-v2 側で height:220px を指定しているため無事だった）。 */
 .related-story-thumb { width: 120px; height: auto; aspect-ratio: 4/3; object-fit: cover; flex-shrink: 0; background: var(--text-a05); }
-.related-story-meta { font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
-.related-story-title { font-family: var(--font-body); font-weight: 300; font-size: 16px; line-height: 1.5; color: var(--text); }
+.related-story-meta { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent-ink); margin-bottom: 8px; }
+.related-story-title { font-family: var(--font-body); font-weight: 400; font-size: 16px; line-height: 1.5; color: var(--text); }
 .article-related-stories .related-story-card.is-wide {
   display: grid; grid-template-columns: 260px minmax(0,1fr); gap: 0 22px;
   align-items: center; padding: 18px 0;
@@ -476,10 +519,10 @@ a.lineup-item:hover { border-color: var(--accent); color: var(--accent); opacity
 @media (max-width: 640px) {
   .article-body .tj-event-link { display: inline-flex; align-items: center; min-height: 44px; }
   .festival-design-v2 .share-btn, .article-share .share-btn { width: 44px; height: 44px; }
-  .festival-design-v2 .detail-tag { font-size: 10px; }
+  .festival-design-v2 .detail-tag { font-size: 12px; }
   .festival-design-v2 .detail-chip, .festival-design-v2 .detail-section-label,
   .article-tag, .related-story-meta, .article-detail .related-card-date,
-  .article-detail .related-card-loc { font-size: 10.5px; }
+  .article-detail .related-card-loc { font-size: 12px; }
   .article-body { font-size: 16px; line-height: 1.9; }
   .article-body h2:not(:where([data-hl])), .article-body :is(h2,h3,h4):where([data-hl="2"]) { margin-top: 2.4em; }
   .article-body .tj-subhead { margin: 1.5em 0; }
@@ -508,10 +551,10 @@ a.lineup-item:hover { border-color: var(--accent); color: var(--accent); opacity
     overflow: hidden; clip-path: inset(50%); white-space: nowrap;
   }
   .article-specs dd {
-    font-family: var(--font-mono); font-weight: 400; font-size: 10px;
+    font-family: var(--font-mono); font-weight: 400; font-size: 12px;
     letter-spacing: 0.14em; opacity: 0.62;
   }
-  .article-updated { display: inline; margin-left: 8px; font-size: 10px; }
+  .article-updated { display: inline; margin-left: 8px; font-size: 12px; }
   .article-excerpt { margin-bottom: 28px; padding-bottom: 22px; }
   .related-story-thumb { width: 88px; }
   .festival-design-v2 .festival-related-stories-v2 .related-story-card {
@@ -526,10 +569,12 @@ a.lineup-item:hover { border-color: var(--accent); color: var(--accent); opacity
 }
 
 /* ----- 言語トグル（生成ページのナビ内） ----- */
-.nav-lang { display: inline-flex; align-items: center; gap: 8px; margin-left: 18px; padding-left: 18px; border-left: 1px solid var(--text-a15); font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.15em; }
+.nav-lang { display: inline-flex; align-items: center; gap: 8px; margin-left: 18px; padding-left: 18px; border-left: 1px solid var(--text-a15); font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.15em; }
 .nav-lang a { opacity: 0.45; transition: opacity 0.2s ease, color 0.2s ease; }
-.nav-lang a:hover { opacity: 1; color: var(--accent); }
-.nav-lang-cur { color: var(--accent); }
+.nav-lang a:hover { opacity: 1; color: var(--accent-ink); }
+/* 携帯のメニューの言語の切替。今いない側を .45 で薄めると比 3.99 になるので、薄めずに --meta で控えめにする（2026-12 検収） */
+.nav-overlay .nav-lang a.nav-ov-lang { opacity: 1; color: var(--meta); }
+.nav-lang-cur { color: var(--accent-ink); }
 .nav-lang-sep { opacity: 0.25; }
 
 /* ===== FESTIVAL EDITIONS（開催ヒストリー） ===== */
@@ -537,20 +582,20 @@ a.lineup-item:hover { border-color: var(--accent); color: var(--accent); opacity
 .editions-table { width: 100%; border-collapse: collapse; min-width: 680px; }
 .editions-table caption { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 .editions-table th, .editions-table td { padding: 14px 12px; border-bottom: 1px solid var(--text-a10); text-align: left; vertical-align: top; }
-.editions-table thead th { font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.15em; text-transform: uppercase; opacity: 0.5; }
-.editions-table tbody th { font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.08em; color: var(--accent); }
-.editions-table td { font-family: var(--font-body); font-weight: 300; font-size: 13px; color: var(--text-a85); }
+.editions-table thead th { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.15em; text-transform: uppercase; opacity: 0.5; }
+.editions-table tbody th { font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.08em; color: var(--accent-ink); }
+.editions-table td { font-family: var(--font-body); font-weight: 400; font-size: 13px; color: var(--text); }
 .editions-table time { white-space: nowrap; }
-.editions-table a { color: var(--accent); border-bottom: 1px solid var(--accent-a30); }
+.editions-table a { color: var(--accent-ink); border-bottom: 1px solid var(--accent-a30); }
 
 /* ===== FESTIVAL FAQ ===== */
-.detail-last-updated { margin: 42px 0 0; color: var(--text-a48); font-size: 12px; letter-spacing: .04em; }
+.detail-last-updated { margin: 42px 0 0; color: var(--meta); font-size: 12px; letter-spacing: .04em; }
 .festival-faq { margin-top: 56px; }
 .festival-faq dl { margin: 0; border-top: 1px solid var(--text-a12); }
 .festival-faq dl > div { padding: 20px 0; border-bottom: 1px solid var(--text-a10); }
 .festival-faq dt { font-family: var(--font-body); font-size: 16px; font-weight: 400; line-height: 1.6; }
-.festival-faq dd { margin: 8px 0 0; font-family: var(--font-body); font-size: 14px; font-weight: 300; line-height: 1.8; color: var(--text-a78); }
-.festival-faq dd a { color: var(--accent); border-bottom: 1px solid var(--accent-a30); overflow-wrap: anywhere; }
+.festival-faq dd { margin: 8px 0 0; font-family: var(--font-body); font-size: 14px; font-weight: 400; line-height: 1.8; color: var(--text); }
+.festival-faq dd a { color: var(--accent-ink); border-bottom: 1px solid var(--accent-a30); overflow-wrap: anywhere; }
 
 /* ARTICLE FX styles → article-fx.css に移設（news.html と共有するため） */
 
@@ -563,7 +608,7 @@ a.lineup-item:hover { border-color: var(--accent); color: var(--accent); opacity
 }
 .article-share .share-buttons-label {
   font-family: var(--font-mono);
-  font-size: 9px;
+  font-size: 12px;
   letter-spacing: .2em;
   text-transform: uppercase;
   opacity: .62;
@@ -582,7 +627,7 @@ a.lineup-item:hover { border-color: var(--accent); color: var(--accent); opacity
   background: transparent;
   color: var(--text);
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
   cursor: pointer;
   opacity: .6;
   transition: border-color .3s ease, background .3s ease, opacity .3s ease;
@@ -607,7 +652,7 @@ a.lineup-item:hover { border-color: var(--accent); color: var(--accent); opacity
 .festival-design-v2 .share-copy-btn.copied,
 .detail-share-section .share-copy-btn.copied {
   border-color: var(--accent, #f04b45);
-  color: var(--accent, #f04b45);
+  color: var(--accent-ink);
   background: transparent;
   opacity: 1;
 }
@@ -622,7 +667,7 @@ a.lineup-item:hover { border-color: var(--accent); color: var(--accent); opacity
   padding: 3px 6px;
   color: var(--text, #f0ede8);
   font-family: var(--font-mono, monospace);
-  font-size: 9px;
+  font-size: 12px;
   line-height: 1.2;
   white-space: nowrap;
   pointer-events: none;
@@ -641,10 +686,10 @@ a.lineup-item:hover { border-color: var(--accent); color: var(--accent); opacity
    ============================================================== */
 .detail-body.bilingual { position: relative; }
 .lang-toggle { display: inline-flex; width: fit-content; gap: 8px; margin: 0 0 18px; border: 0; overflow: visible; }
-.lang-btn { appearance: none; -webkit-appearance: none; display: inline-flex; align-items: center; justify-content: center; min-height: 36px; box-sizing: border-box; font-family: var(--font-mono); font-size: 10px; letter-spacing: .15em; padding: 10px 14px; background: transparent; color: var(--text-a62); cursor: pointer; border: 1px solid var(--text-a18); line-height: 1; transition: color .18s ease, border-color .18s ease; }
+.lang-btn { appearance: none; -webkit-appearance: none; display: inline-flex; align-items: center; justify-content: center; min-height: 36px; box-sizing: border-box; font-family: var(--font-mono); font-size: 12px; letter-spacing: .15em; padding: 10px 14px; background: transparent; color: var(--meta); cursor: pointer; border: 1px solid var(--text-a18); line-height: 1; transition: color .18s ease, border-color .18s ease; }
 .lang-btn + .lang-btn { border-left: 1px solid var(--text-a18); }
 .lang-btn:hover { color: var(--text, #f0ede8); }
-.lang-btn.is-active { background: transparent; color: var(--accent); border-color: var(--accent); }
+.lang-btn.is-active { background: transparent; color: var(--accent-ink); border-color: var(--accent); }
 .lang-body[hidden] { display: none; }
 .lang-body { animation: langFade .35s ease; }
 @keyframes langFade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
@@ -687,10 +732,10 @@ a.lineup-item:hover { border-color: var(--accent); color: var(--accent); opacity
   display: flex;
   gap: 10px;
   margin-bottom: 32px;
-  color: var(--text-a62);
+  color: var(--meta);
 }
 .artist-breadcrumb a:hover {
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 .artist-breadcrumb span:last-child {
   color: var(--text);
@@ -735,7 +780,7 @@ a.lineup-item:hover { border-color: var(--accent); color: var(--accent); opacity
 .artist-bio {
   max-width: 640px;
   margin: 0;
-  color: rgba(240, 237, 232, .9);
+  color: var(--text);
   font-size: 18px;
   line-height: 1.85;
 }
@@ -750,7 +795,7 @@ a.lineup-item:hover { border-color: var(--accent); color: var(--accent); opacity
 }
 .artist-bio .lang-btn.chip.is-active {
   border-color: var(--accent);
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 .artist-bio .lang-body p {
   margin: 0;
@@ -774,7 +819,7 @@ a.lineup-item:hover { border-color: var(--accent); color: var(--accent); opacity
   min-width: 0;
   padding: 14px 0;
   border-top: 1px solid var(--text-a10);
-  color: var(--text-a90);
+  color: var(--text);
   font-size: 15px;
 }
 .artist-facts .fact:last-child {
@@ -784,7 +829,7 @@ a.lineup-item:hover { border-color: var(--accent); color: var(--accent); opacity
   min-width: 0;
 }
 .artist-booking-line {
-  color: var(--text-a62);
+  color: var(--meta);
   overflow-wrap: anywhere;
 }
 .artist-booking-line a {
@@ -814,14 +859,14 @@ a.lineup-item:hover { border-color: var(--accent); color: var(--accent); opacity
 }
 .artist-appearance-columns {
   padding: 0 0 10px;
-  color: var(--text-a62);
+  color: var(--meta);
 }
 .artist-appearance-row {
   padding: 16px 0;
   border-top: 1px solid var(--text-a10);
 }
 .artist-appearance-row:hover .artist-appearance-festival {
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 .artist-appearance-date,
 .artist-appearance-festival,
@@ -848,7 +893,7 @@ a.lineup-item:hover { border-color: var(--accent); color: var(--accent); opacity
   word-break: keep-all;
 }
 .artist-appearance-location {
-  color: var(--text-a72);
+  color: var(--text);
   font-size: 14px;
   line-height: 1.35;
   overflow-wrap: normal;
@@ -892,7 +937,7 @@ a.lineup-item:hover { border-color: var(--accent); color: var(--accent); opacity
   word-break: keep-all;
 }
 .artist-related-card:hover .artist-related-name {
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 .artist-stories .related-stories {
   display: grid;
@@ -942,20 +987,20 @@ a.lineup-item:hover { border-color: var(--accent); color: var(--accent); opacity
 .artist-stories .related-story-title .story-title-sub { display: block; }
 .artist-stories .related-story-title .story-title-sub {
   margin-top: .35em;
-  color: rgba(240,237,232,.9);
+  color: var(--text);
   font-family: var(--font-body);
   font-size: 15px;
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.45;
   letter-spacing: 0;
   text-transform: none;
 }
 .artist-stories .related-story-card.is-grid:hover .related-story-title {
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 .artist-stories .related-story-excerpt {
   margin-top: 8px;
-  color: var(--text-a85);
+  color: var(--text);
   font-size: 15px;
   line-height: 1.45;
 }
@@ -1030,10 +1075,10 @@ a.lineup-item:hover { border-color: var(--accent); color: var(--accent); opacity
   flex-wrap: wrap;
   gap: 10px;
   margin: 0 0 32px;
-  color: var(--text-a62);
+  color: var(--meta);
 }
 .venue-detail-v2 .venue-breadcrumb > * { min-width: 0; }
-.venue-detail-v2 .venue-breadcrumb a:hover { color: var(--accent); }
+.venue-detail-v2 .venue-breadcrumb a:hover { color: var(--accent-ink); }
 .venue-detail-v2 .venue-breadcrumb span:last-child {
   color: var(--text);
   overflow-wrap: anywhere;
@@ -1077,7 +1122,7 @@ a.lineup-item:hover { border-color: var(--accent); color: var(--accent); opacity
 .venue-description {
   max-width: 680px;
   margin: 0;
-  color: var(--text-a90);
+  color: var(--text);
   font-size: 18px;
   line-height: 1.8;
 }
@@ -1090,7 +1135,7 @@ a.lineup-item:hover { border-color: var(--accent); color: var(--accent); opacity
   min-height: 36px;
   padding: 10px 14px;
 }
-.venue-description .lang-btn.chip.is-active { color: var(--accent); border-color: var(--accent); }
+.venue-description .lang-btn.chip.is-active { color: var(--accent-ink); border-color: var(--accent); }
 .venue-description .lang-body p { margin: 0; }
 .venue-links { margin-top: 8px; }
 .venue-links .btn2 { white-space: nowrap; }
@@ -1104,9 +1149,9 @@ a.lineup-item:hover { border-color: var(--accent); color: var(--accent); opacity
 .venue-facts dd { margin: 0; }
 .detail-page .venue-facts-heading,
 .festival-design-v2 .venue-facts-heading {
-  color: var(--accent);
+  color: var(--accent-ink);
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 400;
   letter-spacing: .15em;
   line-height: 1.2;
@@ -1120,13 +1165,13 @@ a.lineup-item:hover { border-color: var(--accent); color: var(--accent); opacity
   min-width: 0;
   padding: 14px 0;
   border-top: 1px solid var(--text-a10);
-  color: var(--text-a90);
+  color: var(--text);
   font-size: 15px;
 }
 .venue-fact-first { border-top: 0; }
 .venue-fact > :last-child { min-width: 0; overflow-wrap: anywhere; }
 .venue-fact-value { color: var(--text); }
-.venue-fact-link { color: var(--accent); white-space: nowrap; }
+.venue-fact-link { color: var(--accent-ink); white-space: nowrap; }
 .venue-feature-list { align-items: baseline; gap: 6px; }
 .venue-feature-list .pill { padding: 4px 10px; }
 .venue-good-to-know {
@@ -1138,13 +1183,13 @@ a.lineup-item:hover { border-color: var(--accent); color: var(--accent); opacity
 .venue-good-to-know-items {
   color: var(--text);
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: .12em;
   text-transform: uppercase;
 }
 .venue-good-to-know p {
   margin: 12px 0 0;
-  color: var(--text-a62);
+  color: var(--meta);
   font-size: 12px;
 }
 .venue-events,
@@ -1162,8 +1207,8 @@ a.lineup-item:hover { border-color: var(--accent); color: var(--accent); opacity
   border-top: 1px solid var(--text-a12);
 }
 .venue-detail-v2 .festival-section-heading h2 { margin: 0; font-size: 44px; line-height: .95; }
-.venue-detail-v2 .festival-section-heading a { color: var(--text-a72); }
-.venue-detail-v2 .festival-section-heading a:hover { color: var(--accent); }
+.venue-detail-v2 .festival-section-heading a { color: var(--text); }
+.venue-detail-v2 .festival-section-heading a:hover { color: var(--accent-ink); }
 .venue-event-tabs { justify-content: flex-end; gap: 8px; }
 .venue-event-tabs .chip { min-height: 36px; }
 .venue-event-columns,
@@ -1176,13 +1221,13 @@ a.lineup-item:hover { border-color: var(--accent); color: var(--accent); opacity
 }
 .venue-event-columns {
   padding: 0 0 10px;
-  color: var(--text-a62);
+  color: var(--meta);
 }
 .venue-event-row {
   padding: 16px 0;
   border-top: 1px solid var(--text-a10);
 }
-.venue-event-row:hover .venue-event-name { color: var(--accent); }
+.venue-event-row:hover .venue-event-name { color: var(--accent-ink); }
 .venue-event-date {
   display: flex;
   min-width: 0;
@@ -1203,7 +1248,7 @@ a.lineup-item:hover { border-color: var(--accent); color: var(--accent); opacity
 }
 .venue-event-lineup {
   min-width: 0;
-  color: var(--text-a72);
+  color: var(--text);
   font-size: 14px;
   line-height: 1.35;
   overflow-wrap: normal;
@@ -1230,16 +1275,16 @@ a.lineup-item:hover { border-color: var(--accent); color: var(--accent); opacity
   overflow-wrap: normal;
   word-break: keep-all;
 }
-.venue-nearby-card:hover .venue-nearby-name { color: var(--accent); }
+.venue-nearby-card:hover .venue-nearby-name { color: var(--accent-ink); }
 .venue-stories { margin-top: 96px; }
 .venue-faq { margin-top: 96px; }
 .venue-detail-v2 .festival-faq-details { margin-top: 0; }
 .venue-detail-v2 .festival-faq-list details { padding: 0 0 24px; border-top: 1px solid var(--text-a10); }
 .venue-detail-v2 .festival-faq-list summary { padding-top: 18px; cursor: pointer; list-style: none; font-size: 16px; font-weight: 400; line-height: 1.6; }
 .venue-detail-v2 .festival-faq-list summary::-webkit-details-marker { display: none; }
-.venue-detail-v2 .festival-faq-answer { max-width: 760px; padding-top: 10px; color: var(--text-a72); font-size: 14px; line-height: 1.85; }
+.venue-detail-v2 .festival-faq-answer { max-width: 760px; padding-top: 10px; color: var(--text); font-size: 14px; line-height: 1.85; }
 .venue-detail-v2 .festival-faq-answer p { margin: 0; }
-.venue-detail-v2 .festival-faq-answer a { color: var(--accent); overflow-wrap: anywhere; }
+.venue-detail-v2 .festival-faq-answer a { color: var(--accent-ink); overflow-wrap: anywhere; }
 .venue-footer { margin-top: 48px; padding-top: 32px; border-top: 1px solid var(--text-a12); }
 
 @media (max-width: 900px) {
@@ -1398,7 +1443,7 @@ a.lineup-item:hover { border-color: var(--accent); color: var(--accent); opacity
   color: rgba(240,237,232,.92);
   font-family: var(--font-body);
   font-size: 20px;
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.5;
   letter-spacing: 0;
   text-transform: none;
@@ -1477,11 +1522,12 @@ a.lineup-item:hover { border-color: var(--accent); color: var(--accent); opacity
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: var(--accent);
-  color: var(--text);
-  border: 1px solid var(--accent);
+  /* 赤は点と線だけ（運営の決定）。前は赤い面のボタンだった。明るい面に黒い字（2026-12 検収） */
+  background: var(--text);
+  color: var(--bg);
+  border: 1px solid var(--text);
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: .2em;
   text-transform: uppercase;
   white-space: nowrap;
@@ -1494,17 +1540,17 @@ a.lineup-item:hover { border-color: var(--accent); color: var(--accent); opacity
   color: var(--text);
   border: 1px solid var(--text-a40);
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: .2em;
   text-transform: uppercase;
 }
 .festival-design-v2 .festival-social-link {
   width: auto;
 }
-.festival-design-v2 .festival-action-buttons .btn:hover { background: var(--accent-weak, #a82f31); border-color: var(--accent-weak, #a82f31); }
+.festival-design-v2 .festival-action-buttons .btn:hover { background: transparent; color: var(--text); border-color: var(--accent); }
 .festival-design-v2 .festival-action-buttons .btn2:hover,
-.festival-design-v2 .festival-action-buttons .btn2[aria-pressed="true"] { color: var(--accent); border-color: var(--accent); }
-.festival-design-v2 .festival-shared { color: var(--text-a62); }
+.festival-design-v2 .festival-action-buttons .btn2[aria-pressed="true"] { color: var(--accent-ink); border-color: var(--accent); }
+.festival-design-v2 .festival-shared { color: var(--meta); }
 .festival-design-v2 .tabs {
   display: flex;
   gap: 4px;
@@ -1518,10 +1564,10 @@ a.lineup-item:hover { border-color: var(--accent); color: var(--accent); opacity
   border: 0;
   border-bottom: 2px solid transparent;
   background: transparent;
-  color: var(--text-a62);
+  color: var(--meta);
   cursor: pointer;
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: .2em;
   text-transform: uppercase;
   white-space: nowrap;
@@ -1560,9 +1606,9 @@ a.lineup-item:hover { border-color: var(--accent); color: var(--accent); opacity
 .festival-design-v2 .festival-overview-copy .festival-summary {
   max-width: 720px;
   margin: 0;
-  color: var(--text-a92);
+  color: var(--text);
   font-size: 22px;
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.7;
 }
 .festival-design-v2 .festival-overview-copy .festival-description-inline p { margin: 0; }
@@ -1603,7 +1649,7 @@ a.lineup-item:hover { border-color: var(--accent); color: var(--accent); opacity
   aspect-ratio: 4 / 3;
   margin-bottom: 14px;
   overflow: hidden;
-  background-color: var(--text-a03);
+  background-color: var(--bg); /* 自前の不透明な地。地図が出るまで・出ない時も後ろの線と重ならない（2026-12 検収） */
   background-image:
     repeating-linear-gradient(90deg, var(--text-a08) 0 1px, transparent 1px 48px),
     repeating-linear-gradient(0deg, var(--text-a08) 0 1px, transparent 1px 48px);
@@ -1646,23 +1692,26 @@ a.lineup-item:hover { border-color: var(--accent); color: var(--accent); opacity
   border: 1px solid var(--line);
   background: rgba(8,8,8,.78);
 }
-.festival-design-v2 .festival-map-link:hover { color: var(--accent); }
+.festival-design-v2 .festival-map-link:hover { color: var(--accent-ink); }
 .festival-design-v2 .festival-map .leaflet-container {
   width: 100%;
   height: 100%;
   background: #080808;
   touch-action: auto;
 }
-.festival-design-v2 .festival-map .leaflet-control-attribution {
+/* プログラムの道順の地図（.festival-route-map）の出典の表示も同じ暗い札に（Leaflet の既定の白い札と青い字は比 3.14。2026-12 段D の検収） */
+.festival-design-v2 .festival-map .leaflet-control-attribution,
+.festival-design-v2 .festival-route-map .leaflet-control-attribution {
   z-index: 450;
   padding: 2px 6px;
   color: rgba(240,237,232,.62);
   background: rgba(8,8,8,.72);
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: .02em;
 }
-.festival-design-v2 .festival-map .leaflet-control-attribution a { color: rgba(240,237,232,.82); }
+.festival-design-v2 .festival-map .leaflet-control-attribution a,
+.festival-design-v2 .festival-route-map .leaflet-control-attribution a { color: rgba(240,237,232,.82); }
 .festival-design-v2 .festival-map .leaflet-control-zoom a {
   color: var(--text);
   border-color: var(--line);
@@ -1701,19 +1750,19 @@ a.lineup-item:hover { border-color: var(--accent); color: var(--accent); opacity
   line-height: 1.05;
 }
 .festival-design-v2 .festival-feature-story-sub {
-  color: rgba(240,237,232,.9);
+  color: var(--text);
   font-family: var(--font-body);
   font-size: 14px;
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.5;
   letter-spacing: 0;
   text-transform: none;
   word-break: keep-all;
   overflow-wrap: break-word;
 }
-.festival-design-v2 .festival-feature-story:hover .festival-feature-story-title { color: var(--accent); }
-.festival-design-v2 .festival-ended-notice { margin: 0; padding: 16px 0 0; color: var(--text-a72); }
-.festival-design-v2 .festival-empty { margin: 0; color: var(--text-a62); }
+.festival-design-v2 .festival-feature-story:hover .festival-feature-story-title { color: var(--accent-ink); }
+.festival-design-v2 .festival-ended-notice { margin: 0; padding: 16px 0 0; color: var(--text); }
+.festival-design-v2 .festival-empty { margin: 0; color: var(--meta); }
 .festival-design-v2 .detail-lineup-list {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1738,8 +1787,8 @@ a.lineup-item:hover { border-color: var(--accent); color: var(--accent); opacity
   align-items: center;
   justify-content: center;
   background: rgba(240,237,232,.06);
-  color: var(--text-a62);
-  font-size: 11px;
+  color: var(--meta);
+  font-size: 12px;
   letter-spacing: .02em;
 }
 .festival-design-v2 .festival-act-number-image {
@@ -1760,8 +1809,9 @@ a.lineup-item:hover { border-color: var(--accent); color: var(--accent); opacity
   bottom: 4px;
   padding: 3px 4px;
   background: rgba(8,8,8,.72);
-  color: var(--text);
-  font-size: 9px;
+  /* 写真の上の暗い札の字。明るい色に決めて置く（2026-12 段D の検収） */
+  color: #f0ede8;
+  font-size: 12px;
   line-height: 1;
 }
 .festival-design-v2 .festival-act .lineup-item {
@@ -1778,18 +1828,18 @@ a.lineup-item:hover { border-color: var(--accent); color: var(--accent); opacity
   overflow-wrap: normal;
   word-break: normal;
 }
-.festival-design-v2 .festival-act a.lineup-item:hover { color: var(--accent); }
+.festival-design-v2 .festival-act a.lineup-item:hover { color: var(--accent-ink); }
 .festival-design-v2 .edition-lineup + .edition-lineup { margin-top: 40px; }
 .festival-design-v2 .edition-lineup h3 {
   margin: 0 0 12px;
-  color: var(--text-a62);
+  color: var(--meta);
   font-family: var(--font-display);
   font-size: 30px;
   font-weight: 400;
   line-height: 1;
 }
 .festival-design-v2 .lineup-more { margin-top: 18px; grid-column: 1 / -1; }
-.festival-design-v2 .lineup-more summary { display: inline-block; cursor: pointer; color: var(--text-a62); font-family: var(--font-mono); font-size: 9px; letter-spacing: .16em; }
+.festival-design-v2 .lineup-more summary { display: inline-block; cursor: pointer; color: var(--meta); font-family: var(--font-mono); font-size: 12px; letter-spacing: .16em; }
 .festival-design-v2 .lineup-more summary::-webkit-details-marker { display: none; }
 .festival-design-v2 .festival-past-lineups { margin-top: 56px; }
 .festival-design-v2 .festival-past-lineups > h3 { margin: 0 0 24px; }
@@ -1804,7 +1854,7 @@ a.lineup-item:hover { border-color: var(--accent); color: var(--accent); opacity
 }
 .festival-design-v2 .festival-edition-year { font-size: 32px; line-height: 1; opacity: .7; }
 .festival-design-v2 .festival-edition-name { font-size: 17px; font-weight: 400; }
-.festival-design-v2 .festival-edition-place { color: var(--text-a72); font-size: 14px; line-height: 1.45; }
+.festival-design-v2 .festival-edition-place { color: var(--text); font-size: 14px; line-height: 1.45; }
 .festival-design-v2 .festival-editions-v2 .editions-timeline-wrap { overflow-x: auto; }
 .festival-design-v2 .festival-editions-v2 .editions-timeline { width: 100%; min-width: 560px; margin: 0; border-collapse: collapse; }
 .festival-design-v2 .festival-editions-v2 .editions-timeline caption,
@@ -1818,9 +1868,9 @@ a.lineup-item:hover { border-color: var(--accent); color: var(--accent); opacity
   text-align: left;
   vertical-align: top;
 }
-.festival-design-v2 .festival-editions-v2 .edition-year { width: 18%; color: var(--text-a62); font-family: var(--font-display); font-size: 32px; font-weight: 400; line-height: 1; }
-.festival-design-v2 .festival-editions-v2 .edition-date { color: var(--text-a62); font-family: var(--font-mono); font-size: 9px; letter-spacing: .12em; text-transform: uppercase; }
-.festival-design-v2 .festival-editions-v2 .edition-place { color: var(--text-a72); font-size: 14px; line-height: 1.5; }
+.festival-design-v2 .festival-editions-v2 .edition-year { width: 18%; color: var(--meta); font-family: var(--font-display); font-size: 32px; font-weight: 400; line-height: 1; }
+.festival-design-v2 .festival-editions-v2 .edition-date { color: var(--meta); font-family: var(--font-mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; }
+.festival-design-v2 .festival-editions-v2 .edition-place { color: var(--text); font-size: 14px; line-height: 1.5; }
 .festival-design-v2 .festival-faq { margin-top: 64px; }
 .festival-design-v2 .festival-faq-details h2,
 .artist-detail-v2 .festival-faq-details h2 { margin-bottom: 20px; }
@@ -1831,39 +1881,39 @@ a.lineup-item:hover { border-color: var(--accent); color: var(--accent); opacity
 .festival-design-v2 .festival-faq-list summary::-webkit-details-marker,
 .artist-detail-v2 .festival-faq-list summary::-webkit-details-marker { display: none; }
 .festival-design-v2 .festival-faq-answer,
-.artist-detail-v2 .festival-faq-answer { max-width: 760px; padding-top: 10px; color: var(--text-a72); font-size: 14px; line-height: 1.85; }
+.artist-detail-v2 .festival-faq-answer { max-width: 760px; padding-top: 10px; color: var(--text); font-size: 14px; line-height: 1.85; }
 .festival-design-v2 .festival-faq-answer p,
 .artist-detail-v2 .festival-faq-answer p { margin: 0; }
 .festival-design-v2 .festival-faq-answer a,
-.artist-detail-v2 .festival-faq-answer a { color: var(--accent); overflow-wrap: anywhere; }
+.artist-detail-v2 .festival-faq-answer a { color: var(--accent-ink); overflow-wrap: anywhere; }
 .festival-design-v2 .festival-stories-panel .related-stories h2 {
-  margin: 0 0 20px; color: var(--text-a72); font-family: var(--font-mono); font-size: 10px; letter-spacing: .2em; text-transform: uppercase;
+  margin: 0 0 20px; color: var(--text); font-family: var(--font-mono); font-size: 12px; letter-spacing: .2em; text-transform: uppercase;
 }
 .festival-design-v2 .festival-stories-panel .related-story-card {
   display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 22px; align-items: center;
   padding: 18px 0; border-top: 1px solid var(--text-a12);
 }
 .festival-design-v2 .festival-stories-panel .related-story-thumb { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
-.festival-design-v2 .festival-stories-panel .related-story-meta { margin-bottom: 8px; color: var(--accent); }
+.festival-design-v2 .festival-stories-panel .related-story-meta { margin-bottom: 8px; color: var(--accent-ink); }
 .festival-design-v2 .festival-stories-panel .related-story-title { font-family: var(--font-display); font-size: 30px; line-height: 1.05; }
 .festival-design-v2 .festival-stories-panel .related-story-title span { display: block; }
 .festival-design-v2 .festival-stories-panel .related-story-title .story-title-sub {
   margin-top: 10px;
-  color: rgba(240,237,232,.9);
+  color: var(--text);
   font-family: var(--font-body);
   font-size: 14px;
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.5;
   letter-spacing: 0;
   text-transform: none;
   word-break: keep-all;
   overflow-wrap: break-word;
 }
-.festival-design-v2 .festival-stories-panel .related-story-card:hover .related-story-title { color: var(--accent); }
+.festival-design-v2 .festival-stories-panel .related-story-card:hover .related-story-title { color: var(--accent-ink); }
 .festival-design-v2 .festival-lower-content { padding-top: 104px; }
 .festival-design-v2 .festival-share-section, .detail-share-section { padding: 18px 0 44px; border-top: 1px solid var(--text-a12); }
 .festival-design-v2 .share-buttons, .detail-share-section .share-buttons { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-.festival-design-v2 .share-buttons-label, .detail-share-section .share-buttons-label { margin-right: 8px; color: var(--text-a62); font-family: var(--font-mono); font-size: 9px; letter-spacing: .2em; }
+.festival-design-v2 .share-buttons-label, .detail-share-section .share-buttons-label { margin-right: 8px; color: var(--meta); font-family: var(--font-mono); font-size: 12px; letter-spacing: .2em; }
 .festival-design-v2 .share-btn, .detail-share-section .share-btn { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; min-width: 44px; padding: 0; border: 1px solid var(--text-a12); background: transparent; color: var(--text); cursor: pointer; }
 .festival-design-v2 .share-btn svg, .detail-share-section .share-btn svg { width: 14px; height: 14px; fill: currentColor; }
 .festival-design-v2 .share-copy-btn svg, .detail-share-section .share-copy-btn svg, .festival-design-v2 .share-image-btn svg, .detail-share-section .share-image-btn svg { fill: none; stroke: currentColor; stroke-width: 1.5; }
@@ -1876,21 +1926,21 @@ a.lineup-item:hover { border-color: var(--accent); color: var(--accent); opacity
 .festival-design-v2 .festival-section-heading h2,
 .artist-detail-v2 .festival-section-heading h2 { margin: 0; font-size: 44px; line-height: .95; }
 .festival-design-v2 .festival-section-heading a,
-.artist-detail-v2 .festival-section-heading a { color: var(--text-a72); }
+.artist-detail-v2 .festival-section-heading a { color: var(--text); }
 .festival-design-v2 .festival-section-heading a:hover,
-.artist-detail-v2 .festival-section-heading a:hover { color: var(--accent); }
+.artist-detail-v2 .festival-section-heading a:hover { color: var(--accent-ink); }
 .festival-design-v2 .related-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
 .festival-design-v2 .related-card { display: block; min-width: 0; background: transparent; }
 .festival-design-v2 .related-card-img { aspect-ratio: 3 / 2; overflow: hidden; background: var(--text-a04); }
 .festival-design-v2 .related-card-img img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .7s cubic-bezier(.2,.7,.2,1); }
 .festival-design-v2 .related-card:hover .related-card-img img { transform: scale(1.04); }
 .festival-design-v2 .related-card-info { padding-top: 12px; }
-.festival-design-v2 .related-card-date { margin-bottom: 8px; color: var(--accent); font-family: var(--font-display); font-size: 34px; line-height: .95; }
+.festival-design-v2 .related-card-date { margin-bottom: 8px; color: var(--accent-ink); font-family: var(--font-display); font-size: 34px; line-height: .95; }
 .festival-design-v2 .related-card-name { font-size: 16px; font-weight: 400; line-height: 1.3; }
-.festival-design-v2 .related-card-loc { margin-top: 4px; color: var(--text-a62); font-family: var(--font-mono); font-size: 9px; letter-spacing: .12em; text-transform: uppercase; }
+.festival-design-v2 .related-card-loc { margin-top: 4px; color: var(--meta); font-family: var(--font-mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; }
 .article-detail .article-share .share-btn { box-sizing: border-box; width: 44px; height: 44px; min-width: 44px; }
 .festival-design-v2 .article-footer { margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--text-a12); }
-.festival-design-v2 .detail-back { display: inline-flex; align-items: center; gap: 12px; color: var(--text-a62); font-family: var(--font-mono); font-size: 10px; letter-spacing: .15em; text-transform: uppercase; }
+.festival-design-v2 .detail-back { display: inline-flex; align-items: center; gap: 12px; color: var(--meta); font-family: var(--font-mono); font-size: 12px; letter-spacing: .15em; text-transform: uppercase; }
 .festival-design-v2 .detail-back:hover { color: var(--text); }
 .festival-design-v2 .detail-back .arrow { position: relative; display: inline-block; width: 24px; height: 1px; background: var(--text); }
 .festival-design-v2 .detail-back .arrow::before { content: ''; position: absolute; left: 0; top: -3px; width: 7px; height: 7px; border-left: 1px solid var(--text); border-bottom: 1px solid var(--text); transform: rotate(45deg); }
@@ -1960,7 +2010,7 @@ a.lineup-item:hover { border-color: var(--accent); color: var(--accent); opacity
 .article-detail .related-festivals { margin-top: 56px; }
 
 .article-detail .related-festivals h2 {
-  font-family: var(--font-mono); font-size: 10px; letter-spacing: .2em;
+  font-family: var(--font-mono); font-size: 12px; letter-spacing: .2em;
   text-transform: uppercase; opacity: .62; margin: 0 0 18px; font-weight: 400;
 }
 .article-detail .related-festivals-track {
@@ -1987,8 +2037,8 @@ a.lineup-item:hover { border-color: var(--accent); color: var(--accent); opacity
 .article-detail .related-card-info { padding: 16px 0; }
 .article-detail .related-card-date,
 .article-detail .related-card-loc {
-  font-family: var(--font-mono); font-size: 9px; letter-spacing: .15em;
-  opacity: .62; text-transform: uppercase;
+  font-family: var(--font-mono); font-size: 12px; letter-spacing: .15em;
+  color: var(--meta); text-transform: uppercase;
 }
 .article-detail .related-card-date { margin-bottom: 8px; }
 .article-detail .related-card-name {
@@ -2035,8 +2085,8 @@ a.lineup-item:hover { border-color: var(--accent); color: var(--accent); opacity
   text-overflow: ellipsis; white-space: nowrap;
 }
 .article-detail .article-entity-meta {
-  margin-top: 7px; overflow: hidden; color: var(--text-a62);
-  font: 10px/1.2 var(--font-mono); letter-spacing: .08em;
+  margin-top: 7px; overflow: hidden; color: var(--meta);
+  font: 12px/1.2 var(--font-mono); letter-spacing: .08em;
   text-overflow: ellipsis; white-space: nowrap;
 }
 
@@ -2063,7 +2113,7 @@ a.lineup-item:hover { border-color: var(--accent); color: var(--accent); opacity
 
 .related-story-title .story-title-short { display: block; }
 .related-story-title .story-title-sub {
-  display: block; margin-top: .25em; font-size: .8em; font-weight: 300;
+  display: block; margin-top: .25em; font-size: .8em; font-weight: 400;
   opacity: .85; line-height: 1.4;
 }
 @media (max-width: 600px) {
@@ -2092,33 +2142,40 @@ a.lineup-item:hover { border-color: var(--accent); color: var(--accent); opacity
 .article-hero { height: clamp(480px, 80vh, 920px); }
 .article-hero-overlay { padding: clamp(28px, 5vw, 64px); }
 .article-hero-overlay h1 { font-size: clamp(34px, 5.5vw, 76px); max-width: 1100px; }
-.article-hero-meta { display: none; }
 .article-specs { display: flex; flex-direction: column; gap: 18px; margin: 0; padding: 0; border: 0; }
 .article-specs > div { min-width: 0; padding: 0; border: 0; }
-.article-specs dt, .article-overview dt { margin-bottom: 4px; font: 9px var(--font-mono); letter-spacing: .15em; text-transform: uppercase; color: var(--text-a62); }
+.article-specs dt, .article-overview dt { margin-bottom: 4px; font: 12px var(--font-mono); letter-spacing: .15em; text-transform: uppercase; color: var(--meta); }
 .article-specs dd { margin: 0; font: 12px/1.4 var(--font-body); letter-spacing: 0; text-transform: none; overflow-wrap: anywhere; }
-.article-updated { display: block; margin-top: 4px; font-size: 10px; }
+.article-updated { display: block; margin-top: 4px; font-size: 12px; }
 .article-festival, .article-overview, .article-sidebar-back { border-top: 1px solid var(--line-strong); padding-top: 14px; }
 .article-festival-desktop { display: flex; flex-direction: column; gap: 12px; }
 .article-festival-name { font-size: 34px; line-height: 1.05; }
 .article-festival-details { color: var(--text); }
-.article-festival-details:hover, .article-sidebar-back:hover { color: var(--accent); }
+.article-festival-details:hover, .article-sidebar-back:hover { color: var(--accent-ink); }
 .article-festival-mobile { display: none; }
 .article-overview h2 { margin: 0 0 14px; font-weight: 400; }
 .article-overview dl { display: flex; flex-direction: column; gap: 12px; margin: 0; }
 .article-overview-row dd { margin: 0; font: 12px/1.5 var(--font-body); overflow-wrap: anywhere; }
 .article-overview-artists { display: flex; flex-wrap: wrap; gap: 0 6px; }
-.article-overview-artists .ent { color: var(--accent); border-bottom: 1px dotted var(--accent-a50); }
-.article-overview-sep { color: var(--text-a50); }
-.article-overview-row.is-status dd { color: var(--accent); text-transform: uppercase; }
-.article-overview-source { margin: 16px 0 0; color: var(--text-a40); font-size: 9px; letter-spacing: .08em; }
-.article-sidebar-back { display: block; color: var(--text-a62); }
+.article-overview-artists .ent { color: var(--accent-ink); border-bottom: 1px dotted var(--accent-a50); }
+.article-overview-sep { color: var(--meta); }
+.article-overview-row.is-status dd { color: var(--accent-ink); text-transform: uppercase; }
+.article-overview-source { margin: 16px 0 0; color: var(--meta); font-size: 12px; letter-spacing: .08em; }
+.article-sidebar-back { display: block; color: var(--meta); }
 /* スマホで読点・句点のまとまりが1行に入るよう6vw（390pxで約15文字）。7.5vwでは塊の途中で折れて行が増えた（2026-11-03実測186→149行）。 */
-.article-body h2:not(:where([data-hl])), .article-body :is(h2,h3,h4):where([data-hl="2"]) { clear: both; font-size: clamp(21px, 6vw, 34px); line-height: 1.1; }
-.article-body h3:not(:where([data-hl])), .article-body :is(h2,h3,h4):where([data-hl="3"]) { clear: both; font: 400 13px/1.45 var(--font-mono); letter-spacing: .12em; color: var(--accent); text-transform: uppercase; }
+.article-body h2:not(:where([data-hl])), .article-body :is(h2,h3,h4):where([data-hl="2"]) { clear: both; font-size: 34px; line-height: 1.15; }
+/* 小見出し h3: 20px 太字・本文の書体・文字の色（2026-12 読みやすさ改修。前は mono 13px の赤） */
+.article-body h3:not(:where([data-hl])), .article-body :is(h2,h3,h4):where([data-hl="3"]) { clear: both; font: 700 20px/1.5 var(--font-body); letter-spacing: 0; color: var(--text); text-transform: none; }
 .article-body h4:not(:where([data-hl])), .article-body :is(h2,h3,h4):where([data-hl="4"]) { clear: both; font: 400 24px/.95 var(--font-display); }
-.article-body blockquote { clear: both; border-left: 2px solid var(--accent); padding: 8px 0 8px 24px; margin: 32px 0; font-style: italic; text-align: left; }
+/* 引用: 左に赤い細い線（3px・点と線だけの赤）、文字は --text（運営の決定） */
+.article-body blockquote { clear: both; border-left: 3px solid var(--accent); padding: 4px 0 4px 22px; margin: 2em 0; font-style: normal; font-size: 18px; line-height: 1.9; font-weight: 500; color: var(--text); text-align: left; }
 .article-body blockquote::before, .article-body blockquote::after { display: none; }
+/* article-fx.css は線を ::before の動きで描き、border-left を透明にする。上の行で ::before を消しているため、
+   前は線が出ていなかった（2026-12 ユニット3で実測）。線は border-left で常に出す（.article-detail で強くする） */
+.article-detail .article-body blockquote { border-left-color: var(--accent); }
+/* h2 は見本どおり「上に線」だけ。article-fx.css の下の赤い線（::after の動き）は、上の線と二重になるので出さない（2026-12 ユニット3） */
+.article-detail .article-body h2:not(:where([data-hl]))::after, .article-detail .article-body :is(h2,h3,h4):where([data-hl="2"])::after { display: none; }
+.article-detail .article-body h2:not(:where([data-hl])), .article-detail .article-body :is(h2,h3,h4):where([data-hl="2"]) { padding-bottom: 0; }
 .article-body .info { clear: both; border-top: 1px solid var(--text-a12); border-bottom: 1px solid var(--text-a12); padding: 16px 0; font-family: var(--font-mono); font-size: .85em; }
 .article-related-stories { margin-top: 80px; }
 .article-related-stories .related-stories h2 { margin: 0 0 20px; font: 40px/.95 var(--font-display); text-transform: uppercase; }
@@ -2136,9 +2193,9 @@ a.lineup-item:hover { border-color: var(--accent); color: var(--accent); opacity
 .article-detail .related-festivals-track .related-card { min-width: 0; max-width: none; flex-basis: auto; }
 .article-detail .related-card-img { aspect-ratio: 3 / 2; }
 .article-detail .related-card-info { padding: 16px 0; }
-.article-detail .related-card-date, .article-detail .related-card-loc { font: 9px var(--font-mono); letter-spacing: .15em; opacity: .62; text-transform: uppercase; }
+.article-detail .related-card-date, .article-detail .related-card-loc { font: 12px var(--font-mono); letter-spacing: .15em; color: var(--meta); text-transform: uppercase; }
 .article-detail .related-card-name { font: 24px/.95 var(--font-display); margin: 8px 0 6px; text-transform: uppercase; }
-.article-detail .related-card-status { color: var(--accent); }
+.article-detail .related-card-status { color: var(--accent-ink); }
 .article-footer { margin-top: 48px; padding-top: 32px; }
 
 @media (max-width: 900px) {
@@ -2146,10 +2203,6 @@ a.lineup-item:hover { border-color: var(--accent); color: var(--accent); opacity
   .article-hero { height: min(80vh, 640px); }
   .article-hero-overlay { padding: 48px 16px 28px; }
   .article-hero-overlay-inner { max-width: none; }
-  .article-hero-meta { position: absolute; z-index: 1; top: 24px; right: 12px; display: flex; flex-direction: column; gap: 14px; margin: 0; writing-mode: vertical-rl; text-orientation: sideways; font: 10px var(--font-mono); letter-spacing: .08em; text-transform: none; }
-  .article-hero-meta div { display: flex; align-items: flex-start; gap: 6px; }
-  .article-hero-meta dt { color: var(--text-a50); }
-  .article-hero-meta dd { margin: 0; color: var(--text-a85); }
   .article-hero + .article-main-grid { margin-top: 40px; }
   .article-main-grid { display: block; }
   .article-content { max-width: none; }
@@ -2175,7 +2228,11 @@ a.lineup-item:hover { border-color: var(--accent); color: var(--accent); opacity
   .article-detail .related-festivals-track .related-card { flex: 0 0 240px; scroll-snap-align: start; }
   .article-detail .related-card-name { font-size: 24px; }
   .article-detail .article-body { font-size: 16px; line-height: 1.9; }
-  .article-detail .article-body h2:not(:where([data-hl])), .article-detail .article-body :is(h2,h3,h4):where([data-hl="2"]) { margin-top: 2.4em; }
+  .article-detail .article-body h2:not(:where([data-hl])), .article-detail .article-body :is(h2,h3,h4):where([data-hl="2"]) { margin-top: 2.4em; font-size: min(28px, 7.3vw); }
+  /* 携帯の h2 は 28px（見本）。幅 360 だけ少し小さく（26.3px）: 12字のカタカナ語（コミュニティギャザリング）が
+     28px では列（328px）に入らず語の途中で折れた（check_article_heading_breaks.mjs が 360px で検出）。390 以上は 28px */
+  .article-detail .article-body h3:not(:where([data-hl])), .article-detail .article-body :is(h2,h3,h4):where([data-hl="3"]) { font-size: 18px; }
+  .article-detail .article-body blockquote { font-size: 16.5px; padding-left: 16px; }
 }
 
 @media (max-width: 600px) {
@@ -2185,3 +2242,13 @@ a.lineup-item:hover { border-color: var(--accent); color: var(--accent); opacity
   .article-body .tj-cal-month li { grid-template-columns: 1fr; gap: 4px; padding: 12px 0; }
   .article-body .tj-cal-month li a { font-size: 16px; }
 }
+
+/* 単独の小さなリンク（詳細ページのパンくず・「All artists →」のような一覧へのリンク・一覧へ戻るリンク・地図のリンク）の
+   押せる高さを 24px 以上にする。文字の大きさは変えず、上下に 4px の余白を足し、並びが動かないよう同じ分だけ外の余白を引く
+   （display:inline の物は余白を足しても行の高さが変わらないので、余白だけ）。2026-12 読みやすさ改修 ユニットF。 */
+.artist-breadcrumb a, .venue-breadcrumb a, .festival-section-heading > a.mono, .fact > a.mono.red, .article-festival-details { padding-block: 4px; margin-block: -4px; }
+.venue-fact-link, .artist-booking-line a, .tj-event-name-link { padding-block: 4px; }
+/* 一覧へ戻るリンクは生成物が style="margin:0" を直に書いているので、外の余白だけ !important で上書きする（足した余白と同じ分）。 */
+.article-footer :is(.article-back, .detail-back) { padding-block: 4px; margin-top: -4px !important; margin-bottom: -4px !important; }
+.artist-footer .article-back { margin-bottom: 56px !important; }
+@media (max-width: 768px) { .article-detail .article-footer .article-back { padding-block: 10px; margin-top: 0 !important; margin-bottom: 0 !important; } }

@@ -1,0 +1,53 @@
+{
+  "_note": "TOKYO PARTY TOUR のデータ（手で書く1枚）。scripts/build-detail-pages.mjs が読んで /tour.html と /en/tour.html とトップのツアーの枠を作る。曜日は書かない（date から計算。金曜と土曜以外はビルドが止まる）。sales_open が false か、form_action か form_entries のどれかが空の間は「受付は準備中」で出す。block_image と block_image_mobile は、トップのツアーの枠の背景の写真（LP からのパス。例 images/tour/tour-block.webp。携帯用は幅 860px 以下で使う）。両方 \"\" にすると背景の写真なし。写真を差し替える時は、LP/images/tour/ の2枚を同じ名前で置き換えるか、新しいファイルを置いてこの2つの欄を変える。",
+  "sales_open": false,
+  "form_action": "",
+  "form_view_url": "",
+  "form_entries": {
+    "name": "",
+    "email": "",
+    "whatsapp": "",
+    "people": "",
+    "date": "",
+    "instagram": "",
+    "notes": "",
+    "agreement": "",
+    "source": "",
+    "page_lang": ""
+  },
+  "block_image": "images/tour/tour-block.webp",
+  "block_image_mobile": "images/tour/tour-block-mobile.webp",
+  "price_usd": 80,
+  "min_guests": 3,
+  "max_guests": 10,
+  "meet_time": "22:00",
+  "meet_area_en": "Shibuya area",
+  "meet_area_ja": "渋谷エリア",
+  "first_tours_en": "late January 2027",
+  "first_tours_ja": "2027年1月後半",
+  "guides": {
+    "shibata": {
+      "name_en": "Tatsuya Shibata",
+      "name_ja": "柴田達也",
+      "role_en": "Editor-in-Chief, Techno Japan",
+      "role_ja": "TECHNO JAPAN 編集長",
+      "bio_en": "",
+      "bio_ja": "",
+      "photo": "",
+      "instagram": "",
+      "confirmed": false
+    },
+    "joma": {
+      "name_en": "JOMA",
+      "name_ja": "JOMA",
+      "role_en": "Guide",
+      "role_ja": "案内役",
+      "bio_en": "",
+      "bio_ja": "",
+      "photo": "",
+      "instagram": "",
+      "confirmed": false
+    }
+  },
+  "dates": []
+}

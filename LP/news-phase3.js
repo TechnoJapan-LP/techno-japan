@@ -2,7 +2,7 @@
   'use strict';
 
   const NEWS_HUB_STATE_KEY = 'tj:news-hub-state:v1';
-  const NEWS_QUERY_KEYS = ['category', 'tag', 'limit', 'sort'];
+  const NEWS_QUERY_KEYS = ['category', 'region', 'tag', 'limit', 'sort'];
   const isEnglish = document.documentElement.lang === 'en';
   /* 予約公開した記事は publishAt（日本時間）の日付が実際の公開日。data-hub.js の date は
      原稿を作った日のままのことがある。詳細ページは scripts/lib/article-published.mjs が
@@ -20,7 +20,17 @@
   const published = (typeof ARTICLES !== 'undefined' ? ARTICLES : [])
     .map((article) => (article && article.publishAt ? { ...article, date: publishedDate(article) } : article))
     .filter((article) => String(article?.status || '').toLowerCase() !== 'draft');
-  const state = { category: 'ALL', tag: null, sort: 'latest', visible: 12 };
+  const state = { category: 'ALL', region: 'ALL', tag: null, sort: 'latest', visible: 12 };
+  /* 分け方（2026-12 読みやすさ改修 ユニット4）。名前と地域の表は magazine.js の TJ_TAXONOMY（1か所）。 */
+  const TAX = window.TJ_TAXONOMY || { categories: [], regions: [], tags: [] };
+  const festivalsById = new Map((typeof FESTIVALS !== 'undefined' ? FESTIVALS : []).map((festival) => [String(festival.id), festival]));
+  const regionCache = new Map();
+  const regionsOf = (article) => {
+    if (!regionCache.has(article.id)) regionCache.set(article.id, typeof tjArticleRegions === 'function' ? tjArticleRegions(article, festivalsById) : []);
+    return regionCache.get(article.id);
+  };
+  const categoryName = (value) => (typeof tjTaxCategoryName === 'function' ? tjTaxCategoryName(value) : String(value || ''));
+  const taxLabel = (item) => (typeof tjTaxLabel === 'function' ? tjTaxLabel(item) : escapeHtml(item?.en || ''));
   let popularity = null;
   let popularityError = false;
   let popularityLoading = false;
@@ -74,7 +84,7 @@
   }
 
   function metaMarkup(article, featured = false) {
-    return `<div class="mono red news-meta">${featured ? 'Feature · ' : ''}${escapeHtml(article.category || '')} · ${escapeHtml(dateDots(article.date))}</div>`;
+    return `<div class="mono red news-meta">${featured ? 'Feature · ' : ''}${escapeHtml(categoryName(article.category))} · ${escapeHtml(dateDots(article.date))}</div>`;
   }
 
   function cardMarkup(article, kind, featured = false, index = 0) {
@@ -99,6 +109,8 @@
   function readStateFromUrl() {
     const params = new URLSearchParams(location.search);
     if (params.get('category')) state.category = params.get('category').toUpperCase();
+    const region = String(params.get('region') || '').toLowerCase();
+    if (TAX.regions.some((item) => item.value === region)) state.region = region;
     if (params.get('tag')) state.tag = sanitizeTag(params.get('tag'));
     const limit = Number(params.get('limit'));
     if (Number.isInteger(limit) && limit >= 12) state.visible = limit;
@@ -118,15 +130,18 @@
     return true;
   }
 
-  function syncUrl() {
+  /* push: 絞り込みのリンクを押した時は履歴を1つ足す（戻るで前の絞り込みに戻れる。段B の直し）。それ以外は置き換える。 */
+  function syncUrl(push = false) {
     const url = new URL(location.href);
     NEWS_QUERY_KEYS.forEach((key) => url.searchParams.delete(key));
     if (state.category !== 'ALL') url.searchParams.set('category', state.category);
+    if (state.region !== 'ALL') url.searchParams.set('region', state.region);
     if (state.tag) url.searchParams.set('tag', state.tag);
     if (state.sort === 'popular') url.searchParams.set('sort', 'popular');
     if (state.visible > 12) url.searchParams.set('limit', String(state.visible));
     url.hash = '';
-    history.replaceState(null, '', url);
+    if (push && url.href !== location.href) history.pushState(null, '', url);
+    else history.replaceState(null, '', url);
   }
 
   function saveHubState() {
@@ -144,23 +159,67 @@
     }
   }
 
+  const matchesCategory = (article, category = state.category) => category === 'ALL' || String(article.category || '').toUpperCase() === category;
+  const matchesRegion = (article, region = state.region) => region === 'ALL' || regionsOf(article).includes(region);
+  const matchesTag = (article) => !state.tag || (Array.isArray(article.tags) && article.tags.some((tag) => String(tag).toLowerCase() === state.tag.toLowerCase()));
+
   function filteredArticles() {
-    return [...published].sort(state.sort === 'popular' && popularity ? sortPopular : sortNewest).filter((article) => {
-      const categoryMatches = state.category === 'ALL'
-        ? true
-        : String(article.category || '').toUpperCase() === state.category;
-      const tagMatches = !state.tag || (Array.isArray(article.tags) && article.tags.some((tag) => String(tag).toLowerCase() === state.tag.toLowerCase()));
-      return categoryMatches && tagMatches;
-    });
+    return [...published].sort(state.sort === 'popular' && popularity ? sortPopular : sortNewest)
+      .filter((article) => matchesCategory(article) && matchesRegion(article) && matchesTag(article));
+  }
+
+  /* 絞り込みのリンク先。JS が無くても辿れるよう、ボタンは <a href> で出す（SEO A9）。
+     canonical は news.html のまま（新しいページは作らない）。 */
+  function filterHref(changes) {
+    const next = { ...state, ...changes };
+    const url = new URL(location.pathname, location.origin);
+    if (next.category !== 'ALL') url.searchParams.set('category', next.category);
+    if (next.region !== 'ALL') url.searchParams.set('region', next.region);
+    if (next.tag) url.searchParams.set('tag', next.tag);
+    if (next.sort === 'popular') url.searchParams.set('sort', 'popular');
+    return url.pathname + url.search;
+  }
+
+  /* 件数が0の時は数字を出さない（選んだ札に「0」と出さない。2026-12 読みやすさ改修 ユニットF）。 */
+  function chipLink(attr, value, label, count, active, href) {
+    return `<a class="chip tax-chip${active ? ' is-active' : ''}" href="${escapeHtml(href)}" ${attr}="${escapeHtml(value)}"${active ? ' aria-current="true"' : ''}>${label}${!count ? '' : ` <span class="tax-count">${count}</span>`}</a>`;
   }
 
   function renderCategoryNav() {
     const nav = document.getElementById('category-nav');
-    const categories = ['ALL', ...new Set(published.map((article) => String(article.category || '').toUpperCase()).filter(Boolean))];
+    // 種類: 決まった順（ニュース → フェス・レイヴ → インタビュー → レポート → ガイド）。表に無い種類は後ろに値のまま。
+    // 件数は地域とタグの絞り込みを掛けた後で数える。0件の種類は出さない（選んでいる物だけは残す）。
+    const pool = published.filter((article) => matchesRegion(article) && matchesTag(article));
+    const values = [...TAX.categories.map((item) => item.value), ...new Set(published.map((article) => String(article.category || '').toUpperCase()).filter(Boolean))]
+      .filter((value, index, list) => list.indexOf(value) === index);
+    const countOf = (value) => pool.filter((article) => matchesCategory(article, value)).length;
+    const knownTag = state.tag ? TAX.tags.find((item) => item.value === state.tag.toLowerCase()) : null;
     const tagChip = state.tag
-      ? `<button class="chip is-active tag-filter-chip" type="button" data-clear-tag aria-label="${isEnglish ? 'Clear tag filter' : 'タグの絞り込みを解除'}" aria-pressed="true">#${escapeHtml(state.tag)} ×</button>`
+      ? `<button class="chip is-active tag-filter-chip" type="button" data-clear-tag aria-label="Clear tag filter" aria-pressed="true">${knownTag ? taxLabel(knownTag) : `#${escapeHtml(state.tag)}`} ×</button>`
       : '';
-    nav.innerHTML = `${tagChip}${categories.map((category) => `<button class="chip${state.category === category && !state.tag ? ' is-active' : ''}" type="button" data-category="${escapeHtml(category)}" aria-pressed="${state.category === category && !state.tag}">${escapeHtml(category)}</button>`).join('')}`;
+    const allLabel = 'All';
+    nav.innerHTML = `${tagChip}${chipLink('data-category', 'ALL', allLabel, pool.length, state.category === 'ALL' && !state.tag, filterHref({ category: 'ALL', tag: null }))}${values.map((value) => {
+      const count = countOf(value);
+      if (!count && state.category !== value) return '';
+      const item = TAX.categories.find((category) => category.value === value);
+      return chipLink('data-category', value, item ? taxLabel(item) : escapeHtml(value), count, state.category === value, filterHref({ category: value }));
+    }).join('')}`;
+    const desc = document.getElementById('news-category-desc');
+    if (desc) {
+      const item = TAX.categories.find((category) => category.value === state.category);
+      desc.hidden = !item;
+      desc.textContent = item ? (isEnglish ? item.enDesc : item.jaDesc) : '';
+    }
+    const regionNav = document.getElementById('region-nav');
+    if (regionNav) {
+      const regionPool = published.filter((article) => matchesCategory(article) && matchesTag(article));
+      const chips = TAX.regions.map((item) => {
+        const count = regionPool.filter((article) => matchesRegion(article, item.value)).length;
+        if (!count && state.region !== item.value) return '';
+        return chipLink('data-region', item.value, taxLabel(item), count, state.region === item.value, filterHref({ region: item.value }));
+      }).join('');
+      regionNav.innerHTML = `<span class="tax-label">Region</span>${chipLink('data-region', 'ALL', allLabel, regionPool.length, state.region === 'ALL', filterHref({ region: 'ALL' }))}${chips}`;
+    }
     const sort = document.getElementById('news-sort');
     if (sort) {
       sort.innerHTML = `<button class="mono${state.sort === 'latest' ? ' is-active' : ''}" type="button" data-sort="latest" aria-pressed="${state.sort === 'latest'}">Latest</button>`
@@ -173,7 +232,7 @@
         ? ''
         : popularityError || !popularity
           ? (isEnglish ? 'Popularity data is not ready yet (showing latest).' : '集計データを準備中です（新着順で表示しています）')
-          : (isEnglish ? `Most read in the last 30 days · Updated ${popularity.updated}` : `過去30日の閲覧数順 · 更新 ${popularity.updated}`);
+          : `Most read in the last 30 days · Updated ${popularity.updated}`;
     }
   }
 
@@ -188,7 +247,7 @@
     const three = [...featured, ...regular].slice(0, 3);
     const used = new Set([...(lead ? [lead] : []), ...wide, ...three].map((article) => article.id));
     const rest = visible.filter((article) => !used.has(article.id));
-    const empty = isEnglish ? 'No stories in this category.' : 'このカテゴリの記事はありません。';
+    const empty = isEnglish ? 'No stories match these filters.' : 'この条件の記事はありません。';
     document.getElementById('news-count').textContent = `${items.length} stories`;
     document.getElementById('news-updated').textContent = `Updated ${latestDate()}`;
     renderCategoryNav();
@@ -196,7 +255,7 @@
       ? `<a class="news-lead" href="${articleDetailHref(lead)}" data-article-detail-link>
   <div class="news-image news-image-lead">${imageMarkup(lead, 'lead', true)}</div>
   <div class="news-copy">
-    <div class="news-meta"><span class="pill">${escapeHtml(lead.category || '')}</span><span class="mono">${escapeHtml(dateDots(lead.date))}</span></div>
+    <div class="news-meta"><span class="pill">${escapeHtml(categoryName(lead.category))}</span><span class="mono">${escapeHtml(dateDots(lead.date))}</span></div>
     ${titleMarkup(lead, 'h2')}
     ${localized(lead, 'excerpt') ? `<p class="news-excerpt">${escapeHtml(localized(lead, 'excerpt'))}</p>` : ''}
     <span class="mono news-read">Read →</span>
@@ -223,19 +282,34 @@
     });
   }
 
-  document.getElementById('category-nav').addEventListener('click', (event) => {
-    const button = event.target.closest('button');
-    if (!button) return;
-    if (button.hasAttribute('data-clear-tag')) state.tag = null;
-    if (button.dataset.category) {
-      state.category = button.dataset.category;
+  /* 絞り込みのリンクは同じページの中で描き直す（行き先は同じ一覧なので、遷移を止めても詳細ページへの導線は変わらない）。
+     新しいタブで開く操作（Cmd・Ctrl・Shift・中ボタン）は止めない。 */
+  const plainClick = (event) => !(event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button > 0);
+  function onFilterClick(event) {
+    const control = event.target.closest('a[data-category], a[data-region], button');
+    if (!control) return;
+    if (control.tagName === 'A') {
+      if (!plainClick(event)) return;
+      event.preventDefault();
+    }
+    if (control.hasAttribute('data-clear-tag')) state.tag = null;
+    if (control.dataset.category) {
+      state.category = control.dataset.category;
       if (state.category === 'ALL') state.tag = null;
     }
-    if (button.dataset.sort) state.sort = button.dataset.sort;
+    if (control.dataset.region) state.region = control.dataset.region;
+    if (control.dataset.sort) state.sort = control.dataset.sort;
     state.visible = 12;
-    syncUrl();
+    syncUrl(control.tagName === 'A');
     render();
+  }
+  /* 戻る・進むで来た時は、アドレスの絞り込みを読み直して描き直す。 */
+  addEventListener('popstate', () => {
+    Object.assign(state, { category: 'ALL', region: 'ALL', tag: null, sort: 'latest', visible: 12 });
+    if (readStateFromUrl()) { render(); loadPopularity(); }
   });
+  document.getElementById('category-nav').addEventListener('click', onFilterClick);
+  document.getElementById('region-nav')?.addEventListener('click', onFilterClick);
   document.getElementById('news-sort')?.addEventListener('click', (event) => {
     const button = event.target.closest('button[data-sort]');
     if (!button) return;

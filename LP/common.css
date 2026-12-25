@@ -13,14 +13,18 @@
 
 /* ===================== ROOT / RESET ===================== */
 :root {
+  /* 編集部の決定（2026-12-23）で黒基調に戻した。全ページが黒い地（#080808）に明るい文字（#f0ede8）。
+     文字の大きさ・行間などは 2026-12 の読みやすさ改修のまま。色を足す時はこの変数を使う。 */
   --bg: #080808;
   --text: #f0ede8;
   --accent: #ff2d2d;          /* sharp neon — small accents, dots, active states */
   --accent-soft: #a82f31;     /* editorial wine — warmer hovers, section tints */
   --ink: #f0ede8;
-  --meta: rgba(240, 237, 232, .62);
-  --line: rgba(240, 237, 232, .12);
+  --meta: #b7b3ab;            /* 補助の文字（日付・札・説明）。黒い地で比 9.58 */
+  --line: rgba(240, 237, 232, .18);
   --line-strong: rgba(240, 237, 232, .3);
+  --surface: #141414;         /* 札・入力欄などの面 */
+  --accent-ink: #ff2d2d;      /* 赤い文字（黒い地で比 5.40）。赤は点・線・短い文字だけで、面には使わない */
   /* Design tokens: preserve existing rendered values while making the next
      visual system changeable from one place. */
   --bg-rgb: 8, 8, 8; --text-rgb: 240, 237, 232;
@@ -46,6 +50,15 @@
   --safe-r: env(safe-area-inset-right, 0px);
 }
 
+/* ===================== 写真と地図の区画 =====================
+   写真や地図の上に文字を置く区画は、写真が出るまで・出ない時も文字が読めるよう、自前の不透明な地を持つ。
+   区画を足した時は scripts/check_contrast_theme.mjs の PHOTO_BLOCK にも足す。
+   それ以外の区画には地を敷かない（後ろの線の背景 .tj-bg を隠さないため）。 */
+.article-hero, .festival-detail-hero, .tj-map, .festival-map, .venue-map {
+  background-color: var(--bg);
+  color: var(--text);
+}
+
 /* Magazine primitives. */
 .chip {
   display: inline-flex;
@@ -54,14 +67,14 @@
   padding: 0 14px;
   border: 1px solid var(--text-a18);
   background: transparent;
-  color: var(--text-a62);
-  font: 10px var(--font-mono);
+  color: var(--meta);
+  font: 12px var(--font-mono);
   letter-spacing: .15em;
   text-transform: uppercase;
   cursor: pointer;
 }
 .chip:hover { border-color: var(--accent-soft); color: var(--text); }
-.chip.is-active, .chip[aria-pressed="true"], .chip[aria-selected="true"] { border-color: var(--accent); color: var(--accent); }
+.chip.is-active, .chip[aria-pressed="true"], .chip[aria-selected="true"] { border-color: var(--accent); color: var(--accent-ink); }
 .pill {
   display: inline-flex;
   align-items: center;
@@ -69,52 +82,27 @@
   padding: 5px 12px;
   border: 1px solid var(--text-a35);
   color: var(--text);
-  font: 10px var(--font-mono);
+  font: 12px var(--font-mono);
   letter-spacing: .12em;
   text-transform: uppercase;
 }
 .pill::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
 .wrap { max-width: 1360px; margin: 0 auto; padding: 0 40px; box-sizing: border-box; }
 .disp { font-family: var(--font-display); font-weight: 400; text-transform: uppercase; line-height: .95; margin: 0; }
-.mono { font-family: var(--font-mono); font-size: 10px; letter-spacing: .15em; text-transform: uppercase; }
-.red { color: var(--accent); }
+.mono { font-family: var(--font-mono); font-size: 12px; letter-spacing: .15em; text-transform: uppercase; }
+.red { color: var(--accent-ink); }
 .rule { border-top: 1px solid var(--text-a12); }
 .pagehead { font-size: 168px; }
-.btn2 { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 28px; border: 1px solid var(--text-a40); color: var(--text); background: none; font: 11px var(--font-mono); letter-spacing: .2em; text-transform: uppercase; cursor: pointer; }
+.btn2 { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 28px; border: 1px solid var(--text-a40); color: var(--text); background: none; font: 12px var(--font-mono); letter-spacing: .2em; text-transform: uppercase; cursor: pointer; }
 .btn2:hover { border-color: var(--accent-soft); color: var(--text); }
 
-/* Shared marquee component for TOP and magazine pages.
-   Keep page-specific visibility rules out of common.css: a shared component
-   must not hide unrelated page content. */
-.top2-marquee {
-  position: sticky;
-  top: var(--tj-nav-height, 64px);
-  z-index: 49;
-  overflow: hidden;
-  white-space: nowrap;
-  background: var(--bg);
-  border-top: 1px solid var(--text-a14);
-  border-bottom: 1px solid var(--text-a14);
-}
-.top2-marquee-track {
-  display: inline-flex;
-  align-items: center;
-  animation: top2mq 40s linear infinite;
-  padding: 10px 0;
-  font: 18px var(--font-display);
-  text-transform: uppercase;
-}
-.top2-marquee span { padding: 0 28px; }
-.top2-marquee b {
-  color: var(--accent);
-  font-weight: 400;
-}
-@keyframes top2mq {
-  to { transform: translateX(-50%); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .top2-marquee-track { animation: none; }
-}
+/* 一覧の分け方の絞り込み（2026-12 読みやすさ改修 ユニット4）。名前は magazine.js の TJ_TAXONOMY。
+   名前は日英のページとも英語だけ（編集部の決定（2026-12-23））。12px の下限は守る。 */
+.tax-chip { font: 500 13px var(--font-body); letter-spacing: .04em; text-transform: none; gap: 6px; text-decoration: none; }
+.tax-count { font: 12px var(--font-mono); letter-spacing: .04em; color: var(--meta); }
+.tax-chip.is-active .tax-count, .tax-chip[aria-current="true"] .tax-count { color: inherit; }
+.tax-label { display: inline-flex; align-items: center; min-height: 36px; margin-right: 6px; font: 700 13px var(--font-body); color: var(--text); white-space: nowrap; }
+.tax-note { margin: 14px 0 0; font-size: 15px; line-height: 1.7; color: var(--text); }
 
 @media (max-width: 900px) {
   .wrap { padding-left: 16px; padding-right: 16px; }
@@ -139,13 +127,17 @@ html { scroll-behavior: smooth; }
   z-index: 100000;
   padding: 12px 18px;
   background: var(--text); color: var(--bg);
-  font-family: var(--font-mono); font-size: 11px;
+  font-family: var(--font-mono); font-size: 12px;
   letter-spacing: 0.2em; text-transform: uppercase;
   border: none; text-decoration: none;
   transform: translateY(-200%);
   transition: transform 0.2s ease;
 }
 .skip-to-content:focus-visible { transform: translateY(0); outline: 2px solid var(--accent); outline-offset: 2px; }
+/* 位置へ飛ぶリンクの行き先。上に固定したメニューの下に隠れないだけの間を、ここ1か所で決める
+   （行き先が本当にあるかは scripts/check_anchor_targets.mjs が見る）。 */
+#main-content { scroll-margin-top: calc(var(--tj-nav-height, 64px) + 24px); }
+#statement { scroll-margin-top: 24px; }   /* 区画が自分の余白（上に 48〜96px）を持つので、足すのは 24px だけ */
 /* LINE / Instagram等のアプリ内ブラウザはタップ後もリンクの :focus を
    保持することがある。タッチ操作では補助リンクを画面に残さない。 */
 @media (hover: none) and (pointer: coarse) {
@@ -209,22 +201,28 @@ button:not(:disabled):active,
   box-sizing: border-box;
   border-radius: 50%;
   pointer-events: none;
-  z-index: 99999;
+  /* 上のメニュー（z-index 100000）と携帯のメニューより上に置く。2026-12 にメニューを不透明な黒にしたら、
+     下に潜った印がメニューの上で全く見えなくなった（前は半透明の地ごしに薄く見えていた）。 */
+  z-index: 100001;
   mix-blend-mode: difference;
 }
 .cursor-dot {
   width: 6px; height: 6px;
-  background: var(--text);
+  /* 引き算（difference）で描くので白に固定。変数にしない。地の色と変数が変わっても印が消えない（2026-12）。 */
+  background: #fff;
   transform: translate(-50%, -50%);
   transition: transform 0.1s ease;
 }
 .cursor-ring {
   width: 36px; height: 36px;
-  border: 1px solid var(--text);
+  border: 1px solid #fff; /* 引き算で描くので白に固定。変数にしない（上と同じ理由） */
   transform: translate(-50%, -50%);
   transition: transform 0.15s ease-out, width 0.3s ease, height 0.3s ease;
 }
 body:hover .cursor-dot, body:hover .cursor-ring { opacity: 1; }
+/* マウスが動く前は印が左上（0,0）に居る。メニューの下に潜っていた頃は隠れていたが、メニューより上に
+   出したので、最初に動くまでは隠す（common.js が html に tj-cursor-on を付ける。2026-12）。 */
+html:not(.tj-cursor-on) .cursor-dot, html:not(.tj-cursor-on) .cursor-ring { visibility: hidden; }
 
 /* ===================== NAV ===================== */
 body > nav {
@@ -240,7 +238,7 @@ body > nav {
 }
 body > nav .logo {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.25em;
   text-transform: uppercase;
   /* 中身が <img> になっても行の高さで隙間が出ないように */
@@ -299,7 +297,7 @@ body > nav .nav-links .nav-lang .nav-lang-cur { color: var(--text); opacity: 1; 
 body > nav .nav-links .nav-lang .nav-lang-sep { opacity: 0.4; }
 body > nav .nav-links a {
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.15em;
   text-transform: uppercase;
   opacity: 0.6;
@@ -336,9 +334,9 @@ body > nav .nav-links .nav-social .gs-trigger:hover,
 body > nav .nav-links .nav-social .tj-fav-nav:hover { opacity: 1; }
 body > nav .nav-links .nav-social .gs-trigger svg,
 body > nav .nav-links .nav-social .tj-fav-nav svg { width: 16px; height: 16px; display: block; }
-body > nav .nav-links .nav-social .tj-fav-nav.has-favorites { color: var(--accent, #ff2d2d); opacity: 1; }
+body > nav .nav-links .nav-social .tj-fav-nav.has-favorites { color: var(--accent-ink); opacity: 1; }
 body > nav .nav-links .nav-social .tj-fav-count {
-  font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.05em;
+  font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.05em;
 }
 
 /* social icons in footer */
@@ -354,14 +352,14 @@ footer .footer-social a {
   min-width: 44px;
   min-height: 44px;
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: .15em;
   text-transform: uppercase;
-  color: var(--text-a62);
+  color: var(--meta);
   opacity: 1;
   transition: opacity 0.3s ease;
 }
-footer .footer-social a:hover { color: var(--accent-soft); opacity: 1; }
+footer .footer-social a:hover { color: var(--accent-ink); opacity: 1; }
 /* ===================== HAMBURGER ===================== */
 .nav-hamburger {
   display: none;
@@ -393,7 +391,7 @@ footer .footer-social a:hover { color: var(--accent-soft); opacity: 1; }
 .nav-hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(4px, -5px); }
 
 /* ===================== NAV OVERLAY ===================== */
-.nav-overlay{position:fixed;inset:0;z-index:100000;display:flex;flex-direction:column;overflow-y:auto;overflow-x:hidden;background:var(--bg);background-image:repeating-linear-gradient(90deg,var(--text-a03) 0 1px,transparent 1px 80px),repeating-linear-gradient(0deg,var(--text-a03) 0 1px,transparent 1px 80px);color:var(--text);font-family:var(--font-body);font-weight:300;text-align:left;opacity:0;visibility:hidden;transition:opacity .3s cubic-bezier(.22,.61,.36,1),visibility 0s .3s}
+.nav-overlay{position:fixed;inset:0;z-index:100000;display:flex;flex-direction:column;overflow-y:auto;overflow-x:hidden;background:var(--bg);background-image:repeating-linear-gradient(90deg,var(--text-a03) 0 1px,transparent 1px 80px),repeating-linear-gradient(0deg,var(--text-a03) 0 1px,transparent 1px 80px);color:var(--text);font-family:var(--font-body);font-weight: 400;text-align:left;opacity:0;visibility:hidden;transition:opacity .3s cubic-bezier(.22,.61,.36,1),visibility 0s .3s}
 .nav-overlay.active{opacity:1;visibility:visible;transition-delay:0s}
 .nav-overlay::before{content:"";position:absolute;z-index:0;bottom:-30vw;right:-30vw;width:90vw;height:90vw;border-radius:50%;background:radial-gradient(circle,rgba(var(--accent-rgb),.10) 0,transparent 60%);filter:blur(40px);pointer-events:none}
 .nav-overlay > *{position:relative;z-index:1}
@@ -401,9 +399,9 @@ footer .footer-social a:hover { color: var(--accent-soft); opacity: 1; }
 .nav-ov-top img{height:15px;width:auto;display:block}
 .nav-overlay .nav-close{position:static;display:flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;background:none;border:1px solid var(--text-a25);color:var(--text);cursor:pointer}
 .nav-overlay .nav-close svg{width:18px;height:18px;display:block}
-.nav-overlay .nav-close:hover{border-color:var(--accent);color:var(--accent)}
+.nav-overlay .nav-close:hover{border-color:var(--accent);color:var(--accent-ink)}
 .nav-overlay .nav-search-link{
-  position:relative;display:flex;align-items:center;flex:0 0 auto;gap:12px;width:calc(100% - 32px);height:56px;margin:20px 16px 0;padding:0 16px;box-sizing:border-box;background:var(--text-a04);border:1px solid var(--text-a18);color:var(--text-a60);font-family:var(--font-body);font-size:15px;font-weight:300;letter-spacing:0;text-transform:none;text-align:left;cursor:pointer
+  position:relative;display:flex;align-items:center;flex:0 0 auto;gap:12px;width:calc(100% - 32px);height:56px;margin:20px 16px 0;padding:0 16px;box-sizing:border-box;background:var(--text-a04);border:1px solid var(--text-a18);color:var(--meta);font-family:var(--font-body);font-size:15px;font-weight: 400;letter-spacing:0;text-transform:none;text-align:left;cursor:pointer
 }
 .nav-overlay .nav-search-link .nav-search-icon{width:16px;height:16px;min-width:16px;flex:0 0 16px;display:block;fill:none;stroke:currentColor;stroke-width:1.8}
 .nav-overlay .nav-search-link span{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
@@ -413,23 +411,23 @@ footer .footer-social a:hover { color: var(--accent-soft); opacity: 1; }
 .nav-overlay.active .nav-ov-item:nth-child(1){animation-delay:.06s}.nav-overlay.active .nav-ov-item:nth-child(2){animation-delay:.11s}.nav-overlay.active .nav-ov-item:nth-child(3){animation-delay:.16s}.nav-overlay.active .nav-ov-item:nth-child(4){animation-delay:.21s}.nav-overlay.active .nav-ov-item:nth-child(5){animation-delay:.26s}.nav-overlay.active .nav-ov-item:nth-child(6){animation-delay:.31s}
 @keyframes tjmUp{to{opacity:1;transform:none}}
 .nav-ov-item > span:first-child{display:flex;align-items:baseline;gap:14px}
-.nav-ov-num{font-family:var(--font-mono);font-size:10px;letter-spacing:.15em;color:var(--text-a40);width:22px;flex:0 0 22px}
+.nav-ov-num{font-family:var(--font-mono);font-size:12px;letter-spacing:.15em;color:var(--meta);width:22px;flex:0 0 22px}
 .nav-ov-label{font-family:var(--font-display);font-size:52px;line-height:.95;letter-spacing:.01em;text-transform:uppercase;color:var(--text)}
-.nav-ov-item[aria-current="page"] .nav-ov-label{color:var(--accent)}
-.nav-ov-item:hover .nav-ov-label{color:var(--accent-soft)}
-.nav-ov-note{margin-left:auto;font-family:var(--font-mono);font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--text-a50);text-align:right}
+.nav-ov-item[aria-current="page"] .nav-ov-label{color:var(--accent-ink)}
+.nav-ov-item:hover .nav-ov-label{color:var(--accent-ink)}
+.nav-ov-note{margin-left:auto;font-family:var(--font-mono);font-size:12px;letter-spacing:.15em;text-transform:uppercase;color:var(--meta);text-align:right}
 .nav-ov-foot{position:relative;margin-top:auto;padding:32px 16px calc(28px + var(--safe-b));display:flex;flex-direction:column;gap:20px;opacity:0}
 .nav-overlay.active .nav-ov-foot{animation:tjmIn .5s .4s both}
 @keyframes tjmIn{from{opacity:0}to{opacity:1}}
 .nav-ov-sub{display:flex;gap:24px;flex-wrap:wrap;justify-content:flex-start}
-.nav-ov-sub a{display:flex;align-items:center;min-height:44px;font-family:var(--font-mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--text);text-decoration:none}
+.nav-ov-sub a{display:flex;align-items:center;min-height:44px;font-family:var(--font-mono);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--text);text-decoration:none}
 .nav-ov-row{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--text-a12);padding-top:18px}
 .nav-ov-row .nav-lang{display:flex;border:1px solid var(--text-a25);box-sizing:border-box}
-.nav-ov-row .nav-ov-lang,.nav-ov-row .nav-ov-lang-current{display:flex;align-items:center;justify-content:center;height:44px;min-width:44px;padding:0 14px;box-sizing:border-box;font-family:var(--font-mono);font-size:10px;letter-spacing:.15em;color:var(--text);background:none;text-decoration:none}
+.nav-ov-row .nav-ov-lang,.nav-ov-row .nav-ov-lang-current{display:flex;align-items:center;justify-content:center;height:44px;min-width:44px;padding:0 14px;box-sizing:border-box;font-family:var(--font-mono);font-size:12px;letter-spacing:.15em;color:var(--text);background:none;text-decoration:none}
 .nav-ov-row .nav-ov-lang-current{background:var(--text);color:var(--bg)}
 .nav-ov-social{display:flex;gap:20px}
-.nav-ov-social a{display:flex;align-items:center;min-height:44px;font-family:var(--font-mono);font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--text-a62);text-decoration:none}
-.nav-ov-tag{font-family:var(--font-mono);font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--text-a40)}
+.nav-ov-social a{display:flex;align-items:center;min-height:44px;font-family:var(--font-mono);font-size:12px;letter-spacing:.15em;text-transform:uppercase;color:var(--meta);text-decoration:none}
+.nav-ov-tag{font-family:var(--font-mono);font-size:12px;letter-spacing:.15em;text-transform:uppercase;color:var(--meta)}
 @media (prefers-reduced-motion:reduce){.nav-overlay,.nav-ov-item,.nav-ov-foot{animation:none!important;transition:none!important;opacity:1;transform:none}.nav-overlay:not(.active){visibility:hidden}}
 html.nav-open .fx-progress, body.nav-open .fx-progress { visibility: hidden !important; opacity: 0 !important; }
 
@@ -448,7 +446,7 @@ footer {
 }
 .footer-logo {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.25em;
   text-transform: uppercase;
   display: flex;
@@ -483,7 +481,7 @@ footer {
   align-items: center;
   min-height: 48px; /* 文字は 10px のまま、当たり判定だけ 48px */
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.15em;
   text-transform: uppercase;
   opacity: 0.62;
@@ -493,7 +491,7 @@ footer {
 .footer-copy { white-space: nowrap; flex-shrink: 0; }
 .footer-links a:hover { opacity: 1; }
 .preferred-source {
-  color: var(--text-a50);
+  color: var(--meta);
   font-family: var(--font-mono);
   letter-spacing: .06em;
   line-height: 1.6;
@@ -510,7 +508,7 @@ footer {
   max-width: 100%;
   color: inherit;
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: .16em;
   text-transform: uppercase;
   opacity: .62;
@@ -530,9 +528,9 @@ footer {
   border-top: 1px solid var(--text-a10);
 }
 .preferred-source-label {
-  color: var(--accent);
+  color: var(--accent-ink);
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: .16em;
   text-transform: uppercase;
 }
@@ -543,7 +541,7 @@ footer {
   min-width: 0;
   max-width: 100%;
   box-sizing: border-box;
-  color: var(--text-a80);
+  color: var(--text);
   font-family: var(--font-body);
   font-size: 13px;
   letter-spacing: 0;
@@ -556,7 +554,7 @@ footer {
 
 .footer-copy {
   font-family: var(--font-mono);
-  font-size: 9px;
+  font-size: 12px;
   letter-spacing: 0.1em;
   opacity: 0.62;
 }
@@ -571,8 +569,8 @@ footer {
   background: radial-gradient(120% 140% at 50% 100%, var(--accent-soft-a08) 0%, transparent 60%);
 }
 .newsletter-eyebrow {
-  font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.25em;
-  text-transform: uppercase; color: var(--text-a72); opacity: 1; margin-bottom: 16px;
+  font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.25em;
+  text-transform: uppercase; color: var(--text); opacity: 1; margin-bottom: 16px;
 }
 
 .footer-submit { display: inline-flex; align-items: center; min-height: 44px; }
@@ -582,8 +580,8 @@ footer {
   text-transform: uppercase; line-height: 1; margin-bottom: 16px;
 }
 .newsletter-desc {
-  font-family: var(--font-body); font-weight: 200;
-  font-size: 14px; line-height: 1.8; opacity: 0.5;
+  font-family: var(--font-body); font-weight: 400;
+  font-size: 14px; line-height: 1.8; color: var(--meta);
   max-width: 480px; margin: 0 auto 32px;
 }
 .newsletter-form {
@@ -594,13 +592,15 @@ footer {
 .newsletter-form input {
   flex: 1; min-width: 0;
   background: transparent; border: none; outline: none;
-  font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em;
+  font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.1em;
   color: var(--text); padding: 14px 20px;
 }
-.newsletter-form input::placeholder { color: var(--text-a30); }
+.newsletter-form input::placeholder { color: var(--meta); }
+/* 入力欄の薄い字。ブラウザの決まりの #757575 は黒い地で比 4.35 なので、--meta にする（比 9.58。2026-12 検収） */
+input::placeholder, textarea::placeholder { color: var(--meta); opacity: 1; }
 .newsletter-form button {
   background: var(--text); color: var(--bg); border: none;
-  font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.2em;
+  font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.2em;
   text-transform: uppercase; padding: 14px 24px; min-height: 48px; cursor: pointer;
   transition: opacity 0.3s ease;
 }
@@ -612,7 +612,7 @@ footer {
 .event-signup-label {
   margin-bottom: 12px;
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.12em;
   text-align: center;
 }
@@ -651,9 +651,9 @@ html[lang="en"] .event-signup-label [lang="en"] { display: inline; }
 }
 .mag-newsletter-meta {
   margin: 0 0 16px;
-  font: 10px var(--font-mono);
+  font: 12px var(--font-mono);
   letter-spacing: .15em;
-  color: var(--accent);
+  color: var(--accent-ink);
   text-transform: uppercase;
 }
 .mag-newsletter-copy {
@@ -674,7 +674,7 @@ html[lang="en"] .event-signup-label [lang="en"] { display: inline; }
   margin: 0;
   font-size: 15px;
   line-height: 1.5;
-  color: var(--text-a78);
+  color: var(--text);
 }
 .mag-newsletter [lang="en"] {
   display: none;
@@ -709,20 +709,21 @@ html[lang="en"] .event-signup-label [lang="en"] { display: inline; }
   background: var(--text);
   color: var(--bg);
   border: 1px solid var(--text);
-  font: 11px var(--font-mono);
+  font: 12px var(--font-mono);
   letter-spacing: .15em;
   cursor: pointer;
 }
+/* 赤は点と線だけ。乗せた時も面にしない（フェスの OFFICIAL SITE のボタンと同じ形） */
 .mag-newsletter button:hover {
-  background: var(--accent);
+  background: transparent;
   border-color: var(--accent);
-  color: var(--white);
+  color: var(--text);
 }
 .mag-newsletter-preferred-source {
   grid-column: 2;
   margin: -20px 0 0;
-  color: var(--text-a50);
-  font: 9px/1.6 var(--font-mono);
+  color: var(--meta);
+  font: 12px/1.6 var(--font-mono);
   letter-spacing: .06em;
   text-align: right;
 }
@@ -822,12 +823,12 @@ html[lang="en"] .mag-newsletter [lang="en"] {
 @media (max-width: 640px) {
   /* Mobile legibility floor. Keep hidden honeypots out of the tap/layout rules. */
   .side-card-tag, .feed-card-tag, .venue-mini-area, .artist-card-genre,
-  .detail-tag { font-size: 10px !important; }
+  .detail-tag { font-size: 12px !important; }
   .next-festival-lineup, .artist-mini-num, .footer-copy, .detail-chip,
   .detail-section-label, .related-story-meta, .related-card-date,
   .related-card-loc, .tj-event-lineup-label, .tj-event-link,
   .share-buttons-label, .article-tag, .area-nav-map,
-  label, .section-label, .footer-submit { font-size: 10.5px !important; }
+  label, .section-label, .footer-submit { font-size: 12px !important; }
 
   .footer-links a { min-height: 44px; }
   footer { padding: 40px 20px 24px; }
@@ -998,7 +999,7 @@ body > div:not(.tj-bg):not(.cursor-dot):not(.cursor-ring):not(.nav-overlay) {
 .ssr-link-list a:hover,
 .ssr-link-list a:focus-visible {
   background: var(--text-a05);
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 /* 見出し内の英字固有名詞を改行で割らない（localize.js の tjNoBreakNames が付与） */
 .tj-nobr { white-space: nowrap; }
@@ -1045,8 +1046,9 @@ body > nav {
   height: var(--tj-nav-height);
   box-sizing: border-box;
   padding: var(--safe-t) calc(40px + var(--safe-r)) 0 calc(40px + var(--safe-l)) !important;
-  background: rgba(var(--bg-rgb), .72) !important;
-  border-bottom: 1px solid var(--text-a08);
+  /* 2026-12: 不透明の黒。半透明だと、下を明るい写真や大きい字が通る時にメニューの補助の文字が 4.5 を割る。 */
+  background: #080808 !important;
+  border-bottom: 1px solid var(--line);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   mix-blend-mode: normal !important;
@@ -1054,37 +1056,56 @@ body > nav {
   animation: none !important;
 }
 body > nav .logo, body > nav .logo img { flex-shrink: 0; }
-body > nav .nav-links { gap: 28px; }
-body > nav .nav-links > a, body > nav .nav-links > .nav-lang > *, body > nav .nav-links > .nav-lang,
-body > nav .gs-trigger { font-family: var(--font-mono); font-size: 10px; letter-spacing: .2em; }
-body > nav .nav-links > a { opacity: .62; }
-body > nav .nav-links > a[aria-current="page"] { color: var(--accent); opacity: 1; }
+body > nav .nav-links { gap: 20px; }
+/* 2026-12 読みやすさ改修: 英語だけの1段（編集部の決定（2026-12-23）で、日本語と英字の2段をやめた）。
+   日本語ページは改修前と同じ等幅の大文字（13px）、英語ページは 14px 500。今いるページは下に赤い 2px の線。 */
+body > nav .nav-links > a {
+  display: flex; align-items: center; padding: 8px 0;
+  font: 500 14px/1 var(--font-body); letter-spacing: 0; text-transform: none; white-space: nowrap;
+  color: var(--text); opacity: 1;
+}
+body > nav .nav-links > a:hover { color: var(--text); opacity: 1; box-shadow: inset 0 -2px 0 var(--line-strong); }
+body > nav .nav-links > a[aria-current="page"] { color: var(--text); opacity: 1; box-shadow: inset 0 -2px 0 var(--accent); }
+html[lang="ja"] body > nav .nav-links > a { font: 400 13px/1 var(--font-mono); letter-spacing: .12em; }
+body > nav .nav-links > .nav-lang > *, body > nav .nav-links > .nav-lang { font-family: var(--font-mono); font-size: 12px; letter-spacing: .12em; }
+body > nav .nav-links .nav-lang a { color: var(--meta); }
 body > nav .nav-social { display: none !important; }
 body > nav .gs-trigger {
   display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 14px;
-  color: var(--text); background: transparent; border: 1px solid var(--text-a18);
-  cursor: pointer; opacity: .8;
+  color: var(--text); background: transparent; border: 1px solid var(--line);
+  cursor: pointer; opacity: 1; font: 500 14px/1 var(--font-body); letter-spacing: 0; white-space: nowrap;
 }
+html[lang="ja"] body > nav .gs-trigger { font: 400 13px/1 var(--font-mono); letter-spacing: .12em; }
 body > nav .gs-trigger svg { width: 15px; height: 15px; }
-body > nav .gs-trigger:hover { opacity: 1; border-color: var(--text-a35); }
+body > nav .gs-trigger:hover { opacity: 1; border-color: var(--line-strong); }
 
 html.nav-open body { overflow: hidden; }
 
 footer { padding: 52px 40px 28px !important; border-top-color: var(--text-a08); }
 .footer-top { align-items: center; margin-bottom: 52px; }
 .footer-links { gap: 18px; flex-wrap: wrap; }
-.footer-links a { min-height: 32px; font-size: 10px; letter-spacing: .16em; }
+.footer-links a { min-height: 32px; font: 400 13px/1.4 var(--font-body); letter-spacing: 0; text-transform: none; opacity: .78; } /* 2026-12: 10px の英字 → 13px */
+footer .footer-social a, .preferred-source-footer { font-size: 12px; }
 .footer-copy { display: flex; gap: 12px; align-items: center; opacity: .62; }
-footer .footer-copy { justify-content: space-between; opacity: 1; font-size: 10px; }
-footer .footer-copy span:first-child { color: var(--text-a62); }
+footer .footer-copy { justify-content: space-between; opacity: 1; font-size: 12px; }
+footer .footer-copy span:first-child { color: var(--meta); }
 footer .footer-copy span:last-child { color: var(--text); }
 
-@media (max-width: 900px) {
+/* 三本線に切り替える幅。編集部の決定（2026-12-23）で日本語ページも英語だけの1段のメニューにした後、
+   901〜1401px を 20px 刻みに描いて測った（node scripts/check_nav_fit.mjs --sweep）。日英とも 901px から
+   ロゴとの間 16px 以上で収まる。1024px（横向きのタブレット）からメニューを出す幅は変えていない。フッターの崩れ方は 900px のまま。 */
+@media (max-width: 1023px) {
   body > nav { padding: var(--safe-t) calc(16px + var(--safe-r)) 0 calc(16px + var(--safe-l)) !important; }
   body > nav .nav-links { display: none; }
   .nav-hamburger { display: flex; }
+}
+@media (max-width: 900px) {
   .footer-top { flex-direction: column; gap: 22px; margin-bottom: 32px; }
   .footer-link-group { align-items: center; width: 100%; }
   .footer-links { gap: 4px 14px; }
   footer { padding: 42px 16px 24px !important; }
 }
+
+/* 2026-12: 上のメニューの言語の切替は薄くしすぎない（黒い地で比 4.5 以上）。 */
+body > nav .nav-links .nav-lang a, body > nav .nav-links .nav-lang .nav-lang-sep { opacity: 1; color: var(--meta); }
+body > nav .nav-links .nav-lang .nav-lang-cur { opacity: 1; color: var(--text); }

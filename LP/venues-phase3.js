@@ -9,7 +9,14 @@
   var loc = window.tjLocalized || function (primary, ja, en) { return isEn ? (en || primary || ja || '') : (primary || ja || en || ''); };
   var venues = (typeof VENUES !== 'undefined' ? VENUES : []).filter(function (venue) { return venue && venue.id; });
   var orderRank = {};
-  var state = { city: 'ALL', subarea: 'ALL', type: 'ALL', featuredId: '', restored: false };
+  var state = { region: 'ALL', city: 'ALL', subarea: 'ALL', type: 'ALL', featuredId: '', restored: false };
+  /* 分け方（2026-12 読みやすさ改修 ユニット4）: 上の段が地域（東京・大阪・関西・その他の日本）、
+     下の段がその中の都市（2つ以上ある時）とエリア。名前と対応表は magazine.js の TJ_TAXONOMY。
+     古い ?area=TOKYO（会場ページのパンくず）は「地域 東京＋都市 東京」として読む。 */
+  var TAX = window.TJ_TAXONOMY || { regions: [] };
+  var taxLabel = window.tjTaxLabel || function (item) { return esc(item.en); };
+  function regionOf(venue) { return typeof window.tjVenueRegion === 'function' ? window.tjVenueRegion(venue) : ''; }
+  function titleCase(value) { return String(value || '').toLowerCase().replace(/(^|[\s-])([a-z])/g, function (m, a, b) { return a + b.toUpperCase(); }); }
   var stateKey = 'tj:venue-hub-state:v1';
   var mapWrap = document.getElementById('venue-map');
   var mapSurface = document.getElementById('venue-map-surface');
@@ -173,6 +180,16 @@
       return a.localeCompare(b, 'en');
     });
   }
+  function citiesInRegion(region) {
+    if (!region || region === 'ALL') return [];
+    return cityValues().filter(function (city) { return venues.some(function (venue) { return venue.city === city && regionOf(venue) === region; }); });
+  }
+  /* 地域に都市が1つだけ（東京）なら、その都市を選んだのと同じ扱いにしてエリアの段を出す。 */
+  function effectiveCity() {
+    if (state.city !== 'ALL') return state.city;
+    var cities = citiesInRegion(state.region);
+    return cities.length === 1 ? cities[0] : 'ALL';
+  }
   function subareaValues(city) {
     if (!city || city === 'ALL') return [];
     if (city === 'TOKYO') {
@@ -193,7 +210,7 @@
   }
   function matchesSubarea(venue) {
     if (state.subarea === 'ALL') return true;
-    if (state.city === 'TOKYO') {
+    if (effectiveCity() === 'TOKYO') {
       var group = TOKYO_SUBAREA_GROUPS.find(function (item) { return item.name === state.subarea; });
       return Boolean(group && group.areas.indexOf(String(venue.area || '').trim().toUpperCase()) >= 0);
     }
@@ -204,11 +221,20 @@
   }
   function readUrl() {
     var params = new URLSearchParams(location.search);
+    var region = String(params.get('region') || '').toLowerCase();
     var area = params.get('area');
     var subarea = params.get('subarea');
     var type = params.get('type') || new URLSearchParams(location.hash.replace(/^#/, '')).get('type');
-    if (area && cityValues().indexOf(area) >= 0) state.city = area;
-    if (subarea && subareaValues(state.city).indexOf(subarea) >= 0) state.subarea = subarea;
+    if (TAX.regions.some(function (item) { return item.value === region; }) && venues.some(function (venue) { return regionOf(venue) === region; })) state.region = region;
+    if (area && cityValues().indexOf(area) >= 0) {
+      var cityRegion = regionOf(venues.find(function (venue) { return venue.city === area; }));
+      if (state.region === 'ALL' || state.region === cityRegion) {
+        state.region = cityRegion || 'ALL';
+        // 地域に都市が1つだけなら都市は選ばない（URL を ?region=tokyo の形にそろえる）
+        if (citiesInRegion(state.region).length > 1) state.city = area;
+      }
+    }
+    if (subarea && subareaValues(effectiveCity()).indexOf(subarea) >= 0) state.subarea = subarea;
     else if (subarea) state.subarea = 'ALL';
     if (type && typeValues().indexOf(type) >= 0) state.type = type;
     if (!isValidState()) {
@@ -216,20 +242,25 @@
       state.subarea = 'ALL';
     }
   }
-  function syncUrl() {
-    var url = new URL(location.href);
-    url.searchParams.delete('area');
-    url.searchParams.delete('type');
-    url.searchParams.delete('subarea');
-    if (state.city !== 'ALL') url.searchParams.set('area', state.city);
-    if (state.subarea !== 'ALL') url.searchParams.set('subarea', state.subarea);
-    if (state.type !== 'ALL') url.searchParams.set('type', state.type);
-    url.hash = '';
-    history.replaceState(history.state, '', url.pathname + url.search);
+  function queryFor(next) {
+    var url = new URL(location.pathname, location.origin);
+    if (next.region !== 'ALL') url.searchParams.set('region', next.region);
+    if (next.city !== 'ALL') url.searchParams.set('area', next.city);
+    if (next.subarea !== 'ALL') url.searchParams.set('subarea', next.subarea);
+    if (next.type !== 'ALL') url.searchParams.set('type', next.type);
+    return url.pathname + url.search;
   }
+  /* push: 地域・都市・エリア・種類のリンクを押した時は履歴を1つ足す（戻るで前の絞り込みに戻れる。段B の直し）。 */
+  function syncUrl(push) {
+    var next = queryFor(state);
+    if (push && next !== location.pathname + location.search) history.pushState(null, '', next);
+    else history.replaceState(history.state, '', next);
+  }
+  function filterHref(changes) { return queryFor(Object.assign({}, state, changes)); }
   function filtered() {
     return venues.filter(function (venue) {
-      return (state.city === 'ALL' || venue.city === state.city)
+      return (state.region === 'ALL' || regionOf(venue) === state.region)
+        && (state.city === 'ALL' || venue.city === state.city)
         && matchesSubarea(venue)
         && (state.type === 'ALL' || venue.type === state.type);
     }).sort(function (a, b) { return orderRank[a.id] - orderRank[b.id]; });
@@ -264,13 +295,47 @@
   function chip(value, label, current) {
     return '<button class="chip' + (value === current ? ' on' : '') + '" type="button" data-value="' + esc(value) + '" aria-pressed="' + String(value === current) + '">' + esc(label) + '</button>';
   }
+  /* 地域・都市・エリアは <a href> で出す（JS が無くても辿れる。SEO A9）。canonical は venues.html のまま。 */
+  /* 件数が0の時は数字を出さない（選んだ札に「0」と出さない。2026-12 読みやすさ改修 ユニットF）。 */
+  function chipLink(value, labelHtml, count, active, href) {
+    return '<a class="chip tax-chip' + (active ? ' on is-active' : '') + '" href="' + esc(href) + '" data-value="' + esc(value) + '"' + (active ? ' aria-current="true"' : '')
+      + '>' + labelHtml + (!count ? '' : ' <span class="tax-count">' + count + '</span>') + '</a>';
+  }
+  function placeLabel(value) {
+    return esc(titleCase(value));
+  }
   function renderChips() {
-    document.getElementById('venues-city-chips').innerHTML = ['ALL'].concat(cityValues()).map(function (city) { return chip(city, city, state.city); }).join('');
-    var subareas = subareaValues(state.city);
+    var allLabel = 'All';
+    var typed = venues.filter(function (venue) { return state.type === 'ALL' || venue.type === state.type; });
+    document.getElementById('venues-region-chips').innerHTML = '<span class="tax-label">' + 'Region' + '</span>'
+      + chipLink('ALL', allLabel, typed.length, state.region === 'ALL', filterHref({ region: 'ALL', city: 'ALL', subarea: 'ALL' }))
+      + TAX.regions.map(function (region) {
+        var count = typed.filter(function (venue) { return regionOf(venue) === region.value; }).length;
+        if (!count && state.region !== region.value) return '';
+        return chipLink(region.value, taxLabel(region), count, state.region === region.value, filterHref({ region: region.value, city: 'ALL', subarea: 'ALL' }));
+      }).join('');
+    var cities = citiesInRegion(state.region);
+    var cityGroup = document.getElementById('venues-city-chips');
+    var inRegion = typed.filter(function (venue) { return regionOf(venue) === state.region; });
+    cityGroup.hidden = cities.length < 2;
+    cityGroup.innerHTML = cities.length >= 2
+      ? chipLink('ALL', allLabel, inRegion.length, state.city === 'ALL', filterHref({ city: 'ALL', subarea: 'ALL' }))
+        + cities.map(function (city) {
+          var count = inRegion.filter(function (venue) { return venue.city === city; }).length;
+          if (!count && state.city !== city) return '';
+          return chipLink(city, placeLabel(city), count, state.city === city, filterHref({ city: city, subarea: 'ALL' }));
+        }).join('')
+      : '';
+    var subareas = subareaValues(effectiveCity());
     var subareaGroup = document.getElementById('venues-subarea-chips');
     subareaGroup.hidden = subareas.length < 2;
-    subareaGroup.innerHTML = subareas.length >= 2 ? ['ALL'].concat(subareas).map(function (area) { return chip(area, area, state.subarea); }).join('') : '';
-    document.getElementById('venues-type-chips').innerHTML = ['ALL'].concat(typeValues()).map(function (type) { return chip(type, type.toUpperCase(), state.type); }).join('');
+    subareaGroup.innerHTML = subareas.length >= 2 ? [chipLink('ALL', allLabel, null, state.subarea === 'ALL', filterHref({ subarea: 'ALL' }))].concat(subareas.map(function (area) {
+      return chipLink(area, placeLabel(area), null, state.subarea === area, filterHref({ subarea: area }));
+    })).join('') : '';
+    document.getElementById('venues-type-chips').innerHTML = ['ALL'].concat(typeValues()).map(function (type) {
+      var label = type === 'ALL' ? 'ALL' : type.toUpperCase();
+      return chip(type, label, state.type);
+    }).join('');
   }
   function updateMapLabels(count, featured) {
     document.getElementById('venue-map-count').textContent = 'Map · ' + count + ' pins';
@@ -412,9 +477,27 @@
       requestAnimationFrame(function () { requestAnimationFrame(function () { scrollTo(0, saved.scrollY); }); });
     } catch (_) {}
   }
+  /* 携帯では地域・都市・エリアの段が横に送る1行（折り返すと読み込み中のずれが増えるため並べ方は変えない）。
+     読み込みの時と選び直した時に、選んだ札がその段の見える所に入るまで段だけを横に送る（ページは縦に動かさない）。
+     2026-12 読みやすさ改修 ユニットF。 */
+  function revealActiveChips() {
+    ['venues-region-chips', 'venues-city-chips', 'venues-subarea-chips'].forEach(function (id) {
+      var group = document.getElementById(id);
+      if (!group || group.hidden || group.scrollWidth <= group.clientWidth) return;
+      var active = group.querySelector('.tax-chip.on');
+      if (!active) return;
+      var box = group.getBoundingClientRect(), chipBox = active.getBoundingClientRect();
+      /* 余白は16px。ただし札が段の幅に近い時は、左右どちらの端もはみ出さないよう余白を縮める（2026-12 ユニット7。
+         前は右に16px空けて送るため、幅 360 で札の左端が段の外に出ていた）。 */
+      var pad = Math.max(0, Math.min(16, Math.floor((box.width - chipBox.width) / 2)));
+      if (chipBox.right > box.right - pad) group.scrollLeft += Math.ceil(chipBox.right - box.right + pad);
+      else if (chipBox.left < box.left + pad) group.scrollLeft -= Math.ceil(box.left - chipBox.left + pad);
+    });
+  }
   function render() {
     var current = values();
     renderChips();
+    revealActiveChips();
     renderFeatured(current.featured);
     renderGrid(current.list, current.featured);
     updateMapLabels(current.pins.length, current.featured);
@@ -422,10 +505,8 @@
     else if (mapWrap.dataset.mapStatus === 'offline') renderLocal();
     scheduleMapTopAlignment();
     document.getElementById('venues-total').textContent = venues.length + ' venues';
-    document.querySelectorAll('#venues-city-chips button, #venues-subarea-chips button, #venues-type-chips button').forEach(function (button) {
-      var group = button.closest('.venues-chip-group');
-      var current = group && group.id === 'venues-city-chips' ? state.city : group && group.id === 'venues-subarea-chips' ? state.subarea : state.type;
-      button.setAttribute('aria-pressed', String(button.dataset.value === current));
+    document.querySelectorAll('#venues-type-chips button').forEach(function (button) {
+      button.setAttribute('aria-pressed', String(button.dataset.value === state.type));
     });
     window.tjBindCursorExpand?.('a, button');
   }
@@ -435,15 +516,21 @@
       if (mapOpen) holdToolbarOpen(700);
       return;
     }
-    var chipButton = event.target.closest('.venues-chip-group button');
+    var chipButton = event.target.closest('.venues-chip-group button, .venues-chip-group a[data-value]');
     if (chipButton) {
+      if (chipButton.tagName === 'A') {
+        // 新しいタブで開く操作は止めない。普通に押した時だけ同じ一覧の中で描き直す。
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button > 0) return;
+        event.preventDefault();
+      }
       var group = chipButton.closest('.venues-chip-group');
-      if (group.id === 'venues-city-chips') state.city = chipButton.dataset.value;
+      if (group.id === 'venues-region-chips') { state.region = chipButton.dataset.value; state.city = 'ALL'; }
+      else if (group.id === 'venues-city-chips') state.city = chipButton.dataset.value;
       else if (group.id === 'venues-subarea-chips') state.subarea = chipButton.dataset.value;
       else state.type = chipButton.dataset.value;
-      if (group.id === 'venues-city-chips') state.subarea = 'ALL';
+      if (group.id === 'venues-city-chips' || group.id === 'venues-region-chips') state.subarea = 'ALL';
       state.featuredId = '';
-      syncUrl();
+      syncUrl(chipButton.tagName === 'A');
       render();
       scrollFeaturedBelowFilters();
       return;
@@ -474,6 +561,12 @@
   updateToolbarStuck();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(scheduleMapTopAlignment);
   window.addEventListener('pageshow', restoreState);
+  /* 戻る・進むで来た時は、アドレスの絞り込みを読み直して描き直す。 */
+  window.addEventListener('popstate', function () {
+    state.region = 'ALL'; state.city = 'ALL'; state.subarea = 'ALL'; state.type = 'ALL'; state.featuredId = '';
+    readUrl();
+    render();
+  });
   updateMapVisibility();
   render();
   root.querySelector('.ssr-link-list')?.remove();

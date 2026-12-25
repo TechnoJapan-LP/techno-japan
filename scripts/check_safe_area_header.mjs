@@ -6,8 +6,9 @@ import { setTimeout as delay } from 'node:timers/promises';
 import fs from 'node:fs';
 import path from 'node:path';
 import process from 'node:process';
+import { fileURLToPath } from 'node:url';
 
-const root = path.resolve(new URL('..', import.meta.url).pathname);
+const root = path.resolve(fileURLToPath(new URL('..', import.meta.url)));
 const article = fs.readdirSync(path.join(root, 'LP/articles')).filter(f => f.endsWith('.html')).sort()[0];
 const pages = ['/', '/festivals.html', '/artists.html', `/${'articles/' + article}`, '/en/index.html'];
 const mobile = { width: 402, height: 874, deviceScaleFactor: 1, mobile: true };
@@ -65,15 +66,17 @@ try {
       }
       if (!headerReady) throw new Error(`${page}: header was not ready within 10s`);
       await delay(700);
-      const result = await cdp(ws, 'Runtime.evaluate', { returnByValue: true, expression: `(() => { const r=e=>{const x=e?.getBoundingClientRect();return x?{top:x.top,bottom:x.bottom,height:x.height,left:x.left,right:x.right}:null}; const nav=document.querySelector('body > nav'), logo=document.querySelector('body > nav .logo img'), burger=document.querySelector('.nav-hamburger'), mq=document.querySelector('.top2-marquee'); return {nav:r(nav),logo:r(logo),burger:r(burger),mq:r(mq),scrollY:scrollY}; })()` }, page);
+      const result = await cdp(ws, 'Runtime.evaluate', { returnByValue: true, expression: `(() => { const r=e=>{const x=e?.getBoundingClientRect();return x?{top:x.top,bottom:x.bottom,height:x.height,left:x.left,right:x.right}:null}; const nav=document.querySelector('body > nav'), logo=document.querySelector('body > nav .logo img'), burger=document.querySelector('.nav-hamburger'), title=document.querySelector('.top2-title'); return {nav:r(nav),logo:r(logo),burger:r(burger),title:r(title),scrollY:scrollY}; })()` }, page);
       const v = result.result?.value || {};
       const failures = [];
       if (!v.nav || Math.abs(v.nav.top) > 1 || Math.abs(v.nav.height - (mode.name === 'safe' ? 126 : 64)) > 1) failures.push(`nav=${JSON.stringify(v.nav)}`);
       if (mode.name === 'safe' && (!v.logo || v.logo.top < 61 || !v.burger || v.burger.top < 61 || v.burger.bottom > v.nav.bottom + 1 || Math.abs((v.burger.top + v.burger.height / 2) - (v.logo.top + v.logo.height / 2)) > 4)) failures.push(`controls=${JSON.stringify({logo:v.logo,burger:v.burger})}`);
       if (mode.name === 'zero' && (!v.logo || Math.abs(v.logo.top - 25) > 1 || !v.burger || Math.abs(v.burger.top - 10) > 1)) failures.push(`zero-controls=${JSON.stringify({logo:v.logo,burger:v.burger})}`);
-      if (page === '/' && (!v.mq || Math.abs(v.mq.top - v.nav.bottom) > 1)) failures.push(`marquee=${JSON.stringify(v.mq)}`);
+      // 2026-12 読みやすさ改修で仕様変更。前はメニューの直下に貼り付く流れる文字（.top2-marquee）の位置を見ていた。
+      // 流れる文字をやめたので、メニューの直下の最初の要素（h1 .top2-title）がメニューの下に隠れていない事を見る。
+      if (page === '/' && (!v.title || v.title.top < v.nav.bottom - 1 || v.title.height <= 0)) failures.push(`title=${JSON.stringify(v.title)}`);
       if (failures.length || consoleErrors.length) throw new Error(`${mode.name} ${page}: ${failures.concat(consoleErrors.map(e => `console:${e}`)).join('; ')}`);
-      if (page === '/') { await cdp(ws, 'Runtime.evaluate', { expression: 'scrollTo(0,300)' }, page); await delay(150); const after = await cdp(ws, 'Runtime.evaluate', { returnByValue: true, expression: 'document.querySelector(".top2-marquee")?.getBoundingClientRect().top' }, page); const expected = mode.name === 'safe' ? 126 : 64; if (Math.abs((after.result?.value ?? NaN) - expected) > 1) throw new Error(`${mode.name} ${page}: marquee after scroll=${after.result?.value}`); }
+      if (page === '/') { await cdp(ws, 'Runtime.evaluate', { expression: 'scrollTo(0,300)' }, page); await delay(150); const after = await cdp(ws, 'Runtime.evaluate', { returnByValue: true, expression: '(() => { const r = document.querySelector("body > nav").getBoundingClientRect(); return {top: r.top, height: r.height, scrollY}; })()' }, page); const value = after.result?.value || {}; const expected = mode.name === 'safe' ? 126 : 64; if (!(value.scrollY > 0) || Math.abs(value.top) > 1 || Math.abs(value.height - expected) > 1) throw new Error(`${mode.name} ${page}: nav after scroll=${JSON.stringify(value)}`); }
       console.log(`safe_area_header: ${mode.name} ${page} ok`);
     }
   }

@@ -18,6 +18,129 @@
     return now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
   };
 
+  /* 日本時間（UTC+9、夏時間なし）の「今日」。tjMagToday() は見ている人の端末の時計なので、
+     海外から見ると1日ずれる事がある。トップの時期の絞り込み（今週末・今月・来月）はこちらを使う。
+     tjMagToday() を全部差し替えるかは別に判断する（広く効くため。2026-12 読みやすさ改修）。 */
+  window.tjMagTodayJst = function () {
+    return new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10);
+  };
+
+  /* 時期の範囲（日本時間の日付 YYYY-MM-DD で数える）。
+     weekend: 月〜木に見た時はその週の金〜日、金〜日に見た時は今日〜その日曜。
+     month: 今日〜その月の末日。next-month: 翌月の1日〜末日。 */
+  window.tjMagPeriodRange = function (kind, today) {
+    var date = isoDate(today);
+    if (!date) return null;
+    var parts = date.split('-').map(Number);
+    var base = new Date(Date.UTC(parts[0], parts[1] - 1, parts[2]));
+    var iso = function (value) { return value.toISOString().slice(0, 10); };
+    var plus = function (days) { var value = new Date(base.getTime()); value.setUTCDate(value.getUTCDate() + days); return iso(value); };
+    if (kind === 'weekend') {
+      var dow = base.getUTCDay();
+      if (dow >= 1 && dow <= 4) return { start: plus(5 - dow), end: plus(7 - dow) };
+      return { start: date, end: plus(dow === 0 ? 0 : 7 - dow) };
+    }
+    if (kind === 'month') return { start: date, end: iso(new Date(Date.UTC(parts[0], parts[1], 0))) };
+    if (kind === 'next-month') return { start: iso(new Date(Date.UTC(parts[0], parts[1], 1))), end: iso(new Date(Date.UTC(parts[0], parts[1] + 1, 0))) };
+    return null;
+  };
+
+  /* 分け方の表（記事の種類・地域・時期・束ねるタグ・地名の日本語）。2026-12 読みやすさ改修 ユニット4。
+     ⚠ 同じ表が scripts/build-detail-pages.mjs にもある。片方だけ直さない（scripts/check_taxonomy_mirror.mjs が止める）。
+     データの値（NEWS・TOKYO など）は変えず、見せる名前だけをここで決める。地域の「東京」は東京都だけ（運営の決定）。
+     regions[].places は小文字で比べる地名。'japan' は places を持たず「日本の地名で、東京と大阪・関西以外」。 */
+  /* TJ_TAXONOMY:START */
+  window.TJ_TAXONOMY = {
+    categories: [
+      { value: 'NEWS', en: 'News', enLabel: 'News', jaDesc: '出演者の発表や開催の決定など、決まった事を短く伝える', enDesc: 'Line-ups, dates and announcements, kept short' },
+      { value: 'FESTIVAL&RAVE', en: 'Festivals & Raves', enLabel: 'Festival & Rave', jaDesc: '開催前に、日程・場所・出演者・行き方をまとめた紹介', enDesc: 'Before the gates open: dates, site, line-up and how to get there' },
+      { value: 'INTERVIEW', en: 'Interviews', enLabel: 'Interview', jaDesc: 'アーティストや主催者に話を聞いた記事', enDesc: 'Conversations with artists and organisers' },
+      { value: 'REPORT', en: 'Reports', enLabel: 'Report', jaDesc: '現場に行って見た事を書いた記事', enDesc: 'What we saw on the floor' },
+      { value: 'GUIDE', en: 'Guides', enLabel: 'Guide', jaDesc: 'これからのフェスを月ごとや地域ごとにまとめた記事', enDesc: 'Round-ups of upcoming festivals, by month and by region' }
+    ],
+    regions: [
+      { value: 'tokyo', en: 'Tokyo', places: ['tokyo', 'shibuya', 'ebisu', 'daikanyama', 'nakameguro', 'omotesando', 'jingumae', 'hatagaya'] },
+      { value: 'kansai', en: 'Osaka & Kansai', places: ['osaka', 'kyoto', 'hyogo', 'nara', 'shiga', 'wakayama', 'kobe', 'shinsaibashi', 'umeda', 'kitahama', 'jingu-marutamachi'] },
+      { value: 'japan', en: 'Elsewhere in Japan', places: [] },
+      { value: 'asia', en: 'Asia', places: ['asia', 'taiwan', 'thailand', 'korea', 'china', 'hongkong', 'vietnam', 'indonesia', 'philippines', 'singapore', 'malaysia', 'bali'], countries: ['TW', 'TH', 'KR', 'CN', 'HK', 'MO', 'VN', 'ID', 'PH', 'SG', 'MY', 'KH', 'LA', 'MM', 'MN', 'IN', 'LK', 'NP'] }
+    ],
+    periods: [
+      { value: 'weekend', en: 'This weekend' },
+      { value: 'month', en: 'This month' },
+      { value: 'next-month', en: 'Next month' }
+    ],
+    tags: [
+      { value: 'visiting-japan', en: 'Visiting Japan' }
+    ],
+    placeNames: {
+      hokkaido: '北海道', aomori: '青森', iwate: '岩手', miyagi: '宮城', akita: '秋田', yamagata: '山形', fukushima: '福島',
+      ibaraki: '茨城', tochigi: '栃木', gunma: '群馬', saitama: '埼玉', chiba: '千葉', tokyo: '東京', kanagawa: '神奈川',
+      niigata: '新潟', toyama: '富山', ishikawa: '石川', fukui: '福井', yamanashi: '山梨', nagano: '長野', gifu: '岐阜',
+      shizuoka: '静岡', aichi: '愛知', mie: '三重', shiga: '滋賀', kyoto: '京都', osaka: '大阪', hyogo: '兵庫', nara: '奈良',
+      wakayama: '和歌山', tottori: '鳥取', shimane: '島根', okayama: '岡山', hiroshima: '広島', yamaguchi: '山口',
+      tokushima: '徳島', kagawa: '香川', ehime: '愛媛', kochi: '高知', fukuoka: '福岡', saga: '佐賀', nagasaki: '長崎',
+      kumamoto: '熊本', oita: '大分', miyazaki: '宮崎', kagoshima: '鹿児島', okinawa: '沖縄',
+      kanto: '関東', hakuba: '白馬', kawasaki: '川崎', sapporo: '札幌', nagoya: '名古屋', kobe: '神戸', yokohama: '横浜',
+      shibuya: '渋谷', ebisu: '恵比寿', daikanyama: '代官山', nakameguro: '中目黒', omotesando: '表参道', jingumae: '神宮前',
+      hatagaya: '幡ヶ谷', shinsaibashi: '心斎橋', umeda: '梅田', kitahama: '北浜', 'jingu-marutamachi': '神宮丸太町'
+    }
+  };
+  /* TJ_TAXONOMY:END */
+
+  function taxEsc(value) {
+    return String(value == null ? '' : value).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; });
+  }
+  function taxRegion(value) { return window.TJ_TAXONOMY.regions.filter(function (r) { return r.value === value; })[0] || null; }
+
+  /* 名前の HTML。日英のページで同じ英語（編集部の決定（2026-12-23））。 */
+  window.tjTaxLabel = function (item) {
+    return item ? taxEsc(item.en) : '';
+  };
+  window.tjTaxCategory = function (value) {
+    var key = String(value || '').toUpperCase();
+    return window.TJ_TAXONOMY.categories.filter(function (c) { return c.value === key; })[0] || null;
+  };
+  /* カードの札の短い名前（日英で同じ英語）。知らない種類はデータの値のまま。 */
+  window.tjTaxCategoryName = function (value) {
+    var c = window.tjTaxCategory(value);
+    return c ? c.enLabel : String(value || '');
+  };
+  window.tjTaxPlaceName = function (value) {
+    var key = String(value || '').trim().toLowerCase();
+    return window.TJ_TAXONOMY.placeNames[key] || String(value || '').trim();
+  };
+  /* 地名（都道府県・都市の英字）と国コードから地域の値を返す。分からない時は ''。 */
+  window.tjRegionOfPlace = function (place, country) {
+    var code = String(country || '').trim().toUpperCase();
+    var asia = taxRegion('asia');
+    if (code && code !== 'JP') return asia.countries.indexOf(code) >= 0 ? 'asia' : '';
+    var key = String(place || '').trim().toLowerCase();
+    if (!key) return '';
+    if (taxRegion('tokyo').places.indexOf(key) >= 0) return 'tokyo';
+    if (taxRegion('kansai').places.indexOf(key) >= 0) return 'kansai';
+    return 'japan';
+  };
+  window.tjFestivalRegion = function (festival) { return festival ? window.tjRegionOfPlace(festival.city, festival.country) : ''; };
+  window.tjVenueRegion = function (venue) { return venue ? window.tjRegionOfPlace(venue.city, venue.country) : ''; };
+  /* 記事の地域（複数ありうる）。① festivalId のフェスの地域 ② 無ければタグの中の決まった地名だけを見る。 */
+  window.tjArticleRegions = function (article, festivalsById) {
+    if (!article) return [];
+    var festival = article.festivalId && festivalsById ? festivalsById.get(String(article.festivalId)) : null;
+    var fromFestival = festival ? window.tjFestivalRegion(festival) : '';
+    if (fromFestival) return [fromFestival];
+    var out = [];
+    (Array.isArray(article.tags) ? article.tags : []).forEach(function (tag) {
+      var key = String(tag || '').trim().toLowerCase();
+      var region = '';
+      if (taxRegion('tokyo').places.indexOf(key) >= 0) region = 'tokyo';
+      else if (taxRegion('kansai').places.indexOf(key) >= 0) region = 'kansai';
+      else if (taxRegion('asia').places.indexOf(key) >= 0) region = 'asia';
+      else if (Object.prototype.hasOwnProperty.call(window.TJ_TAXONOMY.placeNames, key)) region = 'japan';
+      if (region && out.indexOf(region) < 0) out.push(region);
+    });
+    return out;
+  };
+
   window.tjMagRange = function (dateStr) {
     var parts = String(dateStr || '').split('/');
     if (parts.length > 2) return null;
@@ -103,7 +226,7 @@
     root.innerHTML = '<div class="mag-newsletter">'
       + '<div class="mag-newsletter-copy">'
       + '<p class="mag-newsletter-meta">Newsletter · <span>' + month.replace('-', '.') + '</span></p>'
-      + '<h2><span lang="ja">日本の野外フェスの<br>情報を受け取る</span><span lang="en">Get updates from<br>Japan\'s outdoor festivals</span></h2>'
+      + '<h2><span lang="ja">日本の野外フェスの<br>情報を受け取る</span><span lang="en">Get updates from<br>Japan\'s open-air festivals</span></h2>'
       + '<p><span lang="ja">来月の開催予定と新着記事をまとめてメールで届けます。無料、いつでも解除できます。</span><span lang="en">A monthly digest of upcoming festivals and new stories from Japan.</span></p>'
       + '</div>'
       + '<form class="newsletter-form" action="https://buttondown.com/api/emails/embed-subscribe/technojapan" method="POST">'
@@ -114,7 +237,7 @@
       + '<button type="submit">SUBSCRIBE</button>'
       + '</form>'
       + '<p class="mag-newsletter-preferred-source"><a href="' + PREFERRED_SOURCE_URL + '" target="_blank" rel="noopener">'
-      + (isEn ? 'Add TECHNO JAPAN to favorites on Google' : 'Google で TECHNO JAPAN をお気に入りに追加')
+      + 'Add TECHNO JAPAN to favorites on Google'
       + ' ↗</a></p>'
       + '</div>';
   };

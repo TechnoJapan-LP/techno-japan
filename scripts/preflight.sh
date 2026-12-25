@@ -92,6 +92,7 @@ run "記事の開催回と出演者の自動紐づけ"    node scripts/test_arti
 run "記事シェア画像"                    node scripts/check_article_share_card.mjs
 run "記事とアーティスト・会場の明示リンク" node scripts/check_article_entity_links.mjs
 run "内部リンクが生きている"            python3 scripts/check_internal_links.py
+run "位置へ飛ぶリンクの行き先がある"      node scripts/check_anchor_targets.mjs   # 2026-12: href="#x"・"ページ#x" の id があるか（上の検査は # から後ろを見ない）
 run "日本語・英語トップURL"              python3 scripts/check_top_links.py
 run "構造化データと AI 向けファイル"       node scripts/check_jsonld.mjs
 run "タイトル長と終了年"                  node scripts/check_titles.mjs
@@ -102,6 +103,8 @@ run "ヘッダー・フッターのロゴ"      node scripts/check_header_logo.m
 run "共通ヘッダー・メニュー・フッター" python3 scripts/check_shared_chrome.py
 run "Google 優先ソース導線"           node scripts/check_preferred_source.mjs
 run "ハブのSEO・計測ヘッダー"          python3 scripts/check_hub_head.py
+run "分け方の表と絞り込みの URL"        node scripts/check_taxonomy_mirror.mjs   # 2026-12 ユニット4: magazine.js と台本の表が同じ・sitemap に ? 無し
+run "About の運営の区画"              node scripts/check_about_team.mjs        # 2026-12 ユニット5: 運営の中身・h1・題・エムダッシュ無し
 run "SNS シェア画像"                    node scripts/check_og_image.mjs
 run "大きい画像の配信"                  node scripts/check_image_delivery.mjs
 run "画像の軽量版"                      python3 scripts/check_image_derivatives.py
@@ -227,11 +230,13 @@ run "ARTICLE本番表示プレビュー"          node scripts/check_cms_article
   run "記事シェアボタンの描画サイズ"          node scripts/check_article_share.mjs
   run_timeout 120 "記事見出しの折り返し"        node scripts/check_article_heading_breaks.mjs
   run_timeout 120 "TOP THIS WEEK"             node scripts/check_top_this_week.mjs
-run "TOP ARTISTSランダム表示"             node scripts/check_top_artists.mjs
-  run "TOP オープニング"                  node scripts/check_top_intro.mjs
+run "TOP の件数の1行"                    node scripts/check_top_artists.mjs
+  run "TOP 最初の画面"                    node scripts/check_top_intro.mjs   # 2026-12 演出をやめたので名前を変えた（前は「TOP オープニング」）
   run "フェス詳細の行動計測"                node scripts/check_festival_tracking.mjs
   run "地図が全国の会場を出す"          node scripts/check_map_nationwide.mjs
   run "会場一覧の地図が全都市を出す"    node scripts/check_venue_maps.mjs
+  # 2026-12 ユニット4: 一覧の分け方（記事の種類・地域・時期）。日付を固定して、0件のボタンを出さない・全部0件の時の1行も見る
+  run_timeout 180 "一覧の分け方（種類・地域・時期）" node scripts/check_hub_filters.mjs
   run "フェス詳細ACCESS地図"            node scripts/check_festival_access_map.mjs
   [ -f scripts/check_mobile_language_toggles.mjs ] \
     && run "モバイルの言語切替"         node scripts/check_mobile_language_toggles.mjs
@@ -241,6 +246,15 @@ run "TOP ARTISTSランダム表示"             node scripts/check_top_artists.m
     && run "モバイル検索モーダル"         node scripts/check_search_modal.mjs
   [ -f scripts/check_safe_area_header.mjs ] \
     && run "safe-area ヘッダー"            node scripts/check_safe_area_header.mjs
+  # 上のメニュー（日英とも英語だけの1段。2026-12-23 に2段から変えた）がロゴと重ならず1行に収まるか、マウスの印が白の引き算か
+  run_timeout 300 "上のメニューの収まり"       node scripts/check_nav_fit.mjs
+  # 編集部の決定（2026-12-23）: 日本語ページの案内（メニュー・見出し・札・絞り込み・ボタン）が英語だけか。全種類のページ × 幅2。実測 約2分
+  run_timeout 420 "日本語ページの案内は英語だけ"  node scripts/check_ja_nav_english.mjs
+  # 2026-12 ユニット6: ツアーのページ。受付の栓（準備中）・日程の出し分け（日付を固定）・禁止語・フォーム（送らずに確かめる）
+  run_timeout 300 "ツアーのページ"             node scripts/check_tour_page.mjs
+  # 2026-12 読みやすさ改修: 全種類のページ × 幅2（1366・390）で、黒い地の文字の比（4.5 / 大きい字 3）、明るい面の残り、線の背景（.tj-bg）と
+  # 12px 未満の文字を数える。ボタンなどを乗せた時・押した時・選んだ時の色と、赤い面も見る。1回 約4分（実測 241秒）。重いので FAST では省き、時間切れは 600 秒にした。
+  run_timeout 600 "文字と地の色の比（全ページ）"  node scripts/check_contrast_theme.mjs
 fi
 
 echo

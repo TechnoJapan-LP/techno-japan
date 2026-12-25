@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /* フェス詳細 ACCESS MAP の遅延初期化、座標、操作性、フォールバックと、
- * 会場座標なしでは ACCESS 地図を出さず、経路地図とタイル用スクリプトを共有することを確認する。 */
+ * 会場座標なしでは ACCESS 地図を出さず、経路地図とタイル用スクリプトを共有することを確認する。
+ * 見出しの文字は日英とも `Access` を求める（編集部の決定（2026-12-23）で、日本語ページの案内も英語だけにした）。 */
 import http from 'node:http';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -323,8 +324,8 @@ function checkMapScripts(html, hasCoordinateMap, hasRouteMap, label) {
 
 function inspectStaticPages() {
   const locales = [
-    { label: 'JA', dir: path.join(ROOT, 'festivals'), urlPrefix: '/festivals/' },
-    { label: 'EN', dir: path.join(ROOT, 'en', 'festivals'), urlPrefix: '/en/festivals/' },
+    { label: 'JA', dir: path.join(ROOT, 'festivals'), urlPrefix: '/festivals/', heading: 'Access' },   // 仕様変更: 日本語ページの見出しも英語だけ（編集部の決定（2026-12-23））
+    { label: 'EN', dir: path.join(ROOT, 'en', 'festivals'), urlPrefix: '/en/festivals/', heading: 'Access' },
   ];
   let coordinateCount = 0;
   let noCoordinateCount = 0;
@@ -341,7 +342,8 @@ function inspectStaticPages() {
       checkMapScripts(html, hasCoordinateMap, hasRouteMap, `${locale.label} ${name}`);
       const access = html.match(/<aside class="festival-access">([\s\S]*?)<\/aside>/)?.[1] || '';
       if (!access) throw new Error(`${locale.label} ${name}: ACCESS欄がありません`);
-      if (!/<div class="festival-panel-heading"><h2 class="mono red">Access<\/h2><\/div>/.test(access)) {
+      const accessHeading = `<div class="festival-panel-heading"><h2 class="mono red">${locale.heading}</h2></div>`;
+      if (!access.includes(accessHeading)) {
         throw new Error(`${locale.label} ${name}: ACCESS見出しがありません`);
       }
       if (hasCoordinateMap) {
@@ -349,7 +351,7 @@ function inspectStaticPages() {
       } else {
         localeNoCoordinateCount += 1;
         if (html.includes('class="festival-map')) throw new Error(`${locale.label} ${name}: 座標なしページにACCESSの地図枠があります`);
-        if (!/<div class="festival-panel-heading"><h2 class="mono red">Access<\/h2><\/div><span class="mono">[^<]*<\/span>/.test(access)) {
+        if (!new RegExp(`${accessHeading.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}<span class="mono">[^<]*</span>`).test(access)) {
           throw new Error(`${locale.label} ${name}: 座標なしページに会場名の行がありません`);
         }
         if (!hasRouteMap && !noCoordinatePage && locale.label === 'JA') noCoordinatePage = `${locale.urlPrefix}${name}`;

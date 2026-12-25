@@ -8,6 +8,7 @@ import { setTimeout as delay } from 'node:timers/promises';
 import { execFileSync } from 'node:child_process';
 import path from 'node:path';
 import process from 'node:process';
+import { fileURLToPath } from 'node:url';
 
 const top = fs.readFileSync('LP/top-phase2.js', 'utf8');
 const news = fs.readFileSync('LP/news-phase3.js', 'utf8');
@@ -31,14 +32,29 @@ assert.equal(sorted.filter(isNews).length, 2, 'NEWS tab must retain every NEWS a
 assert.equal(sorted.filter(isNews).slice(0, 5).length <= 5, true, 'TOP NEWS must be capped at five');
 assert.equal([].filter(isNews).length, 0, 'empty NEWS fixture must hide the section');
 
-assert.match(top, /String\(a && a\.category \|\| ''\)\.toUpperCase\(\) === 'NEWS'/);
-assert.match(top, /var newsSection = document\.getElementById\('top2-news'\)/);
-assert.match(top, /newsArticles = articles\.filter\(isNews\)\.slice\(0, 5\)/);
-assert.match(news, /state\.category === 'ALL'[\s\S]*\? true\s*:/);
-assert.match(top, /var stories = articles\.filter\(function \(a\) \{ return !futureIds\.has\(a\.id\) && leads\.indexOf\(a\) < 0; \}\)/);
-assert.doesNotMatch(top, /var stories = nonNews\.filter/);
-assert.match(index, /id="top2-news" hidden[\s\S]*id="top2-stories"/);
-assert.match(enIndex, /href="\/en\/news\.html\?category=NEWS"/);
+// 2026-12 読みやすさ改修で仕様変更。前は TOP の隠れた NEWS 欄（#top2-news、最大5本）と、
+// 横に流れる4枚（leads）・Future 2本（future）を除いた Stories を見ていた。運営の決定（トップの演出と欄を減らす）で
+// 「主役1本＋新着4本」になり、NEWS は新着4本に入る（category で除かない）。読み物のカードは主役と新着に重ならない。
+// 2026-12 読みやすさ改修 ユニットFで仕様変更。前は「featured の一番新しい1本、無ければ一番新しい記事」の1行を見ていた。
+// 運営の決定で、featured の一番新しい記事が出てから30日以内（日本時間の今日から数える）の時だけ主役にし、
+// それより古い時と印が無い時は一番新しい記事を主役にする。日付を固定した3通りは check_top_intro.mjs が描いて確かめる。
+assert.match(top, /var LEAD_FEATURED_MAX_DAYS = 30;/);
+assert.match(top, /if \(featured && age !== null && age <= LEAD_FEATURED_MAX_DAYS\) return featured;\s*return list\[0\] \|\| null;/);
+assert.match(top, /var lead = pickLead\(articles, today\);/);
+assert.match(top, /var today = tjMagTodayJst\(\);/);
+assert.match(top, /var latest = articles\.filter\(function \(a\) \{ return a !== lead; \}\)\.slice\(0, 4\);/);
+assert.doesNotMatch(top, /nonNews|isNews\(/, 'TOP の主役・新着・読み物で NEWS を除いてはいけない');
+// 2026-12 読みやすさ改修 ユニット4で書き方が変わった。前は filteredArticles の中の
+// `state.category === 'ALL' ? true : …` を見ていた。種類の件数を数える所でも同じ判定を使うため
+// matchesCategory に切り出した。見ている事（「すべて」は NEWS を含む全部・NEWS を除かない）は同じ。
+assert.match(news, /const matchesCategory = \(article, category = state\.category\) => category === 'ALL' \|\| String\(article\.category \|\| ''\)\.toUpperCase\(\) === category;/);
+assert.match(news, /\.filter\(\(article\) => matchesCategory\(article\) && matchesRegion\(article\) && matchesTag\(article\)\)/);
+assert.doesNotMatch(news, /isNews\(|nonNews/, 'NEWS 一覧の「すべて」で NEWS を除いてはいけない');
+assert.match(top, /var stories = articles\.filter\(function \(a\) \{ return !shownIds\.has\(a\.id\); \}\)/);
+assert.doesNotMatch(index, /id="top2-news"/);
+assert.doesNotMatch(enIndex, /id="top2-news"/);
+assert.match(index, /id="top2-feature"[\s\S]*id="top2-upcoming"[\s\S]*id="top2-stories"/);
+assert.match(top, /prefix \+ '\/news\.html\?category=' \+ encodeURIComponent\(c\.value\)/);
 assert.match(detail, /\.filter\(\(item\) => item && isArticleLive\(item\) && item\.id/);
 assert.doesNotMatch(detail, /publishedArticles[\s\S]*!isNewsArticle\(item\)/);
 assert.match(detail, /const related = \(articles \|\| \[\]\)\.filter\(\(a\) => a\.festivalId === f\.id && isArticleLive\(a\)\);/);
@@ -86,7 +102,7 @@ async function cdp(ws, method, params = {}) {
 cdp.nextId = 0;
 
 async function checkMobileNewsLayout() {
-  const root = path.resolve(new URL('..', import.meta.url).pathname);
+  const root = path.resolve(fileURLToPath(new URL('..', import.meta.url)));
   const port = await freePort();
   const http = spawn(process.execPath, ['-e', `require('http').createServer((q,r)=>{const u=(q.url||'/').split('?')[0].replace(/^\\/+/, '')||'index.html'; require('fs').createReadStream(require('path').join(${JSON.stringify(root + '/LP')},u)).on('error',()=>{r.statusCode=404;r.end()}).pipe(r)}).listen(${port},'127.0.0.1')`], { stdio: 'ignore' });
   const chrome = spawn(chromePath(), [
@@ -96,7 +112,9 @@ async function checkMobileNewsLayout() {
 
   try {
     let target;
-    for (let i = 0; i < 50 && !target; i++) {
+    // Chrome の立ち上がりは preflight で他の検査と重なると 5 秒を超える事がある（2026-12-18 --fast 1回目で実測）。
+    // 待つ時間だけを 15 秒に延ばす。確かめる中身は変えない。
+    for (let i = 0; i < 150 && !target; i++) {
       await delay(100);
       try { target = (await (await fetch(`http://127.0.0.1:${port + 1}/json`)).json()).find((item) => item.type === 'page'); } catch {}
     }
@@ -113,13 +131,15 @@ async function checkMobileNewsLayout() {
     let result;
     while (Date.now() < end) {
       const out = await cdp(ws, 'Runtime.evaluate', {
+        // 2026-12 読みやすさ改修で仕様変更。前は隠れた NEWS 欄（#top2-news）の行の幅を見ていた。
+        // NEWS は「新着4本」の縦の行に入るので、その行（携帯は写真 88px ＋ 題）の題の幅と横はみ出しを見る。
         expression: `(() => {
-          const section = document.getElementById('top2-news');
-          const titles = [...document.querySelectorAll('.top2-news-title')];
+          const rows = [...document.querySelectorAll('#top2-feature-rows .top2-feature-row')];
+          const titles = rows.map((row) => row.querySelector('h3'));
           return {
             ready: document.readyState,
-            newsCount: titles.length,
-            hidden: section?.hidden ?? true,
+            newsCount: rows.length,
+            newsRows: rows.filter((row) => /^News\\b/.test(row.querySelector('.top2-label')?.textContent.trim() || '')).length,
             widths: titles.map((title) => Math.round(title.getBoundingClientRect().width)),
             scrollWidth: document.documentElement.scrollWidth,
             innerWidth: window.innerWidth,
@@ -131,11 +151,10 @@ async function checkMobileNewsLayout() {
       if (result?.ready !== 'loading' && result?.newsCount > 0) break;
       await delay(100);
     }
-    assert.ok(result?.newsCount > 0, `expected NEWS rows, got ${JSON.stringify(result)}`);
-    assert.equal(result.hidden, false, `#top2-news is hidden: ${JSON.stringify(result)}`);
-    assert.ok(result.widths.every((width) => width >= 300), `NEWS title is too narrow: ${JSON.stringify(result)}`);
+    assert.equal(result?.newsCount, 4, `expected 4 latest rows, got ${JSON.stringify(result)}`);
+    assert.ok(result.widths.every((width) => width >= 240), `latest row title is too narrow: ${JSON.stringify(result)}`);
     assert.ok(result.scrollWidth <= result.innerWidth, `horizontal overflow: ${JSON.stringify(result)}`);
-    console.log(`NEWS flash mobile layout: ok (${result.newsCount} rows, widths=${result.widths.join(',')}, scrollWidth=${result.scrollWidth}/${result.innerWidth})`);
+    console.log(`NEWS flash mobile layout (TOP latest rows): ok (${result.newsCount} rows, NEWS=${result.newsRows}, widths=${result.widths.join(',')}, scrollWidth=${result.scrollWidth}/${result.innerWidth})`);
   } finally {
     chrome.kill('SIGTERM');
     http.kill('SIGTERM');
@@ -143,7 +162,7 @@ async function checkMobileNewsLayout() {
 }
 
 async function checkNewsMorePlacesBrowser() {
-  const root = path.resolve(new URL('..', import.meta.url).pathname);
+  const root = path.resolve(fileURLToPath(new URL('..', import.meta.url)));
   const port = await freePort();
   const http = spawn(process.execPath, ['-e', `require('http').createServer((q,r)=>{const u=(q.url||'/').split('?')[0].replace(/^\\/+/, '')||'index.html'; require('fs').createReadStream(require('path').join(${JSON.stringify(root + '/LP')},u)).on('error',()=>{r.statusCode=404;r.end()}).pipe(r)}).listen(${port},'127.0.0.1')`], { stdio: 'ignore' });
   const chrome = spawn(chromePath(), [
@@ -153,7 +172,9 @@ async function checkNewsMorePlacesBrowser() {
 
   try {
     let target;
-    for (let i = 0; i < 50 && !target; i++) {
+    // Chrome の立ち上がりは preflight で他の検査と重なると 5 秒を超える事がある（2026-12-18 --fast 1回目で実測）。
+    // 待つ時間だけを 15 秒に延ばす。確かめる中身は変えない。
+    for (let i = 0; i < 150 && !target; i++) {
       await delay(100);
       try { target = (await (await fetch(`http://127.0.0.1:${port + 1}/json`)).json()).find((item) => item.type === 'page'); } catch {}
     }
@@ -182,8 +203,10 @@ async function checkNewsMorePlacesBrowser() {
     const newsResult = await navigateAndWait(`http://127.0.0.1:${port}/news.html?news-more-places=1`, `(() => {
       const live = (typeof ARTICLES !== 'undefined' ? ARTICLES : []).filter((a) => String(a?.status || '').toLowerCase() !== 'draft');
       const publishedNews = live.filter((a) => String(a?.category || '').toUpperCase() === 'NEWS').length;
+      // 2026-12 読みやすさ改修 ユニット4で仕様変更。前はカードの札の英字「NEWS ·」を数えていた。
+      // 仕様変更: 編集部の決定（2026-12-23）で日本語ページの札も英語だけ。日英とも「News ·」を数える。
       const listedNews = [...document.querySelectorAll('.news-card .news-meta')]
-        .filter((el) => /^NEWS\\s*[··]/.test(el.textContent.trim())).length;
+        .filter((el) => /^News\\s*[··]/.test(el.textContent.trim())).length;
       return { ready: document.readyState, publishedNews, listedNews };
     })()`);
     if (newsResult.publishedNews > 0) {
@@ -191,28 +214,43 @@ async function checkNewsMorePlacesBrowser() {
     }
     assert.ok(newsResult.publishedNews > 0, `NEWS hub fixture has no published NEWS: ${JSON.stringify(newsResult)}`);
 
+    // 2026-12 読みやすさ改修で仕様変更（上の注記）。TOP は「主役1本＋新着4本」に NEWS も入り、
+    // 読み物のカードは主役と新着に出した記事と重ならない事を、実際に描いた DOM で確かめる。
     const topResult = await navigateAndWait(`http://127.0.0.1:${port}/index.html?news-more-places=1`, `(() => {
       const articles = (typeof ARTICLES !== 'undefined' ? ARTICLES : [])
         .filter((a) => a && a.id && String(a.status || '').toLowerCase() !== 'draft')
         .sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
-      const nonNews = articles.filter((a) => String(a.category || '').toUpperCase() !== 'NEWS');
-      let future = nonNews.filter((a) => a.featured === true || String(a.featured).toLowerCase() === 'true').slice(0, 2);
-      if (future.length < 2) future = future.concat(nonNews.filter((a) => String(a.category || '').toUpperCase() === 'GUIDE' && future.indexOf(a) < 0).slice(0, 2 - future.length));
-      const futureIds = new Set(future.map((a) => a.id));
-      const leads = articles.filter((a) => !futureIds.has(a.id)).slice(0, 4);
-      const eligibleNews = articles.filter((a) => !futureIds.has(a.id) && leads.indexOf(a) < 0 && String(a.category || '').toUpperCase() === 'NEWS').slice(0, 6).length;
-      const listedNews = [...document.querySelectorAll('.top2-story-card .top2-card-meta')]
-        .filter((el) => /^NEWS\\s*[··]/.test(el.textContent.trim())).length;
-      return { ready: document.readyState, eligibleNews, listedNews };
+      // 主役: featured の一番新しい記事が日本時間の今日から30日以内ならそれ、それ以外は一番新しい記事（ユニットF）。
+      const todayJst = new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10);
+      const featured = articles.filter((a) => a.featured === true || String(a.featured).toLowerCase() === 'true')[0];
+      const ageDays = featured ? Math.round((Date.parse(todayJst + 'T00:00:00Z') - Date.parse(String(featured.date).slice(0, 10) + 'T00:00:00Z')) / 86400000) : NaN;
+      const lead = featured && ageDays <= 30 ? featured : articles[0];
+      const latest = articles.filter((a) => a !== lead).slice(0, 4);
+      const idOf = (href) => (String(href || '').match(/\\/articles\\/([^/]+)\\.html$/) || [])[1];
+      const shownLead = idOf(document.querySelector('#top2-feature-lead a')?.getAttribute('href'));
+      const shownRows = [...document.querySelectorAll('#top2-feature-rows a')].map((a) => idOf(a.getAttribute('href')));
+      const storyIds = [...document.querySelectorAll('#top2-story-grid a.top2-story-card')].map((a) => idOf(a.getAttribute('href')));
+      const cats = [...document.querySelectorAll('#top2-cats a')].map((a) => a.getAttribute('href'));
+      return { ready: document.readyState, expectedLead: lead && lead.id, shownLead, expectedRows: latest.map((a) => a.id), shownRows,
+        newsInLatest: latest.filter((a) => String(a.category || '').toUpperCase() === 'NEWS').length,
+        overlap: storyIds.filter((id) => id === shownLead || shownRows.includes(id)), stories: storyIds.length, cats };
     })()`);
-    if (topResult.eligibleNews > 0) {
-      assert.ok(topResult.listedNews > 0, `TOP Stories omitted eligible NEWS: ${JSON.stringify(topResult)}`);
-      console.log(`NEWS more places browser check: ok (hub=${newsResult.listedNews}, stories=${topResult.listedNews})`);
-    } else {
-      // Current data has no eligible NEWS after lead/future selection; the static fixture above verifies the articles-based logic.
-      assert.match(top, /var stories = articles\\.filter/);
-      console.log(`NEWS more places browser check: hub=${newsResult.listedNews}; TOP Stories fixture fallback (no eligible current NEWS)`);
-    }
+    assert.equal(topResult.shownLead, topResult.expectedLead, `TOP lead: ${JSON.stringify(topResult)}`);
+    assert.deepEqual(topResult.shownRows, topResult.expectedRows, `TOP latest rows: ${JSON.stringify(topResult)}`);
+    assert.deepEqual(topResult.overlap, [], `TOP stories overlap lead/latest: ${JSON.stringify(topResult)}`);
+    assert.ok(topResult.stories > 0, `TOP stories empty: ${JSON.stringify(topResult)}`);
+    assert.ok(topResult.cats.includes('/news.html?category=NEWS'), `TOP category entry for NEWS missing: ${JSON.stringify(topResult.cats)}`);
+    assert.ok(topResult.cats.includes('/news.html?category=FESTIVAL%26RAVE'), `TOP category entry must encode & as %26: ${JSON.stringify(topResult.cats)}`);
+    // 英語トップの種類の入口も /en/news.html を指す事を、描いた DOM で確かめる（2026-12 読みやすさ改修で
+    // 入口が JS で描く形になった。前は en/index.html の静的な href="/en/news.html?category=NEWS" を見ていた）。
+    const enTopResult = await navigateAndWait(`http://127.0.0.1:${port}/en/index.html?news-more-places=1`, `(() => ({
+      ready: document.readyState,
+      cats: [...document.querySelectorAll('#top2-cats a')].map((a) => a.getAttribute('href')),
+    }))()`);
+    assert.ok(enTopResult.cats.includes('/en/news.html?category=NEWS'), `EN TOP category entry for NEWS missing: ${JSON.stringify(enTopResult.cats)}`);
+    assert.ok(enTopResult.cats.includes('/en/news.html?category=FESTIVAL%26RAVE'), `EN TOP category entry must encode & as %26: ${JSON.stringify(enTopResult.cats)}`);
+    assert.ok(enTopResult.cats.every((href) => href.startsWith('/en/news.html?category=')), `EN TOP category entries must stay on /en/: ${JSON.stringify(enTopResult.cats)}`);
+    console.log(`NEWS more places browser check: ok (hub=${newsResult.listedNews}, TOP latest NEWS=${topResult.newsInLatest}, stories=${topResult.stories}, overlap=0, EN TOP cats=${enTopResult.cats.length})`);
   } finally {
     chrome.kill('SIGTERM');
     http.kill('SIGTERM');

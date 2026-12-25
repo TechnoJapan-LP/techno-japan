@@ -2,8 +2,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { driveFileId, loadArticleImageMap, replaceMappedArticleImages } from './lib/article-body-images.mjs';
+import { fileURLToPath } from 'node:url';
 
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const map = loadArticleImageMap(ROOT);
 const entries = Object.entries(map);
 const missing = entries.filter(([, relative]) => !fs.existsSync(path.join(ROOT, 'LP', String(relative).replace(/^\/+/, ''))));

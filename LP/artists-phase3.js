@@ -268,11 +268,11 @@
     featured.classList.toggle('is-single', feats.length === 1);
     featured.innerHTML = feats.length ? '<div class="artists-featured-sticky"><div class="artists-featured-track">' + feats.map(featuredMarkup).join('') + '</div>' + (feats.length > 1 ? '<div class="artists-featured-ui wrap"><div>' + feats.map(function (_, index) { return '<i class="fdot' + (index === 0 ? ' is-on' : '') + '"></i>'; }).join('') + '</div><span class="mono" data-featured-counter>01 / ' + String(feats.length).padStart(2, '0') + '</span><span class="mono scroll-label">Scroll ↓</span></div>' : '') + '</div>' : '';
     syncFeaturedCopyHeight(featured);
-    document.getElementById('artists-grid-heading').textContent = isEn ? 'All artists' : 'アーティスト一覧';
+    document.getElementById('artists-grid-heading').textContent = 'All artists';
     document.getElementById('artists-grid').innerHTML = grid.length ? grid.map(gridMarkup).join('') : '<p class="artists-empty">' + (isEn ? 'No artists match.' : '該当するアーティストはいません。') + '</p>';
     renderChips();
     document.getElementById('artists-search').value = state.q;
-    document.getElementById('artists-search').placeholder = isEn ? 'Artist, city or genre' : 'アーティスト名・都市・ジャンル';
+    document.getElementById('artists-search').placeholder = 'Artist, city or genre';
     document.querySelectorAll('#artists-phase3 .fav-mount').forEach(function (mount) {
       var artist = artists.find(function (item) { return item.id === mount.dataset.favId; });
       attachHeart(mount, artist);

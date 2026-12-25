@@ -95,20 +95,21 @@ async function browserCheck() {
     assert.equal(copyState.copied, true, `${label} share copy button has no copied state`);
     assert.equal(copyState.label, copyState.lang === 'en' ? 'Copied' : 'コピーしました', `${label} share copy label is incorrect`);
   }
+  // 仕様変更: 共有の窓のボタンは日英とも英語だけ（編集部の決定（2026-12-23））。ページの中の知らせの文（コピーしました）は日本語のまま
   for (const lang of ['', 'en/']) {
     await smokePage(`http://127.0.0.1:${server.address().port}/${lang}articles/rural-2027-lineup.html`, `${lang || 'ja'} article`, 'article', '', true);
     await evaluate(`Object.defineProperty(navigator, 'clipboard', {configurable: true, value: {writeText: () => Promise.resolve()}}); Object.defineProperty(navigator, 'canShare', {configurable: true, value: () => true}); Object.defineProperty(navigator, 'share', {configurable: true, value: () => Promise.resolve()}); document.querySelector('.tj-share-primary').click()`); await sleep(100);
     const primaryCopyState = await evaluate(`({copied:document.querySelector('.tj-share-copy')?.classList.contains('is-copied'),label:document.querySelector('.tj-share-copy')?.textContent || ''})`);
     assert.equal(primaryCopyState.copied, true, `${lang || 'ja'} share sheet primary copy has no copied state`);
-    assert.equal(primaryCopyState.label, lang ? '✓ Link copied' : '✓ リンクはコピー済み', `${lang || 'ja'} share sheet primary copy label is incorrect`);
+    assert.equal(primaryCopyState.label, '✓ Link copied', `${lang || 'ja'} share sheet primary copy label is incorrect`);
     await sleep(2500);
     const persistentPrimaryCopyState = await evaluate(`({copied:document.querySelector('.tj-share-copy')?.classList.contains('is-copied'),label:document.querySelector('.tj-share-copy')?.textContent || ''})`);
     assert.equal(persistentPrimaryCopyState.copied, true, `${lang || 'ja'} share sheet primary copy state did not persist`);
-    assert.equal(persistentPrimaryCopyState.label, lang ? '✓ Link copied' : '✓ リンクはコピー済み', `${lang || 'ja'} share sheet primary copy label did not persist`);
+    assert.equal(persistentPrimaryCopyState.label, '✓ Link copied', `${lang || 'ja'} share sheet primary copy label did not persist`);
     await evaluate(`document.querySelector('.tj-share-copy').click()`); await sleep(100);
     const sheetCopyState = await evaluate(`({copied:document.querySelector('.tj-share-copy')?.classList.contains('is-copied'),label:document.querySelector('.tj-share-copy')?.textContent || ''})`);
     assert.equal(sheetCopyState.copied, true, `${lang || 'ja'} share sheet copy button has no copied state`);
-    assert.equal(sheetCopyState.label, lang ? '✓ Copied' : '✓ コピーしました', `${lang || 'ja'} share sheet copy label is incorrect`);
+    assert.equal(sheetCopyState.label, '✓ Copied', `${lang || 'ja'} share sheet copy label is incorrect`);
     assert.deepEqual(await evaluate(`Array.from(document.querySelectorAll('.tj-share-bg')).map(button => [button.dataset.bg, button.getAttribute('aria-label')])`), [['hp', lang ? 'Background: Website texture' : '背景: サイトの質感'], ['hpglow', lang ? 'Background: Red glow' : '背景: 赤い光'], ['blur', lang ? 'Background: Photo' : '背景: 写真']]);
     for (const bg of ['hp','hpglow','blur']) { await evaluate(`document.querySelector('[data-bg="${bg}"]').click()`); await sleep(500); if (sampleDir) { const image = await evaluate(`document.querySelector('.tj-share-preview').toDataURL('image/jpeg',.92)`); fs.mkdirSync(sampleDir,{recursive:true}); fs.writeFileSync(path.join(sampleDir,`rural-2027-lineup-${lang ? 'en' : 'ja'}-story-${bg}.jpg`),Buffer.from(image.split(',')[1],'base64')); } }
     await evaluate(`document.querySelector('dialog')?.close()`);

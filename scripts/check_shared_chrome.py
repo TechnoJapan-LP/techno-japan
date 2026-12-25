@@ -26,7 +26,14 @@ def href_exists(href):
         path = "index.html"
     return (ROOT / path).is_file()
 
+TOUR_EXISTS = (ROOT / "tour.html").is_file()
+# メニューにツアーが無くてもよいページと、その理由。ほかの確かめ（メニュー・検索・フッター）は外さない。
+# 許すのは noindex の間だけ。noindex を外した時と、ツアーが入った時は落ちるので、その時にここから消す。
+TOUR_MENU_ALLOW = {
+    "festival-finder.html": "世界フェス検索の試作ページ（どこからもリンクしていない・noindex）。改修前の本番のメニューのまま",
+}
 errors = []
+tour_allowed = []
 pages = list(public_pages())
 for file, rel, text in pages:
     if text.count('class="nav-overlay"') != 1:
@@ -38,13 +45,36 @@ for file, rel, text in pages:
     footer = text.split("<!-- tj:footer:start -->", 1)[-1].split("<!-- tj:footer:end -->", 1)[0]
     if "footer-watermark" in footer or "<svg" in footer or "ALL RIGHTS RESERVED" in footer or "2024" in footer:
         errors.append(f"{rel}: 旧フッターが残っています")
+    # 2026-12 ユニット6: ツアーのページがある間は、上のメニューと携帯のメニューの両方に「ツアー」を出す（運営の決定: 常に出す）
+    if TOUR_EXISTS:
+        bar = re.search(r'<div class="nav-links">([\s\S]*?)</div>', text)
+        overlay = re.search(r'<nav class="nav-ov-main"[^>]*>([\s\S]*?)</nav>', text)
+        tour_href = re.compile(r'href="(?:/en)?/tour\.html"')
+        in_bar = bool(bar and tour_href.search(bar.group(1)))
+        in_overlay = bool(overlay and tour_href.search(overlay.group(1)))
+        noindex = re.search(r'<meta\s+name="robots"\s+content="noindex', text)
+        if rel in TOUR_MENU_ALLOW and noindex and not in_bar and not in_overlay:
+            tour_allowed.append(rel)
+        else:
+            if rel in TOUR_MENU_ALLOW and in_bar and in_overlay:
+                errors.append(f"{rel}: ツアーが入ったので TOUR_MENU_ALLOW から消してください")
+            if not in_bar:
+                errors.append(f"{rel}: 上のメニューにツアーがありません")
+            if not in_overlay:
+                errors.append(f"{rel}: 携帯のメニューにツアーがありません")
     lang_links = re.findall(r'<(?:a|span)\b[^>]*class="[^"]*(?:nav-lang|nav-ov-lang)[^"]*"[^>]*href="([^"]+)"', text)
     for href in lang_links:
         if not href_exists(href):
             errors.append(f"{rel}: 言語切替先がありません: {href}")
 
+for rel in TOUR_MENU_ALLOW:
+    if TOUR_EXISTS and rel not in {page[1] for page in pages}:
+        errors.append(f"{rel}: ページが無いので TOUR_MENU_ALLOW から消してください")
+
 if errors:
     print("\n".join(errors))
     raise SystemExit(1)
 
-print(f"shared_chrome: {len(pages)} pages checked; footer kinds=1; pages without new menu=0")
+print(f"shared_chrome: {len(pages)} pages checked; footer kinds=1; pages without new menu=0; tour in menu={len(pages) - len(tour_allowed) if TOUR_EXISTS else 'n/a'}")
+for rel in tour_allowed:
+    print(f"  ツアーがメニューに無くてよいページ: {rel}（{TOUR_MENU_ALLOW[rel]}）")

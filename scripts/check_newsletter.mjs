@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const root = path.resolve(new URL('..', import.meta.url).pathname);
+const root = path.resolve(fileURLToPath(new URL('..', import.meta.url)));
 const config = JSON.parse(fs.readFileSync(path.join(root, 'scripts/newsletter-config.json'), 'utf8'));
 const PREFERRED_SOURCE_URL = 'https://www.google.com/preferences/favorites?q=techno-japan.media';
 const fail = (message) => { throw new Error(message); };

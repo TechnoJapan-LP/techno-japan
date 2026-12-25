@@ -37,44 +37,44 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/common.css?v=62">
+<link rel="stylesheet" href="/common.css?v=70">
 <style>
 *,*::before,*::after{box-sizing:border-box}
 body{overflow-x:hidden}
 .apply-page{position:relative;overflow:clip;padding-bottom:40px}
-.apply-page::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:repeating-linear-gradient(90deg,var(--text-a03) 0 1px,transparent 1px 80px),repeating-linear-gradient(0deg,var(--text-a03) 0 1px,transparent 1px 80px)}
+/* 格子の線は全ページ共通の線の背景（common.css の .tj-bg）で出す。このページだけの線は二重になるので外した（2026-12-23）。 */
 .apply-wrap{position:relative;width:100%;max-width:1360px;margin:0 auto;padding:0 40px}
 .disp{font-family:var(--font-display);font-weight:400;line-height:.95;text-transform:uppercase;margin:0}
-.mono{font-family:var(--font-mono);font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--text-a62)}
-.red{color:var(--accent)}
+.mono{font-family:var(--font-mono);font-size:12px;letter-spacing:.15em;text-transform:uppercase;color:var(--meta)}
+.red{color:var(--accent-ink)}
 .apply-head{padding-top:56px;display:flex;flex-direction:column;gap:28px}
 .apply-page h1{font-size:clamp(88px,12vw,168px);letter-spacing:-.01em}
-.apply-lead{max-width:760px;margin:0;color:var(--text-a90);font-size:20px;line-height:1.9}
+.apply-lead{max-width:760px;margin:0;color:var(--text);font-size:20px;line-height:1.9}
 .apply-head-actions{display:flex;gap:10px;justify-self:end;flex-wrap:wrap}
 .apply-head-grid{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:48px}
-.btn{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 28px;border:0;background:var(--text);color:var(--bg);font:11px var(--font-mono);letter-spacing:.2em;text-transform:uppercase;cursor:pointer}
-.btn:hover{background:var(--accent);color:var(--text)}
-.btn2{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 24px;border:1px solid var(--text-a40);background:none;color:var(--text);font:11px var(--font-mono);letter-spacing:.2em;text-transform:uppercase;cursor:pointer}
-.btn2:hover{border-color:var(--accent);color:var(--accent)}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 28px;border:0;background:var(--text);color:var(--bg);font:12px var(--font-mono);letter-spacing:.2em;text-transform:uppercase;cursor:pointer}
+.btn:hover{background:transparent;color:var(--text);box-shadow:inset 0 0 0 1px var(--accent)}
+.btn2{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 24px;border:1px solid var(--text-a40);background:none;color:var(--text);font:12px var(--font-mono);letter-spacing:.2em;text-transform:uppercase;cursor:pointer}
+.btn2:hover{border-color:var(--accent);color:var(--accent-ink)}
 .apply-section{padding-top:96px}
 .apply-section-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px}
 .apply-sec{border-top:1px solid var(--text-a14);padding-top:18px}
 .apply-sec-head{display:flex;flex-direction:column;gap:16px}
 .apply-sec h2{font-size:clamp(40px,5vw,72px)}
-.apply-body{max-width:640px;margin:0;color:var(--text-a85);font-size:16px;line-height:1.95}
+.apply-body{max-width:640px;margin:0;color:var(--text);font-size:16px;line-height:1.95}
 .apply-list{display:flex;flex-direction:column}
-.apply-list-item{display:grid;grid-template-columns:40px 1fr;gap:16px;padding:18px 0;border-top:1px solid var(--text-a10);font-size:15px;line-height:1.7;color:var(--text-a90)}
+.apply-list-item{display:grid;grid-template-columns:40px 1fr;gap:16px;padding:18px 0;border-top:1px solid var(--text-a10);font-size:15px;line-height:1.7;color:var(--text)}
 .apply-list-item:last-child{border-bottom:1px solid var(--text-a10)}
-.apply-list-item .mono{padding-top:4px;color:var(--accent)}
+.apply-list-item .mono{padding-top:4px;color:var(--accent-ink)}
 .apply-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
-.chip{min-height:36px;padding:8px 14px;border:1px solid var(--text-a18);background:none;color:var(--text-a62);font:10px var(--font-mono);letter-spacing:.15em;text-transform:uppercase}
-.chip.on{border-color:var(--accent);color:var(--accent)}
+.chip{min-height:36px;padding:8px 14px;border:1px solid var(--text-a18);background:none;color:var(--meta);font:12px var(--font-mono);letter-spacing:.15em;text-transform:uppercase}
+.chip.on{border-color:var(--accent);color:var(--accent-ink)}
 .apply-form-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:32px}
 .apply-form-head > .mono{max-width:520px;line-height:1.7;text-align:right}
 .apply-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 40px;max-width:960px}
 .apply-field{display:flex;flex-direction:column;gap:8px;min-width:0}
 .apply-field.full{grid-column:1 / -1}
-.apply-field label,.apply-field legend{color:var(--text-a62);font:10px var(--font-mono);letter-spacing:.2em;text-transform:uppercase}
+.apply-field label,.apply-field legend{color:var(--meta);font:12px var(--font-mono);letter-spacing:.2em;text-transform:uppercase}
 .apply-field input,.apply-field textarea,.apply-field select{width:100%;height:48px;padding:0;border:0;border-bottom:1px solid var(--text-a30);border-radius:0;outline:none;background:transparent;color:var(--text);font:15px var(--font-body);-webkit-appearance:none;appearance:none}
 .apply-field textarea{height:auto;min-height:140px;padding:12px 0;resize:vertical}
 .apply-field select option{background:var(--bg);color:var(--text)}
@@ -82,23 +82,23 @@ body{overflow-x:hidden}
 .apply-field fieldset{margin:0;padding:0;border:0}
 .apply-field.checkbox-group{gap:12px}
 .apply-options{display:flex;gap:8px;flex-wrap:wrap}
-.apply-option{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:8px 12px;border:1px solid var(--text-a18);color:var(--text-a85);font:11px var(--font-mono);cursor:pointer}
-.apply-option:has(input:checked){border-color:var(--accent);color:var(--accent)}
+.apply-option{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:8px 12px;border:1px solid var(--text-a18);color:var(--text);font:12px var(--font-mono);cursor:pointer}
+.apply-option:has(input:checked){border-color:var(--accent);color:var(--accent-ink)}
 .apply-option input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
 .apply-honeypot{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
-.apply-field-note{margin:0;color:var(--text-a62);font-size:12px;line-height:1.7}
-.apply-error{margin:0;color:#ff7777;font-size:12px;line-height:1.6}
+.apply-field-note{margin:0;color:var(--meta);font-size:12px;line-height:1.7}
+.apply-error{margin:0;color:var(--accent-ink);font-size:12px;line-height:1.6}
 .apply-page [hidden]{display:none !important}
 :lang(ja) .apply-page h1,
 :lang(ja) .apply-page h2,
 :lang(ja) .apply-page h3{word-break:keep-all}
-.apply-invalid input,.apply-invalid textarea,.apply-invalid select{border-bottom-color:#ff7777}
+.apply-invalid input,.apply-invalid textarea,.apply-invalid select{border-bottom-color:var(--accent-ink)}
 .apply-invalid .apply-option{border-color:rgba(255,119,119,.45)}
 .apply-form-actions{grid-column:1 / -1;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .apply-form-actions .mono{line-height:1.7}
-.apply-fallback{margin:20px 0 0;color:var(--text-a62);font-size:12px;line-height:1.7}
+.apply-fallback{margin:20px 0 0;color:var(--meta);font-size:12px;line-height:1.7}
 .apply-fallback a{color:var(--text);text-decoration:underline;text-underline-offset:3px}
-.apply-received{max-width:960px;border:1px solid var(--accent);padding:18px 20px;font-size:15px;line-height:1.8;color:var(--text-a90)}
+.apply-received{max-width:960px;border:1px solid var(--accent);padding:18px 20px;font-size:15px;line-height:1.8;color:var(--text)}
 .apply-received .mono{display:block;margin-bottom:8px}
 .apply-recent-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:24px}
 .apply-recent-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
@@ -107,13 +107,13 @@ body{overflow-x:hidden}
 .apply-card-image img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
 .apply-card:hover .apply-card-image img{transform:scale(1.04)}
 .apply-card-title{font-size:28px}
-.apply-card:hover .apply-card-title{color:var(--accent)}
-.apply-card-meta{font:10px var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--text-a62)}
+.apply-card:hover .apply-card-title{color:var(--accent-ink)}
+.apply-card-meta{font:12px var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--meta)}
 @media(max-width:900px){.apply-wrap{padding:0 16px}.apply-head-grid,.apply-section-grid,.apply-form{grid-template-columns:1fr}.apply-head-actions{justify-self:start}.apply-sec h2{font-size:56px}.apply-form .full{grid-column:auto}.apply-form-actions{grid-column:auto}.apply-recent-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 16px}.apply-recent-head{align-items:flex-start;flex-direction:column}.apply-form-head .mono{text-align:left}.apply-page h1{font-size:88px}}
 @media(max-width:560px){.apply-page h1{font-size:64px}.apply-lead{font-size:17px}.apply-section{padding-top:72px}.apply-form{gap:24px}.apply-recent-grid{grid-template-columns:1fr 1fr}.apply-card-title{font-size:22px}.apply-head-actions .btn,.apply-head-actions .btn2{width:100%}.apply-head-actions{width:100%}}
 </style>
 <script type="application/ld+json">
-[{"@context":"https://schema.org","@type":"WebPage","name":"APPLY","description":"Submit a festival or event for consideration by Techno Japan. Listing is free of charge.","url":"https://techno-japan.media/submit.html","inLanguage":"ja"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"TECHNO JAPAN","item":"https://techno-japan.media/"},{"@type":"ListItem","position":2,"name":"APPLY","item":"https://techno-japan.media/submit.html"}]}]
+[{"@context":"https://schema.org","@type":"WebPage","name":"APPLY","description":"Submit a festival or event for consideration by Techno Japan. Listing is free of charge.","url":"https://techno-japan.media/en/submit.html","inLanguage":"en"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"TECHNO JAPAN","item":"https://techno-japan.media/en/index.html"},{"@type":"ListItem","position":2,"name":"Apply","item":"https://techno-japan.media/en/submit.html"}]}]
 </script>
 <!-- Google Analytics 4 -->
 <script>
@@ -132,19 +132,19 @@ body{overflow-x:hidden}
 })();
 </script>
 </head>
-<body>
+<body><div class="tj-bg" aria-hidden="true"><div class="tj-scan"></div></div>
 <a href="#main-content" class="skip-to-content">Skip to content</a>
 <div class="cursor-dot"></div><div class="cursor-ring"></div>
 <nav>
   <a href="/en/index.html" class="logo"><img src="/images/logo-wordmark.png?v=1" alt="TECHNO JAPAN" width="158" height="13" decoding="async"></a>
   <div class="nav-links">
-    <a href="/en/index.html">TOP</a>
-    <a href="/en/news.html">NEWS</a>
-    <a href="/en/festivals.html">FESTIVALS</a>
-    <a href="/en/artists.html">ARTISTS</a>
-    <a href="/en/venues.html">VENUES</a>
-    <a href="/en/about.html">ABOUT</a>
-    <button class="gs-trigger" type="button" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.35-4.35M11 19a8 8 0 1 1 0-16 8 8 0 0 1 0 16Z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>SEARCH</span></button>
+    <a href="/en/news.html">News</a>
+    <a href="/en/festivals.html">Festivals</a>
+    <a href="/en/artists.html">Artists</a>
+    <a href="/en/venues.html">Venues</a>
+    <a href="/en/tour.html">Tour</a>
+    <a href="/en/about.html">About</a>
+    <button class="gs-trigger" type="button" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.35-4.35M11 19a8 8 0 1 1 0-16 8 8 0 0 1 0 16Z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>Search</span></button>
     <span class="nav-lang"><a href="/submit.html">JA</a><span class="nav-lang-sep">/</span><span class="nav-lang-cur">EN</span></span>
   </div>
   <button class="nav-hamburger" aria-label="Open menu"><span></span><span></span><span></span></button>
@@ -158,11 +158,12 @@ body{overflow-x:hidden}
     <a href="/en/festivals.html" class="nav-ov-item" style="animation-delay:0.18s"><span class="nav-ov-num">03</span><span class="nav-ov-label">Festivals</span><span class="nav-ov-note">Index</span></a>
     <a href="/en/artists.html" class="nav-ov-item" style="animation-delay:0.24s"><span class="nav-ov-num">04</span><span class="nav-ov-label">Artists</span><span class="nav-ov-note">Database</span></a>
     <a href="/en/venues.html" class="nav-ov-item" style="animation-delay:0.30s"><span class="nav-ov-num">05</span><span class="nav-ov-label">Venues</span><span class="nav-ov-note">Clubs & sites</span></a>
-    <a href="/en/about.html" class="nav-ov-item" style="animation-delay:0.36s"><span class="nav-ov-num">06</span><span class="nav-ov-label">About</span><span class="nav-ov-note"></span></a>
+    <a href="/en/tour.html" class="nav-ov-item" style="animation-delay:0.36s"><span class="nav-ov-num">06</span><span class="nav-ov-label">Tour</span><span class="nav-ov-note"></span></a>
+    <a href="/en/about.html" class="nav-ov-item" style="animation-delay:0.42s"><span class="nav-ov-num">07</span><span class="nav-ov-label">About</span><span class="nav-ov-note"></span></a>
   </nav>
   <div class="nav-ov-foot">
     <div class="nav-ov-sub"><a href="/en/submit.html">Apply</a><a href="/en/writers.html">Writer</a><a href="/en/favorites.html">Favorites</a></div>
-    <div class="nav-ov-row"><div class="nav-lang" role="group" aria-label="Language"><a href="/en/submit.html" class="nav-ov-lang">JA</a><span class="nav-ov-lang-current" aria-current="true">EN</span></div><div class="nav-ov-social"><a href="https://www.instagram.com/techno.japan_/" target="_blank" rel="noopener">Instagram</a><a href="https://www.threads.net/@techno.japan_" target="_blank" rel="noopener">Threads</a></div></div>
+    <div class="nav-ov-row"><div class="nav-lang" role="group" aria-label="Language"><a href="/submit.html" class="nav-ov-lang">JA</a><span class="nav-ov-lang-current" aria-current="true">EN</span></div><div class="nav-ov-social"><a href="https://www.instagram.com/techno.japan_/" target="_blank" rel="noopener">Instagram</a><a href="https://www.threads.net/@techno.japan_" target="_blank" rel="noopener">Threads</a></div></div>
     <span class="nav-ov-tag">Japan's Underground, Curated.</span>
   </div>
 </div>
@@ -172,13 +173,13 @@ body{overflow-x:hidden}
     <h1 class="disp">APPLY</h1>
     <div class="apply-head-grid">
       <p class="apply-lead">Techno Japan lists techno and underground electronic music festivals and events held in Japan. Listing is free of charge. Please apply using the form below.</p>
-      <div class="apply-head-actions"><a class="btn" href="#form">Application form</a><a class="btn2" href="/about.html#statement">STATEMENT →</a></div>
+      <div class="apply-head-actions"><a class="btn" href="#form">Application form</a><a class="btn2" href="/en/about.html#statement">STATEMENT →</a></div>
     </div>
   </section>
 
   <section class="apply-wrap apply-section">
     <div class="apply-section-grid">
-      <div class="apply-sec apply-sec-head"><span class="mono red">01 — About listings</span><h2 class="disp">How it works</h2><p class="apply-body">The editorial team reviews festival and event listings against the direction of the media. For our approach, see  <a href="/about.html#statement">STATEMENT</a> .</p></div>
+      <div class="apply-sec apply-sec-head"><span class="mono red">01 / About listings</span><h2 class="disp">How it works</h2><p class="apply-body">The editorial team reviews festival and event listings against the direction of the media. For our approach, see  <a href="/en/about.html#statement">STATEMENT</a> .</p></div>
       <div class="apply-list">
         <div class="apply-list-item"><span class="mono">01</span><span>Listing is free. There is no charge for publication.</span></div>
         <div class="apply-list-item"><span class="mono">02</span><span>We cannot guarantee that every submitted event will be listed.</span></div>
@@ -191,15 +192,15 @@ body{overflow-x:hidden}
 
   <section class="apply-wrap apply-section">
     <div class="apply-section-grid">
-      <div class="apply-sec apply-sec-head"><span class="mono red">02 — What we list</span><h2 class="disp">Genres</h2><p class="apply-body">We focus on festivals and events centered on electronic music, including techno, house, minimal, ambient and experimental music.</p><div class="apply-chips"><span class="chip on">Techno</span><span class="chip on">House</span><span class="chip on">Minimal</span><span class="chip on">Ambient</span><span class="chip on">Experimental</span><span class="chip on">Electronic</span></div></div>
-      <div class="apply-sec apply-sec-head"><span class="mono red">03 — How it works</span><h2 class="disp">Flow</h2><div class="apply-list"><div class="apply-list-item"><span class="mono">01</span><span>Submit the form</span></div><div class="apply-list-item"><span class="mono">02</span><span>The editorial team reviews your information</span></div><div class="apply-list-item"><span class="mono">03</span><span>If approved, your event will be published on the site<br>(If your request is urgent, please note that in the comments.)</span></div></div><p class="apply-body">We also accept updates after publication, including newly announced lineups.<br>Please contact us using the same form.</p></div>
+      <div class="apply-sec apply-sec-head"><span class="mono red">02 / What we list</span><h2 class="disp">Genres</h2><p class="apply-body">We focus on festivals and events centered on electronic music, including techno, house, minimal, ambient and experimental music.</p><div class="apply-chips"><span class="chip on">Techno</span><span class="chip on">House</span><span class="chip on">Minimal</span><span class="chip on">Ambient</span><span class="chip on">Experimental</span><span class="chip on">Electronic</span></div></div>
+      <div class="apply-sec apply-sec-head"><span class="mono red">03 / How it works</span><h2 class="disp">Flow</h2><div class="apply-list"><div class="apply-list-item"><span class="mono">01</span><span>Submit the form</span></div><div class="apply-list-item"><span class="mono">02</span><span>The editorial team reviews your information</span></div><div class="apply-list-item"><span class="mono">03</span><span>If approved, your event will be published on the site<br>(If your request is urgent, please note that in the comments.)</span></div></div><p class="apply-body">We also accept updates after publication, including newly announced lineups.<br>Please contact us using the same form.</p></div>
     </div>
   </section>
 
   <section class="apply-wrap apply-section" id="form">
     <div class="apply-sec apply-form-head">
       <div class="apply-sec-head">
-        <span class="mono red">04 — Application form</span>
+        <span class="mono red">04 / Application form</span>
         <h2 class="disp">Submit an event</h2>
       </div>
     </div>
@@ -289,26 +290,27 @@ body{overflow-x:hidden}
     <div class="footer-logo"><img src="/images/logo-wordmark.png?v=1" alt="TECHNO JAPAN" width="158" height="13" loading="lazy" decoding="async"></div>
     <div class="footer-link-group">
       <div class="footer-links">
-        <a href="/en/news.html">NEWS</a>
-        <a href="/en/festivals.html">FESTIVALS</a>
-        <a href="/en/artists.html">ARTISTS</a>
-        <a href="/en/venues.html">VENUES</a>
-        <a href="/en/about.html">ABOUT</a>
-        <a href="/en/submit.html">APPLY</a>
-        <a href="/en/writers.html">WRITER</a>
-        <a href="/en/favorites.html">FAVORITES</a>
+        <a href="/en/news.html">News</a>
+        <a href="/en/festivals.html">Festivals</a>
+        <a href="/en/artists.html">Artists</a>
+        <a href="/en/venues.html">Venues</a>
+        <a href="/en/tour.html">Tour</a>
+        <a href="/en/about.html">About</a>
+        <a href="/en/submit.html">Apply</a>
+        <a href="/en/writers.html">Writers</a>
+        <a href="/en/favorites.html">Favorites</a>
       </div>
       <a class="preferred-source preferred-source-footer" href="https://www.google.com/preferences/favorites?q=techno-japan.media" target="_blank" rel="noopener">Add TECHNO JAPAN to favorites on Google ↗</a>
     </div>
-    <span class="footer-social"><a href="https://www.instagram.com/techno.japan_/" target="_blank" rel="noopener">INSTAGRAM</a><a href="https://www.threads.net/@techno.japan_" target="_blank" rel="noopener">THREADS</a></span>
+    <span class="footer-social"><a href="https://www.instagram.com/techno.japan_/" target="_blank" rel="noopener">Instagram</a><a href="https://www.threads.net/@techno.japan_" target="_blank" rel="noopener">Threads</a></span>
   </div>
   <div class="footer-copy"><span>&copy; 2026 Techno Japan</span><span>Japan's Underground, Curated.</span></div>
 </footer>
 <!-- tj:footer:end -->
 
-<script src="/common.js?v=24" defer></script>
+<script src="/common.js?v=25" defer></script>
 <script src="/data-hub.js?v=11"></script>
-<script src="/submit-form.js?v=4"></script>
+<script src="/submit-form.js?v=5"></script>
 <script>
   (() => {
     const list = document.getElementById('recent-festivals');
@@ -331,6 +333,6 @@ body{overflow-x:hidden}
     }).join('');
   })();
 </script>
-<script src="/search.js?v=11" defer></script>
+<script src="/search.js?v=15" defer></script>
 </body>
 </html>

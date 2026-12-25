@@ -107,13 +107,13 @@
   function buildTimetableGroups(lineups, edition, lang) {
     const rows = lineups.slice().sort(lineupSort);
     // 全行が日付なしなら従来どおり1日扱い。日付のある行と混ざっても未定分を落とさない。
-    const undated = lang === 'en' ? 'TBA' : '日程未定';
+    const undated = 'TBA';
     const fallbackDay = value(edition, 'DATE_START') || (rows.some((row) => value(row, 'DAY')) ? undated : '');
     const dayOf = (row) => value(row, 'DAY') || fallbackDay;
     const rawDays = unique(rows.map(dayOf));
     const days = rawDays.filter(isIsoDate).sort((a, b) => a.localeCompare(b)).concat(rawDays.filter((day) => !isIsoDate(day)));
     const stages = unique(rows.map((row) => value(row, 'STAGE')));
-    const others = lang === 'en' ? 'Others' : 'その他';
+    const others = 'Others';
     const stageKeys = [...stages, ''];
     const groups = [];
     for (const day of (days.length ? days : [''])) {
@@ -165,8 +165,8 @@
       if (others.length) {
         groups.push({
           key: 'others',
-          filterKey: lang === 'en' ? 'Others' : 'その他',
-          label: lang === 'en' ? 'Others' : 'その他',
+          filterKey: 'Others',
+          label: 'Others',
           rows: others,
         });
       }
@@ -196,8 +196,8 @@
   function programSpace(program, lang) {
     const room = value(program, 'ROOM') || value(program, 'PLACE');
     if (room) return room;
-    if (!dateValue(program)) return lang === 'en' ? 'TBA' : '日程未定';
-    return lang === 'en' ? 'Venue TBA' : '会場未定';
+    if (!dateValue(program)) return 'TBA';
+    return 'Venue TBA';
   }
 
   function formatDate(date) {
@@ -469,7 +469,7 @@
       }));
     if (!points.length) return '';
     const json = JSON.stringify(points);
-    const label = model.lang === 'en' ? 'Route map' : '巡る場所の地図';
+    const label = 'Route map';
     return `<div class="festival-route-map tj-map" data-route='${helpers.esc(json)}' aria-label="${helpers.esc(label)}">
       <svg class="tj-map-filter-defs" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
         <filter id="tj-map-osm-dark" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="-0.494 -0.117 0.447 0 0.209  -0.640 -0.152 0.580 0 0.255  -0.753 -0.179 0.682 0 0.290  0 0 0 1 0"/></filter>

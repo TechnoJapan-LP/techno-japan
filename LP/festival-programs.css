@@ -91,7 +91,7 @@
 .festival-design-v2 .festival-program-grid a.lineup-item:hover,
 .festival-design-v2 .festival-program-card a.lineup-item:hover,
 .festival-design-v2 .festival-program-mobile a.lineup-item:hover {
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 
 .festival-design-v2 .festival-program-cell:last-child {
@@ -102,7 +102,8 @@
   margin: -1px;
   padding: 9px;
   border: 1px solid var(--accent);
-  background: color-mix(in srgb, var(--accent) 8%, transparent);
+  /* 赤は線だけ（運営の決定）。薄い赤の地は敷かない（2026-12 段D の検収） */
+  background: transparent;
 }
 
 .festival-design-v2 .festival-program-artists {
@@ -158,7 +159,7 @@
 
 .festival-design-v2 .festival-lineup-filters button.is-active {
   border-color: var(--accent);
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 
 .festival-design-v2 .festival-lineup-group {
@@ -228,7 +229,7 @@
 }
 
 .festival-design-v2 .festival-lineup-name a.lineup-item:hover {
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 
 .festival-design-v2 .festival-lineup-thumb img {

@@ -2,6 +2,7 @@
 /* FESTIVAL / VENUE の CMS プレビューが、生成済み v2 詳細ページを
  * テンプレートとして使い、入力値で差し替える実装を維持しているか確認する。 */
 import fs from 'node:fs';
+import vm from 'node:vm';
 
 const cms = fs.readFileSync('LP/cms.js', 'utf8');
 const build = fs.readFileSync('scripts/build-detail-pages.mjs', 'utf8');
@@ -99,10 +100,37 @@ for (const [section, previews] of [
   const branch = editRow.match(new RegExp(`(?:if|else if)\\(section==='${section}'\\)\\{([\\s\\S]*?)(?=\\n  (?:else )?if\\(section===|\\n  \\})`))?.[1] || '';
   for (const preview of previews) if (!branch.includes(`#${preview}`) || !branch.includes('style.display=\'none\'') || !branch.includes('innerHTML=\'\'')) failures.push(`${section} editRow の ${preview} リセットがない`);
 }
-compareTables('PLACE_JA', 'CMS_PLACE_JA', 'VENUE 地名表');
-compareTables('VENUE_PRACTICAL_FEATURES', 'CMS_VENUE_PRACTICAL_FEATURES', 'VENUE practical feature 表');
+// 2026-12 読みやすさ改修 ユニット4で仕様変更。前は build-detail-pages.mjs の `const PLACE_JA = {…}` を直接読んでいた。
+// 地名表は分け方の表 TJ_TAXONOMY.placeNames（LP/magazine.js と同じ）へ移したので、そこを読んで CMS の表と比べる。
+if (/const PLACE_JA = TJ_TAXONOMY\.placeNames;/.test(build)) {
+  const start = build.indexOf('/* TJ_TAXONOMY:START */'), end = build.indexOf('/* TJ_TAXONOMY:END */');
+  const block = start >= 0 && end > start ? build.slice(start, end) : '';
+  const body = block.slice(block.indexOf('=') + 1).trim().replace(/;\s*$/, '');
+  let names = null;
+  try { names = vm.runInNewContext(`(${body})`, {}).placeNames; } catch { names = null; }
+  const expected = names ? new Map(Object.entries(names)) : null, actual = objectPairs(cms, 'CMS_PLACE_JA');
+  if (!expected || !actual || expected.size !== actual.size || [...expected].some(([key, value]) => actual.get(key) !== value)) {
+    failures.push('VENUE 地名表 が build-detail-pages.mjs（TJ_TAXONOMY.placeNames）と一致しない');
+  }
+} else {
+  compareTables('PLACE_JA', 'CMS_PLACE_JA', 'VENUE 地名表');
+}
+// 仕様変更: 編集部の決定（2026-12-23）で、公開ページの札と表の項目名は日英とも英語だけになった。CMS の下見（公開の仕組み）は
+// 運営の確認が済むまで日本語の札のまま。そこで、
+//   ・札（practical）は、CMS の表の英語の側が台本と同じ事を見る（前は配列の表を読めず、0件どうしで通っていた）
+//   ・項目名は、CMS の表が今の日本語から勝手に変わらない事を見て、公開ページと言葉が違う事を毎回知らせる
+{
+  const expected = objectPairs(build, 'VENUE_PRACTICAL_FEATURES');
+  const source = cms.match(/const CMS_VENUE_PRACTICAL_FEATURES=\{([\s\S]*?)\};/)?.[1] || '';
+  const actual = new Map([...source.matchAll(/(?:'([^']+)'|([A-Za-z][\w-]*))\s*:\s*\['([^']*)','([^']*)'\]/g)].map((m) => [m[1] || m[2], m[4]]));
+  if (!expected?.size || expected.size !== actual.size || [...expected].some(([key, value]) => actual.get(key) !== value)) failures.push('VENUE practical feature 表（英語の側）が build-detail-pages.mjs と一致しない');
+  const labels = objectPairs(cms, 'DETAIL_SPEC_LABELS_JA');
+  const now = { heading: '基本スペック', venueArea: 'エリア', venueAddress: '住所', venueAccess: 'アクセス', venueType: 'タイプ' };
+  if (!labels || Object.entries(now).some(([key, value]) => labels.get(key) !== value)) failures.push('CMS の会場の下見の項目名が変わった（公開ページと同じ英語にしたなら、この検査を台本との比較に戻す）');
+  for (const label of ['Basic information', 'Area', 'Address', 'Access', 'Type', 'Genre']) if (!new RegExp(`>${label}<`).test(venue)) failures.push(`公開ページの会場の表に ${label} が無い`);
+  console.log('⚠️ CMS の会場の下見は項目名と札が日本語、公開ページは英語（運営の確認待ち。reports/handoff.md）');
+}
 compareTables('VENUE_FEATURE_LABELS', 'CMS_VENUE_FEATURE_LABELS', 'VENUE feature label 表');
-compareTables('DETAIL_SPEC_LABELS_JA', 'DETAIL_SPEC_LABELS_JA', '詳細基本スペックの日本語ラベル表');
 compareTables('VENUE_TYPE_LABELS_JA', 'VENUE_TYPE_LABELS_JA', 'VENUE タイプ表記表');
 if (cms.includes("const type=detailPreviewValue_('v-type').toUpperCase()")) failures.push('VENUE プレビューがタイプの内部値を表示している');
 if (cms.includes("hours=detailPreviewValue_('v-hours')||'イベントにより異なります。公式サイトでご確認ください。'")) failures.push('VENUE プレビューがビルドにない営業時間フォールバックを表示している');

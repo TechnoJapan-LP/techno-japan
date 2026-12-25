@@ -47,6 +47,9 @@ STATIC_PAGES = [
     {"path": "/en/venues.html", "priority": "0.8", "changefreq": "weekly"},
     {"path": "/en/news.html", "priority": "0.9", "changefreq": "daily"},
     {"path": "/en/about.html", "priority": "0.5", "changefreq": "monthly"},
+    # 2026-12 ユニット6: ツアーのページ（日英）
+    {"path": "/tour.html", "priority": "0.6", "changefreq": "weekly"},
+    {"path": "/en/tour.html", "priority": "0.6", "changefreq": "weekly"},
 ]
 
 

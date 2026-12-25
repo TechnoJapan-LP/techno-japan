@@ -11,8 +11,8 @@
 <link rel="icon" href="/favicon.ico?v=2" sizes="32x32">
 <link rel="icon" type="image/png" href="/images/favicon-192.png?v=2" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
-<title>ABOUT — TECHNO JAPAN</title>
-<meta name="description" content="TECHNO JAPANについて — 日本のアンダーグラウンド・ダンスミュージックシーンを厳選して届けるメディア。AUTHENTIC / SELECTIVE / BORDERLESS / INDEPENDENT。">
+<title>TECHNO JAPAN について｜運営と編集方針</title>
+<meta name="description" content="日本のアンダーグラウンドなテクノ・ハウスシーンを厳選して届けるメディア、TECHNO JAPAN について。編集方針、運営、広告と協賛の扱い、お問い合わせ先。">
 <meta name="robots" content="max-image-preview:large">
 <link rel="alternate" type="application/rss+xml" title="TECHNO JAPAN — RSS" href="https://techno-japan.media/rss.xml">
 <link rel="manifest" href="/manifest.json">
@@ -27,8 +27,8 @@
 <link rel="alternate" hreflang="x-default" href="https://techno-japan.media/en/about.html">
 
 <!-- Open Graph -->
-<meta property="og:title" content="ABOUT — TECHNO JAPAN">
-<meta property="og:description" content="TECHNO JAPANについて — 日本のアンダーグラウンド・ダンスミュージックシーンを厳選して届けるメディア。AUTHENTIC / SELECTIVE / BORDERLESS / INDEPENDENT。">
+<meta property="og:title" content="TECHNO JAPAN について｜運営と編集方針">
+<meta property="og:description" content="日本のアンダーグラウンドなテクノ・ハウスシーンを厳選して届けるメディア、TECHNO JAPAN について。編集方針、運営、広告と協賛の扱い、お問い合わせ先。">
 <meta property="og:image" content="https://techno-japan.media/images/og-default.png?v=1">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -39,8 +39,8 @@
 
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="ABOUT — TECHNO JAPAN">
-<meta name="twitter:description" content="TECHNO JAPANについて — 日本のアンダーグラウンド・ダンスミュージックシーンを厳選して届けるメディア。AUTHENTIC / SELECTIVE / BORDERLESS / INDEPENDENT。">
+<meta name="twitter:title" content="TECHNO JAPAN について｜運営と編集方針">
+<meta name="twitter:description" content="日本のアンダーグラウンドなテクノ・ハウスシーンを厳選して届けるメディア、TECHNO JAPAN について。編集方針、運営、広告と協賛の扱い、お問い合わせ先。">
 <meta name="twitter:image" content="https://techno-japan.media/images/og-default.png?v=1">
 <link rel="dns-prefetch" href="https://www.google-analytics.com">
 <link rel="dns-prefetch" href="https://www.googletagmanager.com">
@@ -54,7 +54,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/common.css?v=62">
+<link rel="stylesheet" href="/common.css?v=70">
 <style>
 *, *::before, *::after {
   box-sizing: border-box;
@@ -80,6 +80,16 @@ body {
 .about-hero h1 {
   white-space: nowrap;
 }
+/* 2026-12 ユニット5: h1 は About TECHNO JAPAN（日英とも）。長くなったので折り返してよい */
+.about-hero h1.about-title-en {
+  white-space: normal;
+}
+.about-hero h1.about-title-en {
+  font-size: clamp(64px, 11vw, 168px);
+}
+.about-title-en .about-title-line {
+  display: block;
+}
 .about-hero-foot {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -88,7 +98,7 @@ body {
 }
 .about-hero-tagline {
   margin: 0;
-  color: var(--text-a90);
+  color: var(--text);
   font-size: 20px;
   line-height: 1.85;
   max-width: 720px;
@@ -109,7 +119,7 @@ body {
   margin-bottom: 8px;
 }
 .about-section-head .mono {
-  color: var(--text-a62);
+  color: var(--meta);
 }
 .about-rule {
   border-top: 1px solid var(--text-a14);
@@ -137,7 +147,7 @@ body {
 .about-copy p {
   max-width: 640px;
   margin: 0;
-  color: var(--text-a85);
+  color: var(--text);
   font-size: 17px;
   line-height: 1.95;
 }
@@ -156,7 +166,7 @@ body {
 }
 .about-statement .jp {
   margin: 8px 0 0;
-  color: var(--text-a90);
+  color: var(--text);
   font-size: 20px;
 }
 .about-statement details {
@@ -167,15 +177,15 @@ body {
   cursor: pointer;
   padding: 4px 0;
   color: var(--text);
-  font: 10px var(--font-mono);
+  font: 12px var(--font-mono);
   letter-spacing: .15em;
   text-transform: uppercase;
 }
 .about-statement summary::marker {
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 .about-statement details[open] summary {
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 @media (pointer: coarse) {
   .about-statement summary {
@@ -194,7 +204,7 @@ body {
 .about-statement .body {
   max-width: 640px;
   margin: 16px 0 0;
-  color: var(--text-a85);
+  color: var(--text);
   font-size: 16px;
   line-height: 1.95;
 }
@@ -212,14 +222,14 @@ body {
   border-top: 1px solid var(--text-a14);
 }
 .about-tile:hover .about-tile-title {
-  color: var(--accent-soft);
+  color: var(--accent-ink);
 }
 .about-tile-title {
   font-size: 44px;
 }
 .about-tile-description {
   min-height: 5.7em;
-  color: var(--text-a85);
+  color: var(--text);
   font-size: 14px;
   line-height: 1.7;
 }
@@ -244,7 +254,7 @@ body {
 .about-instagram-copy {
   max-width: 640px;
   margin: 0;
-  color: var(--text-a85);
+  color: var(--text);
   font-size: 16px;
   line-height: 1.8;
 }
@@ -271,7 +281,7 @@ body {
 .about-contact-copy p {
   max-width: 640px;
   margin: 0;
-  color: var(--text-a85);
+  color: var(--text);
   font-size: 16px;
   line-height: 1.9;
 }
@@ -296,8 +306,8 @@ body {
   grid-column: 1 / -1;
 }
 .about-field label {
-  color: var(--text-a62);
-  font: 10px var(--font-mono);
+  color: var(--meta);
+  font: 12px var(--font-mono);
   letter-spacing: .2em;
   text-transform: uppercase;
 }
@@ -337,6 +347,55 @@ body {
 .about-counts[hidden],
 .about-tile-count[hidden] {
   display: none;
+}
+/* 運営の区画（2026-12 ユニット5）。中身は台本が名前の定数から書き込む */
+.about-team-head {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.about-team-title {
+  margin: 0;
+  color: var(--text);
+  font: 700 clamp(32px, 4vw, 48px)/1.15 var(--font-body);
+  letter-spacing: .02em;
+}
+.about-team-list {
+  margin: 0;
+  padding: 0;
+}
+.about-team-row {
+  display: grid;
+  grid-template-columns: minmax(8em, 1fr) 2fr;
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--text-a14);
+}
+.about-team-row dt {
+  color: var(--meta);
+  font-size: 14px;
+  line-height: 1.7;
+}
+.about-team-row dd {
+  margin: 0;
+  color: var(--text);
+  font-size: 17px;
+  line-height: 1.6;
+}
+.about-team-row a,
+.about-team-tour a {
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: var(--text-a40);
+  text-underline-offset: 4px;
+}
+.about-team-ads,
+.about-team-tour {
+  max-width: 640px;
+  margin: 0;
+  color: var(--text);
+  font-size: 17px;
+  line-height: 1.95;
 }
 .about-page .top2-newsletter {
   margin-top: 112px;
@@ -381,6 +440,15 @@ body {
   }
   .about-contact-form {
     gap: 24px;
+  }
+  .about-team-row {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+  .about-team-row dd,
+  .about-team-ads,
+  .about-team-tour {
+    font-size: 16px;
   }
   .about-field.full {
     grid-column: auto;
@@ -429,29 +497,27 @@ body {
   "inLanguage": [
     "ja",
     "en"
-  ]
+  ],
+  "foundingDate": "2024-02",
+  "address": {
+    "@type": "PostalAddress",
+    "addressCountry": "JP"
+  },
+  "masthead": "https://techno-japan.media/about.html#team",
+  "employee": {
+    "@id": "https://techno-japan.media/about.html#editor-in-chief"
+  }
 }
 </script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Organization",
-  "name": "TECHNO JAPAN",
-  "alternateName": "Techno Japan",
-  "url": "https://techno-japan.media",
-  "logo": "https://techno-japan.media/images/logo-512.png",
-  "description": "Japan's underground techno and house music media platform.",
-  "sameAs": [
-    "https://www.instagram.com/techno.japan_/",
-    "https://www.threads.net/@techno.japan_"
-  ],
-  "founder": {
-    "@type": "Organization",
-    "name": "TECHNO JAPAN"
-  },
-  "areaServed": {
-    "@type": "Country",
-    "name": "Japan"
+  "@type": "Person",
+  "@id": "https://techno-japan.media/about.html#editor-in-chief",
+  "name": "柴田達也",
+  "jobTitle": "編集長",
+  "worksFor": {
+    "@id": "https://techno-japan.media/#org"
   }
 }
 </script>
@@ -463,10 +529,12 @@ body {
   "url": "https://techno-japan.media",
   "description": "Japan's underground techno and house music scene. Events, artists, festivals, venues, and culture.",
   "publisher": {
-    "@type": "Organization",
-    "name": "TECHNO JAPAN"
+    "@id": "https://techno-japan.media/#org"
   },
-  "inLanguage": "ja-JP"
+  "inLanguage": [
+    "ja",
+    "en"
+  ]
 }
 </script>
 <!-- Google Analytics 4 -->
@@ -493,8 +561,8 @@ body {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": "TOP", "item": "https://techno-japan.media/" },
-    { "@type": "ListItem", "position": 2, "name": "ABOUT", "item": "https://techno-japan.media/about.html" }
+    { "@type": "ListItem", "position": 1, "name": "TECHNO JAPAN", "item": "https://techno-japan.media/" },
+    { "@type": "ListItem", "position": 2, "name": "私たちについて", "item": "https://techno-japan.media/about.html" }
   ]
 }
 </script>
@@ -509,32 +577,33 @@ body {
 <nav>
   <a href="/" class="logo"><img src="/images/logo-wordmark.png?v=1" alt="TECHNO JAPAN" width="158" height="13" decoding="async"></a>
   <div class="nav-links">
-    <a href="/">TOP</a>
     <a href="/news.html">NEWS</a>
     <a href="/festivals.html">FESTIVALS</a>
     <a href="/artists.html">ARTISTS</a>
     <a href="/venues.html">VENUES</a>
-    <a href="/about.html">ABOUT</a>
+    <a href="/tour.html">TOUR</a>
+    <a href="/about.html" aria-current="page">ABOUT</a>
     <button class="gs-trigger" type="button" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.35-4.35M11 19a8 8 0 1 1 0-16 8 8 0 0 1 0 16Z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>SEARCH</span></button>
     <span class="nav-lang"><span class="nav-lang-cur">JA</span><span class="nav-lang-sep">/</span><a href="/en/about.html">EN</a></span>
   </div>
-  <button class="nav-hamburger" aria-label="Open menu"><span></span><span></span><span></span></button>
+  <button class="nav-hamburger" aria-label="メニューを開く"><span></span><span></span><span></span></button>
 </nav>
 <div class="nav-overlay" role="dialog" aria-modal="true" aria-label="Menu">
   <div class="nav-ov-top"><a href="/" class="nav-ov-logo" aria-label="TECHNO JAPAN"><img src="/images/logo-wordmark.png?v=1" alt="TECHNO JAPAN" width="158" height="13"></a><button class="nav-close" type="button" aria-label="メニューを閉じる"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15"/></svg></button></div>
-  <button class="nav-search-link" type="button"><svg class="nav-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><span>フェス、アーティスト、会場、都市…</span></button>
+  <button class="nav-search-link" type="button"><svg class="nav-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><span>Festival, artist, venue, city…</span></button>
   <nav class="nav-ov-main" aria-label="Main">
-    <a href="/" class="nav-ov-item" style="animation-delay:0.06s"><span class="nav-ov-num">01</span><span class="nav-ov-label">Top</span><span class="nav-ov-note">トップ</span></a>
-    <a href="/news.html" class="nav-ov-item" style="animation-delay:0.12s"><span class="nav-ov-num">02</span><span class="nav-ov-label">News</span><span class="nav-ov-note">ニュース・記事</span></a>
-    <a href="/festivals.html" class="nav-ov-item" style="animation-delay:0.18s"><span class="nav-ov-num">03</span><span class="nav-ov-label">Festivals</span><span class="nav-ov-note">フェス一覧</span></a>
-    <a href="/artists.html" class="nav-ov-item" style="animation-delay:0.24s"><span class="nav-ov-num">04</span><span class="nav-ov-label">Artists</span><span class="nav-ov-note">アーティスト</span></a>
-    <a href="/venues.html" class="nav-ov-item" style="animation-delay:0.30s"><span class="nav-ov-num">05</span><span class="nav-ov-label">Venues</span><span class="nav-ov-note">クラブ・会場</span></a>
-    <a href="/about.html" class="nav-ov-item" style="animation-delay:0.36s" aria-current="page"><span class="nav-ov-num">06</span><span class="nav-ov-label">About</span><span class="nav-ov-note">テクノジャパンについて</span></a>
+    <a href="/" class="nav-ov-item" style="animation-delay:0.06s"><span class="nav-ov-num">01</span><span class="nav-ov-label">Top</span><span class="nav-ov-note"></span></a>
+    <a href="/news.html" class="nav-ov-item" style="animation-delay:0.12s"><span class="nav-ov-num">02</span><span class="nav-ov-label">News</span><span class="nav-ov-note">Stories</span></a>
+    <a href="/festivals.html" class="nav-ov-item" style="animation-delay:0.18s"><span class="nav-ov-num">03</span><span class="nav-ov-label">Festivals</span><span class="nav-ov-note">Index</span></a>
+    <a href="/artists.html" class="nav-ov-item" style="animation-delay:0.24s"><span class="nav-ov-num">04</span><span class="nav-ov-label">Artists</span><span class="nav-ov-note">Database</span></a>
+    <a href="/venues.html" class="nav-ov-item" style="animation-delay:0.30s"><span class="nav-ov-num">05</span><span class="nav-ov-label">Venues</span><span class="nav-ov-note">Clubs & sites</span></a>
+    <a href="/tour.html" class="nav-ov-item" style="animation-delay:0.36s"><span class="nav-ov-num">06</span><span class="nav-ov-label">Tour</span><span class="nav-ov-note"></span></a>
+    <a href="/about.html" class="nav-ov-item" style="animation-delay:0.42s" aria-current="page"><span class="nav-ov-num">07</span><span class="nav-ov-label">About</span><span class="nav-ov-note"></span></a>
   </nav>
   <div class="nav-ov-foot">
-    <div class="nav-ov-sub"><a href="/submit.html">掲載申請</a><a href="/writers.html">ライター募集</a><a href="/favorites.html">Favorites</a></div>
+    <div class="nav-ov-sub"><a href="/submit.html">Apply</a><a href="/writers.html">Writer</a><a href="/favorites.html">Favorites</a></div>
     <div class="nav-ov-row"><div class="nav-lang" role="group" aria-label="Language"><span class="nav-ov-lang-current" aria-current="true">JA</span><a href="/en/about.html" class="nav-ov-lang">EN</a></div><div class="nav-ov-social"><a href="https://www.instagram.com/techno.japan_/" target="_blank" rel="noopener">Instagram</a><a href="https://www.threads.net/@techno.japan_" target="_blank" rel="noopener">Threads</a></div></div>
-    <span class="nav-ov-tag">日本のアンダーグラウンドを、キュレーションする。</span>
+    <span class="nav-ov-tag">Japan's Underground, Curated.</span>
   </div>
 </div>
 <!-- 背景レイヤー（グリッド + スキャンライン / common.css の .tj-bg） -->
@@ -542,8 +611,8 @@ body {
 <main id="main-content">
   <!-- HERO -->
   <section class="about-hero wrap">
-    <span class="mono">Japan / Underground dance music / Media — est. 2024</span>
-    <h1 class="disp pagehead">Techno<br>Japan</h1>
+    <span class="mono">Japan / Underground dance music / Media / Since February 2024</span>
+    <h1 class="disp pagehead about-title-en">About <span class="about-title-line">TECHNO JAPAN</span></h1>
     <div class="about-hero-foot">
       <p class="about-hero-tagline">Japan's Underground, Curated.</p>
       <span class="mono about-hero-counts" data-about-counts hidden><span data-about-count="festivals"></span> festivals · <span data-about-count="artists"></span> artists · <span data-about-count="venues"></span> venues · <span data-about-count="articles"></span> stories</span>
@@ -554,7 +623,7 @@ body {
   <section class="about-section wrap">
     <div class="about-rule about-g2">
       <div class="about-intro">
-        <span class="num red">01 — About</span>
+        <span class="num red">01 / About</span>
         <h2 class="disp">Japan's<br>Underground,<br>Curated.</h2>
       </div>
       <div class="about-copy">
@@ -565,9 +634,9 @@ body {
   </section>
 
   <!-- 02 STATEMENT -->
-  <section class="about-section wrap">
+  <section class="about-section wrap" id="statement">
     <div class="about-section-head about-rule">
-      <span class="num red">02 — Statement</span>
+      <span class="num red">02 / Statement</span>
       <span class="mono">4 principles</span>
     </div>
     <div class="about-statement">
@@ -577,7 +646,7 @@ body {
       </div>
       <div>
         <details>
-          <summary>続きを読む +</summary>
+          <summary>Read more +</summary>
           <p class="body">日本のダンスフロアには、世界に誇るべき圧倒的なクオリティ、細部に宿るホスピタリティ、そして真摯な音楽体験が存在します。</p>
           <p class="body">私たちの目的は、音楽そのものを目的に世界中から人々が訪れるような、持続可能で熱量ある循環を、この地に生み出すことです。</p>
         </details>
@@ -590,7 +659,7 @@ body {
       </div>
       <div>
         <details>
-          <summary>続きを読む +</summary>
+          <summary>Read more +</summary>
           <p class="body">しかし、アンダーグラウンドカルチャーの美しさは、「ただ広めればいい」というものではありません。知る人ぞ知る場の空気感、限られた空間だからこそ成り立つ純度。それは、私たちが何よりも守るべき境界線です。</p>
           <p class="body">だからこそ、Techno Japanは、すべての情報を発信するメディアではありません。現場で感じ、深く賛同したイベントとカルチャーだけを、厳選して届けます。</p>
         </details>
@@ -603,7 +672,7 @@ body {
       </div>
       <div>
         <details>
-          <summary>続きを読む +</summary>
+          <summary>Read more +</summary>
           <p class="body">私たちの視線は日本の内側にとどまりません。世界のダンスフロアで生まれるムーブメントを日本へ、日本の熱量を世界へ。本物の音楽体験に、国境はないからです。</p>
           <p class="body">日本と世界をボーダレスに交差させることが、シーンを次へと進めていく。私たちはそう信じています。</p>
         </details>
@@ -616,7 +685,7 @@ body {
       </div>
       <div>
         <details>
-          <summary>続きを読む +</summary>
+          <summary>Read more +</summary>
           <p class="body">そして、ひとつの約束を。特定の資本や過度な商業的思惑、偏った思想を介入させず、客観的でフラットな視点を貫き続けます。</p>
           <p class="body">私たちが目指すのは、人、場所、音楽をつなぐ、シーンの接続点となるフラットなメディアです。</p>
           <p class="body">Techno Japanは、この姿勢で届けていきます。</p>
@@ -625,10 +694,32 @@ body {
     </div>
   </section>
 
-  <!-- 03 WHAT WE COVER -->
+  <!-- 03 TEAM（運営。2026-12 ユニット5。印の間は台本が名前の定数から書き込む。手で直さない） -->
+  <section class="about-section wrap" id="team">
+    <div class="about-rule about-g2">
+      <div class="about-team-head">
+        <span class="num red">03 / Team</span>
+        <h2 class="about-team-title">Team</h2>
+      </div>
+      <div class="about-copy">
+<!-- TJ_ABOUT_TEAM:START -->
+<dl class="about-team-list">
+  <div class="about-team-row" id="editor-in-chief"><dt>Editor-in-Chief</dt><dd>柴田達也</dd></div>
+  <div class="about-team-row"><dt>Started</dt><dd>2024年2月</dd></div>
+  <div class="about-team-row"><dt>Based in</dt><dd>日本</dd></div>
+  <div class="about-team-row"><dt>Official Instagram</dt><dd><a href="https://www.instagram.com/techno.japan_/" target="_blank" rel="noopener">@techno.japan_</a></dd></div>
+</dl>
+<p class="about-team-ads" id="ads">広告や協賛を受けた記事と投稿には、そのことを明記します。</p>
+<p class="about-team-tour"><a href="/tour.html">TECHNO JAPAN PRESENTS / TOKYO PARTY TOUR →</a></p>
+<!-- TJ_ABOUT_TEAM:END -->
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 WHAT WE COVER -->
   <section class="about-section wrap">
     <div class="about-section-head about-rule">
-      <span class="num red">03 — What we cover</span>
+      <span class="num red">04 / What we cover</span>
       <span class="mono">Database</span>
     </div>
     <div class="about-cover-grid">
@@ -659,11 +750,11 @@ body {
     </div>
   </section>
 
-  <!-- 04 INSTAGRAM -->
+  <!-- 05 INSTAGRAM -->
   <section class="about-section wrap">
     <div class="about-section-head about-rule about-instagram-head">
       <div>
-        <span class="num red">04 — Instagram</span>
+        <span class="num red">05 / Instagram</span>
         <h2 class="disp">Instagram</h2>
       </div>
       <a href="https://www.instagram.com/techno.japan_/" target="_blank" rel="noopener" class="btn2">@techno.japan_ ↗</a>
@@ -676,11 +767,11 @@ body {
     </div>
   </section>
 
-  <!-- 05 CONTACT -->
+  <!-- 06 CONTACT -->
   <section class="about-section wrap">
     <div class="about-rule about-g2 about-contact">
       <div class="about-contact-copy">
-        <span class="num red">05 — Contact</span>
+        <span class="num red">06 / Contact</span>
         <h2 class="disp">Get in<br>touch.</h2>
         <p>コラボレーション、取材・掲載のご相談、広告掲載、その他のお問い合わせはこちらから。</p>
         <div class="about-contact-links">
@@ -731,22 +822,23 @@ body {
         <a href="/festivals.html">FESTIVALS</a>
         <a href="/artists.html">ARTISTS</a>
         <a href="/venues.html">VENUES</a>
+        <a href="/tour.html">TOUR</a>
         <a href="/about.html">ABOUT</a>
         <a href="/submit.html">APPLY</a>
         <a href="/writers.html">WRITER</a>
         <a href="/favorites.html">FAVORITES</a>
       </div>
-      <a class="preferred-source preferred-source-footer" href="https://www.google.com/preferences/favorites?q=techno-japan.media" target="_blank" rel="noopener">Google で TECHNO JAPAN をお気に入りに追加 ↗</a>
+      <a class="preferred-source preferred-source-footer" href="https://www.google.com/preferences/favorites?q=techno-japan.media" target="_blank" rel="noopener">Add TECHNO JAPAN to favorites on Google ↗</a>
     </div>
-    <span class="footer-social"><a href="https://www.instagram.com/techno.japan_/" target="_blank" rel="noopener">INSTAGRAM</a><a href="https://www.threads.net/@techno.japan_" target="_blank" rel="noopener">THREADS</a></span>
+    <span class="footer-social"><a href="https://www.instagram.com/techno.japan_/" target="_blank" rel="noopener">Instagram</a><a href="https://www.threads.net/@techno.japan_" target="_blank" rel="noopener">Threads</a></span>
   </div>
   <div class="footer-copy"><span>&copy; 2026 Techno Japan</span><span>Japan's Underground, Curated.</span></div>
 </footer>
 <!-- tj:footer:end -->
-<script src="/common.js?v=24" defer></script>
-<script src="/magazine.js?v=9"></script>
-<script src="/favorites.js?v=5" defer></script>
-<script src="/search.js?v=11" defer></script>
+<script src="/common.js?v=25" defer></script>
+<script src="/magazine.js?v=13"></script>
+<script src="/favorites.js?v=7" defer></script>
+<script src="/search.js?v=15" defer></script>
 <script src="/data-hub.js?v=11"></script>
 <script>
 (() => {
