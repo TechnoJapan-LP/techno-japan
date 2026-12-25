@@ -26,13 +26,9 @@ name: Publish pipeline
 #   壊れたデータを配信しないことを、赤いバッジより優先する。
 #   Lighthouse は deploy 成功後に別ワークフローで走る品質警告で、ここには含めない。
 
-# 【既知の重なり】1つの push に LP/data.js と他の LP/** が同時に含まれると、
-# deploy-pages.yml（他のファイルに反応）とこちら（data.js に反応）の両方が起動する。
-# 実運用では CMS の Publish が data.js を単独でコミットし、人手の push は
-# data.js を含まないので起きない。起きた場合も concurrency: pages で直列化され、
-# 両方とも同じ内容を再生成してデプロイするだけで壊れない（無駄なだけ）。
-# パスフィルタでは「data.js だけが変わった push」を表現できないため、
-# 複雑な条件分岐を足すよりこの重なりを許容する。
+# 【既知の重なり】LP/data.js の push は Publish と Deploy の両方を起動する。
+# CMS の push では Deploy のジョブをスキップするが、run 自体は pages に並ぶ。
+# 4本とも queue: max にして、後から並んだ run による待機中の取り消しを防ぐ。
 on:
   push:
     branches: [main]
@@ -47,9 +43,10 @@ permissions:
 concurrency:
   group: pages
   # deploy-pages.yml と同じ理由で false。実行中は途中で止めない。
-  # 「実行中1本＋最新の待機1本」だけが残り、最新データが必ず最後に公開される。
+  # 実行中の1本に加え、最大100本を並んだ順に待たせる。
   # 詳細は deploy-pages.yml の concurrency コメントと AUDIT §9-50。
   cancel-in-progress: false
+  queue: max
 
 jobs:
   publish:
@@ -59,6 +56,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
+          ref: main
           fetch-depth: 0        # check_asset_versions が merge-base を取る
 
       - name: Set up Node

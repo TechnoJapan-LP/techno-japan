@@ -23,7 +23,7 @@
  *
  *   1. 順番待ちのまま STUCK_MINUTES 以上経った run を探す
  *   2. それをキャンセルする（後続が動き出す）
- *   3. pages グループを空にしてしまった場合だけ、デプロイを1回だけ再実行する
+ *   3. 外した Publish を1回だけ起動する。ほかの場合は pages が空なら Deploy を再実行する
  *
  * ■ 触らないもの
  *
@@ -45,13 +45,22 @@ import path from 'node:path';
 /** 順番待ちを表す状態。`waiting`（承認待ち）は**入れない**。 */
 export const QUEUED_STATES = new Set(['queued', 'pending', 'requested']);
 
+export const DEPLOY_WORKFLOW = '.github/workflows/deploy-pages.yml';
+export const PUBLISH_WORKFLOW = '.github/workflows/publish-pipeline.yml';
+const SYNC_WORKFLOW = '.github/workflows/sync-drive-images.yml';
+
 /** concurrency: pages で直列化しているワークフロー。1本詰まると全部止まる。 */
 export const PAGES_WORKFLOWS = new Set([
-  '.github/workflows/deploy-pages.yml',
-  '.github/workflows/publish-pipeline.yml',
+  DEPLOY_WORKFLOW,
+  PUBLISH_WORKFLOW,
+  '.github/workflows/popular.yml',
+  SYNC_WORKFLOW,
 ]);
 
-export const DEPLOY_WORKFLOW = '.github/workflows/deploy-pages.yml';
+function isPagesRun(run) {
+  return PAGES_WORKFLOWS.has(run.path) &&
+    !(run.path === SYNC_WORKFLOW && run.event === 'workflow_dispatch');
+}
 
 /** 何分で「詰まった」とみなすか。通常の順番待ちは数秒〜数分。 */
 export const DEFAULT_STUCK_MINUTES = 25;
@@ -66,49 +75,57 @@ export const DEFAULT_STUCK_MINUTES = 25;
  * @param {string} o.headSha       既定ブランチの先頭 SHA（再実行の重複防止に使う）
  */
 export function decide({ runs, nowMs, stuckMinutes = DEFAULT_STUCK_MINUTES, headSha = '' }) {
-  const ageMin = (r) => (nowMs - Date.parse(r.created_at)) / 60000;
+  const pages = runs.filter(isPagesRun);
+  const created = (r) => Date.parse(r.created_at);
+  const lastFinished = pages
+    .filter((r) => r.status === 'completed' && r.conclusion &&
+      !['skipped', 'cancelled'].includes(r.conclusion))
+    .reduce((latest, r) => Math.max(latest, Date.parse(r.updated_at) || 0), 0);
 
-  const stuck = runs
-    .filter((r) => QUEUED_STATES.has(r.status) && ageMin(r) >= stuckMinutes)
-    .map((r) => ({ ...r, ageMinutes: Math.round(ageMin(r)) }));
+  // 実行中の run が席を持つ。queued は concurrency 待ちの pending より先。
+  const hasRunner = pages.some((r) => ['in_progress', 'waiting'].includes(r.status));
+  const head = pages.filter((r) => QUEUED_STATES.has(r.status)).sort((a, b) =>
+    Number(b.status === 'queued') - Number(a.status === 'queued') ||
+    created(a) - created(b) || a.id - b.id
+  )[0];
 
-  const cancelledIds = new Set(stuck.map((r) => r.id));
-
-  // pages グループを詰まらせていたか。
-  const cancelledPages = stuck.some((r) => PAGES_WORKFLOWS.has(r.path));
-
-  // キャンセル後に pages グループへ残るもの（動作中 or まだ新しい順番待ち）。
-  const pagesSurvivors = runs.filter(
-    (r) =>
-      PAGES_WORKFLOWS.has(r.path) &&
-      !cancelledIds.has(r.id) &&
-      (r.status === 'in_progress' || QUEUED_STATES.has(r.status))
-  );
-
-  // 既に「詰まり外し」でデプロイを蹴っていないか。
-  // 蹴ったものがまた詰まると、放っておけば無限に蹴り続ける。
-  const alreadyRedispatched = runs.some(
-    (r) =>
-      r.path === DEPLOY_WORKFLOW &&
-      r.event === 'workflow_dispatch' &&
-      headSha &&
-      r.head_sha === headSha
-  );
-
-  let redispatch = false;
-  let alarm = '';
-  if (cancelledPages && pagesSurvivors.length === 0) {
-    if (alreadyRedispatched) {
-      // 2回目。詰まりが常態化している＝人が見るべき状態。
-      alarm =
-        '詰まり外しの後に蹴ったデプロイが、また詰まりました。' +
-        '繰り返し蹴っても同じなので、ここで止めます。GitHub Actions の状態を確認してください。';
-    } else {
-      redispatch = true;
-    }
+  const stuck = [];
+  for (const r of runs) {
+    if (!QUEUED_STATES.has(r.status)) continue;
+    if (isPagesRun(r) && (hasRunner || r !== head)) continue;
+    const since = isPagesRun(r)
+      ? Math.max(created(r), lastFinished)
+      : created(r);
+    const ageMinutes = (nowMs - since) / 60000;
+    if (ageMinutes >= stuckMinutes) stuck.push({ ...r, ageMinutes: Math.round(ageMinutes) });
   }
 
-  return { stuck, redispatch, alarm, pagesSurvivors };
+  return { stuck, ...planRecovery({ runs, cancelled: stuck, headSha }) };
+}
+
+export function planRecovery({ runs, cancelled, headSha }) {
+  const cancelledIds = new Set(cancelled.map((r) => r.id));
+  const pagesSurvivors = runs.filter((r) =>
+    isPagesRun(r) && !cancelledIds.has(r.id) && r.status !== 'completed'
+  );
+  const cancelledPublish = cancelled.some((r) => r.path === PUBLISH_WORKFLOW);
+
+  let workflow;
+  if (cancelledPublish) {
+    if (!pagesSurvivors.some((r) => r.path === PUBLISH_WORKFLOW)) workflow = PUBLISH_WORKFLOW;
+  } else if (cancelled.some(isPagesRun) && pagesSurvivors.length === 0) {
+    workflow = DEPLOY_WORKFLOW;
+  }
+
+  let alarm = '';
+  if (workflow && headSha && runs.some((r) =>
+    r.path === workflow && r.event === 'workflow_dispatch' && r.head_sha === headSha
+  )) {
+    alarm = `詰まり外し後の再起動を停止しました。同じ SHA の ${path.basename(workflow)} は起動済みです。GitHub Actions の状態を確認してください。`;
+    workflow = undefined;
+  }
+
+  return { redispatch: Boolean(workflow), workflow, alarm, pagesSurvivors };
 }
 
 /**
@@ -173,25 +190,35 @@ function main() {
   // 詰まりは長く残るものなので、状態で名指しして取り直す。
   // 同じ run が複数の問い合わせに出るので id で重複を除く。
   const byId = new Map();
-  const collect = (query) => {
-    for (const r of JSON.parse(gh(['api', `repos/${repo}/actions/runs?${query}`])).workflow_runs) {
+  const collect = (query, paginate = false) => {
+    const args = ['api', `repos/${repo}/actions/runs?${query}`];
+    if (paginate) args.push('--paginate', '--slurp');
+    const response = JSON.parse(gh(args));
+    const pages = paginate ? response : [response];
+    for (const r of pages.flatMap((page) => page.workflow_runs)) {
       byId.set(r.id, {
         id: r.id, name: r.name, path: r.path, status: r.status,
+        conclusion: r.conclusion, updated_at: r.updated_at,
         created_at: r.created_at, head_sha: r.head_sha, event: r.event,
       });
     }
   };
   collect('per_page=100');
   for (const s of ['queued', 'in_progress', 'pending', 'requested', 'waiting']) {
-    collect(`status=${s}&per_page=100`);
+    collect(`status=${s}&per_page=100`, true);
   }
+  const readHeadSha = () => gh(['api', `repos/${repo}/commits/HEAD`, '--jq', '.sha']).trim();
+  const collectDispatches = (sha) =>
+    collect(`branch=main&head_sha=${encodeURIComponent(sha)}&event=workflow_dispatch&per_page=100`, true);
+  let headSha = readHeadSha();
+  collectDispatches(headSha);
   const runs = [...byId.values()];
-  const headSha = gh(['api', `repos/${repo}/commits/HEAD`, '--jq', '.sha']).trim();
 
-  const { stuck, redispatch, alarm, pagesSurvivors } = decide({
+  const decision = decide({
     runs, nowMs: Date.now(), stuckMinutes, headSha,
   });
 
+  const { stuck } = decision;
   if (!stuck.length) {
     console.log(`✅ ${stuckMinutes}分以上、順番待ちのまま固まっている run はありません`);
     // 平常時こそ、いざというとき外せるかを確かめておく。
@@ -204,23 +231,23 @@ function main() {
 
   if (dryRun) {
     console.log('\n--dry-run のため何もしていません。');
-    if (redispatch) console.log('  → 実行時はこの後デプロイを1回だけ再実行します。');
-    if (alarm) console.log(`  → 実行時は失敗として報告します: ${alarm}`);
+    if (decision.workflow) console.log(`  → 外せた場合は ${path.basename(decision.workflow)} を1回だけ起動します。`);
+    if (decision.alarm) console.log(`  → 実行時は失敗として報告します: ${decision.alarm}`);
     return;
   }
 
-  let cancelledCount = 0;
+  const cancelled = [];
   let hardCancelFailures = 0;
   for (const r of stuck) {
     try {
       gh(['api', '-X', 'POST', `repos/${repo}/actions/runs/${r.id}/cancel`]);
-      cancelledCount++;
+      cancelled.push(r);
       console.log(`  外しました: ${r.id}`);
     } catch (e) {
       // 通常のキャンセルに応じない run 用の強制停止。
       try {
         gh(['api', '-X', 'POST', `repos/${repo}/actions/runs/${r.id}/force-cancel`]);
-        cancelledCount++;
+        cancelled.push(r);
         console.log(`  強制的に外しました: ${r.id}`);
       } catch (e2) {
         // 見張り番自身を赤くしても復旧せず、15分ごとの通知だけが増える
@@ -240,7 +267,7 @@ function main() {
     }
   }
 
-  if (stuck.length && cancelledCount === 0 && hardCancelFailures === 0) {
+  if (stuck.length && cancelled.length === 0 && hardCancelFailures === 0) {
     // 1件も外せていないが、すべて GitHub 側の事情（5xx / ゾンビ）。
     // 何も変わっていないので、デプロイの蹴り直しも警報もせずに終える。
     const summary = process.env.GITHUB_STEP_SUMMARY;
@@ -253,11 +280,24 @@ function main() {
     return;
   }
 
-  if (redispatch) {
-    gh(['workflow', 'run', 'deploy-pages.yml', '--ref', 'main']);
-    console.log('\nデプロイを1回だけ再実行しました（pages グループが空になったため）。');
+  if (cancelled.some((r) => r.path === PUBLISH_WORKFLOW)) {
+    // キャンセル中に並んだ Publish と、現在の main の起動履歴を確認する。
+    collect('branch=main&per_page=100');
+    headSha = readHeadSha();
+    collectDispatches(headSha);
+  }
+
+  const { workflow, alarm, pagesSurvivors } = planRecovery({
+    runs: [...byId.values()], cancelled, headSha,
+  });
+  let recoveryMessage = '';
+  if (workflow) {
+    const file = path.basename(workflow);
+    gh(['workflow', 'run', file, '--ref', 'main']);
+    recoveryMessage = `${file} を1回だけ起動しました。`;
+    console.log(`\n${recoveryMessage}`);
   } else if (pagesSurvivors.length) {
-    console.log(`\n後続の ${pagesSurvivors.length}件が動き出すので、再実行はしません。`);
+    console.log(`\npages グループに ${pagesSurvivors.length}件残っています。`);
   }
 
   // 結果を必ず残す。詰まりは「起きたことに気づけない」のが本体の問題。
@@ -265,8 +305,8 @@ function main() {
   if (summary) {
     fs.appendFileSync(summary,
       `### 詰まった CI を外しました\n\n` +
-      stuck.map((r) => `- \`${r.name}\` を ${r.ageMinutes}分の順番待ちで停止\n`).join('') +
-      (redispatch ? '\nデプロイを1回だけ再実行しました。\n' : '') +
+      cancelled.map((r) => `- \`${r.name}\` を ${r.ageMinutes}分の順番待ちで停止\n`).join('') +
+      (recoveryMessage ? `\n${recoveryMessage}\n` : '') +
       (alarm ? `\n**${alarm}**\n` : ''));
   }
 

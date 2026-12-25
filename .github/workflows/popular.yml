@@ -11,6 +11,7 @@ permissions:
 concurrency:
   group: pages
   cancel-in-progress: false
+  queue: max
 
 jobs:
   popular:
@@ -20,6 +21,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         # GITHUB_TOKEN の push は他のワークフローを起動しないため、PAT で push して deploy-pages を動かす
         with:
+          ref: main
           token: ${{ secrets.GH_TOKEN }}
 
       - name: Set up Node

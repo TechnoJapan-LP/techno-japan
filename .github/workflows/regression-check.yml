@@ -13,6 +13,9 @@ on:
   # deploy-pages.yml から必須の公開前ゲートとして呼び出す。
   workflow_call:
     inputs:
+      ref:
+        required: false
+        type: string
       # PR は生成物の未コミットをエラーにする。main のデプロイは、
       # 生成してその場で配信・コミットするため、差分を許容する。
       fail_on_generated_drift:
@@ -39,6 +42,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
+          ref: ${{ inputs.ref }}
           fetch-depth: 0        # merge-base を取るため全履歴が要る
 
       - name: Set up Node
@@ -91,6 +95,7 @@ jobs:
         env:
           EVENT_NAME: ${{ github.event_name }}
           BASE_REF: ${{ github.base_ref }}
+          # push の起点から、checkout した SHA までを検査する。
           BEFORE_SHA: ${{ github.event.before }}
         run: |
           if [ "$EVENT_NAME" = "pull_request" ] && [ -n "$BASE_REF" ]; then
