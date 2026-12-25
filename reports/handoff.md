@@ -20887,15 +20887,18 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 - 変更した YAML 7本を PyYAML で読み込み、Deploy の回帰検査と配信が同じ SHA を受け取ること、lint の除外パターンが対象メッセージに一致することを確認。`git diff --check` も成功。
 - 控えのコピーで、`queue: max` を1本外す・別の workflow を pages に入れる・後続を守る判定を外す、の3通りとも検査が落ちることを確認。
 - 省略なしの `scripts/preflight.sh` は push 時の pre-push で実行（1件でも失敗すれば push されない）。actionlint は push 後に GitHub の Lint GitHub Actions で確認する。
+- 2026-12-25: 実際の run 履歴と本番の data.js で `check_production_sync.mjs` を実行（読み取りのみ）し、12/24 のキャンセルを誤報にしないことを確認。
+- 1回目の push は preflight が 16件失敗（成功 124）で中止。Mac がバッテリー駆動のままスリープを繰り返し、ブラウザ検査が時間切れになったため。起きている状態で全件をやり直した。
 
 ### 変更したパターン
 - 待ち行列に入る4本の concurrency、待機後の checkout、Deploy の detached HEAD からの生成物 push と競合時の警告。
 - 実行中・先頭・後続・孤立 pending の判定、直前の完了時刻による猶予、phantom の保留、Publish の復旧起動と重複防止。
 - Publish のキャンセル通知と定期検知。後続の Publish が進行中なら定期監視に理由を表示する。sitemap / RSS のキャンセルは従来どおり除外し、通知は別の監視 run に取り消されないよう分離した。
+- 最新の Publish がキャンセルされ、後続の Publish が待機中・実行中でなければ、main で後から作成された成功 Deploy と、本番・main 間の data.js の一致を確認して正常とする。sitemap / RSS の判定も引き続き行う。
 
 ### 未確認の類似パターン
-- GitHub 上での `queue: max` の実際の動作、実際のキャンセル通知・復旧起動、本番の Publish pipeline と CMS 実機は未確認。
+- `queue: max` は、進行役の Claude から「GitHub 上の一時ブランチで4本同時に起動し、キャンセルされず1本ずつ全部動いた」と報告あり（この作業では未確認。同時に起動した run 同士の順番は保証されない）。本番の4本での動作、実際のキャンセル通知・復旧起動、本番の Publish pipeline と CMS 実機は未確認。
 
 ### 次の担当への注意・判断待ち
 - 今回の作業ではワークフローの手動起動や本番操作は行っていない。
-- 2026-12-24 08:37Z の Publish（run 51547216592）は cancelled のまま。その後に成功した Publish がない状態で main に入れると、定期の見張り番は次の Publish が成功するまで異常を通知する。本番の data.js は後続の Deploy で反映済み。main に入れた後、Publish pipeline を1回流す必要がある。
+- 2026-12-24 08:37:36Z の Publish（run 51547216592）は cancelled のまま。09:04Z に作成された Deploy が成功し、本番に反映済み。新しい判定では、本番と main の data.js が一致していれば、このキャンセルによる誤報を防げる。
