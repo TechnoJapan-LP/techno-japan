@@ -1,32 +1,32 @@
 {
-  "generatedAt": "2026-12-25T23:04:31.164Z",
+  "generatedAt": "2026-12-26T22:12:04.357Z",
   "propertyId": "535755449",
   "periods": {
     "current": {
-      "startDate": "2026-11-29",
-      "endDate": "2026-12-26",
+      "startDate": "2026-11-30",
+      "endDate": "2026-12-27",
       "label": "直近28日"
     },
     "previous": {
-      "startDate": "2026-11-01",
-      "endDate": "2026-11-28",
+      "startDate": "2026-11-02",
+      "endDate": "2026-11-29",
       "label": "前の28日"
     }
   },
   "current": {
-    "sessions": 138,
-    "totalUsers": 130,
-    "share": 0.06427573358174196,
+    "sessions": 141,
+    "totalUsers": 134,
+    "share": 0.06714285714285714,
     "bySource": [
       {
         "source": "chatgpt.com",
-        "sessions": 131,
-        "totalUsers": 123
+        "sessions": 135,
+        "totalUsers": 128
       },
       {
         "source": "gemini.google.com",
-        "sessions": 7,
-        "totalUsers": 7
+        "sessions": 6,
+        "totalUsers": 6
       }
     ],
     "topLandingPages": [
@@ -43,7 +43,7 @@
       {
         "landingPage": "/en/index.html",
         "sessions": 7,
-        "totalUsers": 5
+        "totalUsers": 6
       },
       {
         "landingPage": "/festivals/ala.html",
@@ -51,12 +51,12 @@
         "totalUsers": 6
       },
       {
-        "landingPage": "/festivals/raptvana.html",
-        "sessions": 6,
-        "totalUsers": 6
+        "landingPage": "(not set)",
+        "sessions": 5,
+        "totalUsers": 5
       },
       {
-        "landingPage": "(not set)",
+        "landingPage": "/festivals/raptvana.html",
         "sessions": 5,
         "totalUsers": 5
       },
@@ -111,6 +111,11 @@
         "totalUsers": 2
       },
       {
+        "landingPage": "/festivals/transcendence.html",
+        "sessions": 3,
+        "totalUsers": 3
+      },
+      {
         "landingPage": "/articles/dei-fest-2026-info.html",
         "sessions": 2,
         "totalUsers": 2
@@ -124,15 +129,10 @@
         "landingPage": "/articles/rural-2027-lineup.html",
         "sessions": 2,
         "totalUsers": 2
-      },
-      {
-        "landingPage": "/en/articles/forest-sound-camp-info.html",
-        "sessions": 2,
-        "totalUsers": 2
       }
     ],
-    "allSessions": 2147,
-    "allTotalUsers": 1735
+    "allSessions": 2100,
+    "allTotalUsers": 1703
   },
   "previous": {
     "sessions": 0,
@@ -242,12 +242,12 @@
         "totalUsers": 0
       },
       {
-        "landingPage": "/en/articles/dei-fest-2026-info.html",
+        "landingPage": "/en/articles/bondisco-2026-info.html",
         "sessions": 0,
         "totalUsers": 0
       },
       {
-        "landingPage": "/en/articles/forest-sound-camp-info.html",
+        "landingPage": "/en/articles/dei-fest-2026-info.html",
         "sessions": 0,
         "totalUsers": 0
       }

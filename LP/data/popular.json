@@ -1,47 +1,47 @@
 {
-  "generatedAt": "2026-12-25T23:04:29.238Z",
+  "generatedAt": "2026-12-26T22:12:01.856Z",
   "days": 30,
   "source": "ga4",
   "items": [
     {
       "id": "japan-festival-2026-october",
-      "views": 118
+      "views": 116
+    },
+    {
+      "id": "fly-to-the-moon-2026-info",
+      "views": 70
     },
     {
       "id": "rdc-2027-lineup",
       "views": 67
     },
     {
-      "id": "dei-fest-2026-info",
-      "views": 64
-    },
-    {
       "id": "rural-2027-lineup",
       "views": 61
     },
     {
-      "id": "fly-to-the-moon-2026-info",
-      "views": 52
+      "id": "dei-fest-2026-info",
+      "views": 60
     },
     {
       "id": "nippachi-2026-info",
-      "views": 51
+      "views": 54
     },
     {
       "id": "the-vault-denki-bodhisattva-2026-info",
-      "views": 39
+      "views": 40
     },
     {
       "id": "japan-festival-2026-november",
-      "views": 36
-    },
-    {
-      "id": "denki-bodhisattva-2026-info",
-      "views": 32
+      "views": 33
     },
     {
       "id": "labyrinth-2026-info",
       "views": 32
+    },
+    {
+      "id": "denki-bodhisattva-2026-info",
+      "views": 30
     },
     {
       "id": "otsukimi-2026-info",
@@ -57,50 +57,50 @@
     },
     {
       "id": "topia-2026-info",
-      "views": 20
-    },
-    {
-      "id": "mutek-jp-2026-info",
       "views": 19
     },
     {
-      "id": "resonance-2026-info",
+      "id": "kyotophonie-2027-info",
       "views": 18
     },
     {
-      "id": "feature-yuta",
-      "views": 17
+      "id": "mutek-jp-2026-info",
+      "views": 18
     },
     {
       "id": "querico-yoyaku-2026-info",
-      "views": 16
+      "views": 17
+    },
+    {
+      "id": "resonance-2026-info",
+      "views": 17
     },
     {
       "id": "awakenings-upclose-2027-info",
       "views": 15
     },
     {
-      "id": "kyotophonie-2027-info",
-      "views": 15
+      "id": "feature-yuta",
+      "views": 14
     },
     {
       "id": "synthasia-chamber-matricaria-2026-info",
       "views": 14
     },
     {
-      "id": "asia-music-event-2026-news",
+      "id": "forest-sound-camp-info",
       "views": 13
     },
     {
-      "id": "forest-sound-camp-info",
-      "views": 12
-    },
-    {
       "id": "treak-2026-info",
-      "views": 11
+      "views": 10
     },
     {
-      "id": "intergalactic-2026-info",
+      "id": "asia-music-event-2026-news",
+      "views": 9
+    },
+    {
+      "id": "satelles-records-2026-interview",
       "views": 9
     },
     {
@@ -108,12 +108,20 @@
       "views": 9
     },
     {
+      "id": "intergalactic-2026-info",
+      "views": 8
+    },
+    {
       "id": "japan-festival-2026-september",
       "views": 8
     },
     {
-      "id": "satelles-records-2026-interview",
+      "id": "weekend-select-2026-12-25",
       "views": 8
+    },
+    {
+      "id": "bondisco-2026-info",
+      "views": 6
     },
     {
       "id": "loa-lost-paradise-2026-info",
@@ -128,20 +136,16 @@
       "views": 6
     },
     {
-      "id": "bondisco-2026-info",
-      "views": 5
-    },
-    {
       "id": "transcendence-2025-report",
-      "views": 4
-    },
-    {
-      "id": "ondoland1012-2026-info",
-      "views": 3
+      "views": 5
     },
     {
       "id": "post-20251120",
       "views": 3
+    },
+    {
+      "id": "ondoland1012-2026-info",
+      "views": 2
     },
     {
       "id": "shifumiz-2026-info",
