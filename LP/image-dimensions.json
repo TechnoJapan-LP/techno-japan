@@ -2507,6 +2507,62 @@
     1920,
     1280
   ],
+  "images/articles/weekend-select-2026-12-25-body01-0f1bc92b.webp": [
+    1920,
+    1280
+  ],
+  "images/articles/weekend-select-2026-12-25-body02-47a7a725.webp": [
+    1920,
+    1280
+  ],
+  "images/articles/weekend-select-2026-12-25-body03-e5b2a1a0.webp": [
+    1920,
+    1280
+  ],
+  "images/articles/weekend-select-2026-12-25-body04-94bf644e.webp": [
+    1920,
+    1280
+  ],
+  "images/articles/weekend-select-2026-12-25-body05-8477a701.webp": [
+    1920,
+    1280
+  ],
+  "images/articles/weekend-select-2026-12-25-body06-6b8e1528.webp": [
+    1920,
+    1280
+  ],
+  "images/articles/weekend-select-2026-12-25-body07-cdc086da.webp": [
+    1920,
+    1280
+  ],
+  "images/articles/weekend-select-2026-12-25-body08-d02a7948.webp": [
+    1920,
+    1280
+  ],
+  "images/articles/weekend-select-2026-12-25-body09-5335ed73.webp": [
+    1920,
+    1280
+  ],
+  "images/articles/weekend-select-2026-12-25-body10-571ad6de.webp": [
+    1920,
+    1280
+  ],
+  "images/articles/weekend-select-2026-12-25-body11-3d944b2e.webp": [
+    1920,
+    1280
+  ],
+  "images/articles/weekend-select-2026-12-25-body12-0c282842.webp": [
+    1920,
+    1280
+  ],
+  "images/articles/weekend-select-2026-12-25-body13-e5f7ffa4.webp": [
+    1920,
+    1280
+  ],
+  "images/articles/weekend-select-2026-12-25-body14-c01a7e56.webp": [
+    1920,
+    1280
+  ],
   "images/articles/weekend-select-2026-12-25.webp": [
     1920,
     1280
@@ -12110,6 +12166,174 @@
   "images/derivatives/card/articles/weekend-select-2026-12-25-1798271597895--0f105296-xs.webp": [
     240,
     160
+  ],
+  "images/derivatives/card/articles/weekend-select-2026-12-25-body01-0f1bc92b--db5cd0c1-body-lg.webp": [
+    1200,
+    800
+  ],
+  "images/derivatives/card/articles/weekend-select-2026-12-25-body01-0f1bc92b--db5cd0c1-body-md.webp": [
+    800,
+    533
+  ],
+  "images/derivatives/card/articles/weekend-select-2026-12-25-body01-0f1bc92b--db5cd0c1-body-xl.webp": [
+    1440,
+    960
+  ],
+  "images/derivatives/card/articles/weekend-select-2026-12-25-body02-47a7a725--20f45af2-body-lg.webp": [
+    1200,
+    800
+  ],
+  "images/derivatives/card/articles/weekend-select-2026-12-25-body02-47a7a725--20f45af2-body-md.webp": [
+    800,
+    533
+  ],
+  "images/derivatives/card/articles/weekend-select-2026-12-25-body02-47a7a725--20f45af2-body-xl.webp": [
+    1440,
+    960
+  ],
+  "images/derivatives/card/articles/weekend-select-2026-12-25-body03-e5b2a1a0--ea9286f1-body-lg.webp": [
+    1200,
+    800
+  ],
+  "images/derivatives/card/articles/weekend-select-2026-12-25-body03-e5b2a1a0--ea9286f1-body-md.webp": [
+    800,
+    533
+  ],
+  "images/derivatives/card/articles/weekend-select-2026-12-25-body03-e5b2a1a0--ea9286f1-body-xl.webp": [
+    1440,
+    960
+  ],
+  "images/derivatives/card/articles/weekend-select-2026-12-25-body04-94bf644e--4fbf8f81-body-lg.webp": [
+    1200,
+    800
+  ],
+  "images/derivatives/card/articles/weekend-select-2026-12-25-body04-94bf644e--4fbf8f81-body-md.webp": [
+    800,
+    533
+  ],
+  "images/derivatives/card/articles/weekend-select-2026-12-25-body04-94bf644e--4fbf8f81-body-xl.webp": [
+    1440,
+    960
+  ],
+  "images/derivatives/card/articles/weekend-select-2026-12-25-body05-8477a701--67414638-body-lg.webp": [
+    1200,
+    800
+  ],
+  "images/derivatives/card/articles/weekend-select-2026-12-25-body05-8477a701--67414638-body-md.webp": [
+    800,
+    533
+  ],
+  "images/derivatives/card/articles/weekend-select-2026-12-25-body05-8477a701--67414638-body-xl.webp": [
+    1440,
+    960
+  ],
+  "images/derivatives/card/articles/weekend-select-2026-12-25-body06-6b8e1528--286e6d89-body-lg.webp": [
+    1200,
+    800
+  ],
+  "images/derivatives/card/articles/weekend-select-2026-12-25-body06-6b8e1528--286e6d89-body-md.webp": [
+    800,
+    533
+  ],
+  "images/derivatives/card/articles/weekend-select-2026-12-25-body06-6b8e1528--286e6d89-body-xl.webp": [
+    1440,
+    960
+  ],
+  "images/derivatives/card/articles/weekend-select-2026-12-25-body07-cdc086da--1aacaa9f-body-lg.webp": [
+    1200,
+    800
+  ],
+  "images/derivatives/card/articles/weekend-select-2026-12-25-body07-cdc086da--1aacaa9f-body-md.webp": [
+    800,
+    533
+  ],
+  "images/derivatives/card/articles/weekend-select-2026-12-25-body07-cdc086da--1aacaa9f-body-xl.webp": [
+    1440,
+    960
+  ],
+  "images/derivatives/card/articles/weekend-select-2026-12-25-body08-d02a7948--2eff59ac-body-lg.webp": [
+    1200,
+    800
+  ],
+  "images/derivatives/card/articles/weekend-select-2026-12-25-body08-d02a7948--2eff59ac-body-md.webp": [
+    800,
+    533
+  ],
+  "images/derivatives/card/articles/weekend-select-2026-12-25-body08-d02a7948--2eff59ac-body-xl.webp": [
+    1440,
+    960
+  ],
+  "images/derivatives/card/articles/weekend-select-2026-12-25-body09-5335ed73--b99c22d1-body-lg.webp": [
+    1200,
+    800
+  ],
+  "images/derivatives/card/articles/weekend-select-2026-12-25-body09-5335ed73--b99c22d1-body-md.webp": [
+    800,
+    533
+  ],
+  "images/derivatives/card/articles/weekend-select-2026-12-25-body09-5335ed73--b99c22d1-body-xl.webp": [
+    1440,
+    960
+  ],
+  "images/derivatives/card/articles/weekend-select-2026-12-25-body10-571ad6de--2c2a8e0a-body-lg.webp": [
+    1200,
+    800
+  ],
+  "images/derivatives/card/articles/weekend-select-2026-12-25-body10-571ad6de--2c2a8e0a-body-md.webp": [
+    800,
+    533
+  ],
+  "images/derivatives/card/articles/weekend-select-2026-12-25-body10-571ad6de--2c2a8e0a-body-xl.webp": [
+    1440,
+    960
+  ],
+  "images/derivatives/card/articles/weekend-select-2026-12-25-body11-3d944b2e--2526f312-body-lg.webp": [
+    1200,
+    800
+  ],
+  "images/derivatives/card/articles/weekend-select-2026-12-25-body11-3d944b2e--2526f312-body-md.webp": [
+    800,
+    533
+  ],
+  "images/derivatives/card/articles/weekend-select-2026-12-25-body11-3d944b2e--2526f312-body-xl.webp": [
+    1440,
+    960
+  ],
+  "images/derivatives/card/articles/weekend-select-2026-12-25-body12-0c282842--4120910a-body-lg.webp": [
+    1200,
+    800
+  ],
+  "images/derivatives/card/articles/weekend-select-2026-12-25-body12-0c282842--4120910a-body-md.webp": [
+    800,
+    533
+  ],
+  "images/derivatives/card/articles/weekend-select-2026-12-25-body12-0c282842--4120910a-body-xl.webp": [
+    1440,
+    960
+  ],
+  "images/derivatives/card/articles/weekend-select-2026-12-25-body13-e5f7ffa4--b6e20358-body-lg.webp": [
+    1200,
+    800
+  ],
+  "images/derivatives/card/articles/weekend-select-2026-12-25-body13-e5f7ffa4--b6e20358-body-md.webp": [
+    800,
+    533
+  ],
+  "images/derivatives/card/articles/weekend-select-2026-12-25-body13-e5f7ffa4--b6e20358-body-xl.webp": [
+    1440,
+    960
+  ],
+  "images/derivatives/card/articles/weekend-select-2026-12-25-body14-c01a7e56--7ad0f457-body-lg.webp": [
+    1200,
+    800
+  ],
+  "images/derivatives/card/articles/weekend-select-2026-12-25-body14-c01a7e56--7ad0f457-body-md.webp": [
+    800,
+    533
+  ],
+  "images/derivatives/card/articles/weekend-select-2026-12-25-body14-c01a7e56--7ad0f457-body-xl.webp": [
+    1440,
+    960
   ],
   "images/derivatives/card/artists/acid-pauli--e3a524ad-lg.webp": [
     960,
