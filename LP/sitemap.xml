@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://techno-japan.media/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://techno-japan.media/festivals.html</loc>
@@ -18,7 +18,7 @@
   </url>
   <url>
     <loc>https://techno-japan.media/news.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://techno-japan.media/about.html</loc>
@@ -42,7 +42,7 @@
   </url>
   <url>
     <loc>https://techno-japan.media/en/index.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://techno-japan.media/en/festivals.html</loc>
@@ -58,7 +58,7 @@
   </url>
   <url>
     <loc>https://techno-japan.media/en/news.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://techno-japan.media/en/about.html</loc>
@@ -1533,6 +1533,10 @@
     <lastmod>2026-10-10</lastmod>
   </url>
   <url>
+    <loc>https://techno-japan.media/en/articles/weekend-select-2026-12-25.html</loc>
+    <lastmod>2026-12-26</lastmod>
+  </url>
+  <url>
     <loc>https://techno-japan.media/en/artists/acid-pauli.html</loc>
     <lastmod>2026-12-16</lastmod>
   </url>
@@ -2999,5 +3003,9 @@
   <url>
     <loc>https://techno-japan.media/articles/treak-2026-info.html</loc>
     <lastmod>2026-10-10</lastmod>
+  </url>
+  <url>
+    <loc>https://techno-japan.media/articles/weekend-select-2026-12-25.html</loc>
+    <lastmod>2026-12-26</lastmod>
   </url>
 </urlset>
