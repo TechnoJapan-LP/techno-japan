@@ -8,6 +8,7 @@
   const notice = document.getElementById('sent-notice');
   const submit = form.querySelector('button[type="submit"]');
   const next = `${location.origin}${isEnglish ? '/en/writers.html' : '/writers.html'}?sent=1`;
+  const japaneseMailLabels = { name: 'NAME', email: 'EMAIL' };
   const controls = [...form.querySelectorAll('[name^="entry."]')];
 
   const formSubmitPayload = () => {
@@ -19,7 +20,10 @@
     };
     controls.forEach(control => {
       const label = control.closest('.writer-field')?.querySelector('label');
-      if (label) payload[label.textContent.trim()] = control.value;
+      if (label) {
+        const mailLabel = (!isEnglish && (japaneseMailLabels[control.id] || label.dataset.mailLabel)) || label.textContent.trim();
+        payload[mailLabel] = control.value;
+      }
     });
     return payload;
   };

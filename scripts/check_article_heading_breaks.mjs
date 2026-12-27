@@ -7,8 +7,9 @@ import path from 'node:path';
 import { spawn, spawnSync } from 'node:child_process';
 import { createServer } from 'node:net';
 import { setTimeout as delay } from 'node:timers/promises';
+import { fileURLToPath } from 'node:url';
 
-const ROOT = path.dirname(path.dirname(new URL(import.meta.url).pathname));
+const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const LP = path.join(ROOT, 'LP');
 const articleFiles = fs.readdirSync(path.join(LP, 'articles')).filter((file) => file.endsWith('.html')).sort();
 const chromeCandidates = [process.env.CHROME, '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', 'google-chrome', 'google-chrome-stable', 'chromium', 'chromium-browser'].filter(Boolean);
@@ -17,13 +18,18 @@ if (!chrome) throw new Error('Chrome/Chromium が見つかりません');
 
 const MIME = { '.html': 'text/html;charset=utf-8', '.js': 'text/javascript;charset=utf-8', '.css': 'text/css;charset=utf-8', '.json': 'application/json' };
 const server = http.createServer((request, response) => {
-  const relative = decodeURIComponent(new URL(request.url, 'http://check.local').pathname).replace(/^\/+/, '');
+  const url = new URL(request.url, "http://check.local");
+  const relative = decodeURIComponent(url.pathname).replace(/^\/+/, '');
   const file = path.join(LP, relative);
   if (!file.startsWith(`${LP}${path.sep}`) || !fs.existsSync(file) || !fs.statSync(file).isFile()) {
     response.writeHead(404); response.end(); return;
   }
   response.writeHead(200, { 'Content-Type': MIME[path.extname(file)] || 'application/octet-stream' });
-  response.end(fs.readFileSync(file));
+  if (url.searchParams.has('heading-probe') && relative.endsWith('/transcendence-2025-report.html')) {
+    const html = fs.readFileSync(file, 'utf8').replace(/<div class="article-body"[^>]*>/,
+      '$&<div style="height:900px" aria-hidden="true"></div><h3 data-hl="2">Heading level probe</h3>');
+    response.end(html);
+  } else response.end(fs.readFileSync(file));
 });
 function freePort() {
   return new Promise((resolve, reject) => {
@@ -163,8 +169,60 @@ try {
       }
     }
   }
+  for (const prefix of ['', '/en']) {
+    const url = `http://127.0.0.1:${port}${prefix}/articles/transcendence-2025-report.html?heading-probe`;
+    for (const mode of ['normal', 'reduced', 'no-js']) {
+      await cdp('Emulation.setScriptExecutionDisabled', { value: mode === 'no-js' });
+      await cdp('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: mode === 'reduced' ? 'reduce' : 'no-preference' }] });
+      await cdp('Page.navigate', { url: `${url}=${mode}` });
+      if (!await waitFor(`document.readyState === 'complete' && location.search.endsWith('${mode}')`)) {
+        failures.push(`${url} ${mode}: 読み込めない`);
+        continue;
+      }
+      const headings = ['.article-body h2:not([data-hl])', '.article-body h3[data-hl="2"]'];
+      for (const selector of headings) {
+        const query = `document.querySelector(${JSON.stringify(selector)})`;
+        const scale = `(element) => {
+          const transform = getComputedStyle(element, '::after').transform;
+          return transform === 'none' ? 1 : new DOMMatrixReadOnly(transform).a;
+        }`;
+        if (mode === 'normal') {
+          if (selector !== headings[0]) {
+            await cdp('Page.navigate', { url: `${url}=second` });
+            await waitFor(`document.readyState === 'complete' && location.search.endsWith('second') && ${query}.classList.contains('fx-reveal')`);
+          }
+
+          const hidden = await waitFor(`(${scale})(${query}) === 0`);
+          await evaluate(`${query}.scrollIntoView({block: 'center', behavior: 'instant'})`);
+          if (!hidden || !await waitFor(`(${scale})(${query}) === 1`)) failures.push(`${url} ${selector}: スクロールで赤い線が左から伸びない`);
+        }
+        const measured = await evaluate(`(() => {
+          const heading = ${query};
+          if (!heading) return null;
+          const line = getComputedStyle(heading, '::after');
+          const body = heading.closest('.article-body');
+          const probe = document.createElement('span');
+          probe.style.setProperty('color', 'var(--accent)', 'important');
+          body.append(probe);
+          const accent = getComputedStyle(probe).color;
+          probe.remove();
+          return {
+            border: getComputedStyle(heading).borderTopWidth, content: line.content, height: line.height,
+            bottom: line.bottom, width: parseFloat(line.width), bodyWidth: body.clientWidth,
+            color: line.backgroundColor, accent, scale: (${scale})(heading),
+          };
+        })()`);
+        if (!measured || measured.border !== '0px' || measured.content !== '""' || measured.height !== '2px' ||
+            measured.bottom !== '0px' || Math.abs(measured.width - measured.bodyWidth) > 1 ||
+            measured.color !== measured.accent || measured.scale !== 1) {
+          failures.push(`${url} ${mode} ${selector}: 赤い下線 ${JSON.stringify(measured)}`);
+        }
+      }
+    }
+  }
+  await cdp('Emulation.setScriptExecutionDisabled', { value: false });
   if (failures.length) throw new Error(failures.join('\n'));
-  console.log(`  ✅ 記事見出し（タイトル・副題・h2・h3）の折り返し: ${articleFiles.length}記事 × 360/390/430px`);
+  console.log(`  ✅ 記事見出し（タイトル・副題・h2・h3）の折り返し: ${articleFiles.length}記事 × 360/390/430px、日英の赤い下線: 通常・動きを減らす・JSなし`);
 } finally {
   if (ws) ws.close();
   await stopProcess(browser);

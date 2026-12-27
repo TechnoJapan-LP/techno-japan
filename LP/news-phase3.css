@@ -46,9 +46,9 @@
   padding: 0 16px;
   border: 0;
   background: none;
-  color: var(--text-a62);
+  color: var(--meta);
   cursor: pointer;
-  font: 10px var(--font-mono);
+  font: 12px var(--font-mono);
   letter-spacing: .15em;
   text-transform: inherit;
 }
@@ -57,13 +57,13 @@
 }
 .news-sort button.is-active,
 .news-sort button[aria-pressed="true"] {
-  color: var(--accent);
+  color: var(--accent-ink);
   box-shadow: inset 0 0 0 1px var(--accent);
 }
 .news-sort button:hover {
   color: var(--white);
 }
-.news-popularity-note { margin: 12px 0 0; color: var(--text-a62); }
+.news-popularity-note { margin: 12px 0 0; color: var(--meta); }
 
 .chip-list {
   display: flex;
@@ -140,7 +140,7 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 
 .news-title {
@@ -163,11 +163,11 @@
   margin: 0;
   font-family: var(--font-body);
   font-size: 15px;
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.4;
   letter-spacing: 0;
   text-transform: none;
-  color: rgba(240, 237, 232, .92);
+  color: var(--text);
 }
 
 .news-lead .news-title-sub { font-size: 20px; }
@@ -181,9 +181,9 @@
 
 .news-excerpt {
   margin: 0;
-  color: var(--text-a65);
+  color: var(--text);
   font-size: 14px;
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.6;
 }
 
@@ -244,7 +244,7 @@
 
 .news-empty {
   padding: 60px 0;
-  color: var(--text-a62);
+  color: var(--meta);
   text-align: center;
 }
 
@@ -254,7 +254,7 @@ html.tj-news-hydrating .ssr-link-list { display: none; }
    Lighthouse の NO_FCP / NO_LCP と CLS を、遅い回線で描画順が変わっても
    再発させないための実測値（2026-10-27）。描画後は rendered で解除する。 */
 html.tj-news-hydrating:not(.tj-news-rendered) #news-head {
-  min-height: 265px;
+  min-height: 205px;
 }
 html.tj-news-hydrating:not(.tj-news-rendered) #news-sort {
   min-height: 38px;
@@ -269,20 +269,78 @@ html.tj-news-hydrating:not(.tj-news-rendered) .news-list-section {
 }
 
 @media (max-width: 900px) {
-  html.tj-news-hydrating:not(.tj-news-rendered) #news-head {
-    min-height: 241px;
-  }
+  html.tj-news-hydrating:not(.tj-news-rendered) #news-head { min-height: 0; }
+  html.tj-news-hydrating:not(.tj-news-rendered) #news-sort { min-height: 44px; }
+  html.tj-news-hydrating:not(.tj-news-rendered) .news-count > span { min-height: 1em; }
   html.tj-news-hydrating:not(.tj-news-rendered) #news-featured {
-    min-height: calc((100vw - 32px) * 2 / 3 + 385px);
+    min-height: calc((100vw - 32px) * 9 / 16 + 322px);
   }
+  .news-page { padding-top: 10px; }
+  .news-head { padding-top: 4px; }
+  .news-lead-section { padding-top: 16px; }
   .news-head-row { align-items: flex-end; }
   .news-count { padding-bottom: 8px; }
-  .news-filter { align-items: flex-start; }
-  .news-sort { width: max-content; order: 2; }
+  .news-filter {
+    align-items: flex-start;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: 0;
+    padding-top: 0;
+    margin-top: 12px;
+    border-top: 0;
+  }
+  #category-nav {
+    box-sizing: border-box;
+    width: calc(100% + 16px);
+    flex-wrap: nowrap;
+    gap: 22px;
+    min-height: 44px;
+    padding-right: 16px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+    box-shadow: inset 0 -1px var(--text-a14);
+  }
+  #category-nav noscript { display: contents; }
+  #category-nav .chip {
+    flex: none;
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    border-bottom: 1px solid transparent;
+    background: none;
+    color: var(--text);
+    font: 400 12px/1 var(--font-mono);
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  #category-nav .chip:is(.is-active, :hover, :focus-visible) {
+    color: var(--accent-ink);
+    border-bottom-color: var(--accent);
+  }
+  #category-nav .chip:focus-visible { outline-offset: -2px; }
+  .news-sort { gap: 22px; border: 0; }
+  .news-sort button {
+    min-height: 44px;
+    padding: 0;
+    font: 400 12px/1 var(--font-mono);
+    letter-spacing: .06em;
+    text-transform: uppercase;
+  }
+  .news-sort button + button { border-left: 0; }
+  .news-sort button[aria-pressed="true"] { box-shadow: none; }
   .news-lead,
   .news-grid,
   .news-three { grid-template-columns: 1fr; }
-  .news-lead { gap: 28px; }
+  .news-lead { gap: 12px; }
+  .news-image-lead { aspect-ratio: 16 / 9; }
+  .news-lead .news-copy { gap: 8px; }
+  .news-lead .news-meta { margin-top: 0; gap: 6px; }
   .news-section { padding-top: 44px; }
   .news-grid,
   .news-three { gap: 36px; padding-top: 28px; }
@@ -292,18 +350,17 @@ html.tj-news-hydrating:not(.tj-news-rendered) .news-list-section {
   .news-list-card .news-title { font-size: 23px; }
   .news-list-card .news-title-sub { font-size: 12px; line-height: 1.45; }
   .news-copy { gap: 14px; }
-  /* リードはスマホの gap が14pxなので、補足の文だけ4px足して18pxにそろえる。 */
-  .news-lead .news-title-sub { margin-top: 4px; }
   .news-excerpt { font-size: 13px; }
 }
 
 @media (max-width: 520px) {
   html.tj-news-hydrating:not(.tj-news-rendered) #news-featured {
-    min-height: calc((100vw - 32px) * 2 / 3 + 405px);
+    min-height: calc((100vw - 32px) * 9 / 16 + 342px);
   }
   .news-head-row { gap: 8px; }
+  .news-head-row { flex-wrap: wrap; align-items: flex-start; }
   .news-count { align-items: flex-start; }
-  .news-count .mono { font-size: 8px; }
+  .news-count .mono { font-size: 12px; }
   .news-list-card .news-title { font-size: 20px; }
-  .news-list-card .news-meta { font-size: 8px; }
+  .news-list-card .news-meta { font-size: 12px; }
 }

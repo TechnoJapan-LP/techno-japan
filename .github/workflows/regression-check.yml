@@ -69,6 +69,9 @@ jobs:
       - name: Build detail pages
         run: node scripts/build-detail-pages.mjs
 
+      - name: Check article and festival story links
+        run: node scripts/check_story_links.mjs
+
       # 生成側を変えたのに生成物を再生成せずコミットしていないか検出する。
       # ここが差分ありなら、PR の生成物は本番に出る内容と一致しない。
       - name: Fail if generated pages are stale

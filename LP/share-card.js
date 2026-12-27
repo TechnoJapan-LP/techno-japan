@@ -125,7 +125,7 @@ async function wrapSubtitle(ctx, text, maxWidth, maxLines) {
   return lines;
 }
 
-export async function renderStoryCard(canvas, data, { background = 'hp', lang = 'ja' } = {}) {
+export async function renderStoryCard(canvas, data, { background = 'hp' } = {}) {
   const width = 1080, height = 1920;
   canvas.width = width; canvas.height = height;
   const ctx = canvas.getContext('2d');
@@ -175,8 +175,8 @@ export async function renderStoryCard(canvas, data, { background = 'hp', lang = 
   if (logo) { const logoHeight = 34, logoWidth = logoHeight * logo.naturalWidth / logo.naturalHeight; ctx.drawImage(logo, x + 56, textY, logoWidth, logoHeight); }
   ctx.fillStyle = 'rgba(255,255,255,.75)'; ctx.font = '700 28px "Space Mono", monospace'; ctx.textAlign = 'center';
   const viaLabel = data?.kind && data.kind !== 'article'
-    ? (lang === 'en' ? '↓ More via the link' : '↓ 詳しくはリンクから')
-    : (lang === 'en' ? '↓ Read via the link' : '↓ 記事はリンクから');
+    ? '↓ More via the link'
+    : '↓ Read via the link';
   ctx.fillText(viaLabel, width / 2, y + cardHeight + 80); ctx.textAlign = 'left';
   return { canvas, imageLoaded: hasImage };
 }

@@ -45,6 +45,9 @@ jobs:
       - name: Build detail pages
         run: node scripts/build-detail-pages.mjs
 
+      - name: Check article and festival story links
+        run: node scripts/check_story_links.mjs
+
       # 定期実行でも publish-pipeline と同じ整合性検査を通す。
       # ここを素通りさせると、壊れたデータのまま sitemap だけが更新され、
       # 存在しないURLを載せた sitemap を配ることになる。

@@ -9,7 +9,8 @@
   var loc = window.tjLocalized || function (primary, ja, en) { return isEn ? (en || primary || ja || '') : (primary || ja || en || ''); };
   var venues = (typeof VENUES !== 'undefined' ? VENUES : []).filter(function (venue) { return venue && venue.id; });
   var orderRank = {};
-  var state = { city: 'ALL', subarea: 'ALL', type: 'ALL', featuredId: '', restored: false };
+  var state = { city: 'ALL', type: 'ALL', featuredId: '', restored: false };
+  function titleCase(value) { return String(value || '').toLowerCase().replace(/(^|[\s-])([a-z])/g, function (m, a, b) { return a + b.toUpperCase(); }); }
   var stateKey = 'tj:venue-hub-state:v1';
   var mapWrap = document.getElementById('venue-map');
   var mapSurface = document.getElementById('venue-map-surface');
@@ -37,16 +38,6 @@
     toolbar.classList.toggle('is-stuck', window.scrollY > 0
       && toolbar.getBoundingClientRect().top <= top + 1);
   }
-  // TOKYO はユーザー指定の大きな区分だけを出す。
-  // 区分を増やすときはここへ足し、会場データの AREA 自体は変更しない。
-  var TOKYO_SUBAREA_GROUPS = [
-    { name: 'SHIBUYA', areas: ['SHIBUYA'] },
-    { name: 'DAIKANYAMA', areas: ['DAIKANYAMA', 'EBISU', 'NAKAMEGURO'] },
-    { name: 'SHINJUKU', areas: ['SHINJUKU', 'HATAGAYA'] },
-    { name: 'AOYAMA', areas: ['AOYAMA', 'OMOTESANDO', 'JINGUMAE', 'HARAJUKU'] },
-    { name: 'ROPPONGI', areas: ['ROPPONGI', 'NISHIAZABU', 'AZABU', 'AKASAKA'] }
-  ];
-
   function alignMapTop() {
     if (!mapWrap) return;
     mapWrap.style.marginTop = '0px';
@@ -165,72 +156,34 @@
     var order = ['club', 'bar', 'livehouse'];
     return order.filter(function (type) { return venues.some(function (venue) { return venue.type === type; }); });
   }
-  function cityValues() {
-    var CITY_ORDER = ['TOKYO', 'OSAKA', 'AICHI', 'HAKUBA', 'KYOTO'];
-    return Array.from(new Set(venues.map(function (venue) { return String(venue.city || '').trim(); }).filter(Boolean))).sort(function (a, b) {
-      var ai = CITY_ORDER.indexOf(a), bi = CITY_ORDER.indexOf(b);
-      if (ai >= 0 || bi >= 0) return (ai >= 0 ? ai : CITY_ORDER.length) - (bi >= 0 ? bi : CITY_ORDER.length);
-      return a.localeCompare(b, 'en');
-    });
-  }
-  function subareaValues(city) {
-    if (!city || city === 'ALL') return [];
-    if (city === 'TOKYO') {
-      return TOKYO_SUBAREA_GROUPS.filter(function (group) {
-        return venues.some(function (venue) {
-          return venue.city === city && group.areas.indexOf(String(venue.area || '').trim().toUpperCase()) >= 0;
-        });
-      }).map(function (group) { return group.name; });
-    }
-    var counts = new Map();
-    venues.filter(function (venue) { return venue.city === city && String(venue.area || '').trim(); }).forEach(function (venue) {
-      var area = String(venue.area).trim();
-      counts.set(area, (counts.get(area) || 0) + 1);
-    });
-    return Array.from(counts.keys()).sort(function (a, b) {
-      return counts.get(b) - counts.get(a) || a.localeCompare(b, 'en');
-    });
-  }
-  function matchesSubarea(venue) {
-    if (state.subarea === 'ALL') return true;
-    if (state.city === 'TOKYO') {
-      var group = TOKYO_SUBAREA_GROUPS.find(function (item) { return item.name === state.subarea; });
-      return Boolean(group && group.areas.indexOf(String(venue.area || '').trim().toUpperCase()) >= 0);
-    }
-    return venue.area === state.subarea;
-  }
-  function isValidState() {
-    return cityValues().indexOf(state.city) >= 0 || state.city === 'ALL';
-  }
   function readUrl() {
-    var params = new URLSearchParams(location.search);
-    var area = params.get('area');
-    var subarea = params.get('subarea');
-    var type = params.get('type') || new URLSearchParams(location.hash.replace(/^#/, '')).get('type');
-    if (area && cityValues().indexOf(area) >= 0) state.city = area;
-    if (subarea && subareaValues(state.city).indexOf(subarea) >= 0) state.subarea = subarea;
-    else if (subarea) state.subarea = 'ALL';
-    if (type && typeValues().indexOf(type) >= 0) state.type = type;
-    if (!isValidState()) {
-      state.city = 'ALL';
-      state.subarea = 'ALL';
-    }
-  }
-  function syncUrl() {
     var url = new URL(location.href);
-    url.searchParams.delete('area');
-    url.searchParams.delete('type');
-    url.searchParams.delete('subarea');
-    if (state.city !== 'ALL') url.searchParams.set('area', state.city);
-    if (state.subarea !== 'ALL') url.searchParams.set('subarea', state.subarea);
-    if (state.type !== 'ALL') url.searchParams.set('type', state.type);
-    url.hash = '';
-    history.replaceState(history.state, '', url.pathname + url.search);
+    var params = url.searchParams;
+    if (params.has('region') || params.has('subarea')) {
+      params.delete('region');
+      params.delete('subarea');
+      history.replaceState(history.state, '', url);
+    }
+    var area = params.get('area');
+    var type = params.get('type') || new URLSearchParams(location.hash.replace(/^#/, '')).get('type');
+    state.city = area && venues.some(function (venue) { return venue.city === area; }) ? area : 'ALL';
+    state.type = typeValues().indexOf(type) >= 0 ? type : 'ALL';
+  }
+  function queryFor(next) {
+    var url = new URL(location.pathname, location.origin);
+    if (next.city !== 'ALL') url.searchParams.set('area', next.city);
+    if (next.type !== 'ALL') url.searchParams.set('type', next.type);
+    return url.pathname + url.search;
+  }
+  /* push: 都市の解除をした時は履歴を1つ足す（戻るで前の絞り込みに戻れる。段B の直し）。 */
+  function syncUrl(push) {
+    var next = queryFor(state);
+    if (push && next !== location.pathname + location.search) history.pushState(null, '', next);
+    else history.replaceState(history.state, '', next);
   }
   function filtered() {
     return venues.filter(function (venue) {
       return (state.city === 'ALL' || venue.city === state.city)
-        && matchesSubarea(venue)
         && (state.type === 'ALL' || venue.type === state.type);
     }).sort(function (a, b) { return orderRank[a.id] - orderRank[b.id]; });
   }
@@ -264,13 +217,18 @@
   function chip(value, label, current) {
     return '<button class="chip' + (value === current ? ' on' : '') + '" type="button" data-value="' + esc(value) + '" aria-pressed="' + String(value === current) + '">' + esc(label) + '</button>';
   }
-  function renderChips() {
-    document.getElementById('venues-city-chips').innerHTML = ['ALL'].concat(cityValues()).map(function (city) { return chip(city, city, state.city); }).join('');
-    var subareas = subareaValues(state.city);
-    var subareaGroup = document.getElementById('venues-subarea-chips');
-    subareaGroup.hidden = subareas.length < 2;
-    subareaGroup.innerHTML = subareas.length >= 2 ? ['ALL'].concat(subareas).map(function (area) { return chip(area, area, state.subarea); }).join('') : '';
-    document.getElementById('venues-type-chips').innerHTML = ['ALL'].concat(typeValues()).map(function (type) { return chip(type, type.toUpperCase(), state.type); }).join('');
+  function renderChips(count) {
+    var clearCity = document.getElementById('venues-clear-city');
+    clearCity.hidden = state.city === 'ALL';
+    if (!clearCity.hidden) {
+      var city = titleCase(state.city);
+      clearCity.textContent = city + ' ' + count + ' ×';
+      clearCity.setAttribute('aria-label', 'Clear ' + city + ' filter');
+    }
+    document.getElementById('venues-type-chips').innerHTML = ['ALL'].concat(typeValues()).map(function (type) {
+      var label = type === 'ALL' ? 'ALL' : type.toUpperCase();
+      return chip(type, label, state.type);
+    }).join('');
   }
   function updateMapLabels(count, featured) {
     document.getElementById('venue-map-count').textContent = 'Map · ' + count + ' pins';
@@ -288,7 +246,7 @@
     var grid = document.getElementById('venues-grid');
     grid.innerHTML = cards.length ? cards.map(function (venue) {
       return '<a class="venue-grid-card" data-venue-detail-link data-type="' + esc(venue.type || '') + '" href="' + detailHref(venue) + '"><div class="venue-grid-image">' + imageMarkup(venue, '(max-width: 900px) calc(100vw - 32px), (max-width: 1360px) calc(25vw - 40px), 302px', false) + '<span class="venue-fav-mount" data-fav-mount="venue" data-fav-id="' + esc(venue.id) + '"></span></div><div class="venue-grid-title-row"><h3 class="disp venue-grid-title">' + esc(loc(venue.name, '', venue.name_en)) + '</h3><span class="mono venue-grid-city">' + esc(venue.city || '') + '</span></div><span class="mono venue-grid-meta">' + esc(typeLine(venue)) + '</span><span class="mono venue-grid-genre">' + esc(genreLine(venue)) + '</span></a>';
-    }).join('') : '<p class="venues-empty">' + (isEn ? 'No venues match.' : '該当する会場はありません。') + '</p>';
+    }).join('') : '<p class="venues-empty">No venues match.</p>';
     document.getElementById('venues-grid-count').textContent = cards.length + ' / ' + venues.length;
     grid.querySelectorAll('[data-fav-mount]').forEach(function (mount) { window.tjFav?.attachHeart(mount, 'venue', mount.dataset.favId, { size: 'sm' }); });
   }
@@ -414,7 +372,7 @@
   }
   function render() {
     var current = values();
-    renderChips();
+    renderChips(current.list.length);
     renderFeatured(current.featured);
     renderGrid(current.list, current.featured);
     updateMapLabels(current.pins.length, current.featured);
@@ -422,10 +380,8 @@
     else if (mapWrap.dataset.mapStatus === 'offline') renderLocal();
     scheduleMapTopAlignment();
     document.getElementById('venues-total').textContent = venues.length + ' venues';
-    document.querySelectorAll('#venues-city-chips button, #venues-subarea-chips button, #venues-type-chips button').forEach(function (button) {
-      var group = button.closest('.venues-chip-group');
-      var current = group && group.id === 'venues-city-chips' ? state.city : group && group.id === 'venues-subarea-chips' ? state.subarea : state.type;
-      button.setAttribute('aria-pressed', String(button.dataset.value === current));
+    document.querySelectorAll('#venues-type-chips button').forEach(function (button) {
+      button.setAttribute('aria-pressed', String(button.dataset.value === state.type));
     });
     window.tjBindCursorExpand?.('a, button');
   }
@@ -435,16 +391,15 @@
       if (mapOpen) holdToolbarOpen(700);
       return;
     }
-    var chipButton = event.target.closest('.venues-chip-group button');
-    if (chipButton) {
-      var group = chipButton.closest('.venues-chip-group');
-      if (group.id === 'venues-city-chips') state.city = chipButton.dataset.value;
-      else if (group.id === 'venues-subarea-chips') state.subarea = chipButton.dataset.value;
-      else state.type = chipButton.dataset.value;
-      if (group.id === 'venues-city-chips') state.subarea = 'ALL';
+    var clear = event.target.closest('#venues-clear-city');
+    var type = event.target.closest('#venues-type-chips button');
+    if (clear || type) {
+      if (clear) state.city = 'ALL';
+      else state.type = type.dataset.value;
       state.featuredId = '';
-      syncUrl();
+      syncUrl(Boolean(clear));
       render();
+      if (clear) toolbar.querySelector('#venues-type-chips button.on')?.focus({ preventScroll: true });
       scrollFeaturedBelowFilters();
       return;
     }
@@ -474,6 +429,12 @@
   updateToolbarStuck();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(scheduleMapTopAlignment);
   window.addEventListener('pageshow', restoreState);
+  /* 戻る・進むで来た時は、アドレスの絞り込みを読み直して描き直す。 */
+  window.addEventListener('popstate', function () {
+    state.featuredId = '';
+    readUrl();
+    render();
+  });
   updateMapVisibility();
   render();
   root.querySelector('.ssr-link-list')?.remove();

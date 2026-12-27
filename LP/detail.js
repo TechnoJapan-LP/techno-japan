@@ -24,7 +24,6 @@
       var icon = button.querySelector('svg');
       var originalIcon = icon ? icon.cloneNode(true) : null;
       var status = document.createElement('span');
-      var isEnglish = document.documentElement.lang === 'en';
       status.className = 'share-copy-status';
       status.setAttribute('aria-live', 'polite');
       status.setAttribute('aria-atomic', 'true');
@@ -47,7 +46,7 @@
           promise = null;
         }
         if (!promise) {
-          showStatus(isEnglish ? "Couldn't copy" : 'コピーできませんでした', false);
+          showStatus("Couldn't copy", false);
           return;
         }
         promise.then(function () {
@@ -61,13 +60,13 @@
             checkIcon.appendChild(path);
             currentIcon.replaceWith(checkIcon);
           }
-          showStatus(isEnglish ? 'Copied' : 'コピーしました', true);
+          showStatus('Copied', true);
           button._copyTimer = window.setTimeout(function () {
             button._copyTimer = null;
             restore();
           }, 1800);
         }).catch(function () {
-          showStatus(isEnglish ? "Couldn't copy" : 'コピーできませんでした', false);
+          showStatus("Couldn't copy", false);
         });
       });
     });
@@ -79,9 +78,9 @@
         button.disabled = true;
         try {
           if (!document.querySelector('link[data-share-sheet-css]')) {
-            var css = document.createElement('link'); css.rel = 'stylesheet'; css.href = '/share-sheet.css?v=3'; css.dataset.shareSheetCss = 'true'; document.head.appendChild(css);
+            var css = document.createElement('link'); css.rel = 'stylesheet'; css.href = '/share-sheet.css?v=4'; css.dataset.shareSheetCss = 'true'; document.head.appendChild(css);
           }
-          var module = await import('/share-sheet.js?v=5');
+          var module = await import('/share-sheet.js?v=7');
           module.openShareSheet({ title: button.dataset.shareTitle, excerpt: button.dataset.shareExcerpt, category: button.dataset.shareCategory, date: button.dataset.shareDate, image: button.dataset.shareImage, url: button.dataset.shareUrl, kind: button.dataset.shareKind || 'article', lang: document.documentElement.lang === 'en' ? 'en' : 'ja' });
         } catch (error) { console.error('share image failed', error); } finally { button.disabled = false; }
       });
@@ -165,7 +164,18 @@
     update();
   }
 
+  /* 記事のイベントカード（[[event|…]]）の「過ぎた」印。終わりの日（data-end）が日本時間の今日より前なら is-past。
+     台本は印を生成ページに書かない（ビルドの時刻で生成ページの中身を変えないため。2026-12）。 */
+  function markPastEvents() {
+    var today = new Date(Date.now() + 9 * 60 * 60 * 1000).toISOString().slice(0, 10);
+    document.querySelectorAll('.tj-event[data-end]').forEach(function (card) {
+      var end = card.getAttribute('data-end') || '';
+      if (/^\d{4}-\d{2}-\d{2}$/.test(end) && end < today) card.classList.add('is-past');
+    });
+  }
+
   function init() {
+    markPastEvents();
     bindHubBackLinks();
     bindShareCopy();
     bindStoryImage();

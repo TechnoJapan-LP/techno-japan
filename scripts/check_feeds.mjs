@@ -198,8 +198,8 @@ for (const lang of ['', 'en/']) {
     const html = read(file);
     if (!html) { fail(`${lang || 'ja/'}${article.id}.html が存在しない`); continue; }
     checkArticleMetadata(file, html);
-    const section = html.match(/<section class="detail-section festival-related-stories-v2 article-related-stories">([\s\S]*?)<\/section>/)?.[1];
-    if (published.length >= 2 && !section) { fail(`${file} に RELATED STORIES がない`); continue; }
+    const section = html.match(/<section class="article-related-stories" aria-labelledby="read-next-title">([\s\S]*?)<\/section>/)?.[1];
+    if (published.length >= 2 && !section) { fail(`${file} に Read next がない`); continue; }
     if (!section) continue;
     for (const link of section.matchAll(/href="([^"]*\/articles\/([^"/]+)\.html)"/g)) {
       if (link[2] === article.id) fail(`${file} の関連記事が自分自身を指す`);

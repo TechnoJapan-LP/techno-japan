@@ -20,6 +20,9 @@ const dropdownValues = new Map();
 
 for (const page of pages) {
   const html = fs.readFileSync(page, 'utf8');
+  const english = page.includes('/en/');
+  const mainText = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1].replace(/<[^>]+>/g, '') || '';
+  if (!mainText || japanese.test(mainText) === english) fail(`${page}: 掲載申請の表示言語が違う`);
   if (!/connect-src[^;]*https:\/\/docs\.google\.com/.test(html)) fail(`${page}: CSP connect-src に docs.google.com がない`);
   if (!/connect-src[^;]*https:\/\/formsubmit\.co/.test(html)) fail(`${page}: CSP connect-src に formsubmit.co がない`);
   for (const question of fixture.questions) {
@@ -41,14 +44,14 @@ for (const page of pages) {
 
     if (question.type === 'dropdown') {
       const rawOptions = [...selectMatch[0].matchAll(/<option\b([^>]*)>([\s\S]*?)<\/option>/g)].map(match => ({attrs: match[1], value: attr(match[1], 'value'), text: match[2].trim()}));
-      const placeholder = page.startsWith('LP/en/') ? 'Select' : '選択してください';
+      const placeholder = english ? 'Select' : '選択してください';
       if (rawOptions[0]?.value !== '' || rawOptions[0]?.text !== placeholder || !/\bselected(?:\s|=|>|$)/.test(rawOptions[0]?.attrs || '')) {
         fail(`${page}: ${question.entry} の先頭に selected な空の選択肢がない`);
       }
       const options = rawOptions.filter(option => option.value !== '').map(({value, text}) => ({value, text}));
       const expected = question.options.map(value => ({
         value,
-        text: page.startsWith('LP/en/') ? (value.split(' / ')[1] || value) : value,
+        text: value.split(' / ')[english ? 1 : 0] || value,
       }));
       if (JSON.stringify(options) !== JSON.stringify(expected)) fail(`${page}: ${question.entry} の選択肢が fixture と違う`);
       if (page === 'LP/submit.html') {
@@ -58,10 +61,10 @@ for (const page of pages) {
         if (JSON.stringify(options.map(option => option.value)) !== JSON.stringify(jaValues)) {
           fail(`${page}: ${question.entry} の value が JA ページと違う`);
         }
-        const japaneseOptions = options.filter(option => japanese.test(option.text));
-        if (japaneseOptions.length) {
-          fail(`${page}: ${question.entry} の EN 表示に日本語がある: ${japaneseOptions.map(option => option.text).join(', ')}`);
-        }
+      }
+      const japaneseOptions = options.filter(option => japanese.test(option.text));
+      if (english && japaneseOptions.length) {
+        fail(`${page}: ${question.entry} の表示に日本語がある: ${japaneseOptions.map(option => option.text).join(', ')}`);
       }
     }
     if (question.type === 'checkbox') {
@@ -326,7 +329,14 @@ async function runApplyBrowserCheck() {
       const english = page.includes('/en/');
       const subject = english ? 'TECHNO JAPAN — Listing application: Fixture Festival' : 'TECHNO JAPAN — 掲載申請: Fixture Festival';
       if (payload?._subject !== subject) fail(`${page}: FormSubmit の _subject が違う`);
-      for (const label of result.labels || []) if (!(label in (payload || {}))) fail(`${page}: FormSubmit に「${label}」がない`);
+      const mailLabels = english ? result.labels : fixture.questions.map(question => question.title.split(' / ')[0].replace(/^\d+\./, ''));
+      for (const label of mailLabels || []) if (!(label in (payload || {}))) fail(`${page}: FormSubmit に「${label}」がない`);
+
+      const notice = await evaluate(ws, `(() => {
+        const notice = document.querySelector('#apply-received');
+        return { visible: !notice.hidden, text: notice.textContent };
+      })()`);
+      if (!notice.visible || japanese.test(notice.text) === english) fail(`${page}: 受付通知の表示または言語が違う`);
 
       await cdp(ws, 'Page.navigate', { url: `http://127.0.0.1:${port}/${page.replace(/^LP\//, '')}` });
       await delay(500);

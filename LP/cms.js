@@ -1310,7 +1310,7 @@ function cmsVenueInstagramHandle_(url){ const m=String(url||'').match(/instagram
 function cmsVenuePreviewNode_(doc,html){ const holder=doc.createElement('div'); holder.innerHTML=html.trim(); return holder.firstElementChild; }
 function renderFestivalTemplatePreview_(){
   const doc=detailPreviewTemplateDoc;
-  if(doc?.head && !doc.head.querySelector('link[data-festival-programs-css]')){ const link=doc.createElement('link'); link.rel='stylesheet'; link.href='/festival-programs.css?v=2'; link.dataset.festivalProgramsCss=''; doc.head.appendChild(link); }
+  if(doc?.head && !doc.head.querySelector('link[data-festival-programs-css]')){ const link=doc.createElement('link'); link.rel='stylesheet'; link.href='/festival-programs.css?v=5'; link.dataset.festivalProgramsCss=''; doc.head.appendChild(link); }
   const page=doc?.querySelector('.festival-detail-page.festival-design-v2');
   const hero=page?.querySelector('.festival-detail-hero');
   if(!page || !hero) throw new Error('フェスティバルテンプレートが不正です');
@@ -1330,7 +1330,12 @@ function renderFestivalTemplatePreview_(){
   const img=hero.querySelector('.detail-hero-image');
   if(img){ img.className=image?'detail-hero-image':'detail-hero-image detail-hero-gradient'; img.innerHTML=image ? `<img src="${esc(image)}" alt="${esc(name)}" fetchpriority="high" style="object-position:${esc(detailPreviewValue_('f-imagePosition')||'center')}">` : ''; img.setAttribute('aria-hidden',image?'false':'true'); }
   const title=hero.querySelector('.festival-hero-title'); if(title) title.textContent=name;
-  const meta=hero.querySelector('.festival-hero-meta'); if(meta){ const status=meta.querySelector('.mono'); if(status){ status.className='mono'+(ended?'':' red'); status.textContent=(ended?'ARCHIVE':'UPCOMING')+(editionId?` · ${editionLabel(editionId)}`:''); } }
+  const meta=hero.querySelector('.festival-hero-meta');
+  if(meta){
+    const when=window.TJFestivalPrograms.renderHeroWhen({start,end,edition:editionLabel(editionId),ended},esc);
+    meta.querySelector(':scope > :nth-child(2)')?.remove();
+    meta.insertAdjacentHTML('beforeend',when);
+  }
   const breadcrumb=doc.querySelector('.festival-breadcrumb'); if(breadcrumb) breadcrumb.lastElementChild.textContent=name;
   page.querySelectorAll('.festival-facts').forEach(section=>{ if(section.classList.contains(['festival','specs'].join('-'))) section.remove(); });
   const factValues=[date,location,prefecture,genres];
@@ -3051,7 +3056,7 @@ function previewRenderBody_(body){
 function writeArticleSimplePreview_(win, title, body){
   const safeBody = String(body || '').replace(/<script/gi, '&lt;script');
   win.document.open();
-      win.document.write(`<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title><link rel="stylesheet" href="/common.css?v=62"><link rel="stylesheet" href="/detail.css?v=112"><link rel="stylesheet" href="/article-fx.css?v=27"><style>/* フォールバックでは common.js を読まないためネイティブカーソルに戻す */*{cursor:auto !important}a,button,[role="button"],summary{cursor:pointer !important}</style></head><body><main class="article-detail"><div class="article-detail-inner"><div class="article-meta-top"><span class="cat-pill">ARTICLE PREVIEW</span></div><h1>${esc(title)}</h1><div class="article-body">${safeBody}</div></div></main><script src="/article-fx.js?v=21"><\/script></body></html>`);
+      win.document.write(`<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title><link rel="stylesheet" href="/common.css?v=71"><link rel="stylesheet" href="/detail.css?v=130"><link rel="stylesheet" href="/article-fx.css?v=30"><style>/* フォールバックでは common.js を読まないためネイティブカーソルに戻す */*{cursor:auto !important}a,button,[role="button"],summary{cursor:pointer !important}</style></head><body><main class="article-detail"><div class="article-detail-inner"><div class="article-meta-top"><span class="cat-pill">ARTICLE PREVIEW</span></div><h1>${esc(title)}</h1><div class="article-body">${safeBody}</div></div></main><script src="/article-fx.js?v=22"><\/script></body></html>`);
   win.document.close();
 }
 async function openArticleGeneratedPreview(){
@@ -5858,11 +5863,11 @@ function instagramJoinPhrases_(current, phrase, budoux){
 async function instagramDraw_(kind, article, lang){
   const canvas = document.getElementById(`ig-${kind}-canvas`), error = document.getElementById('instagram-image-error');
   if (!canvas) throw new Error(`${kind} canvas が見つかりません`);
-  const renderer = await import('/share-card.js?v=3');
+  const renderer = await import('/share-card.js?v=4');
   const payload = {title:(lang === 'en' ? article.title_en : article.title) || article.title || article.title_en, excerpt:(lang === 'en' ? article.excerpt_en : article.excerpt) || article.excerpt || article.excerpt_en || '', category:article.category || 'NEWS', date:article.date, image:instagramImagePath_(article.image), lang};
   try {
     if (kind === 'feed') await renderer.renderFeedCard(canvas, payload, {lang});
-    else await renderer.renderStoryCard(canvas, payload, {background:'hp', lang});
+    else await renderer.renderStoryCard(canvas, payload, {background:'hp'});
     await instagramBlob_(canvas);
   } catch (e) { if (error) error.textContent = `画像を作れませんでした: ${e.message}`; throw e; }
   return canvas;

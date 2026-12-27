@@ -7,8 +7,9 @@ import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { createServer as createHttpServer } from 'node:http';
 import path from 'node:path';
 import process from 'node:process';
+import { fileURLToPath } from 'node:url';
 
-const ROOT = path.resolve(new URL('..', import.meta.url).pathname);
+const ROOT = path.resolve(fileURLToPath(new URL('..', import.meta.url)));
 const LP = path.join(ROOT, 'LP');
 const HEIGHT = 6000;
 const widths = [{ name: 'mobile', width: 390, dpr: 2, mobile: true }, { name: 'desktop', width: 1280, dpr: 1, mobile: false }];

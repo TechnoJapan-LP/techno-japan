@@ -27,8 +27,10 @@ const pages = [
   '/festivals/ala.html', '/artists/dj-nobu.html',
   '/venues/womb.html', '/articles/transcendence-2025-report.html',
 ];
+const compactPages = pages.slice(0, 4);
 const viewports = [
   { name: 'mobile', width: 412, height: 823, dpr: 1.75, mobile: true },
+  ...[360, 390, 430].map((width) => ({ name: `mobile ${width}`, width, height: 844, dpr: 3, mobile: true, pages: compactPages })),
   { name: 'PC', width: 1350, height: 940, dpr: 1, mobile: false },
 ];
 const MIME = {
@@ -314,7 +316,7 @@ try {
       uploadThroughput: UPLOAD,
     });
 
-    for (const page of pages) {
+    for (const page of viewport.pages || pages) {
       try {
         await cdp(ws, 'Page.navigate', { url: `${base}${page}` });
         await waitForPage(ws);

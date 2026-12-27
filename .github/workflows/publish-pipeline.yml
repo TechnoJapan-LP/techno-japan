@@ -149,6 +149,9 @@ jobs:
       - name: Build detail pages
         run: node scripts/build-detail-pages.mjs
 
+      - name: Check article and festival story links
+        run: node scripts/check_story_links.mjs
+
       # 検査は再生成した状態に対して行う。
       # deploy-pages.yml の「生成物がコミット内容と一致するか」はここでは見ない。
       # あれは人手 push で再生成漏れを止めるためのもので、今まさに再生成した

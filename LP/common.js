@@ -65,6 +65,7 @@
     }
 
     document.addEventListener('mousemove', (e) => {
+      if (!document.documentElement.classList.contains('tj-cursor-on')) document.documentElement.classList.add('tj-cursor-on');
       mouseX = e.clientX;
       mouseY = e.clientY;
       dot.style.left = mouseX + 'px';
@@ -372,4 +373,42 @@
       }, true);
     }
   });
+})();
+
+/* ---------- 言語の切替で、一覧の絞り込みを引き継ぐ（2026-12） ----------
+   一覧（ニュース・フェス・アーティスト・会場）は絞り込みを ?category= などで持つが、
+   JA / EN の切替は固定のリンクなので、押すと条件が消えて一覧の頭に戻っていた
+   （2026-12-18 に全種類のページで切替を試して見つけた。日英切替の表）。
+   相手の言語の「同じページ」を指す切替だけに、今の ?… と #… を付ける。一覧の JS は
+   日英で同じファイルなので、同じ条件の名前がそのまま通じる。絞り込みは
+   history.replaceState で書き換わるので、押す直前（と読み込み時）に付け直す。 */
+(function () {
+  'use strict';
+  var SELECTOR = 'nav .nav-lang a, .nav-overlay .nav-ov-lang';
+  function samePage(href) {
+    try {
+      var to = new URL(href, location.href);
+      if (to.origin !== location.origin) return false;
+      var norm = function (p) { p = p.replace(/^\/en(?=\/|$)/, ''); if (p === '' || p === '/') p = '/index.html'; return p; };
+      return norm(to.pathname) === norm(location.pathname);
+    } catch (e) { return false; }
+  }
+  function sync(a) {
+    var base = a.getAttribute('data-tj-lang-base');
+    if (base === null) { base = a.getAttribute('href') || ''; a.setAttribute('data-tj-lang-base', base); }
+    if (!base || base.indexOf('?') >= 0 || base.indexOf('#') >= 0 || !samePage(base)) return;
+    var next = base + location.search + location.hash;
+    if (a.getAttribute('href') !== next) a.setAttribute('href', next);
+  }
+  function syncAll() { document.querySelectorAll(SELECTOR).forEach(sync); }
+  function onEvent(e) {
+    var a = e.target && e.target.closest && e.target.closest(SELECTOR);
+    if (a) sync(a);
+  }
+  ['pointerdown', 'focusin', 'click', 'contextmenu'].forEach(function (type) {
+    document.addEventListener(type, onEvent, true);
+  });
+  syncAll();
+  window.addEventListener('hashchange', syncAll);
+  window.tjSyncLangLinks = syncAll;
 })();

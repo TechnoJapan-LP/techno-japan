@@ -47,6 +47,9 @@ STATIC_PAGES = [
     {"path": "/en/venues.html", "priority": "0.8", "changefreq": "weekly"},
     {"path": "/en/news.html", "priority": "0.9", "changefreq": "daily"},
     {"path": "/en/about.html", "priority": "0.5", "changefreq": "monthly"},
+    # 2026-12 ユニット6: ツアーのページ（日英）
+    {"path": "/tour.html", "priority": "0.6", "changefreq": "weekly"},
+    {"path": "/en/tour.html", "priority": "0.6", "changefreq": "weekly"},
 ]
 
 
@@ -278,7 +281,9 @@ def main():
     for lineup in lineups:
         lineups_by_edition.setdefault(lineup.get("EDITION_ID"), []).append(lineup)
 
-    for p in STATIC_PAGES:
+    static_pages = [p for p in STATIC_PAGES if not p["path"].endswith("/tour.html")
+                    or os.path.isfile(os.path.join(LP_DIR, p["path"].lstrip("/")))]
+    for p in static_pages:
         urls.append({
             "loc": BASE_URL + p["path"],
             "lastmod": git_file_date(os.path.join(LP_DIR, p["path"].lstrip("/")), BASE_URL + p["path"], today, shallow, previous_lastmods),
@@ -468,7 +473,7 @@ def main():
         f.write("\n".join(lines) + "\n")
 
     print(f"✓ sitemap.xml generated: {len(urls)} URLs")
-    print(f"  Static: {len(STATIC_PAGES)}")
+    print(f"  Static: {len(static_pages)}")
     print(f"  Festivals: {len(festival_ids)}")
     print(f"  Artists: {artist_url_count} (source {len(artist_ids)}, noindex {len(artist_ids) - artist_url_count})")
     print(f"  Venues: {len(venue_ids)}")

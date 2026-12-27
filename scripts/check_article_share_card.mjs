@@ -81,10 +81,21 @@ async function browserCheck() {
   if (!target) throw new Error('Chrome DevTools のページを取得できませんでした');
   ws = new WebSocket(target.webSocketDebuggerUrl); await new Promise((resolve, reject) => { ws.onopen = resolve; ws.onerror = reject; }); ws.onmessage = (event) => { const msg = JSON.parse(event.data); if (msg.id && pending.has(msg.id)) { pending.get(msg.id)(msg); pending.delete(msg.id); } };
   await send('Page.enable');
+  await send('Network.enable');
+  await send('Network.setBlockedURLs', {urls: ['https://*']});
+  async function waitFor(expression, label) {
+    for (let attempt = 0; attempt < 100; attempt++) {
+      if (await evaluate(expression)) return;
+      await sleep(100);
+    }
+    throw new Error(label);
+  }
   async function smokePage(url, label, expectedKind, sampleName = '', keepOpen = false) {
-    await send('Page.navigate', {url}); await sleep(1800);
+    await send('Page.navigate', {url});
+    await waitFor(`location.href === ${JSON.stringify(url)} && document.readyState !== 'loading' && !!document.querySelector('.share-image-btn')`, `${label}: share button did not load`);
     const initial = await evaluate(`performance.getEntriesByType('resource').map(e=>e.name).filter(n=>n.includes('share-card.js')||n.includes('share-sheet.js'))`); assert.deepEqual(initial, [], `${label} share modules loaded during initial display`);
-    await evaluate(`document.querySelector('.share-image-btn').click()`); await sleep(1200);
+    await evaluate(`document.querySelector('.share-image-btn').click()`);
+    await waitFor(`document.querySelector('.tj-share-sheet[open] .tj-share-primary:enabled') !== null`, `${label}: share image did not load`);
     const state = await evaluate(`({open:document.querySelector('dialog')?.open,width:document.querySelector('.tj-share-preview')?.width,height:document.querySelector('.tj-share-preview')?.height,datasetKind:document.querySelector('.share-image-btn')?.dataset.shareKind,dark:(()=>{const c=document.querySelector('.tj-share-preview'),x=c.getContext('2d').getImageData(540,960,1,1).data;return x[0]+x[1]+x[2]})()})`);
     assert.equal(state.open, true); assert.deepEqual([state.width,state.height],[1080,1920]); assert(state.dark > 0, 'preview center is black'); assert.equal(state.datasetKind, expectedKind);
     if (sampleName && sampleDir) { await evaluate(`document.querySelector('[data-bg="hp"]').click()`); await sleep(1500); const image = await evaluate(`document.querySelector('.tj-share-preview').toDataURL('image/jpeg',.92)`); fs.mkdirSync(sampleDir,{recursive:true}); fs.writeFileSync(path.join(sampleDir, sampleName),Buffer.from(image.split(',')[1],'base64')); }
@@ -93,22 +104,23 @@ async function browserCheck() {
     await evaluate(`Object.defineProperty(navigator, 'clipboard', {configurable: true, value: {writeText: () => Promise.resolve()}}); document.querySelector('.share-copy-btn').click()`); await sleep(100);
     const copyState = await evaluate(`({copied:document.querySelector('.share-copy-btn')?.classList.contains('copied'),label:document.querySelector('.share-copy-status')?.textContent || '',lang:document.documentElement.lang})`);
     assert.equal(copyState.copied, true, `${label} share copy button has no copied state`);
-    assert.equal(copyState.label, copyState.lang === 'en' ? 'Copied' : 'コピーしました', `${label} share copy label is incorrect`);
+    assert.equal(copyState.label, 'Copied', `${label} share copy label is incorrect`);
   }
+  // 共有の窓とページ内のコピー通知は日英とも英語
   for (const lang of ['', 'en/']) {
     await smokePage(`http://127.0.0.1:${server.address().port}/${lang}articles/rural-2027-lineup.html`, `${lang || 'ja'} article`, 'article', '', true);
     await evaluate(`Object.defineProperty(navigator, 'clipboard', {configurable: true, value: {writeText: () => Promise.resolve()}}); Object.defineProperty(navigator, 'canShare', {configurable: true, value: () => true}); Object.defineProperty(navigator, 'share', {configurable: true, value: () => Promise.resolve()}); document.querySelector('.tj-share-primary').click()`); await sleep(100);
     const primaryCopyState = await evaluate(`({copied:document.querySelector('.tj-share-copy')?.classList.contains('is-copied'),label:document.querySelector('.tj-share-copy')?.textContent || ''})`);
     assert.equal(primaryCopyState.copied, true, `${lang || 'ja'} share sheet primary copy has no copied state`);
-    assert.equal(primaryCopyState.label, lang ? '✓ Link copied' : '✓ リンクはコピー済み', `${lang || 'ja'} share sheet primary copy label is incorrect`);
+    assert.equal(primaryCopyState.label, '✓ Link copied', `${lang || 'ja'} share sheet primary copy label is incorrect`);
     await sleep(2500);
     const persistentPrimaryCopyState = await evaluate(`({copied:document.querySelector('.tj-share-copy')?.classList.contains('is-copied'),label:document.querySelector('.tj-share-copy')?.textContent || ''})`);
     assert.equal(persistentPrimaryCopyState.copied, true, `${lang || 'ja'} share sheet primary copy state did not persist`);
-    assert.equal(persistentPrimaryCopyState.label, lang ? '✓ Link copied' : '✓ リンクはコピー済み', `${lang || 'ja'} share sheet primary copy label did not persist`);
+    assert.equal(persistentPrimaryCopyState.label, '✓ Link copied', `${lang || 'ja'} share sheet primary copy label did not persist`);
     await evaluate(`document.querySelector('.tj-share-copy').click()`); await sleep(100);
     const sheetCopyState = await evaluate(`({copied:document.querySelector('.tj-share-copy')?.classList.contains('is-copied'),label:document.querySelector('.tj-share-copy')?.textContent || ''})`);
     assert.equal(sheetCopyState.copied, true, `${lang || 'ja'} share sheet copy button has no copied state`);
-    assert.equal(sheetCopyState.label, lang ? '✓ Copied' : '✓ コピーしました', `${lang || 'ja'} share sheet copy label is incorrect`);
+    assert.equal(sheetCopyState.label, '✓ Copied', `${lang || 'ja'} share sheet copy label is incorrect`);
     assert.deepEqual(await evaluate(`Array.from(document.querySelectorAll('.tj-share-bg')).map(button => [button.dataset.bg, button.getAttribute('aria-label')])`), [['hp', lang ? 'Background: Website texture' : '背景: サイトの質感'], ['hpglow', lang ? 'Background: Red glow' : '背景: 赤い光'], ['blur', lang ? 'Background: Photo' : '背景: 写真']]);
     for (const bg of ['hp','hpglow','blur']) { await evaluate(`document.querySelector('[data-bg="${bg}"]').click()`); await sleep(500); if (sampleDir) { const image = await evaluate(`document.querySelector('.tj-share-preview').toDataURL('image/jpeg',.92)`); fs.mkdirSync(sampleDir,{recursive:true}); fs.writeFileSync(path.join(sampleDir,`rural-2027-lineup-${lang ? 'en' : 'ja'}-story-${bg}.jpg`),Buffer.from(image.split(',')[1],'base64')); } }
     await evaluate(`document.querySelector('dialog')?.close()`);
@@ -116,7 +128,7 @@ async function browserCheck() {
     await evaluate(`Object.defineProperty(navigator, 'clipboard', {configurable: true, value: {writeText: () => Promise.resolve()}}); document.querySelector('.share-copy-btn').click()`); await sleep(100);
     const articleCopyState = await evaluate(`({copied:document.querySelector('.share-copy-btn')?.classList.contains('copied'),label:document.querySelector('.share-copy-status')?.textContent || ''})`);
     assert.equal(articleCopyState.copied, true, `${lang || 'ja'} article share copy button has no copied state`);
-    assert.equal(articleCopyState.label, lang ? 'Copied' : 'コピーしました', `${lang || 'ja'} article share copy label is incorrect`);
+    assert.equal(articleCopyState.label, 'Copied', `${lang || 'ja'} article share copy label is incorrect`);
   }
   for (const [, kind] of entityKinds) { const file = entitySmokeFiles[kind]; const id = path.basename(file, '.html'); await smokePage(`http://127.0.0.1:${server.address().port}/${kind === 'festival' ? 'festivals' : `${kind}s`}/${file}`, `${kind} ${file}`, kind, `${kind}-${id}-ja-story-hp.jpg`); }
   console.log('✅ entity story-card browser smoke (festival/artist/venue)');

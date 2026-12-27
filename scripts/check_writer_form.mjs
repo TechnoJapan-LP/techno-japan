@@ -10,6 +10,7 @@ import { spawn, spawnSync } from 'node:child_process';
 import { setTimeout as delay } from 'node:timers/promises';
 
 const fixture = JSON.parse(fs.readFileSync('scripts/fixtures/writer-google-form.json', 'utf8'));
+const japanese = /[ぁ-ヿ㐀-鿿ｦ-ﾟ]/;
 const pages = ['LP/writers.html', 'LP/en/writers.html'];
 const fail = message => { throw new Error(message); };
 const staticFailures = [];
@@ -26,6 +27,14 @@ for (const page of pages) {
     const form = html.match(/<form\b[^>]*class="writer-form"[^>]*>[\s\S]*?<\/form>/)?.[0];
     if (!form) fail(`${page}: writer-form がない`);
     if (attr(form.match(/<form\b[^>]*>/)?.[0] || '', 'action') !== fixture.action) fail(`${page}: action が Google Form ではない`);
+    const labels = [...form.matchAll(/<label\b[^>]*>([^<]*)<\/label>/g)].map(match => match[1]);
+    const placeholders = [...form.matchAll(/\bplaceholder="([^"]*)"/g)].map(match => match[1]);
+    const english = page.includes('/en/');
+    const mainText = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1].replace(/<[^>]+>/g, '') || '';
+    if (!mainText || japanese.test([mainText, ...placeholders].join(' ')) === english ||
+        labels.length !== fixture.questions.length || labels.some(label => japanese.test(label) === english)) {
+      fail(`${page}: ライター応募の表示言語が違う`);
+    }
     for (const question of fixture.questions) {
       const tags = [...form.matchAll(new RegExp(`<(?:input|textarea)\\b[^>]*\\bname="${question.entry}"[^>]*>`, 'g'))].map(match => match[0]);
       if (tags.length !== 1) fail(`${page}: ${question.entry} が1つではない`);
@@ -106,6 +115,46 @@ async function browserCheck() {
     await new Promise((resolve, reject) => { ws.addEventListener('open', resolve); ws.addEventListener('error', reject); });
     await cdp(ws, 'Runtime.enable'); await cdp(ws, 'Page.enable');
     await cdp(ws, 'Page.addScriptToEvaluateOnNewDocument', { source: fetchProbe });
+    await cdp(ws, 'Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 2, mobile: true, screenWidth: 390, screenHeight: 844 });
+    for (const page of [...pages, 'LP/submit.html', 'LP/en/submit.html']) {
+      const url = `http://127.0.0.1:${port}/${page.replace(/^LP\//, '')}`;
+      await cdp(ws, 'Page.navigate', { url });
+      let ready = false;
+      for (let attempt = 0; attempt < 100; attempt++) {
+        ready = await evaluate(ws, `location.href === ${JSON.stringify(url)} && document.readyState === "complete"`);
+        if (ready) break;
+        await delay(100);
+      }
+      if (!ready) fail(`${page}: ページの読み込みが完了しない`);
+      const layout = await evaluate(ws, `(() => {
+        const nav = document.querySelector('body > nav');
+        const intro = document.querySelector('.writer-head > .mono, .apply-head > .mono');
+        return { width: innerWidth, gap: intro.getBoundingClientRect().top - nav.getBoundingClientRect().bottom };
+      })()`);
+      if (layout.width !== 390 || layout.gap < 30) fail(`${page}: 幅 ${layout.width}px、メニューと先頭の文字の間隔 ${layout.gap}px`);
+      if (pages.includes(page)) {
+        const rows = await evaluate(ws, `[...document.querySelectorAll('#author-list > li')].map(row => ({
+          name: row.firstElementChild?.textContent.trim(),
+          text: row.textContent.trim()
+        }))`);
+        if (!rows.length) fail(`${page}: ライター一覧が空`);
+        for (const { name, text } of rows) {
+          const suffix = text.slice(name?.length ?? 0);
+          if (page === 'LP/writers.html') {
+            if (!name || !text.startsWith(name) || !/^ [1-9][0-9]*本$/.test(suffix)) {
+              fail(`${page}: ライター名と記事本数の表記が違う（${text}）`);
+            }
+            continue;
+          }
+          const match = suffix.match(/^ ([1-9][0-9]*) (articles?)$/);
+          if (!name || !text.startsWith(name) || !match || (match[1] === '1' ? 'article' : 'articles') !== match[2]) {
+            fail(`${page}: ライター名と記事本数の表記が違う（${text}）`);
+          }
+        }
+      }
+    }
+    await cdp(ws, 'Emulation.clearDeviceMetricsOverride');
+    console.log('WRITER / APPLY layout OK: 日英4ページを幅390pxで確認');
     for (const page of pages.filter(page => !staticFailures.some(message => message.startsWith(`${page}:`)))) {
       await cdp(ws, 'Page.navigate', { url: `http://127.0.0.1:${port}/${page.replace(/^LP\//, '')}` });
       for (let attempt = 0; attempt < 100; attempt++) { if (await evaluate(ws, 'document.readyState === "complete" && !!document.querySelector(".writer-form")')) break; await delay(100); }
@@ -120,10 +169,12 @@ async function browserCheck() {
       if (!entries.has('entry.697421613') || !entries.has('entry.795798546')) fail(`${page}: 任意項目の空文字送信がない`);
       if (!mail) fail(`${page}: FormSubmit AJAX がない`);
       const payload = JSON.parse(mail.body); if (payload._subject !== 'TECHNO JAPAN — Writer application' || payload._template !== 'table') fail(`${page}: FormSubmit の件名またはテンプレートが違う`);
-      const labels = await evaluate(ws, `[...document.querySelectorAll('.writer-field label')].map(label => label.textContent.trim())`);
-      for (const label of labels) if (!(label in payload)) fail(`${page}: FormSubmit に「${label}」がない`);
-      const notice = await evaluate(ws, `({ visible: !document.querySelector("#sent-notice").hidden, values: [...document.querySelectorAll("[name^='entry.']")].map(control => control.value) })`);
-      if (!notice.visible || notice.values.some(Boolean)) fail(`${page}: 送信後の通知表示またはフォームリセットが違う`);
+      const english = page.includes('/en/');
+      const mailLabels = english ? ['NAME', 'EMAIL', 'Previous articles (links)', 'Social accounts']
+        : ['NAME', 'EMAIL', '過去の執筆記事', 'SNS アカウント'];
+      for (const label of mailLabels) if (!(label in payload)) fail(`${page}: FormSubmit に「${label}」がない`);
+      const notice = await evaluate(ws, `({ visible: !document.querySelector("#sent-notice").hidden, text: document.querySelector("#sent-notice").textContent, values: [...document.querySelectorAll("[name^='entry.']")].map(control => control.value) })`);
+      if (!notice.visible || japanese.test(notice.text) === english || notice.values.some(Boolean)) fail(`${page}: 送信後の通知表示またはフォームリセットが違う`);
 
       await cdp(ws, 'Page.navigate', { url: `http://127.0.0.1:${port}/${page.replace(/^LP\//, '')}` }); await delay(400);
       await evaluate(ws, `(() => { const form=document.querySelector('.writer-form'); form.querySelector('[name="entry.532442708"]').value='Fixture Writer'; form.querySelector('[name="entry.843186385"]').value='writer@example.com'; form.querySelector('[name="tj-honeypot"]').value='bot'; form.requestSubmit(); })()`);

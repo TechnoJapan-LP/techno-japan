@@ -1,0 +1,149 @@
+/* TOKYO PARTY TOUR（/tour.html・/en/tour.html）。2026-12 読みやすさ改修 ユニット6。
+   地はほかのページと同じ黒（編集部の決定（2026-12-23）で黒基調に戻した）。赤 #ff2d2d は日程の小さな点と線だけ。
+   赤い文字は --accent-ink。本文はパソコン 17px・行間1.95、携帯 16px・行間1.9。英語は1行60〜75字。
+   生成は scripts/build-detail-pages.mjs の tourPage()。 */
+.tour-page { max-width: 880px; margin: 0 auto; padding: 88px 40px 72px; color: var(--text); }
+.tour-page a { color: inherit; }
+.tour-page p, .tour-page li, .tour-page dd { font-family: var(--font-body); font-weight: 400; }
+
+/* 区画1 はじめの画面 */
+.tour-hero { padding-bottom: 40px; border-bottom: 1px solid var(--line); }
+.tour-kicker { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; font: 400 12px/1.4 var(--font-mono); letter-spacing: .16em; color: var(--meta); }
+.tour-kicker::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); flex: none; }
+.tour-title { margin: 0 0 14px; font: 400 clamp(48px, 7vw, 80px)/.95 var(--font-display); letter-spacing: .01em; text-transform: uppercase; color: var(--text); }
+/* 日本語ページだけ: 英語の題の下に置く、何のツアーかの一言（見出しではなく文） */
+.tour-page .tour-title-ja { margin: 0 0 14px; font: 700 16px/1.5 var(--font-body); letter-spacing: .04em; color: var(--meta); }
+.tour-lead { max-width: 40em; margin: 0 0 20px; font-size: 18px; line-height: 1.8; }
+html[lang="en"] .tour-lead { max-width: 36em; }
+.tour-facts { display: grid; margin: 0 0 24px; border-top: 1px solid var(--line); }
+.tour-fact { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 16px; padding: 9px 0; border-bottom: 1px solid var(--line); }
+.tour-fact dt { font: 400 12px/1.9 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--meta); }
+.tour-fact dd { margin: 0; font-size: 16px; line-height: 1.6; }
+/* パソコンでは事実の表を2列に（最初の画面にボタンまで入れる。幅 1366×768 で実測） */
+@media (min-width: 900px) {
+  .tour-facts { grid-template-columns: 1fr 1fr; column-gap: 32px; }
+  .tour-fact { grid-template-columns: 88px minmax(0, 1fr); }
+}
+.tour-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 12px; }
+.tour-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; border: 1px solid var(--text); font: 700 15px/1.2 var(--font-body); letter-spacing: .02em; text-decoration: none; box-sizing: border-box; }
+.tour-btn-primary { background: var(--text); color: var(--bg); }
+.tour-page a.tour-btn-primary, .tour-page button.tour-btn-primary { color: var(--bg); }
+/* 押す時・選んだ時も明るい面のまま（赤は点と線だけ。赤い面にしない）。下線と赤い細い枠線で示す */
+.tour-btn-primary:hover, .tour-btn-primary:focus-visible { background: var(--text); border-color: var(--text); text-decoration: underline; text-underline-offset: 4px; }
+.tour-btn-primary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.tour-btn-ghost { background: transparent; color: var(--text); }
+.tour-btn-ghost:hover, .tour-btn-ghost:focus-visible { border-color: var(--accent); }
+/* 受付の準備中: 押せない形（ボタンにしない）。文字は読める濃さのまま、点線の枠で区別する */
+.tour-btn.is-disabled { background: transparent; color: var(--meta); border: 1px dashed var(--line-strong); cursor: default; }
+button.tour-btn { cursor: pointer; }
+.tour-cta-note { max-width: 40em; margin: 0; font-size: 14px; line-height: 1.8; color: var(--meta); }
+html[lang="en"] .tour-cta-note { max-width: 36em; }
+
+/* 区画2〜10 */
+.tour-section { padding-top: 8px; }
+.tour-h2 { margin: 48px 0 18px; padding-top: 18px; border-top: 1px solid var(--line-strong); font: 400 clamp(26px, 3.4vw, 34px)/1.1 var(--font-display); letter-spacing: .02em; color: var(--text); scroll-margin-top: 88px; }
+.tour-prose, .tour-steps li, .tour-rules li, .tour-faq-item p, .tour-pending, .tour-dates-empty { font-size: 17px; line-height: 1.95; }
+.tour-prose, .tour-steps, .tour-rules, .tour-faq, .tour-pending, .tour-dates-empty { max-width: 40em; }
+html[lang="en"] .tour-prose, html[lang="en"] .tour-steps, html[lang="en"] .tour-rules, html[lang="en"] .tour-faq, html[lang="en"] .tour-pending, html[lang="en"] .tour-dates-empty { max-width: 36em; }
+.tour-prose { margin: 0 0 16px; }
+.tour-steps { margin: 0 0 16px; padding-left: 1.4em; }
+.tour-steps li { margin-bottom: 8px; padding-left: .2em; }
+.tour-rules { margin: 0; padding: 0; list-style: none; }
+.tour-rules li { position: relative; margin-bottom: 12px; padding-left: 20px; }
+.tour-rules li::before { content: ""; position: absolute; left: 2px; top: .9em; width: 8px; height: 1px; background: var(--text); }
+.tour-page a:not(.tour-btn):not(.tour-date-btn) { text-decoration: underline; text-underline-offset: 3px; }
+.tour-page a:not(.tour-btn):not(.tour-date-btn):hover { color: var(--accent-ink); }
+
+/* 日程の札 */
+.tour-dates { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; margin: 8px 0 0; padding: 0; list-style: none; }
+.tour-date { display: flex; flex-direction: column; gap: 10px; padding: 18px; border: 1px solid var(--line-strong); background: var(--surface); }
+.tour-date-day { margin: 0; font: 400 26px/1.1 var(--font-display); letter-spacing: .02em; }
+.tour-date-rows { margin: 0; display: grid; gap: 6px; }
+.tour-date-rows div { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 10px; }
+.tour-date-rows dt { font: 400 12px/1.8 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--meta); }
+.tour-date-rows dd { margin: 0; font-size: 15px; line-height: 1.6; }
+.tour-date-more { color: var(--meta); font-size: 14px; }
+.tour-date-status { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 14px; font-weight: 700; }
+.tour-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--meta); flex: none; }
+.tour-date.is-open .tour-dot, .tour-date.is-few .tour-dot { background: var(--accent); }
+.tour-date.is-full .tour-date-status, .tour-date.is-cancelled .tour-date-status { color: var(--meta); }
+.tour-date-btn { align-self: flex-start; font-size: 15px; font-weight: 700; text-decoration: none; border-bottom: 2px solid var(--accent); padding: 6px 0; }
+.tour-date-btn:hover, .tour-date-btn:focus-visible { color: var(--accent-ink); }
+.tour-dates-empty { margin: 8px 0 0; padding: 16px 18px; border-left: 2px solid var(--accent); background: var(--surface); }
+
+/* 含む物・含まない物 */
+.tour-incl { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 0 0 20px; }
+.tour-incl-col { padding: 18px; border: 1px solid var(--line-strong); background: var(--surface); }
+.tour-incl-col h3, .tour-faq-item h3 { margin: 0 0 8px; font: 700 17px/1.5 var(--font-body); color: var(--text); }
+.tour-incl-col ul { margin: 0; padding-left: 1.2em; }
+.tour-incl-col li { font-size: 16px; line-height: 1.8; }
+
+/* 案内役（写真の枠は作らない。写真は本人が確かめた物が届いてから） */
+.tour-guides { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+.tour-guide { padding: 18px; border: 1px solid var(--line-strong); background: var(--surface); }
+.tour-guide.has-photo { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 14px; }
+.tour-guide img { width: 96px; height: 120px; object-fit: cover; }
+.tour-guide p { margin: 0; }
+.tour-guide-name { font: 700 20px/1.4 var(--font-body); }
+.tour-guide-role { font-size: 14px; line-height: 1.7; color: var(--meta); margin-bottom: 8px !important; }
+.tour-guide-bio { font-size: 16px; line-height: 1.8; }
+.tour-guide-link { margin-top: 8px !important; font-size: 14px; }
+
+/* 予約リクエスト */
+.tour-request { margin-top: 20px; }
+.tour-pending { margin: 0; padding: 16px 18px; border-left: 2px solid var(--accent); background: var(--surface); }
+.tour-form { display: grid; gap: 18px; max-width: 640px; }
+.tour-field label:not(.tour-choice), .tour-field-label { display: block; margin: 0 0 6px; font: 700 15px/1.5 var(--font-body); color: var(--text); }
+.tour-field input[type="text"], .tour-field input[type="email"], .tour-field input[type="tel"], .tour-field select, .tour-field textarea {
+  width: 100%; box-sizing: border-box; min-height: 48px; padding: 10px 12px; border: 1px solid var(--line-strong); border-radius: 0;
+  background: var(--surface); color: var(--text); font: 400 16px/1.5 var(--font-body);
+}
+.tour-field textarea { min-height: 112px; resize: vertical; }
+.tour-field input:focus-visible, .tour-field select:focus-visible, .tour-field textarea:focus-visible { outline: 2px solid var(--text); outline-offset: 1px; }
+.tour-field-note { margin: 6px 0 0; font-size: 14px; line-height: 1.7; color: var(--meta); }
+.tour-field-error { margin: 6px 0 0; font-size: 14px; font-weight: 700; color: var(--accent-ink); }
+.tour-field.is-invalid input, .tour-field.is-invalid select, .tour-field.is-invalid textarea { border-color: var(--accent-ink); }
+.tour-choices { display: grid; gap: 8px; }
+.tour-choice { display: flex; align-items: flex-start; gap: 10px; min-height: 44px; padding: 10px 12px; border: 1px solid var(--line); background: var(--surface); font-size: 16px; line-height: 1.6; cursor: pointer; }
+.tour-choice input { margin-top: .3em; accent-color: var(--text); }
+.tour-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.tour-privacy { margin: 0; font-size: 14px; line-height: 1.8; color: var(--meta); }
+.tour-form-done, .tour-form-error { max-width: 640px; margin: 16px 0 0; padding: 16px 18px; border-left: 2px solid var(--accent); background: var(--surface); font-size: 16px; line-height: 1.8; }
+
+/* よくある質問 */
+.tour-faq { display: grid; gap: 4px; }
+.tour-faq-item { padding: 14px 0; border-bottom: 1px solid var(--line); }
+.tour-faq-item p { margin: 0; }
+
+/* 運営の明記（フッターの手前） */
+.tour-operator { max-width: 40em; margin: 56px 0 0; padding-top: 18px; border-top: 1px solid var(--line-strong); font-size: 15px; line-height: 1.9; color: var(--text); }
+html[lang="en"] .tour-operator { max-width: 36em; }
+
+@media (max-width: 760px) {
+  .tour-page { padding: 80px 20px 56px; }
+  .tour-title { margin-bottom: 12px; }
+  .tour-title-ja { margin-top: 8px; font-size: 15px; }
+  .tour-lead { font-size: 16px; line-height: 1.75; margin-bottom: 18px; }
+  /* 携帯では項目名と中身を1列に縦に積む（運営が決めたツアーの区画） */
+  .tour-fact { grid-template-columns: 1fr; gap: 0; padding: 7px 0; }
+  .tour-fact dt { line-height: 1.6; }
+  .tour-fact dd { font-size: 15px; line-height: 1.55; }
+  .tour-facts { margin-bottom: 18px; }
+  .tour-btn { flex: 1 1 auto; }
+  .tour-prose, .tour-steps li, .tour-rules li, .tour-faq-item p, .tour-pending, .tour-dates-empty { font-size: 16px; line-height: 1.9; }
+  .tour-incl { grid-template-columns: 1fr; }
+  .tour-h2 { margin-top: 40px; }
+  /* 日本語ページだけ: ボタンは英語（Requests open soon）なので、下の文の「受付は準備中です。」まで最初の画面に入れる。
+     上と間の余白だけを詰める（幅 390x844・375x812 で実測。英語ページとパソコンは変えない）。 */
+  html[lang="ja"] .tour-page { padding-top: 40px; }
+  html[lang="ja"] .tour-cta { margin-bottom: 8px; }
+}
+/* 幅 380px 以下（360x800 など）: 申込のボタンまで最初の画面に入るよう、上の余白と事実の表の行の間だけを少し詰める。
+   文字の大きさと行間は変えない（2026-12 検収の参考の指摘。幅 360x800 で実測）。 */
+@media (max-width: 380px) {
+  .tour-page { padding-top: 40px; }
+  .tour-title-ja { margin-top: 6px; }
+  .tour-lead { margin-bottom: 14px; }
+  .tour-fact { padding: 6px 0; }
+  .tour-facts { margin-bottom: 14px; }
+}

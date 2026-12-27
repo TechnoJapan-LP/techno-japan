@@ -3,6 +3,8 @@
   if (!form) return;
 
   const isEnglish = document.documentElement.lang === 'en';
+  const submit = form.querySelector('#apply-submit');
+  const submitLabel = submit.textContent;
   const copy = isEnglish ? {
     required: {
       1: 'Enter the festival name.', 2: 'Choose a start date.', 3: 'Check the end date.', 4: 'Enter the venue name.',
@@ -12,7 +14,6 @@
     },
     invalidDate: 'The end date must be on or after the start date.',
     sending: 'Sending…',
-    received: 'Received',
     error: 'Please check this field.'
   } : {
     required: {
@@ -23,7 +24,6 @@
     },
     invalidDate: '終了日は開催日以降の日付にしてください。',
     sending: '送信中…',
-    received: 'Received',
     error: 'この項目を確認してください。'
   };
 
@@ -32,6 +32,8 @@
   const controlsFor = field => [...field.querySelectorAll('input, textarea, select')];
   const questionLabel = field => {
     const heading = field?.querySelector('label, legend');
+    // The email uses the existing field names even when the visible label changes.
+    if (!isEnglish && heading?.dataset.mailLabel) return heading.dataset.mailLabel;
     return heading ? heading.textContent.replace(/^\s*\d+\s*/, '').trim() : '';
   };
   const formSubmitPayload = () => {
@@ -121,7 +123,6 @@
 
     if (form.elements.namedItem('website')?.value.trim()) { receive(); return; }
 
-    const submit = document.getElementById('apply-submit');
     submit.disabled = true;
     submit.textContent = copy.sending;
     const body = new URLSearchParams();
@@ -163,7 +164,7 @@
     } catch {
       document.getElementById('apply-error').hidden = false;
       submit.disabled = false;
-      submit.textContent = isEnglish ? 'Apply' : '申請する';
+      submit.textContent = submitLabel;
     }
   });
 })();

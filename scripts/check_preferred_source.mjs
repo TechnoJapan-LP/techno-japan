@@ -2,8 +2,9 @@
 /** 優先ソース案内が全ページとニュースレターへ残っているか検査する。 */
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const ROOT = path.resolve(new URL('..', import.meta.url).pathname);
+const ROOT = path.resolve(fileURLToPath(new URL('..', import.meta.url)));
 const LP = path.join(ROOT, 'LP');
 const PREFERRED_SOURCE_URL = 'https://www.google.com/preferences/favorites?q=techno-japan.media';
 const fail = (message) => { throw new Error(message); };
@@ -30,8 +31,8 @@ for (const file of articleFiles) {
   const share = html.indexOf('class="article-share"');
   const related = html.indexOf('class="article-related-stories"');
   const preferred = html.indexOf('class="preferred-source preferred-source-article"');
-  if (preferred < share || (related >= 0 && preferred > related)) {
-    fail(`${rel}: 記事末尾の優先ソース案内が記事シェアの後・関連記事の前にありません`);
+  if (share < 0 || preferred <= share || (related >= 0 && related >= share)) {
+    fail(`${rel}: 記事末尾の優先ソース案内がRead next と記事シェアの後にありません`);
   }
   if (!html.includes(`href="${PREFERRED_SOURCE_URL}" target="_blank" rel="noopener"`)) {
     fail(`${rel}: 記事ページの優先ソースリンク属性が不正です`);

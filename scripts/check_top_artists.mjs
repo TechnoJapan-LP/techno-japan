@@ -1,72 +1,131 @@
 #!/usr/bin/env node
-/* TOP phase 2 の Playing soon が出演予定を優先し、品切れ時も補充できるか検査する。 */
+/* TOP（日英）の件数行、ツアー枠、Feature、出演フェス名、会場の抽選を検査する。 */
+import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
 
+const readLp = (file) => fs.readFileSync(new URL('../LP/' + file, import.meta.url), 'utf8');
+const topSource = readLp('top-phase2.js');
+
 const failures = [];
-const html = fs.readFileSync('LP/top-phase2.js', 'utf8');
-const dataSource = fs.readFileSync('LP/data-hub.js', 'utf8');
-const magazineSource = fs.readFileSync('LP/magazine.js', 'utf8');
-function jsonConstant(name) {
-  const line = dataSource.split('\n').find((entry) => entry.startsWith(`const ${name} = `));
-  if (!line) throw new Error(`${name} が data-hub.js にありません`);
-  return JSON.parse(line.slice(`const ${name} = `.length, -1));
+for (const file of ['index.html', 'en/index.html', 'top-phase2.js', 'top-phase2.css']) {
+  const source = readLp(file);
+  if (/top2-counts|\bListed\b/i.test(source)) failures.push(file);
 }
-const artists = jsonConstant('ARTISTS');
-const festivals = jsonConstant('FESTIVALS');
-function sourceWithFestivals(value) {
-  const prefix = 'const FESTIVALS = ';
-  return dataSource.split('\n').map((line) => line.startsWith(prefix) ? `${prefix}${JSON.stringify(value)};` : line).join('\n');
-}
-function fixedDate(iso) {
-  const RealDate = Date;
-  return class FixedDate extends RealDate {
-    constructor(...args) { super(...(args.length ? args : [iso])); }
-    static now() { return new RealDate(iso).getTime(); }
-  };
-}
-function runScenario(name, scenarioFestivals, today) {
-  const rendered = {};
-  function element(selector) {
-    return {dataset: {filter: 'all'}, classList: {add() {}, remove() {}}, style: {setProperty() {}, transform: ''}, addEventListener() {}, querySelectorAll() { return []; }, querySelector() { return element(selector); }, set innerHTML(value) { rendered[selector] = String(value); }, get innerHTML() { return rendered[selector] || ''; }, textContent: ''};
-  }
-  const root = element('#top-phase2');
-  root.querySelector = (selector) => element(selector);
-  root.querySelectorAll = () => [];
-  const document = {documentElement: {lang: 'ja'}, getElementById(id) { return id === 'top-phase2' ? root : element('#' + id); }, querySelector(selector) { return element(selector); }};
-  const window = {matchMedia() { return {matches: true}; }, addEventListener() {}, requestAnimationFrame() {}, IntersectionObserver: function () { this.observe = () => {}; }};
-  window.window = window;
-  const IntersectionObserver = function () { this.observe = () => {}; this.unobserve = () => {}; };
-  const context = vm.createContext({console, document, window, IntersectionObserver, Set, Map, Date: fixedDate(today), Math, String, Object, Array, encodeURIComponent});
-  vm.runInContext(sourceWithFestivals(scenarioFestivals), context, {filename: 'LP/data-hub.js'});
-  vm.runInContext(magazineSource, context, {filename: 'LP/magazine.js'});
-  vm.runInContext(html, context, {filename: 'LP/top-phase2.js'});
-  const markup = rendered['.top2-artist-grid'] || '';
-  const cards = [...markup.matchAll(/<a class="top2-card top2-artist-card[\s\S]*?<h3>([^<]+)<\/h3><p>([^<]*)<\/p><\/a>/g)].map((match) => ({name: match[1], sub: match[2]}));
-  const expected = Math.min(6, artists.filter((artist) => artist.image).length);
-  if (cards.length !== expected) failures.push(`${name}: 描画カードが${cards.length}人（期待値${expected}人）`);
-  if (new Set(cards.map((card) => card.name)).size !== cards.length) failures.push(`${name}: カード名が重複`);
-  if (!cards.every((card) => card.name)) failures.push(`${name}: カード名が空`);
-  return {cards};
-}
-const sceneA = runScenario('場面A', festivals, '2026-11-10');
-console.log(`✅ 場面A: 実データで${sceneA.cards.length}人を描画（重複なし・名前あり）`);
-const sceneB = runScenario('場面B', [], '2026-11-10');
-const festivalNames = festivals.map((festival) => String(festival.name || '')).filter(Boolean);
-if (sceneB.cards.some((card) => festivalNames.some((name) => card.sub.includes(name)) || /\d{4}[.\-]\d{2}[.\-]\d{2}/.test(card.sub))) failures.push('場面B: 補充カードのサブテキストにフェス名または日付がある');
-console.log(`✅ 場面B: 出演予定0人でも${sceneB.cards.length}人を描画（フェス名・日付なし）`);
-const plannedArtists = artists.filter((artist) => artist.image).slice(0, 5);
-const plannedFestival = [{id: 'checker-festival', name: 'Checker Festival', date: '2027-01-01', lineup: plannedArtists.map((artist) => artist.id)}];
-const sceneC = runScenario('場面C', plannedFestival, '2026-11-10');
-const sceneCNames = new Set(sceneC.cards.map((card) => card.name));
-const missing = plannedArtists.filter((artist) => !sceneCNames.has(artist.name));
-if (missing.length) failures.push(`場面C: 出演予定アーティストが欠落（${missing.map((artist) => artist.name).join('、')}）`);
-console.log(`✅ 場面C: 出演予定${plannedArtists.length}人を全員含めて${sceneC.cards.length}人を描画（優先）`);
-if (!html.includes('slice(0, 12)')) failures.push('次の出演順12人のプールがない');
-if (!html.includes('function shuffle(list)')) failures.push('訪問ごとのシャッフルがない');
-if (!html.includes('top2-shuffle')) failures.push('Shuffle操作がない');
 if (failures.length) {
-  console.error('TOP ARTISTSに問題があります:');
-  failures.forEach((failure) => console.error(`  ✗ ${failure}`));
+  console.error('TOP の件数の行が残っています', failures.join(', '));
   process.exit(1);
 }
+console.log('✅ TOP 日英の HTML・JS・CSS に件数の行がありません');
+
+for (const lang of ['ja', 'en']) {
+  const cities = { innerHTML: '' };
+  const containers = { '.top2-story-grid': {}, '.top2-upcoming-count': {} };
+  const root = {
+    querySelector: (selector) => containers[selector] ?? null,
+    querySelectorAll: () => [],
+  };
+  const elements = {
+    'top-phase2': root,
+    'top2-tour-cities': cities,
+    'top2-chips': { querySelectorAll: () => [] },
+    'top2-festival-grid': {},
+  };
+  const window = {};
+  const context = vm.createContext({
+    window,
+    document: { documentElement: { lang }, getElementById: (id) => elements[id] ?? null },
+  });
+  vm.runInContext(readLp('data-hub.js'), context, { filename: 'data-hub.js' });
+  vm.runInContext(readLp('magazine.js'), context, { filename: 'magazine.js' });
+  vm.runInContext(topSource, context, { filename: 'top-phase2.js' });
+
+  const venues = vm.runInContext('VENUES', context);
+  const prefix = lang === 'en' ? '/en' : '';
+  const links = [...cities.innerHTML.matchAll(/<a href="([^"]+)"><span>[^<]+<\/span><span class="top2-tour-city-count">(\d+)<\/span><\/a>/g)];
+  for (const region of ['tokyo', 'kansai']) {
+    const count = venues.filter((venue) => window.tjVenueRegion(venue) === region).length;
+    assert.ok(count > 0, `${region} の会場が VENUES にありません`);
+    const href = `${prefix}/venues.html${region === 'tokyo' ? '?area=TOKYO' : ''}`;
+    assert.equal(links.find((link) => link[1] === href)?.[2], String(count), `${lang} の ${href} の会場数`);
+  }
+}
+console.log('✅ TOP 日英のツアー枠に東京と大阪・関西の会場数リンクが出ます');
+
+function renderFeature(articles) {
+  const section = { hidden: false };
+  const grid = {};
+  const containers = { '.top2-story-grid': {}, '.top2-upcoming-count': {} };
+  const elements = {
+    'top-phase2': { querySelector: (selector) => containers[selector], querySelectorAll: () => [] },
+    'top2-featured': section,
+    'top2-featured-grid': grid,
+    'top2-festival-grid': {},
+    'top2-chips': {},
+  };
+  const window = { tjMagTodayJst: () => '2026-12-27' };
+  vm.runInNewContext(topSource, {
+    ARTICLES: articles, window,
+    document: { documentElement: { lang: 'ja' }, getElementById: (id) => elements[id] },
+  });
+  return { hidden: section.hidden, ids: [...grid.innerHTML.matchAll(/href="\/articles\/([^"]+)\.html"/g)].map((match) => match[1]) };
+}
+
+const featuredNews = { id: 'lead', category: 'NEWS', featured: true, date: '2026-12-26' };
+const otherNews = { id: 'other-news', category: 'NEWS', featured: true, date: '2026-12-25' };
+const guide = { id: 'guide', category: 'GUIDE', date: '2026-12-24' };
+const interview = { id: 'interview', category: 'INTERVIEW', featured: 'TRUE', date: '2026-12-23' };
+assert.deepEqual(renderFeature([guide, interview, otherNews, featuredNews]), { hidden: false, ids: ['interview', 'guide'] });
+assert.deepEqual(renderFeature([featuredNews, otherNews]), { hidden: true, ids: [] });
+assert.deepEqual(renderFeature([featuredNews, guide]), { hidden: false, ids: ['guide'] });
+console.log('✅ Feature は NEWS と主役を除き、GUIDE で補い、0本なら非表示');
+
+function renderPeople(lang, random) {
+  const containers = { '.top2-story-grid': {}, '.top2-upcoming-count': {} };
+  const elements = {
+    'top-phase2': { querySelector: (selector) => containers[selector], querySelectorAll: () => [] },
+    'top2-festival-grid': {},
+    'top2-chips': {},
+    'top2-artists': {},
+    'top2-shuffle': { addEventListener() {} },
+    'top2-venues': {},
+  };
+  const context = vm.createContext({
+    window: { tjMagTodayJst: () => '2026-12-27' },
+    document: { documentElement: { lang }, getElementById: (id) => elements[id] },
+    Math: Object.assign(Object.create(Math), { random: () => random }),
+    FESTIVALS: [{
+      id: 'rainbow-disco-club', date: '2027-04-16/2027-04-18', lineup: ['DJ'],
+      name: 'Rainbow Disco Club', name_ja: 'レインボーディスコ・クラブ', name_en: 'Rainbow Disco Club EN',
+    }],
+    ARTISTS: [{ id: 'dj', name: 'DJ' }],
+    VENUES: [
+      { id: 'no-photo', image: '  ' },
+      ...Array.from({ length: 8 }, (_, index) => ({ id: 'venue-' + index, image: 'venue-' + index + '.webp' })),
+    ],
+  });
+  vm.runInContext(readLp('localize.js'), context, { filename: 'localize.js' });
+  vm.runInContext(topSource, context, { filename: 'top-phase2.js' });
+  return elements;
+}
+
+for (const lang of ['ja', 'en']) {
+  const selections = [0, 0.99].map((random) => {
+    const elements = renderPeople(lang, random);
+    const upcoming = elements['top2-festival-grid'].innerHTML.match(/<h3>([^<]+)<\/h3>/)?.[1];
+    const appearance = elements['top2-artists'].innerHTML.match(/<p>([^<]+) · 04\.16–04\.18<\/p>/)?.[1];
+    assert.equal(upcoming, lang === 'en' ? 'Rainbow Disco Club EN' : 'Rainbow Disco Club');
+    assert.equal(appearance, upcoming, lang + ' の出演フェス名');
+    const rows = elements['top2-venues'].innerHTML.match(/<a class="top2-venue"[^]*?<\/a>/g) ?? [];
+    assert.equal(rows.length, 6, lang + ' の会場数');
+    const ids = rows.map((row) => {
+      const id = row.match(/\/venues\/(venue-\d+)\.html"/)?.[1];
+      assert.ok(id && row.includes('src="/' + id + '.webp"'), lang + ' の会場写真');
+      return id;
+    });
+    assert.equal(new Set(ids).size, 6, lang + ' の会場の重複');
+    return ids.sort();
+  });
+  assert.notDeepEqual(...selections, lang + ' の乱数による会場の入れ替わり');
+}
+console.log('✅ TOP 日英の出演フェス名は Upcoming と一致し、写真つき会場6件が重複なく入れ替わります');

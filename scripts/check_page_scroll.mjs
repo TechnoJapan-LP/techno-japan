@@ -5,6 +5,7 @@
  */
 
 import http from 'node:http';
+import { SHOW_TOUR } from './build-detail-pages.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -21,7 +22,8 @@ const pages = [
   '/en/festivals/circus.html', '/en/artists/acid-pauli.html', '/en/venues/liquidroom.html',
   '/en/articles/japan-festival-2026-october.html', '/en/writers/masafumi-take.html',
   '/about.html', '/en/about.html', '/submit.html', '/en/submit.html',
-  '/writers.html', '/en/writers.html', '/favorites.html', '/en/favorites.html', '/404.html'
+  '/writers.html', '/en/writers.html', '/favorites.html', '/en/favorites.html', '/404.html',
+  ...(SHOW_TOUR ? ['/tour.html', '/en/tour.html'] : []),
 ];
 const viewports = [
   { name: 'PC', width: 1280, height: 900, dpr: 1, mobile: false },

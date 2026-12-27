@@ -309,7 +309,9 @@ const CASES = [
   ['/festivals.html?type=', 'festivals:type'],
   ['/artists.html?genre=', 'artists:genre'],
   ['/venues.html?area=', 'venues:area'],
-  ['/venues.html?subarea=', 'venues:subarea'],
+  ['/venues.html?region=', 'venues:legacy-region'],
+  ['/venues.html?subarea=', 'venues:legacy-subarea'],
+  ['/news.html?region=', 'news:legacy-region'],
   ['/en/news.html?tag=', 'en-news:tag'],
 ];
 // onerror が動けば親フレームに印を付ける。同一オリジンなので親を触れる。
@@ -616,17 +618,23 @@ def class_count(html, class_name):
     ))
 
 
-def check_top2(dom, spec):
+def check_top2(dom, spec, show_tour, tour_heads):
     """Check the phase-2 TOP's JS-rendered sections and ordinary detail links."""
     top = spec.get("top2")
     if not top:
         return []
     body = strip_style(dom)
     failures = []
+    for marker in top["absent_markers"]:
+        if class_count(body, marker) or re.search(rf'\bid="{re.escape(marker)}"', body):
+            failures.append(f"TOP から外した {marker} が描画されている")
     heads = class_count(body, top["head_marker"])
-    if heads < top["min_heads"]:
+    min_heads = top["min_heads"] + tour_heads
+    if not show_tour and re.search(r'<[a-z][^>]*\sid="top2-tour"(?=[\s/>])', body, re.I):
+        failures.append("ツアー非表示時に #top2-tour が描画されている")
+    if heads < min_heads:
         failures.append(
-            f'.{top["head_marker"]} が {heads} 個（min {top["min_heads"]}）'
+            f'.{top["head_marker"]} が {heads} 個（min {min_heads}）'
             " — TOP の JS 描画見出しが不足"
         )
     for item in top["containers"]:
@@ -638,6 +646,11 @@ def check_top2(dom, spec):
             failures.append(
                 f'#{item["id"]} の .{item["marker"]} が {count} 個'
                 f'（min {item["min"]}）'
+            )
+        elif "max" in item and count > item["max"]:
+            failures.append(
+                f'#{item["id"]} の .{item["marker"]} が {count} 個'
+                f'（max {item["max"]}）'
             )
     links = re.findall(
         r'<a\b[^>]*href="/(?:en/)?(?:articles|festivals|artists|venues)/[^"#?]+\.html"',
@@ -676,6 +689,7 @@ def main():
     if not pages:
         sys.exit("regression-thresholds.yml に hub_pages がありません")
 
+    show_tour = (LP / "tour.html").is_file()
     server = None
     if args.base:
         base = args.base.rstrip("/")
@@ -728,9 +742,11 @@ def main():
                 for m in [UNCAUGHT_RE.search(line)] if m
             ]
             n, size = measure(dom, spec)
-            top2_failures = check_top2(dom, spec)
+            tour_heads = spec.get("tour_heads", 0) if show_tour else 0
+            min_markers = spec["min_markers"] + tour_heads
+            top2_failures = check_top2(dom, spec, show_tour, tour_heads)
             ja, ja_missing = count_ja(dom, spec)
-            actual[name] = {"markers": n, "container_bytes": size}
+            actual[name] = {"markers": n, "tour_heads": tour_heads, "container_bytes": size}
             if ja is not None:
                 actual[name]["ja_chars"] = ja
 
@@ -738,10 +754,14 @@ def main():
             if uncaught:
                 status = "FAIL"
                 failures.append(f"{name}: Uncaught 例外 — {uncaught[0]}")
-            if n < spec["min_markers"]:
+            for marker in spec.get("absent_ids", []):
+                if re.search(rf'<[a-z][^<>]*\sid="{re.escape(marker)}"', dom):
+                    status = "FAIL"
+                    failures.append(f"{name}: 廃止した欄 #{marker} が描画されている")
+            if n < min_markers:
                 status = "FAIL"
                 failures.append(
-                    f"{name}: .{spec['marker']} が {n} 個（min {spec['min_markers']}）"
+                    f"{name}: .{spec['marker']} が {n} 個（min {min_markers}）"
                     " — JS が描画に失敗している可能性"
                 )
             if size < spec.get("min_container_bytes", 0):
@@ -768,7 +788,7 @@ def main():
                     f"{name}: 描画後に日本語が {ja} 字（max {limit}）"
                     " — 言語分岐の漏れか、英語列が未入力のデータが増えた"
                 )
-            rows.append((name, n, spec["min_markers"], size,
+            rows.append((name, n, min_markers, size,
                          spec.get("min_container_bytes", 0), len(uncaught), status,
                          ja, spec.get("max_ja_chars")))
 
@@ -938,8 +958,8 @@ def main():
     if args.update:
         raw = THRESHOLDS.read_text(encoding="utf-8")
         for name, a in actual.items():
-            raw = re.sub(rf"(^    {re.escape(name)}:\n(?:.*\n)*?      min_markers: )\d+",
-                         lambda mo: mo.group(1) + str(a["markers"]), raw, count=1, flags=re.M)
+            raw = re.sub(rf"(^  {re.escape(name)}:\n(?:    .*\n)*?    min_markers: )\d+",
+                         lambda mo: mo.group(1) + str(max(0, a["markers"] - a["tour_heads"])), raw, count=1, flags=re.M)
         THRESHOLDS.write_text(raw, encoding="utf-8")
         print(f"更新しました: {THRESHOLDS.relative_to(ROOT)}")
         return 0

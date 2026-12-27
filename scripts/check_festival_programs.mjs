@@ -114,11 +114,13 @@ function testModels() {
   assert.match(Programs.renderFactCell(mutekRender.model, helpers), /festival-program-fact/);
   const undated = render(fixtures['undated-program.json'], 'programs');
   assert.match(undated.html, /Night Walk/);
-  assert.match(undated.html, /日程未定/);
+  // 仕様変更: プログラム表の札は日英とも英語だけ（編集部の決定（2026-12-23））
+  assert.match(undated.html, /TBA/);
+  assert.doesNotMatch(undated.html, /日程未定|その他/);
   assert.match(render(fixtures['undated-program.json'], 'programs', 'en').html, /TBA/);
   const venueTba = render(fixtures['venue-tba.json'], 'programs');
   assert.match(venueTba.html, /Secret Show/);
-  assert.match(venueTba.html, /会場未定/);
+  assert.match(venueTba.html, /Venue TBA/);
   assert.match(render(fixtures['venue-tba.json'], 'programs', 'en').html, /Venue TBA/);
   for (const fixture of Object.values(fixtures)) {
     const layout = fixture.edition.PROGRAM_LAYOUT || 'programs';
@@ -209,7 +211,8 @@ function testArtistPrograms() {
     assert.match(html, /data-edition-id="mutek-2026,mutek-2025"/);
     assert.match(html, /class="mono">2026 · 2025</);
     assert.match(html, /class="artist-appearance-festival">MUTEK\.JP 2026 · A\/Visions 1 \/ A\/Visions 2</);
-    assert.match(html, /class="festival-faq-answer"><p>MUTEK\.JP 2026・2025<\/p>/);
+    // 英語ページに「・」を出さない（2026-12 読みやすさ改修）。英語は年をかっこの中に「, 」で並べる。
+    assert.match(html, lang === 'ja' ? /class="festival-faq-answer"><p>MUTEK\.JP 2026・2025<\/p>/ : /class="festival-faq-answer"><p>MUTEK\.JP \(2026, 2025\)<\/p>/);
     assert.ok(html.includes(lang === 'ja' ? 'Max Cooperはどんなフェスに出演している？' : 'What festivals has Max Cooper played?'));
   }
   console.log('check_festival_programs: artist appearances JA/EN PASS');
@@ -222,8 +225,8 @@ function testBlankTimetableStages() {
   const withStart = { ...oneDay, edition: { ...oneDay.edition, DATE_START: first } };
   const partialDay = { ...oneDay, lineups: [{ ...oneDay.lineups[0], DAY: first }, oneDay.lineups[1]] };
   for (const lang of ['ja', 'en']) {
-    const others = lang === 'en' ? 'Others' : 'その他';
-    const undated = lang === 'en' ? 'TBA' : '日程未定';
+    const others = 'Others';
+    const undated = 'TBA';
     for (const [fixture, blankIndexes, expectedGroups] of [
       [oneDay, [1], [['', 'Main', ['A']], ['', others, ['B']]]],
       [oneDay, [0, 1], [['', others, ['A', 'B']]]],

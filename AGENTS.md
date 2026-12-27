@@ -299,6 +299,10 @@ EN ハブ5枚（festivals / artists / venues / news / index）は
 規則は同一（`en` なら `en || primary || ja`、`ja` なら `ja || primary || en`）。
 ハブはブラウザ、詳細はビルド時なので実行環境が違い、1本には寄せていない。
 
+**分け方の表（記事の種類・地域・時期の名前と地域の対応）も2か所にある**（2026-12 ユニット4）。
+`LP/magazine.js` と `scripts/build-detail-pages.mjs` の `/* TJ_TAXONOMY:START */`〜`END` は同じ文字列にする。
+片方だけ直すと `scripts/check_taxonomy_mirror.mjs` が落ちる。
+
 ### ⚠️ localize.js に `defer` を付けないこと
 
 ハブのインライン描画スクリプトは**パース中に同期実行**され、その時点で

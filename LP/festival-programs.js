@@ -107,13 +107,13 @@
   function buildTimetableGroups(lineups, edition, lang) {
     const rows = lineups.slice().sort(lineupSort);
     // 全行が日付なしなら従来どおり1日扱い。日付のある行と混ざっても未定分を落とさない。
-    const undated = lang === 'en' ? 'TBA' : '日程未定';
+    const undated = 'TBA';
     const fallbackDay = value(edition, 'DATE_START') || (rows.some((row) => value(row, 'DAY')) ? undated : '');
     const dayOf = (row) => value(row, 'DAY') || fallbackDay;
     const rawDays = unique(rows.map(dayOf));
     const days = rawDays.filter(isIsoDate).sort((a, b) => a.localeCompare(b)).concat(rawDays.filter((day) => !isIsoDate(day)));
     const stages = unique(rows.map((row) => value(row, 'STAGE')));
-    const others = lang === 'en' ? 'Others' : 'その他';
+    const others = 'Others';
     const stageKeys = [...stages, ''];
     const groups = [];
     for (const day of (days.length ? days : [''])) {
@@ -165,8 +165,8 @@
       if (others.length) {
         groups.push({
           key: 'others',
-          filterKey: lang === 'en' ? 'Others' : 'その他',
-          label: lang === 'en' ? 'Others' : 'その他',
+          filterKey: 'Others',
+          label: 'Others',
           rows: others,
         });
       }
@@ -196,8 +196,45 @@
   function programSpace(program, lang) {
     const room = value(program, 'ROOM') || value(program, 'PLACE');
     if (room) return room;
-    if (!dateValue(program)) return lang === 'en' ? 'TBA' : '日程未定';
-    return lang === 'en' ? 'Venue TBA' : '会場未定';
+    if (!dateValue(program)) return 'TBA';
+    return 'Venue TBA';
+  }
+
+  // 開催日は日本の暦日として扱い、タイムゾーン変換をしない。
+  function heroDateParts(input) {
+    const match = String(input || '').trim().match(/^(\d{4})(?:-(\d{2})(?:-(\d{2}))?)?$/);
+    if (!match || Number(match[1]) === 0) return {};
+    const [, year, month, day] = match;
+    if (!(Number(month) >= 1 && Number(month) <= 12)) return { year };
+    const name = new Intl.DateTimeFormat('en-US', { month: 'long', timeZone: 'UTC' })
+      .format(new Date(Date.UTC(2000, Number(month) - 1, 1)));
+    const iso = `${year}-${month}-${day}`;
+    const date = new Date(`${iso}T00:00:00Z`);
+    if (!day || !Number.isFinite(date.getTime()) || date.toISOString().slice(0, 10) !== iso) {
+      return { year, month: name, iso: `${year}-${month}` };
+    }
+    return { year, month: name, day: Number(day), iso };
+  }
+
+  function renderHeroWhen({ start, end, edition, ended }, escapeHtml) {
+    const label = 'class="festival-hero-when"';
+    if (ended) return `<span ${label}>Archive${edition ? ` · ${escapeHtml(edition)}` : ''}</span>`;
+
+    const first = heroDateParts(start);
+    const last = heroDateParts(end);
+    const year = first.year || String(edition || '').match(/^(\d{4})(?: #\d+)?$/)?.[1];
+    if (!year) return '';
+    if (!first.month) return `<span ${label}>${year}</span>`;
+
+    const firstDay = `${first.month} ${first.day}`;
+    const lastDay = `${last.month} ${last.day}`;
+    let text = first.day ? `${firstDay}, ${year}` : `${first.month} ${year}`;
+    if (first.day && last.day && last.iso > first.iso) {
+      if (first.year !== last.year) text += `–${lastDay}, ${last.year}`;
+      else if (first.month !== last.month) text = `${firstDay}–${lastDay}, ${year}`;
+      else text = `${firstDay}–${last.day}, ${year}`;
+    }
+    return `<time ${label} datetime="${first.iso}">${text}</time>`;
   }
 
   function formatDate(date) {
@@ -469,7 +506,7 @@
       }));
     if (!points.length) return '';
     const json = JSON.stringify(points);
-    const label = model.lang === 'en' ? 'Route map' : '巡る場所の地図';
+    const label = 'Route map';
     return `<div class="festival-route-map tj-map" data-route='${helpers.esc(json)}' aria-label="${helpers.esc(label)}">
       <svg class="tj-map-filter-defs" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
         <filter id="tj-map-osm-dark" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="-0.494 -0.117 0.447 0 0.209  -0.640 -0.152 0.580 0 0.255  -0.753 -0.179 0.682 0 0.290  0 0 0 1 0"/></filter>
@@ -593,6 +630,7 @@
     renderProgramsPanel,
     renderLineupGroups,
     renderFactCell,
+    renderHeroWhen,
     formatDate,
     formatDateHeading,
     formatDateRange,

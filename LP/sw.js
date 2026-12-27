@@ -16,7 +16,8 @@
  *   順序を守れているかは scripts/check_sw_routing.mjs が検査する。
  */
 
-const VERSION = 'v1.16.0';
+// 以前の運営欄やツアーページをオフラインキャッシュから取り除く。
+const VERSION = 'v1.19.0';
 const STATIC_CACHE = `tj-static-${VERSION}`;
 const DYNAMIC_CACHE = `tj-dynamic-${VERSION}`;
 
