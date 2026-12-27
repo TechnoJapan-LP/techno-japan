@@ -1,17 +1,17 @@
 # AI経由の流入
 
-取得日時: 2026-12-26T22:12:04.357Z
+取得日時: 2026-12-27T22:38:34.009Z
 
 | 期間 | AIセッション | 全体セッション | AI割合 |
 |---|---:|---:|---:|
-| 直近28日（2026-11-30〜2026-12-27） | 141 | 2100 | 6.71% |
-| 前の28日（2026-11-02〜2026-11-29） | 0 | 0 | 0.00% |
+| 直近28日（2026-12-01〜2026-12-28） | 143 | 2065 | 6.92% |
+| 前の28日（2026-11-03〜2026-11-30） | 0 | 0 | 0.00% |
 
 ## 直近28日：参照元別
 
 | 参照元 | セッション | ユーザー |
 |---|---:|---:|
-| chatgpt.com | 135 | 128 |
+| chatgpt.com | 137 | 130 |
 | gemini.google.com | 6 | 6 |
 
 ### 直近28日：ランディングページ上位20
@@ -21,10 +21,10 @@
 | / | 12 | 12 |
 | /en/festivals/labyrinth.html | 9 | 7 |
 | /en/index.html | 7 | 6 |
+| /en/articles/japan-festival-2026-november.html | 6 | 6 |
 | /festivals/ala.html | 6 | 6 |
 | (not set) | 5 | 5 |
 | /festivals/raptvana.html | 5 | 5 |
-| /en/articles/japan-festival-2026-november.html | 4 | 4 |
 | /en/articles/the-vault-denki-bodhisattva-2026-info.html | 4 | 2 |
 | /en/venues/dj-bar-steam.html | 4 | 3 |
 | /articles/feature-yuta.html | 3 | 3 |
@@ -32,12 +32,12 @@
 | /en/articles/asia-festival-2026-second.html | 3 | 3 |
 | /en/articles/topia-2026-info.html | 3 | 3 |
 | /en/artists/eve.html | 3 | 3 |
-| /en/venues.html?area=OSAKA | 3 | 3 |
 | /en/writers.html | 3 | 2 |
 | /festivals/transcendence.html | 3 | 3 |
 | /articles/dei-fest-2026-info.html | 2 | 2 |
 | /articles/japan-festival-2026-november.html | 2 | 2 |
 | /articles/rural-2027-lineup.html | 2 | 2 |
+| /en/articles/fly-to-the-moon-2026-info.html | 2 | 2 |
 
 ## 前の28日：参照元別
 
@@ -61,6 +61,7 @@
 | /articles/querico-yoyaku-2026-info.html | 0 | 0 |
 | /articles/resonance-2026-info.html | 0 | 0 |
 | /articles/rural-2027-lineup.html | 0 | 0 |
+| /articles/satelles-records-2026-interview.html | 0 | 0 |
 | /articles/sawagi-festival-2026-info.html | 0 | 0 |
 | /articles/synthasia-chamber-matricaria-2026-info.html | 0 | 0 |
 | /articles/the-vault-denki-bodhisattva-2026-info.html | 0 | 0 |
@@ -69,4 +70,3 @@
 | /en/articles/asia-festival-2026-second.html | 0 | 0 |
 | /en/articles/asia-music-event-2026-news.html | 0 | 0 |
 | /en/articles/bondisco-2026-info.html | 0 | 0 |
-| /en/articles/dei-fest-2026-info.html | 0 | 0 |

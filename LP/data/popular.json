@@ -1,71 +1,71 @@
 {
-  "generatedAt": "2026-12-26T22:12:01.856Z",
+  "generatedAt": "2026-12-27T22:38:31.702Z",
   "days": 30,
   "source": "ga4",
   "items": [
     {
       "id": "japan-festival-2026-october",
-      "views": 116
+      "views": 111
     },
     {
       "id": "fly-to-the-moon-2026-info",
-      "views": 70
+      "views": 72
     },
     {
       "id": "rdc-2027-lineup",
-      "views": 67
+      "views": 69
     },
     {
       "id": "rural-2027-lineup",
       "views": 61
     },
     {
-      "id": "dei-fest-2026-info",
-      "views": 60
-    },
-    {
       "id": "nippachi-2026-info",
       "views": 54
     },
     {
+      "id": "dei-fest-2026-info",
+      "views": 49
+    },
+    {
       "id": "the-vault-denki-bodhisattva-2026-info",
-      "views": 40
-    },
-    {
-      "id": "japan-festival-2026-november",
-      "views": 33
-    },
-    {
-      "id": "labyrinth-2026-info",
-      "views": 32
+      "views": 41
     },
     {
       "id": "denki-bodhisattva-2026-info",
+      "views": 36
+    },
+    {
+      "id": "japan-festival-2026-november",
+      "views": 35
+    },
+    {
+      "id": "labyrinth-2026-info",
       "views": 30
     },
     {
       "id": "otsukimi-2026-info",
-      "views": 27
+      "views": 28
     },
     {
       "id": "asia-festival-2026-second",
-      "views": 25
+      "views": 22
     },
     {
       "id": "snow-mashine-2027-info",
       "views": 22
     },
     {
-      "id": "topia-2026-info",
+      "id": "kyotophonie-2027-info",
       "views": 19
     },
     {
-      "id": "kyotophonie-2027-info",
+      "id": "topia-2026-info",
       "views": 18
     },
     {
       "id": "mutek-jp-2026-info",
-      "views": 18
+      "views": 17
     },
     {
       "id": "querico-yoyaku-2026-info",
@@ -88,24 +88,28 @@
       "views": 14
     },
     {
+      "id": "weekend-select-2026-12-25",
+      "views": 14
+    },
+    {
       "id": "forest-sound-camp-info",
-      "views": 13
+      "views": 12
+    },
+    {
+      "id": "satelles-records-2026-interview",
+      "views": 10
     },
     {
       "id": "treak-2026-info",
       "views": 10
     },
     {
-      "id": "asia-music-event-2026-news",
-      "views": 9
-    },
-    {
-      "id": "satelles-records-2026-interview",
-      "views": 9
-    },
-    {
       "id": "sawagi-festival-2026-info",
       "views": 9
+    },
+    {
+      "id": "asia-music-event-2026-news",
+      "views": 8
     },
     {
       "id": "intergalactic-2026-info",
@@ -116,8 +120,8 @@
       "views": 8
     },
     {
-      "id": "weekend-select-2026-12-25",
-      "views": 8
+      "id": "ondoland1012-2026-info",
+      "views": 7
     },
     {
       "id": "bondisco-2026-info",
@@ -142,10 +146,6 @@
     {
       "id": "post-20251120",
       "views": 3
-    },
-    {
-      "id": "ondoland1012-2026-info",
-      "views": 2
     },
     {
       "id": "shifumiz-2026-info",
