@@ -13,6 +13,19 @@ import { articleBodySlot, attribute, htmlElements, linksTo, planFestivalStories,
 import { normalizeLineupMarkersInData } from './lineup-label-resolution.mjs';
 import { withPublishedTime } from './lib/article-published.mjs';
 
+// CI は Node 20。Map.groupBy は使えない
+function groupBy(items, key) {
+  const groups = new Map();
+  let index = 0;
+  for (const item of items) {
+    const groupKey = key(item, index++);
+    const group = groups.get(groupKey);
+    if (group) group.push(item);
+    else groups.set(groupKey, [item]);
+  }
+  return groups;
+}
+
 const root = fileURLToPath(new URL('../LP/', import.meta.url));
 const read = (file) => fs.readFileSync(path.join(root, file), 'utf8');
 const data = vm.runInNewContext(
@@ -23,8 +36,8 @@ const now = buildNow();
 const today = tokyoStoryDate(now);
 const articles = Array.from(ARTICLES).filter((item) => item?.id && isArticleLive(item, now)).map(withPublishedTime);
 const byId = new Map(articles.map((article) => [article.id, article]));
-const editions = Map.groupBy(JSON.parse(read('data/editions.json')).items, (edition) => edition.FESTIVAL_ID);
-const lineups = Map.groupBy(LINEUPS, (row) => row.EDITION_ID);
+const editions = groupBy(JSON.parse(read('data/editions.json')).items, (edition) => edition.FESTIVAL_ID);
+const lineups = groupBy(LINEUPS, (row) => row.EDITION_ID);
 const festivals = Array.from(FESTIVALS).filter((item) => item?.id);
 const live = new Set(articles.map(({ id }) => id));
 const evidence = new Map(articles.map((article) => [

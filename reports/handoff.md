@@ -22174,3 +22174,12 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 - **変更したパターン**: `.festival-hero-meta` の2つ目、`.festival-hero-when`（新規）、`.festival-hero-overlay` のグラデーション（detail.css v130、festival-programs.js v5）。
 - **未確認の類似パターン**: 開催履歴の行・会場ページの予定の「UPCOMING」は別の表なので変えていない。認証済み CMS・CMS の Publish・実機は**未確認**。
 - **次の担当への注意・判断待ち**: main への push（＝公開）はユーザーの最終確認の後。公開後に Publish pipeline を流し、CMS で Publish Now を1回押してもらい、`cms: publish data.js` のコミットを確認する。CMS を開いている人には Cmd+Shift+R を伝える。
+
+## 2026-12-28 PR #51 引き継ぎ: main へ push、配信前の検査が Node 20 で止まったため修正
+
+- **実施**: ユーザーの承認を得て main へ push（3ef18c5eb）。push 前の省略なし preflight は全149件成功したが、GitHub Actions の `check_story_links.mjs` が `Map.groupBy is not a function` で落ち、配信は行われなかった（本番は古い版のまま）。CI は Node 20、手元は Node 26 で、`Map.groupBy` は Node 21 以降にしか無い。同じファイルに `groupBy()` を置いて差し替えた。
+- **コミット**: この記録を含むコミット。
+- **検証**: Node 20.20.2 で `regression-check.yml` の検査を手元で全部実行し、すべて成功（モバイル地図の検査だけは Node 20 に WebSocket が無いため元から省略される。Node 26 の preflight で実行）。Node 26 でも結果は同じ。push 時に省略なしの preflight がもう一度走る。
+- **変更したパターン**: `scripts/check_story_links.mjs` の `Map.groupBy` 2か所。
+- **未確認の類似パターン**: Node 21 以降だけの書き方を scripts と LP から検索。残りは `check_festivals_api.mjs` の `node:sqlite` だけで、CI では走らない（配信物は確認済み・0件）。
+- **次の担当への注意・判断待ち**: **preflight は手元の Node で走るので、CI の Node 20 で動かない書き方を見つけられない。** CI で走る台本を変えたら、Node 20 でも実行する。本番の画面・Publish pipeline・認証済み CMS・CMS の Publish・実機は、この記録の時点では**未確認**。
