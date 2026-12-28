@@ -216,7 +216,15 @@ print(json.dumps([image.size, sorted(set(image.info) & {"exif", "icc_profile", "
     if (row.festival_id === 'square') assert.ok(corner.every(channel => Math.abs(channel - 20) <= 5));
     else assert.ok(corner[0] > 230 && corner[1] < 20 && corner[2] < 20);
   }
-  assert.equal((await run()).sql, '');
+  apiItems = items.map(item => item.festival_id === 'wide' ? {
+    ...item,
+    next_edition: { date_start: '2030-12-28', date_end: '2031-01-01', source_url: null, event_status: 'scheduled', date_precision: 'day' },
+  } : item);
+  const duringFestival = await run({ now: () => new Date('2030-12-30T00:00:00Z') });
+  assert.ok([...seen.keys()].some(key => key.startsWith('site.test/api/festivals?')
+    && new URL(`https://${key}`).searchParams.get('status') === 'upcoming'));
+  assert.equal(duringFestival.summary.removed, 0);
+  assert.equal(duringFestival.sql, '');
   apiItems = items.slice(0, 2);
   imageStatus = 500;
   const only = await run({ only: new Set(['square']) });
