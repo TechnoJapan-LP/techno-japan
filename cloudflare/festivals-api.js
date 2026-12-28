@@ -395,7 +395,7 @@ function listFestivals(copy, filters, today) {
       if (month && monthOf(start) !== mm && monthOf(edition.date_end) !== mm) continue;
       if (from && (end === null || end < from)) continue;
       if (to && (start === null || start > to)) continue;
-      const upcoming = edition.event_status === 'scheduled' && start !== null && start >= today
+      const upcoming = edition.event_status === 'scheduled' && start !== null
         && end >= today && trimSpaces(edition.date_precision)
         && (trimSpaces(edition.city) || trimSpaces(brand.city))
         && (trimSpaces(edition.source_url) || trimSpaces(brand.official_url));
@@ -608,7 +608,7 @@ export async function festivalsApi(request, env, ctx) {
   if (!env?.DB) return unavailable();
 
   const today = todayInJapan.format(new Date());
-  url.search = new URLSearchParams({ as_of: today, ...(filters && { filters: JSON.stringify(filters), list_version: '3' }) });
+  url.search = new URLSearchParams({ as_of: today, ...(filters && { filters: JSON.stringify(filters), list_version: '4' }) });
   const key = new Request(url);
   let cache;
   try {

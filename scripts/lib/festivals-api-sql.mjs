@@ -13,7 +13,7 @@ export async function listFestivals(db, filters, today) {
   };
   const asOf = bind(today);
   const { country, month, from, to, status, genre, setting, tier, terms, page, limit } = filters;
-  const upcoming = `e.event_status = 'scheduled' AND e.date_start >= ${asOf}
+  const upcoming = `e.event_status = 'scheduled' AND e.date_start IS NOT NULL
     AND COALESCE(e.date_end, e.date_start) >= ${asOf}
     AND NULLIF(TRIM(e.date_precision), '') IS NOT NULL
     AND COALESCE(NULLIF(TRIM(e.city), ''), NULLIF(TRIM(f.city), '')) IS NOT NULL

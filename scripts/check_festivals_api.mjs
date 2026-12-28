@@ -248,7 +248,9 @@ const beforeHit = DB.queries;
 await ok('?q=Orbit%20東京%20Orbit&country=DE,JP&genre=hard%20techno,deep%20techno&genre=HOUSE&limit=024&page=01&tier=editorial,directory&status=all&unknown=1');
 assert.equal(DB.queries, beforeHit);
 assert.equal(cached.size, 1);
-assert.equal(new URL([...cached.keys()][0]).searchParams.get('as_of'), '2030-01-02');
+const listCacheParams = new URL([...cached.keys()][0]).searchParams;
+assert.equal(listCacheParams.get('as_of'), '2030-01-02');
+assert.equal(listCacheParams.get('list_version'), '4');
 assert.equal(await ok('?country=jp,de&genre=techno,house&q=Orbit%20東京', 'HEAD'), '');
 assert.equal(DB.queries, beforeHit);
 await error('/missing', 404, 'not_found', 'HEAD');
@@ -796,4 +798,55 @@ await error(path, 404, 'not_found', 'GET', imageEnv);
 console.log('✅ フェス画像 API（表なし・時間切れ・公開条件・バージョン・HEAD・BLOB）');
 now = beforeImages;
 delete globalThis.caches;
+// 既存の件数・キャッシュ検査が終わってから会期の境界を検証する。
+async function boundaryIds(query, expected) {
+  const { items } = await listed(query, DB);
+  assert.deepEqual(items.map(item => item.festival_id), expected, `${new Date().toISOString()} ${query}`);
+  return items;
+}
+
+festival('ongoing-range', 'Ongoing Range');
+edition('ongoing-range', 'winter', '2030-12-28', { end: '2031-01-01' });
+for (const status of ['cancelled', 'postponed', 'unknown']) {
+  festival(`ongoing-${status}`, `Ongoing ${status}`);
+  edition(`ongoing-${status}`, 'winter', '2030-12-28', { end: '2031-01-01', status });
+}
+
+DB = binding(sqlite);
+for (const date of ['2030-12-27', '2030-12-28', '2030-12-29', '2031-01-01', '2031-01-02']) {
+  now = RealDate.parse(`${date}T00:00:00Z`);
+  const ended = date === '2031-01-02';
+  const [upcoming] = await boundaryIds('?q=Ongoing&status=upcoming', ended ? [] : ['ongoing-range']);
+  const [past] = await boundaryIds('?q=Ongoing%20Range&status=past', ended ? ['ongoing-range'] : []);
+  if (ended) assert.equal(past.last_edition.edition_id, 'ongoing-range-winter', date);
+  else {
+    assert.equal(upcoming.next_edition.edition_id, 'ongoing-range-winter', date);
+    assert.equal(upcoming.last_edition, null, date);
+  }
+}
+
+festival('ongoing-single', 'Ongoing Single');
+edition('ongoing-single', 'day', '2030-12-30');
+DB = binding(sqlite);
+
+now = RealDate.parse('2030-12-30T00:00:00Z');
+const [single] = await boundaryIds('?q=Ongoing%20Single&status=upcoming', ['ongoing-single']);
+assert.equal(single.next_edition.edition_id, 'ongoing-single-day');
+now += 86_400_000;
+await boundaryIds('?q=Ongoing%20Single&status=upcoming', []);
+
+edition('ongoing-range', 'next', '2031-01-03');
+festival('ongoing-later', 'Ongoing Later');
+edition('ongoing-later', 'winter', '2030-12-31', { end: '2031-01-02' });
+DB = binding(sqlite);
+const [ongoing] = await boundaryIds('?q=Ongoing%20Range&status=upcoming', ['ongoing-range']);
+assert.equal(ongoing.next_edition.edition_id, 'ongoing-range-winter');
+for (const month of [12, 1]) {
+  const query = `q=Ongoing&status=upcoming&month=${month}`;
+  const result = await listed(`?${query}`, DB);
+  assert.deepEqual(result.items.map(item => item.festival_id), ['ongoing-range', 'ongoing-later'], query);
+  assert.equal(result.items[0].next_edition.edition_id, 'ongoing-range-winter', query);
+  assert.deepEqual(result, await sqlList(DB, parameters(new URLSearchParams(query)), '2030-12-31'), query);
+}
 sqlite.close();
+console.log('✅ 開催中の回（会期の境界・開催ステータス・月別・次回の順序）');

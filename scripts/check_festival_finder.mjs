@@ -146,6 +146,7 @@ async function intercept(url, resourceType) {
     return { type: 'application/json', body: JSON.stringify({
       items: matches.slice((Number(page) - 1) * limit, Number(page) * limit),
       ...(dateExamples ? {} : { countries }),
+      ...(design ? { as_of: '2026-12-30' } : {}),
       total: matches.length, page: Number(page), limit, pages: Math.ceil(matches.length / limit),
     }) };
   }
@@ -558,6 +559,11 @@ try {
     const december = ja ? '2026年12月' : 'DECEMBER 2026';
     const headings = () => evaluate(`[...document.querySelectorAll('.finder-month-heading')].map(h => h.textContent)`);
     assert.deepEqual(await headings(), [december, ja ? '次回の日程なし' : 'No upcoming dates']);
+    assert.deepEqual(await evaluate(`(() => {
+      const heading = document.querySelector('.finder-month-heading');
+      const date = heading.nextElementSibling.querySelector('.finder-card .finder-when');
+      return [...date.querySelectorAll('p')].map(p => p.textContent);
+    })()`), ja ? ['12/28–1/1', '月–金 · 2026–2027'] : ['28 DEC–1 JAN', 'Mon–Fri · 2026–2027']);
     assert.deepEqual(await evaluate(`[...document.querySelectorAll('#finder-results ul')].map(ul => ul.children.length)`), [9, 1]);
     assert.deepEqual(await evaluate(`[...document.querySelectorAll('.finder-card:last-child .finder-when p')].slice(-2).map(p => p.textContent)`),
       ['2020', ja ? '前回の開催:' : 'Last held:']);
