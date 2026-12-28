@@ -22291,3 +22291,28 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 - 残した画像のうち `a-summer-story`、`oranjeroes-festival`、`sun-snow-weekend`、`dragon-dreaming`、`snowbombing` は端の切れなどがあるが、出してよいと判断した。
 - 公式側が翌年の画像に差し替えたら `"none"` を外せる。
 - `omana-festival` の公式画像は「10月6日まで」だが、公式サイトの本文は「2027年9月30日〜10月7日」（https://omana-festival.de/pages/faq）。掲載の日程は正しい。
+
+## 2026-12-28 世界フェス検索: 最終確認日・出典・修正リンクの行を削除（Claude／マージ待ち）
+
+### 実施
+- ユーザーの指示で、一覧の各フェスの下にあった1行（Last checked / Source / Report a correction、日本語は 最終確認日 / 出典 / 情報の修正を送る）を日英ともなくした。使わなくなった文言・関数・CSS も削除。`festival-finder.css` / `.js` は `?v=5`。
+- 行がなくなった分の余白を調整（PC の行の下 16px、スマホ 12px）。日付・名前・国・画像・ボタンの位置と大きさは変えていない。
+
+### コミット
+- ブランチ `claude/project-thread-855swt`（PR #55 のマージ後の main から）。main には入れていない。
+
+### 検証
+- `check_festival_finder.mjs`（日英 × 1440 / 390px、320 / 821 / 960 / 1119px）成功。この行を確かめる検査は「この行が出ない」検査に置き換えた。
+- `http://localhost:8811/festival-finder.html`（手元の画面と本番 API の読み取り）を実ブラウザで表示: 1440 / 390px の日英、1000px・320px の英語。該当の文言なし、例外 0、横はみ出し 0。
+
+### 変更したパターン
+- 画面だけの変更。API の `last_verified`・`source_url`、データベース、毎日の自動チェックは変えていない。
+
+### 未確認の類似パターン
+- 配信後の本番の画面、iPhone 実機: 未確認。
+- 過去の開催に付く「過去の日程（開催は未確認）」は別の表示なので残した。
+
+### 次の担当への注意・判断待ち
+- マージはユーザーの判断待ち。
+- 一覧から修正を送る入口はなくなった。連絡先は About ページのフォームに残っている。
+- `check_festival_finder.mjs` が一度、検査用の Chrome が終わったのに待ち続けて止まった（同じコードの再実行は約35秒で成功）。原因は未特定。

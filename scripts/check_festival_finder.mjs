@@ -296,6 +296,11 @@ try {
     const hasResultText = text => condition(
       `document.querySelector("#finder-results")?.textContent.includes(${JSON.stringify(text)})`, text,
     );
+    const checkNoMetadata = async () => {
+      assert.equal(await evaluate(`document.querySelector('.finder-meta, .finder-correction') === null`), true);
+      assert.doesNotMatch(await evaluate(`document.querySelector('#finder-results').textContent`),
+        /Last checked|Source:|Report a correction|Not checked yet|最終確認日|出典：|情報の修正を送る/);
+    };
     const languageLink = target => `.finder-languages a[hreflang="${target}"]`;
     const checkLanguage = async japanese => {
       const language = japanese ? 'ja' : 'en';
@@ -319,7 +324,7 @@ try {
     assert.equal(requests.at(-1).status, 'upcoming');
     await checkLanguage(ja);
     await hasResultText(ja ? `${year}年8月` : `AUGUST ${year}`);
-    await hasResultText(ja ? '最終確認日：2026年8月19日' : 'Last checked: 19 Aug 2026');
+    await checkNoMetadata();
     assert.deepEqual(await evaluate(`[...document.querySelectorAll('.finder-when p')].map(p => p.textContent)`),
       [ja ? '8月' : 'AUG', String(year)]);
     assert.equal(await evaluate('document.querySelector("#finder-results").textContent.includes("ルーラル")'), ja);
@@ -367,42 +372,7 @@ try {
     await change('status', 'all');
     await query('status', 'all');
     await resultCount(3, ja);
-    const correctionLabel = ja ? '情報の修正を送る' : 'Report a correction';
-    const corrections = await evaluate(`[...document.querySelectorAll('.finder-card')].map(card => {
-      const links = card.querySelectorAll('.finder-correction');
-      const link = links[0];
-      return {
-        count: links.length, last: card.lastElementChild.lastElementChild === link, label: link.textContent,
-        aria: link.getAttribute('aria-label'), href: link.getAttribute('href'),
-        target: link.hasAttribute('target'), page: location.href,
-      };
-    })`);
-    for (const [index, correction] of corrections.entries()) {
-      const { name, festival_id } = fixtures[index];
-      assert.equal(correction.count, 1);
-      assert.equal(correction.last, true);
-      assert.equal(correction.label, correctionLabel);
-      assert.equal(correction.aria, ja ? `${name}の${correctionLabel}` : `${correctionLabel} – ${name}`);
-      assert.equal(correction.target, false);
-      const [recipient, query] = correction.href.split('?');
-      assert.equal(recipient, 'mailto:press@techno-japan.media');
-      assert.deepEqual(query.split('&').map(part => {
-        const [key, value] = part.split('=');
-        return [key, decodeURIComponent(value)];
-      }), [
-        ['subject', (ja ? '情報の修正: ' : 'Correction: ') + name.replace(/[\n\u0001]/g, ' ')],
-        ['body', (ja ? '何が違うか：\r\n\r\n正しい情報の URL：\r\n\r\n' : 'What is incorrect?\r\n\r\nURL for the correct information:\r\n\r\n')
-          + `Festival ID: ${festival_id}\r\n${ja ? '検索ページ：' : 'Search page: '}${correction.page}`],
-      ]);
-      assert.match(query, /%20/);
-      assert.doesNotMatch(query, /\+/);
-    }
-    await evaluate(`document.querySelector('.finder-correction').addEventListener('click', event => {
-      event.preventDefault();
-      window.correctionActivated = event.currentTarget.href;
-    }, { once: true })`);
-    await keyboardClick('.finder-correction');
-    assert.equal(await evaluate('window.correctionActivated'), corrections[0].href);
+    await checkNoMetadata();
     assert.deepEqual(await countryLabels(), [allCount(3), jp(2), de(1)]);
     const safe = await evaluate(`(() => {
       const cards = [...document.querySelectorAll('.finder-card')];
@@ -415,8 +385,9 @@ try {
         detailTarget: editorial.target,
         external: directory.href, target: directory.target, rel: directory.rel,
         unknown: cards[1].textContent.includes(${JSON.stringify(ja ? '過去の日程（開催は未確認）: ' : 'Last listed dates (not confirmed): ')}),
-        source: [...cards[0].querySelectorAll('a:not(.finder-correction)')].slice(1).map(a => [a.textContent, a.href, a.target, a.rel]),
-        unsafeSource: cards[1].querySelectorAll('a:not(.finder-correction)').length !== 1,
+        directoryLinkCount: cards[1].querySelectorAll('a').length,
+        unsafeLinks: [...document.querySelectorAll('#finder-results a[href]')]
+          .some(link => !['http:', 'https:'].includes(link.protocol)),
         overflow: Math.max(document.documentElement.scrollWidth, document.body.scrollWidth) > innerWidth
           || [...document.querySelectorAll('.finder, .finder *')].some(node => {
             if (node.closest('.finder-strip') && !node.matches('.finder-strip')) return false;
@@ -433,16 +404,15 @@ try {
       text: namePayload, injected: false, detail: detailPath, detailTarget: '',
       external: 'https://www.instagram.com/example/', target: '_blank', rel: 'noopener',
       unknown: true,
-      source: [[ja ? '出典：example.test' : 'Source: example.test', 'https://www.example.test/rural', '_blank', 'noopener']],
-      unsafeSource: false, overflow: false, targets: true, labels: true,
+      directoryLinkCount: 1, unsafeLinks: false, overflow: false, targets: true, labels: true,
     });
 
     await keyboardClick('#finder-next');
     await query('page', '2');
     await hasResultText(ja ? '前回の開催: ' : 'Last held: ');
-    assert.deepEqual(await evaluate(`[...document.querySelectorAll('#finder-results a:not(.finder-correction)')].map(a => [a.textContent, a.href])`), [
+    await checkNoMetadata();
+    assert.deepEqual(await evaluate(`[...document.querySelectorAll('#finder-results a')].map(a => [a.textContent, a.href])`), [
       [ja ? '公式サイト' : 'Official site', 'https://example.test/festival'],
-      [ja ? '出典：example.test' : 'Source: example.test', 'https://example.test/festival'],
     ]);
     await cdp('Page.reload');
     await condition('document.querySelector("#finder-results").textContent.includes("Held festival")', 'ページ番号の再読み込み');
@@ -519,14 +489,13 @@ try {
     await condition(`location.pathname === "${detailPath}"`, '詳細ページへの通常遷移');
     await cdp('Page.navigate', { url: `${base}${pagePath}?q=date+examples${ja ? '&lang=ja' : ''}` });
     await resultCount(4, ja);
-    const dateLabels = await evaluate(`[...document.querySelectorAll('.finder-card')].map(card => ({
-      dates: [...card.querySelectorAll('.finder-when p')].map(p => p.textContent),
-      checked: card.querySelector('.finder-meta span').textContent,
-    }))`);
+    await checkNoMetadata();
+    const dateLabels = await evaluate(`[...document.querySelectorAll('.finder-card')]
+      .map(card => [...card.querySelectorAll('.finder-when p')].map(p => p.textContent))`);
     const expectedDates = ja
       ? [['7/2–4', '金–日 · 2027'], ['6/29–7/3', '火–土 · 2027'], ['12/28–1/1', '月–金 · 2026–2027'], ['—', '日程未確認']]
       : [['2–4 JUL', 'Fri–Sun · 2027'], ['29 JUN–3 JUL', 'Tue–Sat · 2027'], ['28 DEC–1 JAN', 'Mon–Fri · 2026–2027'], ['—', 'Dates not listed']];
-    assert.deepEqual(dateLabels, expectedDates.map(dates => ({ dates, checked: ja ? '未確認' : 'Not checked yet' })));
+    assert.deepEqual(dateLabels, expectedDates);
     assert.deepEqual(await countryLabels(), [allCountries]);
     const directUrl = `${base}${pagePath}?q=Held&status=all&country=DE${ja ? '&lang=ja' : ''}`;
     await cdp('Page.navigate', { url: directUrl });
