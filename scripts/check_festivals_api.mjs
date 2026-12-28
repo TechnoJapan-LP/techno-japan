@@ -6,7 +6,7 @@ import { resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { DatabaseSync } from 'node:sqlite';
 import { ISO_COUNTRIES, parameters } from '../cloudflare/festivals-api.js';
-import { listFestivals as sqlList } from './lib/festivals-api-sql.mjs';
+import { listFestivals as referenceList } from './lib/festivals-api-sql.mjs';
 import worker from '../cloudflare/worker.js';
 
 // UTC では前日になる時刻で、日本時間の切り替えも検証する。
@@ -74,6 +74,7 @@ festival('merged', 'Merged', { merged: 'alpha' });
 function binding(db) {
   return {
     queries: 0,
+    imageQueries: 0,
     batches: 0,
     rowsRead: 0,
     async batch(statements) {
@@ -81,7 +82,8 @@ function binding(db) {
       return Promise.all(statements.map(statement => statement.all()));
     },
     prepare(sql) {
-      this.queries++;
+      if (sql.includes("FROM festival_images")) this.imageQueries++;
+      else this.queries++;
       const stmt = db.prepare(sql);
       const query = values => {
         const args = sql.includes('?1')
@@ -115,7 +117,7 @@ const request = (suffix = '', method = 'GET', env = { DB }, ctx) =>
 async function ok(suffix = '', method = 'GET') {
   const res = await request(suffix, method);
   assert.equal(res.status, 200);
-  assert.equal(res.headers.get('cache-control'), 'public, max-age=3600');
+  assert.equal(res.headers.get('cache-control'), suffix.startsWith('/') ? 'public, max-age=3600' : 'public, max-age=30');
   assert.equal(res.headers.get('x-robots-tag'), 'noindex');
   assert.equal(res.headers.get('x-content-type-options'), 'nosniff');
   assert.equal(res.headers.get('content-type'), 'application/json; charset=utf-8');
@@ -317,6 +319,12 @@ edition('countries-edge', 'future-no-source', '2030-02-03', { country: 'AU' });
 edition('split-columns', 'spaces', '2030-01-02', { city: '  ', url: ' ' });
 edition('split-columns', 'tab', '2030-01-02', { city: '\t' });
 edition('split-columns', 'unicode-date', '𐐀030-02-05', { city: '\t' });
+
+async function sqlList(...args) {
+  const result = await referenceList(...args);
+  for (const item of result.items) item.image_url = null;
+  return result;
+}
 
 async function compare(db, keywords, date = '2030-01-02', requireUpcoming = false) {
   const dbBinding = binding(db);
@@ -666,4 +674,126 @@ if (miniflare) {
     await mf.dispose();
   }
 }
+
+// 画像の表が遅い場合も検索結果を返し、本体のコピーを維持する。
+cached.clear();
+globalThis.caches = cache;
+festival('sunice-festival', 'SunIce');
+const imagesDB = binding(sqlite);
+const prepareImages = imagesDB.prepare;
+const versionSql = 'SELECT festival_id, substr(sha, 1, 16) AS sha FROM festival_images';
+imagesDB.prepare = function (sql) {
+  if (sql === versionSql && !this.imageQueries) {
+    this.imageQueries++;
+    return { all: () => new Promise(() => {}) };
+  }
+  return prepareImages.call(this, sql);
+};
+const beforeImages = now;
+const startImages = performance.now();
+const noTable = await request('?limit=2', 'GET', { DB: imagesDB });
+assert.equal(noTable.status, 200);
+assert.ok(performance.now() - startImages < 2000);
+assert.equal(noTable.headers.get('cache-control'), 'public, max-age=30');
+assert.ok((await noTable.json()).items.every(item => item.image_url === null));
+now += 31_000;
+const missingTable = await request('?limit=2', 'GET', { DB: imagesDB });
+assert.equal(missingTable.status, 200);
+assert.ok((await missingTable.json()).items.every(item => item.image_url === null));
+assert.equal(imagesDB.imageQueries, 2);
+assert.equal(imagesDB.batches, 1);
+
+sqlite.exec(readFileSync(new URL('../migrations/0002_festival_images.sql', import.meta.url), 'utf8'));
+const bytes = Uint8Array.of(82, 73, 70, 70);
+const version = '0123456789abcdef';
+const sha = version.repeat(4);
+const addImage = sqlite.prepare("INSERT INTO festival_images VALUES (?, ?, ?, 'image', 'page', 'stamp', 0)");
+for (const id of ['alpha', 'skip', 'merged', 'sunice-festival']) addImage.run(id, sha, bytes);
+now += 31_000;
+const listedImages = await listed('?limit=100&q=Orbit', imagesDB, null);
+assert.equal(listedImages.items.find(item => item.festival_id === 'alpha').image_url, `/api/festivals/alpha/image?v=${version}`);
+assert.equal((await listed('?q=SunIce', binding(sqlite), null)).items[0].image_url, null);
+assert.equal(imagesDB.imageQueries, 3);
+assert.equal(imagesDB.batches, 1);
+
+const versionsKey = 'https://example.test/api/_internal/festival-image-versions-v1';
+assert.equal(cached.get(versionsKey).headers.get('cache-control'), 'public, max-age=3600');
+const coldDB = binding(sqlite);
+assert.equal((await listed('?q=Orbit', coldDB)).items[0].image_url, `/api/festivals/alpha/image?v=${version}`);
+assert.equal((await listed('?q=SunIce', coldDB)).items[0].image_url, null);
+assert.equal(coldDB.imageQueries, 0);
+for (const body of ['{', JSON.stringify({ until: now + 3600_000, entries: [['alpha', 'invalid']] })]) {
+  cached.set(versionsKey, new Response(body));
+  const freshDB = binding(sqlite);
+  const fresh = await listed('?q=Orbit', freshDB);
+  await drain();
+  assert.equal(fresh.items[0].image_url, `/api/festivals/alpha/image?v=${version}`);
+  assert.equal(freshDB.imageQueries, 1);
+}
+
+cached.delete(versionsKey);
+const slowDB = binding(sqlite);
+let releaseVersions;
+const delayedVersions = new Promise(resolve => { releaseVersions = resolve; });
+slowDB.prepare = function (sql) {
+  const statement = prepareImages.call(this, sql);
+  if (sql !== versionSql) return statement;
+  return { async all() {
+    await delayedVersions;
+    return statement.all();
+  } };
+};
+const timedOut = await listed('?q=Orbit', slowDB);
+assert.equal(timedOut.items[0].image_url, null);
+releaseVersions();
+await drain();
+const recovered = await listed('?q=Orbit', slowDB);
+assert.equal(recovered.items[0].image_url, `/api/festivals/alpha/image?v=${version}`);
+assert.equal(slowDB.imageQueries, 1);
+assert.ok(cached.has(versionsKey));
+
+cached.clear();
+globalThis.caches = cache;
+const path = `/alpha/image?v=${version}`;
+const actualKey = `https://example.test/api/festivals${path}`;
+const imageEnv = { DB: imagesDB };
+const firstImage = await request(path + '&ignored=1', 'GET', imageEnv);
+assert.equal(firstImage.status, 200);
+for (const [name, value] of Object.entries({
+  'content-type': 'image/webp', 'x-robots-tag': 'noindex', 'x-content-type-options': 'nosniff',
+  'cache-control': 'public, max-age=86400', 'content-length': '4',
+})) assert.equal(firstImage.headers.get(name), value);
+assert.deepEqual(new Uint8Array(await firstImage.arrayBuffer()), bytes);
+assert.deepEqual([...cached.keys()], [actualKey]);
+const headImage = await request(path + '&ignored=2', 'HEAD', imageEnv);
+assert.deepEqual([...headImage.headers], [...firstImage.headers]);
+assert.equal(await headImage.text(), '');
+assert.deepEqual([...cached.keys()], [actualKey]);
+const stale = await request('/alpha/image?v=1111111111111111', 'GET', imageEnv);
+assert.equal(stale.status, 200);
+assert.equal(stale.headers.get('cache-control'), 'public, max-age=300');
+assert.deepEqual(new Uint8Array(await stale.arrayBuffer()), bytes);
+assert.deepEqual([...cached.keys()], [actualKey]);
+for (const suffix of [
+  '/alpha/image', '/alpha/image?v=bogus', path + '&v=' + version,
+  ...['skip', 'merged', 'missing', 'sunice-festival'].map(id => `/${id}/image?v=${version}`),
+]) await error(suffix, 404, 'not_found', 'GET', imageEnv);
+
+const hiddenDB = { prepare() { assert.fail('D1 must not be read'); } };
+globalThis.caches = { get default() { assert.fail('Cache API must not be read'); } };
+const hidden = await request(`/sunice-festival/image?v=${version}`, 'GET', { DB: hiddenDB });
+assert.equal(hidden.status, 404);
+delete globalThis.caches;
+await error(path, 503, 'database_unavailable', 'GET', { DB: { prepare() { throw new Error(); } } });
+for (const image of [bytes, bytes.buffer, Array.from(bytes)]) {
+  const db = { prepare: () => ({ bind: () => ({ first: async () => ({ sha, image }) }) }) };
+  const imageResponse = await request(path, 'GET', { DB: db });
+  assert.deepEqual(new Uint8Array(await imageResponse.arrayBuffer()), bytes);
+}
+globalThis.caches = cache;
+sqlite.exec("UPDATE festivals SET merged_into = 'beta' WHERE festival_id = 'alpha'");
+await error(path, 404, 'not_found', 'GET', imageEnv);
+console.log('✅ フェス画像 API（表なし・時間切れ・公開条件・バージョン・HEAD・BLOB）');
+now = beforeImages;
+delete globalThis.caches;
 sqlite.close();
