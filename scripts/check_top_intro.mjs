@@ -109,13 +109,15 @@ async function evaluate(expression) {
   if (result.exceptionDetails) throw new Error(`evaluate failed: ${result.exceptionDetails.exception?.description || result.exceptionDetails.text}`);
   return result.result?.value;
 }
+// Google Fonts の一時的な応答遅延で検査が失敗しないよう、約30秒待つ。
 async function open(url) {
   await cdp('Page.navigate', {url});
-  for (let attempt = 0; attempt < 200; attempt += 1) {
+  for (let attempt = 0; attempt < 600; attempt += 1) {
     if (await evaluate("document.readyState === 'complete' && !!document.querySelector('#top2-feature-lead')")) return;
     await wait(50);
   }
-  throw new Error(`${url} が読み込めません`);
+  const {readyState, hasLead} = await evaluate("({readyState: document.readyState, hasLead: !!document.querySelector('#top2-feature-lead')})");
+  throw new Error(`${url} が読み込めません (document.readyState=${readyState}, #top2-feature-lead=${hasLead ? 'あり' : 'なし'})`);
 }
 const firstViewScript = `(() => {
   const box = (selector) => { const el = document.querySelector(selector); if (!el) return null; const r = el.getBoundingClientRect(); const s = getComputedStyle(el); return {top: r.top, bottom: r.bottom, width: r.width, height: r.height, visible: s.visibility !== 'hidden' && s.display !== 'none' && Number(s.opacity) > 0, text: el.textContent.trim().slice(0, 80)}; };
