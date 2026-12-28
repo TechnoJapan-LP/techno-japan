@@ -54,7 +54,7 @@
 })();
 </script>
 
-<link rel="stylesheet" href="/festival-finder.css?v=2">
+<link rel="stylesheet" href="/festival-finder.css?v=4">
 <style>html.finder-localizing body { visibility: hidden; }</style>
 <script>
 if (new URLSearchParams(location.search).get('lang') === 'ja') {
@@ -100,15 +100,15 @@ if (new URLSearchParams(location.search).get('lang') === 'ja') {
   </div>
 </div>
 <main class="finder" id="main-content" tabindex="-1">
-  <h1 data-copy="heading">Find techno festivals worldwide</h1>
-  <div class="finder-languages" role="group" data-aria="language" aria-label="Language">
-    <a href="/festival-finder.html" lang="en" hreflang="en" aria-current="true">EN</a>
-    <a href="/festival-finder.html?lang=ja" lang="ja" hreflang="ja">日本語</a>
+  <div class="finder-head">
+    <h1 data-copy="heading">Find techno festivals worldwide</h1>
+    <div class="finder-languages" role="group" data-aria="language" aria-label="Language">
+      <a href="/festival-finder.html" lang="en" hreflang="en" aria-current="true">EN</a>
+      <a href="/festival-finder.html?lang=ja" lang="ja" hreflang="ja">日本語</a>
+    </div>
   </div>
   <form id="finder-filters" data-aria="filters" aria-label="Filters" role="search">
     <label><span data-copy="keyword">Keyword</span><input name="q" type="search" maxlength="100"></label>
-    <label><span data-copy="country">Country</span><select name="country"><option value="" data-copy="allCountries">All countries</option></select></label>
-    <label><span data-copy="month">Month</span><select name="month"><option value="" data-copy="allMonths">All months</option></select></label>
     <label><span data-copy="genre">Genre</span><select name="genre"><option value="" data-copy="allGenres">All genres</option></select></label>
     <!-- 屋外・屋内は全件のデータが揃っていないため、絞り込みに出さない。 -->
     <label><span data-copy="eventStatus">Status</span><select name="status">
@@ -116,14 +116,26 @@ if (new URLSearchParams(location.search).get('lang') === 'ja') {
       <option value="past" data-copy="past">Past</option>
       <option value="all" data-copy="all">All</option>
     </select></label>
+    <div class="finder-country-row">
+      <span id="finder-country-label" data-copy="country">Country</span>
+      <div id="finder-countries" class="finder-strip" role="group" aria-labelledby="finder-country-label"></div>
+      <button type="button" id="finder-country-toggle" aria-controls="finder-countries" aria-expanded="false" hidden></button>
+    </div>
+    <div class="finder-month-row">
+      <span data-copy="month" aria-hidden="true">Month</span>
+      <div id="finder-months" class="finder-strip" role="group" data-aria="month" aria-label="Month"></div>
+    </div>
   </form>
-  <p id="finder-status" tabindex="-1" aria-live="polite" aria-atomic="true" data-copy="loading">Loading…</p>
-  <button type="button" id="finder-retry" data-copy="retry" hidden>Retry</button>
-  <ul id="finder-results" data-aria="results" aria-label="Search results"></ul>
+  <p id="finder-status" class="finder-loading" tabindex="-1" aria-live="polite" aria-atomic="true" data-copy="loading">Loading…</p>
+  <div class="finder-loading-line" aria-hidden="true"></div>
+  <p id="finder-empty-hint" data-copy="emptyHint" hidden>Try fewer filters.</p>
+  <button type="button" id="finder-clear" class="finder-button" data-copy="clear" hidden>Clear filters</button>
+  <button type="button" id="finder-retry" class="finder-button" data-copy="retry" hidden>Retry</button>
+  <div id="finder-results" role="region" data-aria="results" aria-label="Search results"></div>
   <div id="finder-pagination" role="group" data-aria="pagination" aria-label="Pagination" hidden>
-    <button id="finder-prev" type="button" data-copy="previous">Previous page</button>
+    <button id="finder-prev" class="finder-button" type="button" data-copy="previous">Previous page</button>
     <span id="finder-page"></span>
-    <button id="finder-next" type="button" data-copy="next">Next page</button>
+    <button id="finder-next" class="finder-button" type="button" data-copy="next">Next page</button>
   </div>
 </main>
 <!-- tj:footer:start -->
@@ -149,7 +161,7 @@ if (new URLSearchParams(location.search).get('lang') === 'ja') {
 </footer>
 <!-- tj:footer:end -->
 
-<script src="/festival-finder.js?v=2"></script>
+<script src="/festival-finder.js?v=4"></script>
 <script src="/common.js?v=25" defer></script>
 <script src="/data-hub.js?v=11"></script>
 <script src="/favorites.js?v=7"></script>
