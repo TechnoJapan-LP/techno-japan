@@ -22261,3 +22261,33 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 ### 次の担当への注意・判断待ち
 - 画像は許可を取らずに載せる（ユーザー判断、2026-12-28）。権利の確認と削除依頼への対応は運用で行う。
 - マージ、表の作成、取り込みの実行はユーザーの了承待ち。
+
+## 2026-12-28 世界フェス検索: 画像を出さないフェスを12件追加（Claude／マージ待ち）
+
+### 実施
+- 本番に取り込んだ105件の画像を1件ずつ目で見て、12件を `cloudflare/festival-image-overrides.json` に `"none"` で追加した。
+  - 無関係な画像: `blackworks-festival`（「Avada Crypto」のロゴ）
+  - 別の回・過去の年の日付: `sound-waves-festival`（3月リスボンの冬の回）、`glastonbury-festival`（2025）、`yaga-gathering`・`nature-one`・`mira-festival`・`listen-festival`（2026）
+  - 暗い地に黒いロゴで見えない: `nachti-25`、`ortigia-sound-festival`、`funkloch-festival`
+  - ロゴが大きく切れる: `wet-open-air`
+  - 誤解を招く: `daad-gathering`（「1+1=3 – SOLD OUT!」のお知らせ画像）
+
+### コミット
+- ブランチ `claude/project-thread-855swt`（PR #54 のマージ後の main から）。main には入れていない。
+
+### 検証
+- 12件の ID が、本番の一覧で画像が付いているフェスの ID と一致することを確認。
+- 本番 `https://techno-japan.media/festival-finder.html` を実ブラウザで表示（日英 × 1440 / 390px）: 画像の表示あり、例外 0、横はみ出し 0。ページ送り・国・月・「戻る」は 1440px 英語、公式サイトのボタンは 1440px 英語と 390px 日本語で動作を確認。
+
+### 変更したパターン
+- 設定ファイルのみ。画面・API・取り込みのコードは変えていない。
+
+### 未確認の類似パターン
+- 今後の取り込みで新しく入る画像: 未確認（自動では中身の良し悪しを判定しない）。
+- 配信後に12件の画像が消えること: 未確認（マージ後に見る）。
+
+### 次の担当への注意・判断待ち
+- マージはユーザーの判断待ち。配信後、検索結果は最長1時間、見た人のブラウザの画像は最長24時間残る。D1 からは次の取り込みで消える。
+- 残した画像のうち `a-summer-story`、`oranjeroes-festival`、`sun-snow-weekend`、`dragon-dreaming`、`snowbombing` は端の切れなどがあるが、出してよいと判断した。
+- 公式側が翌年の画像に差し替えたら `"none"` を外せる。
+- `omana-festival` の公式画像は「10月6日まで」だが、公式サイトの本文は「2027年9月30日〜10月7日」（https://omana-festival.de/pages/faq）。掲載の日程は正しい。
