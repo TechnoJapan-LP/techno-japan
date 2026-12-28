@@ -26,7 +26,12 @@
     month: ['Month', '開催月'],
     genre: ['Genre', 'ジャンル'],
     allCountries: ['All countries', 'すべての国'],
-    allMonths: ['All months', 'すべての月'],
+    moreCountries: [n => `Show all ${n} countries`, n => `${n}の国をすべて見る`],
+    fewerCountries: ['Show fewer countries', '国を閉じる'],
+    noUpcoming: ['No upcoming dates', '次回の日程なし'],
+    noLink: ['Official link not listed', '公式リンク未登録'],
+    clear: ['Clear filters', '条件をクリア'],
+    emptyHint: ['Try fewer filters.', ''],
     allGenres: ['All genres', 'すべてのジャンル'],
     eventStatus: ['Status', '開催状況'],
     upcoming: ['Upcoming', '今後の開催'],
@@ -49,7 +54,7 @@
     next: ['Next page', '次のページ'],
     page: [(page, pages) => `Page ${page} of ${pages}`, (page, pages) => `${page} / ${pages}ページ`],
     count: [(total, number) => `${number} ${total === 1 ? 'festival' : 'festivals'}`, (_, number) => `${number}件`],
-    empty: ['No festivals listed here yet. Try fewer filters.', '条件に合うフェスは、まだ登録されていません。条件を減らしてみてください。'],
+    empty: ['No festivals match your filters.', '条件に合うフェスは、まだ登録されていません。条件を減らしてみてください。'],
     error: ['Could not load festival information.', 'フェス情報を取得できませんでした。'],
     held: ['Last held: ', '前回の開催: '],
     unknown: ['Last listed dates (not confirmed): ', '過去の日程（開催は未確認）: '],
@@ -60,6 +65,10 @@
     details: ['View details', '詳細を見る'],
     official: ['Official site', '公式サイト'],
     instagram: ['Instagram', 'Instagram'],
+    correction: ['Report a correction', '情報の修正を送る'],
+    correctionSubject: ['Correction: ', '情報の修正: '],
+    correctionFields: ['What is incorrect?\r\n\r\nURL for the correct information:\r\n\r\n', '何が違うか：\r\n\r\n正しい情報の URL：\r\n\r\n'],
+    correctionPage: ['Search page: ', '検索ページ：'],
     cardLink: [(name, label) => `${label} – ${name}`, (name, label) => `${name}の${label}`],
     separator: [', ', '・'],
   };
@@ -92,6 +101,12 @@
   const next = document.querySelector('#finder-next');
   const pageLabel = document.querySelector('#finder-page');
   const controls = form.elements;
+  const countryStrip = document.querySelector('#finder-countries');
+  const monthStrip = document.querySelector('#finder-months');
+  const countryToggle = document.querySelector('#finder-country-toggle');
+  const clear = document.querySelector('#finder-clear');
+  const emptyHint = document.querySelector('#finder-empty-hint');
+  const fields = ['q', 'genre', 'status'];
   const keys = ['q', 'country', 'month', 'genre', 'status'];
   const countries = new Intl.DisplayNames([lang], { type: 'region', fallback: 'none' });
   const collator = new Intl.Collator(lang);
@@ -106,51 +121,87 @@
     'VA VC VE VG VI VN VU WF WS YE YT ZA ZM ZW').split(' '));
   const genreGroups = ['TECHNO', 'HOUSE', 'AMBIENT', 'BASS', 'PSYCHEDELIC', 'LIVE',
     'MINIMAL', 'EXPERIMENTAL', 'OTHERS'];
-  const monthFormatter = new Intl.DateTimeFormat(ja ? 'ja-JP' : 'en-GB', { month: 'long', timeZone: 'UTC' });
-  const shortMonthFormatter = new Intl.DateTimeFormat('en-GB', { month: 'short', timeZone: 'UTC' });
-  for (let month = 1; month <= 12; month++) {
-    const date = new Date(Date.UTC(2000, month - 1));
-    controls.month.add(new Option(monthFormatter.format(date), month));
-  }
-  for (const genre of genreGroups) controls.genre.add(new Option(t(genre), genre));
+  const monthFormatter = new Intl.DateTimeFormat(lang, { month: 'long', timeZone: 'UTC' });
+  const shortMonths = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const weekdayFormatter = new Intl.DateTimeFormat(lang, { weekday: 'short', timeZone: 'UTC' });
+  const monthName = month => shortMonths[month - 1];
   const languageLinks = document.querySelectorAll('.finder-languages a');
+  for (const genre of genreGroups) controls.genre.add(new Option(t(genre), genre));
 
   let pending;
   let controller;
   let page = 1;
-
+  let country = '';
+  let month = '';
   let countryCounts = null;
-  let countryOptionsKey = '[]';
+  let total = null;
+  let countriesOpen = false;
 
-  function updateCountries(selected) {
+  function filterButton(value, label, pressed, count = null) {
+    const button = element('button', label);
+    button.type = 'button';
+    button.value = value;
+    button.setAttribute('aria-pressed', pressed);
+    if (count !== null) button.append(' ', element('span', count.toLocaleString(lang)));
+    return button;
+  }
+
+  function updateCountries() {
+    const focused = document.activeElement;
+    const focusedValue = countryStrip.contains(focused) ? focused.value : null;
     const entries = new Map(countryCounts);
-    if (selected && !entries.has(selected)) entries.set(selected, countryCounts ? 0 : null);
-    const options = [...entries].map(([code, count]) => ({ code, count, name: countryName(code) }))
-      .sort((a, b) => collator.compare(a.name, b.name));
-    const optionsKey = JSON.stringify(options);
-    if (optionsKey !== countryOptionsKey) {
-      const allCountries = controls.country.options[0];
-      const choices = options.map(({ code, count, name }) => {
-        const label = count === null ? name : ja ? `${name}（${count}）` : `${name} (${count})`;
-        return new Option(label, code);
-      });
-      controls.country.replaceChildren(allCountries, ...choices);
-      countryOptionsKey = optionsKey;
+    const options = [...entries].filter(([code]) => code !== country)
+      .sort(([a, aCount], [b, bCount]) => bCount - aCount || collator.compare(countryName(a), countryName(b)));
+    if (country) options.unshift([country, entries.get(country) ?? (countryCounts ? 0 : null)]);
+    countryToggle.hidden = options.length <= 8;
+    const expanded = countriesOpen && !countryToggle.hidden;
+    countryToggle.setAttribute('aria-expanded', expanded);
+    countryToggle.textContent = expanded ? t('fewerCountries') : t('moreCountries', options.length);
+    countryStrip.classList.toggle('finder-expanded', expanded);
+    const buttons = [
+      filterButton('', t('allCountries'), !country, !country && countryCounts ? total : null),
+      ...(expanded ? options : options.slice(0, 8)).map(([code, count]) =>
+        filterButton(code, countryName(code), code === country, count)),
+    ];
+    countryStrip.replaceChildren(...buttons);
+    if (focusedValue !== null || (focused === countryToggle && countryToggle.hidden)) {
+      // 選択解除で8か国の外に戻ったときは、展開ボタンに戻す。
+      const replacement = buttons.find(button => button.value === focusedValue)
+        ?? (countryToggle.hidden ? buttons.find(button => button.value === country) : countryToggle);
+      replacement.focus({ preventScroll: true });
+      if (countryStrip.contains(replacement)) revealButton(countryStrip, replacement);
     }
-    if (controls.country.value !== selected) controls.country.value = selected;
+  }
+
+  for (let number = 0; number <= 12; number++) {
+    const label = number === 0 ? t('all') : ja ? `${number}月` : monthName(number).toUpperCase();
+    monthStrip.append(filterButton(number ? String(number) : '', label, false));
+  }
+
+  function revealButton(strip, selected) {
+    const bounds = strip.getBoundingClientRect();
+    const button = selected.getBoundingClientRect();
+    if (button.left < bounds.left) strip.scrollLeft += button.left - bounds.left - 4;
+    if (button.right > bounds.right) strip.scrollLeft += button.right - bounds.right + 4;
+  }
+
+  function updateMonths() {
+    for (const button of monthStrip.children) button.setAttribute('aria-pressed', button.value === month);
+    revealButton(monthStrip, monthStrip.querySelector('[aria-pressed="true"]'));
   }
 
   function restore() {
     const params = new URLSearchParams(location.search);
-    const country = (params.get('country') ?? '').trim().toUpperCase();
-    updateCountries(countryCodes.has(country) ? country : '');
-    for (const key of keys) {
-      if (key === 'country') continue;
+    const code = (params.get('country') ?? '').trim().toUpperCase();
+    if (country !== code) total = null;
+    country = countryCodes.has(code) ? code : '';
+    const requestedMonth = params.get('month') ?? '';
+    month = /^(?:[1-9]|1[0-2])$/.test(requestedMonth) ? requestedMonth : '';
+    updateCountries();
+    updateMonths();
+    for (const key of fields) {
       controls[key].value = params.get(key) ?? '';
-      if (key === 'status' && !controls[key].value) controls[key].value = 'upcoming';
-      if (controls[key].tagName === 'SELECT' && controls[key].selectedIndex < 0) {
-        controls[key].selectedIndex = 0;
-      }
+      if (controls[key].tagName === 'SELECT' && controls[key].selectedIndex < 0) controls[key].selectedIndex = 0;
     }
     const number = params.get('page') ?? '';
     page = /^\d+$/.test(number) && Number(number) >= 1 && Number(number) <= 1000 ? Number(number) : 1;
@@ -159,7 +210,7 @@
   function currentParams() {
     const params = new URLSearchParams();
     for (const key of keys) {
-      const value = controls[key].value.trim();
+      const value = key === 'country' ? country : key === 'month' ? month : controls[key].value.trim();
       if (value) params.set(key, value);
     }
     if (page > 1) params.set('page', page);
@@ -210,31 +261,55 @@
   }
 
   function dateParts(value) {
-    const parts = /^(\d{4})-(\d{2})-(\d{2})(?:$|T)/.exec(value ?? '');
+    const parts = /^(\d{4})-(0[1-9]|1[0-2])-(\d{2})(?:$|T)/.exec(value ?? '');
     if (!parts) return null;
     const [, year, month, day] = parts;
     return { year, month: Number(month), day: Number(day) };
   }
 
-  function displayDate(startValue, precision, endValue) {
-    const start = dateParts(startValue);
-    if (!start) return '';
-    const end = dateParts(endValue);
-    const monthName = month => shortMonthFormatter.format(new Date(Date.UTC(2000, month - 1)));
-    const full = ({ year, month, day }) => {
-      if (precision === 'year') return ja ? `${year}年` : year;
-      if (ja) return `${year}年${month}月${precision === 'month' ? '' : `${day}日`}`;
-      return `${precision === 'month' ? '' : `${day} `}${monthName(month)} ${year}`;
-    };
-    if (!end || full(start) === full(end)) return full(start);
-    if (start.year !== end.year) return `${full(start)}${ja ? '〜' : ' – '}${full(end)}`;
-    if (ja) {
-      const endMonth = start.month === end.month ? '' : `${end.month}月`;
-      return `${full(start)}〜${endMonth}${precision === 'month' ? '' : `${end.day}日`}`;
+  function checkedDate(value) {
+    const date = dateParts(value);
+    if (!date) return '';
+    const { year, month, day } = date;
+    return ja ? `${year}年${month}月${day}日` : `${day} ${monthName(month)} ${year}`;
+  }
+
+  function editionDate(edition) {
+    const start = dateParts(edition?.date_start);
+    if (!start) return ['—', t('noDates')];
+    const end = dateParts(edition.date_end) ?? start;
+    const years = start.year === end.year ? start.year : `${start.year}–${end.year}`;
+    if (edition.date_precision === 'year') return [years, ''];
+    const monthLabel = value => ja ? `${value.month}月` : monthName(value.month).toUpperCase();
+    const sameMonth = start.month === end.month && start.year === end.year;
+    if (edition.date_precision === 'month') {
+      return [sameMonth ? monthLabel(start) : `${monthLabel(start)}–${monthLabel(end)}`, years];
     }
-    if (start.month === end.month) return `${start.day}–${full(end)}`;
-    const startDay = precision === 'month' ? '' : `${start.day} `;
-    return `${startDay}${monthName(start.month)} – ${full(end)}`;
+    const dayLabel = value => ja ? `${value.month}/${value.day}` : `${value.day} ${monthLabel(value)}`;
+    const sameDay = sameMonth && start.day === end.day;
+    let date = dayLabel(start);
+    if (!sameDay) {
+      date = sameMonth
+        ? ja ? `${date}–${end.day}` : `${start.day}–${dayLabel(end)}`
+        : `${date}–${dayLabel(end)}`;
+    }
+    const weekday = value => weekdayFormatter.format(new Date(Date.UTC(+value.year, value.month - 1, value.day)));
+    return [date, `${weekday(start)}${sameDay ? '' : `–${weekday(end)}`} · ${years}`];
+  }
+
+  function imageFor(item) {
+    if (typeof item.image_url !== 'string') return null;
+    const match = /^\/api\/festivals\/([a-z0-9-]+)\/image\?v=[a-f0-9]{8,64}$/.exec(item.image_url);
+    if (!match || match[0] !== item.image_url || match[1] !== item.festival_id) return null;
+    const image = document.createElement('img');
+    image.className = 'finder-image';
+    image.alt = '';
+    image.loading = 'lazy';
+    image.width = 200;
+    image.height = 105;
+    image.addEventListener('error', () => image.remove(), { once: true });
+    image.src = item.image_url;
+    return image;
   }
 
   function externalLink(link, url) {
@@ -243,23 +318,41 @@
     link.rel = 'noopener';
   }
 
-  function card(item) {
+  function card(item, grouped) {
     const node = document.createElement('li');
     node.className = 'finder-card';
-    node.append(element('h2', item.name));
-    if (ja && item.name_ja && item.name_ja !== item.name) node.append(element('p', item.name_ja));
-
     const upcoming = item.next_edition?.date_start ? item.next_edition : null;
     const edition = upcoming ?? item.last_edition;
-    const location = [countryName(edition?.country || item.country), edition?.city || item.city].filter(Boolean);
-    if (location.length) node.append(element('p', location.join(t('separator'))));
+    const [date, dateNote] = editionDate(edition);
+    const when = element('div', '');
+    when.className = 'finder-when';
+    const day = element('p', date);
+    day.className = 'finder-date';
+    when.append(day);
+    const pastLabel = !upcoming && date !== '—' ? t(edition.event_status === 'held' ? 'held' : 'unknown') : '';
+    if (pastLabel || dateNote) when.append(element('p', (pastLabel + dateNote).trimEnd()));
+    node.append(when);
 
-    const dates = displayDate(edition?.date_start, edition?.date_precision, edition?.date_end);
-    const pastLabel = t(edition?.event_status === 'held' ? 'held' : 'unknown');
-    node.append(element('p', dates ? (upcoming ? dates : pastLabel + dates) : t('noDates')));
-    if (item.genres.length) node.append(element('p', item.genres.join(t('separator'))));
-    const checked = displayDate(item.last_verified);
-    node.append(element('p', checked ? t('checked') + checked : t('unchecked')));
+    const who = element('div', '');
+    who.className = 'finder-who';
+    who.append(element(grouped ? 'h3' : 'h2', item.name));
+    if (ja && item.name_ja && item.name_ja !== item.name) who.append(element('p', item.name_ja));
+    if (item.genres.length) {
+      const genres = element('p', item.genres.join(t('separator')));
+      genres.className = 'finder-genres';
+      who.append(genres);
+    }
+    node.append(who);
+
+    const where = element('div', '');
+    where.className = 'finder-where';
+    const code = edition?.country || item.country;
+    const city = edition?.city || item.city;
+    if (code) where.append(element('p', countryName(code)));
+    if (city) where.append(element('p', city));
+    node.append(where);
+    const image = imageFor(item);
+    if (image) node.append(image);
 
     const official = httpUrl(item.official_url);
     const instagram = httpUrl(item.instagram);
@@ -272,15 +365,77 @@
       link.setAttribute('aria-label', t('cardLink', item.name, link.textContent));
       if (item.has_page) link.href = (ja ? '' : '/en') + href.pathname + href.search + href.hash;
       else externalLink(link, href);
+      link.className = 'finder-action finder-button';
       node.append(link);
+    } else {
+      const missing = element('p', t('noLink'));
+      missing.className = 'finder-action finder-no-link';
+      node.append(missing);
     }
+
+    const meta = element('div', '');
+    meta.className = 'finder-meta';
+    const checked = checkedDate(item.last_verified);
+    meta.append(element('span', checked ? t('checked') + checked : t('unchecked')));
     const source = httpUrl(edition?.source_url);
     if (source) {
       const link = element('a', t('source') + source.hostname.replace(/^www\./, ''));
       externalLink(link, source);
-      node.append(link);
+      meta.append(link);
     }
+    const correction = element('a', t('correction'));
+    correction.className = 'finder-correction';
+    correction.setAttribute('aria-label', t('cardLink', item.name, correction.textContent));
+    const name = item.name.replace(/[\p{Cc}\u2028\u2029]/gu, ' ');
+    const subject = encodeURIComponent(t('correctionSubject') + name);
+    const body = encodeURIComponent(t('correctionFields')
+      + `Festival ID: ${item.festival_id}\r\n${t('correctionPage')}${window.location.href}`);
+    correction.href = `mailto:press@techno-japan.media?subject=${subject}&body=${body}`;
+    meta.append(correction);
+    node.append(meta);
     return node;
+  }
+
+  function renderResults(items, eventStatus) {
+    if (!items.length) return;
+    const fragment = document.createDocumentFragment();
+    function listFor(title) {
+      if (title) {
+        const heading = element('h2', title);
+        heading.className = 'finder-month-heading';
+        fragment.append(heading);
+      }
+      const list = document.createElement('ul');
+      list.setAttribute('role', 'list');
+      fragment.append(list);
+      return list;
+    }
+    if (eventStatus === 'past') {
+      const list = listFor();
+      list.className = 'finder-past-list';
+      list.append(...items.map(item => card(item, false)));
+    } else {
+      let monthKey;
+      let list;
+      const undated = [];
+      for (const item of items) {
+        const start = dateParts(item.next_edition?.date_start);
+        if (!start) {
+          undated.push(item);
+          continue;
+        }
+        const { year, month } = start;
+        const key = `${year}-${month}`;
+        if (key !== monthKey) {
+          monthKey = key;
+          const name = monthFormatter.format(new Date(Date.UTC(+year, month - 1)));
+          list = listFor(ja ? `${year}年${name}` : `${name.toUpperCase()} ${year}`);
+        }
+        list.append(card(item, true));
+      }
+      if (undated.length) listFor(t('noUpcoming')).append(...undated.map(item => card(item, true)));
+    }
+    results.replaceChildren(fragment);
   }
 
   const locationOrigin = location.origin;
@@ -290,6 +445,9 @@
     results.replaceChildren();
     pagination.hidden = true;
     retry.hidden = true;
+    clear.hidden = true;
+    emptyHint.hidden = true;
+    status.className = 'finder-loading';
     status.textContent = t('loading');
   }
 
@@ -306,13 +464,17 @@
       if (!response.ok) throw new Error('search failed');
       const data = await response.json();
       if (signal.aborted) return;
-      results.replaceChildren(...data.items.map(card));
+      renderResults(data.items, params.get('status'));
       countryCounts = Array.isArray(data.countries)
         ? new Map(data.countries
           .filter(({ code, count }) => countryCodes.has(code) && Number.isInteger(count) && count > 0)
           .map(({ code, count }) => [code, count]))
         : null;
-      updateCountries(params.get('country') ?? '');
+      total = data.total;
+      updateCountries();
+      status.className = data.total ? '' : 'finder-message';
+      clear.hidden = Boolean(data.total);
+      emptyHint.hidden = Boolean(data.total) || ja;
       status.textContent = data.total ? t('count', data.total, data.total.toLocaleString(lang)) : t('empty');
       pagination.hidden = data.pages <= 1 && page === 1;
       previous.disabled = page <= 1;
@@ -320,6 +482,7 @@
       pageLabel.textContent = t('page', page, Math.max(data.pages, 1));
     } catch {
       if (signal.aborted) return;
+      status.className = 'finder-message';
       status.textContent = t('error');
       retry.hidden = false;
     }
@@ -334,7 +497,35 @@
   }
 
   controls.q.addEventListener('input', filterChanged);
-  for (const key of keys.slice(1)) controls[key].addEventListener('change', filterChanged);
+  for (const key of fields.slice(1)) controls[key].addEventListener('change', filterChanged);
+  countryStrip.addEventListener('click', event => {
+    const button = event.target.closest('button');
+    if (!button) return;
+    country = country === button.value ? '' : button.value;
+    total = null;
+    updateCountries();
+    filterChanged();
+  });
+  countryToggle.addEventListener('click', () => {
+    countriesOpen = !countriesOpen;
+    updateCountries();
+  });
+  monthStrip.addEventListener('click', event => {
+    const button = event.target.closest('button');
+    if (!button) return;
+    month = button.value;
+    updateMonths();
+    filterChanged();
+  });
+  clear.addEventListener('click', () => {
+    form.reset();
+    country = month = '';
+    total = null;
+    updateCountries();
+    updateMonths();
+    status.focus();
+    filterChanged();
+  });
   form.addEventListener('submit', event => {
     event.preventDefault();
     page = 1;

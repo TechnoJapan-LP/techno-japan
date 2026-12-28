@@ -22192,3 +22192,72 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 - **変更したパターン**: `scripts/check_top_intro.mjs` の `open()` の待ち時間。
 - **未確認の類似パターン**: 同じように読み込み完了を待つ他のブラウザ検査の上限は調べていない。
 - **次の担当への注意・判断待ち**: 本番の画面・Publish pipeline・認証済み CMS・CMS の Publish・実機は、この記録の時点では**未確認**。
+
+## 2026-12-28 世界フェス検索: 「情報の修正を送る」リンクと毎日の自動チェック（本番未反映）
+
+### 実施
+- 検索結果の各カードに mailto リンク（英 `Report a correction` / 日「情報の修正を送る」）を追加。宛先は press@techno-japan.media。件名にフェス名、本文に Festival ID と検索ページの URL が入る。
+- `scripts/db/festival_health.mjs` と `.github/workflows/festival-health.yml` を追加。毎日 JST 7:00 と手動で、公開 API を読み、リンク切れ・機械では確認できず・別サイトへの転送・終了後90日以内で結果が未確認のフェスを Actions のサマリーに出す。書き込み・トークンの使用なし。問題が見つかってもジョブは成功のまま（失敗は処理自体が動かない時だけ）。
+
+### コミット
+- ブランチ `finder-corrections`（main 4c3d37f35 の上）。push していない。
+
+### 検証
+- `check_festival_health.mjs`（Node 20）、`check_festival_finder.mjs`（日英 × 1440 / 390px）、`check_asset_versions.py` 成功。`preflight.sh` の全件は未実行（push 前に行う）。
+- 手元（http://localhost:8799/festival-finder.html、`?lang=ja`、1440 / 390 / 320px）でドイツを選択: 23件のカードすべてにリンクが1つ、高さ 44px、横はみ出し 0、例外 0、メールの件名・本文は期待どおり。
+- 本番の公開 API で日次チェックを実行: 開催予定164件、URL 222件、リンク切れ0、機械では確認できず16、転送4、結果が未確認42（90日より前は499）。
+
+### 変更したパターン
+- カード末尾のリンク1種、`festival-finder.css` / `.js` の `?v=2`、preflight への検査1件の追加。
+- User-Agent は `LinkCheck/1.0`。`Mozilla/5.0 (compatible; …)` だと MIRA・Kappa FuturFestival・Sunny Side などが接続を切り、誤って「接続できず」になった（実測）。
+
+### 未確認の類似パターン
+- 実際のメールアプリの起動と送信、iPhone 実機での表示: 未確認。
+- GitHub Actions 上での日次チェックの実行: 未確認（main に入るまで動かせない）。
+
+### 次の担当への注意・判断待ち
+- 403 / 402 / 5xx は「リンク切れ」と呼ばない。Maiden Voyage の公式サイト2つが 402（サイトの停止の可能性）、The Crave は証明書の不備。どちらも人の確認待ち。
+- 本番への反映はユーザーの確認待ち。
+
+## 2026-12-28 世界フェス検索: 見た目の作り替え（AB案）と公式サイト画像（本番未反映）
+
+### 実施
+- `LP/festival-finder.*` を作り替えた。国と月はボタンの行、結果は月ごとの見出しと1行ずつの一覧。検索の条件・並び・件数・URL・履歴・言語切替の仕組みは変えていない。月の目盛りは入れていない（ユーザー判断）。`noindex`・ナビ未掲載のまま。
+- 日付用に Space Mono 700（latin、Google Fonts 配信の v17、9.5KB）を `LP/fonts/` に追加。
+- 公式サイトの共有用画像（og:image、なければ twitter:image）の取り込みを追加。`scripts/db/festival_images.mjs`（取得）、`festival_image_convert.py`（480×252 WebP・30KB以下）、`.github/workflows/festival-images.yml`（毎週月曜 JST 12:30 と手動。手動は dry-run が標準）、`migrations/0002_festival_images.sql`。
+- API: 一覧の各項目に `image_url`、`GET /api/festivals/:id/image?v=…` を追加。`festival_images` の表がない・読めないときも検索は画像なしで 200 を返す。
+- `cloudflare/festival-image-overrides.json`: フェスごとの指定（`"none"`＝出さない、または別の画像 URL）。SunIce（`sunice-festival`）は最初から `none`（公式の画像が4月の St. Moritz 開催のもので、載せている9月の Ascona 開催と違う）。
+
+### コミット
+- ブランチ `claude/project-thread-855swt`（`finder-corrections` の2コミット 7ab310d24・30552b29b の上）。画面と画像の取り込みは別コミット。main には入れていない。
+
+### 本番の手順（ユーザーの了承を得てから）
+1. マージ（配信まで自動）。この時点では画像なしで動く。
+2. 表の作成: `npx wrangler@4.20.0 d1 execute techno-japan-db --remote --file migrations/0002_festival_images.sql`
+3. Actions の Festival images を `dry-run` で実行し、件数と失敗理由の内訳を見る。
+4. 同じワークフローを `execute` で実行。
+5. 1時間ほど待って画面を確認する（画像の一覧を1時間保存するため）。
+- 表を作る前に毎週の定期実行が来た場合は、何も書かずに正常終了する。
+
+### 画像の削除を頼まれたとき
+1. `cloudflare/festival-image-overrides.json` に `"<festival_id>": "none"` を足して配信する。
+2. 配信後、API は新しい応答に画像を出さず、画像の URL も 404 になる。すでに見た人のブラウザには、検索結果が最長1時間、画像が最長24時間残る。
+3. 次の取り込み（毎週月曜、または手動の `execute`）で D1 からも消える。
+
+### 検証
+- `check_festival_finder.mjs`（日英 × 1440 / 390px、320 / 821 / 960 / 1119px）、`check_festivals_api.mjs`、`check_festival_images.mjs`、`check_festival_health.mjs`、`check_cloudflare_worker.mjs`、`test_d1_sync.py` 成功。
+- 手元の SQLite に公開 API の736件を入れ、`http://localhost:8811/festival-finder.html`（日英、1440 / 960前後 / 390 / 320px、今後・過去・すべて・0件・月9・国の開閉）を実ブラウザで表示。横はみ出し 0、例外 0。
+- 取り込みを手元だけで試した: 10件取得・10件成功（失敗 0）、4.9〜22.4KB。SunIce は画像なし。正方形の Habitat は全体が収まり、文字は切れない。Node 20 でも取り込みは動作。
+
+### 変更したパターン
+- 画像は縦横比 1.5〜2.4 だけ切り抜く。Lost Paradise の画像は 1.41 なので、見本と違い左右に地の色が出る（指示書の決まりどおり）。
+- 最低画質は 35。それでも 30KB を超える画像は使わない。
+
+### 未確認の類似パターン
+- 本番の D1 への書き込み、ワークフローの実行、本番の Cache API の動き、iPhone 実機: 未確認。
+- 全件（約160件）の取り込みの成功率: 未確認（dry-run で分かる）。
+- `check_festival_images.mjs` は `node:sqlite` を使うため Node 20 では動かない（`check_festivals_api.mjs` と同じ。手元の preflight 用）。
+
+### 次の担当への注意・判断待ち
+- 画像は許可を取らずに載せる（ユーザー判断、2026-12-28）。権利の確認と削除依頼への対応は運用で行う。
+- マージ、表の作成、取り込みの実行はユーザーの了承待ち。

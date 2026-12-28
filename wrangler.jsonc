@@ -12,7 +12,7 @@
     "html_handling": "none",
     "not_found_handling": "none"
   },
-  // 世界フェス検索（/api/festivals）が読む D1。書き込みは d1-sync.yml だけが行う。
+  // 世界フェス検索（/api/festivals）が読む D1。書き込みは d1-sync.yml と festival-images.yml が行う。
   "d1_databases": [
     {
       "binding": "DB",

@@ -213,6 +213,20 @@ class SQLTests(unittest.TestCase):
         ).fetchone()
         self.assertEqual((json.loads(errors), rows_in), (["can't sync\n再試行"], None))
 
+    def test_images_survive_sync_deletions(self):
+        migration = Path(__file__).resolve().parents[1] / "migrations/0002_festival_images.sql"
+        self.db.executescript(migration.read_text())
+        rows, _ = sync.convert(*fixture(), TODAY)
+        self.apply(rows, "first", STAMP)
+        image = (AIR, "sha", b"webp", "image", "page", STAMP, 2)
+        self.db.execute("INSERT INTO festival_images VALUES (?, ?, ?, ?, ?, ?, ?)", image)
+        rows["festivals"] = [row for row in rows["festivals"] if row["festival_id"] != AIR]
+        rows["editions"] = [row for row in rows["editions"] if row["festival_id"] != AIR]
+        self.assertEqual(sync.counts(rows), {"festivals": 1, "editions": 1, "lineups": 2, "articles_links": 1})
+        self.apply(rows, "second", LATER)
+        self.assertEqual(self.db.execute("SELECT festival_id FROM festivals").fetchall(), [(LP,)])
+        self.assertEqual(self.db.execute("SELECT * FROM festival_images").fetchall(), [image])
+
     def test_byte_limit_and_multibatch_counts(self):
         rows, _ = sync.convert(*fixture(), TODAY)
         rows["lineups"] = [

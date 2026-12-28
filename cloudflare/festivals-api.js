@@ -1,6 +1,8 @@
 import { trigramFold } from './sqlite-trigram-fold.js';
 import genreGroups from './genre-groups.json' with { type: 'json' };
 
+import imageOverrides from './festival-image-overrides.json' with { type: 'json' };
+
 const ROOT = '/api/festivals';
 const TIERS = ['directory', 'editorial'];
 const ISO_COUNTRIES = new Set(('AD AE AF AG AI AL AM AO AQ AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT BV BW BY BZ ' +
@@ -445,6 +447,132 @@ async function festivalDetail(db, id) {
   return { ...festival(row), editions };
 }
 
+const imageVersions = new WeakMap();
+const imageVersion = /^[a-f0-9]{16}$/;
+
+const imageVersionsTtl = 3600_000;
+
+async function readImageVersions(db, cache, key) {
+  try {
+    const cached = await cache?.match(key);
+    if (cached?.status === 200) {
+      const { until, entries } = await cached.json();
+      const now = Date.now();
+      if (Number.isSafeInteger(until) && until > now && until <= now + imageVersionsTtl
+          && Array.isArray(entries) && entries.every(entry => Array.isArray(entry) && entry.length === 2
+            && typeof entry[0] === 'string' && /^[a-z0-9-]+$/.test(entry[0])
+            && typeof entry[1] === 'string' && imageVersion.test(entry[1]))) {
+        const versions = new Map(entries);
+        if (versions.size === entries.length) return { until, versions };
+      }
+    }
+  } catch {
+    // 壊れたコピーや Cache API の障害時は D1 から読む。
+  }
+
+  const { success, results } = await db.prepare(
+    'SELECT festival_id, substr(sha, 1, 16) AS sha FROM festival_images',
+  ).all();
+  if (!success) throw new Error('Image versions unavailable');
+  const entries = results
+    .filter(({ festival_id, sha }) => /^[a-z0-9-]+$/.test(festival_id) && imageVersion.test(sha))
+    .map(({ festival_id, sha }) => [festival_id, sha]);
+  return { until: Date.now() + imageVersionsTtl, versions: new Map(entries), entries };
+}
+
+function loadImageVersions(db, cache, url, ctx) {
+  const previous = imageVersions.get(db);
+  if (previous && Date.now() < previous.until) return previous.result;
+  const state = { until: Infinity };
+  imageVersions.set(db, state);
+  const key = new Request(new URL('/api/_internal/festival-image-versions-v1', url));
+  let timer;
+  const loading = readImageVersions(db, cache, key).then(({ until, versions, entries }) => {
+    if (imageVersions.get(db) === state) {
+      state.until = until;
+      state.result = Promise.resolve(versions);
+    }
+    if (entries && cache && imageVersions.get(db) === state) {
+      const store = async () => {
+        try {
+          await cache.put(key, new Response(JSON.stringify({ until, entries }), {
+            headers: { 'Content-Type': 'application/json', 'Cache-Control': 'public, max-age=3600' },
+          }));
+        } catch {
+          // 保存できなくても取得済みの版を返す。
+        }
+      };
+      const saving = store();
+      ctx?.waitUntil?.(saving);
+    }
+    return versions;
+  }).catch(() => {
+    state.until = Date.now() + 30_000;
+    return null;
+  });
+  const timeout = new Promise(resolve => {
+    timer = setTimeout(() => {
+      state.until = Date.now() + 30_000;
+      ctx?.waitUntil?.(loading);
+      resolve(null);
+    }, 1_000);
+  });
+  state.result = Promise.race([loading, timeout]).finally(() => clearTimeout(timer));
+  return state.result;
+}
+
+async function listResponse(data, imageInfo, head) {
+  const versions = await imageInfo;
+  for (const item of data.items) {
+    const id = item.festival_id;
+    const version = versions?.get(id);
+    item.image_url = imageOverrides[id] !== 'none' && /^[a-z0-9-]+$/.test(id) && imageVersion.test(version)
+      ? `${ROOT}/${id}/image?v=${version}` : null;
+  }
+  return response(data, 200, head, versions ? {} : { 'Cache-Control': 'public, max-age=30' });
+}
+
+async function festivalImage(db, url, id, version, head, ctx, notFound, unavailable) {
+  const key = new Request(`${url.origin}${ROOT}/${id}/image?v=${version}`);
+  let cache;
+  let cached;
+  try {
+    cache = globalThis.caches?.default;
+    cached = await cache?.match(key);
+  } catch {
+    // キャッシュが読めない場合は D1 の画像を使う。
+  }
+  try {
+    // キャッシュがあっても公開状態を主キーで確認する。
+    const row = await db.prepare(`SELECT i.sha, CASE WHEN substr(i.sha, 1, 16) = ? THEN NULL ELSE i.image END AS image
+      FROM festival_images i JOIN festivals f ON f.festival_id = i.festival_id
+      WHERE i.festival_id = ? AND ${visible}`).bind(cached?.status === 200 ? version : '', id).first();
+    if (!row) return notFound();
+    const current = row.sha.slice(0, 16) === version;
+    if (current && cached?.status === 200) {
+      return head ? new Response(null, { headers: cached.headers }) : cached;
+    }
+    const bytes = row.image instanceof ArrayBuffer ? new Uint8Array(row.image)
+      : Array.isArray(row.image) ? Uint8Array.from(row.image) : row.image;
+    if (!(bytes instanceof Uint8Array)) return unavailable();
+    const headers = {
+      'Content-Type': 'image/webp',
+      'X-Content-Type-Options': 'nosniff',
+      'X-Robots-Tag': 'noindex',
+      'Cache-Control': `public, max-age=${current ? 86400 : 300}`,
+      'Content-Length': String(bytes.byteLength),
+    };
+    if (current && cache && !head) {
+      const store = () => cache.put(key, new Response(bytes, { headers })).catch(() => {});
+      if (ctx?.waitUntil) ctx.waitUntil(store());
+      else await store();
+    }
+    return new Response(head ? null : bytes, { headers });
+  } catch {
+    return unavailable();
+  }
+}
+
 export async function festivalsApi(request, env, ctx) {
   const head = request.method === 'HEAD';
   const error = (status, code, message, extra) => response({ code, message }, status, head, extra);
@@ -456,12 +584,20 @@ export async function festivalsApi(request, env, ctx) {
   const listing = url.pathname === ROOT;
   const detail = /^\/api\/festivals\/([^/]+)$/.exec(url.pathname);
   const notFound = () => error(404, 'not_found', 'The requested page was not found.');
+  const unavailable = () => error(503, 'database_unavailable', 'Festival information is unavailable. Try again later.');
+  const image = /^\/api\/festivals\/([a-z0-9-]+)\/image$/.exec(url.pathname);
+  if (image) {
+    const versions = url.searchParams.getAll('v');
+    const id = image[1];
+    if (imageOverrides[id] === 'none' || versions.length !== 1 || !imageVersion.test(versions[0])) return notFound();
+    if (!env?.DB) return unavailable();
+    return festivalImage(env.DB, url, id, versions[0], head, ctx, notFound, unavailable);
+  }
   if (!listing && !detail) return notFound();
   const id = detail?.[1];
   if (id && !/^[a-z0-9-]+$/.test(id)) {
     return error(400, 'invalid_id', 'Use lowercase ASCII letters, digits, and hyphens in the ID.');
   }
-  const unavailable = () => error(503, 'database_unavailable', 'Festival information is unavailable. Try again later.');
   let filters;
   try {
     filters = listing ? parameters(url.searchParams) : null;
@@ -472,13 +608,14 @@ export async function festivalsApi(request, env, ctx) {
   if (!env?.DB) return unavailable();
 
   const today = todayInJapan.format(new Date());
-  url.search = new URLSearchParams({ as_of: today, ...(filters && { filters: JSON.stringify(filters), list_version: '2' }) });
+  url.search = new URLSearchParams({ as_of: today, ...(filters && { filters: JSON.stringify(filters), list_version: '3' }) });
   const key = new Request(url);
   let cache;
   try {
     cache = globalThis.caches?.default;
     const cached = await cache?.match(key);
     if (cached?.status === 200) {
+      if (listing) return listResponse(await cached.json(), loadImageVersions(env.DB, cache, url, ctx), head);
       return head ? new Response(null, { status: 200, headers: cached.headers }) : cached;
     }
   } catch {
@@ -487,9 +624,12 @@ export async function festivalsApi(request, env, ctx) {
 
   let data;
   let snapshot;
+  let imageInfo;
   try {
     if (listing) {
-      snapshot = await loadSnapshot(env.DB, cache, ctx);
+      const loading = loadSnapshot(env.DB, cache, ctx);
+      imageInfo = loadImageVersions(env.DB, cache, url, ctx);
+      snapshot = await loading;
       try {
         data = listFestivals(snapshot, filters, today);
       } catch (cause) {
@@ -506,6 +646,7 @@ export async function festivalsApi(request, env, ctx) {
   if (!data) return notFound();
   const body = JSON.stringify(data);
   if (cache && (!snapshot || Date.now() - snapshot.created < snapshotTtl)) {
+    // 画像 URL はキャッシュを返す時点の指定ファイルで決める。
     const store = async () => {
       try {
         await cache.put(key, jsonResponse(body, 200));
@@ -516,7 +657,7 @@ export async function festivalsApi(request, env, ctx) {
     if (ctx?.waitUntil) ctx.waitUntil(store());
     else await store();
   }
-  return jsonResponse(head ? null : body, 200);
+  return listing ? listResponse(data, imageInfo, head) : jsonResponse(head ? null : body, 200);
 }
 
 export { editionFields, editionValue, festival, festivalFields, ISO_COUNTRIES, parameters, visible };
