@@ -4,7 +4,7 @@ import { pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
 
 const day = 86_400_000;
-const userAgent = 'Mozilla/5.0 (compatible; LinkCheck/1.0)';
+const userAgent = 'LinkCheck/1.0';
 const redirects = new Set([301, 302, 303, 307, 308]);
 
 function httpUrl(value, base) {

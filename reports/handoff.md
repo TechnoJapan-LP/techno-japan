@@ -22192,3 +22192,29 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 - **変更したパターン**: `scripts/check_top_intro.mjs` の `open()` の待ち時間。
 - **未確認の類似パターン**: 同じように読み込み完了を待つ他のブラウザ検査の上限は調べていない。
 - **次の担当への注意・判断待ち**: 本番の画面・Publish pipeline・認証済み CMS・CMS の Publish・実機は、この記録の時点では**未確認**。
+
+## 2026-12-28 世界フェス検索: 「情報の修正を送る」リンクと毎日の自動チェック（本番未反映）
+
+### 実施
+- 検索結果の各カードに mailto リンク（英 `Report a correction` / 日「情報の修正を送る」）を追加。宛先は press@techno-japan.media。件名にフェス名、本文に Festival ID と検索ページの URL が入る。
+- `scripts/db/festival_health.mjs` と `.github/workflows/festival-health.yml` を追加。毎日 JST 7:00 と手動で、公開 API を読み、リンク切れ・機械では確認できず・別サイトへの転送・終了後90日以内で結果が未確認のフェスを Actions のサマリーに出す。書き込み・トークンの使用なし。問題が見つかってもジョブは成功のまま（失敗は処理自体が動かない時だけ）。
+
+### コミット
+- ブランチ `finder-corrections`（main 4c3d37f35 の上）。push していない。
+
+### 検証
+- `check_festival_health.mjs`（Node 20）、`check_festival_finder.mjs`（日英 × 1440 / 390px）、`check_asset_versions.py` 成功。`preflight.sh` の全件は未実行（push 前に行う）。
+- 手元（http://localhost:8799/festival-finder.html、`?lang=ja`、1440 / 390 / 320px）でドイツを選択: 23件のカードすべてにリンクが1つ、高さ 44px、横はみ出し 0、例外 0、メールの件名・本文は期待どおり。
+- 本番の公開 API で日次チェックを実行: 開催予定164件、URL 222件、リンク切れ0、機械では確認できず16、転送4、結果が未確認42（90日より前は499）。
+
+### 変更したパターン
+- カード末尾のリンク1種、`festival-finder.css` / `.js` の `?v=2`、preflight への検査1件の追加。
+- User-Agent は `LinkCheck/1.0`。`Mozilla/5.0 (compatible; …)` だと MIRA・Kappa FuturFestival・Sunny Side などが接続を切り、誤って「接続できず」になった（実測）。
+
+### 未確認の類似パターン
+- 実際のメールアプリの起動と送信、iPhone 実機での表示: 未確認。
+- GitHub Actions 上での日次チェックの実行: 未確認（main に入るまで動かせない）。
+
+### 次の担当への注意・判断待ち
+- 403 / 402 / 5xx は「リンク切れ」と呼ばない。Maiden Voyage の公式サイト2つが 402（サイトの停止の可能性）、The Crave は証明書の不備。どちらも人の確認待ち。
+- 本番への反映はユーザーの確認待ち。

@@ -96,7 +96,7 @@ async function fetcher(url, options) {
   if (url.origin === base) return fetch(url, options);
   assert.equal(options.method, 'GET');
   assert.equal(options.redirect, 'manual');
-  assert.equal(options.headers['User-Agent'], 'Mozilla/5.0 (compatible; LinkCheck/1.0)');
+  assert.equal(options.headers['User-Agent'], 'LinkCheck/1.0');
   if (active.has(url.hostname)) hostOverlap = true;
   active.add(url.hostname);
   maxActive = Math.max(maxActive, active.size);
