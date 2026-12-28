@@ -5,8 +5,8 @@
     <link>https://techno-japan.media</link>
     <description>Japan&apos;s underground techno and house music media platform.</description>
     <language>ja-JP</language>
-    <lastBuildDate>Sat, 26 Dec 2026 18:03:52 +0900</lastBuildDate>
-    <!-- items-hash: cf66c8b31df1ffac019f47f53438faea458348d910a15a03e94b1cd3fd51be55 -->
+    <lastBuildDate>Mon, 28 Dec 2026 23:40:31 +0900</lastBuildDate>
+    <!-- items-hash: 2997c7e01a353a3181a38134fc9868b58e0a18d2ea6c9bfeee5bba1a8071b16c -->
     <atom:link href="https://techno-japan.media/rss.xml" rel="self" type="application/rss+xml"/>
     <item>
       <title>Nippachi Festival</title>
@@ -437,6 +437,14 @@
       <link>https://techno-japan.media/articles/weekend-select-2026-12-25.html</link>
       <guid isPermaLink="true">https://techno-japan.media/articles/weekend-select-2026-12-25.html</guid>
       <pubDate>Sat, 26 Dec 2026 00:00:00 +0900</pubDate>
+      <category>GUIDE</category>
+      <description></description>
+    </item>
+    <item>
+      <title>New Year’s Eve Parties 2027 | 年越しを迎えるフロア、全国19のパーティー</title>
+      <link>https://techno-japan.media/articles/new-years-eve-parties-2027-guide.html</link>
+      <guid isPermaLink="true">https://techno-japan.media/articles/new-years-eve-parties-2027-guide.html</guid>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 +0900</pubDate>
       <category>GUIDE</category>
       <description></description>
     </item>

@@ -1,2 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9"/>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
+  <url>
+    <loc>https://techno-japan.media/articles/new-years-eve-parties-2027-guide.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TECHNO JAPAN</news:name>
+        <news:language>ja</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-28T00:00:00+09:00</news:publication_date>
+      <news:title>New Year’s Eve Parties 2027 | 年越しを迎えるフロア、全国19のパーティー</news:title>
+    </news:news>
+  </url>
+</urlset>
