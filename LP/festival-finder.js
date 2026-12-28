@@ -59,16 +59,9 @@
     held: ['Last held: ', '前回の開催: '],
     unknown: ['Last listed dates (not confirmed): ', '過去の日程（開催は未確認）: '],
     noDates: ['Dates not listed', '日程未確認'],
-    checked: ['Last checked: ', '最終確認日：'],
-    unchecked: ['Not checked yet', '未確認'],
-    source: ['Source: ', '出典：'],
     details: ['View details', '詳細を見る'],
     official: ['Official site', '公式サイト'],
     instagram: ['Instagram', 'Instagram'],
-    correction: ['Report a correction', '情報の修正を送る'],
-    correctionSubject: ['Correction: ', '情報の修正: '],
-    correctionFields: ['What is incorrect?\r\n\r\nURL for the correct information:\r\n\r\n', '何が違うか：\r\n\r\n正しい情報の URL：\r\n\r\n'],
-    correctionPage: ['Search page: ', '検索ページ：'],
     cardLink: [(name, label) => `${label} – ${name}`, (name, label) => `${name}の${label}`],
     separator: [', ', '・'],
   };
@@ -267,13 +260,6 @@
     return { year, month: Number(month), day: Number(day) };
   }
 
-  function checkedDate(value) {
-    const date = dateParts(value);
-    if (!date) return '';
-    const { year, month, day } = date;
-    return ja ? `${year}年${month}月${day}日` : `${day} ${monthName(month)} ${year}`;
-  }
-
   function editionDate(edition) {
     const start = dateParts(edition?.date_start);
     if (!start) return ['—', t('noDates')];
@@ -372,27 +358,6 @@
       missing.className = 'finder-action finder-no-link';
       node.append(missing);
     }
-
-    const meta = element('div', '');
-    meta.className = 'finder-meta';
-    const checked = checkedDate(item.last_verified);
-    meta.append(element('span', checked ? t('checked') + checked : t('unchecked')));
-    const source = httpUrl(edition?.source_url);
-    if (source) {
-      const link = element('a', t('source') + source.hostname.replace(/^www\./, ''));
-      externalLink(link, source);
-      meta.append(link);
-    }
-    const correction = element('a', t('correction'));
-    correction.className = 'finder-correction';
-    correction.setAttribute('aria-label', t('cardLink', item.name, correction.textContent));
-    const name = item.name.replace(/[\p{Cc}\u2028\u2029]/gu, ' ');
-    const subject = encodeURIComponent(t('correctionSubject') + name);
-    const body = encodeURIComponent(t('correctionFields')
-      + `Festival ID: ${item.festival_id}\r\n${t('correctionPage')}${window.location.href}`);
-    correction.href = `mailto:press@techno-japan.media?subject=${subject}&body=${body}`;
-    meta.append(correction);
-    node.append(meta);
     return node;
   }
 

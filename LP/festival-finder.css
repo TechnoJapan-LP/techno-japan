@@ -186,10 +186,10 @@
 .finder-card {
   display: grid;
   grid-template-columns: minmax(0, 232px) minmax(0, 1fr) minmax(0, 200px) 200px 150px;
-  grid-template-areas: "when who where image action" ". meta meta image .";
-  gap: 10px clamp(12px, 2vw, 28px);
+  grid-template-areas: "when who where image action";
+  column-gap: clamp(12px, 2vw, 28px);
   align-items: start;
-  padding: 22px 0 8px;
+  padding: 22px 0 16px;
   border-bottom: 1px solid var(--line);
 }
 .finder-card:hover { border-color: var(--line-strong); }
@@ -208,7 +208,7 @@
 .finder-where { grid-area: where; color: var(--meta); }
 .finder-where p:first-child { font: 400 28px/1.28 var(--font-display); color: var(--text); }
 [lang="ja"] .finder-where p:first-child { font-size: 20px; }
-.finder-image { grid-area: image; display: block; width: 200px; height: 105px; object-fit: cover; margin-bottom: 13px; }
+.finder-image { grid-area: image; display: block; width: 200px; height: 105px; object-fit: cover; }
 .finder-action { grid-area: action; }
 .finder-action[target="_blank"]::after { content: '↗' / ''; }
 .finder-no-link { font-size: 14px; color: var(--meta); }
@@ -227,24 +227,6 @@
 .finder .finder-button[hidden] { display: none; }
 .finder .finder-button:hover { border-color: var(--text); }
 .finder .finder-button:disabled { opacity: .55; cursor: default; }
-.finder-meta {
-  grid-area: meta;
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  column-gap: 20px;
-  font-size: 13px;
-  color: var(--meta);
-}
-.finder-meta a {
-  display: inline-flex;
-  align-items: center;
-  color: inherit;
-  text-decoration: underline;
-  text-decoration-color: var(--text-a40);
-  text-underline-offset: 4px;
-}
-.finder-meta a:hover { color: var(--text); }
 .finder #finder-pagination:not([hidden]) {
   display: flex;
   align-items: center;
@@ -305,15 +287,15 @@
   .finder .finder-past-list { margin-top: 20px; }
   .finder-card {
     grid-template-columns: minmax(0, 1fr) auto;
-    grid-template-areas: "when image" "who who" "where action" "meta meta";
+    grid-template-areas: "when image" "who who" "where action";
     gap: 10px 12px;
-    padding: 18px 0 4px;
+    padding: 18px 0 12px;
   }
   .finder-card:not(:has(.finder-image)) .finder-when { grid-column: 1 / -1; }
   .finder-when { font-size: 13px; }
   .finder .finder-date { font-size: 25px; }
   .finder .finder-date + p { margin-top: 3px; }
-  .finder-image { width: 126px; height: 66px; margin: 0; justify-self: end; }
+  .finder-image { width: 126px; height: 66px; justify-self: end; }
   .finder .finder-who :is(h2, h3) { font-size: 32px; }
   .finder .finder-genres { margin-top: 4px; }
   .finder-where { font-size: 15px; }
@@ -321,7 +303,6 @@
   [lang="ja"] .finder-where p:first-child { font-size: 17px; }
   .finder .finder-action { align-self: center; max-width: 156px; }
   .finder .finder-action.finder-button { padding: 0 12px; font-size: 14px; }
-  .finder-meta span { width: 100%; }
   .finder #finder-pagination:not([hidden]) { flex-wrap: wrap; }
   .finder #finder-page { order: -1; width: 100%; text-align: center; }
   .finder #finder-pagination button { flex: 1; }
