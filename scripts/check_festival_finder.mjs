@@ -45,7 +45,7 @@ async function until(predicate, label) {
 const lp = fileURLToPath(new URL('../LP/', import.meta.url));
 const pagePath = '/festival-finder.html';
 const base = 'https://finder.test';
-const namePayload = '<img src=x onerror="window.finderXss=true">';
+const namePayload = `<img src=x onerror="window.finderXss=true"> & ? # % ' \ncc:other@example.test\u0001`;
 const year = new Date().getUTCFullYear() + 1;
 const longName = '連続した文字'.repeat(40);
 const fixtures = [
@@ -318,6 +318,42 @@ try {
     await change('status', 'all');
     await query('status', 'all');
     await resultCount(3, ja);
+    const correctionLabel = ja ? '情報の修正を送る' : 'Report a correction';
+    const corrections = await evaluate(`[...document.querySelectorAll('.finder-card')].map(card => {
+      const links = card.querySelectorAll('.finder-correction');
+      const link = links[0];
+      return {
+        count: links.length, last: card.lastElementChild === link, label: link.textContent,
+        aria: link.getAttribute('aria-label'), href: link.getAttribute('href'),
+        target: link.hasAttribute('target'), page: location.href,
+      };
+    })`);
+    for (const [index, correction] of corrections.entries()) {
+      const { name, festival_id } = fixtures[index];
+      assert.equal(correction.count, 1);
+      assert.equal(correction.last, true);
+      assert.equal(correction.label, correctionLabel);
+      assert.equal(correction.aria, ja ? `${name}の${correctionLabel}` : `${correctionLabel} – ${name}`);
+      assert.equal(correction.target, false);
+      const [recipient, query] = correction.href.split('?');
+      assert.equal(recipient, 'mailto:press@techno-japan.media');
+      assert.deepEqual(query.split('&').map(part => {
+        const [key, value] = part.split('=');
+        return [key, decodeURIComponent(value)];
+      }), [
+        ['subject', (ja ? '情報の修正: ' : 'Correction: ') + name.replace(/[\n\u0001]/g, ' ')],
+        ['body', (ja ? '何が違うか：\r\n\r\n正しい情報の URL：\r\n\r\n' : 'What is incorrect?\r\n\r\nURL for the correct information:\r\n\r\n')
+          + `Festival ID: ${festival_id}\r\n${ja ? '検索ページ：' : 'Search page: '}${correction.page}`],
+      ]);
+      assert.match(query, /%20/);
+      assert.doesNotMatch(query, /\+/);
+    }
+    await evaluate(`document.querySelector('.finder-correction').addEventListener('click', event => {
+      event.preventDefault();
+      window.correctionActivated = event.currentTarget.href;
+    }, { once: true })`);
+    await keyboardClick('.finder-correction');
+    assert.equal(await evaluate('window.correctionActivated'), corrections[0].href);
     assert.deepEqual(await countryLabels(), [allCountries, ...[de(1), jp(2)]
       .sort((a, b) => new Intl.Collator(lang).compare(a[1], b[1]))]);
     const safe = await evaluate(`(() => {
@@ -331,8 +367,8 @@ try {
         detailTarget: editorial.target,
         external: directory.href, target: directory.target, rel: directory.rel,
         unknown: cards[1].textContent.includes(${JSON.stringify(ja ? '過去の日程（開催は未確認）: ' : 'Last listed dates (not confirmed): ')}),
-        source: [...cards[0].querySelectorAll('a')].slice(1).map(a => [a.textContent, a.href, a.target, a.rel]),
-        unsafeSource: cards[1].querySelectorAll('a').length !== 1,
+        source: [...cards[0].querySelectorAll('a:not(.finder-correction)')].slice(1).map(a => [a.textContent, a.href, a.target, a.rel]),
+        unsafeSource: cards[1].querySelectorAll('a:not(.finder-correction)').length !== 1,
         overflow: Math.max(document.documentElement.scrollWidth, document.body.scrollWidth) > innerWidth
           || [...document.querySelectorAll('.finder, .finder *')].some(node => {
             const rect = node.getBoundingClientRect();
@@ -355,7 +391,7 @@ try {
     await keyboardClick('#finder-next');
     await query('page', '2');
     await hasResultText(ja ? '前回の開催: ' : 'Last held: ');
-    assert.deepEqual(await evaluate(`[...document.querySelectorAll('#finder-results a')].map(a => [a.textContent, a.href])`), [
+    assert.deepEqual(await evaluate(`[...document.querySelectorAll('#finder-results a:not(.finder-correction)')].map(a => [a.textContent, a.href])`), [
       [ja ? '公式サイト' : 'Official site', 'https://example.test/festival'],
       [ja ? '出典：example.test' : 'Source: example.test', 'https://example.test/festival'],
     ]);

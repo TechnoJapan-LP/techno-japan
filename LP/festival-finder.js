@@ -60,6 +60,10 @@
     details: ['View details', '詳細を見る'],
     official: ['Official site', '公式サイト'],
     instagram: ['Instagram', 'Instagram'],
+    correction: ['Report a correction', '情報の修正を送る'],
+    correctionSubject: ['Correction: ', '情報の修正: '],
+    correctionFields: ['What is incorrect?\r\n\r\nURL for the correct information:\r\n\r\n', '何が違うか：\r\n\r\n正しい情報の URL：\r\n\r\n'],
+    correctionPage: ['Search page: ', '検索ページ：'],
     cardLink: [(name, label) => `${label} – ${name}`, (name, label) => `${name}の${label}`],
     separator: [', ', '・'],
   };
@@ -280,6 +284,15 @@
       externalLink(link, source);
       node.append(link);
     }
+    const correction = element('a', t('correction'));
+    correction.className = 'finder-correction';
+    correction.setAttribute('aria-label', t('cardLink', item.name, correction.textContent));
+    const name = item.name.replace(/[\p{Cc}\u2028\u2029]/gu, ' ');
+    const subject = encodeURIComponent(t('correctionSubject') + name);
+    const body = encodeURIComponent(t('correctionFields')
+      + `Festival ID: ${item.festival_id}\r\n${t('correctionPage')}${window.location.href}`);
+    correction.href = `mailto:press@techno-japan.media?subject=${subject}&body=${body}`;
+    node.append(correction);
     return node;
   }
 

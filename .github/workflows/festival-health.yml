@@ -1,0 +1,29 @@
+name: Festival health check
+
+on:
+  schedule:
+    - cron: '0 22 * * *' # JST 7:00
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Set up Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: '20'
+      - name: Check public festival information
+        shell: bash
+        run: |
+          report=$(mktemp "$RUNNER_TEMP/festival-health.XXXXXXXX")
+          node scripts/db/festival_health.mjs --out "$report" >/dev/null
+          head -n 1 "$report"
+          cat "$report" >> "$GITHUB_STEP_SUMMARY"

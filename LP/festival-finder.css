@@ -94,6 +94,11 @@
   text-decoration: underline;
 }
 
+.finder-card a.finder-correction {
+  font-size: 14px;
+  color: var(--text-a75);
+}
+
 #finder-pagination:not([hidden]) {
   display: flex;
   align-items: center;
