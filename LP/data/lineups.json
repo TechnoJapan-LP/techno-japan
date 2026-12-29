@@ -1,6 +1,6 @@
 {
-  "_generatedAt": "2026-12-23T07:38:55.794Z",
-  "count": 5307,
+  "_generatedAt": "2026-12-29T09:53:48.114Z",
+  "count": 5316,
   "items": [
     {
       "EDITION_ID": "waifu-2026",
@@ -34010,6 +34010,60 @@
       "ACT_LABEL": "Zemög",
       "SET_TYPE": "dj",
       "SORT": "12"
+    },
+    {
+      "EDITION_ID": "e-groove-2026-2",
+      "ACT_LABEL": "Conny",
+      "SET_TYPE": "dj",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "e-groove-2026-2",
+      "ACT_LABEL": "DJ SHINTARO",
+      "SET_TYPE": "dj",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "e-groove-2026-2",
+      "ACT_LABEL": "EICHI ABE",
+      "SET_TYPE": "dj",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "e-groove-2026-2",
+      "ACT_LABEL": "Hi",
+      "SET_TYPE": "dj",
+      "SORT": "4"
+    },
+    {
+      "EDITION_ID": "e-groove-2026-2",
+      "ACT_LABEL": "JUN INAGAWA",
+      "SET_TYPE": "dj",
+      "SORT": "5"
+    },
+    {
+      "EDITION_ID": "e-groove-2026-2",
+      "ACT_LABEL": "Naoki Ikawa",
+      "SET_TYPE": "dj",
+      "SORT": "6"
+    },
+    {
+      "EDITION_ID": "e-groove-2026-2",
+      "ACT_LABEL": "Squall",
+      "SET_TYPE": "dj",
+      "SORT": "7"
+    },
+    {
+      "EDITION_ID": "e-groove-2026-2",
+      "ACT_LABEL": "Yutei",
+      "SET_TYPE": "dj",
+      "SORT": "8"
+    },
+    {
+      "EDITION_ID": "e-groove-2026-2",
+      "ACT_LABEL": "Tosho",
+      "SET_TYPE": "live",
+      "SORT": "9"
     }
   ]
 }
