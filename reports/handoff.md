@@ -22341,3 +22341,66 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 ### 次の担当への注意・判断待ち
 - マージはユーザーの判断待ち。
 - 画像の取り込みは「今後の開催」にないフェスの画像を消すため、直す前に会期中に取り込みが走ると画像が消える。次の定期実行は 2027-01-04（月）。
+
+
+## 2026-12-29 記事の開催情報欄
+
+### 実施
+
+- `[[event]]` のフェスIDから開催回を選び、日程・会場・公式URL・状況を静的HTMLに出力。カードとJSON-LDは同じ開催回を参照する。海外の先行対象は Wonderfruit と Awakenings Upclose。
+- CMSのフェス選択で開催情報を入力し、同じレンダラーでプレビューする。公開APIから取得した必要項目は `LP/data/article-festivals.json` に保存する。
+- 日次D1同期成功後、`pages` のキュー内でJSONを更新する。差分がある場合は同じワークフローで配信を行い、成功後に生成物とJSONをコミットする。`[skip ci]` のコミットを次の配信トリガーに使わない。[GitHub Actions の workflow_run 仕様](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#workflow_run)
+
+### コミット
+
+- `article-event-info`。基点は `origin/main` の `e6bd229f7`。この引き継ぎを実装と同じローカルコミットに含める。push・本番反映は承認後。
+
+### 検証
+
+- 同じビルド時刻と保存済みの画像寸法表を使用して、全79記事HTML・189カードを3段階で比較。サイト掲載フェスで76枚（JA 39 / EN 37）、海外先行2件で4枚（JA 2 / EN 2）が変化した。
+- ローカルChromeの `/articles/awakenings-upclose-2027-info.html` と `/en/articles/awakenings-upclose-2027-info.html` を幅1440pxと390px（DPR 3・タッチ有効）で確認。カードへスクロールでき、表示日程とJSON-LDが一致。公式リンクが表示され、詳細ページへのリンクは出なかった。
+- ローカルChromeの `/cms.html?cb=article-event-info` を幅1440pxと390pxで確認。国内フェス選択で日程・会場・URLが入り、本文挿入・プレビュー・フォーム再表示後も出演者が残った。海外フェス選択で、公開APIの実応答を使ったローカル応答から日程とURLが入り、キャンセル後に本文が保たれた。GASの応答は模擬データを使用。
+- 関連検査は記事ショートコード（開催回選択、日英の日付・状態、カレンダー、ID・JSONなし）、スナップショット（成功・差分なし・失敗時の既存保持）、フェスAPI（SQLite、キャッシュ）、CMS本番表示プレビュー。
+- `TJ_BUILD_NOW=2026-12-29T10:13:45Z bash scripts/preflight.sh` を省略なしで1回実行し、全151件成功。
+
+### 変更したパターン
+
+- 開始日一致、同年で180日以内の単一候補、同年に1開催の月指定を解決。候補なし・複数は手入力とビルド警告。翌年追加時も記事の開催年を維持する。
+- 開催状況は中止・延期・終了。最終日は会場の現地日付で判定し、タイムゾーン不明時は日本時間。記事で指定した出演者を優先。詳細ページのないフェスは公式リンクを表示する。
+
+<details>
+<summary>変わったカード一覧（サイト掲載フェス76枚）</summary>
+
+- `denki-bodhisattva-2026-info` — `ev-2026-1` (JA)、`ev-denki-bodhisattva-2026-1` (EN)
+- `intergalactic-2026-info` — `ev-intergalactic-festival-1` (JA/EN)
+- `japan-festival-2026-november` — `ev-event-5` (JA)、`ev-grow-the-culture-open-air-1` (JA/EN)、`ev-mutek-4` (JA/EN)、`ev-prox-3` (JA/EN)、`ev-raptvana-6` (JA/EN)、`ev-resonance-7` (JA/EN)、`ev-sangenjaya-art-music-festival-2` (JA/EN)、`ev-soul-beat-asia-5` (EN)、`ev-takarajima-8` (JA/EN)
+- `japan-festival-2026-october` — `ev-annahme-5` (JA/EN)、`ev-each-story-2` (JA/EN)、`ev-festival-de-frue-8` (EN)、`ev-festival-de-frue-9` (JA)、`ev-intergalactic-festival-4` (JA/EN)、`ev-labyrinth-3` (JA/EN)、`ev-lost-amp-find-6` (JA/EN)、`ev-parallel-world-8` (JA)、`ev-sawagi-festival-7` (JA/EN)、`ev-synapse-festival-1` (JA/EN)
+- `japan-festival-2026-september` — `ev-big-fun-2` (JA/EN)、`ev-circus-odaiba-7` (JA/EN)、`ev-colors-presents-soundcamp-5` (JA/EN)、`ev-detox-12` (JA/EN)、`ev-e-groove-6` (JA/EN)、`ev-event-11` (JA)、`ev-ffkt-10` (JA/EN)、`ev-forest-sound-camp-1` (JA/EN)、`ev-odyssey-9` (JA/EN)、`ev-otsukimi-8` (JA/EN)、`ev-re-birth-festival-3` (JA/EN)、`ev-ringo-fes-11` (EN)、`ev-ultra-japan-4` (JA/EN)
+- `kyotophonie-2027-info` — `ev-kyotophonie-1` (JA)
+- `mutek-jp-2026-info` — `ev-mutek-1` (JA/EN)
+- `nippachi-2026-info` — `ev-nippachi-festival-1` (JA/EN)
+- `resonance-2026-info` — `ev-resonance-1` (JA/EN)
+- `rural-2027-lineup` — `ev-rural-1` (JA/EN)
+- `sawagi-festival-2026-info` — `ev-sawagi-festival-2026-1` (JA/EN)
+- `topia-2026-info` — `ev-topia-1` (JA/EN)
+- `treak-2026-info` — `ev-treks-2026-1` (JA/EN)
+
+</details>
+
+<details>
+<summary>変わったカード一覧（海外先行4枚）</summary>
+
+- `asia-festival-2026-second` — `ev-wonderfruit-14` (JA/EN)
+- `awakenings-upclose-2027-info` — `ev-awakenings-upclose-1` (JA/EN)
+
+</details>
+
+### 未確認の類似パターン
+
+- 認証済みの本番CMSでの保存、Publish pipeline の実行、定期ワークフローによる本番配信は実機未確認。
+- Chromeでは日英の記事・CMSをエミュレーションで確認。物理スマホでの操作と外部サイトへの遷移先の表示は未確認。
+
+### 次の担当への注意・判断待ち
+
+- 承認後に公開経路を確認する。CMS更新が本番に反映されたら Cmd+Shift+R で読み直す。
+- 先行2件は記事IDとカード名で紐づけている。記事のシートにフェスIDを追加したら、そのIDが優先される。

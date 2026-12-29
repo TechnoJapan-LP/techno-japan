@@ -45,6 +45,7 @@ jobs:
           if [[ "$EVENT_NAME" == schedule ]]; then MODE=execute; fi
           if [[ "$MODE" == execute && ( -z "$CLOUDFLARE_API_TOKEN" || -z "$CLOUDFLARE_ACCOUNT_ID" ) ]]; then
             echo "::notice::D1 のトークンまたはアカウント ID が未登録のため同期を省略します。"
+            if [[ "$EVENT_NAME" == schedule ]]; then exit 1; fi
             exit 0
           fi
 

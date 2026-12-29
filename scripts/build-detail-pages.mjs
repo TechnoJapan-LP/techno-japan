@@ -27,7 +27,7 @@ import { fileURLToPath } from 'node:url';
 import { articleBodySlot, linksTo, planFestivalStories, planStoryLinks, storyEvidence, storyTiming, tokyoStoryDate } from './lib/story-links.mjs';
 import { imageSizeAttrs } from './lib/image-size.mjs';
 import { addHeadingPhraseBreaks, clauseBreaks } from './lib/phrase-breaks.mjs';
-import { autolinkArtists, parseEvents, renderArticleShortcodes } from '../LP/article-shortcodes.js';
+import { autolinkArtists, parseEvents, renderArticleShortcodes, resolveEvent, siteEventFestival, withArticleFestivalIds } from '../LP/article-shortcodes.js';
 import { articleMatchesArtist, artistNameMatches } from './lib/artist-page-utils.mjs';
 import { articleEditionFor } from './lib/article-edition.mjs';
 import { articleRefIds, ENTITY_MARK_RE, prioritizeEntityArticles, venueNameMatches, venueStoryNames } from './lib/article-entity-links.mjs';
@@ -1102,9 +1102,9 @@ function bilingualBody(ja, en, pageLang, extraClass = '') {
   return `<div class="detail-body${extraClass ? ` ${extraClass}` : ''}"><p lang="${jaT ? 'ja' : 'en'}">${esc(only)}</p></div>`;
 }
 // 本文中の [[festival:id]] / [[artist:id]] / [[venue:id]] を詳細ページへのリンクに変換
-function buildEventFestivalData({ festivals = [], editionsByFestival = new Map(), lineupsByEdition = new Map(), artists = [] }) {
+function buildEventFestivalData({ directory = {}, festivals = [], editionsByFestival = new Map(), lineupsByEdition = new Map(), artists = [] }) {
   const artistsById = new Map(artists.map((artist) => [String(artist.id), artist]));
-  return Object.fromEntries(festivals.map((f) => {
+  return { ...directory, ...Object.fromEntries(festivals.map((f) => {
     const editions = [...(editionsByFestival.get(String(f.id)) || [])].sort((a, b) => {
       const ap = editionKeyParts(editionIdentifier(a)), bp = editionKeyParts(editionIdentifier(b));
       return bp.year - ap.year || bp.seq - ap.seq;
@@ -1119,10 +1119,11 @@ function buildEventFestivalData({ festivals = [], editionsByFestival = new Map()
       : [];
     const img = f.image || f.flyer;
     return [String(f.id), {
+      ...siteEventFestival(f, editions, isPublishedFestival(f)),
       ...(img ? { imageHtml: `<img ${dimensionAttrs(cardImagePath(img))} src="/${cardImagePath(img)}"${cardSrcsetAttr(img)} alt="${esc(f.name)}" loading="lazy" decoding="async">` } : {}),
       ...(lineup.length ? { lineup } : {}),
     }];
-  }).filter(([, value]) => value.imageHtml || value.lineup));
+  })) };
 }
 
 function buildArtistCardData(artists = []) {
@@ -1153,7 +1154,9 @@ function makeEntityResolver(data, festivalData = null, artistData = null) {
     /* 記事のイベントカードの「過ぎた」印（is-past）は、article-shortcodes.js がその時の日付で付ける（CMS のプレビュー用）。
        生成ページには書かない: ビルドの時刻で中身が変わると、GitHub の自動検査（作り直しとコミット済みの一致）が
        日付が過ぎただけで落ちる。印はページのスクリプト（detail.js）が日本時間の今日で付ける（2026-12）。 */
-    return renderArticleShortcodes(entityHtml, { lang, festivalIds, festivalData, artistData }).html
+    return renderArticleShortcodes(entityHtml, {
+      lang, festivalIds, festivalData, artistData, now: buildNow(), warn: console.warn,
+    }).html
       .replace(/<article class="tj-event is-past/g, '<article class="tj-event');
   };
 }
@@ -1187,7 +1190,7 @@ function validateArticleShortcodes(data) {
       }
       artistCardRe.lastIndex = 0;
       try {
-        renderArticleShortcodes(text, { lang, festivalIds: table.festival });
+        renderArticleShortcodes(text, { lang, festivalIds: table.festival, festivalData: data.articleFestivals });
       } catch (error) {
         errors.push(`${article.id || '(no-id)'}[${lang}]: ${error.message}`);
       }
@@ -2586,7 +2589,10 @@ function articlePage(a, resolveEntities, lang = 'ja', festivals = [], editionsBy
       : {}),
     url: canonical,
   };
-  const eventJsonLd = articleEvents.map((event) => {
+  const eventJsonLd = articleEvents.map((original) => {
+    const data = original.festivalId && Object.hasOwn(festivalData || {}, original.festivalId)
+      ? festivalData[original.festivalId] : null;
+    const event = resolveEvent(original, data, lang, buildNow());
     const eventFestivalId = String(event.festivalId || festivalId).trim();
     const eventFestival = eventFestivalId
       ? (festivals || []).find((f) => String(f.id) === eventFestivalId && isPublishedFestival(f))
@@ -2598,11 +2604,13 @@ function articlePage(a, resolveEntities, lang = 'ja', festivals = [], editionsBy
       '@context': 'https://schema.org',
       '@type': 'Event',
       name: event.name,
-      ...(event.date.start ? { startDate: event.date.start, endDate: event.date.end || event.date.start } : {}),
+      ...(event.date.start
+        ? { startDate: event.date.start, endDate: event.date.end || event.date.start }
+        : event.enriched && event.date.tba ? { startDate: event.date.tba } : {}),
       location: venue
         ? {
             '@type': 'Place',
-            name: venue.name,
+            name: event.enriched ? event.place : venue.name,
             ...(eventAddress ? { address: eventAddress } : {}),
             ...(venue.lat && venue.lng ? { geo: { '@type': 'GeoCoordinates', latitude: venue.lat, longitude: venue.lng } } : {}),
           }
@@ -2613,9 +2621,11 @@ function articlePage(a, resolveEntities, lang = 'ja', festivals = [], editionsBy
           },
       eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
       ...eventLdShared({ festival: eventFestival, edition: eventEdition, editions: editionsByFestival.get(eventFestivalId) || [], lang }),
-      eventStatus: editionStatusLd(eventEdition?.STATUS),
+      eventStatus: event.enriched
+        ? editionStatusLd(event.status)
+        : editionStatusLd(eventEdition?.STATUS),
       ...(event.url ? { url: event.url } : {}),
-      ...(eventFestivalId ? { sameAs: [`${BASE}/festivals/${eventFestivalId}.html`] } : {}),
+      ...(eventFestivalId && event.hasPage !== false ? { sameAs: [`${BASE}/festivals/${eventFestivalId}.html`] } : {}),
       ...((event.artists.length ? event.artists : festivalData?.[event.festivalId]?.lineup || []).length
         ? { performer: (event.artists.length ? event.artists : festivalData[event.festivalId].lineup).map((name) => ({ '@type': 'Person', name })) }
         : {}),
@@ -2848,6 +2858,7 @@ function editionStatusLd(status) {
     soldout: 'EventScheduled',
     finished: 'EventScheduled',
     cancelled: 'EventCancelled',
+    postponed: 'EventPostponed',
   };
   const value = values[String(status || '').trim().toLowerCase()];
   /* 空欄・規約外（published 等が36件ある。§9-79）は EventScheduled を出す。
@@ -5612,10 +5623,16 @@ function main() {
   const now = buildNow();
   // Freeze the clock for every downstream helper in this pipeline.
   if (!process.env.TJ_BUILD_NOW) process.env.TJ_BUILD_NOW = now.toISOString();
-  const sourceArticles = Array.isArray(data.ARTICLES) ? data.ARTICLES : [];
+  const snapshot = path.join(LP_DIR, 'data', 'article-festivals.json');
+  const articleFestivals = fs.existsSync(snapshot) ? JSON.parse(fs.readFileSync(snapshot, 'utf8')) : {};
+  const sourceArticles = (data.ARTICLES || []).map(article => ({
+    ...article,
+    body: withArticleFestivalIds(article.body, article.id, articleFestivals),
+    body_en: withArticleFestivalIds(article.body_en, article.id, articleFestivals),
+  }));
   // Validate scheduled articles before filtering them so a future article cannot
   // become invalid at the moment it is released.
-  validateArticleShortcodes({ ...data, ARTICLES: sourceArticles });
+  validateArticleShortcodes({ ...data, ARTICLES: sourceArticles, articleFestivals });
   const invalidScheduled = sourceArticles.filter((article) => String(article?.status || '').trim().toLowerCase() === 'scheduled' && !parsePublishAt(article?.publishAt));
   invalidScheduled.forEach((article) => console.warn(`⚠️ scheduled記事 ${article.id || '(no-id)'} の publishAt を解釈できません。非公開として扱います。`));
   const pendingArticles = sourceArticles.filter((article) => String(article?.status || '').trim().toLowerCase() === 'scheduled' && parsePublishAt(article?.publishAt)?.getTime() > now.getTime());
@@ -5667,12 +5684,12 @@ function main() {
     if (!lineupsByEdition.has(key)) lineupsByEdition.set(key, []);
     lineupsByEdition.get(key).push(row);
   }
-  const festivalData = buildEventFestivalData({ festivals: FESTIVALS, editionsByFestival, lineupsByEdition, artists: ARTISTS });
+  const festivalData = buildEventFestivalData({ directory: articleFestivals, festivals: FESTIVALS, editionsByFestival, lineupsByEdition, artists: ARTISTS });
   const artistData = buildArtistCardData(ARTISTS);
   const resolveEntities = makeEntityResolver({ ARTISTS, FESTIVALS, VENUES, ARTICLES }, festivalData, artistData);
   // Re-check the actual public set so a live article cannot link to a future
   // scheduled article whose page is intentionally absent.
-  validateArticleShortcodes({ ARTISTS, FESTIVALS, VENUES, ARTICLES });
+  validateArticleShortcodes({ ARTISTS, FESTIVALS, VENUES, ARTICLES, articleFestivals });
   const authorIndex = buildAuthorIndex(AUTHORS, ARTICLES);
 
   // CMS未接続のローカル確認用。通常ビルドには一切含めず、reports配下へ

@@ -298,3 +298,62 @@ for (const host of [...hosts, 'https://www.mixcloud.com']) assert.ok(buildFrames
 assert.deepEqual(cmsFrames?.sort(), hosts.sort(), 'CMS frame-src');
 
 console.log('article shortcodes: assertions passed');
+
+// The same resolution runs in static generation and in the CMS.
+const manual = '[[event|Test|2027-07-16〜2027-07-18|Manual venue|https://manual.test/|Article artist||fest]]';
+const exact = {
+  start: '2027-07-16', end: '2027-07-19', location: 'Main Hall', locationJa: 'メインホール',
+  pref: 'Tokyo', country: 'JP',
+};
+const nextYear = { ...exact, start: '2028-07-14', end: '2028-07-17' };
+for (const lang of ['ja', 'en']) {
+  function card(editions, options = {}) {
+    const { source = manual, now = '2027-07-19T14:59:59Z', hasPage = true, warn, ...overrides } = options;
+    return renderArticleShortcodes(source, {
+      lang, now: new Date(now), warn,
+      festivalData: { fest: { editions, has_page: hasPage, url: 'https://official.test/', lineup: ['Fallback artist'], ...overrides } },
+    }).html;
+  }
+  const ended = lang === 'ja' ? /class="tj-event-status">終了/ : /class="tj-event-status">ENDED/;
+  const selected = card([nextYear, exact]);
+  assert.match(selected, lang === 'ja' ? /2027年7月16日\(金\)〜19日\(月\)/ : /Fri 16 – Mon 19 July 2027/);
+  assert.match(selected, lang === 'ja' ? /メインホール, Tokyo/ : /Main Hall, Tokyo/);
+  assert.match(selected, /https:\/\/official\.test\//);
+  assert.match(selected, /Article artist/);
+  assert.doesNotMatch(selected, /Fallback artist/);
+  assert.doesNotMatch(selected, ended);
+  assert.match(card([exact], { now: '2027-07-19T15:00:00Z' }), ended);
+  const moved = { ...exact, start: '2027-08-06', end: '2027-08-08' };
+  assert.match(card([nextYear, moved]), /data-start="2027-08-06"/);
+  const warnings = [];
+  for (const editions of [[nextYear], [moved, { ...moved, start: '2027-08-05' }]]) {
+    const fallback = card(editions, { warn: message => warnings.push(message) });
+    assert.match(fallback, /data-end="2027-07-18"/);
+    assert.match(fallback, /Manual venue/);
+    assert.match(fallback, /https:\/\/manual\.test\//);
+  }
+  assert.equal(warnings.length, 2);
+  for (const [status, ja, en] of [['cancelled', '中止', 'CANCELLED'], ['postponed', '延期', 'POSTPONED']]) {
+    const result = card([{ ...exact, status }], { now: '2027-07-20T00:00:00Z' });
+    assert.match(result, /<s>.*<\/s>/);
+    assert.ok(result.includes(lang === 'ja' ? ja : en));
+    assert.doesNotMatch(result, ended);
+  }
+  assert.match(card([{ ...exact, start: '2027-06' }], { source: manual.replace('2027-07-16〜2027-07-18', '2027-06') }),
+    lang === 'ja' ? /2027年6月 日程未定/ : /June 2027, dates TBA/);
+  assert.match(card([exact], { source: manual.replace('2027-07-16〜2027-07-18', '2027-06') }), /data-start="2027-07-16"/);
+  const acrossYears = { ...exact, start: '2027-12-31', end: '2028-01-01' };
+  assert.match(card([acrossYears], { source: manual.replace('2027-07-16〜2027-07-18', '2027-12-31') }),
+    lang === 'ja' ? /2027年12月31日\(金\)〜2028年1月1日\(土\)/ : /Fri 31 December 2027 – Sat 1 January 2028/);
+  assert.doesNotMatch(card([exact], { hasPage: false }), /FESTIVAL PAGE|tj-event-name-link/);
+  assert.match(card([{ ...exact, location: '', locationJa: '' }]), /Manual venue/);
+  const noId = manual.replace('||fest]]', ']]');
+  const options = { lang, now: new Date('2027-07-19T14:59:59Z') };
+  assert.equal(renderArticleShortcodes(noId, options).html, card([exact], { source: noId }));
+  assert.equal(renderArticleShortcodes(noId, options).html, renderArticleShortcodes(noId, { ...options, festivalData: {} }).html);
+  const calendarHtml = html => html.split('<nav class="tj-calendar"')[1];
+  assert.equal(calendarHtml(card([moved], { source: manual + '\n[[calendar]]' })),
+    calendarHtml(renderArticleShortcodes(manual + '\n[[calendar]]', options).html));
+}
+
+await import('./check_article_festival_snapshot.mjs');

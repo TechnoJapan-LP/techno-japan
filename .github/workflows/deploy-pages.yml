@@ -15,6 +15,10 @@ on:
       - '.github/workflows/regression-check.yml'
       - '.github/workflows/deploy-pages.yml'
   workflow_dispatch:
+  workflow_run:
+    workflows: [D1 festival sync]
+    types: [completed]
+    branches: [main]
 
 permissions:
   # 再生成した LP を同じデプロイでコミットし、次回の生成差分を残さない。
@@ -49,7 +53,10 @@ concurrency:
 # 経緯は AUDIT §9-39。
 jobs:
   resolve-main:
-    if: "${{ !startsWith(github.event.head_commit.message, 'cms: publish') }}"
+    if: >-
+      ${{ (github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success'
+        && github.event.workflow_run.event == 'schedule'))
+        && !startsWith(github.event.head_commit.message, 'cms: publish') }}
     runs-on: ubuntu-latest
     outputs:
       sha: ${{ steps.main.outputs.sha }}
@@ -90,24 +97,40 @@ jobs:
         with:
           node-version: '20'
 
+      # workflow_run joins the same pages queue as the normal deployment.
+      # Deploy directly from this job, including when the generated commit uses [skip ci].
+      - name: Refresh article festival data after D1 sync
+        id: article-festivals
+        if: github.event_name == 'workflow_run'
+        run: |
+          node scripts/fetch-article-festivals.mjs
+          if [[ -n "$(git status --porcelain -- LP/data/article-festivals.json)" ]]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Set build clock
+        if: github.event_name != 'workflow_run' || steps.article-festivals.outputs.changed == 'true'
         run: echo "TJ_BUILD_NOW=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_ENV"
 
       # 回帰検査と同じ生成をデプロイ直前にも行う。ここで作られた LP が
       # 実際に Cloudflare へ配信されるため、コミット漏れで古い生成物を出さない。
       - name: Build detail pages for deployment
+        if: github.event_name != 'workflow_run' || steps.article-festivals.outputs.changed == 'true'
         run: node scripts/build-detail-pages.mjs
 
       - name: Check article and festival story links
+        if: github.event_name != 'workflow_run' || steps.article-festivals.outputs.changed == 'true'
         run: node scripts/check_story_links.mjs
 
       # 詳細ページの再生成で公開状態が変わるため、Google News sitemap も
       # 毎回同じ生成物コミットへ含める。fetch-depth: 0 により sitemap.xml
       # の git 履歴ベース lastmod を維持する。
       - name: Generate sitemaps for deployment
+        if: github.event_name != 'workflow_run' || steps.article-festivals.outputs.changed == 'true'
         run: python3 scripts/generate-sitemap.py
 
       - name: Commit generated output
+        if: github.event_name != 'workflow_run'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
@@ -124,11 +147,13 @@ jobs:
       # 開発中のコンパニオンアプリは本番に出さない（リポジトリ/ローカルには残す）。
       # 公開する準備ができたら、この step を削除するだけでデプロイ対象に戻る。
       - name: Exclude in-development app from deploy
+        if: github.event_name != 'workflow_run' || steps.article-festivals.outputs.changed == 'true'
         run: rm -rf ./LP/app
 
       # 本番の配信先は Cloudflare のみ。GitHub Pages への配信は段階5（2026-12-18）で削除。
       # 切り戻すには段階5のコミットを revert して push し、配信後に DNS only に戻す（docs/design/CLOUDFLARE_MIGRATION.md）。
       - name: Deploy to Cloudflare (production)
+        if: github.event_name != 'workflow_run' || steps.article-festivals.outputs.changed == 'true'
         timeout-minutes: 10
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -142,3 +167,14 @@ jobs:
           node scripts/build-cloudflare-headers.mjs LP/_headers
           npx --yes wrangler@4.20.0 deploy
           rm -f LP/_headers
+
+
+      - name: Save article festival snapshot and generated pages
+        if: github.event_name == 'workflow_run' && steps.article-festivals.outputs.changed == 'true'
+        run: |
+          git restore -- LP/app
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A LP/
+          git commit -m "data: refresh article festivals and generated pages [skip ci]"
+          git push origin HEAD:main
