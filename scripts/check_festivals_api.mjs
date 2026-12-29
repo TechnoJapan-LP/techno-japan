@@ -848,5 +848,22 @@ for (const month of [12, 1]) {
   assert.equal(result.items[0].next_edition.edition_id, 'ongoing-range-winter', query);
   assert.deepEqual(result, await sqlList(DB, parameters(new URLSearchParams(query)), '2030-12-31'), query);
 }
-sqlite.close();
 console.log('✅ 開催中の回（会期の境界・開催ステータス・月別・次回の順序）');
+
+// A client request cannot bypass the shared detail cache.
+{
+  globalThis.caches = cache;
+  const url = 'https://example.test/api/festivals/beta';
+  const db = binding(sqlite);
+  const firstDetail = await worker.fetch(new Request(url), { DB: db }, ctx);
+  assert.equal(firstDetail.status, 200);
+  await drain();
+  const withoutDatabase = binding(sqlite);
+  withoutDatabase.prepare = () => { throw new Error('unexpected D1 access'); };
+  assert.equal((await worker.fetch(new Request(url), { DB: withoutDatabase }, ctx)).status, 200);
+  assert.equal((await worker.fetch(new Request(url, {
+    headers: { 'Cache-Control': 'no-cache' },
+  }), { DB: withoutDatabase }, ctx)).status, 200);
+  delete globalThis.caches;
+}
+sqlite.close();

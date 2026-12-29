@@ -146,6 +146,9 @@ jobs:
           python3 scripts/build-image-derivatives.py
           node scripts/build-image-dimensions.mjs
 
+      - name: Fetch newly referenced article festivals
+        run: node scripts/fetch-article-festivals.mjs --missing-only
+
       - name: Build detail pages
         run: node scripts/build-detail-pages.mjs
 

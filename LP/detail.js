@@ -164,13 +164,21 @@
     update();
   }
 
-  /* 記事のイベントカード（[[event|…]]）の「過ぎた」印。終わりの日（data-end）が日本時間の今日より前なら is-past。
-     台本は印を生成ページに書かない（ビルドの時刻で生成ページの中身を変えないため。2026-12）。 */
+  /* 開催地の最終日が終わったカードにだけ終了を表示する。 */
   function markPastEvents() {
-    var today = new Date(Date.now() + 9 * 60 * 60 * 1000).toISOString().slice(0, 10);
+    var now = new Date();
+    var dates = new Map();
     document.querySelectorAll('.tj-event[data-end]').forEach(function (card) {
+      var tz = card.getAttribute('data-tz') || 'Asia/Tokyo';
+      if (!dates.has(tz)) {
+        dates.set(tz, new Intl.DateTimeFormat('sv-SE', { timeZone: tz }).format(now));
+      }
       var end = card.getAttribute('data-end') || '';
-      if (/^\d{4}-\d{2}-\d{2}$/.test(end) && end < today) card.classList.add('is-past');
+      var badge = card.querySelector('.tj-event-status');
+      if (badge && badge.dataset.status !== 'ended') return;
+      var past = /^\d{4}-\d{2}-\d{2}$/.test(end) && end < dates.get(tz);
+      card.classList.toggle('is-past', past);
+      if (badge) badge.hidden = !past;
     });
   }
 

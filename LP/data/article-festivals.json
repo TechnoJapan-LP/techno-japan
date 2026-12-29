@@ -1,0 +1,48 @@
+{
+  "awakenings-upclose": {
+    "name": "AWAKENINGS Upclose",
+    "has_page": false,
+    "url": "https://www.awakenings.com/en/",
+    "editions": [
+      {
+        "start": "2027-05-15",
+        "end": "2027-05-16",
+        "location": null,
+        "locationJa": null,
+        "country": "NL",
+        "status": "scheduled"
+      },
+      {
+        "start": "2026-05-16",
+        "end": "2026-05-17",
+        "location": null,
+        "locationJa": null,
+        "country": "NL",
+        "status": "unknown"
+      },
+      {
+        "start": "2025-05-17",
+        "end": "2025-05-18",
+        "location": null,
+        "locationJa": null,
+        "country": "NL",
+        "status": "unknown"
+      }
+    ]
+  },
+  "wonderfruit": {
+    "name": "Wonderfruit",
+    "has_page": false,
+    "url": "https://wonderfruit.co/",
+    "editions": [
+      {
+        "start": "2026-12-03",
+        "end": "2026-12-07",
+        "location": null,
+        "locationJa": null,
+        "country": "TH",
+        "status": "unknown"
+      }
+    ]
+  }
+}

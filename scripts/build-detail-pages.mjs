@@ -27,7 +27,7 @@ import { fileURLToPath } from 'node:url';
 import { articleBodySlot, linksTo, planFestivalStories, planStoryLinks, storyEvidence, storyTiming, tokyoStoryDate } from './lib/story-links.mjs';
 import { imageSizeAttrs } from './lib/image-size.mjs';
 import { addHeadingPhraseBreaks, clauseBreaks } from './lib/phrase-breaks.mjs';
-import { autolinkArtists, parseEvents, renderArticleShortcodes } from '../LP/article-shortcodes.js';
+import { autolinkArtists, parseEvents, renderArticleShortcodes, resolveEvent, siteEventFestival, withArticleFestivalIds } from '../LP/article-shortcodes.js';
 import { articleMatchesArtist, artistNameMatches } from './lib/artist-page-utils.mjs';
 import { articleEditionFor } from './lib/article-edition.mjs';
 import { articleRefIds, ENTITY_MARK_RE, prioritizeEntityArticles, venueNameMatches, venueStoryNames } from './lib/article-entity-links.mjs';
@@ -77,7 +77,7 @@ const DATA_PATH = path.join(LP_DIR, 'data.js');
    次に共通ルールを触ったときは 226ページに新CSSが届かない。
    呼び出し側で上書きできる引数にしておくと同じことが起きるので定数にする。
    CSS を変更したら、ここを上げて全詳細ページを再生成する。AUDIT §9-44。 */
-const DETAIL_CSS_VERSION = 130;   // フェスの写真上に開催日を表示
+const DETAIL_CSS_VERSION = 131;   // フェスの写真上に開催日を表示
 // 122: 記事の写真の上の種類の札に暗い地を敷いた（検収の直し）。 121: 区画の見出しを英語だけにした（使わなくなった日本語と英字の2段の指定を外した）。120: 黒基調に戻した（編集部の決定 2026-12-23）。119: 段D の検収の直し（出演のつなぎの文字を --meta の色に・コメントの言い方）。118: ユニットF（本文の写真を改修前の幅に戻す・単独の小さなリンクの押せる高さ・段落の中の ql-font-bebas）。117: main の取り込みの後の直し（Bandcamp のプレーヤーの枠を暗い地に）。116: main の取り込み（main 側の 112 は記事本文のプレーヤーの CSS。枝の 112〜115 と番号が重なったので両方より上げた）。115: 段B の直し（本文の見出しと段落の中の ql-size・ql-font を打ち消す）。114: ユニット3（本文 17px・小見出し・題の下の1行・区画の見出しの日本語）。2026-12-18 読みやすさ改修（明るい地・12px の下限・本文の色の打ち消し）。113: 検収の直し（写真の上の区画の地・縦書きの幕・赤い面のボタン・メニューの言語の切替）
 
 /* 記事ページの演出アセット。**べた書きしないこと。**
@@ -98,7 +98,7 @@ const ARTICLE_FX_CSS_VERSION = 30;   // 30: JS なし・動きを減らす設定
    （変更しても次のビルドで戻り、直したつもりが直らない）。 */
 const COMMON_JS_VERSION = 25;   // 2026-12-18 言語の切替で絞り込みを引き継ぐ
 const COMMON_CSS_VERSION = 71;   // 70: 位置へ飛ぶリンクの行き先の間（#main-content・#statement）。 69: SUBSCRIBE を乗せた時の赤い面をやめた（検収の直し）。 68: メニューと絞り込みの札と一覧の題を英語だけの1段に（編集部の決定（2026-12-23））。67: 黒基調に戻した（編集部の決定 2026-12-23）。線の背景を出す。66: 頭のコメントをリポジトリの中で通じる文に（main 取り込みの段の直し）。65: ユニット4（分け方の絞り込みの札・一覧の日本語の題。使っていない流れる文字の指定を外した）。2026-12-18 読みやすさ改修。64: 入力欄の薄い字を --meta に（検収の直し）
-const DETAIL_JS_VERSION = 9;     // 8: share-sheet.js の版（共有の窓の札を英語に）。2026-12-18 share-sheet.css の版。7: 記事のイベントカードの is-past をページで付ける
+const DETAIL_JS_VERSION = 10;     // 8: share-sheet.js の版（共有の窓の札を英語に）。2026-12-18 share-sheet.css の版。7: 記事のイベントカードの is-past をページで付ける
 const DATA_HUB_VERSION = 11;
 const SEARCH_JS_VERSION = 16;
 const LANG_TOGGLE_VERSION = 4;
@@ -1102,9 +1102,9 @@ function bilingualBody(ja, en, pageLang, extraClass = '') {
   return `<div class="detail-body${extraClass ? ` ${extraClass}` : ''}"><p lang="${jaT ? 'ja' : 'en'}">${esc(only)}</p></div>`;
 }
 // 本文中の [[festival:id]] / [[artist:id]] / [[venue:id]] を詳細ページへのリンクに変換
-function buildEventFestivalData({ festivals = [], editionsByFestival = new Map(), lineupsByEdition = new Map(), artists = [] }) {
+function buildEventFestivalData({ directory = {}, festivals = [], editionsByFestival = new Map(), lineupsByEdition = new Map(), artists = [] }) {
   const artistsById = new Map(artists.map((artist) => [String(artist.id), artist]));
-  return Object.fromEntries(festivals.map((f) => {
+  return { ...directory, ...Object.fromEntries(festivals.map((f) => {
     const editions = [...(editionsByFestival.get(String(f.id)) || [])].sort((a, b) => {
       const ap = editionKeyParts(editionIdentifier(a)), bp = editionKeyParts(editionIdentifier(b));
       return bp.year - ap.year || bp.seq - ap.seq;
@@ -1119,10 +1119,11 @@ function buildEventFestivalData({ festivals = [], editionsByFestival = new Map()
       : [];
     const img = f.image || f.flyer;
     return [String(f.id), {
+      ...siteEventFestival(f, editions, isPublishedFestival(f)),
       ...(img ? { imageHtml: `<img ${dimensionAttrs(cardImagePath(img))} src="/${cardImagePath(img)}"${cardSrcsetAttr(img)} alt="${esc(f.name)}" loading="lazy" decoding="async">` } : {}),
       ...(lineup.length ? { lineup } : {}),
     }];
-  }).filter(([, value]) => value.imageHtml || value.lineup));
+  })) };
 }
 
 function buildArtistCardData(artists = []) {
@@ -1143,18 +1144,18 @@ function buildArtistCardData(artists = []) {
 function makeEntityResolver(data, festivalData = null, artistData = null) {
   const table = { festival: data.FESTIVALS || [], artist: data.ARTISTS || [], venue: data.VENUES || [], article: data.ARTICLES || [] };
   const festivalIds = new Set(table.festival.map((x) => String(x.id || '').trim()).filter(Boolean));
-  return (html, lang = 'en') => {
+  return (html, lang = 'en', articleId) => {
     const entityHtml = String(html || '').replace(ENTITY_MARK_RE, (m, type, id, label) => {
     const rec = (table[type] || []).find((x) => x.id === id);
     const name = label || (rec && (rec.name || rec.title)) || id;
     const dir = type === 'article' ? 'articles' : type + 's';
     return `<a class="entity-link" href="/${dir}/${id}.html">${esc(name)}</a>`;
     });
-    /* 記事のイベントカードの「過ぎた」印（is-past）は、article-shortcodes.js がその時の日付で付ける（CMS のプレビュー用）。
-       生成ページには書かない: ビルドの時刻で中身が変わると、GitHub の自動検査（作り直しとコミット済みの一致）が
-       日付が過ぎただけで落ちる。印はページのスクリプト（detail.js）が日本時間の今日で付ける（2026-12）。 */
-    return renderArticleShortcodes(entityHtml, { lang, festivalIds, festivalData, artistData }).html
-      .replace(/<article class="tj-event is-past/g, '<article class="tj-event');
+    // 終了ラベルは detail.js が開催地の現地日付で出す。
+    return renderArticleShortcodes(entityHtml, {
+      lang, festivalIds, festivalData, artistData, now: null, placeJa,
+      warn: message => console.warn(`${articleId}[${lang}]: ${message}`),
+    }).html;
   };
 }
 
@@ -1187,7 +1188,7 @@ function validateArticleShortcodes(data) {
       }
       artistCardRe.lastIndex = 0;
       try {
-        renderArticleShortcodes(text, { lang, festivalIds: table.festival });
+        renderArticleShortcodes(text, { lang, festivalIds: table.festival, festivalData: data.articleFestivals });
       } catch (error) {
         errors.push(`${article.id || '(no-id)'}[${lang}]: ${error.message}`);
       }
@@ -2466,7 +2467,7 @@ function renderArticleBody(article, lang, resolveEntities, artists) {
   const linkedBody = autolinkArtists(body || '', artists);
   const headingReport = { page: `${lang === 'en' ? 'en/' : ''}articles/${article.id}.html`, changes: [], classSkips: [] };
   ARTICLE_HEADING_REPORTS.push(headingReport);
-  return addLocalImageSrcset(addDriveImageSrcset(addHtmlImageDimensions(normalizeArticleHeadingLevels(addHeadingPhraseBreaks(replaceMappedArticleImages(resolveEntities(linkedBody, lang), ARTICLE_IMAGE_MAP, path.join(__dirname, '..'))), headingReport))));
+  return addLocalImageSrcset(addDriveImageSrcset(addHtmlImageDimensions(normalizeArticleHeadingLevels(addHeadingPhraseBreaks(replaceMappedArticleImages(resolveEntities(linkedBody, lang, article.id), ARTICLE_IMAGE_MAP, path.join(__dirname, '..'))), headingReport))));
 }
 
 function articlePage(a, resolveEntities, lang = 'ja', festivals = [], editionsByFestival = new Map(), venues = [], festivalData = null, artists = [], authorIndex = new Map(), lineupsByEdition = new Map(), allArtists = [], storyPlan = null, preparedBody = null) {
@@ -2586,8 +2587,11 @@ function articlePage(a, resolveEntities, lang = 'ja', festivals = [], editionsBy
       : {}),
     url: canonical,
   };
-  const eventJsonLd = articleEvents.map((event) => {
-    const eventFestivalId = String(event.festivalId || festivalId).trim();
+  const eventJsonLd = articleEvents.map((original) => {
+    const data = original.festivalId && Object.hasOwn(festivalData || {}, original.festivalId)
+      ? festivalData[original.festivalId] : null;
+    const event = resolveEvent(original, data, lang, null, undefined, placeJa);
+    const eventFestivalId = String(event.festivalId ? (data ? event.festivalId : '') : festivalId).trim();
     const eventFestival = eventFestivalId
       ? (festivals || []).find((f) => String(f.id) === eventFestivalId && isPublishedFestival(f))
       : null;
@@ -2598,11 +2602,13 @@ function articlePage(a, resolveEntities, lang = 'ja', festivals = [], editionsBy
       '@context': 'https://schema.org',
       '@type': 'Event',
       name: event.name,
-      ...(event.date.start ? { startDate: event.date.start, endDate: event.date.end || event.date.start } : {}),
+      ...(event.date.start
+        ? { startDate: event.date.start, endDate: event.date.end || event.date.start }
+        : event.enriched && event.date.tba ? { startDate: event.date.tba } : {}),
       location: venue
         ? {
             '@type': 'Place',
-            name: venue.name,
+            name: event.enriched ? event.place : venue.name,
             ...(eventAddress ? { address: eventAddress } : {}),
             ...(venue.lat && venue.lng ? { geo: { '@type': 'GeoCoordinates', latitude: venue.lat, longitude: venue.lng } } : {}),
           }
@@ -2613,9 +2619,11 @@ function articlePage(a, resolveEntities, lang = 'ja', festivals = [], editionsBy
           },
       eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
       ...eventLdShared({ festival: eventFestival, edition: eventEdition, editions: editionsByFestival.get(eventFestivalId) || [], lang }),
-      eventStatus: editionStatusLd(eventEdition?.STATUS),
+      eventStatus: event.enriched
+        ? editionStatusLd(event.status)
+        : editionStatusLd(eventEdition?.STATUS),
       ...(event.url ? { url: event.url } : {}),
-      ...(eventFestivalId ? { sameAs: [`${BASE}/festivals/${eventFestivalId}.html`] } : {}),
+      ...(eventFestivalId && event.hasPage !== false ? { sameAs: [`${BASE}/festivals/${eventFestivalId}.html`] } : {}),
       ...((event.artists.length ? event.artists : festivalData?.[event.festivalId]?.lineup || []).length
         ? { performer: (event.artists.length ? event.artists : festivalData[event.festivalId].lineup).map((name) => ({ '@type': 'Person', name })) }
         : {}),
@@ -2848,6 +2856,7 @@ function editionStatusLd(status) {
     soldout: 'EventScheduled',
     finished: 'EventScheduled',
     cancelled: 'EventCancelled',
+    postponed: 'EventPostponed',
   };
   const value = values[String(status || '').trim().toLowerCase()];
   /* 空欄・規約外（published 等が36件ある。§9-79）は EventScheduled を出す。
@@ -5612,10 +5621,16 @@ function main() {
   const now = buildNow();
   // Freeze the clock for every downstream helper in this pipeline.
   if (!process.env.TJ_BUILD_NOW) process.env.TJ_BUILD_NOW = now.toISOString();
-  const sourceArticles = Array.isArray(data.ARTICLES) ? data.ARTICLES : [];
+  const snapshot = path.join(LP_DIR, 'data', 'article-festivals.json');
+  const articleFestivals = fs.existsSync(snapshot) ? JSON.parse(fs.readFileSync(snapshot, 'utf8')) : {};
+  const sourceArticles = (data.ARTICLES || []).map(article => ({
+    ...article,
+    body: withArticleFestivalIds(article.body, article.id, articleFestivals),
+    body_en: withArticleFestivalIds(article.body_en, article.id, articleFestivals),
+  }));
   // Validate scheduled articles before filtering them so a future article cannot
   // become invalid at the moment it is released.
-  validateArticleShortcodes({ ...data, ARTICLES: sourceArticles });
+  validateArticleShortcodes({ ...data, ARTICLES: sourceArticles, articleFestivals });
   const invalidScheduled = sourceArticles.filter((article) => String(article?.status || '').trim().toLowerCase() === 'scheduled' && !parsePublishAt(article?.publishAt));
   invalidScheduled.forEach((article) => console.warn(`⚠️ scheduled記事 ${article.id || '(no-id)'} の publishAt を解釈できません。非公開として扱います。`));
   const pendingArticles = sourceArticles.filter((article) => String(article?.status || '').trim().toLowerCase() === 'scheduled' && parsePublishAt(article?.publishAt)?.getTime() > now.getTime());
@@ -5667,12 +5682,12 @@ function main() {
     if (!lineupsByEdition.has(key)) lineupsByEdition.set(key, []);
     lineupsByEdition.get(key).push(row);
   }
-  const festivalData = buildEventFestivalData({ festivals: FESTIVALS, editionsByFestival, lineupsByEdition, artists: ARTISTS });
+  const festivalData = buildEventFestivalData({ directory: articleFestivals, festivals: FESTIVALS, editionsByFestival, lineupsByEdition, artists: ARTISTS });
   const artistData = buildArtistCardData(ARTISTS);
   const resolveEntities = makeEntityResolver({ ARTISTS, FESTIVALS, VENUES, ARTICLES }, festivalData, artistData);
   // Re-check the actual public set so a live article cannot link to a future
   // scheduled article whose page is intentionally absent.
-  validateArticleShortcodes({ ARTISTS, FESTIVALS, VENUES, ARTICLES });
+  validateArticleShortcodes({ ARTISTS, FESTIVALS, VENUES, ARTICLES, articleFestivals });
   const authorIndex = buildAuthorIndex(AUTHORS, ARTICLES);
 
   // CMS未接続のローカル確認用。通常ビルドには一切含めず、reports配下へ
@@ -6012,7 +6027,7 @@ ${FAVICON_TAGS}
   }
 }
 
-export { SHOW_ABOUT_TEAM, SHOW_TOUR, artistPage, normalizeTour, tourPage, fillTopTour, TOUR_FORM_FIELDS, venueMetaDescriptionHasCapacity, venueMetaDescription, venueIntroHasCapacity, venueGeneratedDescription, artistBookingHtml, editionEventLd, festivalPage, prepareContentDateSnapshots };
+export { articlePage, makeEntityResolver, SHOW_ABOUT_TEAM, SHOW_TOUR, artistPage, normalizeTour, tourPage, fillTopTour, TOUR_FORM_FIELDS, venueMetaDescriptionHasCapacity, venueMetaDescription, venueIntroHasCapacity, venueGeneratedDescription, artistBookingHtml, editionEventLd, festivalPage, prepareContentDateSnapshots };
 
 if (path.basename(process.argv[1] || '') === 'build-detail-pages.mjs') {
   // 詳細ページとハブが同じ最新寸法を参照できるよう、ページ生成時だけ先に再生成する。
