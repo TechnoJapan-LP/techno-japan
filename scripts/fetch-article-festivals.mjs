@@ -31,16 +31,25 @@ export async function refreshArticleFestivals({ source, output, request = fetch,
       records[id] = cached[id];
       continue;
     }
-    const response = await request(`https://techno-japan.media/api/festivals/${id}`, {
-      signal: AbortSignal.timeout(15000),
-      headers: { Accept: 'application/json', 'Cache-Control': 'no-cache' },
-    });
-    if (!response.ok) throw new Error(`${id}: 公開 API が HTTP ${response.status} を返しました`);
-    const data = await response.json();
-    if (data.festival_id !== id || typeof data.has_page !== 'boolean' || !Array.isArray(data.editions)) {
-      throw new Error(`${id}: 公開 API の応答形式が不正です`);
+    try {
+      const response = await request(`https://techno-japan.media/api/festivals/${id}`, {
+        signal: AbortSignal.timeout(15000),
+        headers: { Accept: 'application/json' },
+      });
+      if (response.status === 404) {
+        console.warn(`::warning::${id}: 公開 API が HTTP 404 を返しました。スナップショットから除外します。`);
+        continue;
+      }
+      if (!response.ok) throw new Error(`公開 API が HTTP ${response.status} を返しました`);
+      const data = await response.json();
+      if (data.festival_id !== id || typeof data.has_page !== 'boolean' || !Array.isArray(data.editions)) {
+        throw new Error('公開 API の応答形式が不正です');
+      }
+      records[id] = publicEventFestival(data);
+    } catch (error) {
+      if (Object.hasOwn(cached, id)) records[id] = cached[id];
+      console.warn(`::warning::${id}: ${error.message}`);
     }
-    records[id] = publicEventFestival(data);
   }
   const next = JSON.stringify(records, null, 2) + '\n';
   if (next === previous) return false;

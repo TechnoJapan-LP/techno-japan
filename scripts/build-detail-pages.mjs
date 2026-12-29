@@ -77,7 +77,7 @@ const DATA_PATH = path.join(LP_DIR, 'data.js');
    次に共通ルールを触ったときは 226ページに新CSSが届かない。
    呼び出し側で上書きできる引数にしておくと同じことが起きるので定数にする。
    CSS を変更したら、ここを上げて全詳細ページを再生成する。AUDIT §9-44。 */
-const DETAIL_CSS_VERSION = 130;   // フェスの写真上に開催日を表示
+const DETAIL_CSS_VERSION = 131;   // フェスの写真上に開催日を表示
 // 122: 記事の写真の上の種類の札に暗い地を敷いた（検収の直し）。 121: 区画の見出しを英語だけにした（使わなくなった日本語と英字の2段の指定を外した）。120: 黒基調に戻した（編集部の決定 2026-12-23）。119: 段D の検収の直し（出演のつなぎの文字を --meta の色に・コメントの言い方）。118: ユニットF（本文の写真を改修前の幅に戻す・単独の小さなリンクの押せる高さ・段落の中の ql-font-bebas）。117: main の取り込みの後の直し（Bandcamp のプレーヤーの枠を暗い地に）。116: main の取り込み（main 側の 112 は記事本文のプレーヤーの CSS。枝の 112〜115 と番号が重なったので両方より上げた）。115: 段B の直し（本文の見出しと段落の中の ql-size・ql-font を打ち消す）。114: ユニット3（本文 17px・小見出し・題の下の1行・区画の見出しの日本語）。2026-12-18 読みやすさ改修（明るい地・12px の下限・本文の色の打ち消し）。113: 検収の直し（写真の上の区画の地・縦書きの幕・赤い面のボタン・メニューの言語の切替）
 
 /* 記事ページの演出アセット。**べた書きしないこと。**
@@ -98,7 +98,7 @@ const ARTICLE_FX_CSS_VERSION = 30;   // 30: JS なし・動きを減らす設定
    （変更しても次のビルドで戻り、直したつもりが直らない）。 */
 const COMMON_JS_VERSION = 25;   // 2026-12-18 言語の切替で絞り込みを引き継ぐ
 const COMMON_CSS_VERSION = 71;   // 70: 位置へ飛ぶリンクの行き先の間（#main-content・#statement）。 69: SUBSCRIBE を乗せた時の赤い面をやめた（検収の直し）。 68: メニューと絞り込みの札と一覧の題を英語だけの1段に（編集部の決定（2026-12-23））。67: 黒基調に戻した（編集部の決定 2026-12-23）。線の背景を出す。66: 頭のコメントをリポジトリの中で通じる文に（main 取り込みの段の直し）。65: ユニット4（分け方の絞り込みの札・一覧の日本語の題。使っていない流れる文字の指定を外した）。2026-12-18 読みやすさ改修。64: 入力欄の薄い字を --meta に（検収の直し）
-const DETAIL_JS_VERSION = 9;     // 8: share-sheet.js の版（共有の窓の札を英語に）。2026-12-18 share-sheet.css の版。7: 記事のイベントカードの is-past をページで付ける
+const DETAIL_JS_VERSION = 10;     // 8: share-sheet.js の版（共有の窓の札を英語に）。2026-12-18 share-sheet.css の版。7: 記事のイベントカードの is-past をページで付ける
 const DATA_HUB_VERSION = 11;
 const SEARCH_JS_VERSION = 16;
 const LANG_TOGGLE_VERSION = 4;
@@ -1144,20 +1144,18 @@ function buildArtistCardData(artists = []) {
 function makeEntityResolver(data, festivalData = null, artistData = null) {
   const table = { festival: data.FESTIVALS || [], artist: data.ARTISTS || [], venue: data.VENUES || [], article: data.ARTICLES || [] };
   const festivalIds = new Set(table.festival.map((x) => String(x.id || '').trim()).filter(Boolean));
-  return (html, lang = 'en') => {
+  return (html, lang = 'en', articleId) => {
     const entityHtml = String(html || '').replace(ENTITY_MARK_RE, (m, type, id, label) => {
     const rec = (table[type] || []).find((x) => x.id === id);
     const name = label || (rec && (rec.name || rec.title)) || id;
     const dir = type === 'article' ? 'articles' : type + 's';
     return `<a class="entity-link" href="/${dir}/${id}.html">${esc(name)}</a>`;
     });
-    /* 記事のイベントカードの「過ぎた」印（is-past）は、article-shortcodes.js がその時の日付で付ける（CMS のプレビュー用）。
-       生成ページには書かない: ビルドの時刻で中身が変わると、GitHub の自動検査（作り直しとコミット済みの一致）が
-       日付が過ぎただけで落ちる。印はページのスクリプト（detail.js）が日本時間の今日で付ける（2026-12）。 */
+    // 終了ラベルは detail.js が開催地の現地日付で出す。
     return renderArticleShortcodes(entityHtml, {
-      lang, festivalIds, festivalData, artistData, now: buildNow(), warn: console.warn,
-    }).html
-      .replace(/<article class="tj-event is-past/g, '<article class="tj-event');
+      lang, festivalIds, festivalData, artistData, now: null, placeJa,
+      warn: message => console.warn(`${articleId}[${lang}]: ${message}`),
+    }).html;
   };
 }
 
@@ -2469,7 +2467,7 @@ function renderArticleBody(article, lang, resolveEntities, artists) {
   const linkedBody = autolinkArtists(body || '', artists);
   const headingReport = { page: `${lang === 'en' ? 'en/' : ''}articles/${article.id}.html`, changes: [], classSkips: [] };
   ARTICLE_HEADING_REPORTS.push(headingReport);
-  return addLocalImageSrcset(addDriveImageSrcset(addHtmlImageDimensions(normalizeArticleHeadingLevels(addHeadingPhraseBreaks(replaceMappedArticleImages(resolveEntities(linkedBody, lang), ARTICLE_IMAGE_MAP, path.join(__dirname, '..'))), headingReport))));
+  return addLocalImageSrcset(addDriveImageSrcset(addHtmlImageDimensions(normalizeArticleHeadingLevels(addHeadingPhraseBreaks(replaceMappedArticleImages(resolveEntities(linkedBody, lang, article.id), ARTICLE_IMAGE_MAP, path.join(__dirname, '..'))), headingReport))));
 }
 
 function articlePage(a, resolveEntities, lang = 'ja', festivals = [], editionsByFestival = new Map(), venues = [], festivalData = null, artists = [], authorIndex = new Map(), lineupsByEdition = new Map(), allArtists = [], storyPlan = null, preparedBody = null) {
@@ -2592,8 +2590,8 @@ function articlePage(a, resolveEntities, lang = 'ja', festivals = [], editionsBy
   const eventJsonLd = articleEvents.map((original) => {
     const data = original.festivalId && Object.hasOwn(festivalData || {}, original.festivalId)
       ? festivalData[original.festivalId] : null;
-    const event = resolveEvent(original, data, lang, buildNow());
-    const eventFestivalId = String(event.festivalId || festivalId).trim();
+    const event = resolveEvent(original, data, lang, null, undefined, placeJa);
+    const eventFestivalId = String(event.festivalId ? (data ? event.festivalId : '') : festivalId).trim();
     const eventFestival = eventFestivalId
       ? (festivals || []).find((f) => String(f.id) === eventFestivalId && isPublishedFestival(f))
       : null;
@@ -6029,7 +6027,7 @@ ${FAVICON_TAGS}
   }
 }
 
-export { SHOW_ABOUT_TEAM, SHOW_TOUR, artistPage, normalizeTour, tourPage, fillTopTour, TOUR_FORM_FIELDS, venueMetaDescriptionHasCapacity, venueMetaDescription, venueIntroHasCapacity, venueGeneratedDescription, artistBookingHtml, editionEventLd, festivalPage, prepareContentDateSnapshots };
+export { articlePage, makeEntityResolver, SHOW_ABOUT_TEAM, SHOW_TOUR, artistPage, normalizeTour, tourPage, fillTopTour, TOUR_FORM_FIELDS, venueMetaDescriptionHasCapacity, venueMetaDescription, venueIntroHasCapacity, venueGeneratedDescription, artistBookingHtml, editionEventLd, festivalPage, prepareContentDateSnapshots };
 
 if (path.basename(process.argv[1] || '') === 'build-detail-pages.mjs') {
   // 詳細ページとハブが同じ最新寸法を参照できるよう、ページ生成時だけ先に再生成する。

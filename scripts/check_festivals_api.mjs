@@ -850,8 +850,7 @@ for (const month of [12, 1]) {
 }
 console.log('✅ 開催中の回（会期の境界・開催ステータス・月別・次回の順序）');
 
-// A daily article refresh can request the current D1 detail even when a cached
-// response for this festival already exists.
+// A client request cannot bypass the shared detail cache.
 {
   globalThis.caches = cache;
   const url = 'https://example.test/api/festivals/beta';
@@ -864,7 +863,7 @@ console.log('✅ 開催中の回（会期の境界・開催ステータス・月
   assert.equal((await worker.fetch(new Request(url), { DB: withoutDatabase }, ctx)).status, 200);
   assert.equal((await worker.fetch(new Request(url, {
     headers: { 'Cache-Control': 'no-cache' },
-  }), { DB: withoutDatabase }, ctx)).status, 503);
+  }), { DB: withoutDatabase }, ctx)).status, 200);
   delete globalThis.caches;
 }
 sqlite.close();

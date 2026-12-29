@@ -22404,3 +22404,124 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 
 - 承認後に公開経路を確認する。CMS更新が本番に反映されたら Cmd+Shift+R で読み直す。
 - 先行2件は記事IDとカード名で紐づけている。記事のシートにフェスIDを追加したら、そのIDが優先される。
+
+
+## 記事イベントカードの修正（2026-12-30）
+
+### 実施
+
+- フェスID未解決時はカードの手入力を表示。公開APIの404ではスナップショットから除外し、503などでは前回の値を引き継ぐ。
+- 開催回の都道府県補完、日英表記、手入力の公式URL優先、開催地の現地日付による終了判定、中止・延期ラベル、APIのキャッシュ適用、日次更新のpush再試行を修正。掲載データの書き込みはなし。
+
+### コミット
+
+- `article-event-info` の `fix: preserve article event details and publishing` 1件。pushなし。
+
+### 検証
+
+- ショートコードと記事HTML・JSON-LD生成、スナップショット、公開フェスAPI、CMS本番表示プレビュー、生成アセットのバージョン検査を実行。
+- ローカルChromeの `/articles/fixture.html` と `/en/articles/fixture.html` を1440pxと390pxで確認。終了・中止・延期の3ラベルは全条件で表示し、12px・1px枠・カード内に収まる。中止・延期はテストデータ。
+- ローカルChromeの `/cms.html?cb=event-fix-local` を1440pxで操作。フェス選択後も入力済み公式URLを保持。404で警告と手入力表示、503で未発見警告なし。挿入後のソースとプレビューに会場が残り、未知IDの詳細リンクは出ない。
+- 一時リポジトリとgitの模擬応答で、競合2回後の3回目で成功、5回失敗時にエラー終了、コミットにLP/appの削除を含まないことを確認。
+- 全件 `bash scripts/preflight.sh` を1回実行。成功150、失敗1、省略0。NEWS速報の表示回帰だけがChrome一時フォルダの削除で `ENOTEMPTY` になった。直後の `node scripts/check_news_flash.mjs` 単独実行は成功。
+
+### 変更したパターン
+
+- `e6bd229` と再生成後を記事79ページ・189カードで比較。日程の表示表記80件、会場45件、リンク12件が変化。開催日の値の変更と地名の欠落は0件。Awakenings Upcloseの手入力URLは日英とも2027年のイベントページを保持。
+
+<details>
+<summary>日程・会場・リンクが変わったカード</summary>
+
+- `LP/articles/asia-festival-2026-second.html` wonderfruit-14 — 日程 ('2026-12-03', '2026-12-07', '2026年12月3日 – 2026年12月7日') → ('2026-12-03', '2026-12-07', '2026年12月3日(木)〜7日(月)')
+- `LP/articles/awakenings-upclose-2027-info.html` awakenings-upclose-1 — 日程 ('2027-05-15', '2027-05-16', '2027年5月15日 – 2027年5月16日') → ('2027-05-15', '2027-05-16', '2027年5月15日(土)〜16日(日)')
+- `LP/articles/denki-bodhisattva-2026-info.html` 2026-1 — 日程 ('2026-10-31', '2026-11-01', '2026年10月31日 – 2026年11月1日') → ('2026-10-31', '2026-11-01', '2026年10月31日(土)〜11月1日(日)') ／ 会場 Chiba, Japan · Techno · Trance · Psychedelic · Industrial · Halloween · Open-air → 木の根ペンション, 千葉, 日本 · Techno · Trance · Psychedelic · Industrial · Halloween · Open-air
+- `LP/articles/intergalactic-2026-info.html` intergalactic-festival-1 — 日程 ('2026-10-16', '2026-10-18', '2026年10月16日 – 2026年10月18日') → ('2026-10-16', '2026-10-18', '2026年10月16日(金)〜18日(日)') ／ 会場 Ooba Camp Village, Tokyo → おおばキャンプ村, 東京
+- `LP/articles/japan-festival-2026-november.html` raptvana-6 — 日程 ('2026-11-21', '2026-11-22', '2026年11月21日 – 2026年11月22日') → ('2026-11-21', '2026-11-22', '2026年11月21日(土)〜22日(日)') ／ 会場 Oguteko Campsite, NAGANO → おおぐて湖キャンプ場, 長野
+- `LP/articles/japan-festival-2026-november.html` prox-3 — 日程 ('2026-11-07', '2026-11-07', '2026年11月7日') → ('2026-11-07', '2026-11-07', '2026年11月7日(土)') ／ 会場 DAN OISO, Kanagawa → DAN OISO, 神奈川
+- `LP/articles/japan-festival-2026-november.html` event-5 — 日程 ('2026-11-20', '2026-11-22', '2026年11月20日 – 2026年11月22日') → ('2026-11-20', '2026-11-22', '2026年11月20日(金)〜22日(日)') ／ 会場 Toyota Obridge, AICHI → 豊田大橋, 愛知
+- `LP/articles/japan-festival-2026-november.html` resonance-7 — 日程 ('2026-11-22', '2026-11-23', '2026年11月22日 – 2026年11月23日') → ('2026-11-22', '2026-11-23', '2026年11月22日(日)〜23日(月)') ／ 会場 OKS KAWAGUCHI CAMPUS, Saitama → 大泉工場, 埼玉
+- `LP/articles/japan-festival-2026-november.html` takarajima-8 — 日程 ('2026-11-28', '2026-11-29', '2026年11月28日 – 2026年11月29日') → ('2026-11-28', '2026-11-29', '2026年11月28日(土)〜29日(日)') ／ 会場 Secret Location, Okinawa → Secret Location, 沖縄
+- `LP/articles/japan-festival-2026-november.html` grow-the-culture-open-air-1 — 日程 ('2026-11-07', '2026-11-08', '2026年11月7日 – 2026年11月8日') → ('2026-11-07', '2026-11-08', '2026年11月7日(土)〜8日(日)') ／ 会場 Ohba Camping Village, Tokyo → おおばキャンプ村, 東京
+- `LP/articles/japan-festival-2026-november.html` mutek-4 — 日程 ('2026-11-20', '2026-11-23', '2026年11月20日 – 2026年11月23日') → ('2026-11-20', '2026-11-23', '2026年11月20日(金)〜23日(月)') ／ 会場 MoN Takanawa, Tokyo → MoN Takanawa, 東京
+- `LP/articles/japan-festival-2026-november.html` sangenjaya-art-music-festival-2 — 日程 ('2026-11-07', '2026-11-07', '2026年11月7日') → ('2026-11-07', '2026-11-07', '2026年11月7日(土)') ／ 会場 Sangen-jaya Station, Tokyo → 三軒茶屋駅周辺, 東京
+- `LP/articles/japan-festival-2026-october.html` lost-amp-find-6 — 日程 ('2026-10-17', '2026-10-18', '2026年10月17日 – 2026年10月18日') → ('2026-10-17', '2026-10-18', '2026年10月17日(土)〜18日(日)') ／ 会場 Tatsuyama Himitsumura, Shizuoka → 龍山秘密村, 静岡
+- `LP/articles/japan-festival-2026-october.html` each-story-2 — 日程 ('2026-10-03', '2026-10-04', '2026年10月3日 – 2026年10月4日') → ('2026-10-03', '2026-10-04', '2026年10月3日(土)〜4日(日)') ／ 会場 Goko Ranch Auto Camp Ground, Nagano → 五光牧場オートキャンプ場, 長野
+- `LP/articles/japan-festival-2026-october.html` synapse-festival-1 — 日程 ('2026-10-02', '2026-10-04', '2026年10月2日 – 2026年10月4日') → ('2026-10-02', '2026-10-04', '2026年10月2日(金)〜4日(日)') ／ 会場 INN THE PARK FUKUOKA, Fukuoka → 泊まれる公園 INN THE PARK 福岡, 福岡
+- `LP/articles/japan-festival-2026-october.html` annahme-5 — 日程 ('2026-10-17', '2026-10-18', '2026年10月17日 – 2026年10月18日') → ('2026-10-17', '2026-10-18', '2026年10月17日(土)〜18日(日)') ／ 会場 Green Park Hodono Omatsuri Hiroba, Kochi → グリーンパークほどのお祭り広場, 高知
+- `LP/articles/japan-festival-2026-october.html` intergalactic-festival-4 — 日程 ('2026-10-16', '2026-10-18', '2026年10月16日 – 2026年10月18日') → ('2026-10-16', '2026-10-18', '2026年10月16日(金)〜18日(日)') ／ 会場 Ooba Camp Village, Tokyo → おおばキャンプ村, 東京
+- `LP/articles/japan-festival-2026-october.html` sawagi-festival-7 — 日程 ('2026-10-23', '2026-10-25', '2026年10月23日 – 2026年10月25日') → ('2026-10-23', '2026-10-25', '2026年10月23日(金)〜25日(日)') ／ 会場 Suteki Village Camping Ground, Gunma → ステキな村キャンプ場, 群馬
+- `LP/articles/japan-festival-2026-october.html` parallel-world-8 — 日程 ('2026-10-31', '2026-11-01', '2026年10月31日 – 2026年11月1日') → ('2026-10-31', '2026-11-01', '2026年10月31日(土)〜11月1日(日)')
+- `LP/articles/japan-festival-2026-october.html` labyrinth-3 — 日程 ('2026-10-10', '2026-10-12', '2026年10月10日 – 2026年10月12日') → ('2026-10-10', '2026-10-12', '2026年10月10日(土)〜12日(月)') ／ 会場 Minakami Hodaigi Camping Ground, Gunma → みなかみ宝台樹キャンプ場, 群馬
+- `LP/articles/japan-festival-2026-october.html` festival-de-frue-9 — 日程 ('2026-10-31', '2026-11-01', '2026年10月31日 – 2026年11月1日') → ('2026-10-31', '2026-11-01', '2026年10月31日(土)〜11月1日(日)') ／ 会場 TSUMAGOI RESORT SAINO SATO, Shizuoka → つま恋リゾート 彩の郷, 静岡
+- `LP/articles/japan-festival-2026-september.html` detox-12 — 日程 ('2026-09-26', '2026-09-26', '2026年9月26日') → ('2026-09-26', '2026-09-26', '2026年9月26日(土)') ／ 会場 Kira Waikiki Beach, AICHI → 吉良ワイキキビーチ, 愛知
+- `LP/articles/japan-festival-2026-september.html` ffkt-10 — 日程 ('2026-09-26', '2026-09-27', '2026年9月26日 – 2026年9月27日') → ('2026-09-26', '2026-09-27', '2026年9月26日(土)〜27日(日)') ／ 会場 Hotel Izukyu, Shizuoka → ホテル伊豆急, 静岡 ／ リンク (('FFKT', '/festivals/ffkt.html'), ('FESTIVAL PAGE →', '/festivals/ffkt.html'), ('', '/festivals/ffkt.html')) → (('FFKT', '/festivals/ffkt.html'), ('FESTIVAL PAGE →', '/festivals/ffkt.html'), ('OFFICIAL ↗', 'https://ffkt.jp/2026-izushirahama'), ('', '/festivals/ffkt.html'))
+- `LP/articles/japan-festival-2026-september.html` big-fun-2 — 日程 ('2026-09-06', '2026-09-06', '2026年9月6日') → ('2026-09-06', '2026-09-06', '2026年9月6日(日)') ／ 会場 Hakkenzan Orchard, Hokkaido → 八剣山果樹園, 北海道
+- `LP/articles/japan-festival-2026-september.html` circus-odaiba-7 — 日程 ('2026-09-22', '2026-09-23', '2026年9月22日 – 2026年9月23日') → ('2026-09-22', '2026-09-23', '2026年9月22日(火)〜23日(水)') ／ 会場 Odaiba Aomi Area P Sector, Tokyo → お台場青海地区P区画, 東京 ／ リンク (('CIRCUS ODAIBA', '/festivals/circus.html'), ('FESTIVAL PAGE →', '/festivals/circus.html'), ('', '/festivals/circus.html')) → (('CIRCUS ODAIBA', '/festivals/circus.html'), ('FESTIVAL PAGE →', '/festivals/circus.html'), ('OFFICIAL ↗', 'https://circusxcircus.com/'), ('', '/festivals/circus.html'))
+- `LP/articles/japan-festival-2026-september.html` otsukimi-8 — 日程 ('2026-09-25', '2026-09-27', '2026年9月25日 – 2026年9月27日') → ('2026-09-25', '2026-09-27', '2026年9月25日(金)〜27日(日)') ／ 会場 Healing Garden Takanami, Niigata → ヒーリングガーデンたかなみ, 新潟
+- `LP/articles/japan-festival-2026-september.html` forest-sound-camp-1 — 日程 ('2026-09-05', '2026-09-06', '2026年9月5日 – 2026年9月6日') → ('2026-09-05', '2026-09-06', '2026年9月5日(土)〜6日(日)') ／ 会場 Ooba Camp Village, Tokyo → おおばキャンプ村, 東京
+- `LP/articles/japan-festival-2026-september.html` odyssey-9 — 日程 ('2026-09-25', '2026-09-27', '2026年9月25日 – 2026年9月27日') → ('2026-09-25', '2026-09-27', '2026年9月25日(金)〜27日(日)') ／ 会場 Sky Lodge Ginga Village, Miyazaki → スカイロッジ銀河村, 宮崎
+- `LP/articles/japan-festival-2026-september.html` colors-presents-soundcamp-5 — 日程 ('2026-09-20', '2026-09-22', '2026年9月20日 – 2026年9月22日') → ('2026-09-20', '2026-09-22', '2026年9月20日(日)〜22日(火)') ／ 会場 Secret Location, Hokkaido → 石狩湾新港, 北海道 ／ リンク (('COLORS Presents SOUNDCAMP', '/festivals/colors-presents-soundcamp.html'), ('FESTIVAL PAGE →', '/festivals/colors-presents-soundcamp.html'), ('', '/festivals/colors-presents-soundcamp.html')) → (('COLORS Presents SOUNDCAMP', '/festivals/colors-presents-soundcamp.html'), ('FESTIVAL PAGE →', '/festivals/colors-presents-soundcamp.html'), ('OFFICIAL ↗', 'https://colors-sound.com/'), ('', '/festivals/colors-presents-soundcamp.html'))
+- `LP/articles/japan-festival-2026-september.html` e-groove-6 — 日程 ('2026-09-21', '2026-09-21', '2026年9月21日') → ('2026-09-21', '2026-09-21', '2026年9月21日(月)') ／ 会場 Japanese Secret Garden, Akita → 日本庭園, 秋田
+- `LP/articles/japan-festival-2026-september.html` re-birth-festival-3 — 日程 ('2026-09-11', '2026-09-13', '2026年9月11日 – 2026年9月13日') → ('2026-09-11', '2026-09-13', '2026年9月11日(金)〜13日(日)') ／ 会場 Kodamanomori Camping Ground, Nagano → こだまの森 キャンプ場, 長野 ／ リンク (('Re:birth Festival', '/festivals/re-birth-festival.html'), ('FESTIVAL PAGE →', '/festivals/re-birth-festival.html'), ('', '/festivals/re-birth-festival.html')) → (('Re:birth Festival', '/festivals/re-birth-festival.html'), ('FESTIVAL PAGE →', '/festivals/re-birth-festival.html'), ('OFFICIAL ↗', 'https://www.rebirth-fes.com/'), ('', '/festivals/re-birth-festival.html'))
+- `LP/articles/japan-festival-2026-september.html` ultra-japan-4 — 日程 ('2026-09-19', '2026-09-20', '2026年9月19日 – 2026年9月20日') → ('2026-09-19', '2026-09-20', '2026年9月19日(土)〜20日(日)') ／ 会場 TOKYO ODAIBA ULTRA PARK, Tokyo → TOKYO ODAIBA ULTRA PARK, 東京 ／ リンク (('Ultra Japan', '/festivals/ultra-japan.html'), ('FESTIVAL PAGE →', '/festivals/ultra-japan.html'), ('', '/festivals/ultra-japan.html')) → (('Ultra Japan', '/festivals/ultra-japan.html'), ('FESTIVAL PAGE →', '/festivals/ultra-japan.html'), ('OFFICIAL ↗', 'https://ultrajapan.com/ja'), ('', '/festivals/ultra-japan.html'))
+- `LP/articles/japan-festival-2026-september.html` event-11 — 日程 ('2026-09-26', '2026-09-27', '2026年9月26日 – 2026年9月27日') → ('2026-09-26', '2026-09-27', '2026年9月26日(土)〜27日(日)') ／ 会場 Matsumoto Alps Park, Nagano → 松本市アルプス公園, 長野 ／ リンク (('りんご音楽祭', '/festivals/ringo-festival.html'), ('FESTIVAL PAGE →', '/festivals/ringo-festival.html'), ('', '/festivals/ringo-festival.html')) → (('りんご音楽祭', '/festivals/ringo-festival.html'), ('FESTIVAL PAGE →', '/festivals/ringo-festival.html'), ('OFFICIAL ↗', 'https://ringofes.info/'), ('', '/festivals/ringo-festival.html'))
+- `LP/articles/kyotophonie-2027-info.html` kyotophonie-1 — 日程 ('2027-04-17', '2027-05-16', '2027年4月17日 – 2027年5月16日') → ('2027-04-17', '2027-05-16', '2027年4月17日(土)〜5月16日(日)') ／ 会場 Kyoto (Ryosoku-in / Kyoto International Conference Center / Kyoto Concert Hall / ROHM Theatre Kyoto / CLUB METRO), Kyoto → 両足院 / 国立京都国際会館 / 京都コンサートホール / ロームシアター京都 / CLUB METRO, 京都
+- `LP/articles/mutek-jp-2026-info.html` mutek-1 — 日程 ('2026-11-20', '2026-11-23', '2026年11月20日 – 2026年11月23日') → ('2026-11-20', '2026-11-23', '2026年11月20日(金)〜23日(月)') ／ 会場 MoN Takanawa, Tokyo → MoN Takanawa, 東京
+- `LP/articles/nippachi-2026-info.html` nippachi-festival-1 — 日程 ('2026-12-12', '2026-12-12', '2026年12月12日') → ('2026-12-12', '2026-12-12', '2026年12月12日(土)') ／ 会場 Kanda Shrine, Tokyo → 神田明神文化交流館, 東京
+- `LP/articles/resonance-2026-info.html` resonance-1 — 日程 ('2026-11-22', '2026-11-23', '2026年11月22日 – 2026年11月23日') → ('2026-11-22', '2026-11-23', '2026年11月22日(日)〜23日(月)') ／ 会場 OKS KAWAGUCHI CAMPUS, Saitama → 大泉工場, 埼玉
+- `LP/articles/rural-2027-lineup.html` rural-1 — 日程 ('2027-07-16', '2027-07-19', '2027年7月16日 – 2027年7月19日') → ('2027-07-16', '2027-07-19', '2027年7月16日(金)〜19日(月)') ／ 会場 nowhere CAMP, Fukushima → nowhere CAMP, 福島
+- `LP/articles/sawagi-festival-2026-info.html` sawagi-festival-2026-1 — 日程 ('2026-10-23', '2026-10-25', '2026年10月23日 – 2026年10月25日') → ('2026-10-23', '2026-10-25', '2026年10月23日(金)〜25日(日)') ／ 会場 Gunma, Japan · Techno · House · Ambient · Camp · Open-air → ステキな村キャンプ場, 群馬, 日本 · Techno · House · Ambient · Camp · Open-air
+- `LP/articles/topia-2026-info.html` topia-1 — 日程 ('2026-10-24', '2026-10-25', '2026年10月24日 – 2026年10月25日') → ('2026-10-24', '2026-10-25', '2026年10月24日(土)〜25日(日)')
+- `LP/articles/treak-2026-info.html` treks-2026-1 — 日程 ('2026-10-10', '2026-10-12', '2026年10月10日 – 2026年10月12日') → ('2026-10-10', '2026-10-12', '2026年10月10日(土)〜12日(月)') ／ 会場 Kyoto, Japan · Open-air · Camp · Dance Music → 大黒谷キャンプ場, 京都, 日本 · Open-air · Camp · Dance Music
+- `LP/en/articles/asia-festival-2026-second.html` wonderfruit-14 — 日程 ('2026-12-03', '2026-12-07', 'DEC 3, 2026 – DEC 7, 2026') → ('2026-12-03', '2026-12-07', 'Thu 3 – Mon 7 December 2026')
+- `LP/en/articles/awakenings-upclose-2027-info.html` awakenings-upclose-1 — 日程 ('2027-05-15', '2027-05-16', 'MAY 15, 2027 – MAY 16, 2027') → ('2027-05-15', '2027-05-16', 'Sat 15 – Sun 16 May 2027')
+- `LP/en/articles/denki-bodhisattva-2026-info.html` denki-bodhisattva-2026-1 — 日程 ('2026-10-31', '2026-11-01', 'OCT 31, 2026 – NOV 1, 2026') → ('2026-10-31', '2026-11-01', 'Sat 31 October – Sun 1 November 2026') ／ 会場 Chiba, Japan · Techno · Trance · Psychedelic · Industrial · Halloween · Open-air → Kinone Pension, Chiba, Japan · Techno · Trance · Psychedelic · Industrial · Halloween · Open-air
+- `LP/en/articles/intergalactic-2026-info.html` intergalactic-festival-1 — 日程 ('2026-10-16', '2026-10-18', 'OCT 16, 2026 – OCT 18, 2026') → ('2026-10-16', '2026-10-18', 'Fri 16 – Sun 18 October 2026')
+- `LP/en/articles/japan-festival-2026-november.html` raptvana-6 — 日程 ('2026-11-21', '2026-11-22', 'NOV 21, 2026 – NOV 22, 2026') → ('2026-11-21', '2026-11-22', 'Sat 21 – Sun 22 November 2026') ／ 会場 Oguteko Campsite, NAGANO → Oguteko Campsite, Nagano
+- `LP/en/articles/japan-festival-2026-november.html` prox-3 — 日程 ('2026-11-07', '2026-11-07', 'NOV 7, 2026') → ('2026-11-07', '2026-11-07', 'Sat 7 November 2026')
+- `LP/en/articles/japan-festival-2026-november.html` resonance-7 — 日程 ('2026-11-22', '2026-11-23', 'NOV 22, 2026 – NOV 23, 2026') → ('2026-11-22', '2026-11-23', 'Sun 22 – Mon 23 November 2026')
+- `LP/en/articles/japan-festival-2026-november.html` takarajima-8 — 日程 ('2026-11-28', '2026-11-29', 'NOV 28, 2026 – NOV 29, 2026') → ('2026-11-28', '2026-11-29', 'Sat 28 – Sun 29 November 2026')
+- `LP/en/articles/japan-festival-2026-november.html` soul-beat-asia-5 — 日程 ('2026-11-20', '2026-11-22', 'NOV 20, 2026 – NOV 22, 2026') → ('2026-11-20', '2026-11-22', 'Fri 20 – Sun 22 November 2026') ／ 会場 Toyota Obridge, AICHI → Toyota Obridge, Aichi
+- `LP/en/articles/japan-festival-2026-november.html` grow-the-culture-open-air-1 — 日程 ('2026-11-07', '2026-11-08', 'NOV 7, 2026 – NOV 8, 2026') → ('2026-11-07', '2026-11-08', 'Sat 7 – Sun 8 November 2026')
+- `LP/en/articles/japan-festival-2026-november.html` mutek-4 — 日程 ('2026-11-20', '2026-11-23', 'NOV 20, 2026 – NOV 23, 2026') → ('2026-11-20', '2026-11-23', 'Fri 20 – Mon 23 November 2026')
+- `LP/en/articles/japan-festival-2026-november.html` sangenjaya-art-music-festival-2 — 日程 ('2026-11-07', '2026-11-07', 'NOV 7, 2026') → ('2026-11-07', '2026-11-07', 'Sat 7 November 2026')
+- `LP/en/articles/japan-festival-2026-october.html` lost-amp-find-6 — 日程 ('2026-10-17', '2026-10-18', 'OCT 17, 2026 – OCT 18, 2026') → ('2026-10-17', '2026-10-18', 'Sat 17 – Sun 18 October 2026')
+- `LP/en/articles/japan-festival-2026-october.html` each-story-2 — 日程 ('2026-10-03', '2026-10-04', 'OCT 3, 2026 – OCT 4, 2026') → ('2026-10-03', '2026-10-04', 'Sat 3 – Sun 4 October 2026')
+- `LP/en/articles/japan-festival-2026-october.html` synapse-festival-1 — 日程 ('2026-10-02', '2026-10-04', 'OCT 2, 2026 – OCT 4, 2026') → ('2026-10-02', '2026-10-04', 'Fri 2 – Sun 4 October 2026')
+- `LP/en/articles/japan-festival-2026-october.html` annahme-5 — 日程 ('2026-10-17', '2026-10-18', 'OCT 17, 2026 – OCT 18, 2026') → ('2026-10-17', '2026-10-18', 'Sat 17 – Sun 18 October 2026')
+- `LP/en/articles/japan-festival-2026-october.html` festival-de-frue-8 — 日程 ('2026-10-31', '2026-11-01', 'OCT 31, 2026 – NOV 1, 2026') → ('2026-10-31', '2026-11-01', 'Sat 31 October – Sun 1 November 2026')
+- `LP/en/articles/japan-festival-2026-october.html` intergalactic-festival-4 — 日程 ('2026-10-16', '2026-10-18', 'OCT 16, 2026 – OCT 18, 2026') → ('2026-10-16', '2026-10-18', 'Fri 16 – Sun 18 October 2026')
+- `LP/en/articles/japan-festival-2026-october.html` sawagi-festival-7 — 日程 ('2026-10-23', '2026-10-25', 'OCT 23, 2026 – OCT 25, 2026') → ('2026-10-23', '2026-10-25', 'Fri 23 – Sun 25 October 2026')
+- `LP/en/articles/japan-festival-2026-october.html` labyrinth-3 — 日程 ('2026-10-10', '2026-10-12', 'OCT 10, 2026 – OCT 12, 2026') → ('2026-10-10', '2026-10-12', 'Sat 10 – Mon 12 October 2026')
+- `LP/en/articles/japan-festival-2026-september.html` detox-12 — 日程 ('2026-09-26', '2026-09-26', 'SEP 26, 2026') → ('2026-09-26', '2026-09-26', 'Sat 26 September 2026') ／ 会場 Kira Waikiki Beach, AICHI → Kira Waikiki Beach, Aichi
+- `LP/en/articles/japan-festival-2026-september.html` ffkt-10 — 日程 ('2026-09-26', '2026-09-27', 'SEP 26, 2026 – SEP 27, 2026') → ('2026-09-26', '2026-09-27', 'Sat 26 – Sun 27 September 2026') ／ リンク (('FFKT', '/en/festivals/ffkt.html'), ('FESTIVAL PAGE →', '/en/festivals/ffkt.html'), ('', '/en/festivals/ffkt.html')) → (('FFKT', '/en/festivals/ffkt.html'), ('FESTIVAL PAGE →', '/en/festivals/ffkt.html'), ('OFFICIAL ↗', 'https://ffkt.jp/2026-izushirahama'), ('', '/en/festivals/ffkt.html'))
+- `LP/en/articles/japan-festival-2026-september.html` big-fun-2 — 日程 ('2026-09-06', '2026-09-06', 'SEP 6, 2026') → ('2026-09-06', '2026-09-06', 'Sun 6 September 2026')
+- `LP/en/articles/japan-festival-2026-september.html` circus-odaiba-7 — 日程 ('2026-09-22', '2026-09-23', 'SEP 22, 2026 – SEP 23, 2026') → ('2026-09-22', '2026-09-23', 'Tue 22 – Wed 23 September 2026') ／ 会場 Odaiba Aomi Area P Sector, Tokyo → Odaiba Outdoor Special Venue, Tokyo ／ リンク (('CIRCUS ODAIBA', '/en/festivals/circus.html'), ('FESTIVAL PAGE →', '/en/festivals/circus.html'), ('', '/en/festivals/circus.html')) → (('CIRCUS ODAIBA', '/en/festivals/circus.html'), ('FESTIVAL PAGE →', '/en/festivals/circus.html'), ('OFFICIAL ↗', 'https://circusxcircus.com/'), ('', '/en/festivals/circus.html'))
+- `LP/en/articles/japan-festival-2026-september.html` otsukimi-8 — 日程 ('2026-09-25', '2026-09-27', 'SEP 25, 2026 – SEP 27, 2026') → ('2026-09-25', '2026-09-27', 'Fri 25 – Sun 27 September 2026')
+- `LP/en/articles/japan-festival-2026-september.html` forest-sound-camp-1 — 日程 ('2026-09-05', '2026-09-06', 'SEP 5, 2026 – SEP 6, 2026') → ('2026-09-05', '2026-09-06', 'Sat 5 – Sun 6 September 2026')
+- `LP/en/articles/japan-festival-2026-september.html` odyssey-9 — 日程 ('2026-09-25', '2026-09-27', 'SEP 25, 2026 – SEP 27, 2026') → ('2026-09-25', '2026-09-27', 'Fri 25 – Sun 27 September 2026')
+- `LP/en/articles/japan-festival-2026-september.html` ringo-fes-11 — 日程 ('2026-09-26', '2026-09-27', 'SEP 26, 2026 – SEP 27, 2026') → ('2026-09-26', '2026-09-27', 'Sat 26 – Sun 27 September 2026') ／ リンク (('RINGO FES.', '/en/festivals/ringo-festival.html'), ('FESTIVAL PAGE →', '/en/festivals/ringo-festival.html'), ('', '/en/festivals/ringo-festival.html')) → (('RINGO FES.', '/en/festivals/ringo-festival.html'), ('FESTIVAL PAGE →', '/en/festivals/ringo-festival.html'), ('OFFICIAL ↗', 'https://ringofes.info/'), ('', '/en/festivals/ringo-festival.html'))
+- `LP/en/articles/japan-festival-2026-september.html` colors-presents-soundcamp-5 — 日程 ('2026-09-20', '2026-09-22', 'SEP 20, 2026 – SEP 22, 2026') → ('2026-09-20', '2026-09-22', 'Sun 20 – Tue 22 September 2026') ／ 会場 Secret Location, Hokkaido → Ishikari Bay New Port, Hokkaido ／ リンク (('COLORS Presents SOUNDCAMP', '/en/festivals/colors-presents-soundcamp.html'), ('FESTIVAL PAGE →', '/en/festivals/colors-presents-soundcamp.html'), ('', '/en/festivals/colors-presents-soundcamp.html')) → (('COLORS Presents SOUNDCAMP', '/en/festivals/colors-presents-soundcamp.html'), ('FESTIVAL PAGE →', '/en/festivals/colors-presents-soundcamp.html'), ('OFFICIAL ↗', 'https://colors-sound.com/'), ('', '/en/festivals/colors-presents-soundcamp.html'))
+- `LP/en/articles/japan-festival-2026-september.html` e-groove-6 — 日程 ('2026-09-21', '2026-09-21', 'SEP 21, 2026') → ('2026-09-21', '2026-09-21', 'Mon 21 September 2026')
+- `LP/en/articles/japan-festival-2026-september.html` re-birth-festival-3 — 日程 ('2026-09-11', '2026-09-13', 'SEP 11, 2026 – SEP 13, 2026') → ('2026-09-11', '2026-09-13', 'Fri 11 – Sun 13 September 2026') ／ リンク (('Re:birth Festival', '/en/festivals/re-birth-festival.html'), ('FESTIVAL PAGE →', '/en/festivals/re-birth-festival.html'), ('', '/en/festivals/re-birth-festival.html')) → (('Re:birth Festival', '/en/festivals/re-birth-festival.html'), ('FESTIVAL PAGE →', '/en/festivals/re-birth-festival.html'), ('OFFICIAL ↗', 'https://www.rebirth-fes.com/'), ('', '/en/festivals/re-birth-festival.html'))
+- `LP/en/articles/japan-festival-2026-september.html` ultra-japan-4 — 日程 ('2026-09-19', '2026-09-20', 'SEP 19, 2026 – SEP 20, 2026') → ('2026-09-19', '2026-09-20', 'Sat 19 – Sun 20 September 2026') ／ リンク (('Ultra Japan', '/en/festivals/ultra-japan.html'), ('FESTIVAL PAGE →', '/en/festivals/ultra-japan.html'), ('', '/en/festivals/ultra-japan.html')) → (('Ultra Japan', '/en/festivals/ultra-japan.html'), ('FESTIVAL PAGE →', '/en/festivals/ultra-japan.html'), ('OFFICIAL ↗', 'https://ultrajapan.com/ja'), ('', '/en/festivals/ultra-japan.html'))
+- `LP/en/articles/mutek-jp-2026-info.html` mutek-1 — 日程 ('2026-11-20', '2026-11-23', 'NOV 20, 2026 – NOV 23, 2026') → ('2026-11-20', '2026-11-23', 'Fri 20 – Mon 23 November 2026')
+- `LP/en/articles/nippachi-2026-info.html` nippachi-festival-1 — 日程 ('2026-12-12', '2026-12-12', 'DEC 12, 2026') → ('2026-12-12', '2026-12-12', 'Sat 12 December 2026')
+- `LP/en/articles/resonance-2026-info.html` resonance-1 — 日程 ('2026-11-22', '2026-11-23', 'NOV 22, 2026 – NOV 23, 2026') → ('2026-11-22', '2026-11-23', 'Sun 22 – Mon 23 November 2026')
+- `LP/en/articles/rural-2027-lineup.html` rural-1 — 日程 ('2027-07-16', '2027-07-19', 'JUL 16, 2027 – JUL 19, 2027') → ('2027-07-16', '2027-07-19', 'Fri 16 – Mon 19 July 2027')
+- `LP/en/articles/sawagi-festival-2026-info.html` sawagi-festival-2026-1 — 日程 ('2026-10-23', '2026-10-25', 'OCT 23, 2026 – OCT 25, 2026') → ('2026-10-23', '2026-10-25', 'Fri 23 – Sun 25 October 2026') ／ 会場 Gunma, Japan · Techno · House · Ambient · Camp · Open-air → Suteki Village Camping Ground, Gunma, Japan · Techno · House · Ambient · Camp · Open-air
+- `LP/en/articles/topia-2026-info.html` topia-1 — 日程 ('2026-10-24', '2026-10-25', 'OCT 24, 2026 – OCT 25, 2026') → ('2026-10-24', '2026-10-25', 'Sat 24 – Sun 25 October 2026')
+- `LP/en/articles/treak-2026-info.html` treks-2026-1 — 日程 ('2026-10-10', '2026-10-12', 'OCT 10, 2026 – OCT 12, 2026') → ('2026-10-10', '2026-10-12', 'Sat 10 – Mon 12 October 2026') ／ 会場 Kyoto, Japan · Open-air · Camp · Dance Music → Oogurodani Camping Field, Kyoto, Japan · Open-air · Camp · Dance Music
+
+</details>
+
+### 未確認の類似パターン
+
+- 本番CMSの認証済み保存、Publish pipeline、日次更新と配信は実機未確認。
+- 指定の見本URLを読み込めなかったため見本との直接比較は未確認。ブラウザで指示書の表示条件を確認した。
+- 物理スマホと外部リンクの遷移先は未確認。
+
+### 次の担当への注意・判断待ち
+
+- 公開はPerkey承認後。公開後にCMSをCmd+Shift+Rで強制リロードして見る。
+- DIRECTORY_PILOTは2件の記事にフェスIDを入れた後に整理する。

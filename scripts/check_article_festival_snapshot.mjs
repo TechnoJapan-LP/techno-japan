@@ -29,10 +29,31 @@ try {
   assert.equal(await refreshArticleFestivals({ source, output, request }), false);
   assert.equal(await refreshArticleFestivals({ source, output, request, missingOnly: true }), false);
   assert.equal(requests.length, 2);
-  await assert.rejects(refreshArticleFestivals({
-    source, output, request: async () => new Response(null, { status: 503 }),
-  }), /HTTP 503/);
-  assert.equal(await readFile(output, 'utf8'), saved);
+  const warnings = [];
+  const warn = console.warn;
+  console.warn = message => warnings.push(message);
+  try {
+    const unavailable = async () => new Response(null, { status: 503 });
+    assert.equal(await refreshArticleFestivals({ source, output, request: unavailable }), false);
+    assert.equal(await readFile(output, 'utf8'), saved);
+    const mixed = source.replace("const ARTICLES = [", `const ARTICLES = [${JSON.stringify({ body: event('new-fest') })},`);
+    const requestMixed = async url => url.endsWith('/directory') ? request(url) : unavailable();
+    assert.equal(await refreshArticleFestivals({ source: mixed, output, request: requestMixed }), false);
+    assert.equal(await readFile(output, 'utf8'), saved);
+    assert.deepEqual(warnings, [
+      '::warning::directory: 公開 API が HTTP 503 を返しました',
+      '::warning::new-fest: 公開 API が HTTP 503 を返しました',
+    ]);
+    assert.equal(await refreshArticleFestivals({
+      source, output, request: async () => new Response(null, { status: 404 }),
+    }), true);
+    assert.deepEqual(JSON.parse(await readFile(output, 'utf8')), {});
+    assert.match(warnings.at(-1), /::warning::directory:.*HTTP 404/);
+    assert.equal(await refreshArticleFestivals({ source, output, request: unavailable }), false);
+    assert.deepEqual(JSON.parse(await readFile(output, 'utf8')), {});
+  } finally {
+    console.warn = warn;
+  }
 } finally {
   await rm(folder, { recursive: true, force: true });
 }

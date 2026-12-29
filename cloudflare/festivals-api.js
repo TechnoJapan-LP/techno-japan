@@ -610,11 +610,10 @@ export async function festivalsApi(request, env, ctx) {
   const today = todayInJapan.format(new Date());
   url.search = new URLSearchParams({ as_of: today, ...(filters && { filters: JSON.stringify(filters), list_version: '4' }) });
   const key = new Request(url);
-  const freshDetail = !listing && /(?:^|,)\s*no-cache\s*(?:,|$)/i.test(request.headers.get('Cache-Control') || '');
   let cache;
   try {
     cache = globalThis.caches?.default;
-    const cached = freshDetail ? null : await cache?.match(key);
+    const cached = await cache?.match(key);
     if (cached?.status === 200) {
       if (listing) return listResponse(await cached.json(), loadImageVersions(env.DB, cache, url, ctx), head);
       return head ? new Response(null, { status: 200, headers: cached.headers }) : cached;

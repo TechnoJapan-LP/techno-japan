@@ -2790,6 +2790,44 @@ let articleFestivalEditions = null;
 let articleFestivalSiteRows = [];
 let articleFestivalDataRequest;
 const articleFestivalSelections = Object.create(null);
+const articleFestivalMissing = new Set();
+const articleFestivalLookups = new Map();
+const ARTICLE_FESTIVAL_MISSING_NOTICE = 'このフェスIDは見つかりません。手入力の内容で表示します';
+
+async function lookupArticleFestival(id){
+  if (articleFestivalMissing.has(id)) return null;
+  if (Object.hasOwn(articleFestivalSelections, id)) return articleFestivalSelections[id];
+  if (!articleFestivalLookups.has(id)) {
+    const lookup = (async () => {
+      const response = await fetch('/api/festivals/' + encodeURIComponent(id));
+      if (response.status === 404) {
+        articleFestivalMissing.add(id);
+        return null;
+      }
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      const record = await response.json();
+      if (record.festival_id !== id || typeof record.has_page !== 'boolean' || !Array.isArray(record.editions)) {
+        throw new Error('フェス情報を確認できません');
+      }
+      const data = globalThis.TJArticleShortcodes.publicEventFestival(record);
+      articleFestivalSelections[id] = data;
+      return data;
+    })().finally(() => articleFestivalLookups.delete(id));
+    articleFestivalLookups.set(id, lookup);
+  }
+  return articleFestivalLookups.get(id);
+}
+
+async function loadArticlePreviewFestivals(source){
+  const events = globalThis.TJArticleShortcodes.parseEvents(source);
+  const ids = new Set(events.map(event => event.festivalId).filter(Boolean));
+  if (!ids.size) return;
+  await loadArticleFestivalData();
+  const local = new Set(articleFestivalRows().map(row => row.id));
+  await Promise.allSettled([...ids].filter(id => !local.has(id) && !Object.hasOwn(articleFestivalSnapshot, id))
+    .map(lookupArticleFestival));
+}
+
 
 function loadArticleFestivalData(){
   if (!articleFestivalDataRequest) {
@@ -2803,7 +2841,7 @@ function loadArticleFestivalData(){
       read('/data/festivals.json').then(({ items }) => {
         articleFestivalSiteRows = items.map(row => ({
           id: row.ID, name: row.NAME, url: row.URL, status: row.STATUS, country: row.COUNTRY,
-          image: row.IMAGE, editions: row.EDITIONS,
+          image: row.IMAGE, editions: row.EDITIONS, location: row.LOCATION, city: row.CITY,
         }));
       }),
       read('/data/editions.json').then(({ items }) => {
@@ -2837,6 +2875,7 @@ function buildArticleFestivalData(festivalRows){
   const names = new Map(artists.map(a => [String(a.id), a.name || a.id]));
   const api = globalThis.TJArticleShortcodes;
   const out = { ...articleFestivalSnapshot, ...articleFestivalSelections };
+  articleFestivalMissing.forEach(id => delete out[id]);
   (festivalRows || []).forEach(row => {
     if (!row.id) return;
     let editions = row.editions;
@@ -2876,7 +2915,7 @@ function buildArticleArtistData(){
   return out;
 }
 
-function updateArticlePreview(html, force){
+function updateArticlePreview(html, force, festivalsChecked = false){
   const el = document.getElementById('ar-preview-content');
   if (!el) return;
   // プレビューが閉じている間は再描画しない（開いた時に反映）
@@ -2903,15 +2942,18 @@ function updateArticlePreview(html, force){
     const shortcodeApi = globalThis.TJArticleShortcodes;
     if (shortcodeApi?.renderArticleShortcodes) {
       try {
-        if (!articleFestivalEditions) loadArticleFestivalData().then(() => {
-          if (articleFestivalEditions && _lastPreviewHtml === trimmed) updateArticlePreview(undefined, true);
-        });
+        if (!festivalsChecked && entityHtml.includes('[[event|')) {
+          loadArticlePreviewFestivals(articleFestivalPreviewSource(entityHtml)).then(() => {
+            if (_lastPreviewHtml === trimmed) updateArticlePreview(undefined, true, true);
+          }).catch(error => console.warn('記事プレビューのフェス情報を確認できません', error));
+        }
         const festivalRows = articleFestivalRows();
         const festivalIds = festivalRows.map(r => r.id).filter(Boolean);
         el.innerHTML = shortcodeApi.renderArticleShortcodes(articleFestivalPreviewSource(entityHtml), {
           lang: document.documentElement.lang === 'en' ? 'en' : 'ja',
           festivalData: buildArticleFestivalData(festivalRows),
           artistData: buildArticleArtistData(),
+          missing: articleFestivalMissing,
           ...(festivalIds.length ? { festivalIds } : {})
         }).html;
       } catch (error) {
@@ -3093,24 +3135,27 @@ function previewHero_(doc, title){
   const pill = doc.createElement('span'); pill.className = 'cat-pill'; pill.textContent = category; chips.appendChild(pill); overlay.appendChild(chips); overlay.appendChild(previewTitleHtml_(doc, title)); hero.appendChild(overlay);
   return [hero];
 }
-function previewRenderBody_(body){
+async function previewRenderBody_(body){
   const shortcodeApi = globalThis.TJArticleShortcodes;
   const cachedArtists = readSheetCache('artist');
   const artists = Array.isArray(cachedArtists) && cachedArtists.length ? cachedArtists : (ARTIST_DB || []);
   const linkedArtists = shortcodeApi?.autolinkArtists ? shortcodeApi.autolinkArtists(String(body || ''), artists) : String(body || '');
   const entityHtml = resolveEntityLinksPreview(linkedArtists);
   if (!shortcodeApi?.renderArticleShortcodes) return entityHtml;
+  const source = articleFestivalPreviewSource(entityHtml);
+  await loadArticlePreviewFestivals(source);
   const festivalRows = articleFestivalRows();
   const festivalIds = festivalRows.map(r => r.id).filter(Boolean);
-  return shortcodeApi.renderArticleShortcodes(articleFestivalPreviewSource(entityHtml), {
+  return shortcodeApi.renderArticleShortcodes(source, {
     lang: 'ja', festivalData: buildArticleFestivalData(festivalRows), artistData: buildArticleArtistData(),
+    missing: articleFestivalMissing,
     ...(festivalIds.length ? { festivalIds } : {})
   }).html;
 }
 function writeArticleSimplePreview_(win, title, body){
   const safeBody = String(body || '').replace(/<script/gi, '&lt;script');
   win.document.open();
-      win.document.write(`<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title><link rel="stylesheet" href="/common.css?v=71"><link rel="stylesheet" href="/detail.css?v=130"><link rel="stylesheet" href="/article-fx.css?v=30"><style>/* フォールバックでは common.js を読まないためネイティブカーソルに戻す */*{cursor:auto !important}a,button,[role="button"],summary{cursor:pointer !important}</style></head><body><main class="article-detail"><div class="article-detail-inner"><div class="article-meta-top"><span class="cat-pill">ARTICLE PREVIEW</span></div><h1>${esc(title)}</h1><div class="article-body">${safeBody}</div></div></main><script src="/article-fx.js?v=22"><\/script></body></html>`);
+      win.document.write(`<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title><link rel="stylesheet" href="/common.css?v=71"><link rel="stylesheet" href="/detail.css?v=131"><link rel="stylesheet" href="/article-fx.css?v=30"><style>/* フォールバックでは common.js を読まないためネイティブカーソルに戻す */*{cursor:auto !important}a,button,[role="button"],summary{cursor:pointer !important}</style></head><body><main class="article-detail"><div class="article-detail-inner"><div class="article-meta-top"><span class="cat-pill">ARTICLE PREVIEW</span></div><h1>${esc(title)}</h1><div class="article-body">${safeBody}</div></div></main><script src="/article-fx.js?v=22"><\/script></body></html>`);
   win.document.close();
 }
 async function openArticleGeneratedPreview(){
@@ -3128,7 +3173,7 @@ async function openArticleGeneratedPreview(){
       new Promise(resolve => setTimeout(resolve, 5000))
     ]);
     await loadArticleFestivalData();
-    renderedBody = previewRenderBody_(body);
+    renderedBody = await previewRenderBody_(body);
   } catch (error) {
     console.error('Article preview body rendering failed:', error);
     toast('ショートコードエラー: ' + (error && error.message || error), 'error');
@@ -3392,30 +3437,23 @@ async function eventFestPickerSelect(id){
   const request = Symbol();
   picker.eventSelection = request;
   insert.disabled = true;
+  dialog.querySelector('#ar-event-festival-warning').textContent = '';
   try {
     await loadArticleFestivalData();
     const rows = articleFestivalRows();
     const row = rows.find(festival => String(festival.id) === id);
-    let data = buildArticleFestivalData(row ? [row] : [])[id];
-    if (!row) {
-      const response = await fetch('/api/festivals/' + encodeURIComponent(id), { cache: 'no-cache', headers: { 'Cache-Control': 'no-cache' } });
-      if (!response.ok) throw new Error(`HTTP ${response.status}`);
-      const record = await response.json();
-      if (record.festival_id !== id || !Array.isArray(record.editions)) throw new Error('フェス情報を確認できません');
-      data = api.publicEventFestival(record);
-      articleFestivalSelections[id] = data;
-    }
+    const data = row ? buildArticleFestivalData([row])[id] : await lookupArticleFestival(id);
     if (!picker.isConnected || picker.eventSelection !== request) return;
     const field = key => dialog.querySelector('#ar-event-' + key);
-    const latest = data.editions.filter(edition => api.editionDate(edition))
+    const latest = data?.editions.filter(edition => api.editionDate(edition))
       .sort((a, b) => b.start.localeCompare(a.start))[0];
     const earliestInput = field('month').value || field('start').value;
     const date = earliestInput ? api.editionDate({ start: earliestInput, end: field('end').value })
       : latest && api.editionDate(latest);
     const lang = document.documentElement.lang === 'en' ? 'en' : 'ja';
-    const name = row?.name || data.name || id;
-    if (!field('name').value.trim()) field('name').value = name;
-    if (date) {
+    const name = row?.name || data?.name || id;
+    if (data && !field('name').value.trim()) field('name').value = name;
+    if (data && date) {
       const event = api.resolveEvent({
         festivalId: id, date, place: field('place').value, url: field('url').value,
       }, data, lang);
@@ -3424,7 +3462,7 @@ async function eventFestPickerSelect(id){
       field('end').value = event.date.end !== event.date.start ? event.date.end || '' : '';
       field('place').value = event.place;
       field('url').value = event.url;
-    } else if (!field('url').value) {
+    } else if (data && !field('url').value) {
       field('url').value = api.safeUrl(data.url);
     }
     field('festivalId').value = id;
@@ -3432,6 +3470,7 @@ async function eventFestPickerSelect(id){
     selected.innerHTML = '◆ ' + esc(name) + ' <span class="fp-id">' + esc(id) + '</span>'
       + '<button type="button" class="fp-clear" onclick="eventFestPickerClear()" title="解除">×</button>';
     selected.hidden = false;
+    field('festival-warning').textContent = data ? '' : ARTICLE_FESTIVAL_MISSING_NOTICE;
     field('festival-search').value = '';
     field('festival-list').hidden = true;
   } catch (error) {
@@ -3446,6 +3485,7 @@ function eventFestPickerClear(){
   picker.closest('.dialog-box').querySelector('#ar-event-insert').disabled = false;
   document.getElementById('ar-event-festivalId').value = '';
   document.getElementById('ar-event-festival-selected').hidden = true;
+  document.getElementById('ar-event-festival-warning').textContent = '';
 }
 /* 編集を開いた時などに、保存済みIDから選択表示を復元する */
 function festPickerSetValue(id){
@@ -4051,6 +4091,7 @@ function openArticleEventForm(){
         <div class="fest-picker" id="ar-event-festival-picker">
           <input type="text" id="ar-event-festival-search" placeholder="フェス名で検索（例: rural / CIRCUS）" autocomplete="off" oninput="eventFestPickerFilter()" onfocus="eventFestPickerFilter()">
           <input type="hidden" id="ar-event-festivalId">
+          <div class="label-hint" id="ar-event-festival-warning" role="status"></div>
           <div class="fest-picker-selected" id="ar-event-festival-selected" hidden></div>
           <div class="fest-picker-list" id="ar-event-festival-list" hidden></div>
         </div></div>
@@ -4095,6 +4136,7 @@ function openArticleEventForm(){
     // 項目の並びは article-shortcodes.js の parseEventFields と揃える（フェスIDが8番目）
     const shortcode = `[[event|${fields.name}|${date}|${fields.place}|${fields.url}|${fields.artists}|${fields.note}|${fields.festivalId}]]`;
     insertArticleShortcode(shortcode);
+    if (articleFestivalMissing.has(fields.festivalId)) toast(ARTICLE_FESTIVAL_MISSING_NOTICE, 'warning');
     close();
   });
   overlay.querySelector('#ar-event-name').focus();

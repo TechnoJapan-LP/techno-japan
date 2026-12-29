@@ -334,14 +334,17 @@ function siteEventFestival(row, editions, hasPage) {
     has_page: hasPage,
     editions: editions.map(ed => {
       const [start, end] = String(ed.date || ed.DATE || '').split('/');
+      const location = String(ed.LOCATION || ed.location || '').trim();
+      const sameVenue = location && location === String(row.location || row.LOCATION || '').trim();
       return {
         start: ed.DATE_START || start,
         end: ed.DATE_END || end,
-        location: ed.LOCATION || ed.location,
+        location,
         locationJa: ed.LOCATION_JA || ed.location_ja,
-        pref: ed.PREF || ed.pref,
+        pref: String(ed.PREF || ed.pref || '').trim() || (sameVenue ? row.city || row.CITY : ''),
         country: ed.COUNTRY || ed.country || row.country,
         status: ed.STATUS || ed.status,
+        timeZone: ed.TIME_ZONE || ed.timeZone,
       };
     }),
   };
@@ -359,6 +362,8 @@ function publicEventFestival(row) {
       locationJa: ed.location_ja,
       country: ed.country || row.country,
       status: ed.event_status,
+      pref: ed.pref,
+      timeZone: ed.time_zone,
     })),
   };
 }
@@ -400,31 +405,35 @@ const EVENT_TIME_ZONES = {
   IN: 'Asia/Kolkata', LK: 'Asia/Colombo', IS: 'Atlantic/Reykjavik', IE: 'Europe/Dublin',
 };
 
-function editionPlace(ed, lang) {
+function editionPlace(ed, manualPlace, lang, placeJa) {
   const name = lang === 'ja' ? ed?.locationJa || ed?.location : ed?.location || ed?.locationJa;
-  if (!name) return '';
+  const pref = String(ed?.pref || '').trim();
+  if (!name || !pref) return '';
+  const region = lang === 'ja' ? placeJa(pref)
+    : pref.replace(/[A-Za-z]+/g, word => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase());
   const country = /^[A-Z]{2}$/.test(ed.country || '')
-    ? new Intl.DisplayNames([lang], { type: 'region', fallback: 'none' }).of(ed.country)
-    : ed.country;
-  const region = ed.pref || (ed.country === 'JP' ? '' : country);
-  return [...new Set([name, region].filter(Boolean))].join(', ');
+    ? new Intl.DisplayNames(['en'], { type: 'region', fallback: 'none' }).of(ed.country)
+    : '';
+  const manualCountry = String(manualPlace || '').split(',').at(-1).trim();
+  const localizedCountry = country && new Intl.DisplayNames([lang], { type: 'region', fallback: 'none' }).of(ed.country);
+  const keepCountry = manualCountry && (manualCountry.toLowerCase() === country?.toLowerCase() || manualCountry === localizedCountry);
+  return [...new Set([name, region, keepCountry && localizedCountry].filter(Boolean))].join(', ');
 }
 
-function resolveEvent(event, data, lang, now = new Date(), warn = () => {}) {
+function resolveEvent(event, data, lang, now = new Date(), warn = () => {}, placeJa = globalThis.tjTaxPlaceName || (value => value)) {
   if (!event.festivalId || !data?.editions) return event;
   const edition = selectEventEdition(event.date, data.editions);
-  if (!edition) warn(`記事イベント ${event.festivalId} (${event.date.raw}): 開催回を一意に特定できません。手入力を使用します。`);
+  if (!edition) warn(`記事イベント ${event.festivalId} (${event.date.raw}): 開催回を一意に特定できません。手入力の日程・会場を使用します。`);
   const date = editionDate(edition) || event.date;
-  const today = new Intl.DateTimeFormat('sv-SE', {
-    timeZone: edition?.timeZone || EVENT_TIME_ZONES[edition?.country] || 'Asia/Tokyo',
-  }).format(now);
+  const timeZone = edition?.timeZone || EVENT_TIME_ZONES[edition?.country] || 'Asia/Tokyo';
+  const today = now && new Intl.DateTimeFormat('sv-SE', { timeZone }).format(now);
   const sourceStatus = String(edition?.status || '').trim().toLowerCase();
   const status = ['cancelled', 'postponed'].includes(sourceStatus) ? sourceStatus
-    : date.end && date.end < today ? 'ended' : '';
+    : today && date.end && date.end < today ? 'ended' : '';
   return {
-    ...event, date, status,
-    place: editionPlace(edition, lang) || event.place,
-    url: edition ? safeUrl(data.url) || event.url : event.url,
+    ...event, date, status, timeZone,
+    place: editionPlace(edition, event.place, lang, placeJa) || event.place,
+    url: event.url || safeUrl(data.url),
     hasPage: data.has_page === true,
     enriched: true,
   };
@@ -458,17 +467,17 @@ const EVENT_STATUS_LABELS = {
   ended: ['終了', 'ENDED'],
 };
 
-function renderEvent(event, lang = 'en', festivalData = null, now = new Date(), warn) {
-  const data = event.festivalId && festivalData && Object.hasOwn(festivalData, event.festivalId)
-    ? festivalData[event.festivalId] : null;
-  event = resolveEvent(event, data, lang, now, warn);
+function renderEvent(event, lang = 'en', festivalData = null, now = new Date(), warn, { known, missing, placeJa } = {}) {
+  const id = event.festivalId;
+  const data = id && festivalData && Object.hasOwn(festivalData, id) ? festivalData[id] : null;
+  event = resolveEvent(event, data, lang, now, warn, placeJa);
   const past = event.enriched ? event.status === 'ended'
-    : Boolean(event.date.end && event.date.end < now.toISOString().slice(0, 10));
+    : Boolean(now && event.date.end && event.date.end < now.toISOString().slice(0, 10));
   const tags = event.tags.length ? ` · ${event.tags.map(escapeHtml).join(' · ')}` : '';
   const official = event.url
     ? `<a class="tj-event-link" href="${escapeHtml(event.url)}" rel="noopener" target="_blank" itemprop="url">OFFICIAL ↗</a>`
     : '';
-  const festivalHref = event.festivalId && event.hasPage !== false
+  const festivalHref = id && (data ? data.has_page !== false : known?.has(id))
     ? `${lang === 'en' ? '/en' : ''}/festivals/${event.festivalId}.html`
     : '';
   const festivalLink = festivalHref
@@ -488,15 +497,18 @@ function renderEvent(event, lang = 'en', festivalData = null, now = new Date(), 
     : '';
   const dateLabel = escapeHtml(event.enriched ? formatResolvedDate(event.date, lang) : formatEventDate(event.date, lang));
   const dateHtml = ['cancelled', 'postponed'].includes(event.status) ? `<s>${dateLabel}</s>` : dateLabel;
-  const status = event.status ? ` <strong class="tj-event-status">${EVENT_STATUS_LABELS[event.status][lang === 'ja' ? 0 : 1]}</strong>` : '';
+  const status = event.status || (event.enriched && !now ? 'ended' : '');
+  const badge = status ? `<strong class="tj-event-status" data-status="${status}"${status === 'ended' && !now ? ' hidden' : ''}>${EVENT_STATUS_LABELS[status][lang === 'ja' ? 0 : 1]}</strong>` : '';
+  const notice = missing?.has(id) ? '<p role="status">このフェスIDは見つかりません。手入力の内容で表示します</p>' : '';
   const content =
-    `<time class="tj-event-date" datetime="${escapeHtml(event.date.start || event.date.tba)}" itemprop="startDate">${dateHtml}</time>${status}` +
+    `<div class="tj-event-when"><time class="tj-event-date" datetime="${escapeHtml(event.date.start || event.date.tba)}" itemprop="startDate">${dateHtml}</time>${badge}</div>` +
+    notice +
     `<h3 class="tj-event-name" itemprop="name">${name}</h3>` +
     `<p class="tj-event-place" itemprop="location">${escapeHtml(event.place)}${tags}</p>${lineup}${festivalLink}${official}`;
   const photo = data?.imageHtml && festivalHref
     ? `<a class="tj-event-photo" href="${escapeHtml(festivalHref)}">${data.imageHtml}</a>`
     : '';
-  return `<article class="tj-event${past ? ' is-past' : ''}${photo ? ' has-photo' : ''}" id="ev-${escapeHtml(event.slug)}" itemscope itemtype="https://schema.org/Event" data-start="${escapeHtml(event.date.start || '')}" data-end="${escapeHtml(event.date.end || '')}">` +
+  return `<article class="tj-event${past ? ' is-past' : ''}${photo ? ' has-photo' : ''}" id="ev-${escapeHtml(event.slug)}" itemscope itemtype="https://schema.org/Event" data-start="${escapeHtml(event.date.start || '')}" data-end="${escapeHtml(event.date.end || '')}"${event.timeZone ? ` data-tz="${escapeHtml(event.timeZone)}"` : ''}>` +
     (photo ? `<div class="tj-event-main">${content}</div>${photo}` : content) + '</article>';
 }
 
@@ -672,7 +684,7 @@ function replaceEmbedBlocks(html, render) {
   });
 }
 
-function renderArticleShortcodes(source, { lang = 'en', festivalIds, festivalData, artistData, now, warn } = {}) {
+function renderArticleShortcodes(source, { lang = 'en', festivalIds, festivalData, artistData, now, warn, missing, placeJa } = {}) {
   const text = String(source || '');
   let details = 0;
   const detailsError = 'detailsの開始と終了が対応していません（[[/details]] の閉じ忘れ、または入れ子）';
@@ -704,14 +716,11 @@ function renderArticleShortcodes(source, { lang = 'en', festivalIds, festivalDat
     const [quote, source = ''] = pullquoteMatch[1].split('|');
     pullquotes.push({ text: quote.trim(), source: source.trim() });
   }
-  if (festivalIds !== undefined || festivalData !== undefined) {
-    const known = new Set(festivalIds instanceof Set ? festivalIds : (festivalIds || []));
-    if (festivalData && typeof festivalData === 'object') {
-      Object.keys(festivalData).forEach((id) => known.add(id));
-    }
-    for (const event of events) {
-      if (event.festivalId && !known.has(event.festivalId)) {
-        throw new Error(`eventのフェスIDが存在しません: ${event.festivalId}`);
+  const known = new Set(festivalIds || []);
+  if (warn) {
+    for (const { festivalId } of events) {
+      if (festivalId && !known.has(festivalId) && !Object.hasOwn(festivalData || {}, festivalId)) {
+        warn(`eventのフェスIDが存在しません: ${festivalId}`);
       }
     }
   }
@@ -726,7 +735,7 @@ function renderArticleShortcodes(source, { lang = 'en', festivalIds, festivalDat
     event.index = eventIndex;
     event.slug = `${slugify(event.name)}-${eventIndex + 1}`;
     eventIndex += 1;
-    return renderEvent(event, lang, festivalData, now, warn);
+    return renderEvent(event, lang, festivalData, now, warn, { known, missing, placeJa });
   });
   html = html.replace(CALENDAR_RE, (_, value) => renderCalendar(events, parseMonthFilter(value), lang));
   html = html.replace(ARTIST_CARD_RE, (_, id, note = '') => renderArtistCard(id, note, lang, artistData));

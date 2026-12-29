@@ -1,3 +1,4 @@
+import { runInNewContext } from 'node:vm';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
@@ -7,7 +8,7 @@ import {
   parseProfileFields,
   parseTimelineFields,
   renderSubhead,
-  renderArticleShortcodes,
+  renderArticleShortcodes, siteEventFestival,
   safeUrl,
 } from '../LP/article-shortcodes.js';
 
@@ -83,14 +84,19 @@ assert.throws(
   () => renderArticleShortcodes('[[event|Rural|2027-05-01|Tokyo||||Rural]]'),
   /フェスIDが不正/
 );
-assert.throws(
-  () => renderArticleShortcodes('[[event|Rural|2027-05-01|Tokyo||||unknown]]', { festivalIds: ['rural'] }),
-  /存在しません/
-);
-assert.match(
-  renderArticleShortcodes('[[event|Rural|2027-05-01|Tokyo||||unknown]]').html,
-  /href="\/en\/festivals\/unknown\.html"/
-);
+const unknown = '[[event|Rural|2027-05-01|Tokyo|https://manual.test/|||unknown]]';
+const missingWarnings = [];
+const unknownBuild = renderArticleShortcodes(unknown, {
+  festivalIds: ['rural'], now: null, warn: message => missingWarnings.push(message),
+}).html;
+assert.match(unknownBuild, /Tokyo.*https:\/\/manual\.test\//);
+assert.deepEqual(missingWarnings, ['eventのフェスIDが存在しません: unknown']);
+const unknownPreview = renderArticleShortcodes(unknown, { missing: new Set(['unknown']) }).html;
+assert.match(unknownPreview, /このフェスIDは見つかりません。手入力の内容で表示します/);
+for (const html of [unknownBuild, unknownPreview, renderArticleShortcodes(unknown).html]) {
+  assert.doesNotMatch(html, /tj-event-name-link|FESTIVAL PAGE|\/festivals\/unknown/);
+}
+assert.doesNotMatch(renderArticleShortcodes(unknown).html, /このフェスIDは見つかりません/);
 
 const festivalData = { rural: { imageHtml: '<img src="/images/rural.webp" alt="Rural">', lineup: ['A', 'B', 'C'] } };
 const autoLineup = renderArticleShortcodes(
@@ -305,24 +311,39 @@ const exact = {
   start: '2027-07-16', end: '2027-07-19', location: 'Main Hall', locationJa: 'メインホール',
   pref: 'Tokyo', country: 'JP',
 };
+globalThis.window = {};
+await import('../LP/magazine.js');
 const nextYear = { ...exact, start: '2028-07-14', end: '2028-07-17' };
 for (const lang of ['ja', 'en']) {
   function card(editions, options = {}) {
     const { source = manual, now = '2027-07-19T14:59:59Z', hasPage = true, warn, ...overrides } = options;
     return renderArticleShortcodes(source, {
-      lang, now: new Date(now), warn,
+      lang, now: now === null ? null : new Date(now), warn, placeJa: globalThis.window.tjTaxPlaceName,
       festivalData: { fest: { editions, has_page: hasPage, url: 'https://official.test/', lineup: ['Fallback artist'], ...overrides } },
     }).html;
   }
-  const ended = lang === 'ja' ? /class="tj-event-status">終了/ : /class="tj-event-status">ENDED/;
+  const ended = lang === 'ja' ? /data-status="ended">終了/ : /data-status="ended">ENDED/;
   const selected = card([nextYear, exact]);
   assert.match(selected, lang === 'ja' ? /2027年7月16日\(金\)〜19日\(月\)/ : /Fri 16 – Mon 19 July 2027/);
-  assert.match(selected, lang === 'ja' ? /メインホール, Tokyo/ : /Main Hall, Tokyo/);
-  assert.match(selected, /https:\/\/official\.test\//);
+  assert.match(selected, lang === 'ja' ? /メインホール, 東京/ : /Main Hall, Tokyo/);
+  assert.match(selected, /https:\/\/manual\.test\//);
+  assert.doesNotMatch(selected, /https:\/\/official\.test\//);
+  assert.match(card([exact], { source: manual.replace('https://manual.test/', '') }), /https:\/\/official\.test\//);
+  assert.match(card([exact], { source: manual.replace('Manual venue', 'Tokyo, Japan') }),
+    lang === 'ja' ? /メインホール, 東京, 日本/ : /Main Hall, Tokyo, Japan/);
+  const sameVenue = siteEventFestival({ location: 'Main Hall', city: 'NAGANO' }, [{ ...exact, DATE_START: exact.start, DATE_END: exact.end, LOCATION_JA: exact.locationJa, pref: '' }], true);
+  assert.match(card(sameVenue.editions), lang === 'ja' ? /メインホール, 長野/ : /Main Hall, Nagano/);
+  const otherVenue = siteEventFestival({ location: 'Other Hall', city: 'NAGANO' }, [{ ...exact, DATE_START: exact.start, DATE_END: exact.end, LOCATION_JA: exact.locationJa, pref: '' }], true);
+  assert.match(card(otherVenue.editions), /Manual venue/);
+  assert.doesNotMatch(card(otherVenue.editions), /Main Hall|Nagano|長野/);
   assert.match(selected, /Article artist/);
   assert.doesNotMatch(selected, /Fallback artist/);
   assert.doesNotMatch(selected, ended);
   assert.match(card([exact], { now: '2027-07-19T15:00:00Z' }), ended);
+  const nl = { ...exact, country: 'NL' };
+  assert.doesNotMatch(card([nl], { now: '2027-07-19T21:59:59Z' }), ended);
+  assert.match(card([nl], { now: '2027-07-19T22:00:00Z' }), ended);
+  assert.match(card([nl], { now: null }), /data-tz="Europe\/Amsterdam"[\s\S]*data-status="ended" hidden/);
   const moved = { ...exact, start: '2027-08-06', end: '2027-08-08' };
   assert.match(card([nextYear, moved]), /data-start="2027-08-06"/);
   const warnings = [];
@@ -355,5 +376,67 @@ for (const lang of ['ja', 'en']) {
   assert.equal(calendarHtml(card([moved], { source: manual + '\n[[calendar]]' })),
     calendarHtml(renderArticleShortcodes(manual + '\n[[calendar]]', options).html));
 }
+
+// 実際の記事生成経路でビルド時刻に依存しないカードと JSON-LD を確認する。
+const { articlePage, makeEntityResolver } = await import('./build-detail-pages.mjs');
+const article = { id: 'event-fixture', title: 'Fixture', body: manual + '\n' + unknown };
+const records = { fest: { editions: [exact], has_page: true, url: 'https://official.test/' } };
+const resolveEntities = makeEntityResolver({}, records);
+const originalBuildNow = process.env.TJ_BUILD_NOW;
+const buildWarnings = [];
+const warn = console.warn;
+console.warn = message => buildWarnings.push(message);
+try {
+  function buildCards(now) {
+    process.env.TJ_BUILD_NOW = now;
+    const { html } = articlePage(article, resolveEntities, 'ja', [], new Map(), [], records);
+    const markup = [...html.matchAll(/<article class="tj-event[\s\S]*?<\/article>/g)].map(match => match[0]);
+    const events = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+      .flatMap(match => JSON.parse(match[1])).filter(data => data['@type'] === 'Event');
+    return { markup, events };
+  }
+  const before = buildCards('2027-07-19T14:59:59Z');
+  assert.deepEqual(before, buildCards('2027-07-19T15:00:00Z'));
+  assert.equal(before.markup.length, 2);
+  assert.match(before.markup[0], /data-status="ended" hidden/);
+  assert.match(before.markup[0], /メインホール, 東京/);
+  assert.doesNotMatch(before.markup[1], /FESTIVAL PAGE|tj-event-name-link/);
+  assert.equal(before.events[0].url, 'https://manual.test/');
+  assert.equal(before.events[1].location.name, 'Tokyo');
+  assert.equal(Object.hasOwn(before.events[1], 'sameAs'), false);
+  assert.deepEqual(buildWarnings, Array(2).fill('event-fixture[ja]: eventのフェスIDが存在しません: unknown'));
+} finally {
+  console.warn = warn;
+  if (originalBuildNow === undefined) delete process.env.TJ_BUILD_NOW;
+  else process.env.TJ_BUILD_NOW = originalBuildNow;
+}
+
+const detail = readFileSync(new URL('../LP/detail.js', import.meta.url), 'utf8');
+function pastCards(now) {
+  const cards = [
+    ['Asia/Tokyo', 'ended'], ['Europe/Amsterdam', 'ended'],
+    ['Asia/Tokyo', 'cancelled'], ['Asia/Tokyo', 'postponed'], [null, null],
+  ].map(([tz, status]) => ({
+    badge: status && { dataset: { status }, hidden: status === 'ended' },
+    getAttribute: key => key === 'data-tz' ? tz : '2027-07-19',
+    querySelector() { return this.badge; },
+    classList: { toggle(name, value) { if (name === 'is-past') this.past = value; } },
+  }));
+  runInNewContext(detail, {
+    Date: class extends Date { constructor() { super(now); } },
+    document: {
+      readyState: 'complete',
+      querySelectorAll: selector => selector === '.tj-event[data-end]' ? cards : [],
+      querySelector: () => null,
+    },
+  });
+  return cards.map(({ badge, classList }) => [Boolean(classList.past), badge?.hidden ?? null]);
+}
+assert.deepEqual(pastCards('2027-07-19T14:59:59Z'),
+  [[false, true], [false, true], [false, false], [false, false], [false, null]]);
+assert.deepEqual(pastCards('2027-07-19T15:00:00Z'),
+  [[true, false], [false, true], [false, false], [false, false], [true, null]]);
+assert.deepEqual(pastCards('2027-07-19T22:00:00Z'),
+  [[true, false], [true, false], [false, false], [false, false], [true, null]]);
 
 await import('./check_article_festival_snapshot.mjs');
