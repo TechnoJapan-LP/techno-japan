@@ -1,32 +1,32 @@
 # AI経由の流入
 
-取得日時: 2026-12-27T22:38:34.009Z
+取得日時: 2026-12-29T02:00:04.304Z
 
 | 期間 | AIセッション | 全体セッション | AI割合 |
 |---|---:|---:|---:|
-| 直近28日（2026-12-01〜2026-12-28） | 143 | 2065 | 6.92% |
-| 前の28日（2026-11-03〜2026-11-30） | 0 | 0 | 0.00% |
+| 直近28日（2026-12-02〜2026-12-29） | 144 | 2074 | 6.94% |
+| 前の28日（2026-11-04〜2026-12-01） | 0 | 0 | 0.00% |
 
 ## 直近28日：参照元別
 
 | 参照元 | セッション | ユーザー |
 |---|---:|---:|
-| chatgpt.com | 137 | 130 |
+| chatgpt.com | 138 | 130 |
 | gemini.google.com | 6 | 6 |
 
 ### 直近28日：ランディングページ上位20
 
 | ランディングページ | セッション | ユーザー |
 |---|---:|---:|
-| / | 12 | 12 |
+| / | 11 | 11 |
 | /en/festivals/labyrinth.html | 9 | 7 |
+| /en/articles/japan-festival-2026-november.html | 7 | 6 |
 | /en/index.html | 7 | 6 |
-| /en/articles/japan-festival-2026-november.html | 6 | 6 |
 | /festivals/ala.html | 6 | 6 |
 | (not set) | 5 | 5 |
+| /en/venues/dj-bar-steam.html | 5 | 4 |
 | /festivals/raptvana.html | 5 | 5 |
 | /en/articles/the-vault-denki-bodhisattva-2026-info.html | 4 | 2 |
-| /en/venues/dj-bar-steam.html | 4 | 3 |
 | /articles/feature-yuta.html | 3 | 3 |
 | /articles/resonance-2026-info.html | 3 | 3 |
 | /en/articles/asia-festival-2026-second.html | 3 | 3 |
@@ -65,8 +65,8 @@
 | /articles/sawagi-festival-2026-info.html | 0 | 0 |
 | /articles/synthasia-chamber-matricaria-2026-info.html | 0 | 0 |
 | /articles/the-vault-denki-bodhisattva-2026-info.html | 0 | 0 |
-| /articles/transcendence-2025-report.html | 0 | 0 |
 | /articles/treak-2026-info.html | 0 | 0 |
 | /en/articles/asia-festival-2026-second.html | 0 | 0 |
 | /en/articles/asia-music-event-2026-news.html | 0 | 0 |
 | /en/articles/bondisco-2026-info.html | 0 | 0 |
+| /en/articles/dei-fest-2026-info.html | 0 | 0 |

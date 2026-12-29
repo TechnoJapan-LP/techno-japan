@@ -1,15 +1,15 @@
 {
-  "generatedAt": "2026-12-27T22:38:31.702Z",
+  "generatedAt": "2026-12-29T02:00:02.503Z",
   "days": 30,
   "source": "ga4",
   "items": [
     {
       "id": "japan-festival-2026-october",
-      "views": 111
+      "views": 110
     },
     {
       "id": "fly-to-the-moon-2026-info",
-      "views": 72
+      "views": 79
     },
     {
       "id": "rdc-2027-lineup",
@@ -24,48 +24,52 @@
       "views": 54
     },
     {
-      "id": "dei-fest-2026-info",
-      "views": 49
-    },
-    {
       "id": "the-vault-denki-bodhisattva-2026-info",
       "views": 41
     },
     {
       "id": "denki-bodhisattva-2026-info",
-      "views": 36
+      "views": 37
+    },
+    {
+      "id": "dei-fest-2026-info",
+      "views": 33
     },
     {
       "id": "japan-festival-2026-november",
-      "views": 35
-    },
-    {
-      "id": "labyrinth-2026-info",
-      "views": 30
+      "views": 31
     },
     {
       "id": "otsukimi-2026-info",
+      "views": 29
+    },
+    {
+      "id": "labyrinth-2026-info",
       "views": 28
+    },
+    {
+      "id": "kyotophonie-2027-info",
+      "views": 27
+    },
+    {
+      "id": "snow-mashine-2027-info",
+      "views": 23
     },
     {
       "id": "asia-festival-2026-second",
       "views": 22
     },
     {
-      "id": "snow-mashine-2027-info",
-      "views": 22
-    },
-    {
-      "id": "kyotophonie-2027-info",
-      "views": 19
+      "id": "weekend-select-2026-12-25",
+      "views": 20
     },
     {
       "id": "topia-2026-info",
-      "views": 18
+      "views": 19
     },
     {
       "id": "mutek-jp-2026-info",
-      "views": 17
+      "views": 18
     },
     {
       "id": "querico-yoyaku-2026-info",
@@ -76,28 +80,24 @@
       "views": 17
     },
     {
+      "id": "synthasia-chamber-matricaria-2026-info",
+      "views": 17
+    },
+    {
       "id": "awakenings-upclose-2027-info",
-      "views": 15
+      "views": 16
+    },
+    {
+      "id": "satelles-records-2026-interview",
+      "views": 14
     },
     {
       "id": "feature-yuta",
-      "views": 14
-    },
-    {
-      "id": "synthasia-chamber-matricaria-2026-info",
-      "views": 14
-    },
-    {
-      "id": "weekend-select-2026-12-25",
-      "views": 14
+      "views": 13
     },
     {
       "id": "forest-sound-camp-info",
       "views": 12
-    },
-    {
-      "id": "satelles-records-2026-interview",
-      "views": 10
     },
     {
       "id": "treak-2026-info",
@@ -116,11 +116,11 @@
       "views": 8
     },
     {
-      "id": "japan-festival-2026-september",
+      "id": "ondoland1012-2026-info",
       "views": 8
     },
     {
-      "id": "ondoland1012-2026-info",
+      "id": "japan-festival-2026-september",
       "views": 7
     },
     {
@@ -149,7 +149,7 @@
     },
     {
       "id": "shifumiz-2026-info",
-      "views": 2
+      "views": 3
     },
     {
       "id": "synapse-2026-info",
