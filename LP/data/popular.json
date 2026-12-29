@@ -1,19 +1,19 @@
 {
-  "generatedAt": "2026-12-29T02:00:02.503Z",
+  "generatedAt": "2026-12-29T23:54:40.503Z",
   "days": 30,
   "source": "ga4",
   "items": [
     {
       "id": "japan-festival-2026-october",
-      "views": 110
+      "views": 109
     },
     {
       "id": "fly-to-the-moon-2026-info",
-      "views": 79
+      "views": 80
     },
     {
       "id": "rdc-2027-lineup",
-      "views": 69
+      "views": 71
     },
     {
       "id": "rural-2027-lineup",
@@ -32,24 +32,28 @@
       "views": 37
     },
     {
-      "id": "dei-fest-2026-info",
-      "views": 33
-    },
-    {
       "id": "japan-festival-2026-november",
       "views": 31
+    },
+    {
+      "id": "dei-fest-2026-info",
+      "views": 29
+    },
+    {
+      "id": "labyrinth-2026-info",
+      "views": 29
     },
     {
       "id": "otsukimi-2026-info",
       "views": 29
     },
     {
-      "id": "labyrinth-2026-info",
-      "views": 28
-    },
-    {
       "id": "kyotophonie-2027-info",
       "views": 27
+    },
+    {
+      "id": "weekend-select-2026-12-25",
+      "views": 24
     },
     {
       "id": "snow-mashine-2027-info",
@@ -57,11 +61,11 @@
     },
     {
       "id": "asia-festival-2026-second",
-      "views": 22
+      "views": 21
     },
     {
-      "id": "weekend-select-2026-12-25",
-      "views": 20
+      "id": "new-years-eve-parties-2027-guide",
+      "views": 19
     },
     {
       "id": "topia-2026-info",
@@ -76,15 +80,15 @@
       "views": 17
     },
     {
-      "id": "resonance-2026-info",
-      "views": 17
-    },
-    {
       "id": "synthasia-chamber-matricaria-2026-info",
       "views": 17
     },
     {
       "id": "awakenings-upclose-2027-info",
+      "views": 16
+    },
+    {
+      "id": "resonance-2026-info",
       "views": 16
     },
     {
@@ -100,31 +104,31 @@
       "views": 12
     },
     {
-      "id": "treak-2026-info",
-      "views": 10
-    },
-    {
       "id": "sawagi-festival-2026-info",
       "views": 9
-    },
-    {
-      "id": "asia-music-event-2026-news",
-      "views": 8
-    },
-    {
-      "id": "intergalactic-2026-info",
-      "views": 8
     },
     {
       "id": "ondoland1012-2026-info",
       "views": 8
     },
     {
-      "id": "japan-festival-2026-september",
+      "id": "treak-2026-info",
+      "views": 8
+    },
+    {
+      "id": "asia-music-event-2026-news",
       "views": 7
     },
     {
-      "id": "bondisco-2026-info",
+      "id": "intergalactic-2026-info",
+      "views": 7
+    },
+    {
+      "id": "rebirth-2026-info",
+      "views": 7
+    },
+    {
+      "id": "japan-festival-2026-september",
       "views": 6
     },
     {
@@ -136,8 +140,8 @@
       "views": 6
     },
     {
-      "id": "rebirth-2026-info",
-      "views": 6
+      "id": "bondisco-2026-info",
+      "views": 5
     },
     {
       "id": "transcendence-2025-report",
