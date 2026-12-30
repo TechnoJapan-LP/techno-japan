@@ -77,7 +77,7 @@ const DATA_PATH = path.join(LP_DIR, 'data.js');
    次に共通ルールを触ったときは 226ページに新CSSが届かない。
    呼び出し側で上書きできる引数にしておくと同じことが起きるので定数にする。
    CSS を変更したら、ここを上げて全詳細ページを再生成する。AUDIT §9-44。 */
-const DETAIL_CSS_VERSION = 131;   // フェスの写真上に開催日を表示
+const DETAIL_CSS_VERSION = 132;   // スマホのアーティストの出演一覧で、年を行の下で折り返す
 // 122: 記事の写真の上の種類の札に暗い地を敷いた（検収の直し）。 121: 区画の見出しを英語だけにした（使わなくなった日本語と英字の2段の指定を外した）。120: 黒基調に戻した（編集部の決定 2026-12-23）。119: 段D の検収の直し（出演のつなぎの文字を --meta の色に・コメントの言い方）。118: ユニットF（本文の写真を改修前の幅に戻す・単独の小さなリンクの押せる高さ・段落の中の ql-font-bebas）。117: main の取り込みの後の直し（Bandcamp のプレーヤーの枠を暗い地に）。116: main の取り込み（main 側の 112 は記事本文のプレーヤーの CSS。枝の 112〜115 と番号が重なったので両方より上げた）。115: 段B の直し（本文の見出しと段落の中の ql-size・ql-font を打ち消す）。114: ユニット3（本文 17px・小見出し・題の下の1行・区画の見出しの日本語）。2026-12-18 読みやすさ改修（明るい地・12px の下限・本文の色の打ち消し）。113: 検収の直し（写真の上の区画の地・縦書きの幕・赤い面のボタン・メニューの言語の切替）
 
 /* 記事ページの演出アセット。**べた書きしないこと。**
@@ -4098,7 +4098,8 @@ function artistPage(a, artistsById, lang = 'ja', artistAppearances = new Map(), 
     .sort((x, y) => String(y.editions[0]?.DATE_START || '').localeCompare(String(x.editions[0]?.DATE_START || '')));
   const pastRows = pastGroups.map(({ festival, editions, entries }) => {
     const latest = editions[0];
-    const years = editions.map((edition) => editionLabel(editionIdentifier(edition))).filter(Boolean).join(' · ');
+    // 折り返したとき行頭が「·」にならないよう、「·」の前は改行しない空白にする。
+    const years = editions.map((edition) => editionLabel(editionIdentifier(edition))).filter(Boolean).join('\u00a0· ');
     const ids = editions.map((edition) => edition.EDITION_ID || editionIdentifier(edition));
     return appearanceRow({ festival, edition: latest, upcoming: false, yearLabels: years, editionIds: ids, entries });
   }).join('');
