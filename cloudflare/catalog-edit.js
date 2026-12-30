@@ -72,7 +72,7 @@ export async function requiresCatalogAdmin(db, route, body) {
   return restrictedFields(patch, current || {coverage_tier:'directory'});
 }
 
-export async function editCatalog(db, route, body, user, check) {
+export async function editCatalog(db, route, body, user, check, proposal = {}) {
   const fail = (status, error, extra) => ({status, body:{error, ...extra}});
   let {entity, id, festivalId, action} = route;
   const create = action === 'create';
@@ -84,7 +84,7 @@ export async function editCatalog(db, route, body, user, check) {
   if (Object.keys(body).some(key => !allowed.includes(key))) return fail(400, 'unknown_field');
   if (!create && (!Number.isSafeInteger(body.base_version) || body.base_version < 1)) return fail(400, 'invalid_version');
   if (body.source_url != null && typeof body.source_url !== 'string') return fail(400, 'invalid_body');
-  const sourceUrl = body.source_url?.trim() || null;
+  const sourceUrl = body.source_url?.trim() || proposal.sourceUrl || null;
   let change;
   if (restore) {
     change = await db.prepare('SELECT * FROM catalog_changes WHERE change_id = ?').bind(route.changeId).first();
@@ -112,7 +112,7 @@ export async function editCatalog(db, route, body, user, check) {
   if (create && current) return fail(409, 'already_exists');
   if (!create && !current) return fail(404, 'not_found');
   if (!create && current.version !== body.base_version) return fail(409, 'version_conflict', {current});
-  if (entity === 'edition' && !await db.prepare(`SELECT 1 WHERE ${parentActive}`).bind(festivalId).first()) {
+  if (entity === 'edition' && !(check && proposal.pendingParent) && !await db.prepare(`SELECT 1 WHERE ${parentActive}`).bind(festivalId).first()) {
     return fail(404, 'not_found');
   }
   if (current?.deleted_at && !restore) return fail(404, 'not_found');
@@ -147,13 +147,18 @@ export async function editCatalog(db, route, body, user, check) {
 
   const warnings = deleting ? [] : await catalogWarnings(db, entity, id, festivalId, next);
   const after = Object.fromEntries(Object.entries(values).filter(([field, value]) => !current || (current[field] ?? null) !== value));
+  const observed = current ? Object.fromEntries(Object.keys(values).map(field => [field, current[field] ?? null])) : null;
   const before = current ? Object.fromEntries(Object.keys(after).map(field => [field, current[field] ?? null])) : null;
-  if (check || (!create && !Object.keys(after).length)) {
-    return {body:{row:current, version:current?.version ?? 0, before, after, warnings}};
+  if (check || (!proposal.id && !create && !Object.keys(after).length)) {
+    return {body:{row:current, version:current?.version ?? 0, before, after, warnings, ...(proposal.snapshot ? {observed, values} : {})}};
   }
 
   const guards = [`${state} = 'cms'`, noLp];
   const guardArgs = [festivalId];
+  if (proposal.id) {
+    guards.push("EXISTS (SELECT 1 FROM catalog_proposals WHERE proposal_id = ? AND status = 'pending')");
+    guardArgs.push(proposal.id);
+  }
   if (entity === 'edition') {
     guards.push(parentActive);
     guardArgs.push(festivalId);
@@ -179,15 +184,19 @@ export async function editCatalog(db, route, body, user, check) {
     AND NULLIF(deleted_at, '') IS ${current.deleted_at ? 'NOT ' : ''}NULL AND ${guards.join(' AND ')})`;
   const versionArgs = create ? [] : [id, body.base_version, ...guardArgs];
   statements.push(db.prepare(`INSERT INTO catalog_changes
-    (change_id, at, actor_id, actor_name, entity, entity_id, action, base_version, "before", "after", source_url)
-    VALUES (?, ?, ?, ?, ?, ?, ?, ${versionSql}, ?, ?, ?)`).bind(
+    (change_id, at, actor_id, actor_name, entity, entity_id, action, base_version, "before", "after", source_url, proposal_id)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ${versionSql}, ?, ?, ?, ?)`).bind(
       changeId, at, user.uid, user.name, entity, id, action, ...versionArgs,
-      before === null ? null : JSON.stringify(before), JSON.stringify(after), sourceUrl));
-  if (!create) {
+      before === null ? null : JSON.stringify(before), JSON.stringify(after), sourceUrl, proposal.id ?? null));
+  if (!create && Object.keys(after).length) {
     statements.push(db.prepare(`UPDATE ${table} SET
       ${Object.keys(after).map(field => field + ' = ?').join(', ')},
       version = version + 1, updated_at = ?, updated_by = ? WHERE ${key} = ?`)
       .bind(...Object.values(after), at, user.uid, id));
+  }
+  if (proposal.id) {
+    statements.push(db.prepare(`UPDATE catalog_proposals SET status = 'approved', decided_by = ?, decided_at = ?
+      WHERE proposal_id = ?`).bind(user.uid, at, proposal.id));
   }
   statements.push(...projection(db, festivalId));
   statements.push(db.prepare(`SELECT * FROM ${table} WHERE ${key} = ?`).bind(id));
@@ -200,6 +209,9 @@ export async function editCatalog(db, route, body, user, check) {
     }}};
   } catch {
     if (await catalogSource(db) !== 'cms') return fail(409, 'editing_disabled');
+    if (proposal.id && !(await db.prepare("SELECT 1 FROM catalog_proposals WHERE proposal_id = ? AND status = 'pending'").bind(proposal.id).first())) {
+      return fail(409, 'already_decided');
+    }
     if (await lpOwned()) return fail(409, 'lp_owned');
     const latest = await read();
     if (create && latest) return fail(409, 'already_exists');

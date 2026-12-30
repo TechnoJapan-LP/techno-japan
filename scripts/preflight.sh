@@ -121,7 +121,7 @@ run "次回開催の提案と反映（模擬GAS）"       node scripts/test_edit
 run "Airtable 提案反映と開催回の変換"      python3 -B scripts/test_airtable_pipeline.py
 run "D1 読み取りコピー SQL"                 python3 -B scripts/test_d1_sync.py
 run "世界のフェスの取り込み照合"         python3 -B scripts/test_catalog_import.py
-run "世界のフェス CMS API・編集・復元"               node scripts/check_cms_catalog.mjs
+run "世界のフェス CMS API・編集・復元・提案"               node scripts/check_cms_catalog.mjs
 run "開催回フライヤー選択"                  node scripts/test_pick_flyer.mjs
 run "preflight runner 自己テスト"             bash scripts/test_preflight_runner.sh
 run "preflight の同時実行ロック" bash scripts/check_preflight_lock.sh
@@ -205,7 +205,7 @@ echo "▸ 実際に描画して見るもの"
 if [ "$FAST" = "1" ]; then
   skip "ハブページが JS 込みで描ける"
   skip "世界フェス検索の実ブラウザ操作"
-  skip "世界のフェス CMS の閲覧・編集実ブラウザ操作"
+  skip "世界のフェス CMS の閲覧・編集・提案を実ブラウザで操作"
   skip "CMS フォームの重なり"
   skip "CMS動画・音源の埋め込み"
   skip "地図が全国の会場を出す"
@@ -217,7 +217,7 @@ else
   run_timeout 480 "ハブページが JS 込みで描ける"    python3 scripts/check_hub_pages.py --budget 15000
   run "全ページのスクロール"            node scripts/check_page_scroll.mjs
   run "世界フェス検索の実ブラウザ操作"    node scripts/check_festival_finder.mjs
-  run "世界のフェス CMS の閲覧・編集実ブラウザ操作" node scripts/check_cms_world_browser.mjs
+  run "世界のフェス CMS の閲覧・編集・提案を実ブラウザで操作" node scripts/check_cms_world_browser.mjs
   run_timeout 600 "読み込み中のずれ（CLS）"       node scripts/check_hub_cls.mjs
   run_timeout 600 "EN画面の可視日本語"       node scripts/check_en_visible_japanese.mjs
   run "CMS フォームの重なり"            node scripts/check_cms_layout.mjs

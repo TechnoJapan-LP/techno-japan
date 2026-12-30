@@ -7,7 +7,7 @@ import {fileURLToPath, pathToFileURL} from 'node:url';
 import {LIST_SQL} from '../cloudflare/cms-api.js';
 import worker from '../cloudflare/worker.js';
 
-const migrations = ['0001_init', '0002_festival_images', '0003_catalog', '0004_catalog_editing'].map(name =>
+const migrations = ['0001_init', '0002_festival_images', '0003_catalog', '0004_catalog_editing', '0005_catalog_proposal_snapshots'].map(name =>
   readFileSync(new URL(`../migrations/${name}.sql`, import.meta.url), 'utf8'));
 const seed = [
   "INSERT INTO catalog_festivals (festival_id,name,coverage_tier,notes,skip_reason,airtable_record_id,updated_at) VALUES ('skip-example','Example','skip','private-example','test-reason','mock', '2030-01-01')",
@@ -262,6 +262,127 @@ print(json.dumps({table: [dict(row) for row in db.execute(f'SELECT * FROM {table
   assert.deepEqual(lp.history, []);
 }
 
+async function checkProposals(database, execute, admin, editor, sharedCookie, concurrent = false) {
+  const bindings = {...env, DB:database};
+  const listPath = 'proposals?status=pending';
+  async function call(path, body, cookie = admin, extra = {}, overrides = {}, host = origin) {
+    const headers = {...(cookie ? {Cookie:cookie, Origin:origin} : {}), ...extra};
+    const response = await route(path, body === undefined ? {headers} : {
+      method:'POST', headers:{'Content-Type':'application/json', ...headers}, body:JSON.stringify(body),
+    }, {...bindings, ...overrides}, host);
+    return [response.status, await response.json()];
+  }
+  const item = (entity_id, set, properties = {}) => ({
+    entity:'festival', entity_id, action:'update', set, source_url:'https://example.test/source', ...properties,
+  });
+  const batch = (...items) => ({batch_title:'Synthetic research', items});
+  const submit = (items, cookie, headers) => call('proposals', batch(...items), cookie, headers);
+  const decide = (ids, decision = 'approve', cookie = admin) => call('proposals/decide', {
+    decisions:ids.map(proposal_id => ({proposal_id, decision})),
+  }, cookie);
+  const rows = async () => (await call(listPath))[1].batches.flatMap(group => group.items);
+  const proposals = () => database.prepare('SELECT * FROM catalog_proposals ORDER BY proposal_id').all();
+  const initial = await snapshot(database);
+  await execute("UPDATE catalog_state SET source='airtable'");
+  const update = item('sample-100', {memo:'<img src=x onerror=alert(1)>'});
+  for (const [cookie, headers, readStatus, submitStatus, decideStatus] of [
+    ['', {}, 401, 403, 403],
+    ['', {Origin:origin}, 401, 401, 401],
+    [sharedCookie, {}, 200, 403, 403],
+    [editor, {}, 200, 200, 403],
+    [admin, {}, 200, 200, 409],
+    ['', agentHeader, 200, 200, 403],
+    ['', {...agentHeader, Origin:origin}, 200, 200, 403],
+  ]) {
+    assert.equal((await call(listPath, undefined, cookie, headers))[0], readStatus);
+    assert.equal((await submit([update], cookie, headers))[0], submitStatus);
+    assert.equal((await call('proposals/decide', {decisions:[]}, cookie, headers))[0], decideStatus);
+  }
+  const agentDecision = await call('proposals/decide', {decisions:[]}, '', {...agentHeader, Origin:origin});
+  assert.equal(agentDecision[1].error, 'personal_account_required');
+  assert.equal((await call('festivals', {festival:{festival_id:'never-created',name:'Never'}}, '', {...agentHeader, Origin:origin}))[0], 403);
+  assert.equal((await call('proposals', batch(update), '', agentHeader, {CMS_AGENT_TOKEN:undefined}))[0], 401);
+  assert.equal((await call('proposals', batch(update), '', {...agentHeader, 'Content-Type':'text/plain'}))[0], 415);
+  assert.equal((await call('proposals', batch({...update,note:'x'.repeat(65536)}), '', agentHeader))[0], 413);
+  assert.equal((await call('proposals', batch(update), admin, {Origin:'https://elsewhere.test'}))[0], 403);
+  assert.equal((await call('proposals', batch(update), '', agentHeader, {}, 'https://test.workers.dev'))[0], 404);
+  const expired = await sign({v:2, uid:'123', shared:false, role:'admin', exp:0});
+  assert.equal((await call('proposals', batch(update), expired))[0], 401);
+  const [cookiePayload, signature] = admin.split('.');
+  const tampered = cookiePayload + '.' + (signature[0] === 'A' ? 'B' : 'A') + signature.slice(1);
+  assert.equal((await call('proposals', batch(update), tampered))[0], 401);
+  const invalid = await submit([
+    item('sample-101', {memo:'Do not save'}),
+    item('sample-102', {}, {source_url:'javascript:alert(1)'}),
+    item('sample-103', {official_url:'javascript:alert(1)'}),
+    item('sample-104', {unknown:'No'}),
+    item('sample-105', {}, {source_url:null}),
+  ]);
+  assert.equal(invalid[0], 422);
+  assert.deepEqual(invalid[1].items.map(issue => issue.index), [1, 2, 3, 4]);
+  assert.deepEqual(await submit([update]), [200,{batch_id:null,created:[],duplicates:1}]);
+  const pending = await rows();
+  assert.equal(pending.length, 1);
+  assert.equal(pending[0].set.memo, update.set.memo);
+  assert.deepEqual(pending[0].observed, {memo:null});
+  const beforeDisabled = (await proposals()).results;
+  assert.equal((await decide([pending[0].proposal_id]))[1].error, 'editing_disabled');
+  assert.equal((await decide([pending[0].proposal_id], 'reject'))[1].error, 'editing_disabled');
+  assert.deepEqual((await proposals()).results, beforeDisabled);
+  assert.deepEqual(await snapshot(database), initial);
+
+  await execute("UPDATE catalog_state SET source='cms'");
+  const large = Array.from({length:100}, () => update);
+  assert.equal((await submit(large))[1].duplicates, 100);
+  assert.equal((await submit([...large, update]))[0], 400);
+  assert.equal((await decide(Array(51).fill('unknown')))[0], 400);
+  assert.equal((await decide(Array(50).fill('unknown')))[1].results.length, 50);
+
+  const conflictItem = item('sample-101', {memo:'Suggested'});
+  const unrelatedItem = item('sample-102', {memo:'Unrelated approved'});
+  const [conflict, unrelated] = (await submit([conflictItem, unrelatedItem]))[1].created;
+  await execute("UPDATE catalog_festivals SET memo='Other editor', version=version+1 WHERE festival_id='sample-101'");
+  await execute("UPDATE catalog_festivals SET city='Updated city', version=version+1 WHERE festival_id='sample-102'");
+  const current = await rows();
+  const conflictRow = current.find(row => row.proposal_id === conflict);
+  assert.ok(conflictRow.version_changed);
+  assert.deepEqual(conflictRow.conflicts, ['memo']);
+  assert.equal(conflictRow.current.memo, 'Other editor');
+  assert.deepEqual(current.find(row => row.proposal_id === unrelated).conflicts, []);
+  const mixed = (await decide([conflict, 'missing', unrelated]))[1].results;
+  assert.deepEqual(mixed.map(result => result.error ?? result.status), ['conflict', 'not_found', 'approved']);
+  assert.equal((await database.prepare("SELECT city FROM catalog_festivals WHERE festival_id='sample-102'").first()).city, 'Updated city');
+  await execute("UPDATE catalog_festivals SET memo='Newer edit', version=version+1 WHERE festival_id='sample-101'");
+  const force = async confirmed_version => (await call('proposals/decide', {
+    decisions:[{proposal_id:conflict, decision:'approve', confirmed_version}],
+  }))[1].results[0];
+  assert.equal((await force(conflictRow.current.version)).error, 'conflict');
+  assert.equal((await force(conflictRow.current.version + 1)).status, 'approved');
+
+  const id = pending[0].proposal_id;
+  const twice = concurrent
+    ? (await Promise.all([decide([id]), decide([id])])).flatMap(([, answer]) => answer.results)
+    : (await decide([id, id]))[1].results;
+  assert.equal(twice.filter(result => result.status === 'approved').length, 1);
+  assert.ok(twice.some(result => ['already_decided','conflict'].includes(result.error)));
+  const history = (await database.prepare('SELECT * FROM catalog_changes WHERE proposal_id = ?').bind(id).all()).results;
+  assert.equal(history.length, 1);
+  assert.equal(JSON.parse(history[0].after).memo, update.set.memo);
+  const [, created] = await submit([
+    item('proposal-test-2030', {event_status:'scheduled', country:'JP',city:'Tokyo'}, {entity:'edition',action:'create'}),
+    item('proposal-test', {name:'Proposed Festival',country:'JP',city:'Tokyo'}, {action:'create'}),
+  ], '', agentHeader);
+  assert.equal(created.created.length, 2);
+  assert.equal((await decide([created.created[0]]))[1].results[0].error, 'not_found');
+  assert.deepEqual((await decide(created.created))[1].results.map(result => result.status), ['approved','approved']);
+  assert.equal((await database.prepare("SELECT festival_id FROM editions WHERE edition_id='proposal-test-2030'").first()).festival_id, 'proposal-test');
+  const [rejected] = (await submit([item('sample-100', {memo:'Reject example'})]))[1].created;
+  const beforeReject = await snapshot(database);
+  assert.equal((await decide([rejected], 'reject'))[1].results[0].status, 'rejected');
+  assert.deepEqual(await snapshot(database), beforeReject);
+  assert.deepEqual(await rows(), []);
+}
+
 const importFixture = fileURLToPath(new URL('./test_catalog_import.py', import.meta.url));
 const importSql = execFileSync('python3', ['-B', importFixture, '--fixture-sql'], {encoding:'utf8'});
 const tables = ['catalog_festivals','catalog_editions','catalog_changes','festivals','editions','articles_links','lineups','sync_runs'];
@@ -275,7 +396,7 @@ try {
   assert.equal((await route('festivals', {headers:agentHeader}, env, 'https://test.workers.dev')).status, 404);
   assert.equal((await route('unknown', {headers:agentHeader})).status, 404);
   assert.equal((await route('festivals', {method:'POST', headers:agentHeader})).status, 403);
-  assert.equal((await route('festivals', {headers:agentHeader}, {DB:db})).status, 503);
+  assert.equal((await route('festivals', {headers:agentHeader}, {DB:db})).status, 401);
   assert.equal((await session({token}, {Origin:'https://example.test'})).status, 403);
   assert.equal((await session({token}, {'Content-Type':'text/plain'})).status, 415);
   assert.equal((await session({token:'invalid'})).status, 400);
@@ -352,7 +473,8 @@ assert.deepEqual(
 );
 
 await checkEditing(db, sql => sqlite.exec(sql), () => snapshot(db), ...testCookies, importSql);
-console.log('✅ CMS カタログ: 認証、編集停止、競合、入力検査、公開写し、履歴復元、取り込み停止');
+await checkProposals(db, sql => sqlite.exec(sql), ...testCookies);
+console.log('✅ CMS カタログ: 認証、編集停止、競合、入力検査、公開写し、履歴復元、取り込み停止、提案と承認');
 const localMiniflare = process.env.FESTIVALS_API_MINIFLARE;
 if (localMiniflare) {
   const {Miniflare} = await import(pathToFileURL(resolve(localMiniflare)));
@@ -391,7 +513,8 @@ if (localMiniflare) {
       await local.batch(statements.map(statement => local.prepare(statement)));
     };
     await checkEditing(local, execute, () => snapshot(local), ...testCookies, importSql);
-    console.log('✅ ローカル D1: 書き込みの権限、原子性、競合、復元、取り込み停止');
+    await checkProposals(local, execute, ...testCookies, true);
+    console.log('✅ ローカル D1: 書き込みの権限、原子性、競合、復元、取り込み停止、提案と承認');
     console.log(`✅ ローカル D1 一覧（951件 / 開催1245件）: rows_read=${reads}, duration 中央値=${samples[12].toFixed(2)} ms, p95=${samples[23].toFixed(2)} ms`);
   } finally {
     await mf.dispose();

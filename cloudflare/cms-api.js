@@ -1,3 +1,4 @@
+import {decideProposals, listProposals, submitProposals} from './catalog-proposals.js';
 import {catalogSource, editCatalog, editRoute, requiresCatalogAdmin} from './catalog-edit.js';
 
 const SITE = 'https://techno-japan.media';
@@ -98,12 +99,12 @@ async function authorized(request, env) {
 
 export const LIST_SQL = `
   WITH world AS (
-    SELECT festival_id, name, name_ja, aliases, country, city, genres, coverage_tier,
+    SELECT festival_id, name, name_ja, aliases, country, city, genres, coverage_tier, brand_status,
            last_verified_at, official_url, version, deleted_at, 'airtable' AS owner
     FROM catalog_festivals c WHERE NULLIF(deleted_at, '') IS NULL
       AND NOT EXISTS (SELECT 1 FROM festivals p WHERE p.festival_id = c.festival_id AND p.owner = 'lp')
     UNION ALL
-    SELECT festival_id, name, name_ja, aliases, country, city, genres, coverage_tier,
+    SELECT festival_id, name, name_ja, aliases, country, city, genres, coverage_tier, brand_status,
            last_verified_at, official_url, NULL, NULL, 'lp'
     FROM festivals WHERE owner = 'lp'
   )
@@ -111,7 +112,7 @@ export const LIST_SQL = `
     SELECT finished_at FROM sync_runs WHERE run_id = 'catalog-import'
   ), 'festivals', json_group_array(json_object(
     'festival_id', festival_id, 'name', name, 'name_ja', name_ja, 'aliases', json(aliases),
-    'country', country, 'city', city, 'genres', json(genres), 'coverage_tier', coverage_tier,
+    'country', country, 'city', city, 'brand_status', brand_status, 'genres', json(genres), 'coverage_tier', coverage_tier,
     'last_verified_at', last_verified_at, 'has_official_url', NULLIF(official_url, '') IS NOT NULL,
     'version', version, 'deleted_at', deleted_at, 'owner', owner, 'next_edition', json(CASE owner WHEN 'lp' THEN (
       SELECT json_object('start', date_start, 'end', date_end, 'precision', date_precision) FROM editions e WHERE e.festival_id = listing.festival_id AND e.owner = 'lp'
@@ -183,13 +184,18 @@ export async function cmsApi(request, env) {
   const list = path === 'festivals';
   const me = path === 'me';
   const detail = path.match(/^festivals\/([a-z0-9-]+)$/);
+  const proposals = path === 'proposals';
+  const decide = path === 'proposals/decide';
+  const submit = proposals && request.method === 'POST';
   const edit = editRoute(path, request.method);
-  if (!session && !list && !detail && !me && !edit) return error(404, 'not_found');
-  if (!edit && request.method !== (session ? 'POST' : 'GET')) {
-    return error(405, 'method_not_allowed', {Allow:session ? 'POST' : 'GET'});
+  if (!session && !list && !detail && !me && !edit && !proposals && !decide) return error(404, 'not_found');
+  if (!edit && !submit && request.method !== (session || decide ? 'POST' : 'GET')) {
+    return error(405, 'method_not_allowed', {Allow:proposals ? 'GET, POST' : session || decide ? 'POST' : 'GET'});
   }
-  if (session || edit) {
-    if (request.headers.get('Origin') !== SITE) return error(403, 'invalid_origin');
+  const bearer = request.headers.get('Authorization')?.startsWith('Bearer ');
+  if (!session && bearer && !env.CMS_AGENT_TOKEN) return error(401, 'unauthorized');
+  if (session || edit || submit || decide) {
+    if (!(submit && bearer) && request.headers.get('Origin') !== SITE) return error(403, 'invalid_origin');
     if (request.headers.get('Content-Type')?.split(';')[0].trim().toLowerCase() !== 'application/json') {
       return error(415, 'invalid_content_type');
     }
@@ -203,6 +209,19 @@ export async function cmsApi(request, env) {
     }
     const user = await authorized(request, env);
     if (!user) return error(401, 'unauthorized');
+    if (proposals || decide) {
+      let result;
+      if (submit || decide) {
+        if (user.shared || (decide && user.bearer)) return error(403, 'personal_account_required');
+        if (decide && user.role !== 'admin') return error(403, 'admin_required');
+        const input = await readBody(request);
+        if (input.status) return error(input.status, input.code);
+        result = await (decide ? decideProposals : submitProposals)(env.DB, input.body, user);
+      } else {
+        result = await listProposals(env.DB, url.searchParams.get('status') ?? 'pending');
+      }
+      return json(JSON.stringify(result.body), result.status);
+    }
     if (edit) {
       if (user.bearer) return error(403, 'personal_account_required');
       if (user.shared) return error(403, 'personal_account_required');

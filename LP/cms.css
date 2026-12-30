@@ -888,7 +888,7 @@ body.ar-focus-open .ar-editor-wrap.focus-mode #ar-body-editor .ql-editor{
   #world-rows button strong { grid-column: 1 / -1; }
 }
 
-.world-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 16px; }
+.world-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 16px; align-items: start; }
 .world-editor .form-group, .world-dialog label { display: grid; gap: 4px; min-width: 0; }
 .world-editor input, .world-editor select, .world-editor textarea,
 .world-dialog input, .world-dialog select { width: 100%; min-width: 0; }
@@ -897,6 +897,7 @@ body.ar-focus-open .ar-editor-wrap.focus-mode #ar-body-editor .ql-editor{
 .world-dialog {
   width: min(42rem, calc(100% - 24px));
   max-height: 85dvh;
+  margin: auto;
   padding: 16px;
   border: 1px solid var(--border);
   border-radius: 8px;
@@ -907,3 +908,19 @@ body.ar-focus-open .ar-editor-wrap.focus-mode #ar-body-editor .ql-editor{
 @media (max-width: 600px) {
   .world-fields { grid-template-columns: minmax(0, 1fr); }
 }
+
+.world-editor .form-group > :is(input, select) { min-height: 38px; }
+.world-delta { padding-inline-start: 1.5em; }
+.world-warning { border: 1px solid var(--yellow); border-radius: 8px; padding: 10px 12px; margin-block: 10px; }
+.world-warning > :is(h4, h5) { color: var(--yellow); margin: 0; }
+.btn.world-danger { color: var(--accent2); border-color: var(--accent2); }
+.world-editor .btn.world-danger { margin: 14px 0; display: block; }
+.world-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-block: 10px; }
+.world-actions .btn { min-height: 44px; white-space: normal; }
+.world-actions .btn[aria-pressed="true"] { border-color: var(--accent); }
+.world-proposal-batch, .world-proposal { border: 1px solid var(--border); border-radius: 8px; padding: 12px; margin-block: 10px; }
+.world-proposal { overflow-wrap: anywhere; }
+.world-proposal label { display: inline-flex; align-items: center; min-height: 44px; gap: 8px; }
+.world-proposal dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 12px; }
+.world-proposal dd { margin: 0; white-space: pre-wrap; }
+.world-proposal dd a { color: var(--text); text-decoration: underline; }

@@ -11,7 +11,7 @@
     festival_id:'フェスID', name:'名前', name_ja:'日本語名', aliases:'別名',
     country:'国', region:'地域', city:'都市', timezone:'タイムゾーン', type:'種類',
     genres:'ジャンル', genre_groups:'ジャンル分類', size_band:'規模', setting:'開催環境',
-    founded_year:'開始年', brand_status:'開催状況', official_url:'公式URL',
+    founded_year:'開始年', brand_status:'活動状況', official_url:'公式URL',
     instagram:'Instagram', ra_promoter_id:'RAプロモーターID', coverage_tier:'掲載区分',
     merged_into:'統合先', owner:'掲載元', source_record_id:'元レコードID',
     last_verified_at:'確認日', skip_reason:'掲載対象外の理由', notes:'Airtable のメモ', memo:'メモ',
@@ -34,6 +34,9 @@
   let generation = 0;
   let failedAction;
   let previousButton;
+  let proposalRequest = 0;
+  let deciding = false;
+  const proposalSelections = new Map();
 
   function el(tag, value) {
     const node = document.createElement(tag);
@@ -166,6 +169,14 @@
 
   async function openList() {
     const request = ++generation;
+    const countRequest = ++proposalRequest;
+    get('list-tab').setAttribute('aria-pressed', 'true');
+    get('proposals-tab').setAttribute('aria-pressed', 'false');
+    get('proposals').hidden = true;
+    get('decision-result').hidden = true;
+    api('proposals?status=pending').then(result => {
+      if (countRequest === proposalRequest) updateProposalCount(result.count);
+    }).catch(() => {});
     get('detail').hidden = true;
     get('record').replaceChildren();
     get('status').textContent = '';
@@ -296,6 +307,7 @@
 
   function delta(before, after) {
     const list = el('ul');
+    list.className = 'world-delta';
     for (const [field, value] of Object.entries(after || {})) {
       if (field === 'genre_groups') continue;
       list.append(el('li', (labels[field] || field) + '　' + display(field, before?.[field]) + ' → ' + display(field, value)));
@@ -399,7 +411,9 @@
   function formField(draft, field, value) {
     const label = el('label', labels[field] || field);
     label.className = 'form-group';
-    const choices = selectValues[field];
+    const choices = field === 'brand_status' ? Object.fromEntries(
+      [...new Set(rows.map(row => row.brand_status).filter(Boolean))].sort().map(status => [status, status])
+    ) : selectValues[field];
     const input = el(choices ? 'select' : field === 'memo' ? 'textarea' : 'input');
     input.name = field;
     if (choices) {
@@ -432,7 +446,7 @@
       if (!draft.create && text === start) {
         delete draft.values[field];
       } else {
-        draft.values[field] = arrayFields.includes(field) ? text.split(',').map(item => item.trim()).filter(Boolean)
+        draft.values[field] = arrayFields.includes(field) ? text.split(field === 'genres' ? /[,、/]/ : ',').map(item => item.trim()).filter(Boolean)
           : ['lat','lng'].includes(field) && text ? input.valueAsNumber : text || null;
       }
       if (field === 'name' && draft.create && !draft.manualId) {
@@ -532,19 +546,24 @@
           [draft.key]:draft.row[draft.key], version:draft.row.version, airtable_record_id:draft.row.airtable_record_id,
         }));
         section.append(metadata);
-        if (access.can_admin) section.append(button(festival ? 'フェスを削除' : '開催回を削除', () => {
-          if (dirty) {
-            get('status').textContent = '削除する前に、編集内容を保存するか破棄してください。';
-            return;
-          }
-          review([operation(draft, 'DELETE', rowPath(draft), {base_version:draft.row.version})]);
-        }));
+        if (access.can_admin) {
+          const remove = button(festival ? 'フェスを削除' : '開催回を削除', () => {
+            if (dirty) {
+              get('status').textContent = '削除する前に、編集内容を保存するか破棄してください。';
+              return;
+            }
+            review([operation(draft, 'DELETE', rowPath(draft), {base_version:draft.row.version})]);
+          });
+          remove.classList.add('world-danger');
+          section.append(remove);
+        }
       }
       form.append(section);
       if (festival && !brand.create) form.append(el('h3', '開催回'));
     }
     if (!brand.create) form.append(button('＋ 開催回を追加', addEdition, 'edition-add'));
     const save = button('変更を確認', () => {}, 'review');
+    save.classList.add('btn-accent');
     save.type = 'submit';
     form.append(save);
     form.addEventListener('submit', event => {
@@ -662,7 +681,7 @@
         const result = await send(active, true);
         box.append(el('h4', result.row?.name || result.after?.name || active.draft.row.edition_id || active.draft.row.festival_id),
           delta(result.before, result.after));
-        for (const warning of result.warnings) box.append(el('p', describe(warning)));
+        if (result.warnings.length) box.append(warningPanel(result.warnings));
       }
       status.textContent = '内容を確認してください。';
       const close = button('編集に戻る', () => box.close());
@@ -687,6 +706,7 @@
           saving = false;
         }
       }, 'save');
+      save.classList.add(items.some(item => item.method === 'DELETE') ? 'world-danger' : 'btn-accent');
       box.append(close, save);
     } catch (error) {
       showSaveError(error, box, status, active, done);
@@ -738,6 +758,183 @@
     }, 'resolve'));
   }
 
+  function warningPanel(warnings) {
+    const panel = el('section');
+    panel.className = 'world-warning';
+    const list = el('ul');
+    list.className = 'world-delta';
+    list.append(...warnings.map(warning => el('li', describe(warning))));
+    panel.append(el('h4', '注意'), list);
+    return panel;
+  }
+
+  function updateProposalCount(count) {
+    get('proposals-tab').textContent = '提案（' + count + '件）';
+  }
+
+  async function openProposals() {
+    const request = ++generation;
+    ++proposalRequest;
+    get('list').hidden = get('detail').hidden = true;
+    get('list-tab').setAttribute('aria-pressed', 'false');
+    get('proposals-tab').setAttribute('aria-pressed', 'true');
+    get('proposals').hidden = false;
+    get('decision-result').hidden = !get('decision-result').textContent;
+    showLoading();
+    try {
+      await loadAccess();
+      const result = await api('proposals?status=pending');
+      if (request !== generation) return;
+      updateProposalCount(result.count);
+      renderProposals(result);
+      get('status').textContent = '';
+    } catch (error) {
+      if (request === generation) showError(error, openProposals);
+    }
+  }
+
+  async function decideSelected(entries) {
+    if (deciding || !entries.length) return;
+    const request = generation;
+    deciding = true;
+    const panel = get('proposals');
+    panel.inert = true;
+    const results = [];
+    let rejected = 0;
+    // Keep festival creation ahead of edition creation even when a selection spans requests.
+    entries.sort((a, b) => Number(b.parent) - Number(a.parent));
+    try {
+      for (let index = 0; index < entries.length; index += 50) {
+        const decisions = entries.slice(index, index + 50).map(entry => entry.payload);
+        try {
+          const response = await api('proposals/decide', {method:'POST',
+            headers:{'Content-Type':'application/json'}, body:JSON.stringify({decisions})});
+          results.push(...response.results);
+          for (const result of response.results) {
+            if (result.status) proposalSelections.delete(result.proposal_id);
+            if (result.status === 'approved') rows = undefined;
+            if (result.status === 'rejected') rejected++;
+          }
+        } catch (error) {
+          results.push(...decisions.map(({proposal_id}) => ({proposal_id, error:error.result?.error || 'load'})));
+        }
+      }
+      const approved = results.filter(item => item.status === 'approved').length;
+      const conflicts = results.filter(item => item.error === 'conflict').length;
+      const failures = results.filter(item => item.error && item.error !== 'conflict');
+      const summary = el('span', '反映 ' + approved + ' 件、競合 ' + conflicts + ' 件、失敗 ' + failures.length + ' 件' +
+        (rejected ? '、却下 ' + rejected + ' 件' : ''));
+      const output = get('decision-result');
+      output.replaceChildren(summary);
+      if (failures.length) {
+        const details = el('ul');
+        details.className = 'world-delta';
+        for (const failure of failures) {
+          const name = entries.find(entry => entry.payload.proposal_id === failure.proposal_id)?.name;
+          details.append(el('li', name + '　' + failure.error));
+        }
+        output.append(details);
+      }
+      if (request === generation) await openProposals();
+    } finally {
+      deciding = false;
+      panel.inert = false;
+    }
+  }
+
+  function renderProposals({batches}) {
+    const panel = get('proposals');
+    panel.replaceChildren();
+    if (!batches.length) {
+      panel.append(el('p', '確認待ちの提案はありません。'));
+      return;
+    }
+    for (const batch of batches) {
+      const section = el('section');
+      section.className = 'world-proposal-batch';
+      section.append(el('h3', batch.batch_title || '提案'),
+        el('p', batch.items.length + ' 件　' + (batch.created_name || batch.created_by || '—') +
+          '　' + importedDate(batch.created_at)));
+      const selectable = [];
+      const approve = button('', () => decideSelected(selected('approve')));
+      approve.classList.add('btn-accent');
+      const reject = button('選んだ提案を却下', () => decideSelected(selected('reject')));
+      reject.classList.add('world-danger');
+      const selected = decision => selectable.filter(({input}) => input.checked).map(({item}) => ({
+        name:item.festival_name, parent:decision === 'approve' && item.entity === 'festival' && item.action === 'create',
+        payload:{proposal_id:item.proposal_id, decision},
+      }));
+      function updateButtons() {
+        const count = selected('approve').length;
+        approve.textContent = '選んだ ' + count + ' 件を承認';
+        approve.disabled = reject.disabled = count === 0;
+      }
+      for (const item of batch.items) {
+        const card = el('section');
+        card.className = 'world-proposal';
+        const actionLabel = {create:'追加', update:'変更', delete:'削除'};
+        const name = item.festival_name + (item.entity === 'edition' ? '　' + item.entity_id : '');
+        card.append(el('h4', name + '　' + actionLabel[item.action]));
+        const proposed = item.action === 'delete' ? {deleted_at:'削除'} : item.set;
+        card.append(delta(item.current, proposed));
+        const source = propertyValue('source_url', item.source_url);
+        const meta = el('dl');
+        meta.append(el('dt', '出典'), source, el('dt', '確度'), el('dd', item.confidence || '—'));
+        if (item.note) meta.append(el('dt', 'メモ'), el('dd', item.note));
+        card.append(meta);
+        if (item.warnings.length) card.append(warningPanel(item.warnings));
+        if (item.version_changed) card.append(el('p', '提案後に更新されています。'));
+        if (item.conflicts.length) {
+          const issue = el('div');
+          issue.className = 'world-warning';
+          issue.append(el('h5', '競合'));
+          for (const field of item.conflicts) {
+            issue.append(el('p', (labels[field] || field) + '　今の値 ' + display(field, item.current?.[field]) +
+              ' ／ 提案の値 ' + display(field, proposed[field]) +
+              ' ／ 提案時の値 ' + display(field, item.observed?.[field])));
+          }
+          if (access.can_admin) {
+            const actions = el('div');
+            actions.className = 'world-actions';
+            if (item.current && !item.current.deleted_at && item.observed && item.action !== 'create') {
+              const use = button('提案の値にする', () => decideSelected([{name, payload:{
+                proposal_id:item.proposal_id, decision:'approve', confirmed_version:item.current.version,
+              }}]));
+              use.classList.add('btn-accent');
+              actions.append(use);
+            }
+            actions.append(button('今のままにする', () => decideSelected([{name, payload:{
+              proposal_id:item.proposal_id, decision:'reject',
+            }}])));
+            issue.append(actions);
+          }
+          card.append(issue);
+        } else if (access.can_admin) {
+          const label = el('label');
+          const input = el('input');
+          input.type = 'checkbox';
+          input.checked = proposalSelections.get(item.proposal_id) ?? (item.confidence !== 'low' && !item.warnings.length);
+          input.addEventListener('change', () => {
+            proposalSelections.set(item.proposal_id, input.checked);
+            updateButtons();
+          });
+          label.append(input, ' この提案を選ぶ');
+          card.append(label);
+          selectable.push({input, item});
+        }
+        section.append(card);
+      }
+      if (selectable.length) {
+        const actions = el('div');
+        actions.className = 'world-actions';
+        updateButtons();
+        actions.append(approve, reject);
+        section.append(actions);
+      }
+      panel.append(section);
+    }
+  }
+
   get('query').addEventListener('input', filter);
   for (const id of ['country', 'genre', 'tier', 'no-date', 'no-url', 'stale']) {
     get(id).addEventListener('change', filter);
@@ -748,6 +945,12 @@
     if (!guardLeave(openList)) openList();
   });
   get('add').addEventListener('click', addFestival);
+  get('list-tab').addEventListener('click', () => {
+    if (!deciding && !guardLeave(openList)) openList();
+  });
+  get('proposals-tab').addEventListener('click', () => {
+    if (!deciding && !guardLeave(openProposals)) openProposals();
+  });
   window.guardCmsWorldLeave = guardLeave;
   window.openCmsWorld = openList;
 })();
