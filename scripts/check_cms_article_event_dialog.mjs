@@ -319,11 +319,11 @@ try {
     console.log(`✅ ${url} ${width}×${height}: ${id} → ${place}、挿入・キャンセル・プレビュー再表示・保存・記事再表示（挿入ボタンの下端 ${bottom}px）`);
   }
 } finally {
-  if (browser && browser.exitCode === null) {
+  if (browser && browser.exitCode === null && browser.signalCode === null) {
     const exited = once(browser, 'exit');
     browser.kill();
     await exited;
   }
   server.close();
-  rmSync(profile, {recursive:true, force:true, maxRetries:5, retryDelay:100});
+  rmSync(profile, {recursive:true, force:true, maxRetries:10, retryDelay:100});
 }

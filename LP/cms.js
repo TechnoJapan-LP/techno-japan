@@ -979,6 +979,7 @@ function switchSection(name, btn) {
   document.getElementById('sec-' + name).classList.add('active');
   document.querySelectorAll('.sidebar nav button').forEach(b => b.classList.remove('active'));
   if (btn) btn.classList.add('active');
+  if (name === 'world') window.openCmsWorld?.();
   setCmsMobileTitle_(btn || document.querySelector('.sidebar nav button.active'));
 }
 
