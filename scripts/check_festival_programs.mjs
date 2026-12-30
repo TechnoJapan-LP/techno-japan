@@ -194,7 +194,7 @@ function testArtistPrograms() {
       const { html } = artistPage(artist, new Map([[artist.id, artist]]), lang, appearances, editions, [], [], programs);
       assert.match(html, /class="artist-appearance-festival">MUTEK\.JP 2026 · A\/Visions 1</);
       if (upcoming) assert.match(html, /class="artist-appearance-festival">MUTEK\.JP</);
-      else assert.match(html, /class="mono">2026 · 2025</);
+      else assert.match(html, /class="mono">2026\u00a0· 2025</);
     }
   }
   const profile = { ...artist, bio: 'プロフィール', bio_en: 'Artist profile' };
@@ -209,7 +209,7 @@ function testArtistPrograms() {
   for (const lang of ['ja', 'en']) {
     const { html } = artistPage(profile, new Map([[profile.id, profile]]), lang, appearances, editions, [], [], programs);
     assert.match(html, /data-edition-id="mutek-2026,mutek-2025"/);
-    assert.match(html, /class="mono">2026 · 2025</);
+    assert.match(html, /class="mono">2026\u00a0· 2025</);
     assert.match(html, /class="artist-appearance-festival">MUTEK\.JP 2026 · A\/Visions 1 \/ A\/Visions 2</);
     // 英語ページに「・」を出さない（2026-12 読みやすさ改修）。英語は年をかっこの中に「, 」で並べる。
     assert.match(html, lang === 'ja' ? /class="festival-faq-answer"><p>MUTEK\.JP 2026・2025<\/p>/ : /class="festival-faq-answer"><p>MUTEK\.JP \(2026, 2025\)<\/p>/);
