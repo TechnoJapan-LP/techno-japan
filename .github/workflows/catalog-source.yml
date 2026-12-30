@@ -1,0 +1,55 @@
+name: Catalog source switch
+
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: '切り替え先'
+        required: true
+        type: choice
+        options: [cms, airtable]
+      mode:
+        description: 'dry-run（確認のみ）または execute（原本を切り替える）'
+        required: true
+        type: choice
+        options: [dry-run, execute]
+        default: dry-run
+
+permissions:
+  contents: read
+
+concurrency:
+  group: d1-festival-sync
+  cancel-in-progress: false
+
+jobs:
+  switch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: '20'
+      - name: Checkout private backup repository
+        if: ${{ inputs.target == 'airtable' && inputs.mode == 'execute' }}
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          repository: TechnoJapan-LP/techno-japan-backups
+          token: ${{ secrets.GH_TOKEN }}
+          path: private-backups
+          ref: main
+      - name: Verify or switch source
+        env:
+          MODE: ${{ inputs.mode }}
+          TARGET: ${{ inputs.target }}
+          GH_TOKEN: ${{ inputs.target == 'airtable' && inputs.mode == 'execute' && secrets.GH_TOKEN || '' }}
+          AIRTABLE_TOKEN: ${{ inputs.target == 'cms' && secrets.AIRTABLE_TOKEN || '' }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_D1_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          umask 077
+          python3 -B scripts/db/catalog_source.py --target "$TARGET" \
+            --mode "$MODE" --backup-repo private-backups

@@ -121,6 +121,7 @@ run "次回開催の提案と反映（模擬GAS）"       node scripts/test_edit
 run "Airtable 提案反映と開催回の変換"      python3 -B scripts/test_airtable_pipeline.py
 run "D1 読み取りコピー SQL"                 python3 -B scripts/test_d1_sync.py
 run "世界のフェスの取り込み照合"         python3 -B scripts/test_catalog_import.py
+run "カタログの日次同期・切り替え・バックアップ復元" python3 -B scripts/test_catalog_switch.py
 run "世界のフェス CMS API・編集・復元・提案"               node scripts/check_cms_catalog.mjs
 run "開催回フライヤー選択"                  node scripts/test_pick_flyer.mjs
 run "preflight runner 自己テスト"             bash scripts/test_preflight_runner.sh

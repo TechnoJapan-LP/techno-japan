@@ -261,7 +261,7 @@ class CommandTests(unittest.TestCase):
             site_path, out, previous = (Path(tmp) / name for name in ("site.json", "sync.sql", "counts.json"))
             site_path.write_text(json.dumps(site), encoding="utf-8")
             previous.write_text('{"festivals":3}', encoding="utf-8")
-            args = ["--site", str(site_path), "--out", str(out), "--dry-run"]
+            args = ["--site", str(site_path), "--out", str(out), "--dry-run", "--source", "airtable"]
 
             def run(extra=()):
                 stdout, stderr = io.StringIO(), io.StringIO()

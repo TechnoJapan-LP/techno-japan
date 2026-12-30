@@ -154,12 +154,23 @@
     get('retry').hidden = true;
   }
 
+  let importedAt;
+
+  function showSource() {
+    const imported = get('imported');
+    imported.hidden = access.source === 'cms';
+    imported.textContent = imported.hidden ? '' : '最後に取り込んだ日時 ' + importedDate(importedAt);
+  }
+
   async function loadAccess() {
     access = await api('me');
     get('add').hidden = !access.can_edit;
+    const sharedMessage = access.shared ? '編集するには、自分のアカウントでログインし直してください。' : '';
+    const sourceMessage = access.source === 'cms' ? '編集はこの画面で行います。' : '';
     get('access').textContent = access.source === 'airtable'
       ? 'いまは見るだけです。編集は Airtable で行います。'
-      : access.shared ? '編集するには、自分のアカウントでログインし直してください。' : '';
+      : [sourceMessage, sharedMessage].filter(Boolean).join(' ');
+    showSource();
   }
 
   function listRow(row) {
@@ -194,7 +205,8 @@
       const result = await api('festivals');
       if (request !== generation) return;
       rows = result.festivals.map(listRow);
-      get('imported').textContent = '最後に取り込んだ日時 ' + importedDate(result.imported_at);
+      importedAt = result.imported_at;
+      showSource();
       select('country', rows.map(row => row.country));
       select('genre', rows.flatMap(row => row.genres));
       select('tier', rows.map(row => row.coverage_tier), value => tierLabels[value] || value);

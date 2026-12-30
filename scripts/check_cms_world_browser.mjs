@@ -372,6 +372,11 @@ try {
     await evaluate(() => { window.editMode = true; });
     await click('#world-back', true);
     await until(() => !document.querySelector('#world-add').hidden);
+    assert.ok(await evaluate(() => {
+      const imported = document.querySelector('#world-imported');
+      return imported.hidden && !imported.textContent &&
+        document.querySelector('#world-access').textContent === '編集はこの画面で行います。';
+    }));
     async function input(selector, value) {
       await evaluate(({selector,value}) => {
         const field = document.querySelector(selector);
@@ -443,7 +448,7 @@ try {
     await click('#world-back', true);
     await click('#world-discard', true);
     assert.ok(await evaluate(() => !document.querySelector('#world-list').hidden));
-    console.log(`✅ ${url} ${width}×900: 閲覧停止表示、編集、確認、競合選択、保存、開催回追加、未保存確認、危険な値の無効化`);
+    console.log(`✅ ${url} ${width}×900: 原本切り替え時の取り込み日時と案内、編集、確認、競合選択、保存、開催回追加、未保存確認、危険な値の無効化`);
 
     await evaluate(() => { window.editorOnly = true; });
     await click('#world-proposals-tab', true);
