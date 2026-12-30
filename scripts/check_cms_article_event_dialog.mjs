@@ -145,6 +145,41 @@ try {
     if (!articleFestivalRows().some(row => row.id === 'rural')) throw new Error('rural のフェスデータがありません');
   });
 
+  async function selectFestival(id) {
+    await evaluate(id => {
+      const search = document.querySelector('#ar-event-festival-search');
+      search.value = id;
+      search.focus();
+      search.dispatchEvent(new Event('input', {bubbles:true}));
+    }, id);
+    await click('#ar-event-festival-list button[data-id="' + id + '"]', true);
+    await until(id => document.querySelector('#ar-event-festivalId').value === id &&
+      !document.querySelector('#ar-event-insert').disabled, id);
+  }
+
+  const values = () => evaluate(() => Object.fromEntries(
+    ['name', 'start', 'end', 'month', 'place', 'url', 'artists', 'note'].map(key =>
+      [key, document.querySelector('#ar-event-' + key).value])
+  ));
+  async function enter(key, value) {
+    await click('#ar-event-' + key, true);
+    await page('Input.dispatchKeyEvent', {type:'keyDown', key:'a', code:'KeyA', modifiers:2, windowsVirtualKeyCode:65, commands:['selectAll']});
+    await page('Input.insertText', {text:value});
+  }
+  const wonderfruit = {
+    name:'Wonderfruit', start:'2026-12-03', end:'2026-12-07', month:'',
+    place:'Pattaya, Thailand', url:'https://wonderfruit.co/', artists:'DJ NOBU', note:'検査用メモ',
+  };
+  const upclose = {
+    ...wonderfruit, name:'AWAKENINGS Upclose', start:'2027-05-15', end:'2027-05-16',
+    place:'Spaarnwoude, Netherlands', url:'https://www.awakenings.com/en/',
+  };
+  const rural = {
+    ...wonderfruit, name:'rural', start:'2027-07-16', end:'2027-07-19',
+    place:'nowhere CAMP, 福島', url:'https://ruraljp.com/',
+  };
+  const cleared = {...wonderfruit, name:'', start:'', end:'', place:'', url:''};
+
   for (const {width, height, mobile, id, place, manual} of [
     {width:1440, height:600, id:'wonderfruit', place:'Pattaya, Thailand'},
     {width:1440, height:760, id:'awakenings-upclose', place:'Spaarnwoude, Netherlands'},
@@ -160,6 +195,60 @@ try {
       document.querySelector('#ar-editor-wrap').classList.add('source-mode');
     }, {width, height});
     await click('#ar-event-toggle', true);
+    if (height === 600) {
+      await enter('artists', wonderfruit.artists);
+      await enter('note', wonderfruit.note);
+      for (const [festivalId, expected] of Object.entries({
+        wonderfruit, 'awakenings-upclose':upclose, rural,
+      })) {
+        await selectFestival(festivalId);
+        assert.deepEqual(await values(), expected);
+      }
+
+      await enter('place', '手入力の会場');
+      await selectFestival('wonderfruit');
+      assert.deepEqual(await values(), {...wonderfruit, place:'手入力の会場'});
+      await click('#ar-event-festival-selected .fp-clear', true);
+      assert.deepEqual(await values(), {...cleared, place:'手入力の会場'});
+
+      // A touch keeps the entire date group even when a value equals an autofill.
+      await selectFestival('wonderfruit');
+      await evaluate(() => {
+        const month = document.querySelector('#ar-event-month');
+        month.value = '2026-05';
+        month.dispatchEvent(new Event('input', {bubbles:true}));
+      });
+      const manualDates = {start:wonderfruit.start, end:wonderfruit.end, month:'2026-05'};
+      await selectFestival('awakenings-upclose');
+      assert.deepEqual(await values(), {...upclose, ...manualDates, place:'手入力の会場'});
+      await selectFestival('unknown-event-dialog-festival');
+      assert.deepEqual(await values(), {...cleared, ...manualDates, place:'手入力の会場'});
+      assert.match(await evaluate(() => document.querySelector('#ar-event-festival-warning').textContent), /見つかりません/);
+      await evaluate(async delayedId => {
+        const originalFetch = window.fetch;
+        let finishLookup;
+        window.fetch = (url, options) => url === '/api/festivals/' + delayedId
+          ? new Promise(resolve => { finishLookup = resolve; })
+          : originalFetch(url, options);
+        try {
+          const previous = eventFestPickerSelect(delayedId);
+          await eventFestPickerSelect('rural');
+          finishLookup(Response.json({
+            festival_id:delayedId, name:'遅れて届くフェス', has_page:false,
+            official_url:'https://delayed.example/',
+            editions:[{date_start:'2026-05-01', date_precision:'day'}],
+          }));
+          await previous;
+        } finally {
+          window.fetch = originalFetch;
+        }
+      }, 'delayed-festival-' + width);
+      assert.deepEqual(await values(), {...rural, ...manualDates, place:'手入力の会場'});
+      assert.equal(await evaluate(() => document.querySelector('#ar-event-festivalId').value), 'rural');
+      await click('#ar-event-cancel', true);
+      await click('#ar-event-toggle', true);
+      console.log(`✅ ${url} ${width}×${height}: 3件の選び直し、手入力の保持、解除、未登録ID、応答の逆転`);
+    }
     if (manual) {
       for (const [key, value, message] of [
         ['name', 'rural', '名前'], ['place', place, '場所'], ['start', '2027-07', '開始日または開催月'],
@@ -175,19 +264,12 @@ try {
           const input = document.querySelector('#ar-event-' + (key === 'start' ? 'month' : key));
           input.value = value;
           input.dispatchEvent(new Event('input', {bubbles:true}));
-          if (key === 'start') input.value = '';
         }, {key, value});
         assert(await evaluate(() => !document.querySelector('#ar-event-required-error')));
       }
     }
-    await evaluate(id => {
-      const search = document.querySelector('#ar-event-festival-search');
-      search.value = id;
-      search.focus();
-      search.dispatchEvent(new Event('input', {bubbles:true}));
-    }, id);
-    await click('#ar-event-festival-list button[data-id="' + id + '"]');
-    await until(id => document.querySelector('#ar-event-festivalId').value === id, id);
+    await selectFestival(id);
+    if (manual) assert.equal((await values()).month, '2027-07');
     assert.equal(await evaluate(() => document.querySelector('#ar-event-place').value), place, id);
     await evaluate(() => {
       const dialog = document.querySelector('#ar-event-dialog .dialog-box');
@@ -210,6 +292,23 @@ try {
     });
     await click('#ar-event-cancel', true);
     assert(await evaluate(() => !document.querySelector('#ar-event-dialog')), 'キャンセルできません');
+    const previewToggle = '#ar-preview-toggle';
+    const previewShown = () => document.querySelector('#ar-editor-wrap').classList.contains('preview-mode');
+    const cardVisible = ({name, url}) => {
+      const preview = document.querySelector('#ar-preview-content');
+      const card = preview.querySelector('.tj-event');
+      return card?.getBoundingClientRect().width > 0 && preview.textContent.includes('既存の本文') &&
+        card.querySelector('.tj-event-name')?.textContent === name &&
+        card.querySelector('[itemprop="url"]')?.getAttribute('href') === url;
+    };
+    await click(previewToggle, true);
+    const expectedCard = {wonderfruit, 'awakenings-upclose':upclose, rural}[id];
+    await until(cardVisible, expectedCard);
+    await click(previewToggle, true);
+    assert(!(await evaluate(previewShown)));
+    await click(previewToggle, true);
+    await until(cardVisible, expectedCard);
+    await click(previewToggle, true);
     const expected = await evaluate(() => ({body:document.querySelector('#ar-body-source').value, count:testWrites.length}));
     await click('#article-edit-banner .btn-yellow', true);
     await until(count => testWrites.length > count && document.body.textContent.includes('保存しました。下書き'), expected.count);
@@ -217,7 +316,7 @@ try {
     await evaluate(() => editRow('article', 2));
     assert.equal(await evaluate(() => document.querySelector('#ar-body-source').value.trim()), expected.body.trim());
     await evaluate(() => cancelEdit('article'));
-    console.log(`✅ ${url} ${width}×${height}: ${id} → ${place}、挿入・キャンセル・保存・再表示（挿入ボタンの下端 ${bottom}px）`);
+    console.log(`✅ ${url} ${width}×${height}: ${id} → ${place}、挿入・キャンセル・プレビュー再表示・保存・記事再表示（挿入ボタンの下端 ${bottom}px）`);
   }
 } finally {
   if (browser && browser.exitCode === null) {
