@@ -1302,8 +1302,17 @@ h1 + .article-byline { margin: 12px 0 36px; }
   }
   .artist-appearance-columns,
   .artist-appearance-row {
-    grid-template-columns: 150px minmax(0, 1fr) max-content;
+    grid-template-columns: clamp(104px, 30.8vw, 120px) minmax(0, 1fr) max-content;
     gap: 12px;
+  }
+  /* 年は出演回数だけ増えるので、日付の列に入れず行の下で全幅を使って折り返す。 */
+  .artist-appearance-row { row-gap: 6px; }
+  .artist-appearance-date { display: contents; }
+  .artist-appearance-date .mono {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    line-height: 1.5;
+    white-space: normal;
   }
   .artist-appearance-columns .hide,
   .artist-appearance-row .hide { display: none; }
@@ -1318,6 +1327,7 @@ h1 + .article-byline { margin: 12px 0 36px; }
   }
   .artist-appearance-festival {
     font-size: 15px;
+    overflow-wrap: break-word;
   }
   .artist-related-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
