@@ -31,8 +31,8 @@ source = {
         record("recF", edition_id="skip-test-2030", Festival=["recB"], event_status="unknown"),
     ],
 }
-rows, issues = catalog.convert(source, "2030-01-02")
-assert not issues, issues
+rows, issues, excluded = catalog.convert(source, "2030-01-02")
+assert not issues and not excluded, (issues, excluded)
 assert len(rows["festivals"]) == 4
 assert len(rows["editions"]) == 2
 assert rows["festivals"][0]["notes"] == '{"notes":"synthetic note"}'
@@ -45,9 +45,34 @@ source["festivals"] += [
     record("recG", Name="No ID", coverage_tier="skip"),
     record("recH", festival_id="editorial-test", Name="Editorial", coverage_tier="editorial"),
 ]
-source["editions"].append(record("recI", edition_id="editorial-test-2030", Festival=["recH"]))
-_, issues = catalog.convert(source, "2030-01-02")
+
+source["editions"] += [
+    record("recI", edition_id="editorial-test-2030", Festival=["recH"]),
+    record("recJ", edition_id="missing-test-2030", Festival=["recG"]),
+]
+filtered, issues, excluded = catalog.convert(source, "2030-01-02")
+assert filtered == rows
+assert not issues, issues
+assert excluded == {"editorial": 2, "missing_id": 2}, excluded
+stats = catalog.verify(site, source, filtered, "2030-01-02T00:00:00+00:00", "2030-01-02")
+assert not any(stats.values()), stats
+
+source["festivals"] += [
+    record("recK", festival_id="Invalid_ID", Name="Invalid", coverage_tier="directory"),
+    record("recL", festival_id="editorial-test", Name="Duplicate", coverage_tier="directory"),
+]
+source["editions"] += [
+    record("recM", edition_id="orphan-test-2030", Festival=["recUnknown"]),
+    record("recN", edition_id="Invalid_ID", Festival=["recH"]),
+    record("recO", edition_id="missing-test-2030", Festival=["recA"]),
+]
+_, issues, excluded = catalog.convert(source, "2030-01-02")
 assert issues == {
-    "festivals_invalid_id":1, "festivals_unsupported_tier":1, "editions_unresolved_parent":1,
+    "festivals_invalid_id": 1, "festivals_duplicate_id": 1,
+    "editions_unresolved_parent": 1, "editions_invalid_id": 1, "editions_duplicate_id": 1,
 }, issues
-print("✅ カタログ取り込み: 全項目・公開写し・日次同期差分0、再取り込みの変更0、規約外データ検出")
+assert excluded == {"editorial": 2, "missing_id": 2}, excluded
+if sys.argv[1:] == ["--fixture-sql"]:
+    print(catalog.make_sql(filtered, "2030-01-02T00:00:00+00:00"), end="")
+else:
+    print("✅ カタログ取り込み: 除外件数、食い違い検出、全項目・公開写し・日次同期差分0、再取り込みの変更0")

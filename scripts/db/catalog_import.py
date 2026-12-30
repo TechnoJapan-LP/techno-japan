@@ -46,6 +46,8 @@ def notes(fields, columns):
 def convert(records, today):
     parents = {}
     issues = Counter()
+    excluded = Counter()
+    excluded_parents = {}
     rows = {kind: [] for kind in KEYS}
     diagnostics = sync.Diagnostics()
     for kind, key in KEYS.items():
@@ -53,6 +55,10 @@ def convert(records, today):
         for record in records[kind]:
             fields = sync.fields_of(record)
             row_id = sync.clean(fields.get(key))
+            if kind == "festivals" and row_id is None:
+                excluded_parents[record["id"]] = "missing_id"
+                excluded["missing_id"] += 1
+                continue
             if not isinstance(row_id, str) or not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", row_id):
                 issues[f"{kind}_invalid_id"] += 1
                 continue
@@ -61,6 +67,10 @@ def convert(records, today):
                 continue
             ids.add(row_id)
             if kind == "festivals":
+                if fields.get("coverage_tier") == "editorial":
+                    excluded_parents[record["id"]] = "editorial"
+                    excluded["editorial"] += 1
+                    continue
                 if fields.get("coverage_tier") not in ("directory", "skip"):
                     issues["festivals_unsupported_tier"] += 1
                     continue
@@ -77,8 +87,11 @@ def convert(records, today):
                     notes=notes(fields, FESTIVAL_NOTES),
                 )
             else:
-                links = fields.get("Festival") or []
-                if len(links) != 1 or links[0] not in parents:
+                links = fields.get("Festival")
+                if isinstance(links, list) and len(links) == 1 and links[0] in excluded_parents:
+                    excluded[excluded_parents[links[0]]] += 1
+                    continue
+                if not isinstance(links, list) or len(links) != 1 or links[0] not in parents:
                     issues["editions_unresolved_parent"] += 1
                     continue
                 row = sync.edition(fields, row_id, parents[links[0]], "airtable", today, diagnostics)
@@ -92,7 +105,7 @@ def convert(records, today):
             rows[kind].append(row)
         if not records[kind]:
             issues[f"{kind}_empty_input"] += 1
-    return rows, issues
+    return rows, issues, excluded
 
 
 def make_sql(rows, at):
@@ -150,6 +163,11 @@ def verify(site, records, rows, at, today):
             sync.clean(fields.get("festival_id"))
             for fields in map(sync.fields_of, records["festivals"]) if fields.get("site_managed") is True
         }
+        editorial_ids = {
+            sync.clean(fields.get("festival_id"))
+            for fields in map(sync.fields_of, records["festivals"])
+            if fields.get("coverage_tier") == "editorial"
+        }
         field_mismatches = 0
         public_mismatches = 0
         allowed_parents = set()
@@ -169,7 +187,10 @@ def verify(site, records, rows, at, today):
             else:
                 projected = {row[key]: dict(row) for row in projected_rows
                              if row[key] not in lp_editions and row["festival_id"] in allowed_parents}
-            baseline = {row[key]: dict(row, updated_at=at) for row in current[kind] if row["owner"] == "airtable"}
+            baseline = {
+                row[key]: dict(row, updated_at=at) for row in current[kind]
+                if row["owner"] == "airtable" and row["festival_id"] not in editorial_ids
+            }
             public_mismatches += sum(projected.get(k) != baseline.get(k) for k in projected.keys() | baseline.keys())
         daily_mismatches = sum(
             db.execute(f"SELECT * FROM {table} ORDER BY rowid").fetchall() != expected
@@ -221,7 +242,7 @@ def main():
         }, ensure_ascii=False, indent=2))
         at = datetime.now(timezone.utc)
         today = at.astimezone(sync.JST).date().isoformat()
-        rows, blockers = convert(records, today)
+        rows, blockers, excluded = convert(records, today)
         for kind, known in KNOWN_COLUMNS.items():
             unknown = {name.lstrip("\ufeff") for name in schema[kind.title()]} - known
             if unknown:
@@ -229,6 +250,8 @@ def main():
         summary = {kind:len(items) for kind, items in records.items()} | {
             "skip":sum(row.get("coverage_tier") == "skip" for row in source),
             "overlapping_lp":len(overlapping), "site_managed_without_lp":len(unlisted),
+            "import_candidates":{kind:len(items) for kind, items in rows.items()},
+            "excluded":dict(excluded),
             "blockers":dict(blockers),
         }
         if not blockers:

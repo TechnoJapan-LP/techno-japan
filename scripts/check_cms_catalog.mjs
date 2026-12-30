@@ -1,8 +1,9 @@
 import assert from 'node:assert/strict';
+import {execFileSync} from 'node:child_process';
 import {readFileSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {DatabaseSync} from 'node:sqlite';
-import {pathToFileURL} from 'node:url';
+import {fileURLToPath, pathToFileURL} from 'node:url';
 import {LIST_SQL} from '../cloudflare/cms-api.js';
 import worker from '../cloudflare/worker.js';
 
@@ -121,6 +122,20 @@ try {
 } finally {
   globalThis.fetch = realFetch;
 }
+
+const importFixture = fileURLToPath(new URL('./test_catalog_import.py', import.meta.url));
+sqlite.exec(execFileSync('python3', ['-B', importFixture, '--fixture-sql'], {encoding:'utf8'}));
+const imported = await (await route('festivals', {headers:agentHeader})).json();
+assert.equal(imported.festivals.length, 955);
+assert.ok(imported.festivals.some(festival => festival.festival_id === 'directory-test'));
+assert.ok(imported.festivals.some(festival => festival.festival_id === 'skip-test'));
+assert.ok(!imported.festivals.some(festival => festival.festival_id === 'editorial-test'));
+assert.equal((await route('festivals/editorial-test', {headers:agentHeader})).status, 404);
+assert.deepEqual(
+  sqlite.prepare("SELECT edition_id FROM catalog_editions WHERE airtable_record_id IN ('recE','recF','recI','recJ') ORDER BY edition_id")
+    .all().map(row => row.edition_id),
+  ['directory-test-2030', 'skip-test-2030'],
+);
 
 console.log('✅ CMS カタログ認証、LP 優先、閲覧専用、公開 API 非露出');
 const localMiniflare = process.env.FESTIVALS_API_MINIFLARE;
