@@ -22541,3 +22541,10 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 - **直した所** FESTIVALS の見出しと絞り込みの重なり（901〜1000px台）、360px 以下でカードの札がはみ出す、UPCOMING の選択肢の件数が欠ける（リンクの幅計算）、メニューの上に罫線が重なる、表示切り替えを記号文字から SVG に変更、地図の都市札と選択中ピンの名前の重なり。320px 級ではカードの札を省く。
 - **検査** `check_hub_filters.mjs` に 1101px・360px と、見出し・メニュー・カードのはみ出しを追加。クラウド環境では指の横送りの検査（news）が変更前の main でも落ちるため、全件の合否は PR の GitHub Actions で確認する。
 - **未確認** 物理スマホ、Safari、本番配信。
+
+## 2026-12-30 — VENUES の絞り込みに AICHI と HOKKAIDO の街を追加
+
+- **実施** AICHI に NAGOYA・TOYOHASHI、HOKKAIDO に SAPPORO・NISEKO を追加した。会場データは変えず、`LP/venues-phase3.js` の `areaGroups` で AREA 列（SAKAE、SHINSAKAE、IMAIKE、NISEKO-HIRAFU など）を街にまとめる。
+- **検査** `check_hub_filters.mjs` に4つの街の直接表示と件数の合計を追加。
+- **次の担当への注意** 一覧にない AREA の会場を足すと OTHER AREAS に入り、検査が落ちる。`areaGroups` に AREA を足す。
+- **未確認** 物理スマホ、Safari、本番配信。
