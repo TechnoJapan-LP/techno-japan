@@ -1,0 +1,59 @@
+name: Airtable catalog import
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'dry-run（手元相当の照合）または execute（カタログへ取り込む）'
+        type: choice
+        options: [dry-run, execute]
+        default: dry-run
+
+permissions:
+  contents: read
+
+concurrency:
+  group: d1-festival-sync
+  cancel-in-progress: false
+
+jobs:
+  import-catalog:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: '20'
+      - name: Verify or import the catalog
+        env:
+          MODE: ${{ inputs.mode }}
+          AIRTABLE_TOKEN: ${{ secrets.AIRTABLE_TOKEN }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_D1_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          work=$(mktemp -d "$RUNNER_TEMP/catalog-import.XXXXXXXX")
+          trap 'rm -rf "$work"' EXIT
+          node scripts/db/export_site_d1.mjs >"$work/site.json" 2>"$work/export.log" || {
+            echo 'site_export_failed'
+            exit 1
+          }
+          flags=()
+          if [[ "$MODE" == execute ]]; then flags+=(--sql-out "$work/catalog.sql"); fi
+          python3 scripts/db/catalog_import.py --site "$work/site.json" \
+            --private-report "$work/report.json" "${flags[@]}"
+          if [[ "$MODE" == execute ]]; then
+            if [[ -z "$CLOUDFLARE_API_TOKEN" || -z "$CLOUDFLARE_ACCOUNT_ID" ]]; then
+              echo 'd1_credentials_missing'
+              exit 1
+            fi
+            npx --yes wrangler@4.20.0 d1 execute techno-japan-db --remote --yes \
+              --file "$work/catalog.sql" >"$work/d1.log" 2>&1 || {
+                echo 'catalog_d1_import_failed'
+                exit 1
+              }
+            echo 'catalog_d1_import_succeeded'
+          fi

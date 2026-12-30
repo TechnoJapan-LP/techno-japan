@@ -260,7 +260,7 @@ async function checkMobileNewsLayout() {
     if (chrome.exitCode === null && chrome.signalCode === null) {
       await new Promise((resolve) => { chrome.once('exit', resolve); chrome.kill('SIGTERM'); });
     }
-    fs.rmSync(profile, { recursive: true, force: true });
+    fs.rmSync(profile, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 });
   }
 }
 
@@ -407,7 +407,7 @@ async function checkNewsMorePlacesBrowser() {
     if (chrome.exitCode === null && chrome.signalCode === null) {
       await new Promise((resolve) => { chrome.once('exit', resolve); chrome.kill('SIGTERM'); });
     }
-    fs.rmSync(profile, { recursive: true, force: true });
+    fs.rmSync(profile, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 });
   }
 }
 

@@ -1,0 +1,230 @@
+#!/usr/bin/env node
+/* CMS の世界フェス画面をモック API と実ブラウザで操作する。 */
+import assert from 'node:assert/strict';
+import {spawn, spawnSync} from 'node:child_process';
+import {createReadStream, existsSync, mkdtempSync, rmSync, statSync} from 'node:fs';
+import http from 'node:http';
+import os from 'node:os';
+import path from 'node:path';
+import {once} from 'node:events';
+import {setTimeout as wait} from 'node:timers/promises';
+
+const chrome = ['/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+  'google-chrome', 'google-chrome-stable', 'chromium', 'chromium-browser']
+  .find(candidate => candidate.includes('/') ? existsSync(candidate) :
+    spawnSync('which', [candidate], {stdio:'ignore'}).status === 0);
+assert(chrome, 'headless Chrome が見つかりません');
+
+const root = path.resolve('LP');
+const mime = {'.html':'text/html', '.js':'text/javascript', '.css':'text/css', '.json':'application/json'};
+const server = http.createServer((req, res) => {
+  const pathname = new URL(req.url, 'http://localhost').pathname;
+  const file = path.resolve(root, '.' + pathname);
+  if (!file.startsWith(root + path.sep) || !statSync(file, {throwIfNoEntry:false})?.isFile()) {
+    res.writeHead(404).end();
+    return;
+  }
+  res.writeHead(200, {'Content-Type':(mime[path.extname(file)] || 'application/octet-stream') + '; charset=utf-8'});
+  createReadStream(file).pipe(res);
+});
+
+const profile = mkdtempSync(path.join(os.tmpdir(), 'tj-cms-world-'));
+let browser;
+try {
+  server.listen(0, '127.0.0.1');
+  await once(server, 'listening');
+  const url = `http://127.0.0.1:${server.address().port}/cms.html`;
+  browser = spawn(chrome, ['--headless=new', '--disable-gpu', '--no-sandbox', '--no-first-run',
+    '--remote-debugging-pipe', '--user-data-dir=' + profile, 'about:blank'],
+  {stdio:['ignore','ignore','ignore','pipe','pipe']});
+  const pending = new Map();
+  let sequence = 0;
+  let buffer = '';
+  browser.stdio[4].setEncoding('utf8').on('data', chunk => {
+    const frames = (buffer + chunk).split('\0');
+    buffer = frames.pop();
+    for (const frame of frames) {
+      const {id, result, error} = JSON.parse(frame);
+      const reply = pending.get(id);
+      if (!reply) continue;
+      pending.delete(id);
+      clearTimeout(reply.timer);
+      if (error) reply.reject(new Error(error.message));
+      else reply.resolve(result);
+    }
+  });
+  function cdp(method, params = {}, sessionId) {
+    return new Promise((resolve, reject) => {
+      const id = ++sequence;
+      const timer = setTimeout(() => {
+        pending.delete(id);
+        reject(new Error('Chrome の応答がありません: ' + method));
+      }, 15000);
+      pending.set(id, {resolve, reject, timer});
+      browser.stdio[3].write(JSON.stringify({id, method, params, sessionId}) + '\0');
+    });
+  }
+  const {targetInfos} = await cdp('Target.getTargets');
+  const {sessionId} = await cdp('Target.attachToTarget', {
+    targetId:targetInfos.find(target => target.type === 'page').targetId, flatten:true,
+  });
+  const page = (method, params) => cdp(method, params, sessionId);
+  async function evaluate(fn, arg) {
+    const {result, exceptionDetails} = await page('Runtime.evaluate', {
+      expression:`(${fn})(${JSON.stringify(arg) ?? ''})`, awaitPromise:true, returnByValue:true,
+    });
+    if (exceptionDetails) throw new Error(exceptionDetails.exception?.description || exceptionDetails.text);
+    return result.value;
+  }
+  async function until(fn, arg) {
+    const deadline = Date.now() + 10000;
+    do {
+      if (await evaluate(fn, arg)) return;
+      await wait(100);
+    } while (Date.now() < deadline);
+    throw new Error('画面の更新を確認できません: ' + fn);
+  }
+  async function click(selector, scroll = false) {
+    const point = await evaluate(({selector, scroll}) => {
+      const button = document.querySelector(selector);
+      if (scroll) button.scrollIntoView({block:'center', behavior:'instant'});
+      const {top, bottom, left, right} = button.getBoundingClientRect();
+      const x = (left + right) / 2;
+      const y = (top + bottom) / 2;
+      const hit = document.elementFromPoint(x, y);
+      return {x, y, top, bottom, hit:hit?.className || hit?.tagName,
+        clickable:top >= 0 && bottom <= innerHeight && !button.disabled && button.contains(hit)};
+    }, {selector, scroll});
+    assert(point.clickable, `${selector} が押せません: ${JSON.stringify(point)}`);
+    for (const type of ['mousePressed', 'mouseReleased']) {
+      await page('Input.dispatchMouseEvent', {type, x:point.x, y:point.y, button:'left', clickCount:1});
+    }
+    return Math.round(point.bottom);
+  }
+
+  await page('Network.enable');
+  await page('Page.enable');
+  await page('Network.setBlockedURLs', {urls:['https://*']});
+  await page('Page.addScriptToEvaluateOnNewDocument', {source:`
+    if (location.hostname === '127.0.0.1') {
+      const token = 'a'.repeat(64);
+      localStorage.setItem('cms_token', token);
+      localStorage.setItem('cms_token_exp', String(Date.now() + 60000));
+      const fixtures = Array.from({length:950}, (_, i) => ({
+        festival_id:'sample-' + i, name:i === 0 ? 'Synthetic Festival' : 'Festival ' + i,
+        aliases:[i === 0 ? 'Special Alias' : 'Common Alias'], country:i === 0 ? 'JP' : 'DE',
+        city:i === 0 ? 'Tokyo' : 'Berlin', genres:[i === 0 ? 'TECHNO' : 'HOUSE'],
+        coverage_tier:i === 0 ? 'skip' : 'editorial',
+        next_edition:i === 0 ? null : {start:'2099-01-01',end:'2099-01-03',precision:'day'},
+        last_verified_at:i === 0 ? '2020-01-01' : new Date().toISOString().slice(0, 10),
+        has_official_url:i === 0 ? 0 : 1, version:1,
+      }));
+      const realFetch = window.fetch.bind(window);
+      let hasSession = false;
+      window.sessionCalls = 0;
+      window.expireTestSession = () => { hasSession = false; };
+      window.fetch = async (url, options) => {
+        const target = new URL(url, location.href);
+        if (target.hostname === 'script.google.com') {
+          if (options?.method === 'POST') throw new Error('Unexpected GAS write');
+          return Response.json({status:'ok', rows:[]});
+        }
+        if (target.pathname === '/api/cms/session') {
+          if (options?.method !== 'POST' || JSON.parse(options.body).token !== token) throw new Error('Missing token');
+          window.sessionCalls++;
+          hasSession = true;
+          return Response.json({});
+        }
+        if (!target.pathname.startsWith('/api/cms/')) return realFetch(url, options);
+        if (!hasSession) return Response.json({}, {status:401});
+        if (target.pathname === '/api/cms/festivals') {
+          return Response.json({imported_at:'2030-01-01T00:00:00Z', festivals:fixtures});
+        }
+        const row = fixtures[Number(target.pathname.split('-').at(-1))];
+        return Response.json({
+          festival:{...row, owner:row.coverage_tier === 'skip' ? 'airtable' : 'lp',
+            skip_reason:'synthetic reason', notes:'<img src=x onerror=alert(1)>'},
+          editions:[{edition_id:'new',date_start:'2030-01-01'}, {edition_id:'old',date_start:'2029-01-01'}],
+        });
+      };
+    }
+  `});
+  for (const width of [1440, 390]) {
+    await page('Emulation.setDeviceMetricsOverride', {
+      width, height:900, deviceScaleFactor:width === 390 ? 3 : 1, mobile:width === 390,
+    });
+    await page('Emulation.setTouchEmulationEnabled', {enabled:width === 390});
+    await page('Page.navigate', {url});
+    await until(() => document.readyState === 'complete' && typeof window.openCmsWorld === 'function');
+    if (width === 390) {
+      await click('.cms-menu-toggle');
+      await wait(350);
+    }
+    await click('.sidebar nav button[onclick*="world"]');
+    if (width === 390) await until(() => document.querySelector('.sidebar').getBoundingClientRect().right <= 0);
+    await until(() => document.querySelector('#world-count').textContent === '950 件');
+    assert.equal(await evaluate(() => document.querySelectorAll('#world-rows li').length), 60);
+    assert.equal(await evaluate(() => window.sessionCalls), 1);
+    assert.ok(await evaluate(() => document.querySelector('#world-rows').textContent.includes('2099-01-01 〜 2099-01-03')));
+    await click('#world-more', true);
+    assert.equal(await evaluate(() => document.querySelectorAll('#world-rows li').length), 120);
+
+    await click('label:has(#world-no-url)', true);
+    assert.equal(await evaluate(() => document.querySelector('#world-count').textContent), '1 件');
+    await click('label:has(#world-no-url)', true);
+    assert.equal(await evaluate(() => document.querySelector('#world-count').textContent), '950 件');
+
+    await click('#world-query', true);
+    const start = performance.now();
+    await page('Input.insertText', {text:'special alias'});
+    await until(() => document.querySelector('#world-count').textContent === '1 件');
+    const responseTime = performance.now() - start;
+    assert.ok(responseTime < 500, `Search took ${responseTime.toFixed(1)} ms`);
+    await evaluate(() => {
+      for (const [id, value] of [['country','JP'], ['genre','TECHNO'], ['tier','skip']]) {
+        const select = document.querySelector('#world-' + id);
+        select.value = value;
+        select.dispatchEvent(new Event('change', {bubbles:true}));
+      }
+    });
+    for (const id of ['no-date','stale','no-url']) {
+      await click('label:has(#world-' + id + ')', true);
+      assert.ok(await evaluate(id => document.querySelector('#world-' + id).checked, id));
+    }
+    assert.equal(await evaluate(() => document.querySelector('#world-count').textContent), '1 件');
+    await evaluate(() => window.expireTestSession());
+    await click('#world-rows button', true);
+    await until(() => document.querySelectorAll('#world-record details').length === 2);
+    assert.equal(await evaluate(() => window.sessionCalls), 2);
+    assert.ok(await evaluate(() => {
+      const detail = document.querySelector('#world-record');
+      return detail.textContent.includes('<img src=x onerror=alert(1)>') &&
+        detail.textContent.includes('synthetic reason') && !detail.querySelector('img,input,select,textarea') &&
+        detail.querySelector('summary').textContent === '2030-01-01';
+    }));
+    await click('#world-record summary', true);
+    assert.ok(await evaluate(() => document.querySelector('#world-record details').open));
+    await click('#world-back', true);
+    assert.equal(await evaluate(() => document.querySelector('#world-query').value), 'special alias');
+
+    await evaluate(() => {
+      for (const field of document.querySelectorAll('#world-list input, #world-list select')) {
+        if (field.type === 'checkbox') field.checked = false;
+        else field.value = '';
+        field.dispatchEvent(new Event(field.type === 'search' ? 'input' : 'change', {bubbles:true}));
+      }
+    });
+    await click('#world-rows li:nth-child(2) button', true);
+    await until(() => document.querySelector('#world-record').textContent.includes('フェス欄で編集'));
+    assert.ok(await evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    console.log(`✅ ${url} ${width}×900: 950件・検索と絞り込み・詳細と開催回・LP案内・期限切れから復帰（検索 ${responseTime.toFixed(1)} ms）`);
+  }
+} finally {
+  if (browser && browser.exitCode === null && browser.signalCode === null) {
+    const exited = once(browser, 'exit');
+    browser.kill();
+    await exited;
+  }
+  server.close();
+  rmSync(profile, {recursive:true, force:true, maxRetries:10, retryDelay:100});
+}

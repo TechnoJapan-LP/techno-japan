@@ -1,4 +1,5 @@
 import { festivalsApi } from './festivals-api.js';
+import { cmsApi } from './cms-api.js';
 
 // GitHub Pages と同じ URL 互換にするため、静的アセットの miss だけ補完する。
 // .html URL はそのまま維持する（docs/design/CLOUDFLARE_MIGRATION.md）。
@@ -17,6 +18,7 @@ export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     const path = url.pathname;
+    if (path === '/api/cms' || path.startsWith('/api/cms/')) return cmsApi(request, env);
     if (path.startsWith('/api/')) return festivalsApi(request, env, ctx);
 
     if (request.method !== 'GET' && request.method !== 'HEAD') {

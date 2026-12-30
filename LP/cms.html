@@ -48,7 +48,7 @@ if (window.self === window.top) {
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@200;300;400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/vendor/leaflet-1.9.4/leaflet.css?v=2">
 <script src="/vendor/leaflet-1.9.4/leaflet.js?v=2"></script>
-<link rel="stylesheet" href="cms.css?v=91">
+<link rel="stylesheet" href="cms.css?v=92">
 <link rel="stylesheet" href="/vendor/quill-1.3.7/quill.snow.css?v=1">
 <script src="/vendor/quill-1.3.7/quill.min.js?v=2"></script>
 <style>
@@ -104,6 +104,7 @@ if (window.self === window.top) {
   <div class="sidebar-logo">TECHNO JAPAN<span>CMS Admin</span></div>
   <nav>
     <button class="active" onclick="switchSection('festival',this)"><span class="icon">&#9670;</span><span class="lbl-ja">フェス</span><span class="lbl-en">Festival</span></button>
+    <button type="button" onclick="switchSection('world',this)"><span class="icon">&#9671;</span><span class="lbl-ja">世界のフェス</span><span class="lbl-en">World</span></button>
     <button onclick="switchSection('venue',this)"><span class="icon">&#9675;</span><span class="lbl-ja">会場</span><span class="lbl-en">Venue</span></button>
     <button onclick="switchSection('artist',this)"><span class="icon">&#9651;</span><span class="lbl-ja">アーティスト</span><span class="lbl-en">Artist</span></button>
     <button onclick="switchSection('event',this)"><span class="icon">&#9724;</span><span class="lbl-ja">イベント</span><span class="lbl-en">Event</span></button>
@@ -145,6 +146,36 @@ if (window.self === window.top) {
 </div>
 
 <!-- ==================== VENUE ==================== -->
+<section id="sec-world" class="section">
+  <div class="main-header">
+    <h1>世界のフェス</h1>
+    <p>いまは見るだけです。編集は Airtable で行います。</p>
+  </div>
+  <p id="world-imported"></p>
+  <p id="world-status" role="status"></p>
+  <button id="world-retry" type="button" class="btn" hidden>再読み込み</button>
+  <div id="world-list" hidden>
+    <div class="world-filters">
+      <label class="form-group">名前・別名 <input id="world-query" type="search" autocomplete="off"></label>
+      <label class="form-group">国 <select id="world-country"></select></label>
+      <label class="form-group">ジャンル <select id="world-genre"></select></label>
+      <label class="form-group">掲載区分 <select id="world-tier"></select></label>
+    </div>
+    <div class="world-flags">
+      <label><input id="world-no-date" type="checkbox"> 次回の日程なし</label>
+      <label><input id="world-stale" type="checkbox"> 90日以上未確認</label>
+      <label><input id="world-no-url" type="checkbox"> 公式URLなし</label>
+    </div>
+    <p id="world-count" role="status"></p>
+    <ul id="world-rows"></ul>
+    <button id="world-more" type="button" class="btn" hidden>さらに表示</button>
+  </div>
+  <div id="world-detail" hidden>
+    <button id="world-back" type="button" class="btn">一覧に戻る</button>
+    <div id="world-record"></div>
+  </div>
+</section>
+
 <div id="sec-venue" class="section">
   <div class="main-header"><h1>VENUE</h1><p>会場の登録・編集</p></div>
   <div class="tab-bar">
@@ -751,6 +782,7 @@ if (window.self === window.top) {
 <script src="magazine.js?v=15" defer></script>
 <script type="module" src="article-shortcodes.js?v=18"></script>
 <script src="/festival-programs.js?v=5"></script>
-<script src="cms.js?v=317" defer></script>
+<script src="cms.js?v=318" defer></script>
+<script src="cms-world.js?v=1" defer></script>
 </body>
 </html>

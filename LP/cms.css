@@ -854,3 +854,33 @@ body.ar-focus-open .ar-editor-wrap.focus-mode #ar-body-editor .ql-editor{
    登録＝新しく作る）。AUDIT §9-57。 */
 .lineup-register{border-color:var(--accent);color:var(--accent)}
 .lineup-register:hover{background:var(--accent);color:#0a0a0a}
+
+/* World が増えた分、デスクトップのサイドバーに既存の操作を収める。 */
+@media (min-width: 769px) {
+  .sidebar nav button { padding-block: 7px; }
+}
+
+/* 世界のフェス（閲覧のみ） */
+#sec-world { overflow-wrap: anywhere; }
+#sec-world [hidden] { display: none; }
+.world-filters, .world-flags { display: flex; flex-wrap: wrap; gap: 12px; margin: 12px 0; }
+.world-filters label { flex: 1 1 145px; min-width: 0; }
+.world-filters input, .world-filters select { display: block; width: 100%; }
+#world-rows { list-style: none; margin: 0; padding: 0; }
+#world-rows button {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  white-space: normal;
+}
+#world-rows li + li { margin-top: 4px; }
+#world-more { margin-top: 12px; }
+#world-record dl { display: grid; grid-template-columns: minmax(105px, 1fr) 3fr; gap: 6px 12px; }
+#world-record dd { margin: 0; white-space: pre-wrap; }
+#world-record details { margin-block: 10px; }
+@media (max-width: 600px) {
+  #world-rows button { grid-template-columns: 1fr 1fr; }
+  #world-rows button strong { grid-column: 1 / -1; }
+}
