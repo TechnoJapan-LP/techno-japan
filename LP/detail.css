@@ -855,28 +855,29 @@ h1 + .article-byline { margin: 12px 0 36px; }
   color: var(--meta);
 }
 .artist-appearance-row {
+  row-gap: 6px;
   padding: 16px 0;
   border-top: 1px solid var(--text-a10);
 }
 .artist-appearance-row:hover .artist-appearance-festival {
   color: var(--accent-ink);
 }
-.artist-appearance-date,
 .artist-appearance-festival,
 .artist-appearance-location {
   min-width: 0;
 }
+/* 年は出演回数だけ増えるので、日付の列に入れず行の下で全幅を使って折り返す。 */
 .artist-appearance-date {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  white-space: nowrap;
+  display: contents;
 }
 .artist-appearance-date .disp {
   font-size: 30px;
+  white-space: nowrap;
 }
 .artist-appearance-date .mono {
-  white-space: nowrap;
+  grid-column: 1 / -1;
+  grid-row: 2;
+  line-height: 1.5;
 }
 .artist-appearance-festival {
   font-size: 17px;
@@ -1305,15 +1306,7 @@ h1 + .article-byline { margin: 12px 0 36px; }
     grid-template-columns: clamp(104px, 30.8vw, 120px) minmax(0, 1fr) max-content;
     gap: 12px;
   }
-  /* 年は出演回数だけ増えるので、日付の列に入れず行の下で全幅を使って折り返す。 */
   .artist-appearance-row { row-gap: 6px; }
-  .artist-appearance-date { display: contents; }
-  .artist-appearance-date .mono {
-    grid-column: 1 / -1;
-    grid-row: 2;
-    line-height: 1.5;
-    white-space: normal;
-  }
   .artist-appearance-columns .hide,
   .artist-appearance-row .hide { display: none; }
   .artist-appearance-columns > span,
