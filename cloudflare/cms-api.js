@@ -1,3 +1,5 @@
+import {catalogSource, editCatalog, editRoute, requiresCatalogAdmin} from './catalog-edit.js';
+
 const SITE = 'https://techno-japan.media';
 const GAS = 'https://script.google.com/macros/s/AKfycbxhJ6rtGoAirNyV5TtBvzWHNOT8RuB0nfDjwglmdu8ClhpWZ-OXSbMM4UyFE_7ZsV-Lpg/exec';
 const COOKIE = '__Secure-tj_cms';
@@ -30,13 +32,8 @@ function signingKey(secret) {
     false, ['sign', 'verify']);
 }
 
-async function issueSession(request, env) {
-  let token;
-  try {
-    token = (await request.json())?.token;
-  } catch {
-    return error(400, 'invalid_json');
-  }
+async function issueSession(body, env) {
+  const token = body?.token;
   if (typeof token !== 'string' || token.length !== 64 || !/^[a-f0-9]{64}$/i.test(token)) {
     return error(400, 'invalid_token');
   }
@@ -52,12 +49,14 @@ async function issueSession(request, env) {
     return error(502, 'identity_unavailable');
   }
   const user = identity?.user;
-  if (identity?.status !== 'ok' || typeof user?.uid !== 'string' || (!user.uid && user.shared !== true)) {
+  if (identity?.status !== 'ok' || typeof user?.uid !== 'string' || (!user.uid && user.shared !== true) || !['admin','editor'].includes(user.role)) {
     return error(401, 'unauthorized');
   }
 
+  if (encoder.encode(user.uid).length > 512) return error(401, 'unauthorized');
   const payload = encode(encoder.encode(JSON.stringify({
-    uid:user.uid, shared:user.shared === true, exp:Math.floor(Date.now() / 1000) + TTL,
+    v:2, uid:user.uid, name:String(user.name ?? '').slice(0, 100),
+    role:user.role, shared:user.shared === true, exp:Math.floor(Date.now() / 1000) + TTL,
   })));
   const key = await signingKey(env.CMS_SESSION_SECRET);
   const signature = encode(new Uint8Array(await crypto.subtle.sign('HMAC', key, encoder.encode(payload))));
@@ -74,12 +73,12 @@ async function authorized(request, env) {
     if (expected.length !== supplied.length) return false;
     const key = await signingKey(env.CMS_SESSION_SECRET);
     const signature = await crypto.subtle.sign('HMAC', key, expected);
-    return crypto.subtle.verify('HMAC', key, signature, supplied);
+    return await crypto.subtle.verify('HMAC', key, signature, supplied) ? {bearer:true} : false;
   }
 
   const cookie = request.headers.get('Cookie')?.split(';').map(part => part.trim())
     .find(part => part.startsWith(COOKIE + '='))?.slice(COOKIE.length + 1);
-  const match = cookie?.match(/^([A-Za-z0-9_-]{1,1024})\.([A-Za-z0-9_-]{43})$/);
+  const match = cookie?.match(/^([A-Za-z0-9_-]{1,3600})\.([A-Za-z0-9_-]{43})$/);
   if (!match) return false;
   try {
     const [, payload, signature] = match;
@@ -87,8 +86,11 @@ async function authorized(request, env) {
     if (encode(bytes) !== signature) return false;
     const key = await signingKey(env.CMS_SESSION_SECRET);
     if (!await crypto.subtle.verify('HMAC', key, bytes, encoder.encode(payload))) return false;
-    const {uid, shared, exp} = JSON.parse(new TextDecoder().decode(decode(payload)));
-    return Boolean((uid || shared === true) && Number.isSafeInteger(exp) && exp > Math.floor(Date.now() / 1000));
+    const user = JSON.parse(new TextDecoder().decode(decode(payload)));
+    // Membership and roles are cached until the cookie expires (at most 30 minutes).
+    const {v, uid, shared, role, exp} = user;
+    return v === 2 && (uid || shared === true) && ['admin','editor'].includes(role) &&
+      Number.isSafeInteger(exp) && exp > Math.floor(Date.now() / 1000) ? user : false;
   } catch {
     return false;
   }
@@ -97,12 +99,12 @@ async function authorized(request, env) {
 export const LIST_SQL = `
   WITH world AS (
     SELECT festival_id, name, name_ja, aliases, country, city, genres, coverage_tier,
-           last_verified_at, official_url, version, 'airtable' AS owner
+           last_verified_at, official_url, version, deleted_at, 'airtable' AS owner
     FROM catalog_festivals c WHERE NULLIF(deleted_at, '') IS NULL
       AND NOT EXISTS (SELECT 1 FROM festivals p WHERE p.festival_id = c.festival_id AND p.owner = 'lp')
     UNION ALL
     SELECT festival_id, name, name_ja, aliases, country, city, genres, coverage_tier,
-           last_verified_at, official_url, NULL, 'lp'
+           last_verified_at, official_url, NULL, NULL, 'lp'
     FROM festivals WHERE owner = 'lp'
   )
   SELECT json_object('imported_at', (
@@ -111,7 +113,7 @@ export const LIST_SQL = `
     'festival_id', festival_id, 'name', name, 'name_ja', name_ja, 'aliases', json(aliases),
     'country', country, 'city', city, 'genres', json(genres), 'coverage_tier', coverage_tier,
     'last_verified_at', last_verified_at, 'has_official_url', NULLIF(official_url, '') IS NOT NULL,
-    'version', version, 'owner', owner, 'next_edition', json(CASE owner WHEN 'lp' THEN (
+    'version', version, 'deleted_at', deleted_at, 'owner', owner, 'next_edition', json(CASE owner WHEN 'lp' THEN (
       SELECT json_object('start', date_start, 'end', date_end, 'precision', date_precision) FROM editions e WHERE e.festival_id = listing.festival_id AND e.owner = 'lp'
         AND e.date_start IS NOT NULL AND COALESCE(e.date_end, e.date_start) >= date('now')
         AND e.event_status IN ('scheduled', 'unknown') ORDER BY e.date_start LIMIT 1
@@ -124,42 +126,111 @@ export const LIST_SQL = `
   ))) AS body FROM (SELECT * FROM world ORDER BY name COLLATE NOCASE, festival_id) AS listing
 `;
 
-async function festivalDetail(db, id) {
-  const [lp, catalog, lpEditions, catalogEditions] = await db.batch([
+async function festivalDetail(db, id, includeDeleted) {
+  const active = includeDeleted ? "" : " AND NULLIF(deleted_at, '') IS NULL";
+  const [lp, catalog, lpEditions, catalogEditions, changes] = await db.batch([
     db.prepare("SELECT * FROM festivals WHERE festival_id = ? AND owner = 'lp'").bind(id),
-    db.prepare("SELECT * FROM catalog_festivals WHERE festival_id = ? AND NULLIF(deleted_at, '') IS NULL").bind(id),
+    db.prepare("SELECT * FROM catalog_festivals WHERE festival_id = ?" + active).bind(id),
     db.prepare("SELECT * FROM editions WHERE festival_id = ? AND owner = 'lp' ORDER BY date_start DESC, edition_id DESC").bind(id),
-    db.prepare("SELECT * FROM catalog_editions WHERE festival_id = ? AND NULLIF(deleted_at, '') IS NULL ORDER BY date_start DESC, edition_id DESC").bind(id),
+    db.prepare("SELECT * FROM catalog_editions WHERE festival_id = ?" + active + " ORDER BY date_start DESC, edition_id DESC").bind(id),
+    db.prepare(`SELECT * FROM catalog_changes
+      WHERE (entity = 'festival' AND entity_id = ?)
+        OR (entity = 'edition' AND entity_id IN (SELECT edition_id FROM catalog_editions WHERE festival_id = ?))
+      ORDER BY at DESC, rowid DESC LIMIT 20`).bind(id, id),
   ]);
   const festival = lp.results[0] || catalog.results[0];
   if (!festival) return error(404, 'not_found');
   const owner = lp.results.length ? 'lp' : 'airtable';
   const editions = owner === 'lp' ? lpEditions.results : catalogEditions.results;
-  return json(JSON.stringify({festival:{...festival, owner}, editions}));
+  const history = owner === 'lp' ? [] : changes.results.map(change => ({
+    ...change, before:JSON.parse(change.before), after:JSON.parse(change.after),
+  }));
+  return json(JSON.stringify({festival:{...festival, owner}, editions, history}));
+}
+
+async function readBody(request) {
+  const limit = 64 * 1024;
+  if (Number(request.headers.get('Content-Length')) > limit) return {status:413, code:'body_too_large'};
+  if (!request.body) return {status:400, code:'invalid_json'};
+  const reader = request.body.getReader();
+  const decoder = new TextDecoder('utf-8', {fatal:true});
+  let size = 0;
+  let input = '';
+  try {
+    for (;;) {
+      const {value, done} = await reader.read();
+      if (done) break;
+      size += value.byteLength;
+      if (size > limit) {
+        await reader.cancel();
+        return {status:413, code:'body_too_large'};
+      }
+      input += decoder.decode(value, {stream:true});
+    }
+    return {body:JSON.parse(input + decoder.decode())};
+  } catch {
+    return {status:400, code:'invalid_json'};
+  } finally {
+    reader.releaseLock();
+  }
 }
 
 export async function cmsApi(request, env) {
   const url = new URL(request.url);
   if (url.origin !== SITE) return error(404, 'not_found');
-  const session = url.pathname === '/api/cms/session';
-  const list = url.pathname === '/api/cms/festivals';
-  const detail = url.pathname.match(/^\/api\/cms\/festivals\/([a-z0-9-]+)$/);
-  if (!session && !list && !detail) return error(404, 'not_found');
-  const method = session ? 'POST' : 'GET';
-  if (request.method !== method) return error(405, 'method_not_allowed', {Allow:method});
+  const path = url.pathname.slice('/api/cms/'.length);
+  const session = path === 'session';
+  const list = path === 'festivals';
+  const me = path === 'me';
+  const detail = path.match(/^festivals\/([a-z0-9-]+)$/);
+  const edit = editRoute(path, request.method);
+  if (!session && !list && !detail && !me && !edit) return error(404, 'not_found');
+  if (!edit && request.method !== (session ? 'POST' : 'GET')) {
+    return error(405, 'method_not_allowed', {Allow:session ? 'POST' : 'GET'});
+  }
+  if (session || edit) {
+    if (request.headers.get('Origin') !== SITE) return error(403, 'invalid_origin');
+    if (request.headers.get('Content-Type')?.split(';')[0].trim().toLowerCase() !== 'application/json') {
+      return error(415, 'invalid_content_type');
+    }
+  }
   if (!env.CMS_SESSION_SECRET) return error(503, 'session_unavailable');
 
   try {
     if (session) {
-      if (request.headers.get('Origin') !== SITE) return error(403, 'invalid_origin');
-      if (request.headers.get('Content-Type')?.split(';')[0].trim().toLowerCase() !== 'application/json') {
-        return error(415, 'invalid_content_type');
-      }
-      return await issueSession(request, env);
+      const input = await readBody(request);
+      return input.status ? error(input.status, input.code) : await issueSession(input.body, env);
     }
-    if (!await authorized(request, env)) return error(401, 'unauthorized');
-    if (list) return json((await env.DB.prepare(LIST_SQL).first()).body);
-    return await festivalDetail(env.DB, detail[1]);
+    const user = await authorized(request, env);
+    if (!user) return error(401, 'unauthorized');
+    if (edit) {
+      if (user.bearer) return error(403, 'personal_account_required');
+      if (user.shared) return error(403, 'personal_account_required');
+      if (['delete','restore'].includes(edit.action) && user.role !== 'admin') return error(403, 'admin_required');
+      const source = await catalogSource(env.DB);
+      const input = await readBody(request);
+      if (user.role !== 'admin' && await requiresCatalogAdmin(env.DB, edit, input.body)) {
+        return error(403, 'admin_required');
+      }
+      if (source !== 'cms') return error(409, 'editing_disabled');
+      if (input.status) return error(input.status, input.code);
+      const result = await editCatalog(env.DB, edit, input.body, user, url.searchParams.get('check') === '1');
+      return json(JSON.stringify(result.body), result.status);
+    }
+    if (me) {
+      const source = await catalogSource(env.DB);
+      const canEdit = source === 'cms' && !user.shared && !user.bearer;
+      return json(JSON.stringify({
+        name:user.name ?? '', role:user.role ?? null, shared:user.shared ?? false, source,
+        can_edit:canEdit, can_admin:canEdit && user.role === 'admin',
+      }));
+    }
+    const includeDeleted = user.role === 'admin' && !user.shared && await catalogSource(env.DB) === 'cms';
+    if (list) {
+      const sql = includeDeleted ? LIST_SQL.replace("WHERE NULLIF(deleted_at, '') IS NULL", 'WHERE 1') : LIST_SQL;
+      return json((await env.DB.prepare(sql).first()).body);
+    }
+    return await festivalDetail(env.DB, detail[1], includeDeleted);
   } catch {
     return error(503, 'catalog_unavailable');
   }

@@ -7,12 +7,14 @@ import {fileURLToPath, pathToFileURL} from 'node:url';
 import {LIST_SQL} from '../cloudflare/cms-api.js';
 import worker from '../cloudflare/worker.js';
 
-const migrations = ['0001_init', '0002_festival_images', '0003_catalog'].map(name =>
+const migrations = ['0001_init', '0002_festival_images', '0003_catalog', '0004_catalog_editing'].map(name =>
   readFileSync(new URL(`../migrations/${name}.sql`, import.meta.url), 'utf8'));
 const seed = [
   "INSERT INTO catalog_festivals (festival_id,name,coverage_tier,notes,skip_reason,airtable_record_id,updated_at) VALUES ('skip-example','Example','skip','private-example','test-reason','mock', '2030-01-01')",
   "INSERT INTO catalog_festivals (festival_id,name,coverage_tier,airtable_record_id,updated_at) VALUES ('lp-example','Shadowed','directory','mock-lp','2030-01-01')",
   "INSERT INTO festivals (festival_id,name,coverage_tier,owner,updated_at) VALUES ('lp-example','LP example','editorial','lp','2030-01-01')",
+  "INSERT INTO editions (edition_id,festival_id,event_status,owner,updated_at) VALUES ('lp-edition','lp-example','held','lp','2030-01-01')",
+  "INSERT INTO lineups (edition_id,seq,artist_id) VALUES ('lp-edition',1,'fixture-artist')",
   "INSERT INTO sync_runs (run_id,finished_at) VALUES ('catalog-import','2030-01-02')",
   `WITH RECURSIVE n(x) AS (VALUES(1) UNION ALL SELECT x+1 FROM n WHERE x<949)
    INSERT INTO catalog_festivals (festival_id,name,aliases,country,genres,coverage_tier,airtable_record_id,updated_at)
@@ -35,7 +37,18 @@ const db = {
     });
     return wrapped();
   },
-  batch: statements => Promise.all(statements.map(stmt => stmt.all())),
+  async batch(statements) {
+    sqlite.exec('BEGIN');
+    try {
+      const results = [];
+      for (const statement of statements) results.push(await statement.all());
+      sqlite.exec('COMMIT');
+      return results;
+    } catch (error) {
+      sqlite.exec('ROLLBACK');
+      throw error;
+    }
+  },
 };
 
 const origin = 'https://techno-japan.media';
@@ -47,11 +60,12 @@ const agentHeader = {Authorization:'Bearer ' + agent};
 const realFetch = globalThis.fetch;
 let gasCalls = 0;
 let shared = true;
+let role = 'admin';
 globalThis.fetch = async (url, options) => {
   assert.equal(new URL(url).hostname, 'script.google.com');
   assert.deepEqual(JSON.parse(options.body), {action:'cms_whoami', cmsAuth:token});
   gasCalls++;
-  return Response.json({status:'ok', user:{uid:shared ? '' : '123', name:'Mock', role:'admin', shared}});
+  return Response.json({status:'ok', user:{uid:shared ? '' : '123', name:'Mock', role, shared}});
 };
 const route = (suffix, options, bindings = env, host = origin) =>
   worker.fetch(new Request(host + '/api/cms/' + suffix, options), bindings, {});
@@ -59,12 +73,208 @@ const session = (body, headers = {}) => route('session', {
   method:'POST', headers:{Origin:origin, 'Content-Type':'application/json', ...headers}, body:JSON.stringify(body),
 });
 
+async function sign(payload) {
+  const data = Buffer.from(JSON.stringify(payload)).toString('base64url');
+  const encoder = new TextEncoder();
+  const key = await crypto.subtle.importKey('raw', encoder.encode(secret), {name:'HMAC', hash:'SHA-256'}, false, ['sign']);
+  const signature = Buffer.from(await crypto.subtle.sign('HMAC', key, encoder.encode(data))).toString('base64url');
+  return '__Secure-tj_cms=' + data + '.' + signature;
+}
+
+async function checkEditing(database, execute, snapshot, admin, editor, sharedCookie, importSql) {
+  const bindings = {...env, DB:database};
+  async function write(method, path, body, cookie = admin, headers = {}, host = origin) {
+    const response = await route(path, {
+      method, headers:{Cookie:cookie, Origin:origin, 'Content-Type':'application/json', ...headers},
+      body:JSON.stringify(body),
+    }, bindings, host);
+    return [response.status, await response.json()];
+  }
+  const read = async (path, cookie = admin) =>
+    (await route(path, {headers:{Cookie:cookie}}, bindings)).json();
+  const create = {festival:{festival_id:'edit-test',name:'Synthetic Edit',country:'JP',city:'Tokyo',
+    official_url:'https://example.test', genres:[' hard techno ','HARD TECHNO']}, source_url:'https://example.test'};
+  const patch = (base_version, set) => ({base_version, set});
+  const literal = {base_version:1};
+  const writes = [
+    ['POST','festivals',create], ['PATCH','festivals/sample-1',patch(1,{memo:'memo'})],
+    ['POST','festivals/sample-1/editions',{edition:{edition_id:'sample-1-2040'}}],
+    ['PATCH','editions/sample-edition-1',patch(1,{memo:'memo'})],
+    ['DELETE','festivals/sample-1',literal], ['DELETE','editions/sample-edition-1',literal],
+    ['POST','changes/unknown/restore',literal],
+  ];
+  const initial = await snapshot();
+  for (const [method, path, body] of writes) {
+    assert.deepEqual(await write(method, path, body), [409,{error:'editing_disabled'}]);
+  }
+  assert.deepEqual(await snapshot(), initial);
+  assert.deepEqual(await read('me'), {name:'Mock',role:'admin',shared:false,source:'airtable',can_edit:false,can_admin:false});
+  assert.equal((await write(...writes[0], admin, {Origin:'https://example.test'}))[0], 403);
+  assert.equal((await write(...writes[0], admin, {'Content-Type':'text/plain'}))[0], 415);
+  assert.equal((await write(...writes[0], ''))[0], 401);
+  assert.equal((await write(...writes[0], sharedCookie))[1].error, 'personal_account_required');
+  assert.equal((await write(...writes[0], admin, agentHeader))[0], 403);
+  assert.equal((await write(...writes[0], admin, {}, 'https://test.workers.dev'))[0], 404);
+  assert.equal((await write(...writes[4], editor))[1].error, 'admin_required');
+  for (const identity of [
+    {v:1, exp:Math.floor(Date.now()/1000)+1000},
+    {v:2, exp:0},
+  ]) {
+    const invalid = await sign({uid:'123',shared:false,role:'admin',...identity});
+    assert.equal((await write(...writes[0], invalid))[0], 401);
+  }
+  const [payload, signature] = admin.split('.');
+  assert.equal((await write(...writes[0], payload + '.' + (signature[0] === 'A' ? 'B' : 'A') + signature.slice(1)))[0], 401);
+  await execute("UPDATE catalog_state SET source = 'cms'");
+  assert.equal((await read('me', editor)).can_edit, true);
+  assert.equal((await read('me', editor)).can_admin, false);
+  assert.equal((await write('POST','festivals',{festival:{name:'x'.repeat(65536)}}))[0], 413);
+  assert.equal((await write('PATCH','festivals/lp-example',patch(1,{name:'No'})))[1].error, 'lp_owned');
+  assert.equal((await write('POST','festivals?check=1',create,editor))[0], 200);
+  assert.equal((await read('festivals/edit-test')).error, 'not_found');
+  const [createdStatus, created] = await write('POST','festivals',create,editor);
+  assert.equal(createdStatus, 200, JSON.stringify(created));
+  assert.equal(created.version, 1);
+  assert.equal(created.row.genres, '["HARD TECHNO"]');
+  assert.equal(created.row.genre_groups, '["TECHNO"]');
+  assert.equal(created.change.before, null);
+  assert.equal((await write('POST','festivals',create))[1].error, 'already_exists');
+  assert.equal((await write('PATCH','festivals/edit-test',patch(1,{notes:'No'})))[0], 400);
+  assert.equal((await write('PATCH','festivals/edit-test',patch(1,{coverage_tier:'skip',skip_reason:'Test'}),editor))[1].error, 'admin_required');
+  assert.equal((await write('PATCH','festivals/edit-test',patch(1,{memo:null})))[1].version, 1);
+  const [, first] = await write('PATCH','festivals/edit-test',patch(1,{memo:'<img src=x>',city:null}),editor);
+  assert.equal(first.version, 2);
+  assert.equal(first.row.name, create.festival.name);
+  assert.equal(first.row.city, null);
+  const firstSnapshot = await snapshot();
+  const [conflict, late] = await write('PATCH','festivals/edit-test',patch(1,{name:'Late'}),editor);
+  assert.equal(conflict, 409);
+  assert.equal(late.current.version, 2);
+  assert.deepEqual(await snapshot(), firstSnapshot);
+
+  const sameVersion = await Promise.all([
+    write('PATCH','festivals/edit-test',patch(2,{memo:'First concurrent'}),editor),
+    write('PATCH','festivals/edit-test',patch(2,{memo:'Second concurrent'}),editor),
+  ]);
+  assert.deepEqual(sameVersion.map(([status]) => status).sort(), [200,409]);
+  assert.equal((await read('festivals/edit-test')).history.length, 3);
+  const edition = {edition_id:'edit-test-2040',date_start:'2040-01-01',date_end:'2040-01-02',
+    date_precision:'day',event_status:'scheduled',source_url:'https://example.test/event',lat:35,lng:140};
+  const [editionStatus, added] = await write('POST','festivals/edit-test/editions',{edition},editor);
+  assert.equal(editionStatus, 200, JSON.stringify(added));
+  const beforeInvalid = await snapshot();
+  for (const [set, expected] of [
+    [{date_start:'2040-02-30'},'invalid_date'], [{date_end:'2039-01-01'},'before_start'],
+    [{lat:99},'invalid_coordinate'], [{lat:null},'coordinate_pair_required'],
+    [{source_url:null},'required'], [{date_precision:null},'required'],
+  ]) {
+    const [status, result] = await write('PATCH','editions/edit-test-2040',patch(1,set));
+    assert.equal(status, 422, JSON.stringify(result));
+    assert.ok(result.errors.some(issue => issue.code === expected));
+  }
+  for (const [set, expected] of [
+    [{name:null},'required'], [{country:'ZZ'},'invalid_country'], [{official_url:'javascript:alert(1)'},'invalid_url'],
+    [{merged_into:'absent'},'invalid_merge_target'], [{coverage_tier:'skip'},'required'],
+  ]) {
+    const [status, result] = await write('PATCH','festivals/edit-test',patch(3,set));
+    assert.equal(status, 422, JSON.stringify(result));
+    assert.ok(result.errors.some(issue => issue.code === expected));
+  }
+  assert.equal((await write('POST','festivals',{festival:{name:'Bad',festival_id:'Bad!'}}))[1].errors[0].code, 'invalid_id');
+  assert.equal((await write('POST','festivals/edit-test/editions',{edition:{edition_id:'edit-test-2040-1'}}))[1].errors[0].code, 'invalid_id');
+  const [, repeated] = await write('POST','festivals/edit-test/editions?check=1',{edition:{...edition,edition_id:'edit-test-2040-2'}});
+  assert.ok(repeated.warnings.some(issue => issue.code === 'duplicate_year'));
+  const [, warnings] = await write('POST','festivals?check=1',{festival:{
+    festival_id:'duplicate-test', name:'Different Name', aliases:['Synthetic Edit'],
+    official_url:'https://www.example.test/other', genres:['PSYTRANCE'],
+  }});
+  assert.deepEqual(warnings.warnings.map(issue => issue.code).sort(),
+    ['duplicate_domain','duplicate_name','missing_city','missing_country','psytrance_policy']);
+  assert.deepEqual(await snapshot(), beforeInvalid);
+
+  const pub = async () => worker.fetch(new Request(origin + '/api/festivals/edit-test'), bindings, {});
+  const comparison = async () => {
+    for (const table of ['festivals','editions']) {
+      const sql = `SELECT * FROM ${table} WHERE festival_id = 'edit-test'`;
+      const rows = (await database.prepare(sql).all()).results;
+      assert.deepEqual(rows, (await database.prepare(sql.replace('FROM ', 'FROM catalog_public_')).all()).results);
+    }
+  };
+  await comparison();
+  const raw = {};
+  for (const table of ['festivals','editions']) {
+    raw[table] = (await database.prepare(`SELECT * FROM catalog_${table} WHERE festival_id = 'edit-test'`).all()).results;
+  }
+  const daily = JSON.parse(execFileSync('python3', ['-B', '-c', `
+import json, sqlite3, sys
+from pathlib import Path
+sys.path.insert(0, 'scripts/db')
+import d1_sync as sync
+raw = json.load(sys.stdin)
+db = sqlite3.connect(':memory:')
+db.row_factory = sqlite3.Row
+db.executescript(Path('migrations/0001_init.sql').read_text())
+rows = {table: [] for table in sync.KEYS}
+for table, items in raw.items():
+    columns = [row[1] for row in db.execute(f'PRAGMA table_info({table})') if row[1] != 'updated_at']
+    for item in items:
+        item.update(owner='airtable', source_record_id=item['airtable_record_id'])
+        rows[table].append({column: item[column] for column in columns})
+db.executescript(sync.make_sql(rows, sync.counts(rows), 'test', '2030-01-01', '2030-01-01'))
+print(json.dumps({table: [dict(row) for row in db.execute(f'SELECT * FROM {table}')] for table in raw}))
+`], {input:JSON.stringify(raw), encoding:'utf8'}));
+  for (const table of ['festivals','editions']) {
+    const rows = (await database.prepare(`SELECT * FROM ${table} WHERE festival_id = 'edit-test'`).all()).results;
+    const withoutSyncTime = ({updated_at, ...row}) => row;
+    assert.deepEqual(rows.map(withoutSyncTime), daily[table].map(withoutSyncTime));
+  }
+  assert.equal((await pub()).status, 200);
+  let version = 3;
+  for (const [method, body] of [
+    ['PATCH',patch(version,{coverage_tier:'skip',skip_reason:'Test'})],
+    ['PATCH',patch(version+2,{merged_into:'sample-2'})],
+    ['DELETE',{base_version:version+4}],
+  ]) {
+    const [status, hide] = await write(method,'festivals/edit-test',body);
+    assert.equal(status, 200, JSON.stringify(hide));
+    assert.equal((await pub()).status, 404);
+    const [restored, result] = await write('POST','changes/' + hide.change.change_id + '/restore',{base_version:hide.version});
+    assert.equal(restored, 200, JSON.stringify(result));
+    assert.equal((await pub()).status, 200);
+    await comparison();
+  }
+  const [removed, deleted] = await write('DELETE','editions/edit-test-2040',literal);
+  assert.equal(removed, 200, JSON.stringify(deleted));
+  assert.ok(!(await database.prepare("SELECT * FROM editions WHERE edition_id = 'edit-test-2040'").first()));
+  assert.equal((await write('POST','changes/' + deleted.change.change_id + '/restore',{base_version:2}))[0], 200);
+  await comparison();
+  const [restored, result] = await write('POST','changes/' + first.change.change_id + '/restore',{base_version:9});
+  assert.equal(restored, 200, JSON.stringify(result));
+  assert.equal(result.row.city, 'Tokyo');
+  assert.equal(result.row.memo, null);
+  const beforeImport = await snapshot();
+  await assert.rejects(async () => execute(importSql), /catalog_is_cms_managed/);
+  assert.deepEqual(await snapshot(), beforeImport);
+  assert.deepEqual((await database.prepare("SELECT edition_id, seq, artist_id FROM lineups").all()).results.map(row => ({...row})),
+    [{edition_id:'lp-edition',seq:1,artist_id:'fixture-artist'}]);
+  const lp = await read('festivals/lp-example');
+  assert.equal(lp.festival.name, 'LP example');
+  assert.deepEqual(lp.history, []);
+}
+
+const importFixture = fileURLToPath(new URL('./test_catalog_import.py', import.meta.url));
+const importSql = execFileSync('python3', ['-B', importFixture, '--fixture-sql'], {encoding:'utf8'});
+const tables = ['catalog_festivals','catalog_editions','catalog_changes','festivals','editions','articles_links','lineups','sync_runs'];
+const snapshot = async database => Promise.all(tables.map(async table =>
+  (await database.prepare(`SELECT * FROM ${table} ORDER BY rowid`).all()).results));
+let testCookies;
+
 try {
   assert.equal((await route('festivals')).status, 401);
   assert.equal((await route('festivals', {headers:{Authorization:'Bearer incorrect'}})).status, 401);
   assert.equal((await route('festivals', {headers:agentHeader}, env, 'https://test.workers.dev')).status, 404);
   assert.equal((await route('unknown', {headers:agentHeader})).status, 404);
-  assert.equal((await route('festivals', {method:'POST', headers:agentHeader})).status, 405);
+  assert.equal((await route('festivals', {method:'POST', headers:agentHeader})).status, 403);
   assert.equal((await route('festivals', {headers:agentHeader}, {DB:db})).status, 503);
   assert.equal((await session({token}, {Origin:'https://example.test'})).status, 403);
   assert.equal((await session({token}, {'Content-Type':'text/plain'})).status, 415);
@@ -108,8 +318,13 @@ try {
   assert.equal(directory.editions.length, 2);
   assert.equal(directory.editions[0].date_start, '2099-01-01');
   shared = false;
-  assert.equal((await session({token})).status, 200);
-  assert.equal(gasCalls, 2);
+  const admin = (await session({token})).headers.get('Set-Cookie').split(';')[0];
+  role = 'editor';
+  const editor = (await session({token})).headers.get('Set-Cookie').split(';')[0];
+  role = 'unknown';
+  assert.equal((await session({token})).status, 401);
+  assert.equal(gasCalls, 4);
+  testCookies = [admin, editor, cookie];
 
   for (const path of ['/api/festivals', '/api/festivals/skip-example', '/cms']) {
     const publicResponse = await worker.fetch(new Request(origin + path), {
@@ -123,8 +338,7 @@ try {
   globalThis.fetch = realFetch;
 }
 
-const importFixture = fileURLToPath(new URL('./test_catalog_import.py', import.meta.url));
-sqlite.exec(execFileSync('python3', ['-B', importFixture, '--fixture-sql'], {encoding:'utf8'}));
+sqlite.exec(importSql);
 const imported = await (await route('festivals', {headers:agentHeader})).json();
 assert.equal(imported.festivals.length, 955);
 assert.ok(imported.festivals.some(festival => festival.festival_id === 'directory-test'));
@@ -137,7 +351,8 @@ assert.deepEqual(
   ['directory-test-2030', 'skip-test-2030'],
 );
 
-console.log('✅ CMS カタログ認証、LP 優先、閲覧専用、公開 API 非露出');
+await checkEditing(db, sql => sqlite.exec(sql), () => snapshot(db), ...testCookies, importSql);
+console.log('✅ CMS カタログ: 認証、編集停止、競合、入力検査、公開写し、履歴復元、取り込み停止');
 const localMiniflare = process.env.FESTIVALS_API_MINIFLARE;
 if (localMiniflare) {
   const {Miniflare} = await import(pathToFileURL(resolve(localMiniflare)));
@@ -147,8 +362,8 @@ if (localMiniflare) {
   });
   try {
     const local = await mf.getD1Database('DB');
-    const schema = migrations.join('\n').replace(/^--.*$/gm, '').split(';')
-      .map(sql => sql.trim()).filter(Boolean);
+    const schema = migrations.flatMap(sql => sql.replace(/^--.*$/gm, '')
+      .split(/;\s*(?=CREATE|INSERT|ALTER|$)/).map(statement => statement.trim()).filter(Boolean));
     // Also populate the existing published copy: LP overlaps, other directory brands, and their editions.
     const copy = [
       `WITH RECURSIVE n(x) AS (VALUES(1) UNION ALL SELECT x+1 FROM n WHERE x<810)
@@ -171,6 +386,12 @@ if (localMiniflare) {
       samples.push(result.meta.duration);
     }
     samples.sort((a, b) => a - b);
+    const execute = async sql => {
+      const statements = sql.trim().split(/;\s*(?=INSERT|$)/).map(statement => statement.trim()).filter(Boolean);
+      await local.batch(statements.map(statement => local.prepare(statement)));
+    };
+    await checkEditing(local, execute, () => snapshot(local), ...testCookies, importSql);
+    console.log('✅ ローカル D1: 書き込みの権限、原子性、競合、復元、取り込み停止');
     console.log(`✅ ローカル D1 一覧（951件 / 開催1245件）: rows_read=${reads}, duration 中央値=${samples[12].toFixed(2)} ms, p95=${samples[23].toFixed(2)} ms`);
   } finally {
     await mf.dispose();

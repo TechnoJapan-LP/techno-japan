@@ -109,7 +109,12 @@ def convert(records, today):
 
 
 def make_sql(rows, at):
-    statements = []
+    airtable = "(SELECT source FROM catalog_state WHERE id = 1) = 'airtable'"
+    statements = [
+        "INSERT INTO sync_runs (run_id) "
+        f"SELECT 'catalog-import' WHERE NOT COALESCE({airtable}, 0) "
+        "ON CONFLICT (run_id) DO NOTHING;"
+    ]
     for kind, key in KEYS.items():
         table = f"catalog_{kind}"
         if not rows[kind]:
@@ -120,20 +125,23 @@ def make_sql(rows, at):
         predicate = " OR ".join(f"{table}.{field} IS NOT excluded.{field}" for field in changed)
         update = ", ".join(f"{field} = excluded.{field}" for field in changed + ["updated_at", "updated_by"])
         suffix = (f' ON CONFLICT ("{key}") DO UPDATE SET {update}, version = {table}.version + 1'
-                  f" WHERE {table}.deleted_at IS NULL AND ({predicate})")
+                  f" WHERE {airtable} AND {table}.deleted_at IS NULL AND ({predicate})")
         statements.extend(sync.insert_batches(
-            f"INSERT INTO {table} ({columns}) VALUES ",
+            f"INSERT INTO {table} ({columns}) SELECT * FROM (VALUES ",
             ([sync.sql_value(row[field]) for field in fields] + [sync.sql_value(at), "'airtable-import'"]
              for row in rows[kind]),
-            suffix,
+            f") WHERE {airtable}" + suffix,
         ))
 
     timestamp = sync.sql_value(at)
     statements.append(f"""INSERT INTO sync_runs (run_id, started_at, finished_at, source)
         SELECT 'catalog-import', {timestamp}, {timestamp}, 'catalog'
-        WHERE EXISTS (SELECT 1 FROM catalog_festivals WHERE updated_at = {timestamp})
-           OR EXISTS (SELECT 1 FROM catalog_editions WHERE updated_at = {timestamp})
-        ON CONFLICT (run_id) DO UPDATE SET started_at = excluded.started_at, finished_at = excluded.finished_at;""")
+        WHERE {airtable} AND (
+            EXISTS (SELECT 1 FROM catalog_festivals WHERE updated_at = {timestamp})
+            OR EXISTS (SELECT 1 FROM catalog_editions WHERE updated_at = {timestamp})
+        )
+        ON CONFLICT (run_id) DO UPDATE SET started_at = excluded.started_at,
+            finished_at = excluded.finished_at WHERE {airtable};""")
     return "\n".join(statements) + "\n"
 
 

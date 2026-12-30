@@ -887,3 +887,23 @@ body.ar-focus-open .ar-editor-wrap.focus-mode #ar-body-editor .ql-editor{
   #world-rows button { grid-template-columns: 1fr 1fr; }
   #world-rows button strong { grid-column: 1 / -1; }
 }
+
+.world-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 16px; }
+.world-editor .form-group, .world-dialog label { display: grid; gap: 4px; min-width: 0; }
+.world-editor input, .world-editor select, .world-editor textarea,
+.world-dialog input, .world-dialog select { width: 100%; min-width: 0; }
+.world-editor .btn, .world-dialog .btn { margin: 6px 8px 6px 0; white-space: normal; }
+.world-history, .world-dialog { overflow-wrap: anywhere; }
+.world-dialog {
+  width: min(42rem, calc(100% - 24px));
+  max-height: 85dvh;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg3);
+  color: var(--text);
+}
+.world-dialog::backdrop { background: rgb(0 0 0 / 60%); }
+@media (max-width: 600px) {
+  .world-fields { grid-template-columns: minmax(0, 1fr); }
+}

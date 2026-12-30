@@ -154,6 +154,21 @@ try {
       const realFetch = window.fetch.bind(window);
       let hasSession = false;
       window.sessionCalls = 0;
+      window.editMode = false;
+      window.conflictOnSave = false;
+      window.savedEditions = [];
+      window.listCalls = 0;
+      const brand = {
+        ...fixtures[0], owner:'airtable', skip_reason:'synthetic reason',
+        official_url:'http://example.test/festival', last_source_url:'https://example.test/check',
+        instagram:'@synthetic',
+        notes:JSON.stringify({features:'<img src=x onerror=alert(1)>', tags:['outdoor'], info:{stages:2}}),
+      };
+      const editions = [
+        {edition_id:'new',date_start:'2030-01-01',country:'JP',city:'Tokyo',location:'Test venue',lat:35,lng:140,
+          ticket_url:'https://example.test/tickets',source_url:'javascript:alert(1)',notes:'Plain text',version:1},
+        {edition_id:'old',date_start:'2029-01-01',version:1},
+      ];
       window.expireTestSession = () => { hasSession = false; };
       window.fetch = async (url, options) => {
         const target = new URL(url, location.href);
@@ -169,21 +184,43 @@ try {
         }
         if (!target.pathname.startsWith('/api/cms/')) return realFetch(url, options);
         if (!hasSession) return Response.json({}, {status:401});
+        if (target.pathname === '/api/cms/me') {
+          return Response.json({source:window.editMode ? 'cms' : 'airtable',
+            can_edit:window.editMode, can_admin:window.editMode});
+        }
+        if (options?.method === 'PATCH') {
+          const body = JSON.parse(options.body);
+          if (window.conflictOnSave && !target.search) {
+            window.conflictOnSave = false;
+            Object.assign(brand,{memo:'相手のメモ',version:brand.version + 1});
+          }
+          if (brand.version !== body.base_version) {
+            return Response.json({error:'version_conflict',current:brand}, {status:409});
+          }
+          if (body.set.official_url?.startsWith('javascript:')) {
+            return Response.json({error:'validation_failed',errors:[{field:'official_url',code:'invalid_url'}]}, {status:422});
+          }
+          const before = Object.fromEntries(Object.keys(body.set).map(field => [field, brand[field] ?? null]));
+          if (target.search) return Response.json({row:brand,before,after:body.set,warnings:[]});
+          Object.assign(brand,body.set,{version:brand.version+1});
+          return Response.json({row:{...brand,aliases:JSON.stringify(brand.aliases),genres:JSON.stringify(brand.genres)}});
+        }
+        if (options?.method === 'POST' && target.pathname.endsWith('/editions')) {
+          const {edition} = JSON.parse(options.body);
+          if (target.search) return Response.json({before:null,after:edition,warnings:[]});
+          const row = {...edition,version:1};
+          editions.push(row);
+          window.savedEditions.push(row);
+          return Response.json({row});
+        }
         if (target.pathname === '/api/cms/festivals') {
+          window.listCalls++;
           return Response.json({imported_at:'2026-12-30T12:00:00.123456+00:00', festivals:fixtures});
         }
         const row = fixtures[Number(target.pathname.split('-').at(-1))];
         return Response.json({
-          festival:{...row, owner:row.coverage_tier === 'skip' ? 'airtable' : 'lp',
-            skip_reason:'synthetic reason', official_url:'http://example.test/festival',
-            last_source_url:'https://example.test/check',
-            instagram:row.festival_id === 'sample-0' ? '@synthetic' : 'https://www.instagram.com/synthetic/',
-            notes:JSON.stringify({features:'<img src=x onerror=alert(1)>', tags:['outdoor'], info:{stages:2}})},
-          editions:[
-            {edition_id:'new',date_start:'2030-01-01', ticket_url:'https://example.test/tickets',
-              source_url:'javascript:alert(1)', notes:'Plain text'},
-            {edition_id:'old',date_start:'2029-01-01'},
-          ],
+          festival: row.festival_id === 'sample-0' ? brand : {...row, owner:'lp', instagram:'https://www.instagram.com/synthetic/'},
+          editions,
         });
       };
     }
@@ -258,7 +295,7 @@ try {
         links:[...record.querySelectorAll('a')].map(link => [link.textContent, link.href, link.target, link.rel]),
         plain:fields.filter(field => ['@synthetic', 'javascript:alert(1)'].includes(field.textContent))
           .map(field => field.textContent),
-        notes:fields.filter(field => field.previousElementSibling.textContent === 'メモ').map(field => field.textContent),
+        notes:fields.filter(field => field.previousElementSibling.textContent === 'Airtable のメモ').map(field => field.textContent),
         gaps:[
           headings[0].getBoundingClientRect().top - document.querySelector('#world-back').getBoundingClientRect().bottom,
           festival.getBoundingClientRect().top - headings[0].getBoundingClientRect().bottom,
@@ -291,6 +328,69 @@ try {
     assert.ok(await evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     const minContrast = Math.min(...[...linkStyles, ...lpLinkStyles].map(link => link.contrast));
     console.log(`✅ ${url} ${width}×900: 950件・検索と絞り込み・詳細と開催回・LP案内・期限切れから復帰・次回未定・日本時間・リンクの下線と色（最小 ${minContrast.toFixed(2)}:1）・メモ・余白（検索 ${responseTime.toFixed(1)} ms）`);
+
+    assert.ok(await evaluate(() => document.querySelector('#world-access').textContent.includes('Airtable') &&
+      document.querySelector('#world-add').hidden && !document.querySelector('#world-edit')));
+    await evaluate(() => { window.editMode = true; });
+    await click('#world-back', true);
+    await until(() => !document.querySelector('#world-add').hidden);
+    async function input(selector, value) {
+      await evaluate(({selector,value}) => {
+        const field = document.querySelector(selector);
+        field.value = value;
+        field.dispatchEvent(new Event('input', {bubbles:true}));
+      }, {selector,value});
+    }
+    await click('#world-rows li:first-child button', true);
+    await until(() => document.querySelector('#world-edit'));
+    await click('#world-edit', true);
+    await input('#world-record [name="official_url"]', 'javascript:alert(1)');
+    await click('#world-review', true);
+    await until(() => document.querySelector('.world-dialog').textContent.includes('http または https'));
+    await click('.world-dialog button', true);
+    await input('#world-record [name="official_url"]', 'http://example.test/festival');
+    const memo = '<img src=x onerror=alert(1)>';
+    await input('#world-record textarea[name="memo"]', memo);
+    await click('#world-back', true);
+    await click('#world-keep-editing', true);
+    assert.equal(await evaluate(() => document.querySelector('#world-record textarea[name="memo"]').value), memo);
+    await evaluate(() => { window.conflictOnSave = true; });
+    await click('#world-review', true);
+    await until(() => document.querySelector('#world-save'));
+    await click('#world-save', true);
+    await until(() => document.querySelector('#world-resolve'));
+    assert.ok(await evaluate(() => document.querySelector('.world-dialog').textContent.includes('相手のメモ')));
+    await input('.world-dialog select', 'mine');
+    await click('#world-resolve', true);
+    await until(() => document.querySelector('#world-save'));
+    assert.ok(await evaluate(() => document.querySelector('.world-dialog').textContent.includes('<img src=x') &&
+      !document.querySelector('.world-dialog img')));
+    await click('#world-save', true);
+    await until(() => document.querySelector('#world-edit'));
+    assert.ok(await evaluate(() => document.querySelector('#world-record').textContent.includes('<img src=x') &&
+      !document.querySelector('#world-record img')));
+    await click('#world-edit', true);
+    await click('#world-edition-add', true);
+    await input('.world-dialog input', '2030');
+    await click('#world-edition-create', true);
+    assert.equal(await evaluate(() => document.querySelector('.world-edition[open] summary').textContent), 'sample-0-2030-2');
+    assert.equal(await evaluate(() => document.querySelector('.world-edition[open] input[name="location"]').value), 'Test venue');
+    await click('#world-review', true);
+    await until(() => document.querySelector('#world-save'));
+    await click('#world-save', true);
+    await until(() => window.savedEditions.length === 1 && document.querySelector('#world-edit'));
+    assert.ok(await evaluate(() => window.listCalls === 1 &&
+      document.querySelector('#world-record').textContent.includes('sample-0-2030-2') &&
+      document.documentElement.scrollWidth <= innerWidth));
+    await click('#world-back', true);
+    await click('#world-add', true);
+    await input('#world-record input[name="name"]', 'New Synthetic Fest');
+    assert.equal(await evaluate(() => document.querySelector('input[name="festival_id"]').value), 'new-synthetic-fest');
+    await click('#world-back', true);
+    await click('#world-discard', true);
+    assert.ok(await evaluate(() => !document.querySelector('#world-list').hidden));
+    console.log(`✅ ${url} ${width}×900: 閲覧停止表示、編集、確認、競合選択、保存、開催回追加、未保存確認、危険な値の無効化`);
+
   }
 } finally {
   if (browser && browser.exitCode === null && browser.signalCode === null) {

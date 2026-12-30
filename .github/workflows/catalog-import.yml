@@ -52,7 +52,11 @@ jobs:
             fi
             npx --yes wrangler@4.20.0 d1 execute techno-japan-db --remote --yes \
               --file "$work/catalog.sql" >"$work/d1.log" 2>&1 || {
-                echo 'catalog_d1_import_failed'
+                if grep -q 'catalog_is_cms_managed' "$work/d1.log"; then
+                  echo 'catalog_is_cms_managed'
+                else
+                  echo 'catalog_d1_import_failed'
+                fi
                 exit 1
               }
             echo 'catalog_d1_import_succeeded'
