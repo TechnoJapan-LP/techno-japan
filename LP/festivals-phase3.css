@@ -304,12 +304,14 @@ html.tj-festivals-hydrating:not(.tj-festivals-rendered) #festival-phase3-results
   overscroll-behavior: contain;
   border: 1px solid var(--text-a18);
   background: #101010;
+  z-index: 1;
 }
 .hub-option {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 6px;
+  box-sizing: border-box;
   width: 100%;
   height: 44px;
   padding: 0 12px;
@@ -323,10 +325,14 @@ html.tj-festivals-hydrating:not(.tj-festivals-rendered) #festival-phase3-results
   cursor: pointer;
 }
 .hub-option-count { color: var(--meta); }
-.hub-option:hover, .hub-option:focus-visible { background: var(--text-a10); }
+.hub-option:focus-visible { background: var(--text-a10); }
+@media (hover: hover) { .hub-option:hover { background: var(--text-a10); } }
 .hub-option:focus-visible { outline-offset: -2px; }
-@media (min-width: 901px) and (max-width: 1100px) {
+@media (min-width: 901px) and (max-width: 1180px) {
   .phase3-head .pagehead { font-size: 124px; }
+}
+@media (min-width: 901px) and (max-width: 1000px) {
+  .phase3-head .pagehead { font-size: 100px; }
 }
 @media (max-width: 900px) {
   .hub-total { display: none; }
@@ -346,9 +352,9 @@ html.tj-festivals-hydrating:not(.tj-festivals-rendered) #festival-phase3-results
   border: 0;
   background: transparent;
   color: var(--meta);
-  font-size: 20px;
   cursor: pointer;
 }
+.hub-views svg { display: block; margin: auto; }
 .hub-views button[aria-pressed="true"] { color: var(--accent-ink); }
 .festivals-phase3 .phase3-results { gap: 8px 16px; flex-wrap: wrap; }
 @media (max-width: 900px) {
@@ -357,8 +363,13 @@ html.tj-festivals-hydrating:not(.tj-festivals-rendered) #festival-phase3-results
   .festivals-phase3 .phase3-card-status { letter-spacing: .02em; }
   .festivals-phase3 .phase3-card-top { gap: 3px; }
 }
-@media (max-width: 340px) {
+@media (max-width: 374px) {
   .festivals-phase3 .phase3-card-date { font-size: 22px; }
+}
+/* 320px 級では日付と札が1行に入らないので、札だけ省く。 */
+@media (max-width: 340px) {
+  .festivals-phase3 .phase3-card-status { display: none; }
+  .hub-trigger { font-size: 24px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .festivals-phase3 .phase3-main-filters { transition: none; }

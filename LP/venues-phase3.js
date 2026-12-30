@@ -428,7 +428,9 @@
       if (marker._icon) marker._icon.setAttribute('aria-label', name);
       leafletMarkers[id] = marker;
     });
-    if (!mobileQuery.matches && state.city === 'ALL') {
+    var showCities = !mobileQuery.matches && state.city === 'ALL';
+    mapWrap.classList.toggle('has-city-labels', showCities);
+    if (showCities) {
       if (!cityMarkers || !leafletMap.hasLayer(cityMarkers)) cityMarkers = L.layerGroup().addTo(leafletMap);
       var offsets = { TOKYO: [-12, 12], OSAKA: [92, 0], KYOTO: [88, 33], AICHI: [-12, -24], HAKUBA: [75, 45], HOKKAIDO: [-12, 12] };
       cities.forEach(function (city) {

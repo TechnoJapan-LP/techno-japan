@@ -467,7 +467,7 @@ try {
     await evaluate('history.back()');
     if (!await waitFor(`(${venueState}).subarea === "shibuya"`, 5000)) failures.push(`${pathname}: 戻るでエリアの絞り込みに復帰しない`);
 
-    for (const width of [1440, 1366, 901, 900, 390, 320]) {
+    for (const width of [1440, 1366, 1101, 901, 900, 390, 360, 320]) {
       for (const [hub, ready, query] of [['venues', venueReady, '?area=TOKYO&subarea=daikanyama-ebisu&type=livehouse'], ['festivals', festivalReady, '']]) {
         await open(prefix + '/' + hub + '.html' + query, width, ready);
         const layout = await evaluate(`document.fonts.ready.then(() => {
@@ -484,20 +484,26 @@ try {
           document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
           const escape = document.activeElement === triggers[1] && triggers[1].getAttribute('aria-expanded') === 'false';
           triggers[0].click();
-          const panel = document.getElementById(triggers[0].getAttribute('aria-controls')).getBoundingClientRect();
+          const panelElement = document.getElementById(triggers[0].getAttribute('aria-controls'));
+          const panel = panelElement.getBoundingClientRect();
+          const heading = document.createRange();
+          heading.selectNodeContents(document.querySelector('h1'));
+          const title = heading.getBoundingClientRect();
+          const inside = panelElement.scrollWidth <= panelElement.clientWidth && (innerWidth <= 900 || title.right <= first.left)
+            && [...document.querySelectorAll('.phase3-card-top')].every(row => row.scrollWidth <= row.clientWidth);
           document.querySelector('h1').click();
           return {
             layout: first.top === second.top && first.right <= second.left && second.right <= toolbar.right
               && panel.left >= 0 && panel.right <= innerWidth && document.documentElement.scrollWidth === innerWidth,
             total: total.offsetHeight > 0 && !!total.textContent,
             labels: triggers.map(t => t.getAttribute('aria-label')),
-            exclusive, escape, outside: triggers[0].getAttribute('aria-expanded') === 'false',
-            date: !cardDate || (cardStatus.textContent === 'UPCOMING' &&
+            inside, exclusive, escape, outside: triggers[0].getAttribute('aria-expanded') === 'false',
+            date: !cardDate || (innerWidth <= 340 && !cardStatus.offsetHeight) || (cardStatus.textContent === 'UPCOMING' &&
               cardStatus.getBoundingClientRect().left >= cardDate.getBoundingClientRect().right &&
               cardStatus.getBoundingClientRect().top < cardDate.getBoundingClientRect().bottom)
           };
         })`);
-        if (!layout.layout || layout.total !== (width >= 901) || !layout.exclusive || !layout.escape || !layout.outside ||
+        if (!layout.layout || !layout.inside || layout.total !== (width >= 901) || !layout.exclusive || !layout.escape || !layout.outside ||
             (hub === 'venues' && (!layout.labels[0].startsWith('DAIKANYAMA / EBISU ') || layout.labels[1] !== 'LIVEHOUSE')) ||
             (hub === 'festivals' && width <= 900 && !layout.date)) {
           failures.push(`${prefix}/${hub}.html ${width}px: ${JSON.stringify(layout)}`);
