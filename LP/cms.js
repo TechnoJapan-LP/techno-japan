@@ -2864,12 +2864,6 @@ function articleFestivalRows(){
   return [...new Map([...articleFestivalSiteRows, ...cached].filter(row => row.id).map(row => [row.id, row])).values()];
 }
 
-function articleFestivalPreviewSource(body){
-  return globalThis.TJArticleShortcodes?.withArticleFestivalIds?.(
-    body, document.getElementById('ar-id')?.value, articleFestivalSnapshot
-  ) ?? body;
-}
-
 function buildArticleFestivalData(festivalRows){
   const artists = (readSheetCache('artist') || ARTIST_DB || []);
   const names = new Map(artists.map(a => [String(a.id), a.name || a.id]));
@@ -2943,13 +2937,13 @@ function updateArticlePreview(html, force, festivalsChecked = false){
     if (shortcodeApi?.renderArticleShortcodes) {
       try {
         if (!festivalsChecked && entityHtml.includes('[[event|')) {
-          loadArticlePreviewFestivals(articleFestivalPreviewSource(entityHtml)).then(() => {
+          loadArticlePreviewFestivals(entityHtml).then(() => {
             if (_lastPreviewHtml === trimmed) updateArticlePreview(undefined, true, true);
           }).catch(error => console.warn('記事プレビューのフェス情報を確認できません', error));
         }
         const festivalRows = articleFestivalRows();
         const festivalIds = festivalRows.map(r => r.id).filter(Boolean);
-        el.innerHTML = shortcodeApi.renderArticleShortcodes(articleFestivalPreviewSource(entityHtml), {
+        el.innerHTML = shortcodeApi.renderArticleShortcodes(entityHtml, {
           lang: document.documentElement.lang === 'en' ? 'en' : 'ja',
           festivalData: buildArticleFestivalData(festivalRows),
           artistData: buildArticleArtistData(),
@@ -3142,11 +3136,10 @@ async function previewRenderBody_(body){
   const linkedArtists = shortcodeApi?.autolinkArtists ? shortcodeApi.autolinkArtists(String(body || ''), artists) : String(body || '');
   const entityHtml = resolveEntityLinksPreview(linkedArtists);
   if (!shortcodeApi?.renderArticleShortcodes) return entityHtml;
-  const source = articleFestivalPreviewSource(entityHtml);
-  await loadArticlePreviewFestivals(source);
+  await loadArticlePreviewFestivals(entityHtml);
   const festivalRows = articleFestivalRows();
   const festivalIds = festivalRows.map(r => r.id).filter(Boolean);
-  return shortcodeApi.renderArticleShortcodes(source, {
+  return shortcodeApi.renderArticleShortcodes(entityHtml, {
     lang: 'ja', festivalData: buildArticleFestivalData(festivalRows), artistData: buildArticleArtistData(),
     missing: articleFestivalMissing,
     ...(festivalIds.length ? { festivalIds } : {})
@@ -3429,6 +3422,14 @@ function eventFestPickerFilter(){
   list.hidden = false;
 }
 
+const EVENT_FEST_DATE_FIELDS = ['start', 'end', 'month'];
+const EVENT_FEST_AUTO_FIELDS = ['name', ...EVENT_FEST_DATE_FIELDS, 'place', 'url'];
+
+function clearEventFestAutoFields(picker, field){
+  for (const key of picker.autoFields) field(key).value = '';
+  picker.autoFields.clear();
+}
+
 async function eventFestPickerSelect(id){
   const picker = document.getElementById('ar-event-festival-picker');
   const dialog = picker.closest('.dialog-box');
@@ -3445,6 +3446,12 @@ async function eventFestPickerSelect(id){
     const data = row ? buildArticleFestivalData([row])[id] : await lookupArticleFestival(id);
     if (!picker.isConnected || picker.eventSelection !== request) return;
     const field = key => dialog.querySelector('#ar-event-' + key);
+    clearEventFestAutoFields(picker, field);
+    const fill = (key, value) => {
+      if (!value || picker.manualFields.has(key) || field(key).value.trim()) return;
+      field(key).value = value;
+      picker.autoFields.add(key);
+    };
     const latest = data?.editions.filter(edition => api.editionDate(edition))
       .sort((a, b) => b.start.localeCompare(a.start))[0];
     const earliestInput = field('month').value || field('start').value;
@@ -3452,15 +3459,13 @@ async function eventFestPickerSelect(id){
       : latest && api.editionDate(latest);
     const lang = document.documentElement.lang === 'en' ? 'en' : 'ja';
     const name = row?.name || data?.name || id;
-    if (data && !field('name').value.trim()) field('name').value = name;
+    if (data) fill('name', name);
     if (data && date) {
-      const event = api.resolveEvent({
-        festivalId: id, date, place: field('place').value, url: field('url').value,
-      }, data, lang);
-      field('start').value = event.date.start || '';
-      field('month').value = event.date.tba || '';
-      field('end').value = event.date.end !== event.date.start ? event.date.end || '' : '';
-      if (!field('place').value.trim()) {
+      const event = api.resolveEvent({ festivalId: id, date, place: '', url: '' }, data, lang);
+      fill('start', event.date.start);
+      fill('month', event.date.tba);
+      fill('end', event.date.end !== event.date.start ? event.date.end : '');
+      if (!picker.manualFields.has('place') && !field('place').value.trim()) {
         const edition = api.selectEventEdition(date, data.editions);
         const country = String(edition?.country || '').trim().toUpperCase();
         let place = event.place.trim();
@@ -3479,11 +3484,11 @@ async function eventFestPickerSelect(id){
             return true;
           }).join(', ');
         }
-        field('place').value = place.replace(/\|/g, ' ');
+        fill('place', place.replace(/\|/g, ' '));
       }
-      field('url').value = event.url;
-    } else if (data && !field('url').value) {
-      field('url').value = api.safeUrl(data.url);
+      fill('url', event.url);
+    } else if (data) {
+      fill('url', api.safeUrl(data.url));
     }
     dialog.dispatchEvent(new Event('input', {bubbles:true}));
     field('festivalId').value = id;
@@ -3503,6 +3508,7 @@ async function eventFestPickerSelect(id){
 function eventFestPickerClear(){
   const picker = document.getElementById('ar-event-festival-picker');
   picker.eventSelection = null;
+  clearEventFestAutoFields(picker, key => document.getElementById('ar-event-' + key));
   picker.closest('.dialog-box').querySelector('#ar-event-insert').disabled = false;
   document.getElementById('ar-event-festivalId').value = '';
   document.getElementById('ar-event-festival-selected').hidden = true;
@@ -4139,6 +4145,18 @@ function openArticleEventForm(){
     if (button) eventFestPickerSelect(button.dataset.id);
   });
   const field = key => overlay.querySelector('#ar-event-' + key);
+  const picker = field('festival-picker');
+  picker.autoFields = new Set();
+  picker.manualFields = new Set();
+  for (const key of EVENT_FEST_AUTO_FIELDS) {
+    field(key).addEventListener('input', () => {
+      const keys = EVENT_FEST_DATE_FIELDS.includes(key) ? EVENT_FEST_DATE_FIELDS : [key];
+      for (const edited of keys) {
+        picker.manualFields.add(edited);
+        picker.autoFields.delete(edited);
+      }
+    });
+  }
   let invalidField;
   const requiredNotice = document.createElement('div');
   requiredNotice.id = 'ar-event-required-error';

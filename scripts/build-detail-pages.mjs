@@ -27,7 +27,7 @@ import { fileURLToPath } from 'node:url';
 import { articleBodySlot, linksTo, planFestivalStories, planStoryLinks, storyEvidence, storyTiming, tokyoStoryDate } from './lib/story-links.mjs';
 import { imageSizeAttrs } from './lib/image-size.mjs';
 import { addHeadingPhraseBreaks, clauseBreaks } from './lib/phrase-breaks.mjs';
-import { autolinkArtists, parseEvents, renderArticleShortcodes, resolveEvent, siteEventFestival, withArticleFestivalIds } from '../LP/article-shortcodes.js';
+import { autolinkArtists, parseEvents, renderArticleShortcodes, resolveEvent, siteEventFestival } from '../LP/article-shortcodes.js';
 import { articleMatchesArtist, artistNameMatches } from './lib/artist-page-utils.mjs';
 import { articleEditionFor } from './lib/article-edition.mjs';
 import { articleRefIds, ENTITY_MARK_RE, prioritizeEntityArticles, venueNameMatches, venueStoryNames } from './lib/article-entity-links.mjs';
@@ -5623,11 +5623,7 @@ function main() {
   if (!process.env.TJ_BUILD_NOW) process.env.TJ_BUILD_NOW = now.toISOString();
   const snapshot = path.join(LP_DIR, 'data', 'article-festivals.json');
   const articleFestivals = fs.existsSync(snapshot) ? JSON.parse(fs.readFileSync(snapshot, 'utf8')) : {};
-  const sourceArticles = (data.ARTICLES || []).map(article => ({
-    ...article,
-    body: withArticleFestivalIds(article.body, article.id, articleFestivals),
-    body_en: withArticleFestivalIds(article.body_en, article.id, articleFestivals),
-  }));
+  const sourceArticles = data.ARTICLES || [];
   // Validate scheduled articles before filtering them so a future article cannot
   // become invalid at the moment it is released.
   validateArticleShortcodes({ ...data, ARTICLES: sourceArticles, articleFestivals });

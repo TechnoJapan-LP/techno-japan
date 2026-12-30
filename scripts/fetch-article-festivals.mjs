@@ -1,7 +1,7 @@
 import { readFile, rename, writeFile, rm } from 'node:fs/promises';
 import { randomUUID } from 'node:crypto';
 import { runInNewContext } from 'node:vm';
-import { publicEventFestival, parseEvents, withArticleFestivalIds } from '../LP/article-shortcodes.js';
+import { publicEventFestival, parseEvents } from '../LP/article-shortcodes.js';
 
 const dataUrl = new URL('../LP/data.js', import.meta.url);
 const snapshotUrl = new URL('../LP/data/article-festivals.json', import.meta.url);
@@ -13,7 +13,7 @@ export async function refreshArticleFestivals({ source, output, request = fetch,
   for (const article of ARTICLES) {
     if (String(article.status || '').toLowerCase() === 'draft') continue;
     for (const body of [article.body, article.body_en]) {
-      for (const { festivalId } of parseEvents(withArticleFestivalIds(body, article.id))) {
+      for (const { festivalId } of parseEvents(body)) {
         if (festivalId && !local.has(festivalId)) ids.add(festivalId);
       }
     }

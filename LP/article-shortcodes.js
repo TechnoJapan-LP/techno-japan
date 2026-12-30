@@ -309,24 +309,6 @@ function formatEventDate(date, lang = 'en') {
   return `${formatDate(date.start, lang)} – ${formatDate(date.end, lang)}`;
 }
 
-// The two existing directory cards have no ID in the published article source.
-const DIRECTORY_PILOT = {
-  'asia-festival-2026-second': ['Wonderfruit', 'wonderfruit'],
-  'awakenings-upclose-2027-info': ['Awakenings Upclose', 'awakenings-upclose'],
-};
-
-function withArticleFestivalIds(body, articleId, available) {
-  const pilot = Object.hasOwn(DIRECTORY_PILOT, articleId) && DIRECTORY_PILOT[articleId];
-  if (!pilot || (available && !Object.hasOwn(available, pilot[1]))) return body;
-  return String(body || '').replace(EVENT_RE, (block, fields) => {
-    const parts = fields.split('|');
-    if (parts[0].trim() !== pilot[0] || parts[6]?.trim()) return block;
-    while (parts.length < 6) parts.push('');
-    parts[6] = pilot[1];
-    return `[[event|${parts.join('|')}]]`;
-  });
-}
-
 function siteEventFestival(row, editions, hasPage) {
   return {
     name: row.name,
@@ -787,6 +769,6 @@ function renderArticleShortcodes(source, { lang = 'en', festivalIds, festivalDat
   return { html, events, calendars: calendarMatches.length, artistCards, pullquotes: pullquotes.length, details, ...blockCounts };
 }
 
-const API = { parseEventFields, parseEvents, siteEventFestival, publicEventFestival, selectEventEdition, resolveEvent, editionDate, withArticleFestivalIds, parseTimelineFields, parseProfileFields, parseEmbedUrl, replaceEmbedBlocks, renderEvent, renderArtistCard, renderPullquote, renderEmbed, renderQuote, renderQuestion, renderSubhead, renderTimeline, renderProfile, renderDetails, renderCalendar, renderArticleShortcodes, autolinkArtists, safeUrl };
+const API = { parseEventFields, parseEvents, siteEventFestival, publicEventFestival, selectEventEdition, resolveEvent, editionDate, parseTimelineFields, parseProfileFields, parseEmbedUrl, replaceEmbedBlocks, renderEvent, renderArtistCard, renderPullquote, renderEmbed, renderQuote, renderQuestion, renderSubhead, renderTimeline, renderProfile, renderDetails, renderCalendar, renderArticleShortcodes, autolinkArtists, safeUrl };
 globalThis.TJArticleShortcodes = API;
-export { parseEventFields, parseEvents, siteEventFestival, publicEventFestival, selectEventEdition, resolveEvent, editionDate, withArticleFestivalIds, parseMonthFilter, parseTimelineFields, parseProfileFields, parseEmbedUrl, renderEvent, renderArtistCard, renderPullquote, renderEmbed, renderQuote, renderQuestion, renderSubhead, renderTimeline, renderProfile, renderDetails, renderCalendar, renderArticleShortcodes, autolinkArtists, safeUrl };
+export { parseEventFields, parseEvents, siteEventFestival, publicEventFestival, selectEventEdition, resolveEvent, editionDate, parseMonthFilter, parseTimelineFields, parseProfileFields, parseEmbedUrl, renderEvent, renderArtistCard, renderPullquote, renderEmbed, renderQuote, renderQuestion, renderSubhead, renderTimeline, renderProfile, renderDetails, renderCalendar, renderArticleShortcodes, autolinkArtists, safeUrl };

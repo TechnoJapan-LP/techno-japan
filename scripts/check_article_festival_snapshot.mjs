@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { mkdtemp, readFile, rm } from 'node:fs/promises';
+import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -54,6 +54,23 @@ try {
   } finally {
     console.warn = warn;
   }
+  // The published JA and EN cards now explicitly carry their directory IDs.
+  const publishedSource = await readFile(new URL('../LP/data.js', import.meta.url), 'utf8');
+  const publishedSnapshot = await readFile(new URL('../LP/data/article-festivals.json', import.meta.url), 'utf8');
+  const publishedOutput = pathToFileURL(join(folder, 'published-article-festivals.json'));
+  await writeFile(publishedOutput, publishedSnapshot);
+  const unexpectedRequests = [];
+  assert.equal(await refreshArticleFestivals({
+    source: publishedSource, output: publishedOutput, missingOnly: true,
+    request: async url => {
+      unexpectedRequests.push(url);
+      return new Response(null, { status:404 });
+    },
+  }), false);
+  assert.deepEqual(unexpectedRequests, []);
+  const publishedRecords = JSON.parse(await readFile(publishedOutput, 'utf8'));
+  for (const id of ['awakenings-upclose', 'wonderfruit']) assert.ok(publishedRecords[id], id);
+
 } finally {
   await rm(folder, { recursive: true, force: true });
 }
