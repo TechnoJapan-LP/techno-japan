@@ -9,6 +9,7 @@
         "end": "2027-05-16",
         "location": null,
         "locationJa": null,
+        "city": "Spaarnwoude",
         "country": "NL",
         "status": "scheduled"
       },
@@ -17,6 +18,7 @@
         "end": "2026-05-17",
         "location": null,
         "locationJa": null,
+        "city": "Spaarnwoude",
         "country": "NL",
         "status": "unknown"
       },
@@ -25,6 +27,7 @@
         "end": "2025-05-18",
         "location": null,
         "locationJa": null,
+        "city": "Spaarnwoude",
         "country": "NL",
         "status": "unknown"
       }
@@ -40,6 +43,7 @@
         "end": "2026-12-07",
         "location": null,
         "locationJa": null,
+        "city": "Pattaya",
         "country": "TH",
         "status": "unknown"
       }

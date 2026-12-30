@@ -243,6 +243,8 @@ label .req-star{color:var(--accent);margin-left:4px}
 .dialog-box h3{font-family:var(--font-display);font-size:1.4rem;letter-spacing:2px;margin-bottom:8px}
 .dialog-box p{color:var(--text2);font-size:.85rem;margin-bottom:20px;line-height:1.5}
 .dialog-box .btn-row{justify-content:flex-end}
+#ar-event-dialog .dialog-box{max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);overflow:auto;scroll-padding-bottom:60px}
+#ar-event-dialog .btn-row{position:sticky;bottom:0;z-index:51;background:var(--bg2);padding-top:8px}
 /* ===================== LOCATION MAP ===================== */
 .loc-map{height:0;border-radius:var(--radius);border:1px solid var(--border);transition:height .3s;overflow:hidden;background:#0a0a0a}
 .loc-map.show{height:240px}
