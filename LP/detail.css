@@ -2171,6 +2171,34 @@ h1 + .article-byline { margin: 12px 0 36px; }
   font: 12px/1.2 var(--font-mono); letter-spacing: .08em;
   text-overflow: ellipsis; white-space: nowrap;
 }
+.article-detail .article-entity-more { display: none; }
+
+@media (max-width: 600px) {
+  .article-detail .article-entities-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;
+  }
+  .article-detail .article-entity-card,
+  .article-detail .article-entity-more { box-sizing: border-box; min-height: 74px; }
+  .article-detail .article-entity-card { padding: 8px; gap: 10px; }
+  .article-detail .article-entity-thumb { flex-basis: 56px; width: 56px; height: 56px; }
+  .article-detail .article-entity-name {
+    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2;
+    white-space: normal; overflow-wrap: anywhere;
+  }
+  .article-detail .article-entity-meta { margin-top: 4px; letter-spacing: 0; }
+  .article-detail .article-entity-meta-type,
+  .article-detail .article-entity-meta-extra { display: none; }
+  .article-detail .article-entity-more {
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    padding: 8px 14px; border: 1px solid var(--text-a40); background: var(--text-a02);
+    color: var(--text); font: 400 20px/1.05 var(--font-display);
+  }
+  .article-detail .article-entity-more svg { flex: none; color: var(--accent-ink); }
+}
+@media (max-width: 339px) {
+  .article-detail .article-entities-grid { grid-template-columns: minmax(0, 1fr); }
+  .article-detail .article-entity-more { display: none; }
+}
 
 @media (min-width: 1024px) {
   .article-detail .related-festivals {

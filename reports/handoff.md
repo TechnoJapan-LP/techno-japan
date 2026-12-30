@@ -22755,3 +22755,15 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 - **変更したパターン** 出演一覧の年・日付・フェス名の配置（900px 以下のみ）と、年のつなぎの空白（全幅。見た目は同じ）。CMS のプレビューが読む `detail.css` の版（`cms.js?v=319`）と、`check_festival_programs.mjs` の期待値の空白も合わせた。
 - **未確認の類似パターン** 実機 iPhone・Safari。幅 920px では年が15回分並ぶ LABYRINTH の行が2ページ（donato-dozzy / peter-van-hoesen）で今も重なる（PC の表示は今回変えていない）。320px 幅では長い1語（Transcendence）が語の途中で折れる。
 - **次の担当への注意・判断待ち** マージ（＝本番公開）は Perkey の判断待ち。`cms.js` は CSS の版番号1か所だけの変更だが、公開後に Publish pipeline と CMS の実機確認が必要（実機未確認）。CMS は Cmd+Shift+R で強制リロードする。
+
+## 2026-12-31 — 記事の「IN THIS STORY」をスマホで2列表示
+
+- **実施** `scripts/build-detail-pages.mjs` と `LP/detail.css` を更新し、日本語・英語の記事HTMLを各39枚再生成した。PR 65 の入った main（`0762ddb8`）に合わせ直し、CSSの版は1つの定数のまま `detail.css?v=133` に上げて全詳細ページを再生成した。CMS のプレビューが読む版も合わせた（`cms.js?v=320`）。
+- **コミット** `article-entities-2col` の本エントリを含むコミット。最初の実装は Codex のローカルコミット `ac760f709`（基点 `1547d8de1`）。
+- **検証** Chromeで `http://127.0.0.1:18761/{articles,en/articles}/<記事ID>.html` を検証した。対象は `rdc-2027-lineup`、`labyrinth-2026-info`、`rural-2027-lineup`、`feature-yuta`、`resonance-2026-info`、`new-years-eve-parties-2027-guide`。幅320・360・390・600・601・1440px、モバイルDPR 2・タッチエミュレーション。日英計72画面で枚数、列数、補足文、横はみ出しと文字の重なりを確認した。幅601・1440pxでは変更前を配信したポート18762とカードの配置・表示文言を比較し、差は文字幅の0.1px未満だった。幅390pxで日英の一覧リンクを押して対応する一覧へ遷移した。会場が最後の奇数は擬似データで同じ操作を行った。RDC 2027の実画像付き表示を見本と比較し、一覧は2,550pxから916pxになった。見本との差22pxは、名前が2行の5行が各約4.4px伸びるため。
+  main に合わせ直した後、クラウドの Chrome（`http://localhost:8155`、dpr 2・タッチ）で同じ6記事・日英・6幅の72画面を測り直し、横はみ出しと枠からのはみ出し0件、幅390pxの一覧リンクのタップで日英の一覧へ遷移。
+  合わせ直す前の `bash scripts/preflight.sh` は指示どおり1回実行し、154件成功・1件失敗・省略0。CMSフォーム検査が記事CSSの版を `DETAIL_CSS_VERSION` から読むため、定数名を記事用に戻した。生成HTMLの版番号と内容は同じ。修正後に `node scripts/check_cms_layout.mjs` を単独再実行して通過した。全件ログは `/tmp/tj-entities-preflight.log`、単独結果は `/tmp/tj-entities-cms-layout.log`。日本語ページの案内検査は既存のまま通過。
+  合わせ直した後の preflight はクラウドで3つに分けて全項目を実行。変更前の main でも同じ箇所で落ちる「NEWS速報の表示回帰」「一覧の分け方」の2件（ニュースの種類タブの横送り）を除き成功。「世界フェス検索 画像」はクラウドの通信設定の警告で、「safe-area ヘッダー」は並列実行中に1回落ち、単独の再実行で通過。
+- **変更したパターン** 340〜600pxの2列と339px以下の1列、長い名前の2行省略、先頭ジャンルと地名の表示、奇数のアーティスト・会場の一覧リンク、偶数時のリンクHTML省略。
+- **未確認の類似パターン** 実際のブラウザ翻訳サービス、Safari、物理スマホ、本番配信。
+- **次の担当への注意・判断待ち** マージ（＝本番公開）は Perkey の判断待ち。`cms.js` は CSS の版番号1か所だけの変更だが、公開後に Publish pipeline と CMS の確認が必要（実機未確認）。CMS は Cmd+Shift+R で強制リロードする。

@@ -77,7 +77,7 @@ const DATA_PATH = path.join(LP_DIR, 'data.js');
    次に共通ルールを触ったときは 226ページに新CSSが届かない。
    呼び出し側で上書きできる引数にしておくと同じことが起きるので定数にする。
    CSS を変更したら、ここを上げて全詳細ページを再生成する。AUDIT §9-44。 */
-const DETAIL_CSS_VERSION = 132;   // スマホのアーティストの出演一覧で、年を行の下で折り返す
+const DETAIL_CSS_VERSION = 133;   // 記事の関連アーティスト・会場をスマホで2列表示
 // 122: 記事の写真の上の種類の札に暗い地を敷いた（検収の直し）。 121: 区画の見出しを英語だけにした（使わなくなった日本語と英字の2段の指定を外した）。120: 黒基調に戻した（編集部の決定 2026-12-23）。119: 段D の検収の直し（出演のつなぎの文字を --meta の色に・コメントの言い方）。118: ユニットF（本文の写真を改修前の幅に戻す・単独の小さなリンクの押せる高さ・段落の中の ql-font-bebas）。117: main の取り込みの後の直し（Bandcamp のプレーヤーの枠を暗い地に）。116: main の取り込み（main 側の 112 は記事本文のプレーヤーの CSS。枝の 112〜115 と番号が重なったので両方より上げた）。115: 段B の直し（本文の見出しと段落の中の ql-size・ql-font を打ち消す）。114: ユニット3（本文 17px・小見出し・題の下の1行・区画の見出しの日本語）。2026-12-18 読みやすさ改修（明るい地・12px の下限・本文の色の打ち消し）。113: 検収の直し（写真の上の区画の地・縦書きの幕・赤い面のボタン・メニューの言語の切替）
 
 /* 記事ページの演出アセット。**べた書きしないこと。**
@@ -2297,15 +2297,17 @@ function relatedEntityCardHtml(entity, kind, lang, prefix) {
   const id = String(entity.id || '').trim();
   const isArtist = kind === 'artist';
   const name = lang === 'en' ? (entity.name_en || entity.name) : entity.name;
-  const detail = isArtist
-    ? artistGenres(entity).join(' / ')
-    : (lang === 'en' ? placeEn(entity.city || entity.area) : placeJa(entity.city || entity.area));
-  const sub = `${isArtist ? 'Artist' : 'Venue'}${detail ? ` · ${detail}` : ''}`;
+  const details = isArtist
+    ? artistGenres(entity)
+    : [lang === 'en' ? placeEn(entity.city || entity.area) : placeJa(entity.city || entity.area)];
+  const [detail, ...extraDetails] = details;
+  const label = `${isArtist ? 'Artist' : 'Venue'}${detail ? ' · ' : ''}`;
+  const extra = extraDetails.length ? `<span class="article-entity-meta-extra"> / ${esc(extraDetails.join(' / '))}</span>` : '';
   const image = entity.image ? cardImagePath(entity.image) : '';
   const href = `${prefix}/${isArtist ? 'artists' : 'venues'}/${encodeURIComponent(id)}.html`;
   return `<a class="article-entity-card" href="${href}">
-    <div class="article-entity-thumb">${image ? `<img ${dimensionAttrs(image)} src="/${image}"${largeSrcsetAttr(entity.image, coverSizes(entity.image, 1, '88px'))} alt="${esc(name)}" loading="lazy" decoding="async"${imagePositionStyle(entity)}>` : ''}</div>
-    <div class="article-entity-copy"><div class="article-entity-name">${esc(name)}</div><div class="article-entity-meta">${esc(sub)}</div></div>
+    <div class="article-entity-thumb">${image ? `<img ${dimensionAttrs(image)} src="/${image}"${largeSrcsetAttr(entity.image, coverSizes(entity.image, 1, '(max-width: 600px) 56px, 88px'))} alt="${esc(name)}" loading="lazy" decoding="async"${imagePositionStyle(entity)}>` : ''}</div>
+    <div class="article-entity-copy"><div class="article-entity-name">${esc(name)}</div><div class="article-entity-meta"><span class="article-entity-meta-type">${esc(label)}</span>${esc(detail || '')}${extra}</div></div>
   </a>`;
 }
 
@@ -2315,7 +2317,13 @@ function relatedEntityHtml(artists, venues, lang, prefix) {
     ...(venues || []).map((item) => ({ item, kind: 'venue' })),
   ];
   if (!items.length) return '';
-  return `<section class="article-entities"><div class="related-section-head"><h2 class="disp">In this story</h2></div><div class="article-entities-grid">${items.map(({ item, kind }) => relatedEntityCardHtml(item, kind, lang, prefix)).join('')}</div></section>`;
+  const cards = items.map(({ item, kind }) => relatedEntityCardHtml(item, kind, lang, prefix)).join('');
+  let more = '';
+  if (items.length % 2) {
+    const isArtist = items.at(-1).kind === 'artist';
+    more = `<a class="article-entity-more" href="${prefix}/${isArtist ? 'artists' : 'venues'}.html">${isArtist ? 'ALL ARTISTS' : 'ALL VENUES'}<svg width="18" height="12" viewBox="0 0 18 12" aria-hidden="true"><path d="M1 6h15m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>`;
+  }
+  return `<section class="article-entities"><div class="related-section-head"><h2 class="disp">In this story</h2></div><div class="article-entities-grid">${cards}${more}</div></section>`;
 }
 
 function selectRelatedFestivals(article, body, festivals, editionsByFestival, primaryFestivalId) {
