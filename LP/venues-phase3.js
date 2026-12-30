@@ -9,8 +9,7 @@
   var loc = window.tjLocalized || function (primary, ja, en) { return isEn ? (en || primary || ja || '') : (primary || ja || en || ''); };
   var venues = (typeof VENUES !== 'undefined' ? VENUES : []).filter(function (venue) { return venue && venue.id; });
   var orderRank = {};
-  var state = { city: 'ALL', type: 'ALL', featuredId: '', restored: false };
-  function titleCase(value) { return String(value || '').toLowerCase().replace(/(^|[\s-])([a-z])/g, function (m, a, b) { return a + b.toUpperCase(); }); }
+  var state = { city: 'ALL', subarea: '', type: 'ALL', featuredId: '', restored: false };
   var stateKey = 'tj:venue-hub-state:v1';
   var mapWrap = document.getElementById('venue-map');
   var mapSurface = document.getElementById('venue-map-surface');
@@ -90,6 +89,7 @@
   function toolbarMustStayVisible() {
     return !mobileQuery.matches
       || toolbarOpenUntil > performance.now()
+      || openTrigger
       || toolbar.matches(':focus-within')
       || window.scrollY <= toolbarStartY - toolbarNavHeight();
   }
@@ -156,22 +156,51 @@
     var order = ['club', 'bar', 'livehouse'];
     return order.filter(function (type) { return venues.some(function (venue) { return venue.type === type; }); });
   }
+  var cityOrder = ['TOKYO', 'OSAKA', 'AICHI', 'KYOTO', 'HOKKAIDO', 'HAKUBA'];
+  var cities = Array.from(new Set(venues.map(function (venue) { return venue.city; }).filter(Boolean)));
+  cities = cityOrder.filter(function (city) { return cities.includes(city); })
+    .concat(cities.filter(function (city) { return !cityOrder.includes(city); }));
+  var tokyoAreas = {
+    'SHIBUYA': ['SHIBUYA'],
+    'DAIKANYAMA / EBISU': ['DAIKANYAMA', 'EBISU', 'NAKAMEGURO'],
+    'SHIMOKITAZAWA': ['SHIMOKITAZAWA'],
+    'AOYAMA / HARAJUKU': ['AOYAMA', 'OMOTESANDO', 'JINGUMAE', 'HARAJUKU'],
+    'SHINJUKU': ['SHINJUKU', 'KABUKICHO', 'HATAGAYA'],
+    'ROPPONGI': ['ROPPONGI', 'NISHI-AZABU', 'NISHIAZABU', 'AZABU', 'AKASAKA']
+  };
+
+  function areaLabel(venue) {
+    var area = String(venue.area || '').trim().toUpperCase();
+    if (venue.city !== 'TOKYO') return area || 'OTHER AREAS';
+    return Object.keys(tokyoAreas).find(function (label) { return tokyoAreas[label].includes(area); }) || 'OTHER AREAS';
+  }
+  function areaSlug(label) {
+    return label.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  }
+  function hasAreas(city) {
+    return city === 'TOKYO' || city === 'OSAKA';
+  }
   function readUrl() {
     var url = new URL(location.href);
     var params = url.searchParams;
-    if (params.has('region') || params.has('subarea')) {
-      params.delete('region');
-      params.delete('subarea');
-      history.replaceState(history.state, '', url);
-    }
     var area = params.get('area');
     var type = params.get('type') || new URLSearchParams(location.hash.replace(/^#/, '')).get('type');
-    state.city = area && venues.some(function (venue) { return venue.city === area; }) ? area : 'ALL';
-    state.type = typeValues().indexOf(type) >= 0 ? type : 'ALL';
+    state.city = cities.includes(area) ? area : 'ALL';
+    state.type = typeValues().includes(type) ? type : 'ALL';
+    var subarea = params.get('subarea');
+    state.subarea = hasAreas(state.city) && venues.some(function (venue) {
+      return venue.city === state.city && areaSlug(areaLabel(venue)) === subarea;
+    }) ? subarea : '';
+    if (params.has('region') || (params.has('subarea') && !state.subarea)) {
+      params.delete('region');
+      if (!state.subarea) params.delete('subarea');
+      history.replaceState(history.state, '', url);
+    }
   }
   function queryFor(next) {
     var url = new URL(location.pathname, location.origin);
     if (next.city !== 'ALL') url.searchParams.set('area', next.city);
+    if (next.subarea) url.searchParams.set('subarea', next.subarea);
     if (next.type !== 'ALL') url.searchParams.set('type', next.type);
     return url.pathname + url.search;
   }
@@ -183,7 +212,7 @@
   }
   function filtered() {
     return venues.filter(function (venue) {
-      return (state.city === 'ALL' || venue.city === state.city)
+      return matchesRegion(venue)
         && (state.type === 'ALL' || venue.type === state.type);
     }).sort(function (a, b) { return orderRank[a.id] - orderRank[b.id]; });
   }
@@ -214,21 +243,106 @@
     state.featuredId = featured ? featured.id : '';
     return { list: list, featured: featured, pins: list.filter(function (venue) { return Number.isFinite(Number(venue.lat)) && Number.isFinite(Number(venue.lng)); }) };
   }
-  function chip(value, label, current) {
-    return '<button class="chip' + (value === current ? ' on' : '') + '" type="button" data-value="' + esc(value) + '" aria-pressed="' + String(value === current) + '">' + esc(label) + '</button>';
+  var filterBar = root.querySelector('.hub-toolbar');
+  var openTrigger = null;
+
+  function closeMenu(restoreFocus) {
+    if (!openTrigger) return;
+    var trigger = openTrigger;
+    openTrigger = null;
+    trigger.setAttribute('aria-expanded', 'false');
+    document.getElementById(trigger.getAttribute('aria-controls')).hidden = true;
+    if (restoreFocus) trigger.focus({ preventScroll: true });
   }
-  function renderChips(count) {
-    var clearCity = document.getElementById('venues-clear-city');
-    clearCity.hidden = state.city === 'ALL';
-    if (!clearCity.hidden) {
-      var city = titleCase(state.city);
-      clearCity.textContent = city + ' ' + count + ' ×';
-      clearCity.setAttribute('aria-label', 'Clear ' + city + ' filter');
+
+  filterBar.addEventListener('click', function (event) {
+    var trigger = event.target.closest('.hub-trigger');
+    if (!trigger) return;
+    var wasOpen = trigger === openTrigger;
+    closeMenu(false);
+    if (wasOpen) return;
+    openTrigger = trigger;
+    trigger.setAttribute('aria-expanded', 'true');
+    var panel = document.getElementById(trigger.getAttribute('aria-controls'));
+    panel.hidden = false;
+    panel.style.setProperty('--panel-height', Math.max(44, innerHeight - panel.getBoundingClientRect().top - 12) + 'px');
+  });
+  document.addEventListener('click', function (event) {
+    if (!event.composedPath().some(function (node) { return node.classList?.contains('hub-menu'); })) closeMenu(false);
+  });
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape' && openTrigger) {
+      event.preventDefault();
+      closeMenu(true);
     }
-    document.getElementById('venues-type-chips').innerHTML = ['ALL'].concat(typeValues()).map(function (type) {
-      var label = type === 'ALL' ? 'ALL' : type.toUpperCase();
-      return chip(type, label, state.type);
-    }).join('');
+  });
+
+  function setFilter(id, label, count, active, options) {
+    var panel = document.getElementById(id);
+    panel.innerHTML = options;
+    var trigger = panel.previousElementSibling;
+    trigger.classList.toggle('is-active', active);
+    trigger.setAttribute('aria-label', count == null ? label : label + ' ' + count);
+    trigger.querySelector('.hub-label').textContent = label;
+    trigger.querySelector('.hub-count').textContent = count == null ? '' : count;
+  }
+
+  function option(value, label, count, active, href) {
+    if (!count && !active && value !== 'all' && value !== 'ALL') return '';
+    var attrs = ' class="hub-option" aria-pressed="' + active + '"';
+    var content = '<span>' + esc(label) + '</span> <span class="hub-option-count">' + count + '</span>';
+    return href
+      ? '<a role="button"' + attrs + ' data-when="' + esc(value) + '" href="' + esc(href) + '">' + content + '</a>'
+      : '<button type="button"' + attrs + ' data-value="' + esc(value) + '">' + content + '</button>';
+  }
+
+  function matchesRegion(venue) {
+    return state.city === 'ALL' || (venue.city === state.city
+      && (!state.subarea || areaSlug(areaLabel(venue)) === state.subarea));
+  }
+
+  function renderFilters(count) {
+    var typePool = venues.filter(function (venue) { return state.type === 'ALL' || venue.type === state.type; });
+    var cityOptions = option('ALL', 'ALL JAPAN', typePool.length, state.city === 'ALL')
+      + cities.map(function (city) {
+        return option(city, city, typePool.filter(function (venue) { return venue.city === city; }).length, city === state.city);
+      }).join('');
+    var regionLabel = state.city === 'ALL' ? 'ALL JAPAN' : state.city;
+    var areaOptions = '';
+    if (hasAreas(state.city)) {
+      var cityPool = typePool.filter(function (venue) { return venue.city === state.city; });
+      var counts = new Map();
+      venues.filter(function (venue) { return venue.city === state.city; }).forEach(function (venue) {
+        var label = areaLabel(venue);
+        if (!counts.has(label)) counts.set(label, 0);
+        if (state.type === 'ALL' || venue.type === state.type) counts.set(label, counts.get(label) + 1);
+      });
+      areaOptions = '<div class="hub-areas">' + option('all', 'ALL ' + state.city, cityPool.length, !state.subarea)
+        + Array.from(counts.keys()).sort(function (a, b) {
+          if (a === 'OTHER AREAS') return 1;
+          if (b === 'OTHER AREAS') return -1;
+          return counts.get(b) - counts.get(a) || (state.city === 'TOKYO'
+            ? Object.keys(tokyoAreas).indexOf(a) - Object.keys(tokyoAreas).indexOf(b) : a.localeCompare(b));
+        }).map(function (label) {
+          var slug = areaSlug(label);
+          if (slug === state.subarea) regionLabel = label;
+          return option(slug, label, counts.get(label), slug === state.subarea);
+        }).join('') + '</div>';
+    }
+    setFilter('venue-regions', regionLabel, count, state.city !== 'ALL', '<div>' + cityOptions + '</div>' + areaOptions);
+    var regionPool = venues.filter(matchesRegion);
+    setFilter('venue-types', state.type === 'ALL' ? 'ALL TYPES' : state.type.toUpperCase(), null, state.type !== 'ALL',
+      option('ALL', 'ALL TYPES', regionPool.length, state.type === 'ALL') + typeValues().map(function (type) {
+        return option(type, type.toUpperCase(), regionPool.filter(function (venue) { return venue.type === type; }).length, type === state.type);
+      }).join(''));
+  }
+
+  function selectRegion(city, subarea) {
+    state.city = city;
+    state.subarea = subarea;
+    state.featuredId = '';
+    syncUrl(true);
+    render();
   }
   function updateMapLabels(count, featured) {
     document.getElementById('venue-map-count').textContent = 'Map · ' + count + ' pins';
@@ -293,7 +407,9 @@
     updateMapLabels(pins.length, current.featured);
     setActivePin(current.featured && current.featured.id);
   }
+  var cityMarkers;
   function clearLeafletMarkers() {
+    if (cityMarkers) cityMarkers.clearLayers();
     Object.keys(leafletMarkers).forEach(function (id) { leafletMap.removeLayer(leafletMarkers[id]); });
     leafletMarkers = {};
   }
@@ -312,6 +428,26 @@
       if (marker._icon) marker._icon.setAttribute('aria-label', name);
       leafletMarkers[id] = marker;
     });
+    if (!mobileQuery.matches && state.city === 'ALL') {
+      if (!cityMarkers || !leafletMap.hasLayer(cityMarkers)) cityMarkers = L.layerGroup().addTo(leafletMap);
+      var offsets = { TOKYO: [-12, 12], OSAKA: [92, 0], KYOTO: [88, 33], AICHI: [-12, -24], HAKUBA: [75, 45], HOKKAIDO: [-12, 12] };
+      cities.forEach(function (city) {
+        var pins = current.pins.filter(function (venue) { return venue.city === city; });
+        if (!pins.length) return;
+        var center = ['lat', 'lng'].map(function (key) {
+          return pins.reduce(function (sum, venue) { return sum + Number(venue[key]); }, 0) / pins.length;
+        });
+        var count = current.list.filter(function (venue) { return venue.city === city; }).length;
+        var icon = L.divIcon({ className: 'venue-city-marker', iconAnchor: offsets[city] || [-12, 12],
+          html: '<button type="button" class="venue-city-button">' + esc(city) + ' <span>' + count + '</span></button>' });
+        var marker = L.marker(center, { icon: icon, keyboard: false, zIndexOffset: 500 }).addTo(cityMarkers);
+        marker.getElement().querySelector('button').addEventListener('click', function (event) {
+          L.DomEvent.stopPropagation(event);
+          selectRegion(city, '');
+          toolbar.querySelector('.hub-trigger').focus({ preventScroll: true });
+        });
+      });
+    }
     if (current.pins.length) {
       var bounds = L.latLngBounds(current.pins.map(function (venue) { return [Number(venue.lat), Number(venue.lng)]; }));
       leafletMap.fitBounds(bounds, { padding: [48, 48], maxZoom: 14 });
@@ -372,7 +508,7 @@
   }
   function render() {
     var current = values();
-    renderChips(current.list.length);
+    renderFilters(current.list.length);
     renderFeatured(current.featured);
     renderGrid(current.list, current.featured);
     updateMapLabels(current.pins.length, current.featured);
@@ -380,9 +516,6 @@
     else if (mapWrap.dataset.mapStatus === 'offline') renderLocal();
     scheduleMapTopAlignment();
     document.getElementById('venues-total').textContent = venues.length + ' venues';
-    document.querySelectorAll('#venues-type-chips button').forEach(function (button) {
-      button.setAttribute('aria-pressed', String(button.dataset.value === state.type));
-    });
     window.tjBindCursorExpand?.('a, button');
   }
   root.addEventListener('click', function (event) {
@@ -391,16 +524,23 @@
       if (mapOpen) holdToolbarOpen(700);
       return;
     }
-    var clear = event.target.closest('#venues-clear-city');
-    var type = event.target.closest('#venues-type-chips button');
-    if (clear || type) {
-      if (clear) state.city = 'ALL';
-      else state.type = type.dataset.value;
-      state.featuredId = '';
-      syncUrl(Boolean(clear));
-      render();
-      if (clear) toolbar.querySelector('#venues-type-chips button.on')?.focus({ preventScroll: true });
-      scrollFeaturedBelowFilters();
+    var choice = event.target.closest('.hub-option');
+    if (choice) {
+      var value = choice.dataset.value;
+      var type = choice.closest('#venue-types');
+      var subarea = choice.closest('.hub-areas');
+      var keepOpen = !type && !subarea && hasAreas(value);
+      if (!keepOpen) closeMenu(true);
+      if (type) {
+        state.type = value;
+        state.featuredId = '';
+        syncUrl(false);
+        render();
+      } else {
+        selectRegion(subarea ? state.city : value, subarea && value !== 'all' ? value : '');
+        if (keepOpen) toolbar.querySelector('.hub-areas button')?.focus({ preventScroll: true });
+      }
+      if (!keepOpen) scrollFeaturedBelowFilters();
       return;
     }
     var link = event.target.closest('[data-venue-detail-link]');
@@ -415,13 +555,19 @@
     if (pin && mapSurface.contains(pin)) choose(pin.dataset.id);
   });
   readUrl();
+  toolbar.hidden = false;
+  toolbarStartY = toolbar.getBoundingClientRect().top + window.scrollY;
   var saved = savedState();
   if (saved && Array.isArray(saved.order)) setOrder(saved.order); else shuffleOrder();
   if (typeof ResizeObserver === 'function') {
     new ResizeObserver(scheduleMapTopAlignment).observe(mapWrap);
   }
   window.addEventListener('resize', scheduleMapTopAlignment);
-  mobileQuery.addEventListener?.('change', updateMapVisibility);
+  mobileQuery.addEventListener?.('change', function () {
+    closeMenu(false);
+    updateMapVisibility();
+    if (leafletMap) renderLeaflet();
+  });
   toolbar.addEventListener('focusin', showToolbar);
   window.addEventListener('scroll', updateToolbarVisibility, { passive: true });
   window.addEventListener('resize', updateToolbarVisibility);
@@ -431,6 +577,7 @@
   window.addEventListener('pageshow', restoreState);
   /* 戻る・進むで来た時は、アドレスの絞り込みを読み直して描き直す。 */
   window.addEventListener('popstate', function () {
+    closeMenu(false);
     state.featuredId = '';
     readUrl();
     render();

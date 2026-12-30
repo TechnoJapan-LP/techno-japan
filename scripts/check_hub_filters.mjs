@@ -348,11 +348,11 @@ try {
   const festivalPages = [['/festivals.html', 'ja', 1366], ['/en/festivals.html', 'en', 390]];
   const festivalPath = (f, lang) => `${lang === 'en' ? '/en' : ''}/festivals/${f.id}.html`;
   const festivalLinks = `[...document.querySelectorAll('#festival-phase3-next a[data-festival-detail-link], #festival-phase3-results a[data-festival-detail-link]')].map((a) => new URL(a.href).pathname)`;
-  const removedFestivalFilters = `!!document.querySelector('#festivals-phase3 [data-tax=region], #festivals-phase3 a[data-region], #festival-phase3-when-next, .phase3-when-next') || document.getElementById('festival-phase3-tax').textContent.includes('Next up:')`;
+  const removedFestivalFilters = `!!document.querySelector('#festivals-phase3 [data-tax=region], #festivals-phase3 a[data-region], #festival-phase3-when-next, .phase3-when-next') || document.getElementById('festival-seasons').textContent.includes('Next up:')`;
   await setFixedDate(`${emptyDate}T03:00:00.000Z`);
   for (const [pathname, lang, width] of festivalPages) {
     await open(pathname, width, festivalReady);
-    const state = await evaluate(`({ when: !!document.querySelector('#festival-phase3-tax [data-tax=when]'), removedFilters: ${removedFestivalFilters}, height: document.getElementById('festival-phase3-tax').getBoundingClientRect().height })`);
+    const state = await evaluate(`({ when: !!document.querySelector('#festival-seasons .hub-periods'), removedFilters: ${removedFestivalFilters}, height: document.getElementById('festival-seasons').getBoundingClientRect().height })`);
     const first = upcomingOn(emptyDate)[0];
     const [, fm, fd] = first.range.start.split('-').map(Number);
     const expectedNext = `Next up: ${lang === 'en' ? first.name_en || first.name : first.name}, from ${fd} ${MONTHS_EN[fm - 1]}`;
@@ -368,18 +368,24 @@ try {
     await open(pathname, width, festivalReady);
     if (await evaluate(removedFestivalFilters)) failures.push(`${pathname}: 時期のボタンと一緒に削除した欄が出ている`);
     await open(pathname, 320, festivalReady);
+    await evaluate("document.querySelector('[aria-controls=festival-seasons]').click()");
     const whenLayout = await evaluate(`(() => {
-      const row = document.querySelector('[data-tax="when"]');
-      row.scrollLeft = row.scrollWidth;
-      return { wrap: getComputedStyle(row).flexWrap, left: row.scrollLeft,
-        fits: document.documentElement.scrollWidth === innerWidth,
-        lastVisible: row.lastElementChild.getBoundingClientRect().right <= row.getBoundingClientRect().right + 1 };
+      const panel = document.getElementById('festival-seasons');
+      return { overflow: getComputedStyle(panel).overflowY, open: !panel.hidden,
+        fits: panel.getBoundingClientRect().right <= innerWidth && document.documentElement.scrollWidth === innerWidth };
     })()`);
-    if (whenLayout.wrap !== 'nowrap' || !whenLayout.left || !whenLayout.fits || !whenLayout.lastVisible) {
-      failures.push(`${pathname} 320px: When ${JSON.stringify(whenLayout)}`);
-    }
-    if (!await swipeFilter('[data-tax="when"]')) failures.push(`${pathname}: 指で When を横に送れない`);
-    const when = await evaluate(chipsIn('#festival-phase3-tax [data-tax=when] a'));
+    if (whenLayout.overflow !== 'auto' || !whenLayout.open || !whenLayout.fits) failures.push(`${pathname} 320px: When ${JSON.stringify(whenLayout)}`);
+    await open(pathname, 320, festivalReady, 290);
+    await evaluate("document.querySelector('[aria-controls=festival-seasons]').click()");
+    const scrolled = await evaluate(`(() => {
+      const panel = document.getElementById('festival-seasons');
+      const pageY = scrollY;
+      panel.scrollTop = panel.scrollHeight;
+      return panel.scrollTop > 0 && scrollY === pageY
+        && panel.lastElementChild.getBoundingClientRect().bottom <= panel.getBoundingClientRect().bottom + 1;
+    })()`);
+    if (!scrolled) failures.push(`${pathname}: 時期のメニュー内を縦に送れない`);
+    const when = await evaluate(chipsIn('#festival-seasons a[data-when]'));
     const expectedKeys = ['all', ...KEYS.filter((k) => upcomingOn(fixedDate).some((f) => inPeriod(f, k, fixedDate)))];
     if (JSON.stringify(when.map((c) => c.value)) !== JSON.stringify(expectedKeys)) failures.push(`${pathname} ${fixedDate}: 時期のボタン ${JSON.stringify(when.map((c) => c.value))} / 期待 ${JSON.stringify(expectedKeys)}`);
     for (const chip of when) {
@@ -391,7 +397,9 @@ try {
     }
     for (const key of [...expectedKeys.slice(1), 'all']) {
       const after = await evaluate(`(() => {
-        document.querySelector('#festival-phase3-tax a[data-when=${JSON.stringify(key)}]').click();
+        const trigger = document.querySelector('[aria-controls=festival-seasons]');
+        if (trigger.getAttribute('aria-expanded') === 'false') trigger.click();
+        document.querySelector('#festival-seasons a[data-when=${JSON.stringify(key)}]').click();
         return { when: new URLSearchParams(location.search).get('when'), links: ${festivalLinks} };
       })()`);
       const expected = upcomingOn(fixedDate).filter((f) => key === 'all' || inPeriod(f, key, fixedDate));
@@ -407,29 +415,38 @@ try {
   // パンくずの都市リンク、廃止した地域・エリアのURL、解除と履歴。
   const venueReady = 'document.documentElement.classList.contains("tj-venues-rendered")';
   const venueState = `(() => {
-    const clear = document.getElementById('venues-clear-city');
+    const trigger = document.querySelector('[aria-controls=venue-regions]');
     const params = new URLSearchParams(location.search);
+    const options = (selector) => [...document.querySelectorAll(selector)].map(b => [b.dataset.value, Number(b.lastElementChild.textContent)]);
     return {
-      area: params.get('area'), removed: params.has('region') || params.has('subarea'),
-      oldRows: !!document.querySelector('#venues-region-chips, #venues-city-chips, #venues-subarea-chips'),
-      clear: clear.offsetHeight ? clear.textContent : '', label: clear.offsetHeight ? clear.getAttribute('aria-label') : '',
-      clearVisible: !!clear.offsetHeight,
+      area: params.get('area'), subarea: params.get('subarea'), region: params.has('region'),
+      oldRows: !!document.querySelector('#venues-region-chips, #venues-city-chips, #venues-subarea-chips, #venues-type-chips, #venues-clear-city'),
+      label: trigger.getAttribute('aria-label'),
       grid: document.getElementById('venues-grid-count').textContent,
-      types: [...document.querySelectorAll('#venues-type-chips button')].map(b => b.textContent),
+      types: [...document.querySelectorAll('#venue-types button')].map(b => b.dataset.value),
+      cities: options('#venue-regions > div:first-child button'),
+      areas: options('.hub-areas button'),
       height: document.querySelector('.venues-filters').getBoundingClientRect().height,
       fits: document.documentElement.scrollWidth === innerWidth,
       map: !document.querySelector('[data-venues-map-toggle]').hidden
     };
   })()`;
   const tokyoCount = VENUES.filter((v) => v.city === 'TOKYO').length;
+  const shibuyaCount = VENUES.filter((v) => v.city === 'TOKYO' && v.area === 'SHIBUYA').length;
   for (const prefix of ['', '/en']) {
     const pathname = prefix + '/venues.html';
     const allGrid = `${VENUES.length - 1} / ${VENUES.length}`;
     for (const width of [1366, 390, 320]) {
       await open(`${pathname}?region=kansai&subarea=SHIBUYA`, width, venueReady);
       const all = await evaluate(venueState);
-      if (all.area || all.removed || all.oldRows || all.clearVisible || all.grid !== allGrid ||
-          all.types.join(',') !== 'ALL,CLUB,BAR,LIVEHOUSE' || !all.fits ||
+      const expectedCities = ['TOKYO', 'OSAKA', 'AICHI', 'KYOTO', 'HOKKAIDO', 'HAKUBA'];
+      for (const city of new Set(VENUES.map(v => v.city).filter(Boolean))) {
+        if (!expectedCities.includes(city)) expectedCities.push(city);
+      }
+      const expectedCounts = [['ALL', VENUES.length], ...expectedCities.map(city => [city, VENUES.filter(v => v.city === city).length]).filter(([, n]) => n)];
+      if (all.area || all.subarea || all.region || all.oldRows || all.label !== `ALL JAPAN ${VENUES.length}` || all.grid !== allGrid ||
+          all.types.join(',') !== 'ALL,club,bar,livehouse' || !all.fits ||
+          JSON.stringify(all.cities) !== JSON.stringify(expectedCounts) ||
           (width <= 900 && (!all.map || all.height > 100))) failures.push(`${pathname} ${width}px: ${JSON.stringify(all)}`);
     }
     await open(prefix + '/venues/womb.html', 390, '!!document.querySelector(".venue-breadcrumb a[href*=area]")');
@@ -437,14 +454,56 @@ try {
     if (crumb !== pathname + '?area=TOKYO') failures.push(`${prefix}/venues/womb.html: パンくず ${crumb}`);
     await open(`${crumb}&region=kansai&subarea=SHIBUYA`, 390, venueReady);
     const city = await evaluate(venueState);
-    if (city.area !== 'TOKYO' || city.removed || city.oldRows || city.clear !== `Tokyo ${tokyoCount} ×` ||
-        city.label !== 'Clear Tokyo filter' || city.grid !== `${tokyoCount - 1} / ${VENUES.length}` ||
+    if (city.area !== 'TOKYO' || city.region || city.subarea || city.oldRows || city.label !== `TOKYO ${tokyoCount}` ||
+        city.grid !== `${tokyoCount - 1} / ${VENUES.length}` || city.areas.slice(1).reduce((sum, [, n]) => sum + n, 0) !== tokyoCount ||
         city.height > 100 || !city.fits) failures.push(`${pathname}?area=TOKYO: ${JSON.stringify(city)}`);
-    await evaluate("document.getElementById('venues-clear-city').click()");
+    await open(`${crumb}&subarea=shibuya`, 390, venueReady);
+    const subarea = await evaluate(venueState);
+    if (subarea.subarea !== 'shibuya' || subarea.label !== `SHIBUYA ${shibuyaCount}` ||
+        subarea.grid !== `${shibuyaCount - 1} / ${VENUES.length}`) failures.push(`${pathname}: SHIBUYA の直接表示 ${JSON.stringify(subarea)}`);
+    await evaluate(`document.querySelector('[aria-controls=venue-regions]').click(); document.querySelector('#venue-regions [data-value=ALL]').click()`);
     const cleared = await evaluate(venueState);
-    if (cleared.area || cleared.clearVisible || cleared.grid !== allGrid) failures.push(`${pathname}: 都市を解除した後 ${JSON.stringify(cleared)}`);
+    if (cleared.area || cleared.subarea || cleared.grid !== allGrid) failures.push(`${pathname}: 都市を解除した後 ${JSON.stringify(cleared)}`);
     await evaluate('history.back()');
-    if (!await waitFor(`(${venueState}).clear === ${JSON.stringify(`Tokyo ${tokyoCount} ×`)}`, 5000)) failures.push(`${pathname}: 戻るで都市の絞り込みに復帰しない`);
+    if (!await waitFor(`(${venueState}).subarea === "shibuya"`, 5000)) failures.push(`${pathname}: 戻るでエリアの絞り込みに復帰しない`);
+
+    for (const width of [1440, 1366, 901, 900, 390, 320]) {
+      for (const [hub, ready, query] of [['venues', venueReady, '?area=TOKYO&subarea=daikanyama-ebisu&type=livehouse'], ['festivals', festivalReady, '']]) {
+        await open(prefix + '/' + hub + '.html' + query, width, ready);
+        const layout = await evaluate(`document.fonts.ready.then(() => {
+          const triggers = [...document.querySelectorAll('.hub-trigger')];
+          const toolbar = triggers[0].closest('.hub-toolbar').getBoundingClientRect();
+          const total = document.querySelector('.hub-total');
+          const cardDate = document.querySelector('.phase3-card-date');
+          const cardStatus = document.querySelector('.phase3-card-status');
+          const first = triggers[0].getBoundingClientRect();
+          const second = triggers[1].getBoundingClientRect();
+          triggers[0].click();
+          triggers[1].click();
+          const exclusive = triggers[0].getAttribute('aria-expanded') === 'false' && triggers[1].getAttribute('aria-expanded') === 'true';
+          document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+          const escape = document.activeElement === triggers[1] && triggers[1].getAttribute('aria-expanded') === 'false';
+          triggers[0].click();
+          const panel = document.getElementById(triggers[0].getAttribute('aria-controls')).getBoundingClientRect();
+          document.querySelector('h1').click();
+          return {
+            layout: first.top === second.top && first.right <= second.left && second.right <= toolbar.right
+              && panel.left >= 0 && panel.right <= innerWidth && document.documentElement.scrollWidth === innerWidth,
+            total: total.offsetHeight > 0 && !!total.textContent,
+            labels: triggers.map(t => t.getAttribute('aria-label')),
+            exclusive, escape, outside: triggers[0].getAttribute('aria-expanded') === 'false',
+            date: !cardDate || (cardStatus.textContent === 'UPCOMING' &&
+              cardStatus.getBoundingClientRect().left >= cardDate.getBoundingClientRect().right &&
+              cardStatus.getBoundingClientRect().top < cardDate.getBoundingClientRect().bottom)
+          };
+        })`);
+        if (!layout.layout || layout.total !== (width >= 901) || !layout.exclusive || !layout.escape || !layout.outside ||
+            (hub === 'venues' && (!layout.labels[0].startsWith('DAIKANYAMA / EBISU ') || layout.labels[1] !== 'LIVEHOUSE')) ||
+            (hub === 'festivals' && width <= 900 && !layout.date)) {
+          failures.push(`${prefix}/${hub}.html ${width}px: ${JSON.stringify(layout)}`);
+        }
+      }
+    }
   }
   const articlePill = '.article-hero .article-chips .cat-pill';
   const pillColors = `(el) => {
@@ -685,17 +744,19 @@ try {
     await open(pathname, width, '!document.documentElement.classList.contains("tj-festivals-phase3-ready")');
     const noScript = await evaluate(`({
       region: [...document.querySelectorAll('a[href]')].some((a) => new URL(a.href, location.href).searchParams.has('region')),
-      height: document.getElementById('festival-phase3-tax').getBoundingClientRect().height
+      height: document.querySelector('.hub-toolbar').getBoundingClientRect().height,
+      links: !!document.querySelector('.ssr-link-list a[href*="/festivals/"]')
     })`);
-    if (noScript.region || noScript.height !== 0) failures.push(`${pathname}（JS なし）: 地域リンクまたは空の欄が残る ${JSON.stringify(noScript)}`);
+    if (noScript.region || noScript.height !== 0 || !noScript.links) failures.push(`${pathname}（JS なし）: 地域リンクまたは空の欄が残る ${JSON.stringify(noScript)}`);
   }
   await cdp('Emulation.setScriptExecutionDisabled', { value: false });
 
   if (failures.length) throw new Error(failures.join('\n'));
-  console.log(`  ✅ ニュースの種類・履歴・携帯タブ、フェスの時期（固定日 ${fixedDate}・空の日 ${emptyDate}）と横送り、会場の都市リンク・解除・履歴、旧URLの解除、JSなしのリンク`);
+  console.log(`  ✅ ニュースの種類・履歴・携帯タブ、フェスの時期（固定日 ${fixedDate}・空の日 ${emptyDate}）とメニュー内スクロール、会場の都市・エリア・解除・履歴、旧URLの解除、JSなしのリンク`);
 } finally {
   if (ws) ws.close();
   await stopProcess(browser);
   if (server.listening) await new Promise((resolve) => server.close(resolve));
-  if (profileDir) fs.rmSync(profileDir, { recursive: true, force: true });
+  // Chrome の子プロセスが終了直後まで一時ファイルを書き込む場合がある。
+  if (profileDir) fs.rmSync(profileDir, { recursive: true, force: true, maxRetries: 5 });
 }

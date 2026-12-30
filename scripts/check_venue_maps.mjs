@@ -16,6 +16,8 @@ if (!venuesMatch) throw new Error('data-hub.js の VENUES が読めません');
 const coordinateVenues = JSON.parse(venuesMatch[1]).filter((venue) => Number.isFinite(Number(venue.lat)) && Number.isFinite(Number(venue.lng)));
 const expectedPins = coordinateVenues.length;
 const expectedBarPins = coordinateVenues.filter((venue) => venue.type === 'bar').length;
+const expectedCityLabels = [...new Set(coordinateVenues.map(venue => venue.city).filter(Boolean))].map(city => city + ' ' + JSON.parse(venuesMatch[1]).filter(venue => venue.city === city).length).sort();
+const expectedShibuyaPins = coordinateVenues.filter((venue) => venue.city === 'TOKYO' && venue.area === 'SHIBUYA').length;
 const expectedTokyoPins = coordinateVenues.filter((venue) => venue.city === 'TOKYO').length;
 const PROBE_PATH = '/__venue-map-probe.html';
 const PROBE = `<script>
@@ -66,9 +68,22 @@ window.addEventListener('load', async () => {
         };
       }).filter((label) => label.inLowerHalf);
     }
-    const bar = document.querySelector('#venues-type-chips button[data-value="bar"]');
+    const bar = document.querySelector('#venue-types button[data-value="bar"]');
     if (!bar) throw new Error('会場の種類に Bar が無い');
-    bar.click();
+    const labels = [...map.querySelectorAll('.venue-city-button')];
+    out.cityLabels = labels.map(button => button.textContent.trim());
+    const tokyo = labels.find(button => button.textContent.startsWith('TOKYO '));
+    if (!tokyo) throw new Error('地図に TOKYO の札が無い');
+    tokyo.click();
+    out.cityPins = map.querySelectorAll('.club-pin, .bar-pin').length;
+    out.cityLabelsAfter = map.querySelectorAll('.venue-city-button').length;
+    document.querySelector('[aria-controls=venue-regions]').click();
+    document.querySelector('#venue-regions [data-value=shibuya]').click();
+    out.subareaPins = map.querySelectorAll('.club-pin, .bar-pin').length;
+    document.querySelector('[aria-controls=venue-regions]').click();
+    document.querySelector('#venue-regions [data-value=ALL]').click();
+    document.querySelector('[aria-controls=venue-types]').click();
+    document.querySelector('#venue-types [data-value=bar]').click();
     const filtered = await wait(() => map.querySelectorAll('.club-pin, .bar-pin').length, count => count === ${expectedBarPins});
     out.filteredPins = filtered;
   } catch (error) { out.errors.push(error.message); }
@@ -102,6 +117,7 @@ const match = dom.match(/<title>RES:([^<]*)<\/title>/);
 if (!match) { console.error('✗ 計測できませんでした'); process.exit(1); }
 const result = JSON.parse(match[1].replace(/&quot;/g, '"'));
 const failures = [];
+if (result && (JSON.stringify(result.cityLabels?.sort()) !== JSON.stringify(expectedCityLabels) || result.cityPins !== expectedTokyoPins || result.subareaPins !== expectedShibuyaPins || result.cityLabelsAfter !== 0)) failures.push(`都市の札・選択後のピン数: ${JSON.stringify([result.cityLabels, result.cityPins, result.subareaPins, result.cityLabelsAfter])}`);
 if (result.errors.length) failures.push(result.errors.join(' / '));
 if (!result.ready || result.status !== 'ready') failures.push(`Leaflet map status=${result.status}`);
 if (result.pins !== expectedPins) failures.push(`座標ピン ${result.pins}件（期待 ${expectedPins}件）`);
@@ -196,9 +212,11 @@ if (typeof WebSocket === 'undefined') {
     const filters = document.querySelector('.venues-filters').getBoundingClientRect();
     const readPins = () => map.querySelectorAll('.club-pin, .bar-pin').length;
     const tokyoPins = await wait(readPins, count => count === ${expectedTokyoPins});
-    document.getElementById('venues-clear-city').click();
+    const mobileCityLabels = map.querySelectorAll('.venue-city-button').length;
+    document.querySelector('[aria-controls=venue-regions]').click();
+    document.querySelector('#venue-regions [data-value=ALL]').click();
     const restoredPins = await wait(readPins, count => count === ${expectedPins});
-    return { map: { top: rect.top, bottom: rect.bottom, width: rect.width, height: rect.height }, filters: { bottom: filters.bottom }, alignSelf: getComputedStyle(map).alignSelf, expanded, tokyoPins, restoredPins };
+    return { map: { top: rect.top, bottom: rect.bottom, width: rect.width, height: rect.height }, filters: { bottom: filters.bottom }, alignSelf: getComputedStyle(map).alignSelf, expanded, tokyoPins, restoredPins, mobileCityLabels };
   })()` });
   if (clickAndMeasure.exceptionDetails) throw new Error(`モバイル計測で例外: ${clickAndMeasure.exceptionDetails.exception?.description || clickAndMeasure.exceptionDetails.text}`);
   const mobileResult = clickAndMeasure.result?.value;
@@ -209,6 +227,7 @@ if (typeof WebSocket === 'undefined') {
     if (Math.abs(mobileResult.map.height - expectedHeight) > 2) mobileFailures.push(`モバイル地図 height=${mobileResult.map.height}px（期待 ${expectedHeight}px ±2）`);
     if (mobileResult.alignSelf !== 'start') mobileFailures.push(`モバイル地図 align-self=${mobileResult.alignSelf}（期待 start）`);
     if (mobileResult.map.top + 1 < mobileResult.filters.bottom) mobileFailures.push(`モバイル地図 top=${mobileResult.map.top}px < filter bottom=${mobileResult.filters.bottom}px`);
+    if (mobileResult.mobileCityLabels) mobileFailures.push('スマホの地図に都市の札がある');
     if (mobileResult.expanded !== 'true') mobileFailures.push(`MAP aria-expanded=${mobileResult.expanded}`);
     if (mobileResult.tokyoPins !== expectedTokyoPins || mobileResult.restoredPins !== expectedPins) mobileFailures.push(`都市指定と解除後のピン数: ${mobileResult.tokyoPins} → ${mobileResult.restoredPins}（期待 ${expectedTokyoPins} → ${expectedPins}）`);
   }

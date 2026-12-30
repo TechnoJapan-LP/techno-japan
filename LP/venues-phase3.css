@@ -4,11 +4,9 @@ html.tj-venues-hydrating .ssr-link-list { display: none; }
 /* フィルタと注目カードの実描画後の高さを、データ到着前から予約する。
    2026-10-27 の低速回線・CPU 4倍の実測で確認した配置を使い、描画後は
    tj-venues-rendered で解除する。スマホでは地図を先に表示しない。 */
-html.tj-venues-hydrating:not(.tj-venues-rendered) .venues-meta {
-  min-height: 52px;
-}
 html.tj-venues-hydrating:not(.tj-venues-rendered) .venues-grid-section {
   min-height: 100vh;
+  visibility: hidden;
 }
 
 #venues-list-view { padding-top: 40px; padding-bottom: 96px; }
@@ -16,22 +14,10 @@ html.tj-venues-hydrating:not(.tj-venues-rendered) .venues-grid-section {
 #venues-list-view .venues-filters,
 #venues-list-view .venues-featured-section,
 #venues-list-view .venues-grid-section { width: 100%; }
-.venues-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
 .venues-head .pagehead { font-size: 168px; }
-.venues-meta > span:empty { min-height: 1lh; }
-.venues-meta { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; padding-bottom: 12px; }
-.venues-filters { position: sticky; top: var(--tj-nav-height, 64px); z-index: 20; display: flex; justify-content: flex-start; align-items: center; gap: 16px; flex-wrap: wrap; padding-top: 18px; background: transparent; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); transition: transform .22s ease, background-color .2s ease; }
-html:not(.tj-venues-hydrating) .venues-filters:not(:has(button:not([hidden]))) { display: none; }
-html.tj-venues-hydrating .venues-filters { min-height: 56px; }
-.venues-clear-city[hidden] { display: none; }
-.venues-clear-city { min-height: 36px; letter-spacing: .04em; text-transform: none; }
 /* 止まった帯の地は .95。下を黒い地図や写真が通っても札の字の比 4.5 以上（.85 では赤い札 4.32。2026-12 検収2回目） */
 .venues-filters.is-stuck { background: var(--bg-a95); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
 .venues-filters.is-hidden { transform: translateY(-100%); }
-.venues-chip-group { display: flex; gap: 8px; flex-wrap: wrap; }
-.venues-chip-group .chip { min-height: 36px; }
-.venues-chip-group .chip.on { border-color: var(--accent); color: var(--accent-ink); }
-.venues-chip-group .chip[aria-pressed="true"] { border-color: var(--accent); color: var(--accent-ink); }
 .venues-map-toggle { display: inline-flex; align-items: center; gap: 5px; min-height: 36px; padding: 0 10px; border: 1px solid var(--text-a18); background: transparent; color: var(--meta); font: 12px var(--font-mono); letter-spacing: .1em; cursor: pointer; }
 .venues-map-toggle[hidden] { display: none; }
 .venues-map-toggle[aria-expanded="true"] { border-color: var(--accent); color: var(--accent-ink); }
@@ -90,11 +76,6 @@ html.tj-venues-hydrating .venues-filters { min-height: 56px; }
 .leaflet-control-attribution a { color: var(--text) !important; }
 
 @media (max-width: 900px) {
-  html.tj-venues-hydrating:not(.tj-venues-rendered) .venues-meta { min-height: 40px; }
-  html.tj-venues-hydrating:not(.tj-venues-rendered) .venues-map-toggle[hidden] {
-    display: inline-flex;
-    visibility: hidden;
-  }
   html.tj-venues-hydrating:not(.tj-venues-rendered) #venue-map {
     display: none;
   }
@@ -103,11 +84,6 @@ html.tj-venues-hydrating .venues-filters { min-height: 56px; }
   }
   #venues-list-view { padding-top: 24px; padding-bottom: 80px; }
   .venues-head .pagehead { font-size: 88px; }
-  .venues-meta { align-items: flex-start; padding-bottom: 0; }
-  .venues-filters { padding-top: 9px; padding-bottom: 9px; gap: 8px; }
-  .venues-chip-group { gap: 4px; min-width: 0; }
-  .venues-chip-group .chip, .venues-clear-city { box-sizing: border-box; padding: 0 8px; white-space: nowrap; }
-  .venues-map-toggle:not([hidden]) { flex: 0 0 auto; }
   .venues-featured { grid-template-columns: 1fr; gap: 28px; }
   .venue-map {
     aspect-ratio: 4 / 3;
@@ -119,6 +95,129 @@ html.tj-venues-hydrating .venues-filters { min-height: 56px; }
   .venues-grid { grid-template-columns: 1fr; gap: 32px; }
   .venue-grid-title { font-size: 32px; }
   .venues-grid-section { padding-top: 48px; }
+}
+
+/* The heading scrolls away while the single filter row remains under the nav. */
+.venues-head { position: relative; }
+.hub-total { position: absolute; right: 40px; bottom: 74px; }
+.hub-toolbar {
+  position: sticky;
+  top: var(--tj-nav-height, 64px);
+  z-index: 32;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 20px;
+  margin-top: -64px;
+  padding-bottom: 12px;
+  background: transparent;
+}
+/* Reserve the same row before the data script reveals its controls. */
+html.tj-venues-hydrating .hub-toolbar[hidden] {
+  display: flex;
+  visibility: hidden;
+}
+.hub-toolbar[hidden], .hub-panel[hidden] { display: none; }
+.hub-toolbar::after {
+  content: '';
+  position: absolute;
+  inset: auto 40px 0;
+  border-top: 1px solid var(--line);
+  pointer-events: none;
+}
+.hub-menu { position: relative; min-width: 0; }
+.hub-menu:nth-child(2) { flex: none; }
+.hub-trigger {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  height: 56px;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid var(--text-a18);
+  background: transparent;
+  color: var(--text);
+  font: 44px/1 var(--font-display);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.is-stuck .hub-trigger { font-size: 28px; }
+.hub-trigger.is-active, .hub-option[aria-pressed="true"] { color: var(--accent-ink); }
+.hub-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.hub-count { color: var(--meta); font: 12px var(--font-mono); }
+.hub-count:empty { display: none; }
+.hub-chevron { width: 6px; height: 6px; border: solid currentColor; border-width: 0 1px 1px 0; transform: rotate(45deg); flex: none; }
+.hub-panel {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  width: max(100%, 220px);
+  max-height: var(--panel-height, 50vh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--text-a18);
+  background: #101010;
+}
+.hub-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  width: 100%;
+  height: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-bottom: 1px solid var(--text-a10);
+  color: var(--text);
+  background: transparent;
+  font: 12px/1.2 var(--font-mono);
+  text-align: left;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.hub-option-count { color: var(--meta); }
+.hub-option:hover, .hub-option:focus-visible { background: var(--text-a10); }
+.hub-option:focus-visible { outline-offset: -2px; }
+@media (min-width: 901px) and (max-width: 1100px) {
+  .venues-head .pagehead { font-size: 124px; }
+}
+@media (max-width: 900px) {
+  .hub-total { display: none; }
+  .hub-toolbar { margin-top: 0; padding-bottom: 8px; gap: 14px; justify-content: flex-start; }
+  .hub-menu { position: static; }
+  .hub-trigger { height: 44px; font-size: 28px; gap: 6px; }
+  .is-stuck .hub-trigger { font-size: 24px; }
+  .hub-panel { top: 46px; left: 40px; right: 40px; width: auto; }
+}
+
+.venues-filters { transition: transform .22s ease, background-color .2s ease; }
+#venue-regions:has(.hub-areas) {
+  display: grid;
+  grid-template-columns: minmax(0, 46fr) minmax(0, 54fr);
+  width: 520px;
+}
+@media (min-width: 901px) {
+  .hub-menu:has(#venue-regions .hub-areas) { position: static; }
+  #venue-regions:has(.hub-areas) { top: 60px; right: 40px; }
+}
+#venue-regions[hidden] { display: none; }
+.hub-areas { border-left: 1px solid var(--text-a18); }
+.venue-city-marker { white-space: nowrap; }
+.venue-city-button {
+  padding: 4px 6px;
+  border: 1px solid var(--text-a18);
+  background: var(--bg);
+  color: var(--text);
+  font: 12px var(--font-mono);
+  cursor: pointer;
+}
+.venue-city-button span { color: var(--accent-ink); }
+@media (max-width: 900px) {
+  .hub-toolbar::after, .hub-panel { left: 16px; right: 16px; }
+  #venue-regions:has(.hub-areas) { width: auto; }
+  .hub-option { padding-inline: 8px; }
+  .venues-map-toggle { height: 44px; margin-left: auto; flex: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .venues-filters { transition: none; }
