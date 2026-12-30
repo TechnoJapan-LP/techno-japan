@@ -466,6 +466,18 @@ try {
     if (cleared.area || cleared.subarea || cleared.grid !== allGrid) failures.push(`${pathname}: 都市を解除した後 ${JSON.stringify(cleared)}`);
     await evaluate('history.back()');
     if (!await waitFor(`(${venueState}).subarea === "shibuya"`, 5000)) failures.push(`${pathname}: 戻るでエリアの絞り込みに復帰しない`);
+    for (const [area, groups] of [['AICHI', ['nagoya', 'toyohashi']], ['HOKKAIDO', ['sapporo', 'niseko']]]) {
+      const total = VENUES.filter((v) => v.city === area).length;
+      for (const slug of groups) {
+        await open(`${pathname}?area=${area}&subarea=${slug}`, 390, venueReady);
+        const state = await evaluate(venueState);
+        const n = new Map(state.areas).get(slug);
+        // 未登録の街は OTHER AREAS に落ちる。会場を足した時に気付けるよう、ここでは許さない。
+        if (state.subarea !== slug || !n || state.label !== `${slug.toUpperCase()} ${n}` || !state.fits ||
+            state.areas.slice(1).map(([k]) => k).sort().join() !== [...groups].sort().join() ||
+            state.areas.slice(1).reduce((sum, [, count]) => sum + count, 0) !== total) failures.push(`${pathname}?area=${area}&subarea=${slug}: ${JSON.stringify(state)}`);
+      }
+    }
 
     for (const width of [1440, 1366, 1101, 901, 900, 390, 360, 320]) {
       for (const [hub, ready, query] of [['venues', venueReady, '?area=TOKYO&subarea=daikanyama-ebisu&type=livehouse'], ['festivals', festivalReady, '']]) {

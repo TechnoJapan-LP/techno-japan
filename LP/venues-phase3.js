@@ -160,25 +160,36 @@
   var cities = Array.from(new Set(venues.map(function (venue) { return venue.city; }).filter(Boolean)));
   cities = cityOrder.filter(function (city) { return cities.includes(city); })
     .concat(cities.filter(function (city) { return !cityOrder.includes(city); }));
-  var tokyoAreas = {
-    'SHIBUYA': ['SHIBUYA'],
-    'DAIKANYAMA / EBISU': ['DAIKANYAMA', 'EBISU', 'NAKAMEGURO'],
-    'SHIMOKITAZAWA': ['SHIMOKITAZAWA'],
-    'AOYAMA / HARAJUKU': ['AOYAMA', 'OMOTESANDO', 'JINGUMAE', 'HARAJUKU'],
-    'SHINJUKU': ['SHINJUKU', 'KABUKICHO', 'HATAGAYA'],
-    'ROPPONGI': ['ROPPONGI', 'NISHI-AZABU', 'NISHIAZABU', 'AZABU', 'AKASAKA']
+  var areaGroups = {
+    TOKYO: {
+      'SHIBUYA': ['SHIBUYA'],
+      'DAIKANYAMA / EBISU': ['DAIKANYAMA', 'EBISU', 'NAKAMEGURO'],
+      'SHIMOKITAZAWA': ['SHIMOKITAZAWA'],
+      'AOYAMA / HARAJUKU': ['AOYAMA', 'OMOTESANDO', 'JINGUMAE', 'HARAJUKU'],
+      'SHINJUKU': ['SHINJUKU', 'KABUKICHO', 'HATAGAYA'],
+      'ROPPONGI': ['ROPPONGI', 'NISHI-AZABU', 'NISHIAZABU', 'AZABU', 'AKASAKA']
+    },
+    AICHI: {
+      'NAGOYA': ['NAGOYA', 'SAKAE', 'SHINSAKAE', 'IMAIKE', 'FUSHIMI', 'OSU', 'MEIEKI', 'KANAYAMA', 'CHIKUSA'],
+      'TOYOHASHI': ['TOYOHASHI']
+    },
+    HOKKAIDO: {
+      'SAPPORO': ['SAPPORO', 'SUSUKINO', 'ODORI'],
+      'NISEKO': ['NISEKO', 'NISEKO-HIRAFU', 'HIRAFU', 'KUTCHAN']
+    }
   };
 
   function areaLabel(venue) {
     var area = String(venue.area || '').trim().toUpperCase();
-    if (venue.city !== 'TOKYO') return area || 'OTHER AREAS';
-    return Object.keys(tokyoAreas).find(function (label) { return tokyoAreas[label].includes(area); }) || 'OTHER AREAS';
+    var groups = areaGroups[venue.city];
+    if (!groups) return area || 'OTHER AREAS';
+    return Object.keys(groups).find(function (label) { return groups[label].includes(area); }) || 'OTHER AREAS';
   }
   function areaSlug(label) {
     return label.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   }
   function hasAreas(city) {
-    return city === 'TOKYO' || city === 'OSAKA';
+    return city === 'OSAKA' || !!areaGroups[city];
   }
   function readUrl() {
     var url = new URL(location.href);
@@ -321,8 +332,8 @@
         + Array.from(counts.keys()).sort(function (a, b) {
           if (a === 'OTHER AREAS') return 1;
           if (b === 'OTHER AREAS') return -1;
-          return counts.get(b) - counts.get(a) || (state.city === 'TOKYO'
-            ? Object.keys(tokyoAreas).indexOf(a) - Object.keys(tokyoAreas).indexOf(b) : a.localeCompare(b));
+          return counts.get(b) - counts.get(a) || (areaGroups[state.city]
+            ? Object.keys(areaGroups[state.city]).indexOf(a) - Object.keys(areaGroups[state.city]).indexOf(b) : a.localeCompare(b));
         }).map(function (label) {
           var slug = areaSlug(label);
           if (slug === state.subarea) regionLabel = label;
