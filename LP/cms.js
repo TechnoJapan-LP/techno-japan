@@ -3460,11 +3460,32 @@ async function eventFestPickerSelect(id){
       field('start').value = event.date.start || '';
       field('month').value = event.date.tba || '';
       field('end').value = event.date.end !== event.date.start ? event.date.end || '' : '';
-      field('place').value = event.place;
+      if (!field('place').value.trim()) {
+        const edition = api.selectEventEdition(date, data.editions);
+        const country = String(edition?.country || '').trim().toUpperCase();
+        let place = event.place.trim();
+        if (!place && edition && country !== 'JP') {
+          const countryName = /^[A-Z]{2}$/.test(country)
+            ? new Intl.DisplayNames(['en'], {type:'region', fallback:'none'}).of(country)
+            : '';
+          const venue = lang === 'ja' ? edition.locationJa || edition.location : edition.location || edition.locationJa;
+          const parts = [venue, edition.city || row?.city, countryName]
+            .map(value => String(value || '').replace(/[|\s]+/g, ' ').trim()).filter(Boolean);
+          const seen = new Set();
+          place = parts.filter(part => {
+            const key = part.toLowerCase();
+            if (seen.has(key)) return false;
+            seen.add(key);
+            return true;
+          }).join(', ');
+        }
+        field('place').value = place.replace(/\|/g, ' ');
+      }
       field('url').value = event.url;
     } else if (data && !field('url').value) {
       field('url').value = api.safeUrl(data.url);
     }
+    dialog.dispatchEvent(new Event('input', {bubbles:true}));
     field('festivalId').value = id;
     const selected = field('festival-selected');
     selected.innerHTML = '◆ ' + esc(name) + ' <span class="fp-id">' + esc(id) + '</span>'
@@ -4095,11 +4116,11 @@ function openArticleEventForm(){
           <div class="fest-picker-selected" id="ar-event-festival-selected" hidden></div>
           <div class="fest-picker-list" id="ar-event-festival-list" hidden></div>
         </div></div>
-      <div class="form-group" style="grid-column:1 / -1"><label>名前 *</label><input id="ar-event-name" type="text" placeholder="Epizode"></div>
-      <div class="form-group"><label>開始日</label><input id="ar-event-start" type="date"></div>
+      <div class="form-group" style="grid-column:1 / -1"><label for="ar-event-name">名前 *</label><input id="ar-event-name" type="text" placeholder="Epizode"></div>
+      <div class="form-group"><label for="ar-event-start">開始日</label><input id="ar-event-start" type="date"></div>
       <div class="form-group"><label>終了日（任意）</label><input id="ar-event-end" type="date"></div>
-      <div class="form-group"><label>開催月（日程未定の場合）</label><input id="ar-event-month" type="month"></div>
-      <div class="form-group" style="grid-column:1 / -1"><label>場所 *</label><input id="ar-event-place" type="text" placeholder="Phu Quoc, Vietnam"></div>
+      <div class="form-group"><label for="ar-event-month">開催月（日程未定の場合）</label><input id="ar-event-month" type="month"></div>
+      <div class="form-group" style="grid-column:1 / -1"><label for="ar-event-place">場所 *</label><input id="ar-event-place" type="text" placeholder="Phu Quoc, Vietnam"></div>
       <div class="form-group" style="grid-column:1 / -1"><label>公式URL（任意）</label><input id="ar-event-url" type="url" placeholder="https://example.com"></div>
       <div class="form-group" style="grid-column:1 / -1"><label>出演者（任意 / ; 区切り）<span class="label-hint">空ならフェスのLINEUPを自動表示</span></label><input id="ar-event-artists" type="text" placeholder="DJ NOBU;WATA IGARASHI;KEN ISHII"></div>
       <div class="form-group" style="grid-column:1 / -1"><label>補足（任意 / ; 区切り）</label><input id="ar-event-note" type="text" placeholder="Techno;House;11日間"></div>
@@ -4117,6 +4138,24 @@ function openArticleEventForm(){
     const button = event.target.closest('button[data-id]');
     if (button) eventFestPickerSelect(button.dataset.id);
   });
+  const field = key => overlay.querySelector('#ar-event-' + key);
+  let invalidField;
+  const requiredNotice = document.createElement('div');
+  requiredNotice.id = 'ar-event-required-error';
+  requiredNotice.className = 'label-hint';
+  requiredNotice.setAttribute('role', 'alert');
+  function clearRequiredNotice(){
+    if (!invalidField) return;
+    invalidField.removeAttribute('aria-invalid');
+    invalidField.removeAttribute('aria-describedby');
+    requiredNotice.remove();
+    invalidField = null;
+  }
+  overlay.addEventListener('input', () => {
+    if (invalidField && (invalidField.value.trim() || (invalidField === field('start') && field('month').value))) {
+      clearRequiredNotice();
+    }
+  });
   const close = () => overlay.remove();
   overlay.querySelector('#ar-event-cancel').addEventListener('click', close);
   overlay.addEventListener('click', (event) => { if (event.target === overlay) close(); });
@@ -4125,10 +4164,20 @@ function openArticleEventForm(){
       out[key] = overlay.querySelector('#ar-event-' + key).value.trim(); return out;
     }, {});
     fields.festivalId = overlay.querySelector('#ar-event-festivalId').value.trim();
-    if (fields.start && fields.month || fields.end && !fields.start) return toast('開始日と終了日、または開催月を入力してください', 'error');
     const required = [['name', '名前'], ['place', '場所']].filter(([key]) => !fields[key]);
     if (!fields.start && !fields.month) required.push(['start', '開始日または開催月']);
-    if (required.length) return toast(required.map(([, label]) => label).join(' / ') + 'を入力してください', 'error');
+    clearRequiredNotice();
+    if (required.length) {
+      const [key, label] = required[0];
+      invalidField = field(key);
+      invalidField.after(requiredNotice);
+      requiredNotice.textContent = label + 'を入力してください';
+      invalidField.setAttribute('aria-invalid', 'true');
+      invalidField.setAttribute('aria-describedby', requiredNotice.id);
+      invalidField.focus();
+      return;
+    }
+    if (fields.start && fields.month || fields.end && !fields.start) return toast('開始日と終了日、または開催月を入力してください', 'error');
     if (fields.name.includes('|') || fields.place.includes('|') || fields.artists.includes('|') || fields.note.includes('|')) return toast('| は入力できません', 'error');
     if (fields.end && fields.end < fields.start) return toast('終了日は開始日以降にしてください', 'error');
     if (fields.url && !/^https?:\/\//i.test(fields.url)) return toast('公式URLはhttps://から入力してください', 'error');

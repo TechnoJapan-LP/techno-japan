@@ -360,6 +360,7 @@ function publicEventFestival(row) {
       end: ed.date_end,
       location: ed.location,
       locationJa: ed.location_ja,
+      city: ed.city || row.city,
       country: ed.country || row.country,
       status: ed.event_status,
       pref: ed.pref,
@@ -786,6 +787,6 @@ function renderArticleShortcodes(source, { lang = 'en', festivalIds, festivalDat
   return { html, events, calendars: calendarMatches.length, artistCards, pullquotes: pullquotes.length, details, ...blockCounts };
 }
 
-const API = { parseEventFields, parseEvents, siteEventFestival, publicEventFestival, resolveEvent, editionDate, withArticleFestivalIds, parseTimelineFields, parseProfileFields, parseEmbedUrl, replaceEmbedBlocks, renderEvent, renderArtistCard, renderPullquote, renderEmbed, renderQuote, renderQuestion, renderSubhead, renderTimeline, renderProfile, renderDetails, renderCalendar, renderArticleShortcodes, autolinkArtists, safeUrl };
+const API = { parseEventFields, parseEvents, siteEventFestival, publicEventFestival, selectEventEdition, resolveEvent, editionDate, withArticleFestivalIds, parseTimelineFields, parseProfileFields, parseEmbedUrl, replaceEmbedBlocks, renderEvent, renderArtistCard, renderPullquote, renderEmbed, renderQuote, renderQuestion, renderSubhead, renderTimeline, renderProfile, renderDetails, renderCalendar, renderArticleShortcodes, autolinkArtists, safeUrl };
 globalThis.TJArticleShortcodes = API;
-export { parseEventFields, parseEvents, siteEventFestival, publicEventFestival, resolveEvent, editionDate, withArticleFestivalIds, parseMonthFilter, parseTimelineFields, parseProfileFields, parseEmbedUrl, renderEvent, renderArtistCard, renderPullquote, renderEmbed, renderQuote, renderQuestion, renderSubhead, renderTimeline, renderProfile, renderDetails, renderCalendar, renderArticleShortcodes, autolinkArtists, safeUrl };
+export { parseEventFields, parseEvents, siteEventFestival, publicEventFestival, selectEventEdition, resolveEvent, editionDate, withArticleFestivalIds, parseMonthFilter, parseTimelineFields, parseProfileFields, parseEmbedUrl, renderEvent, renderArtistCard, renderPullquote, renderEmbed, renderQuote, renderQuestion, renderSubhead, renderTimeline, renderProfile, renderDetails, renderCalendar, renderArticleShortcodes, autolinkArtists, safeUrl };
