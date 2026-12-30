@@ -102,6 +102,38 @@ try {
     return Math.round(point.bottom);
   }
 
+  async function checkLinkStyles(width) {
+    const links = await evaluate(() => {
+      function luminance(color) {
+        const [red, green, blue] = color.match(/^rgb\((\d+), (\d+), (\d+)\)$/).slice(1).map(value => {
+          const channel = Number(value) / 255;
+          return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
+        });
+        return 0.2126 * red + 0.7152 * green + 0.0722 * blue;
+      }
+      return [...document.querySelectorAll('#world-record a')].map(link => {
+        const {color, textDecorationLine} = getComputedStyle(link);
+        let background;
+        for (let element = link; element; element = element.parentElement) {
+          background = getComputedStyle(element).backgroundColor;
+          if (background !== 'rgba(0, 0, 0, 0)') break;
+        }
+        const foregroundLight = luminance(color);
+        const backgroundLight = luminance(background);
+        const contrast = (Math.max(foregroundLight, backgroundLight) + 0.05) /
+          (Math.min(foregroundLight, backgroundLight) + 0.05);
+        return {url:link.href, color, background, textDecorationLine, contrast};
+      });
+    });
+    for (const link of links) {
+      const context = `${width}px ${link.url}`;
+      assert.ok(!['rgb(0, 0, 238)', 'rgb(85, 26, 139)'].includes(link.color), `${context}: ${link.color}`);
+      assert.ok(link.textDecorationLine.split(' ').includes('underline'), `${context}: 下線がありません`);
+      assert.ok(link.contrast >= 4.5, `${context}: ${link.color} / ${link.background} = ${link.contrast}`);
+    }
+    return links;
+  }
+
   await page('Network.enable');
   await page('Page.enable');
   await page('Network.setBlockedURLs', {urls:['https://*']});
@@ -144,7 +176,8 @@ try {
         return Response.json({
           festival:{...row, owner:row.coverage_tier === 'skip' ? 'airtable' : 'lp',
             skip_reason:'synthetic reason', official_url:'http://example.test/festival',
-            last_source_url:'https://example.test/check', instagram:'@synthetic',
+            last_source_url:'https://example.test/check',
+            instagram:row.festival_id === 'sample-0' ? '@synthetic' : 'https://www.instagram.com/synthetic/',
             notes:JSON.stringify({features:'<img src=x onerror=alert(1)>', tags:['outdoor'], info:{stages:2}})},
           editions:[
             {edition_id:'new',date_start:'2030-01-01', ticket_url:'https://example.test/tickets',
@@ -235,6 +268,7 @@ try {
     });
     const links = ['http://example.test/festival', 'https://example.test/check', 'https://example.test/tickets'];
     assert.deepEqual(detailFields.links, links.map(url => [url, url, '_blank', 'noopener noreferrer']));
+    const linkStyles = await checkLinkStyles(width);
     assert.deepEqual(detailFields.plain, ['@synthetic', 'javascript:alert(1)']);
     assert.deepEqual(detailFields.notes, [
       'features: <img src=x onerror=alert(1)>\ntags: ["outdoor"]\ninfo: {"stages":2}', 'Plain text',
@@ -252,8 +286,11 @@ try {
     });
     await click('#world-rows li:nth-child(2) button', true);
     await until(() => document.querySelector('#world-record').textContent.includes('フェス欄で編集'));
+    const lpLinkStyles = await checkLinkStyles(width);
+    assert.ok(lpLinkStyles.some(link => link.url === 'https://www.instagram.com/synthetic/'));
     assert.ok(await evaluate(() => document.documentElement.scrollWidth <= innerWidth));
-    console.log(`✅ ${url} ${width}×900: 950件・検索と絞り込み・詳細と開催回・LP案内・期限切れから復帰・次回未定・日本時間・リンク・メモ・余白（検索 ${responseTime.toFixed(1)} ms）`);
+    const minContrast = Math.min(...[...linkStyles, ...lpLinkStyles].map(link => link.contrast));
+    console.log(`✅ ${url} ${width}×900: 950件・検索と絞り込み・詳細と開催回・LP案内・期限切れから復帰・次回未定・日本時間・リンクの下線と色（最小 ${minContrast.toFixed(2)}:1）・メモ・余白（検索 ${responseTime.toFixed(1)} ms）`);
   }
 } finally {
   if (browser && browser.exitCode === null && browser.signalCode === null) {
