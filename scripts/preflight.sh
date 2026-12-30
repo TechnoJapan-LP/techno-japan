@@ -220,6 +220,7 @@ else
   run "CMS 集中モード"                  node scripts/check_cms_focus_mode.mjs
   run "CMS 記事画像レイアウト"           node scripts/check_cms_image_layouts.mjs
   run "CMS本文画像の設定パネル（簡潔表示）" node scripts/check_cms_image_tools_compact.mjs
+  run "CMS記事イベントカードの高さ"      node scripts/check_cms_article_event_dialog.mjs
   run "CMS動画・音源の埋め込み"  node scripts/check_cms_embed_real.mjs
   run "VENUES 種別フィルタ"              node scripts/check_venue_type_filters.mjs
 run "VENUES 詳細ページ"                 node scripts/check_venue_details.mjs
