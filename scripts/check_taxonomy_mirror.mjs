@@ -99,7 +99,7 @@ for (const [page, blocks] of Object.entries(NOSCRIPT_FILTERS)) {
 
 for (const rel of ['festivals.html', 'en/festivals.html']) {
   const html = fs.readFileSync(path.join(LP, rel), 'utf8');
-  assert.match(html, /<div[^>]*id="festival-phase3-tax"[^>]*><\/div>/, `${rel}: 時期の欄に静的な内容が残っている`);
+  assert.match(html, /<div[^>]*id="festival-seasons"[^>]*><\/div>/, `${rel}: 時期の欄に静的な内容が残っている`);
   assert.doesNotMatch(html, /href="[^"]*[?&](?:amp;)?region=/, `${rel}: 地域リンクが残っている`);
 }
 

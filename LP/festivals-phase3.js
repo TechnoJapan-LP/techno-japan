@@ -13,7 +13,6 @@
   var today = tjMagToday();
   var extra = {};
   var params = new URLSearchParams(location.search);
-  var seasonParam = params.get('season');
   var mainFilters = root.querySelector('.phase3-main-filters');
   var filtersScrollFrame = 0;
 
@@ -52,11 +51,9 @@
   }
   var state = stateFromParams(params);
   var todayJst = typeof window.tjMagTodayJst === 'function' ? window.tjMagTodayJst() : today;
-  var taxLabel = window.tjTaxLabel || function (item) { return esc(item.en); };
   var LABELS = {
-    upcoming: 'Upcoming', archive: 'Archive', all: 'All',
-    grid: 'Grid', list: 'List',
-    'type-all': 'All types', festival: 'Festival', rave: 'Rave'
+    upcoming: 'UPCOMING', archive: 'ARCHIVE', all: 'ALL DATES',
+    festival: 'FESTIVAL', rave: 'RAVE'
   };
   var festivals = (typeof FESTIVALS !== 'undefined' ? FESTIVALS : [])
     .map(function (festival) {
@@ -126,6 +123,7 @@
 
   function card(festival) {
     var upcoming = isUpcoming(festival);
+    var cardPlace = [festival.city, loc('', festival.location_ja, festival.location)].filter(Boolean).join(' · ');
     var genreLine = (Array.isArray(festival.genre) ? festival.genre : []).map(function (genre) { return String(genre).trim(); }).filter(Boolean).join(' / ');
     return '<a class="phase3-card" href="' + (isEn ? '/en' : '') + '/festivals/' + encodeURIComponent(festival.id)
       + '.html" data-festival-detail-link><div class="phase3-card-image">' + image(festival, false) + heart(festival)
@@ -133,9 +131,9 @@
       + '</span><span class="phase3-card-status ' + (upcoming ? '' : 'is-archive') + '">'
       + (upcoming ? 'UPCOMING' : 'ARCHIVE') + '</span></div><h3 class="disp phase3-card-name">'
       + esc(loc(festival.name, '', festival.name_en)) + '</h3><span class="mono phase3-card-meta">'
-      + esc(place(festival)) + '</span><span class="mono phase3-card-meta">'
-      + esc([String(festival.type || 'festival').toUpperCase(), genreLine].filter(Boolean).join(' · '))
-      + '</span></a>';
+      + esc(cardPlace) + '</span><span class="mono phase3-card-meta">'
+      + '<span class="phase3-card-kind">' + esc(String(festival.type || 'festival').toUpperCase())
+      + (genreLine ? ' · ' : '') + '</span>' + esc(genreLine) + '</span></a>';
   }
 
   function row(festival) {
@@ -171,36 +169,110 @@
     var url = queryFor(Object.assign({}, state, changes));
     return url.pathname + url.search;
   }
-  /* 件数が0の時は数字を出さない（選んだ札に「0」と出さない。2026-12 読みやすさ改修 ユニットF）。 */
-  function chipLink(attr, value, label, count, active, href) {
-    return '<a class="chip tax-chip' + (active ? ' is-active' : '') + '" href="' + esc(href) + '" ' + attr + '="' + esc(value) + '"'
-      + (active ? ' aria-current="true"' : '') + '>' + label + (!count ? '' : ' <span class="tax-count">' + count + '</span>') + '</a>';
+  var filterBar = root.querySelector('.hub-toolbar');
+  var openTrigger = null;
+
+  function closeMenu(restoreFocus) {
+    if (!openTrigger) return;
+    var trigger = openTrigger;
+    openTrigger = null;
+    trigger.setAttribute('aria-expanded', 'false');
+    document.getElementById(trigger.getAttribute('aria-controls')).hidden = true;
+    if (restoreFocus) trigger.focus({ preventScroll: true });
   }
+
+  filterBar.addEventListener('click', function (event) {
+    var trigger = event.target.closest('.hub-trigger');
+    if (!trigger) return;
+    var wasOpen = trigger === openTrigger;
+    closeMenu(false);
+    if (wasOpen) return;
+    openTrigger = trigger;
+    trigger.setAttribute('aria-expanded', 'true');
+    var panel = document.getElementById(trigger.getAttribute('aria-controls'));
+    panel.hidden = false;
+    panel.style.setProperty('--panel-height', Math.max(44, innerHeight - panel.getBoundingClientRect().top - 12) + 'px');
+  });
+  document.addEventListener('click', function (event) {
+    if (!event.composedPath().some(function (node) { return node.classList?.contains('hub-menu'); })) closeMenu(false);
+  });
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape' && openTrigger) {
+      event.preventDefault();
+      closeMenu(true);
+    }
+  });
+
+  function setFilter(id, label, count, active, options) {
+    var panel = document.getElementById(id);
+    panel.innerHTML = options;
+    var trigger = panel.previousElementSibling;
+    trigger.classList.toggle('is-active', active);
+    trigger.setAttribute('aria-label', count == null ? label : label + ' ' + count);
+    trigger.querySelector('.hub-label').textContent = label;
+    trigger.querySelector('.hub-count').textContent = count == null ? '' : count;
+  }
+
+  function option(value, label, count, active, href) {
+    if (!count && !active && value !== 'all' && value !== 'ALL') return '';
+    var attrs = ' class="hub-option" aria-pressed="' + active + '"';
+    var content = '<span>' + esc(label) + '</span> <span class="hub-option-count">' + count + '</span>';
+    return href
+      ? '<a role="button"' + attrs + ' data-when="' + esc(value) + '" href="' + esc(href) + '">' + content + '</a>'
+      : '<button type="button"' + attrs + ' data-value="' + esc(value) + '">' + content + '</button>';
+  }
+  filterBar.addEventListener('keydown', function (event) {
+    if (event.key === ' ' && event.target.matches('a[data-when]')) {
+      event.preventDefault();
+      event.target.click();
+    }
+  });
+
+  function renderFilters(count) {
+    var typePool = festivals.filter(function (festival) {
+      return state.type === 'all' || String(festival.type || 'festival').toLowerCase() === state.type;
+    });
+    var upcoming = typePool.filter(isUpcoming);
+    var options = option('all', LABELS.upcoming, upcoming.length, state.season === 'upcoming' && state.when === 'all',
+      filterHref({ season: 'upcoming', when: 'all' }));
+    var periodLabel;
+    var periods = TAX.periods.map(function (period) {
+      var active = state.when === period.value;
+      var label = period.en.toUpperCase();
+      if (active) periodLabel = label;
+      var count = upcoming.filter(function (festival) { return inWhen(festival, period.value); }).length;
+      return option(period.value, label, count, active, filterHref({ season: 'upcoming', when: period.value }));
+    }).join('');
+    if (periods) options += '<div class="hub-periods">' + periods + '</div>';
+    options += option('archive', LABELS.archive, typePool.length - upcoming.length, state.season === 'archive')
+      + option('all', LABELS.all, typePool.length, state.season === 'all');
+    setFilter('festival-seasons', periodLabel || LABELS[state.season], count,
+      state.season !== 'upcoming' || state.when !== 'all', options);
+
+    var pool = festivals.filter(function (festival) {
+      return (state.season === 'all' || isUpcoming(festival) === (state.season === 'upcoming'))
+        && (state.season !== 'upcoming' || inWhen(festival, state.when));
+    });
+    setFilter('festival-types', state.type === 'all' ? 'ALL TYPES' : LABELS[state.type], null,
+      state.type !== 'all', ['all', 'festival', 'rave'].map(function (type) {
+        var n = type === 'all' ? pool.length : pool.filter(function (festival) {
+          return String(festival.type || 'festival').toLowerCase() === type;
+        }).length;
+        return option(type, type === 'all' ? 'ALL TYPES' : LABELS[type], n, state.type === type);
+      }).join(''));
+    filterBar.querySelectorAll('[data-view]').forEach(function (button) {
+      var active = button.dataset.view === state.view;
+      button.setAttribute('aria-pressed', String(active));
+    });
+  }
+
   var MONTHS_EN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
   function nextLine(festival) {
     var parts = festival.range.start.split('-').map(Number);
     var name = loc(festival.name, '', festival.name_en);
     return 'Next up: <span class="next-festival-name">' + esc(name) + '</span>, from ' + parts[2] + ' ' + MONTHS_EN[parts[1] - 1];
   }
-  /* 時期の段。件数は他の絞り込みを掛けた後で数え、0件のボタンは出さない（選んでいる物は残す）。 */
-  function renderTaxFilters() {
-    var box = root.querySelector('#festival-phase3-tax');
-    if (!box) return;
-    var allLabel = 'All';
-    var html = '';
-    if (state.season === 'upcoming') {
-      var whenPool = festivals.filter(function (festival) { return matches(festival, true); });
-      var whenChips = TAX.periods.map(function (period) {
-        var count = whenPool.filter(function (festival) { return inWhen(festival, period.value); }).length;
-        if (!count && state.when !== period.value) return '';
-        return chipLink('data-when', period.value, taxLabel(period), count, state.when === period.value, filterHref({ when: period.value }));
-      }).join('');
-      if (whenChips) html = '<div class="phase3-filter-group phase3-tax-group" data-tax="when" role="group" aria-label="When">'
-        + '<span class="tax-label">When</span>'
-        + chipLink('data-when', 'all', allLabel, whenPool.length, state.when === 'all', filterHref({ when: 'all' }))
-        + whenChips + '</div>';
-    }
-    box.innerHTML = html;
+  function renderWhenNote() {
     var note = root.querySelector('#festival-phase3-when-note');
     if (note) {
       var empty = whenIsEmpty();
@@ -212,24 +284,10 @@
         : '';
     }
   }
-  function applyStaticLabels() {
-    root.querySelectorAll('[data-filter] button').forEach(function (button) {
-      var group = button.closest('[data-filter]').dataset.filter;
-      var key = group === 'type' && button.dataset.value === 'all' ? 'type-all' : button.dataset.value;
-      var label = LABELS[key];
-      if (!label) return;
-      button.innerHTML = esc(label);
-    });
-  }
-
   function render() {
-    renderTaxFilters();
-    root.querySelectorAll('[data-filter]').forEach(function (group) {
-      group.querySelectorAll('button').forEach(function (button) {
-        button.setAttribute('aria-pressed', String(button.dataset.value === state[group.dataset.filter]));
-      });
-    });
     var items = filtered();
+    renderFilters(items.length);
+    renderWhenNote();
     var lead = state.season !== 'archive' ? items[0] : null;
     var visible = lead ? items.slice(1) : items;
     var next = root.querySelector('#festival-phase3-next');
@@ -252,35 +310,33 @@
     window.tjBindCursorExpand?.('a, button');
   }
 
-  root.querySelector('[data-filter="season"]').addEventListener('click', function (event) {
-    var button = event.target.closest('button');
-    if (!button) return;
-    state.season = button.dataset.value;
-    if (state.season !== 'upcoming') state.when = 'all';
-    syncUrl();
-    render();
-  });
-  root.querySelector('[data-filter="type"]').addEventListener('click', function (event) {
-    var button = event.target.closest('button');
-    if (!button) return;
-    state.type = button.dataset.value;
-    syncUrl();
-    render();
-  });
-  root.querySelector('[data-filter="view"]').addEventListener('click', function (event) {
-    var button = event.target.closest('button');
-    if (!button) return;
-    state.view = button.dataset.value;
-    syncUrl();
-    render();
-  });
-  /* 時期のリンクは同じ一覧の中で描き直す。新しいタブで開く操作は止めない。 */
-  root.querySelector('#festival-phase3-tax')?.addEventListener('click', function (event) {
-    var link = event.target.closest('a[data-when]');
-    if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button > 0) return;
-    event.preventDefault();
-    state.when = link.dataset.when;
-    syncUrl(true);
+  filterBar.addEventListener('click', function (event) {
+    var view = event.target.closest('[data-view]');
+    if (view) {
+      state.view = view.dataset.view;
+      syncUrl();
+      render();
+      if (window.matchMedia('(max-width: 900px)').matches) {
+        filterBar.querySelector('[data-view][aria-pressed="false"]').focus({ preventScroll: true });
+      }
+      return;
+    }
+    var choice = event.target.closest('.hub-option');
+    if (!choice) return;
+    var when = choice.dataset.when;
+    if (when) {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button > 0) return;
+      event.preventDefault();
+      state.season = 'upcoming';
+      state.when = when;
+    } else if (choice.closest('#festival-types')) {
+      state.type = choice.dataset.value;
+    } else {
+      state.season = choice.dataset.value;
+      state.when = 'all';
+    }
+    closeMenu(true);
+    syncUrl(Boolean(when));
     render();
   });
   function removeLegacyRegion(p) {
@@ -292,15 +348,15 @@
   removeLegacyRegion(params);
   window.addEventListener('popstate', function () {
     var currentParams = new URLSearchParams(location.search);
+    closeMenu(false);
     state = stateFromParams(currentParams);
     removeLegacyRegion(currentParams);
     render();
   });
-  root.querySelector('#festival-phase3-head .phase3-meta').innerHTML = '<span class="mono red">'
-    + festivals.filter(isUpcoming).length + ' upcoming · ' + festivals.length + ' indexed'
-    + '</span><span class="mono">'
-    + (extra.updated ? 'Updated ' + extra.updated.replace(/-/g, '.') : '') + '</span></div>';
-  applyStaticLabels();
+  root.querySelector('#festival-total').textContent = festivals.filter(isUpcoming).length
+    + ' upcoming · ' + festivals.length + ' indexed';
+  root.querySelector('#festival-updated').textContent = extra.updated ? 'Updated ' + extra.updated.replace(/-/g, '.') : '';
+  filterBar.hidden = false;
   root.addEventListener('click', function (event) {
     var link = event.target.closest('[data-festival-detail-link]');
     if (link) sessionStorage.setItem('tj:festival-hub-state:v1', JSON.stringify({ url: location.href, scrollY: scrollY, savedAt: Date.now() }));

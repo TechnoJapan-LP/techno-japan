@@ -52,7 +52,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/common.css?v=71">
-<link rel="stylesheet" href="/festivals-phase3.css?v=22">
+<link rel="stylesheet" href="/festivals-phase3.css?v=24">
 <script>document.documentElement.classList.add('tj-festivals-hydrating');</script>
 
 <script type="application/ld+json">
@@ -146,34 +146,27 @@
 <main class="wrap festivals-phase3" id="festivals-phase3">
   <div class="phase3-head" id="festival-phase3-head">
     <h1 class="disp pagehead" id="main-content" tabindex="-1">Festivals</h1>
-    <div class="phase3-meta"></div>
+    <span class="mono red hub-total" id="festival-total"></span>
   </div>
-  <div class="phase3-filter-stack" id="festival-phase3-filters">
-    <div class="rule phase3-filters phase3-main-filters">
-      <div class="phase3-filter-group" data-filter="season" role="group" aria-label="Season">
-        <button class="chip" type="button" data-value="upcoming">Upcoming</button>
-        <button class="chip" type="button" data-value="archive">Archive</button>
-        <button class="chip" type="button" data-value="all">All</button>
-      </div>
-      <div class="phase3-filter-group" data-filter="view" role="group" aria-label="View">
-        <button class="chip" type="button" data-value="grid">Grid</button>
-        <button class="chip" type="button" data-value="list">List</button>
-      </div>
+  <div class="phase3-main-filters hub-toolbar" aria-label="Festival filters" hidden>
+    <div class="hub-menu">
+      <button class="hub-trigger" type="button" aria-expanded="false" aria-controls="festival-seasons" aria-label="Upcoming"><span class="hub-label"></span><span class="hub-count"></span><span class="hub-chevron" aria-hidden="true"></span></button>
+      <div class="hub-panel" id="festival-seasons" hidden></div>
     </div>
-    <div class="rule phase3-filters phase3-type-filters">
-      <div class="phase3-filter-group" data-filter="type" role="group" aria-label="Type">
-        <button class="chip" type="button" data-value="all">All types</button>
-        <button class="chip" type="button" data-value="festival">Festival</button>
-        <button class="chip" type="button" data-value="rave">Rave</button>
-      </div>
+    <div class="hub-menu">
+      <button class="hub-trigger" type="button" aria-expanded="false" aria-controls="festival-types" aria-label="All types"><span class="hub-label"></span><span class="hub-count"></span><span class="hub-chevron" aria-hidden="true"></span></button>
+      <div class="hub-panel" id="festival-types" hidden></div>
     </div>
-    <div class="rule phase3-filters phase3-tax-filters" id="festival-phase3-tax"></div>
+    <div class="hub-views" role="group" aria-label="View">
+      <button type="button" data-view="grid" aria-label="Grid view"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 2h5v5H2zM11 2h5v5h-5zM2 11h5v5H2zM11 11h5v5h-5z"/></svg></button>
+      <button type="button" data-view="list" aria-label="List view"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 4h14M2 9h14M2 14h14"/></svg></button>
+    </div>
   </div>
   <p class="tax-note" id="festival-phase3-when-note" hidden></p>
   <div id="festival-phase3-next"></div>
   <div id="festival-phase3-results"></div>
   <p class="mono phase3-empty" id="festival-phase3-empty"></p>
-  <div class="phase3-results mono"><span id="festival-phase3-count"></span><span>Sort · Date</span></div>
+  <div class="phase3-results mono"><span id="festival-phase3-count"></span><span>Sort · Date</span><span id="festival-updated"></span></div>
 
 <!-- STATIC_LINKS:FESTIVALS:START -->
 <ul class="ssr-link-list">
@@ -311,7 +304,7 @@
 <script src="/data-hub.js?v=11"></script>
 <script src="/image-dimensions.js?v=165"></script>
 
-<script src="/festivals-phase3.js?v=22"></script>
+<script src="/festivals-phase3.js?v=23"></script>
 <!-- Service Worker registration -->
 <script>
   if ('serviceWorker' in navigator) {
