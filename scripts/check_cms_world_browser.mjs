@@ -184,6 +184,15 @@ try {
         {...proposal, proposal_id:'conflict', conflicts:['memo'], version_changed:true, set:{memo:'Proposed memo'}},
       ];
       window.sentDecisions = [];
+      window.decisionRequests = [];
+      window.loadBulkProposals = () => {
+        proposals = [
+          ...Array.from({length:11}, (_, index) => ({...proposal, entity:'edition', action:'create',
+            proposal_id:'edition-' + index, current:null, observed:null, set:{event_status:'scheduled'}})),
+          {...proposal, action:'create', proposal_id:'parent', current:null, observed:null, set:{name:'New Festival'}},
+        ];
+        window.decisionRequests = [];
+      };
       window.expireTestSession = () => { hasSession = false; };
       window.fetch = async (url, options) => {
         const target = new URL(url, location.href);
@@ -212,6 +221,7 @@ try {
         if (target.pathname === '/api/cms/proposals/decide') {
           const {decisions} = JSON.parse(options.body);
           window.sentDecisions.push(...decisions);
+          window.decisionRequests.push(decisions.map(entry => entry.proposal_id));
           proposals = proposals.filter(item => !decisions.some(entry => entry.proposal_id === item.proposal_id));
           return Response.json({results:decisions.map(entry => ({proposal_id:entry.proposal_id,
             status:entry.decision === 'approve' ? 'approved' : 'rejected'}))});
@@ -466,6 +476,19 @@ try {
       {proposal_id:'low', decision:'reject'},
     ]);
     console.log(`✅ ${url} ${width}×900: 提案の閲覧権限、チェック初期値、選択承認、競合の再確認、却下、HTML と危険な出典の無効化`);
+    await click('#world-list-tab', true);
+    await evaluate(() => window.loadBulkProposals());
+    await click('#world-proposals-tab', true);
+    await until(() => document.querySelectorAll('.world-proposal input:checked').length === 12);
+    await click('.world-proposal-batch > .world-actions .btn-accent', true);
+    await until(() => !document.querySelector('.world-proposal') &&
+      document.querySelector('#world-decision-result').textContent.includes('反映 12 件、競合 0 件、失敗 0 件'));
+    assert.deepEqual(await evaluate(() => window.decisionRequests), [
+      ['parent', ...Array.from({length:9}, (_, index) => 'edition-' + index)],
+      ['edition-9', 'edition-10'],
+    ]);
+    console.log(`✅ ${url} ${width}×900: 承認12件を10件と2件に分け、親フェスを先に送信`);
+
 
   }
 } finally {

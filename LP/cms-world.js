@@ -804,8 +804,8 @@
     // Keep festival creation ahead of edition creation even when a selection spans requests.
     entries.sort((a, b) => Number(b.parent) - Number(a.parent));
     try {
-      for (let index = 0; index < entries.length; index += 50) {
-        const decisions = entries.slice(index, index + 50).map(entry => entry.payload);
+      for (let index = 0; index < entries.length; index += 10) {
+        const decisions = entries.slice(index, index + 10).map(entry => entry.payload);
         try {
           const response = await api('proposals/decide', {method:'POST',
             headers:{'Content-Type':'application/json'}, body:JSON.stringify({decisions})});

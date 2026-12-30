@@ -145,12 +145,13 @@ export async function editCatalog(db, route, body, user, check, proposal = {}) {
   }
   if (errors.length) return fail(422, 'validation_failed', {errors});
 
-  const warnings = deleting ? [] : await catalogWarnings(db, entity, id, festivalId, next);
+  const warnings = deleting || proposal.id || proposal.snapshot
+    ? [] : await catalogWarnings(db, entity, id, festivalId, next);
   const after = Object.fromEntries(Object.entries(values).filter(([field, value]) => !current || (current[field] ?? null) !== value));
   const observed = current ? Object.fromEntries(Object.keys(values).map(field => [field, current[field] ?? null])) : null;
   const before = current ? Object.fromEntries(Object.keys(after).map(field => [field, current[field] ?? null])) : null;
   if (check || (!proposal.id && !create && !Object.keys(after).length)) {
-    return {body:{row:current, version:current?.version ?? 0, before, after, warnings, ...(proposal.snapshot ? {observed, values} : {})}};
+    return {body:{row:current, version:current?.version ?? 0, before, after, warnings, ...(proposal.snapshot ? {observed, values, next} : {})}};
   }
 
   const guards = [`${state} = 'cms'`, noLp];
@@ -220,7 +221,30 @@ export async function editCatalog(db, route, body, user, check, proposal = {}) {
   }
 }
 
-export async function catalogWarnings(db, entity, id, festivalId, row) {
+const festivalNames = row => [row.name, row.name_ja, ...JSON.parse(row.aliases || '[]')].filter(Boolean)
+  .map(name => name.trim().normalize('NFKC').toLowerCase());
+
+export async function festivalWarningIndex(db) {
+  const {results} = await db.prepare(`SELECT festival_id, name, name_ja, aliases, official_url FROM catalog_festivals
+    WHERE NULLIF(deleted_at, '') IS NULL
+    UNION ALL SELECT festival_id, name, name_ja, aliases, official_url FROM festivals WHERE owner = 'lp'`).all();
+  const names = new Map();
+  const domains = new Map();
+  const addKey = (map, key, id) => {
+    // A null owner means the key belongs to multiple distinct festival IDs.
+    if (!map.has(key)) map.set(key, id);
+    else if (map.get(key) !== id) map.set(key, null);
+  };
+  const add = (id, row) => {
+    for (const name of festivalNames(row)) addKey(names, name, id);
+    const host = domain(row.official_url);
+    if (host) addKey(domains, host, id);
+  };
+  for (const row of results) add(row.festival_id, row);
+  return {names, domains, add};
+}
+
+export async function catalogWarnings(db, entity, id, festivalId, row, index) {
   const warnings = [];
   if (!row.country) warnings.push({field:'country', code:'missing_country'});
   if (!row.city) warnings.push({field:'city', code:'missing_city'});
@@ -232,16 +256,12 @@ export async function catalogWarnings(db, entity, id, festivalId, row) {
       .bind(festivalId, id, year, year).first()) warnings.push({field:'edition_id', code:'duplicate_year'});
     return warnings;
   }
-  const names = row => [row.name, row.name_ja, ...JSON.parse(row.aliases || '[]')].filter(Boolean)
-    .map(name => name.trim().normalize('NFKC').toLowerCase());
-  const ownNames = new Set(names(row));
+  const {names, domains} = index ?? await festivalWarningIndex(db);
   const ownDomain = domain(row.official_url);
-  const {results} = await db.prepare(`SELECT name, name_ja, aliases, official_url FROM catalog_festivals
-    WHERE festival_id <> ? AND NULLIF(deleted_at, '') IS NULL
-    UNION ALL SELECT name, name_ja, aliases, official_url FROM festivals WHERE owner = 'lp' AND festival_id <> ?`)
-    .bind(id, id).all();
-  if (results.some(other => names(other).some(name => ownNames.has(name)))) warnings.push({field:'name', code:'duplicate_name'});
-  if (ownDomain && results.some(other => domain(other.official_url) === ownDomain)) {
+  if (festivalNames(row).some(name => names.has(name) && names.get(name) !== id)) {
+    warnings.push({field:'name', code:'duplicate_name'});
+  }
+  if (domains.has(ownDomain) && domains.get(ownDomain) !== id) {
     warnings.push({field:'official_url', code:'duplicate_domain'});
   }
   if (row.coverage_tier === 'directory' && JSON.parse(row.genres).includes('PSYTRANCE') &&

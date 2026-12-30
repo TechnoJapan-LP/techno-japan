@@ -1,4 +1,4 @@
-import {catalogSource, editCatalog} from './catalog-edit.js';
+import {catalogSource, catalogWarnings, editCatalog, festivalWarningIndex} from './catalog-edit.js';
 import {domain, fields} from './catalog-validate.js';
 
 const object = value => value !== null && typeof value === 'object' && !Array.isArray(value);
@@ -67,31 +67,44 @@ async function validateItem(db, input, proposed) {
   // A proposal requests review by an admin. Only the deciding user can apply the edit.
   const checked = await editCatalog(db, route, body, {role:'admin'}, true, {pendingParent, snapshot:true});
   if (checked.status) return checked;
-  const {observed, values, warnings} = checked.body;
+  const {observed, values, next} = checked.body;
   const patch = action === 'delete' ? {} : Object.fromEntries(Object.keys(values).sort()
     .filter(field => fields[entity].includes(field))
     .map(field => [field, arrays.includes(field) ? JSON.parse(values[field]) : values[field]]));
-  return {item, version, observed:action === 'delete' ? current : observed, patch, warnings};
+  return {item, version, observed:action === 'delete' ? current : observed, patch, next};
 }
 
 export async function submitProposals(db, body, user) {
   if (!object(body) || typeof body.batch_title !== 'string' || !body.batch_title.trim() ||
-      !Array.isArray(body.items) || !body.items.length || body.items.length > 100) {
+      !Array.isArray(body.items) || !body.items.length || body.items.length > 50) {
     return fail(400, 'invalid_batch');
   }
   const parents = new Set(body.items.filter(item => item?.entity === 'festival' && item.action === 'create' &&
     typeof item.entity_id === 'string').map(item => item.entity_id.trim()));
   const issues = [];
-  const statements = [];
-  const batchId = crypto.randomUUID();
-  const at = new Date().toISOString();
+  const validated = [];
   for (const [index, input] of body.items.entries()) {
     const result = await validateItem(db, input, parents);
     if (result.status) {
       issues.push({index, ...result.body});
       continue;
     }
-    const {item, patch, version, observed, warnings} = result;
+    validated.push(result);
+  }
+  if (issues.length) return fail(422, 'invalid_items', {items:issues});
+
+  let warningIndex;
+  for (const {item, next} of validated) {
+    if (item.entity !== 'festival' || item.action === 'delete') continue;
+    warningIndex ??= await festivalWarningIndex(db);
+    if (item.action === 'create') warningIndex.add(item.entity_id, next);
+  }
+  const statements = [];
+  const batchId = crypto.randomUUID();
+  const at = new Date().toISOString();
+  for (const {item, patch, version, observed, next} of validated) {
+    const warnings = item.action === 'delete' ? []
+      : await catalogWarnings(db, item.entity, item.entity_id, item.festival_id, next, warningIndex);
     const serialized = JSON.stringify(patch);
     statements.push(db.prepare(`INSERT INTO catalog_proposals
       (proposal_id, batch_id, batch_title, entity, entity_id, action, patch, base_version, source_url,
@@ -106,7 +119,6 @@ export async function submitProposals(db, body, user) {
       item.festival_id, JSON.stringify(warnings), user.name || (user.bearer ? '調査用の鍵' : user.uid),
       item.entity, item.entity_id, item.action, serialized, item.festival_id));
   }
-  if (issues.length) return fail(422, 'invalid_items', {items:issues});
   const results = await db.batch(statements);
   const created = results.flatMap(result => result.results.map(row => row.proposal_id));
   return {body:{batch_id:created.length ? batchId : null, created, duplicates:statements.length - created.length}};

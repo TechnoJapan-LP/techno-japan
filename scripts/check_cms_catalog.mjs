@@ -332,8 +332,8 @@ async function checkProposals(database, execute, admin, editor, sharedCookie, co
   assert.deepEqual(await snapshot(database), initial);
 
   await execute("UPDATE catalog_state SET source='cms'");
-  const large = Array.from({length:100}, () => update);
-  assert.equal((await submit(large))[1].duplicates, 100);
+  const large = Array.from({length:50}, () => update);
+  assert.equal((await submit(large))[1].duplicates, 50);
   assert.equal((await submit([...large, update]))[0], 400);
   assert.equal((await decide(Array(51).fill('unknown')))[0], 400);
   assert.equal((await decide(Array(50).fill('unknown')))[1].results.length, 50);
@@ -376,6 +376,36 @@ async function checkProposals(database, execute, admin, editor, sharedCookie, co
   assert.equal((await decide([created.created[0]]))[1].results[0].error, 'not_found');
   assert.deepEqual((await decide(created.created))[1].results.map(result => result.status), ['approved','approved']);
   assert.equal((await database.prepare("SELECT festival_id FROM editions WHERE edition_id='proposal-test-2030'").first()).festival_id, 'proposal-test');
+  const warningQueries = [];
+  const trackedDb = {
+    prepare(sql) {
+      if (/^SELECT festival_id, name, name_ja, aliases|substr\(date_start, 1, 4\)/.test(sql)) warningQueries.push(sql);
+      return database.prepare(sql);
+    },
+    batch: statements => database.batch(statements),
+  };
+  const [duplicateStatus, duplicates] = await call('proposals', batch(
+    item('batch-first', {name:'First Festival', aliases:['Ｓｈａｒｅｄ'], official_url:'https://www.pair.test/a'}, {action:'create'}),
+    item('batch-second', {name:'Shared', official_url:'https://pair.test/b'}, {action:'create'}),
+    item('batch-first-2030', {event_status:'scheduled', country:'JP', city:'Tokyo'}, {entity:'edition',action:'create'}),
+  ), admin, {}, {DB:trackedDb});
+  assert.equal(duplicateStatus, 200);
+  assert.equal(duplicates.created.length, 3);
+  assert.equal(warningQueries.filter(sql => sql.includes('FROM catalog_festivals')).length, 1);
+  const duplicateRows = await rows();
+  for (const id of ['batch-first', 'batch-second']) {
+    const saved = duplicateRows.find(row => row.entity_id === id);
+    assert.deepEqual(saved.warnings.filter(warning => warning.code.startsWith('duplicate_')).map(warning => warning.code),
+      ['duplicate_name', 'duplicate_domain']);
+  }
+  warningQueries.length = 0;
+  const [approvalStatus, approvals] = await call('proposals/decide', {
+    decisions:duplicates.created.map(proposal_id => ({proposal_id, decision:'approve'})),
+  }, admin, {}, {DB:trackedDb});
+  assert.equal(approvalStatus, 200);
+  assert.deepEqual(approvals.results.map(result => result.status), ['approved', 'approved', 'approved']);
+  assert.deepEqual(warningQueries, []);
+
   const [rejected] = (await submit([item('sample-100', {memo:'Reject example'})]))[1].created;
   const beforeReject = await snapshot(database);
   assert.equal((await decide([rejected], 'reject'))[1].results[0].status, 'rejected');

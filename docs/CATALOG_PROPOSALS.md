@@ -8,7 +8,7 @@ Worker のシークレット `CMS_AGENT_TOKEN` に設定された値を使う。
 
 ## 送信例
 
-本文は JSON、`Content-Type: application/json` を指定する。本文の上限は 64 KiB、1回に最大100件。以下のフェス・開催回・URLは作り物。
+本文は JSON、`Content-Type: application/json` を指定する。本文の上限は 64 KiB、1回に最大50件。以下のフェス・開催回・URLは作り物。
 
 ```json
 {
@@ -50,7 +50,7 @@ Worker のシークレット `CMS_AGENT_TOKEN` に設定された値を使う。
 
 `GET /api/cms/proposals?status=pending` は提案をまとまりごとに返す。項目の値を登録時と現在の両方で確認できる。現行の版が変わっても対象項目の値が同じなら承認できる。
 
-`POST /api/cms/proposals/decide` は個人アカウントの管理者専用。1回に最大50件を指定する。各件の結果は `results` に入力順で返る。
+`POST /api/cms/proposals/decide` は個人アカウントの管理者専用。1回に最大50件を指定する。CMS 画面では親フェスの新規追加を先に並べて10件ずつ送る。各件の結果は `results` に入力順で返る。
 
 ```json
 {"decisions":[{"proposal_id":"00000000-0000-4000-8000-000000000001","decision":"approve"}]}
