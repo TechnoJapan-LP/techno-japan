@@ -251,9 +251,10 @@ try {
     ['/', 390, '携帯のメニュー', `document.querySelector('.nav-hamburger').click()`, `document.querySelector('.nav-overlay.active')`],
     [articles[0], 1366, '共有の窓', `document.querySelector('.share-image-btn').click()`, `document.querySelector('.tj-share-sheet[open] .tj-share-primary')`],
     ['/news.html', 1366, '種類を押した後', `document.querySelector('#category-nav a[data-category="NEWS"]').click()`, `/category=/.test(location.search)`],
-    ['/festivals.html', 1366, '過去のフェス', `[...document.querySelectorAll('button, a')].find(b => b.textContent.trim().startsWith('Past'))?.click()`, `document.readyState === 'complete'`],
-    ['/venues.html?area=TOKYO', 390, '東京の絞り込み', `void 0`, `!document.querySelector('#venues-clear-city').hidden`],
-    ['/venues.html?area=TOKYO', 390, '東京の絞り込みを解除した後', `document.querySelector('#venues-clear-city').click()`, `document.querySelector('#venues-clear-city').hidden && !location.search`],
+    ['/festivals.html', 1366, '時期のメニュー', `document.querySelector('[aria-controls=festival-seasons]').click()`, `!document.querySelector('#festival-seasons').hidden`],
+    ['/festivals.html', 1366, '過去のフェス', `document.querySelector('[aria-controls=festival-seasons]').click(); document.querySelector('#festival-seasons [data-value=archive]').click()`, `new URLSearchParams(location.search).get('season') === 'past'`],
+    ['/venues.html?area=TOKYO', 390, '東京の絞り込み', `document.querySelector('[aria-controls=venue-regions]').click()`, `!!document.querySelector('#venue-regions:not([hidden]) .hub-areas')`],
+    ['/venues.html?area=TOKYO', 390, '東京の絞り込みを解除した後', `document.querySelector('[aria-controls=venue-regions]').click(); document.querySelector('#venue-regions [data-value=ALL]').click()`, `document.querySelector('#venue-regions').hidden && !location.search`],
     ['/artists.html', 1366, 'アーティストを探した後', `(() => { const i = document.querySelector('main input[type=search], main input'); i.value = 'dj'; i.dispatchEvent(new Event('input', { bubbles: true })); })()`, `document.readyState === 'complete'`],
   ];
   for (const [p, width, name, action, ready] of states) {
@@ -268,7 +269,7 @@ try {
   const tourTop = SHOW_TOUR ? '/' : '/__jacheck/top.html';
   const tourRoute = SHOW_TOUR ? '/tour.html' : '/__jacheck/tour-nodates.html';
   const probes = [['/', '.nav-links a'], ['/', '.nav-ov-label'], [tourTop, '#top2-tour h2'], [tourTop, '.top2-tour-more'], ['/', 'footer a'], ['/news.html', '#category-nav a'], ['/news.html', 'h1'],
-    ['/festivals.html', '[data-filter="season"] button'], ['/venues.html?area=TOKYO', '#venues-clear-city'], ['/venues.html', '#venues-type-chips button'], ...(SHOW_ABOUT_TEAM ? [['/about.html', '.about-team-row dt']] : []), [tourRoute, '.tour-h2'], [tourRoute, '.tour-fact dt'], [tourRoute, '[data-tour-cta]'],
+    ['/festivals.html', '[aria-controls=festival-seasons] .hub-label'], ['/venues.html?area=TOKYO', '[aria-controls=venue-regions] .hub-label'], ['/venues.html', '[aria-controls=venue-types] .hub-label'], ...(SHOW_ABOUT_TEAM ? [['/about.html', '.about-team-row dt']] : []), [tourRoute, '.tour-h2'], [tourRoute, '.tour-fact dt'], [tourRoute, '[data-tour-cta]'],
     ['/festivals/mutek.html', '[data-festival-tab]'], ['/festivals/mutek.html', '.festival-panel-heading h2'], ['/venues/womb.html', '.venue-fact dt'], ['/venues.html', '.venue-grid-city'], ['/submit.html', 'footer a'], ['/writers.html', 'footer a'], [articles[0], '.cat-pill, .pill']];
   probes.push(
     ['/articles/mutek-jp-2026-info.html', '.article-story-inline .article-story-kind'],
