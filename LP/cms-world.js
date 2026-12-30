@@ -1,6 +1,11 @@
 (() => {
   const get = id => document.getElementById('world-' + id);
   const pageSize = 60;
+  const urlFields = new Set(['official_url', 'ticket_url', 'source_url', 'last_source_url', 'instagram']);
+  const importDateFormat = new Intl.DateTimeFormat('sv-SE', {
+    timeZone:'Asia/Tokyo', year:'numeric', month:'2-digit', day:'2-digit',
+    hour:'2-digit', minute:'2-digit', hourCycle:'h23',
+  });
   const tierLabels = {directory:'ディレクトリ', skip:'掲載対象外', editorial:'サイト掲載分'};
   const labels = {
     festival_id:'フェスID', name:'名前', name_ja:'日本語名', aliases:'別名',
@@ -111,7 +116,7 @@
   }
 
   function nextDate(edition) {
-    if (!edition) return '日程未定';
+    if (!edition) return '次回未定';
     const length = {year:4, month:7}[edition.precision] || 10;
     const start = edition.start.slice(0, length);
     const end = edition.end?.slice(0, length);
@@ -120,6 +125,12 @@
 
   function normalize(value) {
     return value.normalize('NFKC').toLowerCase();
+  }
+
+  function importedDate(value) {
+    if (typeof value !== 'string' || !value.trim()) return '記録なし';
+    const date = new Date(value.replace(/(\.\d{3})\d+(?=Z|[+-]\d{2}:\d{2}$)/, '$1'));
+    return Number.isNaN(date.getTime()) ? '記録なし' : importDateFormat.format(date);
   }
 
   function showError(error, action) {
@@ -152,7 +163,7 @@
       rows = result.festivals.map(row => ({...row,
         search:[row.name, row.name_ja, ...row.aliases].map(value => normalize(value || '')).join('\n'),
       }));
-      get('imported').textContent = '最後に取り込んだ日時 ' + (result.imported_at || '記録なし');
+      get('imported').textContent = '最後に取り込んだ日時 ' + importedDate(result.imported_at);
       select('country', rows.map(row => row.country));
       select('genre', rows.flatMap(row => row.genres));
       select('tier', rows.map(row => row.coverage_tier), value => tierLabels[value] || value);
@@ -164,6 +175,38 @@
     }
   }
 
+  function formatNotes(value) {
+    if (typeof value !== 'string') return value;
+    let notes;
+    try {
+      notes = JSON.parse(value);
+    } catch {
+      return value;
+    }
+    if (!notes || typeof notes !== 'object' || Array.isArray(notes)) return value;
+    return Object.entries(notes).map(([key, item]) =>
+      key + ': ' + (typeof item === 'string' ? item : JSON.stringify(item))
+    ).join('\n');
+  }
+
+  function propertyValue(key, value) {
+    const cell = el('dd', value ?? '—');
+    if (!urlFields.has(key) || typeof value !== 'string') return cell;
+    let url;
+    try {
+      url = new URL(value);
+    } catch {
+      return cell;
+    }
+    if (url.protocol !== 'http:' && url.protocol !== 'https:') return cell;
+    const link = el('a', value);
+    link.href = url.href;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    cell.replaceChildren(link);
+    return cell;
+  }
+
   function properties(record) {
     const list = el('dl');
     for (const [key, label] of Object.entries(labels)) {
@@ -173,7 +216,8 @@
         value = JSON.parse(value).join(' / ');
       }
       if (key === 'coverage_tier') value = tierLabels[value] || value;
-      list.append(el('dt', label), el('dd', value ?? '—'));
+      if (key === 'notes') value = formatNotes(value);
+      list.append(el('dt', label), propertyValue(key, value));
     }
     return list;
   }

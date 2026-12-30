@@ -138,13 +138,19 @@ try {
         if (!target.pathname.startsWith('/api/cms/')) return realFetch(url, options);
         if (!hasSession) return Response.json({}, {status:401});
         if (target.pathname === '/api/cms/festivals') {
-          return Response.json({imported_at:'2030-01-01T00:00:00Z', festivals:fixtures});
+          return Response.json({imported_at:'2026-12-30T12:00:00.123456+00:00', festivals:fixtures});
         }
         const row = fixtures[Number(target.pathname.split('-').at(-1))];
         return Response.json({
           festival:{...row, owner:row.coverage_tier === 'skip' ? 'airtable' : 'lp',
-            skip_reason:'synthetic reason', notes:'<img src=x onerror=alert(1)>'},
-          editions:[{edition_id:'new',date_start:'2030-01-01'}, {edition_id:'old',date_start:'2029-01-01'}],
+            skip_reason:'synthetic reason', official_url:'http://example.test/festival',
+            last_source_url:'https://example.test/check', instagram:'@synthetic',
+            notes:JSON.stringify({features:'<img src=x onerror=alert(1)>', tags:['outdoor'], info:{stages:2}})},
+          editions:[
+            {edition_id:'new',date_start:'2030-01-01', ticket_url:'https://example.test/tickets',
+              source_url:'javascript:alert(1)', notes:'Plain text'},
+            {edition_id:'old',date_start:'2029-01-01'},
+          ],
         });
       };
     }
@@ -163,6 +169,12 @@ try {
     await click('.sidebar nav button[onclick*="world"]');
     if (width === 390) await until(() => document.querySelector('.sidebar').getBoundingClientRect().right <= 0);
     await until(() => document.querySelector('#world-count').textContent === '950 件');
+    assert.equal(await evaluate(() => document.querySelector('#world-imported').textContent),
+      '最後に取り込んだ日時 2026-12-30 21:00');
+    assert.equal(await evaluate(() => document.querySelector('#world-rows li button span:nth-of-type(2)').textContent),
+      '次回未定');
+    assert.ok(await evaluate(() => document.querySelector('#world-rows').getBoundingClientRect().top -
+      document.querySelector('#world-count').getBoundingClientRect().bottom >= 8));
     assert.equal(await evaluate(() => document.querySelectorAll('#world-rows li').length), 60);
     assert.equal(await evaluate(() => window.sessionCalls), 1);
     assert.ok(await evaluate(() => document.querySelector('#world-rows').textContent.includes('2099-01-01 〜 2099-01-03')));
@@ -204,6 +216,30 @@ try {
     }));
     await click('#world-record summary', true);
     assert.ok(await evaluate(() => document.querySelector('#world-record details').open));
+    const detailFields = await evaluate(() => {
+      const record = document.querySelector('#world-record');
+      const fields = [...record.querySelectorAll('dd')];
+      const headings = record.querySelectorAll('h3');
+      const festival = record.querySelector('dl');
+      return {
+        links:[...record.querySelectorAll('a')].map(link => [link.textContent, link.href, link.target, link.rel]),
+        plain:fields.filter(field => ['@synthetic', 'javascript:alert(1)'].includes(field.textContent))
+          .map(field => field.textContent),
+        notes:fields.filter(field => field.previousElementSibling.textContent === 'メモ').map(field => field.textContent),
+        gaps:[
+          headings[0].getBoundingClientRect().top - document.querySelector('#world-back').getBoundingClientRect().bottom,
+          festival.getBoundingClientRect().top - headings[0].getBoundingClientRect().bottom,
+          headings[1].getBoundingClientRect().top - festival.getBoundingClientRect().bottom,
+        ],
+      };
+    });
+    const links = ['http://example.test/festival', 'https://example.test/check', 'https://example.test/tickets'];
+    assert.deepEqual(detailFields.links, links.map(url => [url, url, '_blank', 'noopener noreferrer']));
+    assert.deepEqual(detailFields.plain, ['@synthetic', 'javascript:alert(1)']);
+    assert.deepEqual(detailFields.notes, [
+      'features: <img src=x onerror=alert(1)>\ntags: ["outdoor"]\ninfo: {"stages":2}', 'Plain text',
+    ]);
+    assert.ok(detailFields.gaps.every(gap => gap >= 8), JSON.stringify(detailFields.gaps));
     await click('#world-back', true);
     assert.equal(await evaluate(() => document.querySelector('#world-query').value), 'special alias');
 
@@ -217,7 +253,7 @@ try {
     await click('#world-rows li:nth-child(2) button', true);
     await until(() => document.querySelector('#world-record').textContent.includes('フェス欄で編集'));
     assert.ok(await evaluate(() => document.documentElement.scrollWidth <= innerWidth));
-    console.log(`✅ ${url} ${width}×900: 950件・検索と絞り込み・詳細と開催回・LP案内・期限切れから復帰（検索 ${responseTime.toFixed(1)} ms）`);
+    console.log(`✅ ${url} ${width}×900: 950件・検索と絞り込み・詳細と開催回・LP案内・期限切れから復帰・次回未定・日本時間・リンク・メモ・余白（検索 ${responseTime.toFixed(1)} ms）`);
   }
 } finally {
   if (browser && browser.exitCode === null && browser.signalCode === null) {
