@@ -13,6 +13,7 @@
   var stateKey = 'tj:venue-hub-state:v1';
   var mapWrap = document.getElementById('venue-map');
   var mapSurface = document.getElementById('venue-map-surface');
+  var mapReset = document.getElementById('venue-map-reset');
   var leafletMap = null;
   var leafletMarkers = {};
   var mapAlignFrame = 0;
@@ -356,6 +357,7 @@
     render();
   }
   function updateMapLabels(count, featured) {
+    if (mapReset) mapReset.hidden = state.city === 'ALL';
     document.getElementById('venue-map-count').textContent = 'Map · ' + count + ' pins';
     document.getElementById('venue-map-featured').textContent = (window.matchMedia('(hover: none) and (pointer: coarse)').matches ? 'Tap a pin · ' : 'Hover a pin · ') + (featured ? loc(featured.name, '', featured.name_en) : '');
   }
@@ -558,6 +560,12 @@
     }
     var link = event.target.closest('[data-venue-detail-link]');
     if (link) saveState();
+  });
+  /* 種類の絞り込みは残し、地域だけ全国に戻す。ボタンは消えるので、フォーカスは地図に移す。 */
+  mapReset?.addEventListener('click', function () {
+    closeMenu(false);
+    selectRegion('ALL', '');
+    mapWrap.focus({ preventScroll: true });
   });
   mapSurface?.addEventListener('mouseover', function (event) {
     var pin = event.target.closest('.lpin');

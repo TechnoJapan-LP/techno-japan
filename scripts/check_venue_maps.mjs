@@ -72,6 +72,8 @@ window.addEventListener('load', async () => {
     if (!bar) throw new Error('会場の種類に Bar が無い');
     const labels = [...map.querySelectorAll('.venue-city-button')];
     out.cityLabels = labels.map(button => button.textContent.trim());
+    const reset = document.getElementById('venue-map-reset');
+    out.reset = { before: reset.hidden };
     const tokyo = labels.find(button => button.textContent.startsWith('TOKYO '));
     if (!tokyo) throw new Error('地図に TOKYO の札が無い');
     tokyo.click();
@@ -80,8 +82,12 @@ window.addEventListener('load', async () => {
     document.querySelector('[aria-controls=venue-regions]').click();
     document.querySelector('#venue-regions [data-value=shibuya]').click();
     out.subareaPins = map.querySelectorAll('.club-pin, .bar-pin').length;
-    document.querySelector('[aria-controls=venue-regions]').click();
-    document.querySelector('#venue-regions [data-value=ALL]').click();
+    out.reset.shown = !reset.hidden;
+    reset.click();
+    out.reset.after = reset.hidden;
+    out.reset.pins = map.querySelectorAll('.club-pin, .bar-pin').length;
+    out.reset.labels = map.querySelectorAll('.venue-city-button').length;
+    out.reset.url = location.search;
     document.querySelector('[aria-controls=venue-types]').click();
     document.querySelector('#venue-types [data-value=bar]').click();
     const filtered = await wait(() => map.querySelectorAll('.club-pin, .bar-pin').length, count => count === ${expectedBarPins});
@@ -118,6 +124,7 @@ if (!match) { console.error('✗ 計測できませんでした'); process.exit(
 const result = JSON.parse(match[1].replace(/&quot;/g, '"'));
 const failures = [];
 if (result && (JSON.stringify(result.cityLabels?.sort()) !== JSON.stringify(expectedCityLabels) || result.cityPins !== expectedTokyoPins || result.subareaPins !== expectedShibuyaPins || result.cityLabelsAfter !== 0)) failures.push(`都市の札・選択後のピン数: ${JSON.stringify([result.cityLabels, result.cityPins, result.subareaPins, result.cityLabelsAfter])}`);
+if (!result.reset?.before || !result.reset.shown || !result.reset.after || result.reset.pins !== expectedPins || result.reset.labels !== expectedCityLabels.length || result.reset.url) failures.push(`地図の「全国へ戻る」ボタン: ${JSON.stringify(result.reset)}`);
 if (result.errors.length) failures.push(result.errors.join(' / '));
 if (!result.ready || result.status !== 'ready') failures.push(`Leaflet map status=${result.status}`);
 if (result.pins !== expectedPins) failures.push(`座標ピン ${result.pins}件（期待 ${expectedPins}件）`);
@@ -213,10 +220,12 @@ if (typeof WebSocket === 'undefined') {
     const readPins = () => map.querySelectorAll('.club-pin, .bar-pin').length;
     const tokyoPins = await wait(readPins, count => count === ${expectedTokyoPins});
     const mobileCityLabels = map.querySelectorAll('.venue-city-button').length;
-    document.querySelector('[aria-controls=venue-regions]').click();
-    document.querySelector('#venue-regions [data-value=ALL]').click();
+    const reset = document.getElementById('venue-map-reset');
+    const resetRect = reset.getBoundingClientRect();
+    const resetHit = document.elementFromPoint(resetRect.left + resetRect.width / 2, resetRect.top + resetRect.height / 2)?.closest('button') === reset;
+    reset.click();
     const restoredPins = await wait(readPins, count => count === ${expectedPins});
-    return { map: { top: rect.top, bottom: rect.bottom, width: rect.width, height: rect.height }, filters: { bottom: filters.bottom }, alignSelf: getComputedStyle(map).alignSelf, expanded, tokyoPins, restoredPins, mobileCityLabels };
+    return { map: { top: rect.top, bottom: rect.bottom, width: rect.width, height: rect.height }, filters: { bottom: filters.bottom }, alignSelf: getComputedStyle(map).alignSelf, expanded, tokyoPins, restoredPins, mobileCityLabels, resetHit };
   })()` });
   if (clickAndMeasure.exceptionDetails) throw new Error(`モバイル計測で例外: ${clickAndMeasure.exceptionDetails.exception?.description || clickAndMeasure.exceptionDetails.text}`);
   const mobileResult = clickAndMeasure.result?.value;
@@ -227,6 +236,7 @@ if (typeof WebSocket === 'undefined') {
     if (Math.abs(mobileResult.map.height - expectedHeight) > 2) mobileFailures.push(`モバイル地図 height=${mobileResult.map.height}px（期待 ${expectedHeight}px ±2）`);
     if (mobileResult.alignSelf !== 'start') mobileFailures.push(`モバイル地図 align-self=${mobileResult.alignSelf}（期待 start）`);
     if (mobileResult.map.top + 1 < mobileResult.filters.bottom) mobileFailures.push(`モバイル地図 top=${mobileResult.map.top}px < filter bottom=${mobileResult.filters.bottom}px`);
+    if (!mobileResult.resetHit) mobileFailures.push('スマホの地図の「全国へ戻る」ボタンが押せない');
     if (mobileResult.mobileCityLabels) mobileFailures.push('スマホの地図に都市の札がある');
     if (mobileResult.expanded !== 'true') mobileFailures.push(`MAP aria-expanded=${mobileResult.expanded}`);
     if (mobileResult.tokyoPins !== expectedTokyoPins || mobileResult.restoredPins !== expectedPins) mobileFailures.push(`都市指定と解除後のピン数: ${mobileResult.tokyoPins} → ${mobileResult.restoredPins}（期待 ${expectedTokyoPins} → ${expectedPins}）`);
