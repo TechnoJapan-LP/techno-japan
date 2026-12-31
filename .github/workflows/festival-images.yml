@@ -3,6 +3,10 @@ name: Festival images
 on:
   schedule:
     - cron: '30 3 * * 1' # JST 月曜 12:30。日次 D1 同期は 9:30。
+  workflow_run:
+    workflows: ["D1 festival sync"]
+    types: [completed]
+    branches: [main]
   workflow_dispatch:
     inputs:
       mode:
@@ -20,6 +24,7 @@ concurrency:
 
 jobs:
   images:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -40,7 +45,7 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         shell: bash
         run: |
-          if [[ "$EVENT_NAME" == schedule ]]; then MODE=execute; fi
+          if [[ "$EVENT_NAME" == schedule || "$EVENT_NAME" == workflow_run ]]; then MODE=execute; fi
           if [[ -z "$CLOUDFLARE_API_TOKEN" || -z "$CLOUDFLARE_ACCOUNT_ID" ]]; then
             echo "::notice::D1 のトークンまたはアカウント ID が未登録のため画像取り込みを省略します。"
             exit 0
@@ -73,9 +78,10 @@ jobs:
           query "SELECT name FROM sqlite_master WHERE type='table' AND name='festival_images'" "$work/table.json" ||
             fail image_table_check_failed
 
+          changed_args=()
           if [[ $(cat "$work/table.json") == '[]' ]]; then
             if [[ "$MODE" == execute ]]; then
-              if [[ "$EVENT_NAME" == schedule ]]; then
+              if [[ "$EVENT_NAME" == schedule || "$EVENT_NAME" == workflow_run ]]; then
                 echo "::notice::画像テーブルが未作成のため画像取り込みを省略します。"
                 exit 0
               fi
@@ -83,11 +89,20 @@ jobs:
             fi
             cp "$work/table.json" "$work/previous.json"
           else
+            if [[ "$EVENT_NAME" == workflow_run ]]; then
+              changed_sql=$(cat scripts/db/festival_images_changed.sql) || fail image_changes_read_failed
+              query "$changed_sql" "$work/changed.json" || fail image_changes_read_failed
+              if [[ $(cat "$work/changed.json") == '[]' ]]; then
+                echo "::notice::差分の画像取り込み対象はありません。"
+                exit 0
+              fi
+              changed_args=(--changed "$work/changed.json")
+            fi
             query 'SELECT festival_id, sha, source_image_url, failures FROM festival_images' "$work/previous.json" ||
               fail image_state_read_failed
           fi
 
-          node scripts/db/festival_images.mjs --previous "$work/previous.json" --out "$work/images.sql" ||
+          node scripts/db/festival_images.mjs --previous "$work/previous.json" --out "$work/images.sql" "${changed_args[@]}" ||
             fail image_prepare_failed
           if [[ "$MODE" == execute && -s "$work/images.sql" ]]; then
             d1 --file "$work/images.sql" >"$work/apply.log" 2>&1 || fail image_apply_failed
