@@ -151,7 +151,10 @@ if (window.self === window.top) {
     <h1>世界のフェス</h1>
   </div>
   <p id="world-imported"></p>
-  <p id="world-access"></p>
+  <div class="world-actions">
+    <span id="world-access"></span>
+    <button id="world-relogin" class="btn btn-sm" type="button" hidden>ログインし直す</button>
+  </div>
   <p id="world-status" role="status"></p>
   <button id="world-retry" type="button" class="btn" hidden>再読み込み</button>
   <div class="world-actions" aria-label="世界のフェスの表示">
@@ -789,7 +792,7 @@ if (window.self === window.top) {
 <script src="magazine.js?v=15" defer></script>
 <script type="module" src="article-shortcodes.js?v=18"></script>
 <script src="/festival-programs.js?v=5"></script>
-<script src="cms.js?v=322" defer></script>
-<script src="cms-world.js?v=6" defer></script>
+<script src="cms.js?v=323" defer></script>
+<script src="cms-world.js?v=7" defer></script>
 </body>
 </html>

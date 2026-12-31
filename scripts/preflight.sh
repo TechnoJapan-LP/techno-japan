@@ -206,7 +206,7 @@ echo "▸ 実際に描画して見るもの"
 if [ "$FAST" = "1" ]; then
   skip "ハブページが JS 込みで描ける"
   skip "世界フェス検索の実ブラウザ操作"
-  skip "世界のフェス CMS の閲覧・編集・提案を実ブラウザで操作"
+  skip "世界のフェス CMS の認証・閲覧・編集・提案を実ブラウザで操作"
   skip "CMS フォームの重なり"
   skip "CMS動画・音源の埋め込み"
   skip "地図が全国の会場を出す"
@@ -218,7 +218,7 @@ else
   run_timeout 480 "ハブページが JS 込みで描ける"    python3 scripts/check_hub_pages.py --budget 15000
   run "全ページのスクロール"            node scripts/check_page_scroll.mjs
   run "世界フェス検索の実ブラウザ操作"    node scripts/check_festival_finder.mjs
-  run "世界のフェス CMS の閲覧・編集・提案を実ブラウザで操作" node scripts/check_cms_world_browser.mjs
+  run "世界のフェス CMS の認証・閲覧・編集・提案を実ブラウザで操作" node scripts/check_cms_world_browser.mjs
   run_timeout 600 "読み込み中のずれ（CLS）"       node scripts/check_hub_cls.mjs
   run_timeout 600 "EN画面の可視日本語"       node scripts/check_en_visible_japanese.mjs
   run "CMS フォームの重なり"            node scripts/check_cms_layout.mjs

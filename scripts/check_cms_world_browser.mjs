@@ -139,9 +139,23 @@ try {
   await page('Network.setBlockedURLs', {urls:['https://*']});
   await page('Page.addScriptToEvaluateOnNewDocument', {source:`
     if (location.hostname === '127.0.0.1') {
+      window.testDocumentId = crypto.randomUUID();
       const token = 'a'.repeat(64);
-      localStorage.setItem('cms_token', token);
-      localStorage.setItem('cms_token_exp', String(Date.now() + 60000));
+      const accounts = {
+        baseline:{token, name:'Baseline', role:'admin', shared:false},
+        shared:{token:'b'.repeat(64), name:'', role:'admin', shared:true},
+        a:{token:'c'.repeat(64), name:'Member A', role:'editor', shared:false},
+        b:{token:'d'.repeat(64), name:'Member B', role:'admin', shared:false},
+        refreshed:{token:'e'.repeat(64), name:'Member B', role:'admin', shared:false},
+        failed:{token:'f'.repeat(64), name:'Unavailable', role:'editor', shared:false},
+      };
+      const keepingSession = sessionStorage.getItem('test-reload');
+      if (!keepingSession && !sessionStorage.getItem('test-logout')) {
+        sessionStorage.removeItem('tj_cms_world_session');
+        localStorage.setItem('cms_token', token);
+        localStorage.setItem('cms_token_exp', String(Date.now() + 600000));
+        localStorage.setItem('cms_user', JSON.stringify({name:'Baseline', role:'admin', shared:false}));
+      }
       const fixtures = Array.from({length:950}, (_, i) => ({
         festival_id:'sample-' + i, name:i === 0 ? 'Synthetic Festival' : 'Festival ' + i,
         aliases:[i === 0 ? 'Special Alias' : 'Common Alias'], country:i === 0 ? 'JP' : 'DE',
@@ -152,7 +166,17 @@ try {
         has_official_url:i === 0 ? 0 : 1, brand_status:i === 0 ? 'fixture-status' : 'active', version:1,
       }));
       const realFetch = window.fetch.bind(window);
-      let hasSession = false;
+      let cookieToken = keepingSession ? sessionStorage.getItem('test-cookie') : undefined;
+      window.sessionTrace = [];
+      window.useTestAccount = key => {
+        const {token, name, role, shared} = accounts[key];
+        AUTH_TOKEN = token;
+        localStorage.setItem('cms_token', token);
+        localStorage.setItem('cms_user', JSON.stringify({name, role, shared}));
+        initCmsEditorName();
+        applyCmsRoleUi_();
+        window.sessionTrace = [];
+      };
       window.sessionCalls = 0;
       window.editMode = false;
       window.editorOnly = false;
@@ -193,24 +217,51 @@ try {
         ];
         window.decisionRequests = [];
       };
-      window.expireTestSession = () => { hasSession = false; };
+      window.expireTestSession = () => { cookieToken = undefined; };
       window.fetch = async (url, options) => {
         const target = new URL(url, location.href);
         if (target.hostname === 'script.google.com') {
-          if (options?.method === 'POST') throw new Error('Unexpected GAS write');
+          if (options?.method === 'POST') {
+            const body = JSON.parse(options.body);
+            if (body.action === 'test_expire') {
+              return Response.json(body.cmsAuth === accounts.refreshed.token
+                ? {status:'ok'} : {status:'error', message:'Invalid auth token'});
+            }
+            if (body.action === 'login' && body.userName === 'Member B') {
+              const {token, name, role, shared} = accounts.refreshed;
+              return Response.json({status:'ok', token, expires:Date.now() + 600000, user:{name, role, shared}});
+            }
+            throw new Error('Unexpected GAS write');
+          }
           return Response.json({status:'ok', rows:[]});
         }
         if (target.pathname === '/api/cms/session') {
-          if (options?.method !== 'POST' || JSON.parse(options.body).token !== token) throw new Error('Missing token');
+          if (options?.method === 'DELETE') {
+            sessionStorage.setItem('test-logout', window.failLogout ? 'failed' : 'cleared');
+            if (window.failLogout) throw new TypeError('Synthetic network failure');
+            cookieToken = undefined;
+            sessionStorage.removeItem('test-cookie');
+            return Response.json({});
+          }
+          const requested = JSON.parse(options.body).token;
+          const key = Object.keys(accounts).find(key => accounts[key].token === requested);
+          if (options?.method !== 'POST' || !key) throw new Error('Missing token');
+          window.sessionTrace.push('exchange:' + key);
           window.sessionCalls++;
-          hasSession = true;
+          if (key === 'failed') return Response.json({}, {status:502});
+          cookieToken = requested;
+          sessionStorage.setItem('test-cookie', requested);
           return Response.json({});
         }
         if (!target.pathname.startsWith('/api/cms/')) return realFetch(url, options);
-        if (!hasSession) return Response.json({}, {status:401});
+        const identity = Object.values(accounts).find(account => account.token === cookieToken);
+        window.sessionTrace.push(target.pathname + ':' + (identity?.name || 'shared'));
+        if (!identity || new Headers(options?.headers).get('X-CMS-Session-Mark') !==
+            (await sha256(cookieToken)).slice(0, 32)) return Response.json({}, {status:401});
         if (target.pathname === '/api/cms/me') {
-          return Response.json({source:window.editMode ? 'cms' : 'airtable',
-            can_edit:window.editMode, can_admin:window.editMode && !window.editorOnly});
+          return Response.json({source:window.editMode ? 'cms' : 'airtable', name:identity.name,
+            shared:identity.shared, can_edit:window.editMode && !identity.shared,
+            can_admin:window.editMode && !identity.shared && identity.role === 'admin' && !window.editorOnly});
         }
         if (target.pathname === '/api/cms/proposals') {
           return Response.json({count:proposals.length, batches:proposals.length ? [{
@@ -350,6 +401,7 @@ try {
     ]);
     assert.ok(detailFields.gaps.every(gap => gap >= 8), JSON.stringify(detailFields.gaps));
     await click('#world-back', true);
+    await until(() => !document.querySelector('#world-list').hidden);
     assert.equal(await evaluate(() => document.querySelector('#world-query').value), 'special alias');
 
     await evaluate(() => {
@@ -442,12 +494,13 @@ try {
       document.querySelector('#world-record').textContent.includes('sample-0-2030-2') &&
       document.documentElement.scrollWidth <= innerWidth));
     await click('#world-back', true);
+    await until(() => !document.querySelector('#world-list').hidden);
     await click('#world-add', true);
     await input('#world-record input[name="name"]', 'New Synthetic Fest');
     assert.equal(await evaluate(() => document.querySelector('input[name="festival_id"]').value), 'new-synthetic-fest');
     await click('#world-back', true);
     await click('#world-discard', true);
-    assert.ok(await evaluate(() => !document.querySelector('#world-list').hidden));
+    await until(() => !document.querySelector('#world-list').hidden);
     console.log(`✅ ${url} ${width}×900: 原本切り替え時の取り込み日時と案内、編集、確認、競合選択、保存、開催回追加、未保存確認、危険な値の無効化`);
 
     await evaluate(() => { window.editorOnly = true; });
@@ -493,6 +546,99 @@ try {
       ['edition-9', 'edition-10'],
     ]);
     console.log(`✅ ${url} ${width}×900: 承認12件を10件と2件に分け、親フェスを先に送信`);
+
+    async function switchAccount(key, name, canEdit) {
+      await evaluate(key => window.useTestAccount(key), key);
+      await click('#world-list-tab', true);
+      await until(() => !document.querySelector('#world-list').hidden);
+      const trace = await evaluate(() => window.sessionTrace);
+      assert.equal(trace[0], 'exchange:' + key);
+      assert.equal(trace.filter(entry => entry.startsWith('exchange:')).length, 1);
+      assert.ok(trace.slice(1).every(entry => entry.endsWith(':' + name)), JSON.stringify(trace));
+      assert.equal(await evaluate(() => !document.querySelector('#world-add').hidden), canEdit);
+    }
+
+    await switchAccount('shared', 'shared', false);
+    assert.equal(await evaluate(() => document.querySelector('#world-access').textContent),
+      '共通パスワードでログイン中のため、見るだけです。ログアウトして、メンバー登録した名前とパスワードで入ると編集できます。');
+    assert.ok(await evaluate(() => document.querySelector('#cms-editor-name').textContent.includes('（共通パスワード）') &&
+      !document.querySelector('#world-relogin').hidden && document.documentElement.scrollWidth <= innerWidth));
+    await switchAccount('a', 'Member A', true);
+    await switchAccount('shared', 'shared', false);
+    await switchAccount('a', 'Member A', true);
+    await switchAccount('b', 'Member B', true);
+    assert.ok(await evaluate(() => document.querySelector('#world-relogin').hidden));
+
+    await evaluate(() => window.useTestAccount('failed'));
+    await click('#world-list-tab', true);
+    await until(() => document.querySelector('#world-status').textContent.includes('ログインし直して'));
+    assert.deepEqual(await evaluate(() => window.sessionTrace), ['exchange:failed']);
+    assert.equal(await evaluate(() => sessionStorage.getItem('tj_cms_world_session')), null);
+
+    await switchAccount('b', 'Member B', true);
+    await evaluate(() => {
+      window.sessionTrace = [];
+      window.recoveredGas = fetch(GAS_URL, {method:'POST', body:JSON.stringify({action:'test_expire'})})
+        .then(response => response.json());
+    });
+    await until(() => !document.querySelector('#cms-login').hidden);
+    await input('#cms-login [name="userName"]', 'Member B');
+    await input('#cms-login [name="password"]', 'synthetic-password');
+    await click('#cms-login button[type="submit"]', true);
+    assert.deepEqual(await evaluate(() => window.recoveredGas), {status:'ok'});
+    await click('#world-list-tab', true);
+    await until(() => !document.querySelector('#world-list').hidden);
+    assert.equal(await evaluate(() => window.sessionTrace[0]), 'exchange:refreshed');
+    assert.equal(await evaluate(() => window.sessionTrace.filter(entry => entry.startsWith('exchange:')).length), 1);
+    assert.match(await evaluate(() => sessionStorage.getItem('tj_cms_world_session')), /^[a-f0-9]{32}$/);
+
+    await click('#world-add', true);
+    await input('#world-record input[name="name"]', 'Unsaved Synthetic Fest');
+    await evaluate(() => window.cmsLogout());
+    await click('#world-keep-editing', true);
+    assert.equal(await evaluate(() => document.querySelector('#world-record input[name="name"]').value), 'Unsaved Synthetic Fest');
+    assert.equal(await evaluate(() => sessionStorage.getItem('test-logout')), null);
+    await until(() => !document.querySelector('.world-dialog'));
+    await click('#world-back', true);
+    await click('#world-discard', true);
+    await until(() => !document.querySelector('#world-list').hidden);
+
+    const documentId = await evaluate(() => {
+      sessionStorage.setItem('test-reload', '1');
+      return window.testDocumentId;
+    });
+    await page('Page.reload');
+    await until(id => window.testDocumentId && window.testDocumentId !== id &&
+      document.readyState === 'complete' && typeof window.openCmsWorld === 'function', documentId);
+    if (width === 390) {
+      await click('.cms-menu-toggle');
+      await wait(350);
+    }
+    await click('.sidebar nav button[onclick*="world"]');
+    if (width === 390) await until(() => document.querySelector('.sidebar').getBoundingClientRect().right <= 0);
+    await until(() => document.querySelector('#world-count').textContent === '950 件');
+    assert.equal(await evaluate(() => window.sessionCalls), 0);
+    await evaluate(() => {
+      sessionStorage.removeItem('test-reload');
+      window.editMode = true;
+    });
+
+    await switchAccount('shared', 'shared', false);
+    await evaluate(fail => { window.failLogout = fail; }, width === 390);
+    await click('#world-relogin', true);
+    await until(() => document.querySelector('#cms-login')?.hidden === false &&
+      ['cleared', 'failed'].includes(sessionStorage.getItem('test-logout')));
+    assert.deepEqual(await evaluate(() => [
+      sessionStorage.getItem('test-logout'), sessionStorage.getItem('tj_cms_world_session'),
+      localStorage.getItem('cms_token'), localStorage.getItem('cms_user'),
+    ]), [width === 390 ? 'failed' : 'cleared', null, null, null]);
+    assert.equal(await evaluate(() => sessionStorage.getItem('test-cookie') !== null), width === 390);
+    await evaluate(() => {
+      sessionStorage.removeItem('test-logout');
+      sessionStorage.removeItem('test-cookie');
+    });
+    console.log(`✅ ${url} ${width}×900: 共通・個人の切り替え、交換失敗、GAS再認証、未保存確認、ログアウト（DELETE ${width === 390 ? '通信失敗' : '成功'}）`);
+
 
 
   }

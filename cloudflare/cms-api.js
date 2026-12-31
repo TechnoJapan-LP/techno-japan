@@ -5,6 +5,7 @@ const SITE = 'https://techno-japan.media';
 const GAS = 'https://script.google.com/macros/s/AKfycbxhJ6rtGoAirNyV5TtBvzWHNOT8RuB0nfDjwglmdu8ClhpWZ-OXSbMM4UyFE_7ZsV-Lpg/exec';
 const COOKIE = '__Secure-tj_cms';
 const TTL = 1800;
+const COOKIE_ATTRIBUTES = 'Path=/api/cms; HttpOnly; Secure; SameSite=Strict';
 const encoder = new TextEncoder();
 
 function json(body, status = 200, headers = {}) {
@@ -33,6 +34,11 @@ function signingKey(secret) {
     false, ['sign', 'verify']);
 }
 
+async function tokenMark(token) {
+  const digest = await crypto.subtle.digest('SHA-256', encoder.encode(token));
+  return Array.from(new Uint8Array(digest).slice(0, 16), byte => byte.toString(16).padStart(2, '0')).join('');
+}
+
 async function issueSession(body, env) {
   const token = body?.token;
   if (typeof token !== 'string' || token.length !== 64 || !/^[a-f0-9]{64}$/i.test(token)) {
@@ -57,12 +63,12 @@ async function issueSession(body, env) {
   if (encoder.encode(user.uid).length > 512) return error(401, 'unauthorized');
   const payload = encode(encoder.encode(JSON.stringify({
     v:2, uid:user.uid, name:String(user.name ?? '').slice(0, 100),
-    role:user.role, shared:user.shared === true, exp:Math.floor(Date.now() / 1000) + TTL,
+    role:user.role, shared:user.shared === true, mark:await tokenMark(token), exp:Math.floor(Date.now() / 1000) + TTL,
   })));
   const key = await signingKey(env.CMS_SESSION_SECRET);
   const signature = encode(new Uint8Array(await crypto.subtle.sign('HMAC', key, encoder.encode(payload))));
   return json('{}', 200, {'Set-Cookie':
-    `${COOKIE}=${payload}.${signature}; Max-Age=${TTL}; Path=/api/cms; HttpOnly; Secure; SameSite=Strict`});
+    `${COOKIE}=${payload}.${signature}; Max-Age=${TTL}; ${COOKIE_ATTRIBUTES}`});
 }
 
 async function authorized(request, env) {
@@ -181,6 +187,7 @@ export async function cmsApi(request, env) {
   if (url.origin !== SITE) return error(404, 'not_found');
   const path = url.pathname.slice('/api/cms/'.length);
   const session = path === 'session';
+  const clearSession = session && request.method === 'DELETE';
   const list = path === 'festivals';
   const me = path === 'me';
   const detail = path.match(/^festivals\/([a-z0-9-]+)$/);
@@ -189,13 +196,15 @@ export async function cmsApi(request, env) {
   const submit = proposals && request.method === 'POST';
   const edit = editRoute(path, request.method);
   if (!session && !list && !detail && !me && !edit && !proposals && !decide) return error(404, 'not_found');
-  if (!edit && !submit && request.method !== (session || decide ? 'POST' : 'GET')) {
-    return error(405, 'method_not_allowed', {Allow:proposals ? 'GET, POST' : session || decide ? 'POST' : 'GET'});
+  if (!clearSession && !edit && !submit && request.method !== (session || decide ? 'POST' : 'GET')) {
+    return error(405, 'method_not_allowed', {Allow:proposals ? 'GET, POST' : session ? 'POST, DELETE' : decide ? 'POST' : 'GET'});
   }
   const bearer = request.headers.get('Authorization')?.startsWith('Bearer ');
   if (!session && bearer && !env.CMS_AGENT_TOKEN) return error(401, 'unauthorized');
   if (session || edit || submit || decide) {
     if (!(submit && bearer) && request.headers.get('Origin') !== SITE) return error(403, 'invalid_origin');
+    if (clearSession) return json('{}', 200, {'Set-Cookie':
+      `${COOKIE}=; Max-Age=0; ${COOKIE_ATTRIBUTES}`});
     if (request.headers.get('Content-Type')?.split(';')[0].trim().toLowerCase() !== 'application/json') {
       return error(415, 'invalid_content_type');
     }
@@ -208,7 +217,8 @@ export async function cmsApi(request, env) {
       return input.status ? error(input.status, input.code) : await issueSession(input.body, env);
     }
     const user = await authorized(request, env);
-    if (!user) return error(401, 'unauthorized');
+    const mark = request.headers.get('X-CMS-Session-Mark');
+    if (!user || (mark !== null && !user.bearer && mark !== user.mark)) return error(401, 'unauthorized');
     if (proposals || decide) {
       let result;
       if (submit || decide) {
