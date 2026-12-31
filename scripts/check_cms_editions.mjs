@@ -137,6 +137,8 @@ function makePastEditionDom(c) {
   return nodes;
 }
 
+// CMS は年を日本時間で判定する。年を固定で書くと年が変わった日に、実行環境の時刻で書くと UTC のサーバーで元日の朝9時まで落ちる。
+const THIS_YEAR = Number(new Intl.DateTimeFormat('en-CA', { timeZone:'Asia/Tokyo', year:'numeric' }).format(new Date()));
 const results = [];
 const check = (name, pass, detail) => { results.push([name, pass, detail]); };
 check('開催回追加UIは単一ボタンで次回作成ボタンを持たない',
@@ -147,18 +149,18 @@ check('開催回追加UIは単一ボタンで次回作成ボタンを持たな�
 {
   const c = makeCtx();
   c.__T.editions.length = 0;
-  c.__T.editions.push({ year:'2025', edition:'2', location:'latest venue', location_ja:'最新会場', pref:'Tokyo', venueId:'v1', address:'Address', lat:'35', lng:'139', lineup:['DJ'] }, { year:'2020-2' }, { year:'1998' });
+  c.__T.editions.push({ year:String(THIS_YEAR - 1), edition:'2', location:'latest venue', location_ja:'最新会場', pref:'Tokyo', venueId:'v1', address:'Address', lat:'35', lng:'139', lineup:['DJ'] }, { year:'2020-2' }, { year:'1998' });
   const nodes = makePastEditionDom(c);
   c.toast = (message, kind) => { c.__pastToast = {message, kind}; };
   c.markFormDirty = () => { c.__pastDirty = true; };
   c.renderEditions = () => {};
   c.refreshDetailPreviewSafely_ = () => {};
   c.__T.showEditionAddInput();
-  check('追加年の初期値は既存の最新年＋1', nodes['edition-add-year'].value === '2026', nodes['edition-add-year'].value);
-  nodes['edition-add-year'].value = '2026';
+  check('追加年の初期値は既存の最新年＋1', nodes['edition-add-year'].value === String(THIS_YEAR), nodes['edition-add-year'].value);
+  nodes['edition-add-year'].value = String(THIS_YEAR);
   c.__T.addEdition();
   const next = c.__T.editions.at(-1);
-  check('次の回は会場類を引き継ぎ回数を+1', next?.year === '2026' && next.edition === '3' && next.location === 'latest venue' && next.pref === 'Tokyo' && next.status === 'announced', JSON.stringify(next));
+  check('次の回は会場類を引き継ぎ回数を+1', next?.year === String(THIS_YEAR) && next.edition === '3' && next.location === 'latest venue' && next.pref === 'Tokyo' && next.status === 'announced', JSON.stringify(next));
   check('次の回の日程・LINEUPは空', next?.date === '' && next?.ticketUrl === '' && next?.flyer === '' && next?.lineup?.length === 0, JSON.stringify(next));
   check('作成成功後は年入力行を閉じる', nodes['edition-add-input'].hidden === true, String(nodes['edition-add-input'].hidden));
   c.__T.showEditionAddInput();
@@ -176,7 +178,7 @@ check('開催回追加UIは単一ボタンで次回作成ボタンを持たな�
   c.__T.addEdition();
   check('同じ年はエラーで追加しない', c.__pastToast?.kind === 'error' && c.__T.editions.length === 5, c.__pastToast?.message || 'toastなし');
   check('同じ年のエラー時は入力行と値を保持する', nodes['edition-add-input'].hidden === false && nodes['edition-add-year'].value === '1997', `${nodes['edition-add-input'].hidden} / ${nodes['edition-add-year'].value}`);
-  nodes['edition-add-year'].value = String(new Date().getFullYear() + 6);
+  nodes['edition-add-year'].value = String(THIS_YEAR + 6);
   c.__T.addEdition();
   check('今年+6年以上は範囲外エラー', c.__pastToast?.kind === 'error' && c.__pastToast.message.includes('範囲'), c.__pastToast?.message || 'toastなし');
 }
@@ -458,7 +460,7 @@ for (const section of ['venue', 'artist', 'article', 'festival']) {
   c.__T.editions.push({ year: '2026' }, { year: '2026-2' });
   check('同年連番を同じ年として次年を求める', c.__T.nextEditionYear() === '2027', c.__T.nextEditionYear());
   c.__T.editions.length = 0;
-  check('開催回が空なら今年を求める', c.__T.nextEditionYear() === String(new Date().getFullYear()), c.__T.nextEditionYear());
+  check('開催回が空なら今年を求める', c.__T.nextEditionYear() === String(THIS_YEAR), c.__T.nextEditionYear());
 
   c.__T.editions.push({ year: '2026', date: '2026-08-15' });
   const nodes = makePastEditionDom(c);
