@@ -260,10 +260,14 @@ function existingState(rows) {
 }
 
 export async function festivalImages({
-  base = baseUrl, request = connect, previous = [], only, previewDir, now = () => new Date(),
+  base = baseUrl, request = connect, previous = [], only, changed, previewDir, now = () => new Date(),
 } = {}) {
+  if (only && changed) throw new Failure('arguments');
+  const summary = { checked: 0, updated: 0, unchanged: 0, reset: 0, removed: 0, failures: {} };
+  if (changed?.size === 0) return { summary, sql: '' };
   const state = existingState(previous);
   const get = crawler(request);
+  const stamp = now().toISOString();
   const items = await readFestivals(async (url, { signal }) => {
     const reply = await get(url, 'api', signal);
     return new Response(reply.body, { status: reply.status });
@@ -273,17 +277,16 @@ export async function festivalImages({
     throw new Failure('festival_api');
   }
   if (previewDir) await mkdir(previewDir, { recursive: true });
-  const summary = { checked: 0, updated: 0, unchanged: 0, reset: 0, removed: 0, failures: {} };
   const sql = [];
-  const stamp = now().toISOString();
   function remove(id) {
     if (!state.has(id)) return;
     summary.removed++;
     if (!only) sql.push(deleteRow(id));
   }
 
-  if (!only) for (const id of state.keys()) if (!ids.has(id)) remove(id);
-  const selected = items.filter(item => !only || only.has(item.festival_id));
+  if (!only && !changed) for (const id of state.keys()) if (!ids.has(id)) remove(id);
+  const selection = changed ?? only;
+  const selected = items.filter(item => !selection || selection.has(item.festival_id));
   let index = 0;
   async function worker() {
     while (index < selected.length) {
@@ -322,6 +325,7 @@ export async function festivalImages({
           continue;
         }
         summary.failures[reason] = (summary.failures[reason] ?? 0) + 1;
+        if (changed) continue;
         if (old?.failures === 2) remove(id);
         else if (old && !only) sql.push(`UPDATE festival_images SET failures = failures + 1 WHERE festival_id = ${sqlText(id)};\n`);
         continue;
@@ -329,10 +333,12 @@ export async function festivalImages({
       if (previewDir) await writeFile(join(previewDir, id + '.webp'), webp);
       const sha = createHash('sha256').update(webp).digest('hex');
       if (sha === old?.sha) {
-        if (old.failures) {
-          summary.reset++;
-          if (!only) sql.push(`UPDATE festival_images SET failures = 0 WHERE festival_id = ${sqlText(id)};\n`);
-        } else summary.unchanged++;
+        if (old.failures) summary.reset++;
+        else summary.unchanged++;
+        if (!only && (changed || old.failures)) {
+          const fetchedAt = changed ? `, fetched_at = ${sqlText(stamp)}` : '';
+          sql.push(`UPDATE festival_images SET failures = 0${fetchedAt} WHERE festival_id = ${sqlText(id)};\n`);
+        }
       } else {
         summary.updated++;
         if (!only) {
@@ -353,16 +359,31 @@ source_image_url=excluded.source_image_url, source_page_url=excluded.source_page
 async function main() {
   try {
     const { values } = parseArgs({ options: {
-      previous: { type: 'string' }, out: { type: 'string' }, only: { type: 'string' }, 'preview-dir': { type: 'string' },
+      previous: { type: 'string' }, out: { type: 'string' }, only: { type: 'string' },
+      changed: { type: 'string' }, 'preview-dir': { type: 'string' },
     } });
     const only = values.only === undefined ? undefined : new Set(values.only.split(','));
     if (only && ![...only].every(validId)) throw new Failure('arguments');
+    let changed;
+    if (values.changed !== undefined) {
+      if (only) throw new Failure('arguments');
+      const rows = await readFile(values.changed, 'utf8').then(JSON.parse).catch(() => {
+        throw new Failure('arguments');
+      });
+      if (!Array.isArray(rows) || !rows.every(row => validId(row?.festival_id) && Object.keys(row).length === 1)) {
+        throw new Failure('arguments');
+      }
+      changed = new Set(rows.map(row => row.festival_id));
+    }
     const previous = values.previous ? JSON.parse(await readFile(values.previous, 'utf8')) : [];
-    const { summary, sql } = await festivalImages({ previous, only, previewDir: values['preview-dir'] });
+    const { summary, sql } = await festivalImages({ previous, only, changed, previewDir: values['preview-dir'] });
     if (!only && values.out) await writeFile(values.out, sql, { mode: 0o600 });
     console.log(JSON.stringify(summary));
   } catch (error) {
-    console.error(JSON.stringify({ error: error instanceof Failure ? error.message : 'input_or_output' }));
+    const changedArgError = error.code?.startsWith('ERR_PARSE_ARGS_')
+      && process.argv.slice(2).some(arg => arg === '--changed' || arg.startsWith('--changed='));
+    const reason = error instanceof Failure ? error.message : changedArgError ? 'arguments' : 'input_or_output';
+    console.error(JSON.stringify({ error: reason }));
     process.exitCode = 1;
   }
 }

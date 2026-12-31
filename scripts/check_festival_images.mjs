@@ -1,7 +1,7 @@
 import { fileURLToPath } from 'node:url';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdtemp, readFile, rm } from 'node:fs/promises';
+import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { Readable } from 'node:stream';
 import { gzipSync } from 'node:zlib';
 import { tmpdir } from 'node:os';
@@ -254,8 +254,151 @@ print(json.dumps([image.size, sorted(set(image.info) & {"exif", "icc_profile", "
   assert.equal(cli.stdout, '');
   assert.deepEqual(JSON.parse(cli.stderr), { error: 'arguments' });
   assert.doesNotMatch(JSON.stringify(test.summary), /Sensitive Festival Name|sunice-festival|https?:\/\//);
+
+  apiStatus = 200;
+  imageStatus = 200;
+  apiItems = items.map(item => item.festival_id === 'wide' ? {
+    ...item,
+    next_edition: { date_start: '2031-01-01', date_end: null, source_url: null, event_status: 'scheduled', date_precision: 'day' },
+  } : item);
+  db.prepare("UPDATE festival_images SET sha = ?, fetched_at = 'old' WHERE festival_id = 'wide'").run('a'.repeat(64));
+  for (const id of ['past', 'no-url', 'sns', 'sunice-festival']) add.run(id, 'a'.repeat(64));
+  const readRow = db.prepare('SELECT * FROM festival_images WHERE festival_id = ?');
+  const past = readRow.get('past');
+  const unselected = readRow.get('no-url');
+  const stamp = '2030-12-30T00:00:00.000Z';
+  seen.clear();
+  const changed = await run({
+    changed: new Set(['square', 'wide', 'past', 'sunice-festival', 'sns']),
+    now: () => {
+      assert.equal(seen.size, 0, 'API に接続する前に時刻を決める');
+      return new Date(stamp);
+    },
+  });
+  assert.deepEqual(changed.summary, {
+    checked: 2, updated: 2, unchanged: 0, reset: 0, removed: 2, failures: {},
+  });
+  db.exec(changed.sql);
+  for (const row of stored) {
+    assert.deepEqual({ ...readRow.get(row.festival_id) }, { ...row, fetched_at: stamp });
+  }
+  assert.deepEqual(readRow.get('past'), past);
+  assert.deepEqual(readRow.get('no-url'), unselected);
+  assert.equal(readRow.get('sunice-festival'), undefined);
+  assert.equal(readRow.get('sns'), undefined);
+  assert.ok(!seen.has('never.test/sunice'));
+
+  const newer = '2030-12-31T00:00:00.000Z';
+  const squareOnly = { changed: new Set(['square']), now: () => new Date(newer) };
+  const before = readRow.get('square');
+  const same = await run(squareOnly);
+  assert.equal(same.summary.unchanged, 1);
+  db.exec(same.sql);
+  assert.deepEqual({ ...readRow.get('square') }, { ...before, fetched_at: newer });
+  imageStatus = 500;
+  for (const failures of [0, 2]) {
+    db.prepare("UPDATE festival_images SET failures = ? WHERE festival_id = 'square'").run(failures);
+    const previousRow = readRow.get('square');
+    const failed = await run(squareOnly);
+    assert.deepEqual(failed.summary.failures, { image_http: 1 });
+    assert.equal(failed.sql, '');
+    assert.deepEqual(readRow.get('square'), previousRow);
+  }
+  imageStatus = 200;
+  const reset = await run(squareOnly);
+  assert.equal(reset.summary.reset, 1);
+  db.exec(reset.sql);
+  assert.deepEqual({ ...readRow.get('square') }, { ...before, fetched_at: newer });
+  apiItems = [];
+  await assert.rejects(run(squareOnly), /festival_api/);
+  seen.clear();
+  const empty = await run({ changed: new Set() });
+  assert.equal(seen.size, 0);
+  assert.deepEqual(empty, {
+    summary: { checked: 0, updated: 0, unchanged: 0, reset: 0, removed: 0, failures: {} }, sql: '',
+  });
+
+  const changedFile = join(dir, 'changed.json');
+  const out = join(dir, 'images.sql');
+  function changedCli(...args) {
+    return spawnSync(process.execPath, ['scripts/db/festival_images.mjs', '--changed', changedFile, ...args], {
+      encoding: 'utf8', timeout: 5000,
+    });
+  }
+  for (const [source, args] of [
+    ['{private-input', []],
+    ['{"festival_id":"private-input"}', []],
+    ['[{"festival_id":"Private Input"}]', []],
+    ['[{"festival_id":"private-input","extra":true}]', []],
+    ['[{"festival_id":"private-input"}]', ['--only', 'square']],
+  ]) {
+    await writeFile(changedFile, source);
+    const result = changedCli(...args);
+    assert.equal(result.status, 1);
+    assert.equal(result.stdout, '');
+    assert.equal(result.stderr.trim(), '{"error":"arguments"}');
+  }
+  const missingPath = spawnSync(process.execPath, ['scripts/db/festival_images.mjs', '--changed'], {
+    encoding: 'utf8', timeout: 5000,
+  });
+  assert.equal(missingPath.status, 1);
+  assert.equal(missingPath.stdout, '');
+  assert.equal(missingPath.stderr.trim(), '{"error":"arguments"}');
+  await writeFile(changedFile, '[]');
+  await writeFile(out, 'stale');
+  const emptyCli = changedCli('--out', out);
+  assert.equal(emptyCli.status, 0);
+  assert.deepEqual(JSON.parse(emptyCli.stdout), empty.summary);
+  assert.equal(await readFile(out, 'utf8'), '');
 } finally {
   db.close();
   await rm(dir, { recursive: true, force: true });
+}
+
+const changedSql = await readFile(new URL('./db/festival_images_changed.sql', import.meta.url), 'utf8');
+const workflow = await readFile(new URL('../.github/workflows/festival-images.yml', import.meta.url), 'utf8');
+assert.ok(workflow.includes('$(cat scripts/db/festival_images_changed.sql)'));
+assert.match(changedSql, /^(SELECT|WITH)\b/);
+const changesDb = new DatabaseSync(':memory:');
+try {
+  for (const migration of ['0001_init.sql', '0002_festival_images.sql']) {
+    changesDb.exec(await readFile(new URL('../migrations/' + migration, import.meta.url), 'utf8'));
+  }
+  const festival = changesDb.prepare("INSERT INTO festivals (festival_id, name, coverage_tier, owner, updated_at) VALUES (?, 'Fixture', 'directory', 'lp', ?)");
+  const edition = changesDb.prepare("INSERT INTO editions (edition_id, festival_id, event_status, owner, updated_at) VALUES (?, ?, 'scheduled', 'lp', ?)");
+  const image = changesDb.prepare("INSERT INTO festival_images VALUES (?, 'sha', X'00', 'image', 'page', ?, 0)");
+  const recent = '2030-01-03T12:00:00.000Z';
+  const old = '2029-12-31 00:00:00';
+  const invalid = 'invalid';
+  const expected = [];
+  for (const [id, updated, fetched, selected, editions = []] of [
+    ['inside', '2030-01-01 00:00:00.001', null, true],
+    ['boundary-iso', '2030-01-01T00:00:00.000Z', null, true],
+    ['boundary-space', '2030-01-01 00:00:00', null, true],
+    ['boundary-offset', '2029-12-31T19:00:00.000000-05:00', null, true],
+    ['outside', '2030-01-01T00:59:59.999+01:00', null, false],
+    ['new', recent, null, true],
+    ['edition-only', old, '2030-01-03 19:59:59', true, [recent, invalid, old]],
+    ['festival-newer', recent, null, true, [old]],
+    ['before-grace', recent, '2030-01-03 19:59:59', true],
+    ['at-grace', recent, '2030-01-03T20:00:00.000Z', false],
+    ['at-grace-offset', recent, '2030-01-03T15:00:00.000000-05:00', false],
+    ['after-grace', recent, '2030-01-03 20:00:00.001', false],
+    ['invalid-image', recent, invalid, true],
+    ['invalid-edition', recent, null, true, [invalid]],
+    ['invalid-festival', invalid, null, true, ['2030-01-03T12:00:00.123456+00:00']],
+    ['invalid-both', invalid, null, false, [invalid]],
+  ]) {
+    festival.run(id, updated);
+    if (fetched !== null) image.run(id, fetched);
+    editions.forEach((at, index) => edition.run(id + '-' + index, id, at));
+    if (selected) expected.push(id);
+  }
+  // 境界の検査で時計の進み方に依存しないよう、現在時刻だけを固定する。
+  const rows = changesDb.prepare(changedSql.replaceAll("'now'", "'2030-01-04 00:00:00'")).all();
+  assert.deepEqual(rows.map(row => ({ ...row })).sort((a, b) => a.festival_id.localeCompare(b.festival_id)),
+    expected.sort((a, b) => a.localeCompare(b)).map(festival_id => ({ festival_id })));
+} finally {
+  changesDb.close();
 }
 console.log('✅ フェス画像取り込み（手元の応答・WebP・SQLite）');
