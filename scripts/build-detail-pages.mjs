@@ -104,7 +104,7 @@ const SEARCH_JS_VERSION = 16;
 const LANG_TOGGLE_VERSION = 4;
 const SUBMIT_FORM_VERSION = 7;
 const WRITER_FORM_VERSION = 3;
-const MAGAZINE_JS_VERSION = 15;   // 15: ニュース一覧から外した記事の地域判定を削除
+const MAGAZINE_JS_VERSION = 16;   // 16: 記事の種類に COLUMN を追加。15: ニュース一覧から外した記事の地域判定を削除
 // 13: 分け方の表の日本語の名前を外し、日英とも英語（編集部の決定（2026-12-23））。12: main の取り込み（Google のお気に入りリンク。main 側は 9）。11: 段B の直し（ガイドの説明文を今ある記事に合わせる）。10: ユニット4（分け方の表 TJ_TAXONOMY と地域の関数）。9: 2026-12 日本時間の今日（tjMagTodayJst）と時期の範囲（tjMagPeriodRange）
 const FAVORITES_JS_VERSION = 7;   // 2026-12-18 ハートの色を明るい色に固定
 const MAP_TILES_JS_VERSION = 2;
@@ -131,7 +131,8 @@ const TJ_TAXONOMY = {
     { value: 'FESTIVAL&RAVE', en: 'Festivals & Raves', enLabel: 'Festival & Rave', enDesc: 'Before the gates open: dates, site, line-up and how to get there' },
     { value: 'INTERVIEW', en: 'Interviews', enLabel: 'Interview', enDesc: 'Conversations with artists and organisers' },
     { value: 'REPORT', en: 'Reports', enLabel: 'Report', enDesc: 'What we saw on the floor' },
-    { value: 'GUIDE', en: 'Guides', enLabel: 'Guide', enDesc: 'Round-ups of upcoming festivals, by month and by region' }
+    { value: 'GUIDE', en: 'Guides', enLabel: 'Guide', enDesc: 'Round-ups of upcoming festivals, by month and by region' },
+    { value: 'COLUMN', en: 'Columns', enLabel: 'Column', enDesc: 'Essays and points of view' }
   ],
   regions: [
     { value: 'tokyo', en: 'Tokyo', places: ['tokyo', 'shibuya', 'ebisu', 'daikanyama', 'nakameguro', 'omotesando', 'jingumae', 'hatagaya'] },
@@ -1147,7 +1148,7 @@ function makeEntityResolver(data, festivalData = null, artistData = null) {
   return (html, lang = 'en', articleId) => {
     const entityHtml = String(html || '').replace(ENTITY_MARK_RE, (m, type, id, label) => {
     const rec = (table[type] || []).find((x) => x.id === id);
-    const name = label || (rec && (rec.name || rec.title)) || id;
+    const name = label || (rec && localizedValue(rec.name || rec.title, '', rec.name_en || rec.title_en, lang)) || id;
     const dir = type === 'article' ? 'articles' : type + 's';
     return `<a class="entity-link" href="/${dir}/${id}.html">${esc(name)}</a>`;
     });

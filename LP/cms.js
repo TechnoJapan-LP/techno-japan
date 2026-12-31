@@ -3185,6 +3185,7 @@ async function openArticleGeneratedPreview(){
   const win = window.open('', '_blank');
   if (!win) return toast('ポップアップがブロックされています', 'warning');
   win.document.write('<!doctype html><html><head><meta charset="utf-8"><title>読み込み中</title></head><body>読み込み中</body></html>');
+  const editingId = previewArticleValue_('ar-id');
   const body = getArticleBodyForSave();
   const rawTitle = previewArticleValue_('ar-title') || 'ARTICLE PREVIEW';
   const title = previewStripTitleMarkdown_(rawTitle) || 'ARTICLE PREVIEW';
@@ -3216,7 +3217,6 @@ async function openArticleGeneratedPreview(){
     return doc;
   };
   try {
-    const editingId = previewArticleValue_('ar-id');
     if (editingId) {
       try { templateDoc = await fetchTemplate(editingId); templateId = editingId; } catch (error) { templateError = error.message; }
     }
@@ -3275,8 +3275,13 @@ async function openArticleGeneratedPreview(){
     doc.title = title + ' — TECHNO JAPAN';
     doc.querySelectorAll('script[type="application/ld+json"]').forEach(script => script.remove());
     if (!doc.querySelector('meta[name="robots"]')) { const robots = doc.createElement('meta'); robots.name = 'robots'; robots.content = 'noindex'; doc.head.appendChild(robots); }
-    const label = doc.createElement('div'); label.textContent = !templateFromRss && templateId === previewArticleValue_('ar-id') ? 'PREVIEW' : 'PREVIEW · 関連記事・関連フェスは公開時に決まります';
-    label.style.cssText = 'position:fixed;right:12px;bottom:12px;pointer-events:none;z-index:2147483647;padding:6px 9px;background:rgba(8,8,8,.85);color:#fff;font:10px/1.2 monospace;letter-spacing:.08em'; doc.body.appendChild(label);
+    doc.documentElement.dataset.previewId = editingId || 'article-preview';
+    const label = doc.createElement('div'); label.className = 'tj-preview-label';
+    label.textContent = !templateFromRss && templateId === editingId ? 'PREVIEW' : 'PREVIEW · 関連記事・関連フェスは公開時に決まります';
+    label.style.cssText = 'position:fixed;left:12px;bottom:12px;pointer-events:none;z-index:2147483647;padding:6px 9px;background:rgba(8,8,8,.85);color:#fff;font:10px/1.2 monospace;letter-spacing:.08em'; doc.body.appendChild(label);
+    for (const src of ['/vendor/modern-screenshot-4.7.0/index.js?v=1', '/article-preview-export.js?v=1']) {
+      const script = doc.createElement('script'); script.src = src; script.defer = true; doc.head.appendChild(script);
+    }
     win.document.open(); win.document.write('<!doctype html>' + doc.documentElement.outerHTML); win.document.close();
   } catch (error) {
     console.error('Article generated preview failed:', error);
@@ -4055,7 +4060,7 @@ const ARTICLE_BODY_HELP = [
     { name: '雛形', how: '「📄 テンプレ」: イベントレポート / インタビュー / ニュース / 週間まとめ / フェスまとめ / コラム', note: '', action: 'toggleTemplateMenu' },
     { name: '集中モード', how: '「⛶ 集中モード」または ⌘⇧F。全画面で執筆、プレビューは右に固定できる', note: '', action: 'toggleFocusMode' },
     { name: 'プレビュー', how: '「プレビュー」（横に並べて即時反映）', note: '', action: null },
-    { name: '本番表示', how: '「↗ 本番表示」（本番と同じ CSS/JS で別画面）', note: '', action: 'openArticleGeneratedPreview' },
+    { name: '本番表示', how: '「↗ 本番表示」（本番と同じ CSS/JS で別画面）', note: '別画面の右下から PDF・画像で保存できます。', action: 'openArticleGeneratedPreview' },
     { name: 'HTML を直接編集', how: '「HTML」タブ', note: '', action: null },
     { name: '編集履歴', how: '「📜 履歴」', note: '', action: null },
     { name: '保存', how: '⌘S。入力中の値は閉じて開き直しても保持される', note: '', action: null },

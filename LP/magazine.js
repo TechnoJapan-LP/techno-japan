@@ -56,7 +56,8 @@
       { value: 'FESTIVAL&RAVE', en: 'Festivals & Raves', enLabel: 'Festival & Rave', enDesc: 'Before the gates open: dates, site, line-up and how to get there' },
       { value: 'INTERVIEW', en: 'Interviews', enLabel: 'Interview', enDesc: 'Conversations with artists and organisers' },
       { value: 'REPORT', en: 'Reports', enLabel: 'Report', enDesc: 'What we saw on the floor' },
-      { value: 'GUIDE', en: 'Guides', enLabel: 'Guide', enDesc: 'Round-ups of upcoming festivals, by month and by region' }
+      { value: 'GUIDE', en: 'Guides', enLabel: 'Guide', enDesc: 'Round-ups of upcoming festivals, by month and by region' },
+      { value: 'COLUMN', en: 'Columns', enLabel: 'Column', enDesc: 'Essays and points of view' }
     ],
     regions: [
       { value: 'tokyo', en: 'Tokyo', places: ['tokyo', 'shibuya', 'ebisu', 'daikanyama', 'nakameguro', 'omotesando', 'jingumae', 'hatagaya'] },

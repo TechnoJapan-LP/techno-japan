@@ -37,7 +37,7 @@ assert.equal(JSON.stringify(build), JSON.stringify(browser),
   'LP/magazine.js と scripts/build-detail-pages.mjs の TJ_TAXONOMY が違う（片方だけ直さない）');
 
 const t = browser;
-assert.deepEqual(t.categories.map((c) => c.value), ['NEWS', 'FESTIVAL&RAVE', 'INTERVIEW', 'REPORT', 'GUIDE'], '記事の種類の並び');
+assert.deepEqual(t.categories.map((c) => c.value), ['NEWS', 'FESTIVAL&RAVE', 'INTERVIEW', 'REPORT', 'GUIDE', 'COLUMN'], '記事の種類の並び');
 assert.deepEqual(t.regions.map((r) => r.value), ['tokyo', 'kansai', 'japan', 'asia'], '地域の値');
 assert.deepEqual(t.periods.map((p) => p.value), ['weekend', 'month', 'next-month'], '時期の値');
 const tokyo = t.regions.find((r) => r.value === 'tokyo');

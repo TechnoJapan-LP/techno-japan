@@ -26,9 +26,9 @@ const mostViewed = [...popularData.items].sort((a, b) => b.views - a.views)
   .find((item) => ARTICLES.some((article) => article.id === item.id));
 const JA_RE = /[぀-ヿ一-鿿]/;
 
-const CATEGORY_ORDER = ['NEWS', 'FESTIVAL&RAVE', 'INTERVIEW', 'REPORT', 'GUIDE'];
+const CATEGORY_ORDER = ['NEWS', 'FESTIVAL&RAVE', 'INTERVIEW', 'REPORT', 'GUIDE', 'COLUMN'];
 // 仕様変更: 編集部の決定（2026-12-23）で、日本語ページも札・件数・説明は英語。日英で同じ言葉を確かめる。
-const CATEGORY_LABEL = { ALL: 'All', NEWS: 'News', 'FESTIVAL&RAVE': 'Festivals & Raves', INTERVIEW: 'Interviews', REPORT: 'Reports', GUIDE: 'Guides' };
+const CATEGORY_LABEL = { ALL: 'All', NEWS: 'News', 'FESTIVAL&RAVE': 'Festivals & Raves', INTERVIEW: 'Interviews', REPORT: 'Reports', GUIDE: 'Guides', COLUMN: 'Columns' };
 
 // ---- 時期の範囲（日本時間の日付で数える） ----
 const range = (value) => {
