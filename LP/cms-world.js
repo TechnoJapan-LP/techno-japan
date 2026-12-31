@@ -23,6 +23,7 @@
     ticket_url:'チケットURL', source_url:'出典URL', confidence:'確度',
   };
   let rows;
+  let listMark;
   let access;
   let detail;
   let drafts;
@@ -31,6 +32,7 @@
   let filtered = [];
   let shown = 0;
   let exchange;
+  const loginAgain = 'CMS にログインし直してから開いてください。';
   let generation = 0;
   let failedAction;
   let previousButton;
@@ -44,21 +46,53 @@
     return node;
   }
 
-  async function api(path, options) {
-    const url = '/api/cms/' + path;
-    let response = await fetch(url, options);
-    if (response.status === 401) {
-      if (!exchange) {
-        exchange = fetch('/api/cms/session', {
+  async function ensureSession(token, mark, renew = false) {
+    // Serialize exchanges so an older response cannot overwrite a newer cookie in this tab.
+    while (exchange) {
+      if (exchange.mark === mark) return exchange.done;
+      await exchange.done.catch(() => {});
+    }
+    if (cmsLoggingOut || token !== AUTH_TOKEN) throw new Error('auth');
+    if (!renew && sessionStorage.getItem(CMS_WORLD_SESSION_MARK) === mark) return;
+    sessionStorage.removeItem(CMS_WORLD_SESSION_MARK);
+    const done = (async () => {
+      try {
+        const response = await fetch('/api/cms/session', {
           method:'POST',
           headers:{'Content-Type':'application/json'},
-          body:JSON.stringify({token:AUTH_TOKEN}),
-        }).finally(() => { exchange = undefined; });
+          body:JSON.stringify({token}),
+          signal:AbortSignal.timeout(12000),
+        });
+        if (!response.ok || cmsLoggingOut || token !== AUTH_TOKEN) throw new Error('auth');
+        sessionStorage.setItem(CMS_WORLD_SESSION_MARK, mark);
+      } catch {
+        throw new Error('auth');
+      } finally {
+        exchange = undefined;
       }
-      const session = await exchange;
-      if (!session.ok) throw new Error(session.status === 401 ? 'auth' : 'load');
-      response = await fetch(url, options);
+    })();
+    exchange = {mark, done};
+    return done;
+  }
+
+  async function api(path, options) {
+    const token = AUTH_TOKEN;
+    if (!token || cmsLoggingOut) throw new Error('auth');
+    const mark = (await sha256(token)).slice(0, 32);
+    const headers = new Headers(options?.headers);
+    // The Worker also checks the mark against the signed cookie, which another tab may replace.
+    headers.set('X-CMS-Session-Mark', mark);
+    const send = () => {
+      if (cmsLoggingOut || token !== AUTH_TOKEN) throw new Error('auth');
+      return fetch('/api/cms/' + path, {...options, headers});
+    };
+    await ensureSession(token, mark);
+    let response = await send();
+    if (response.status === 401) {
+      await ensureSession(token, mark, true);
+      response = await send();
     }
+    if (token !== AUTH_TOKEN) throw new Error('auth');
     const result = await response.json();
     if (!response.ok) throw Object.assign(new Error(response.status === 401 ? 'auth' : 'load'), {result});
     return result;
@@ -144,7 +178,8 @@
 
   function showError(error, action) {
     get('status').textContent = error.message === 'auth'
-      ? 'CMS にログインし直してから開いてください。' : '世界のフェスを読み込めませんでした。';
+      ? loginAgain : '世界のフェスを読み込めませんでした。';
+    if (error.message === 'auth') get('relogin').hidden = false;
     failedAction = action;
     get('retry').hidden = false;
   }
@@ -165,11 +200,10 @@
   async function loadAccess() {
     access = await api('me');
     get('add').hidden = !access.can_edit;
-    const sharedMessage = access.shared ? '編集するには、自分のアカウントでログインし直してください。' : '';
-    const sourceMessage = access.source === 'cms' ? '編集はこの画面で行います。' : '';
-    get('access').textContent = access.source === 'airtable'
-      ? 'いまは見るだけです。編集は Airtable で行います。'
-      : [sourceMessage, sharedMessage].filter(Boolean).join(' ');
+    get('relogin').hidden = !access.shared;
+    get('access').textContent = access.shared
+      ? '共通パスワードでログイン中のため、見るだけです。ログアウトして、メンバー登録した名前とパスワードで入ると編集できます。'
+      : access.source === 'airtable' ? 'いまは見るだけです。編集は Airtable で行います。' : '編集はこの画面で行います。';
     showSource();
   }
 
@@ -185,25 +219,26 @@
     get('proposals-tab').setAttribute('aria-pressed', 'false');
     get('proposals').hidden = true;
     get('decision-result').hidden = true;
-    api('proposals?status=pending').then(result => {
-      if (countRequest === proposalRequest) updateProposalCount(result.count);
-    }).catch(() => {});
     get('detail').hidden = true;
     get('record').replaceChildren();
-    get('status').textContent = '';
-    get('retry').hidden = true;
-    if (rows) {
-      get('list').hidden = false;
-      previousButton?.focus();
-      try { await loadAccess(); }
-      catch (error) { if (request === generation) showError(error, openList); }
-      return;
-    }
+    get('list').hidden = true;
     showLoading();
     try {
       await loadAccess();
+      if (request !== generation) return;
+      api('proposals?status=pending').then(result => {
+        if (countRequest === proposalRequest) updateProposalCount(result.count);
+      }).catch(() => {});
+      const mark = sessionStorage.getItem(CMS_WORLD_SESSION_MARK);
+      if (rows && listMark === mark) {
+        get('list').hidden = false;
+        get('status').textContent = '';
+        previousButton?.focus();
+        return;
+      }
       const result = await api('festivals');
       if (request !== generation) return;
+      listMark = mark;
       rows = result.festivals.map(listRow);
       importedAt = result.imported_at;
       showSource();
@@ -273,6 +308,8 @@
     get('back').focus();
     showLoading();
     try {
+      await loadAccess();
+      if (request !== generation) return;
       const result = await api('festivals/' + encodeURIComponent(id));
       if (request !== generation) return;
       detail = result;
@@ -730,7 +767,7 @@
   function showSaveError(error, box, status, item, done) {
     const result = error.result;
     const prefix = done ? done + ' 件を保存しました。残りの入力は保持しています。' : '';
-    status.textContent = prefix + (messages[result?.error] || '保存できませんでした。');
+    status.textContent = prefix + (error.message === 'auth' ? loginAgain : messages[result?.error] || '保存できませんでした。');
     for (const issue of result?.errors || []) box.append(el('p', describe(issue)));
     box.append(button('戻る', () => box.close()));
     if (result?.error !== 'version_conflict' || !result.current) return;
@@ -828,7 +865,7 @@
             if (result.status === 'rejected') rejected++;
           }
         } catch (error) {
-          results.push(...decisions.map(({proposal_id}) => ({proposal_id, error:error.result?.error || 'load'})));
+          results.push(...decisions.map(({proposal_id}) => ({proposal_id, error:error.message === 'auth' ? loginAgain : error.result?.error || 'load'})));
         }
       }
       const approved = results.filter(item => item.status === 'approved').length;
@@ -952,6 +989,7 @@
     get(id).addEventListener('change', filter);
   }
   get('more').addEventListener('click', appendPage);
+  get('relogin').addEventListener('click', () => window.cmsLogout());
   get('retry').addEventListener('click', () => failedAction?.());
   get('back').addEventListener('click', () => {
     if (!guardLeave(openList)) openList();
@@ -963,6 +1001,7 @@
   get('proposals-tab').addEventListener('click', () => {
     if (!deciding && !guardLeave(openProposals)) openProposals();
   });
+  window.waitForCmsWorldSession = () => exchange?.done.catch(() => {});
   window.guardCmsWorldLeave = guardLeave;
   window.openCmsWorld = openList;
 })();

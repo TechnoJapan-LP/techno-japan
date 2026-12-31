@@ -67,13 +67,33 @@ async function checkAuth(){
     form.onsubmit=e=>{e.preventDefault();submit();};
   });
   panel.hidden=true;
-  if(result){ localStorage.setItem('cms_token',result.token); localStorage.setItem('cms_token_exp',String(result.expires||0)); AUTH_TOKEN=result.token; applyCmsRoleUi_(); return true; }
+  if(result){ localStorage.setItem('cms_token',result.token); localStorage.setItem('cms_token_exp',String(result.expires||0)); AUTH_TOKEN=result.token; initCmsEditorName(); applyCmsRoleUi_(); return true; }
   document.body.innerHTML = '<div style="padding:40px;color:#fff;font-family:monospace;background:#0a0a0a;height:100vh;display:flex;align-items:center;justify-content:center"><div><h1 style="margin:0 0 16px">🔒 Access denied</h1><p style="opacity:.6">Refresh the page to try again.</p></div></div>';
   document.body.style.background = '#0a0a0a';
   throw new Error('auth-failed');
 }
 
-window.cmsLogout = () => { localStorage.removeItem('cms_token'); localStorage.removeItem('cms_token_exp'); localStorage.removeItem('cms_auth'); localStorage.removeItem('cms_user'); location.reload(); };
+const CMS_WORLD_SESSION_MARK = 'tj_cms_world_session';
+let cmsLoggingOut = false;
+
+async function finishCmsLogout_(){
+  if(cmsLoggingOut) return;
+  cmsLoggingOut = true;
+  AUTH_TOKEN = null;
+  for(const key of ['cms_token', 'cms_token_exp', 'cms_auth', 'cms_user']) localStorage.removeItem(key);
+  sessionStorage.removeItem(CMS_WORLD_SESSION_MARK);
+  try {
+    await window.waitForCmsWorldSession?.();
+    await fetch('/api/cms/session', {method:'DELETE', signal:AbortSignal.timeout(3000)});
+  } catch(e) {
+    // A failed cookie deletion cannot prevent local logout.
+  } finally {
+    location.reload();
+  }
+}
+window.cmsLogout = () => {
+  if(!window.guardCmsWorldLeave?.(finishCmsLogout_)) finishCmsLogout_();
+};
 
 /* GAS への通信にセッショントークンを差し込み、期限切れなら1回だけ回復する。
 
@@ -296,14 +316,15 @@ function initCmsEditorName(){
   if(!host) return;
   const render=()=>{
     const member=cmsCurrentUser_(), name=member&&!member.shared?member.name:cmsEditorName();
-    host.innerHTML='';
+    host.replaceChildren();
     const label=document.createElement('span');
-    label.textContent='編集者: '+(name||'未設定')+'（'+(member&&!member.shared&&member.role==='editor'?'編集者':'管理者')+'）';
+    const role=member?.shared?'共通パスワード':member?.role==='editor'?'編集者':'管理者';
+    label.textContent='編集者: '+(name||'未設定')+'（'+role+'）';
     if(member&&!member.shared){ host.append(label); return; }
     const button=document.createElement('button');
     button.type='button'; button.className='cms-editor-name-edit'; button.textContent=name?'変更':'編集者名を設定';
     button.onclick=()=>{
-      host.innerHTML='';
+      host.replaceChildren();
       const input=document.createElement('input');
       input.type='text'; input.maxLength=30; input.value=name; input.className='cms-editor-name-input';
       const save=document.createElement('button'); save.type='button'; save.className='btn btn-sm'; save.textContent='保存';

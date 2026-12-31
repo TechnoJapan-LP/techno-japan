@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import {readFileSync} from 'node:fs';
 import {resolve} from 'node:path';
@@ -431,6 +432,15 @@ try {
   assert.equal((await session({token}, {'Content-Type':'text/plain'})).status, 415);
   assert.equal((await session({token:'invalid'})).status, 400);
   assert.equal(gasCalls, 0);
+  const logout = (headers, bindings) => route('session', {method:'DELETE', headers}, bindings);
+  assert.equal((await logout({})).status, 403);
+  assert.equal((await logout({Origin:'https://example.test'})).status, 403);
+  const cleared = await logout({Origin:origin, Cookie:'__Secure-tj_cms=expired'}, {});
+  assert.equal(cleared.status, 200);
+  assert.equal(cleared.headers.get('Set-Cookie'),
+    '__Secure-tj_cms=; Max-Age=0; Path=/api/cms; HttpOnly; Secure; SameSite=Strict');
+  assert.equal(cleared.headers.get('Cache-Control'), 'no-store');
+  assert.equal(gasCalls, 0);
   const issuedAt = Date.now();
   const response = await session({token});
   assert.equal(response.status, 200);
@@ -438,6 +448,9 @@ try {
   const setCookie = response.headers.get('Set-Cookie');
   assert.match(setCookie, /; Max-Age=1800; Path=\/api\/cms; HttpOnly; Secure; SameSite=Strict$/);
   const cookie = setCookie.split(';')[0];
+  const mark = createHash('sha256').update(token).digest('hex').slice(0, 32);
+  assert.equal((await route('me', {headers:{Cookie:cookie, 'X-CMS-Session-Mark':mark}})).status, 200);
+  assert.equal((await route('me', {headers:{Cookie:cookie, 'X-CMS-Session-Mark':'0'.repeat(32)}})).status, 401);
   const list = await route('festivals', {headers:{Cookie:cookie}});
   assert.equal(list.status, 200);
   assert.equal(list.headers.get('Cache-Control'), 'no-store');
