@@ -28,7 +28,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: db-pipeline
+  group: d1-festival-sync
   cancel-in-progress: false
 
 jobs:
@@ -37,14 +37,34 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-        id: checkout
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: '20'
+      - name: Read catalog source
+        id: catalog
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_D1_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          EVENT_NAME: ${{ github.event_name }}
+          MODE: ${{ inputs.mode }}
+        run: |
+          source=$(python3 -B scripts/db/d1_remote.py)
+          if [[ "$source" == cms ]]; then
+            if [[ "$EVENT_NAME" == schedule ]]; then
+              echo 'CMS が原本のため省略'
+            elif [[ "$MODE" == execute ]]; then
+              echo 'catalog_is_cms_managed'
+              exit 1
+            fi
+          fi
+          echo "source=$source" >> "$GITHUB_OUTPUT"
       - name: Apply approved proposals
-        if: ${{ github.event_name == 'schedule' }}
+        if: ${{ github.event_name == 'schedule' && steps.catalog.outputs.source == 'airtable' }}
         env:
           AIRTABLE_TOKEN: ${{ secrets.AIRTABLE_TOKEN }}
         run: python3 scripts/db/airtable_pipeline.py apply --execute
       - name: Sync published site
-        if: ${{ !cancelled() && github.event_name == 'schedule' && steps.checkout.outcome == 'success' }}
+        if: ${{ !cancelled() && github.event_name == 'schedule' && steps.catalog.outputs.source == 'airtable' }}
         env:
           AIRTABLE_TOKEN: ${{ secrets.AIRTABLE_TOKEN }}
         run: |

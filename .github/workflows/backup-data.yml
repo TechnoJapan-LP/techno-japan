@@ -144,3 +144,55 @@ jobs:
               sleep $((i * 5))
             done
           fi
+
+  catalog:
+    needs: backup
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout backup repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          repository: TechnoJapan-LP/techno-japan-backups
+          token: ${{ secrets.GH_TOKEN }}
+          ref: main
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: '20'
+      - name: Checkout catalog backup code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          path: catalog-code
+          persist-credentials: false
+
+      - name: Save D1 catalog to the private backup repository
+        env:
+          GH_TOKEN: ${{ secrets.GH_TOKEN }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_D1_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        shell: bash
+        run: |
+          umask 077
+          work=$(mktemp -d "$RUNNER_TEMP/catalog-backup.XXXXXXXX")
+          trap 'rm -rf "$work"' EXIT
+          if [[ "$(gh repo view TechnoJapan-LP/techno-japan-backups --json isPrivate --jq .isPrivate 2>"$work/gh.log")" != true ]]; then
+            echo 'backup_repository_not_private'
+            exit 1
+          fi
+          (cd catalog-code && python3 -B scripts/db/catalog_storage.py backup --out "$work/snapshot.json")
+          if ! (
+            mkdir -p catalog &&
+              cp "$work/snapshot.json" "catalog/$(TZ=Asia/Tokyo date +%F).json" &&
+              cp "$work/snapshot.json" catalog/latest.json &&
+              git config user.name "github-actions[bot]" &&
+              git config user.email "github-actions[bot]@users.noreply.github.com" &&
+              git add -- catalog/ || exit 1
+            if ! git diff --cached --quiet; then
+              git commit -m "backup: D1 catalog $(TZ=Asia/Tokyo date +%F)" &&
+                git push origin HEAD:refs/heads/main || exit 1
+            fi
+          ) >"$work/git.log" 2>&1; then
+            echo 'catalog_backup_push_failed'
+            exit 1
+          fi

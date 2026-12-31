@@ -149,11 +149,50 @@ try {
         coverage_tier:i === 0 ? 'skip' : 'editorial',
         next_edition:i === 0 ? null : {start:'2099-01-01',end:'2099-01-03',precision:'day'},
         last_verified_at:i === 0 ? '2020-01-01' : new Date().toISOString().slice(0, 10),
-        has_official_url:i === 0 ? 0 : 1, version:1,
+        has_official_url:i === 0 ? 0 : 1, brand_status:i === 0 ? 'fixture-status' : 'active', version:1,
       }));
       const realFetch = window.fetch.bind(window);
       let hasSession = false;
       window.sessionCalls = 0;
+      window.editMode = false;
+      window.editorOnly = false;
+      window.conflictOnSave = false;
+      window.savedEditions = [];
+      window.listCalls = 0;
+      const brand = {
+        ...fixtures[0], owner:'airtable', skip_reason:'synthetic reason',
+        official_url:'http://example.test/festival', last_source_url:'https://example.test/check',
+        instagram:'@synthetic',
+        notes:JSON.stringify({features:'<img src=x onerror=alert(1)>', tags:['outdoor'], info:{stages:2}}),
+      };
+      const editions = [
+        {edition_id:'new',date_start:'2030-01-01',country:'JP',city:'Tokyo',location:'Test venue',lat:35,lng:140,
+          ticket_url:'https://example.test/tickets',source_url:'javascript:alert(1)',notes:'Plain text',version:1},
+        {edition_id:'old',date_start:'2029-01-01',version:1},
+      ];
+      const proposal = {
+        entity:'festival', entity_id:'sample-0', festival_name:'Synthetic Festival', action:'update',
+        current:{memo:'Current memo',version:2}, observed:{memo:'Original memo'},
+        source_url:'https://example.test/source', confidence:'high', warnings:[], conflicts:[],
+        set:{memo:'<img src=x onerror=alert(1)>'}, version_changed:false, note:'A proposal',
+      };
+      let proposals = [
+        {...proposal, proposal_id:'normal'},
+        {...proposal, proposal_id:'low', confidence:'low'},
+        {...proposal, proposal_id:'warn', source_url:'javascript:alert(1)',
+          warnings:[{field:'country',code:'missing_country'}]},
+        {...proposal, proposal_id:'conflict', conflicts:['memo'], version_changed:true, set:{memo:'Proposed memo'}},
+      ];
+      window.sentDecisions = [];
+      window.decisionRequests = [];
+      window.loadBulkProposals = () => {
+        proposals = [
+          ...Array.from({length:11}, (_, index) => ({...proposal, entity:'edition', action:'create',
+            proposal_id:'edition-' + index, current:null, observed:null, set:{event_status:'scheduled'}})),
+          {...proposal, action:'create', proposal_id:'parent', current:null, observed:null, set:{name:'New Festival'}},
+        ];
+        window.decisionRequests = [];
+      };
       window.expireTestSession = () => { hasSession = false; };
       window.fetch = async (url, options) => {
         const target = new URL(url, location.href);
@@ -169,21 +208,57 @@ try {
         }
         if (!target.pathname.startsWith('/api/cms/')) return realFetch(url, options);
         if (!hasSession) return Response.json({}, {status:401});
+        if (target.pathname === '/api/cms/me') {
+          return Response.json({source:window.editMode ? 'cms' : 'airtable',
+            can_edit:window.editMode, can_admin:window.editMode && !window.editorOnly});
+        }
+        if (target.pathname === '/api/cms/proposals') {
+          return Response.json({count:proposals.length, batches:proposals.length ? [{
+            batch_id:'synthetic', batch_title:'<b>Synthetic batch</b>', created_name:'Researcher',
+            created_at:'2030-01-01T00:00:00Z', items:proposals,
+          }] : []});
+        }
+        if (target.pathname === '/api/cms/proposals/decide') {
+          const {decisions} = JSON.parse(options.body);
+          window.sentDecisions.push(...decisions);
+          window.decisionRequests.push(decisions.map(entry => entry.proposal_id));
+          proposals = proposals.filter(item => !decisions.some(entry => entry.proposal_id === item.proposal_id));
+          return Response.json({results:decisions.map(entry => ({proposal_id:entry.proposal_id,
+            status:entry.decision === 'approve' ? 'approved' : 'rejected'}))});
+        }
+        if (options?.method === 'PATCH') {
+          const body = JSON.parse(options.body);
+          if (window.conflictOnSave && !target.search) {
+            window.conflictOnSave = false;
+            Object.assign(brand,{memo:'相手のメモ',version:brand.version + 1});
+          }
+          if (brand.version !== body.base_version) {
+            return Response.json({error:'version_conflict',current:brand}, {status:409});
+          }
+          if (body.set.official_url?.startsWith('javascript:')) {
+            return Response.json({error:'validation_failed',errors:[{field:'official_url',code:'invalid_url'}]}, {status:422});
+          }
+          const before = Object.fromEntries(Object.keys(body.set).map(field => [field, brand[field] ?? null]));
+          if (target.search) return Response.json({row:brand,before,after:body.set,warnings:[{field:'country',code:'missing_country'}]});
+          Object.assign(brand,body.set,{version:brand.version+1});
+          return Response.json({row:{...brand,aliases:JSON.stringify(brand.aliases),genres:JSON.stringify(brand.genres)}});
+        }
+        if (options?.method === 'POST' && target.pathname.endsWith('/editions')) {
+          const {edition} = JSON.parse(options.body);
+          if (target.search) return Response.json({before:null,after:edition,warnings:[]});
+          const row = {...edition,version:1};
+          editions.push(row);
+          window.savedEditions.push(row);
+          return Response.json({row});
+        }
         if (target.pathname === '/api/cms/festivals') {
+          window.listCalls++;
           return Response.json({imported_at:'2026-12-30T12:00:00.123456+00:00', festivals:fixtures});
         }
         const row = fixtures[Number(target.pathname.split('-').at(-1))];
         return Response.json({
-          festival:{...row, owner:row.coverage_tier === 'skip' ? 'airtable' : 'lp',
-            skip_reason:'synthetic reason', official_url:'http://example.test/festival',
-            last_source_url:'https://example.test/check',
-            instagram:row.festival_id === 'sample-0' ? '@synthetic' : 'https://www.instagram.com/synthetic/',
-            notes:JSON.stringify({features:'<img src=x onerror=alert(1)>', tags:['outdoor'], info:{stages:2}})},
-          editions:[
-            {edition_id:'new',date_start:'2030-01-01', ticket_url:'https://example.test/tickets',
-              source_url:'javascript:alert(1)', notes:'Plain text'},
-            {edition_id:'old',date_start:'2029-01-01'},
-          ],
+          festival: row.festival_id === 'sample-0' ? brand : {...row, owner:'lp', instagram:'https://www.instagram.com/synthetic/'},
+          editions,
         });
       };
     }
@@ -258,7 +333,7 @@ try {
         links:[...record.querySelectorAll('a')].map(link => [link.textContent, link.href, link.target, link.rel]),
         plain:fields.filter(field => ['@synthetic', 'javascript:alert(1)'].includes(field.textContent))
           .map(field => field.textContent),
-        notes:fields.filter(field => field.previousElementSibling.textContent === 'メモ').map(field => field.textContent),
+        notes:fields.filter(field => field.previousElementSibling.textContent === 'Airtable のメモ').map(field => field.textContent),
         gaps:[
           headings[0].getBoundingClientRect().top - document.querySelector('#world-back').getBoundingClientRect().bottom,
           festival.getBoundingClientRect().top - headings[0].getBoundingClientRect().bottom,
@@ -291,6 +366,135 @@ try {
     assert.ok(await evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     const minContrast = Math.min(...[...linkStyles, ...lpLinkStyles].map(link => link.contrast));
     console.log(`✅ ${url} ${width}×900: 950件・検索と絞り込み・詳細と開催回・LP案内・期限切れから復帰・次回未定・日本時間・リンクの下線と色（最小 ${minContrast.toFixed(2)}:1）・メモ・余白（検索 ${responseTime.toFixed(1)} ms）`);
+
+    assert.ok(await evaluate(() => document.querySelector('#world-access').textContent.includes('Airtable') &&
+      document.querySelector('#world-add').hidden && !document.querySelector('#world-edit')));
+    await evaluate(() => { window.editMode = true; });
+    await click('#world-back', true);
+    await until(() => !document.querySelector('#world-add').hidden);
+    assert.ok(await evaluate(() => {
+      const imported = document.querySelector('#world-imported');
+      return imported.hidden && !imported.textContent &&
+        document.querySelector('#world-access').textContent === '編集はこの画面で行います。';
+    }));
+    async function input(selector, value) {
+      await evaluate(({selector,value}) => {
+        const field = document.querySelector(selector);
+        field.value = value;
+        field.dispatchEvent(new Event('input', {bubbles:true}));
+      }, {selector,value});
+    }
+    await click('#world-rows li:first-child button', true);
+    await until(() => document.querySelector('#world-edit'));
+    await click('#world-edit', true);
+    assert.equal(await evaluate(() => document.querySelector('#world-record select[name="brand_status"]').value), 'fixture-status');
+    assert.ok(await evaluate(() => {
+      const remove = document.querySelector('#world-record .world-danger');
+      const save = document.querySelector('#world-review');
+      return getComputedStyle(remove).color === 'rgb(255, 82, 82)' &&
+        getComputedStyle(remove).display === 'block' && save.classList.contains('btn-accent');
+    }));
+    await input('#world-record [name="genres"]', 'TECHNO、HOUSE/AMBIENT,DISCO');
+    await input('#world-record [name="official_url"]', 'javascript:alert(1)');
+    await click('#world-review', true);
+    await until(() => document.querySelector('.world-dialog').textContent.includes('http または https'));
+    await click('.world-dialog button', true);
+    await input('#world-record [name="official_url"]', 'http://example.test/festival');
+    const memo = '<img src=x onerror=alert(1)>';
+    await input('#world-record textarea[name="memo"]', memo);
+    await click('#world-back', true);
+    await click('#world-keep-editing', true);
+    assert.equal(await evaluate(() => document.querySelector('#world-record textarea[name="memo"]').value), memo);
+    await evaluate(() => { window.conflictOnSave = true; });
+    await click('#world-review', true);
+    await until(() => document.querySelector('#world-save'));
+    assert.ok(await evaluate(() => {
+      const dialog = document.querySelector('.world-dialog');
+      const rect = dialog.getBoundingClientRect();
+      return Math.abs((rect.left + rect.right) / 2 - innerWidth / 2) < 2 &&
+        Math.abs((rect.top + rect.bottom) / 2 - innerHeight / 2) < 2 &&
+        dialog.querySelector('.world-warning h4').textContent === '注意';
+    }));
+    await click('#world-save', true);
+    await until(() => document.querySelector('#world-resolve'));
+    assert.ok(await evaluate(() => document.querySelector('.world-dialog').textContent.includes('相手のメモ')));
+    await input('.world-dialog label:last-of-type select', 'mine');
+    await click('#world-resolve', true);
+    await until(() => document.querySelector('#world-save'));
+    assert.ok(await evaluate(() => document.querySelector('.world-dialog').textContent.includes('<img src=x') &&
+      !document.querySelector('.world-dialog img') &&
+      document.querySelector('.world-dialog').textContent.includes('TECHNO / HOUSE / AMBIENT / DISCO')));
+    await click('#world-save', true);
+    await until(() => document.querySelector('#world-edit'));
+    assert.ok(await evaluate(() => document.querySelector('#world-record').textContent.includes('<img src=x') &&
+      !document.querySelector('#world-record img')));
+    await click('#world-edit', true);
+    await click('#world-edition-add', true);
+    await input('.world-dialog input', '2030');
+    await click('#world-edition-create', true);
+    assert.equal(await evaluate(() => document.querySelector('.world-edition[open] summary').textContent), 'sample-0-2030-2');
+    assert.equal(await evaluate(() => document.querySelector('.world-edition[open] input[name="location"]').value), 'Test venue');
+    await click('#world-review', true);
+    await until(() => document.querySelector('#world-save'));
+    await click('#world-save', true);
+    await until(() => window.savedEditions.length === 1 && document.querySelector('#world-edit'));
+    assert.ok(await evaluate(() => window.listCalls === 1 &&
+      document.querySelector('#world-record').textContent.includes('sample-0-2030-2') &&
+      document.documentElement.scrollWidth <= innerWidth));
+    await click('#world-back', true);
+    await click('#world-add', true);
+    await input('#world-record input[name="name"]', 'New Synthetic Fest');
+    assert.equal(await evaluate(() => document.querySelector('input[name="festival_id"]').value), 'new-synthetic-fest');
+    await click('#world-back', true);
+    await click('#world-discard', true);
+    assert.ok(await evaluate(() => !document.querySelector('#world-list').hidden));
+    console.log(`✅ ${url} ${width}×900: 原本切り替え時の取り込み日時と案内、編集、確認、競合選択、保存、開催回追加、未保存確認、危険な値の無効化`);
+
+    await evaluate(() => { window.editorOnly = true; });
+    await click('#world-proposals-tab', true);
+    await until(() => document.querySelectorAll('.world-proposal').length === 4);
+    assert.ok(await evaluate(() => !document.querySelector('#world-proposals button, #world-proposals input')));
+    await click('#world-list-tab', true);
+    await evaluate(() => { window.editorOnly = false; });
+    await click('#world-proposals-tab', true);
+    await until(() => document.querySelectorAll('.world-proposal input').length === 3);
+    assert.deepEqual(await evaluate(() => [...document.querySelectorAll('.world-proposal input')].map(input => input.checked)),
+      [true, false, false]);
+    assert.ok(await evaluate(() => {
+      const panel = document.querySelector('#world-proposals');
+      return panel.textContent.includes('<b>Synthetic batch</b>') && panel.textContent.includes('<img src=x') &&
+        panel.textContent.includes('javascript:alert(1)') && !panel.querySelector('img, b, a[href^="javascript:"]') &&
+        panel.textContent.includes('Current memo') && panel.textContent.includes('Proposed memo') &&
+        panel.textContent.includes('Original memo') && document.documentElement.scrollWidth <= innerWidth;
+    }));
+    await click('.world-proposal-batch > .world-actions .btn-accent', true);
+    await until(() => document.querySelectorAll('.world-proposal').length === 3 &&
+      document.querySelector('#world-decision-result').textContent.includes('反映 1 件、競合 0 件、失敗 0 件'));
+    await click('.world-proposal .world-actions .btn-accent', true);
+    await until(() => document.querySelectorAll('.world-proposal').length === 2);
+    await click('.world-proposal label', true);
+    await click('.world-proposal-batch > .world-actions .world-danger', true);
+    await until(() => document.querySelectorAll('.world-proposal').length === 1);
+    assert.deepEqual(await evaluate(() => window.sentDecisions), [
+      {proposal_id:'normal', decision:'approve'},
+      {proposal_id:'conflict', decision:'approve', confirmed_version:2},
+      {proposal_id:'low', decision:'reject'},
+    ]);
+    console.log(`✅ ${url} ${width}×900: 提案の閲覧権限、チェック初期値、選択承認、競合の再確認、却下、HTML と危険な出典の無効化`);
+    await click('#world-list-tab', true);
+    await evaluate(() => window.loadBulkProposals());
+    await click('#world-proposals-tab', true);
+    await until(() => document.querySelectorAll('.world-proposal input:checked').length === 12);
+    await click('.world-proposal-batch > .world-actions .btn-accent', true);
+    await until(() => !document.querySelector('.world-proposal') &&
+      document.querySelector('#world-decision-result').textContent.includes('反映 12 件、競合 0 件、失敗 0 件'));
+    assert.deepEqual(await evaluate(() => window.decisionRequests), [
+      ['parent', ...Array.from({length:9}, (_, index) => 'edition-' + index)],
+      ['edition-9', 'edition-10'],
+    ]);
+    console.log(`✅ ${url} ${width}×900: 承認12件を10件と2件に分け、親フェスを先に送信`);
+
+
   }
 } finally {
   if (browser && browser.exitCode === null && browser.signalCode === null) {

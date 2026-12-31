@@ -48,7 +48,7 @@ if (window.self === window.top) {
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@200;300;400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/vendor/leaflet-1.9.4/leaflet.css?v=2">
 <script src="/vendor/leaflet-1.9.4/leaflet.js?v=2"></script>
-<link rel="stylesheet" href="cms.css?v=94">
+<link rel="stylesheet" href="cms.css?v=96">
 <link rel="stylesheet" href="/vendor/quill-1.3.7/quill.snow.css?v=1">
 <script src="/vendor/quill-1.3.7/quill.min.js?v=2"></script>
 <style>
@@ -149,12 +149,19 @@ if (window.self === window.top) {
 <section id="sec-world" class="section">
   <div class="main-header">
     <h1>世界のフェス</h1>
-    <p>いまは見るだけです。編集は Airtable で行います。</p>
   </div>
   <p id="world-imported"></p>
+  <p id="world-access"></p>
   <p id="world-status" role="status"></p>
   <button id="world-retry" type="button" class="btn" hidden>再読み込み</button>
+  <div class="world-actions" aria-label="世界のフェスの表示">
+    <button id="world-list-tab" type="button" class="btn" aria-pressed="true">一覧</button>
+    <button id="world-proposals-tab" type="button" class="btn" aria-pressed="false">提案</button>
+  </div>
+  <p id="world-decision-result" role="status" hidden></p>
+  <div id="world-proposals" hidden></div>
   <div id="world-list" hidden>
+    <button id="world-add" type="button" class="btn" hidden>＋ フェスを追加</button>
     <div class="world-filters">
       <label class="form-group">名前・別名 <input id="world-query" type="search" autocomplete="off"></label>
       <label class="form-group">国 <select id="world-country"></select></label>
@@ -782,7 +789,7 @@ if (window.self === window.top) {
 <script src="magazine.js?v=15" defer></script>
 <script type="module" src="article-shortcodes.js?v=18"></script>
 <script src="/festival-programs.js?v=5"></script>
-<script src="cms.js?v=321" defer></script>
-<script src="cms-world.js?v=2" defer></script>
+<script src="cms.js?v=322" defer></script>
+<script src="cms-world.js?v=6" defer></script>
 </body>
 </html>

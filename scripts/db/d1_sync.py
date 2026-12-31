@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""LP と Airtable の読み取りコピーを wrangler 用 SQL に変換する。"""
+"""LP と選択済みの原本から、D1 の公開用データを同期する SQL を生成する。"""
 from __future__ import annotations
 
 import argparse
@@ -233,14 +233,17 @@ def convert(site, airtable_festivals, airtable_editions, today):
     """入力を変更せず、正規化した行と件数を返す。"""
     diagnostics = Diagnostics()
     rows = {table: [] for table in KEYS}
+    cms = airtable_festivals is None and airtable_editions is None
     for source, festivals, editions in (
         ("lp", site["festivals"], site["editions"]),
         ("airtable", airtable_festivals, airtable_editions),
     ):
         for kind, items in (("festivals", festivals), ("editions", editions)):
-            if not items:
+            if not items and (source == "lp" or not cms):
                 raise SyncError(f"empty_{source}_{kind}")
 
+    airtable_festivals = airtable_festivals or []
+    airtable_editions = airtable_editions or []
     air_festivals = [fields_of(rec) for rec in airtable_festivals]
     air_editions = [fields_of(rec) for rec in airtable_editions]
     check_ids(site["festivals"], "ID", "lp")
@@ -312,7 +315,7 @@ def convert(site, airtable_festivals, airtable_editions, today):
         diagnostics.record("excluded", reason, edition_id)
 
     for table in ("festivals", "editions"):
-        if not any(row["owner"] == "airtable" for row in rows[table]):
+        if not cms and not any(row["owner"] == "airtable" for row in rows[table]):
             raise SyncError(f"empty_airtable_{table}_after_filter")
 
     by_edition = defaultdict(list)
@@ -335,15 +338,18 @@ def convert(site, airtable_festivals, airtable_editions, today):
     festivals_by_id = {row["festival_id"]: row for row in rows["festivals"]}
     article_keys = set()
     for fields in site["articles"]:
+        article_id = clean(fields.get("id"))
+        if not article_id:
+            raise SyncError("missing_article_id")
+        if article_id in article_keys:
+            raise SyncError("duplicate_article_link", article_id)
+        article_keys.add(article_id)
         festival_id = clean(fields.get("festivalId"))
         if not festival_id:
             continue
-        article_id = clean(fields.get("id"))
-        if not article_id or festival_id not in festivals_by_id:
-            raise SyncError("missing_article_id_or_parent", article_id)
-        if (article_id, festival_id) in article_keys:
-            raise SyncError("duplicate_article_link", article_id)
-        article_keys.add((article_id, festival_id))
+        if not cms and festival_id not in festivals_by_id:
+            diagnostics.record("warnings", "missing_article_parent", article_id)
+            continue
         rows["articles_links"].append({
             "article_id": article_id, "festival_id": festival_id, "edition_id": None,
         })
@@ -354,11 +360,12 @@ def counts(rows):
     return {table: len(items) for table, items in rows.items()}
 
 
-def check_shrink(current, previous, allow_shrink=False):
+def check_shrink(current, previous, allow_shrink=False, *, inclusive=False):
     for table, old in previous.items():
         if table not in current or type(old) is not int or old < 0:
             raise SyncError("invalid_previous_counts")
-        if not allow_shrink and current[table] * 5 < old * 4:
+        margin = current[table] * 5 - old * 4
+        if not allow_shrink and old and (margin < 0 or (inclusive and margin == 0)):
             raise SyncError(f"shrink_{table}")
 
 
@@ -399,7 +406,56 @@ def insert_batches(prefix, tuples, suffix=""):
         yield prefix + ",\n".join(batch) + suffix + ";"
 
 
-def sql_statements(rows, rows_in, run_id, started_at, finished_at):
+def guard(condition):
+    # A failed assertion violates NOT NULL and aborts the entire D1 batch/import.
+    return f"INSERT INTO sync_seen (kind, row_key) SELECT 'guard', NULL WHERE NOT COALESCE(({condition}), 0);"
+
+
+def projection(table, seen_festivals, seen_editions):
+    if table == "festivals":
+        return f"SELECT c.* FROM catalog_public_festivals c WHERE NOT EXISTS ({seen_festivals})"
+    return (f"SELECT c.* FROM catalog_public_editions c WHERE NOT EXISTS ({seen_festivals}) "
+            f"AND NOT EXISTS ({seen_editions})")
+
+
+def cms_projections():
+    return {
+        table: projection(
+            table,
+            "SELECT 1 FROM sync_seen WHERE kind = 'festivals' AND row_key = c.festival_id",
+            "SELECT 1 FROM sync_seen WHERE kind = 'editions' AND row_key = c.edition_id",
+        )
+        for table in ("festivals", "editions")
+    }
+
+
+def table_counts():
+    return "SELECT " + ", ".join(f"(SELECT COUNT(*) FROM {table}) AS {table}" for table in KEYS)
+
+
+def cms_preview(rows):
+    lp = {table: json_text([row[key] for row in rows[table]])
+          for table, key in (("festivals", "festival_id"), ("editions", "edition_id"))}
+    festivals = projection("festivals", "SELECT 1 FROM lp_f WHERE value = c.festival_id", "")
+    editions = projection("editions", "SELECT 1 FROM lp_f WHERE value = c.festival_id",
+                          "SELECT 1 FROM lp_e WHERE value = c.edition_id")
+    links = sql_value(json_text([row["festival_id"] for row in rows["articles_links"]]))
+    return f"""WITH lp_f AS (SELECT value FROM json_each({sql_value(lp['festivals'])})),
+        lp_e AS (SELECT value FROM json_each({sql_value(lp['editions'])})),
+        planned_f AS ({festivals}), planned_e AS ({editions}),
+        links AS (SELECT value FROM json_each({links}) AS link WHERE
+          EXISTS (SELECT 1 FROM lp_f WHERE value = link.value)
+          OR EXISTS (SELECT 1 FROM planned_f WHERE festival_id = link.value))
+        SELECT (SELECT source FROM catalog_state WHERE id = 1) AS source,
+          (SELECT COUNT(*) FROM planned_f) + {len(rows["festivals"])} AS festivals,
+          (SELECT COUNT(*) FROM planned_e) + {len(rows["editions"])} AS editions,
+          {len(rows["lineups"])} AS lineups, (SELECT COUNT(*) FROM links) AS articles_links"""
+
+
+def sql_statements(rows, rows_in, run_id, started_at, finished_at, source=None, allow_shrink=False):
+    if source is not None:
+        yield guard(f"(SELECT source FROM catalog_state WHERE id = 1) = {sql_value(source)}")
+    cms = source == "cms"
     yield "DELETE FROM sync_seen;"
     for table, keys in KEYS.items():
         yield from insert_batches(
@@ -407,6 +463,26 @@ def sql_statements(rows, rows_in, run_id, started_at, finished_at):
             ((sql_value(table), key_expression([sql_value(row[key]) for key in keys]))
              for row in rows[table]),
         )
+
+    if cms:
+        # Keep the LP exclusions separate from the full set of publication keys.
+        for table, query in cms_projections().items():
+            key, = KEYS[table]
+            # The festival projection must continue to see only LP keys until both copies are done.
+            yield (f"INSERT INTO sync_seen (kind, row_key) SELECT 'catalog:{table}', {key} FROM ({query});")
+        yield "INSERT INTO sync_seen SELECT substr(kind, 9), row_key FROM sync_seen WHERE kind LIKE 'catalog:%';"
+        yield """DELETE FROM sync_seen WHERE kind = 'articles_links' AND NOT EXISTS (
+            SELECT 1 FROM sync_seen AS parent WHERE parent.kind = 'festivals'
+            AND parent.row_key = json_extract(sync_seen.row_key, '$[1]'));"""
+        planned = ", ".join(
+            f"'{table}', (SELECT count(*) FROM sync_seen WHERE kind = '{table}')" for table in KEYS
+        )
+        yield f"INSERT INTO sync_seen VALUES ('planned', json_object({planned}));"
+        if not allow_shrink:
+            for table in KEYS:
+                old = f"(SELECT count(*) FROM {table})"
+                new = f"(SELECT json_extract(row_key, '$.{table}') FROM sync_seen WHERE kind = 'planned')"
+                yield guard(f"{old} = 0 OR {new} * 5 > {old} * 4")
 
     for table, keys in KEYS.items():
         items = rows[table]
@@ -420,8 +496,13 @@ def sql_statements(rows, rows_in, run_id, started_at, finished_at):
         assignments = ", ".join(f"{key} = excluded.{key}" for key in updated)
         predicate = " OR ".join(f"{table}.{key} IS NOT excluded.{key}" for key in changed)
         upsert = f" ON CONFLICT ({identifiers(keys)}) DO UPDATE SET {assignments} WHERE {predicate}"
+        prefix = f"INSERT INTO {table} ({identifiers(columns)}) VALUES "
+        if cms and table == "articles_links":
+            prefix = f"INSERT INTO {table} ({identifiers(columns)}) SELECT * FROM (VALUES "
+            upsert = (") WHERE EXISTS (SELECT 1 FROM sync_seen WHERE kind = 'articles_links' "
+                      "AND row_key = json_array(column1, column2))" + upsert)
         batches = insert_batches(
-            f"INSERT INTO {table} ({identifiers(columns)}) VALUES ",
+            prefix,
             ([sql_value(finished_at if key == "updated_at" else row[key]) for key in columns]
              for row in items),
             upsert,
@@ -432,6 +513,14 @@ def sql_statements(rows, rows_in, run_id, started_at, finished_at):
                 "INSERT INTO sync_seen (kind, row_key) VALUES "
                 f"('changed:{table}', {batch_no} || ':' || changes());"
             )
+
+        if cms and table in ("festivals", "editions"):
+            key, = keys
+            yield (f"INSERT INTO {table} ({identifiers(columns)}) "
+                   f"SELECT {identifiers(columns)} FROM catalog_public_{table} AS c WHERE EXISTS "
+                   f"(SELECT 1 FROM sync_seen WHERE kind = 'catalog:{table}' AND row_key = c.{key})"
+                   + upsert + ";")
+            yield f"INSERT INTO sync_seen VALUES ('changed:{table}', 'catalog:' || changes());"
 
     # 子から先に削除して、外部キー制約を保つ。
     for table, keys in reversed(list(KEYS.items())):
@@ -446,17 +535,28 @@ def sql_statements(rows, rows_in, run_id, started_at, finished_at):
         "INSERT INTO festivals_fts (festival_id, name, name_ja, aliases, city, country) "
         "SELECT festival_id, name, name_ja, aliases, city, country FROM festivals;"
     )
-    # 入力キーを掃除し、changes() の集計だけを実行ログへ移す。
-    yield "DELETE FROM sync_seen WHERE kind NOT LIKE 'changed:%';"
+    # 実行ログへ変更件数を移し、CMS では同じ処理内で数えた件数を照合する。
+    if cms:
+        for table in KEYS:
+            yield guard(f"(SELECT count(*) FROM {table}) = "
+                        f"(SELECT json_extract(row_key, '$.{table}') FROM sync_seen WHERE kind = 'planned')")
+    else:
+        yield "DELETE FROM sync_seen WHERE kind NOT LIKE 'changed:%';"
     metrics = ", ".join(
         f"'{table}', (SELECT COALESCE(SUM(CAST(substr(row_key, instr(row_key, ':') + 1) "
         f"AS INTEGER)), 0) FROM sync_seen WHERE kind = 'changed:{table}')"
         for table in KEYS
     )
-    values = ", ".join(map(sql_value, (run_id, started_at, finished_at, "lp+airtable", json_text(rows_in))))
+    values = ", ".join(map(sql_value, (run_id, started_at, finished_at, f"lp+{source or 'airtable'}")))
+    input_counts = sql_value(json_text(rows_in))
+    if cms:
+        input_counts = (
+            f"json_set({input_counts}, '$.counts', json((SELECT row_key FROM sync_seen WHERE kind = 'planned')), "
+            f"'$.missing_article_parent', {len(rows['articles_links'])} - (SELECT count(*) FROM articles_links))"
+        )
     yield (
         "INSERT INTO sync_runs (run_id, started_at, finished_at, source, rows_in, rows_upserted, errors) "
-        f"VALUES ({values}, json_object({metrics}), '[]') ON CONFLICT (run_id) DO NOTHING;"
+        f"VALUES ({values}, {input_counts}, json_object({metrics}), '[]') ON CONFLICT (run_id) DO NOTHING;"
     )
     yield "DELETE FROM sync_seen;"
 
@@ -473,15 +573,18 @@ def failure_sql(run_id, errors):
     return statement + "\n"
 
 
-def make_sql(rows, rows_in, run_id, started_at, finished_at):
-    return "\n".join(sql_statements(rows, rows_in, run_id, started_at, finished_at)) + "\n"
+def make_sql(rows, rows_in, run_id, started_at, finished_at, **options):
+    return "\n".join(sql_statements(rows, rows_in, run_id, started_at, finished_at, **options)) + "\n"
 
 
-def dry_run(rows, rows_in, sql, started_at, finished_at):
+def dry_run(rows, rows_in, sql, started_at, finished_at, source=None):
     db = sqlite3.connect(":memory:")
     try:
         db.execute("PRAGMA foreign_keys = ON")
         db.executescript(MIGRATION.read_text(encoding="utf-8"))
+        if source == "airtable":
+            for name in ("0003_catalog.sql", "0004_catalog_editing.sql"):
+                db.executescript(MIGRATION.with_name(name).read_text(encoding="utf-8"))
 
         def snapshot():
             result = {}
@@ -502,7 +605,7 @@ def dry_run(rows, rows_in, sql, started_at, finished_at):
         # 異なる時刻でも updated_at の比較除外を検証する。
         next_time = (datetime.fromisoformat(finished_at) + timedelta(days=1)).isoformat()
         repeat_id = uuid4().hex
-        db.executescript(make_sql(rows, rows_in, repeat_id, started_at, next_time))
+        db.executescript(make_sql(rows, rows_in, repeat_id, started_at, next_time, source=source))
         changes = db.execute("SELECT rows_upserted FROM sync_runs WHERE run_id = ?", (repeat_id,)).fetchone()
         if first != snapshot() or not changes or any(json.loads(changes[0]).values()):
             raise SyncError("dry_run_not_idempotent")
@@ -562,9 +665,29 @@ def write_output(path, sql):
         Path(temporary).unlink(missing_ok=True)
 
 
+def prepare(site, source, today):
+    if source not in {"airtable", "cms"}:
+        raise SyncError("invalid_catalog_source")
+    rows_in = {
+        "lp": {table: len(site[table]) for table in ("festivals", "editions", "lineups", "articles")},
+    }
+    festivals = editions = None
+    if source == "airtable":
+        try:
+            festivals = airtable_pipeline.list_all("Festivals")
+            editions = airtable_pipeline.list_all("Editions")
+        except (OSError, SystemExit, ValueError, KeyError) as exc:
+            raise SyncError("airtable_read_failed") from exc
+        rows_in["airtable"] = {"festivals": len(festivals), "editions": len(editions)}
+    rows, diagnostics = convert(site, festivals, editions, today)
+    return rows, rows_in, diagnostics
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--site", type=Path)
+    parser.add_argument("--source", choices=["airtable"],
+                        help="原本が Airtable と確認済みの場合の SQL 生成。日次同期は run_d1_sync.py を使う。")
     parser.add_argument("--out", required=True, type=Path)
     parser.add_argument("--previous", type=Path)
     parser.add_argument("--allow-shrink", action="store_true")
@@ -580,31 +703,23 @@ def main(argv=None):
             parser.error("--failure requires --run-id")
         write_output(args.out, failure_sql(args.run_id, [args.failure]))
         return 0
-    if args.site is None:
-        parser.error("--site is required for synchronization")
+    if args.site is None or args.source is None:
+        parser.error("--site and an explicitly selected --source are required")
     started_at = datetime.now(timezone.utc)
     today = started_at.astimezone(JST).date().isoformat()
     try:
         site = json.loads(args.site.read_text(encoding="utf-8"))
         previous = json.loads(args.previous.read_text(encoding="utf-8")) if args.previous else {}
-        try:
-            festivals = airtable_pipeline.list_all("Festivals")
-            editions = airtable_pipeline.list_all("Editions")
-        except (OSError, SystemExit, ValueError, KeyError) as exc:
-            raise SyncError("airtable_read_failed") from exc
-        rows, diagnostics = convert(site, festivals, editions, today)
+        rows, rows_in, diagnostics = prepare(site, args.source, today)
         for name in diagnostics.missing_festival_id_names:
             print(f"festival_id なし: {name}", file=sys.stderr)
         check_shrink(counts(rows), previous, args.allow_shrink)
-        rows_in = {
-            "lp": {table: len(site[table]) for table in ("festivals", "editions", "lineups", "articles")},
-            "airtable": {"festivals": len(festivals), "editions": len(editions)},
-        }
         start = started_at.isoformat()
         finish = datetime.now(timezone.utc).isoformat()
-        sql = make_sql(rows, rows_in, args.run_id or uuid4().hex, start, finish)
+        sql = make_sql(rows, rows_in, args.run_id or uuid4().hex, start, finish,
+                       source=args.source, allow_shrink=args.allow_shrink)
         if args.dry_run:
-            dry_run(rows, rows_in, sql, start, finish)
+            dry_run(rows, rows_in, sql, start, finish, source=args.source)
         summary = summarize(rows, diagnostics, today, len(sql.encode("utf-8")), args.verbose)
         write_output(args.out, sql)
     except SyncError as exc:

@@ -975,6 +975,7 @@ function authorAcKeydown(e, listId){
    NAVIGATION
    ============================================================== */
 function switchSection(name, btn) {
+  if (name !== 'world' && window.guardCmsWorldLeave?.(() => switchSection(name, btn))) return;
   document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
   document.getElementById('sec-' + name).classList.add('active');
   document.querySelectorAll('.sidebar nav button').forEach(b => b.classList.remove('active'));
@@ -1897,10 +1898,17 @@ document.addEventListener('DOMContentLoaded', () => {
    FORM DIRTY TRACKING (未保存変更で離脱警告)
    ============================================================== */
 let formDirty = false;
-function markFormDirty(){ formDirty = true; }
-function clearFormDirty(){ formDirty = false; }
+const dirtyFormScopes = new Set();
+function markFormDirty(scope){
+  if (typeof scope === 'string') dirtyFormScopes.add(scope);
+  else formDirty = true;
+}
+function clearFormDirty(scope){
+  if (typeof scope === 'string') dirtyFormScopes.delete(scope);
+  else formDirty = false;
+}
 window.addEventListener('beforeunload', (e) => {
-  if (formDirty) { e.preventDefault(); e.returnValue = ''; }
+  if (formDirty || dirtyFormScopes.size) { e.preventDefault(); e.returnValue = ''; }
 });
 
 /* ==============================================================
