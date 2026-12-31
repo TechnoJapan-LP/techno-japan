@@ -19103,6 +19103,70 @@
     192,
     240
   ],
+  "images/derivatives/card/venues/azul--ba0b38bc-lg.webp": [
+    721,
+    960
+  ],
+  "images/derivatives/card/venues/azul--ba0b38bc-md.webp": [
+    540,
+    720
+  ],
+  "images/derivatives/card/venues/azul--ba0b38bc-sm.webp": [
+    360,
+    480
+  ],
+  "images/derivatives/card/venues/azul--ba0b38bc-xs.webp": [
+    180,
+    240
+  ],
+  "images/derivatives/card/venues/azul-2--1e3277d1-lg.webp": [
+    861,
+    960
+  ],
+  "images/derivatives/card/venues/azul-2--1e3277d1-md.webp": [
+    645,
+    720
+  ],
+  "images/derivatives/card/venues/azul-2--1e3277d1-sm.webp": [
+    430,
+    480
+  ],
+  "images/derivatives/card/venues/azul-2--1e3277d1-xs.webp": [
+    215,
+    240
+  ],
+  "images/derivatives/card/venues/bamuda--2b9b8478-lg.webp": [
+    960,
+    720
+  ],
+  "images/derivatives/card/venues/bamuda--2b9b8478-md.webp": [
+    720,
+    540
+  ],
+  "images/derivatives/card/venues/bamuda--2b9b8478-sm.webp": [
+    480,
+    360
+  ],
+  "images/derivatives/card/venues/bamuda--2b9b8478-xs.webp": [
+    240,
+    180
+  ],
+  "images/derivatives/card/venues/bamuda-2--ee2f431f-lg.webp": [
+    720,
+    960
+  ],
+  "images/derivatives/card/venues/bamuda-2--ee2f431f-md.webp": [
+    540,
+    720
+  ],
+  "images/derivatives/card/venues/bamuda-2--ee2f431f-sm.webp": [
+    360,
+    480
+  ],
+  "images/derivatives/card/venues/bamuda-2--ee2f431f-xs.webp": [
+    180,
+    240
+  ],
   "images/derivatives/card/venues/bar-boson--b0f81531-lg.webp": [
     960,
     958
@@ -20175,6 +20239,102 @@
     240,
     160
   ],
+  "images/derivatives/card/venues/monkeybar--23447786-lg.webp": [
+    960,
+    720
+  ],
+  "images/derivatives/card/venues/monkeybar--23447786-md.webp": [
+    720,
+    540
+  ],
+  "images/derivatives/card/venues/monkeybar--23447786-sm.webp": [
+    480,
+    360
+  ],
+  "images/derivatives/card/venues/monkeybar--23447786-xs.webp": [
+    240,
+    180
+  ],
+  "images/derivatives/card/venues/monkeybar-2--587224c0-lg.webp": [
+    750,
+    422
+  ],
+  "images/derivatives/card/venues/monkeybar-2--587224c0-md.webp": [
+    720,
+    405
+  ],
+  "images/derivatives/card/venues/monkeybar-2--587224c0-sm.webp": [
+    480,
+    270
+  ],
+  "images/derivatives/card/venues/monkeybar-2--587224c0-xs.webp": [
+    240,
+    135
+  ],
+  "images/derivatives/card/venues/monkeybar-3--43eb41ba-lg.webp": [
+    750,
+    422
+  ],
+  "images/derivatives/card/venues/monkeybar-3--43eb41ba-md.webp": [
+    720,
+    405
+  ],
+  "images/derivatives/card/venues/monkeybar-3--43eb41ba-sm.webp": [
+    480,
+    270
+  ],
+  "images/derivatives/card/venues/monkeybar-3--43eb41ba-xs.webp": [
+    240,
+    135
+  ],
+  "images/derivatives/card/venues/neotopia--27e6d707-lg.webp": [
+    960,
+    720
+  ],
+  "images/derivatives/card/venues/neotopia--27e6d707-md.webp": [
+    720,
+    540
+  ],
+  "images/derivatives/card/venues/neotopia--27e6d707-sm.webp": [
+    480,
+    360
+  ],
+  "images/derivatives/card/venues/neotopia--27e6d707-xs.webp": [
+    240,
+    180
+  ],
+  "images/derivatives/card/venues/neotopia-2--efaecc91-lg.webp": [
+    960,
+    607
+  ],
+  "images/derivatives/card/venues/neotopia-2--efaecc91-md.webp": [
+    720,
+    455
+  ],
+  "images/derivatives/card/venues/neotopia-2--efaecc91-sm.webp": [
+    480,
+    304
+  ],
+  "images/derivatives/card/venues/neotopia-2--efaecc91-xs.webp": [
+    240,
+    152
+  ],
+  "images/derivatives/card/venues/neotopia-3--f6896277-lg.webp": [
+    960,
+    718
+  ],
+  "images/derivatives/card/venues/neotopia-3--f6896277-md.webp": [
+    720,
+    539
+  ],
+  "images/derivatives/card/venues/neotopia-3--f6896277-sm.webp": [
+    480,
+    359
+  ],
+  "images/derivatives/card/venues/neotopia-3--f6896277-xs.webp": [
+    240,
+    180
+  ],
   "images/derivatives/card/venues/noon--0b6d2aec-lg.webp": [
     728,
     728
@@ -20270,6 +20430,54 @@
   "images/derivatives/card/venues/oath--47cc7778-xs.webp": [
     240,
     160
+  ],
+  "images/derivatives/card/venues/ofi--4529d652-lg.webp": [
+    960,
+    721
+  ],
+  "images/derivatives/card/venues/ofi--4529d652-md.webp": [
+    720,
+    541
+  ],
+  "images/derivatives/card/venues/ofi--4529d652-sm.webp": [
+    480,
+    361
+  ],
+  "images/derivatives/card/venues/ofi--4529d652-xs.webp": [
+    240,
+    180
+  ],
+  "images/derivatives/card/venues/ofi-2--52a15d7c-lg.webp": [
+    720,
+    960
+  ],
+  "images/derivatives/card/venues/ofi-2--52a15d7c-md.webp": [
+    540,
+    720
+  ],
+  "images/derivatives/card/venues/ofi-2--52a15d7c-sm.webp": [
+    360,
+    480
+  ],
+  "images/derivatives/card/venues/ofi-2--52a15d7c-xs.webp": [
+    180,
+    240
+  ],
+  "images/derivatives/card/venues/ofi-3--508e6b49-lg.webp": [
+    960,
+    960
+  ],
+  "images/derivatives/card/venues/ofi-3--508e6b49-md.webp": [
+    720,
+    720
+  ],
+  "images/derivatives/card/venues/ofi-3--508e6b49-sm.webp": [
+    480,
+    480
+  ],
+  "images/derivatives/card/venues/ofi-3--508e6b49-xs.webp": [
+    240,
+    240
   ],
   "images/derivatives/card/venues/ohjo-bldg--636da2f4-lg.webp": [
     960,
@@ -20750,6 +20958,54 @@
   "images/derivatives/card/venues/teranoma-tidepool--227bb0a5-xs.webp": [
     240,
     135
+  ],
+  "images/derivatives/card/venues/the-dark-room--c835ef17-lg.webp": [
+    680,
+    453
+  ],
+  "images/derivatives/card/venues/the-dark-room--c835ef17-md.webp": [
+    680,
+    453
+  ],
+  "images/derivatives/card/venues/the-dark-room--c835ef17-sm.webp": [
+    480,
+    320
+  ],
+  "images/derivatives/card/venues/the-dark-room--c835ef17-xs.webp": [
+    240,
+    160
+  ],
+  "images/derivatives/card/venues/the-dark-room-2--20d5c539-lg.webp": [
+    680,
+    453
+  ],
+  "images/derivatives/card/venues/the-dark-room-2--20d5c539-md.webp": [
+    680,
+    453
+  ],
+  "images/derivatives/card/venues/the-dark-room-2--20d5c539-sm.webp": [
+    480,
+    320
+  ],
+  "images/derivatives/card/venues/the-dark-room-2--20d5c539-xs.webp": [
+    240,
+    160
+  ],
+  "images/derivatives/card/venues/the-dark-room-3--d70cf661-lg.webp": [
+    680,
+    453
+  ],
+  "images/derivatives/card/venues/the-dark-room-3--d70cf661-md.webp": [
+    680,
+    453
+  ],
+  "images/derivatives/card/venues/the-dark-room-3--d70cf661-sm.webp": [
+    480,
+    320
+  ],
+  "images/derivatives/card/venues/the-dark-room-3--d70cf661-xs.webp": [
+    240,
+    160
   ],
   "images/derivatives/card/venues/the-room--10bdfc55-lg.webp": [
     960,
@@ -21787,6 +22043,22 @@
     1920,
     2395
   ],
+  "images/venues/azul-2.webp": [
+    1920,
+    2142
+  ],
+  "images/venues/azul.webp": [
+    1920,
+    2558
+  ],
+  "images/venues/bamuda-2.webp": [
+    1920,
+    2560
+  ],
+  "images/venues/bamuda.webp": [
+    1920,
+    1440
+  ],
   "images/venues/bar-boson-2.webp": [
     1920,
     2395
@@ -22055,6 +22327,30 @@
     1200,
     800
   ],
+  "images/venues/monkeybar-2.webp": [
+    750,
+    422
+  ],
+  "images/venues/monkeybar-3.webp": [
+    750,
+    422
+  ],
+  "images/venues/monkeybar.webp": [
+    1920,
+    1440
+  ],
+  "images/venues/neotopia-2.webp": [
+    1920,
+    1214
+  ],
+  "images/venues/neotopia-3.webp": [
+    1920,
+    1436
+  ],
+  "images/venues/neotopia.webp": [
+    1920,
+    1440
+  ],
   "images/venues/noon.webp": [
     728,
     728
@@ -22078,6 +22374,18 @@
   "images/venues/oath.webp": [
     1920,
     1281
+  ],
+  "images/venues/ofi-2.webp": [
+    1920,
+    2560
+  ],
+  "images/venues/ofi-3.webp": [
+    1920,
+    1920
+  ],
+  "images/venues/ofi.webp": [
+    1920,
+    1442
   ],
   "images/venues/ohjo-bldg-2.webp": [
     1920,
@@ -22198,6 +22506,18 @@
   "images/venues/teranoma-tidepool.webp": [
     1920,
     1081
+  ],
+  "images/venues/the-dark-room-2.webp": [
+    680,
+    453
+  ],
+  "images/venues/the-dark-room-3.webp": [
+    680,
+    453
+  ],
+  "images/venues/the-dark-room.webp": [
+    680,
+    453
   ],
   "images/venues/the-room.webp": [
     1066,

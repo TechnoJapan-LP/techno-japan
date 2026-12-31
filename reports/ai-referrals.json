@@ -1,27 +1,27 @@
 {
-  "generatedAt": "2026-12-29T23:54:42.436Z",
+  "generatedAt": "2026-12-30T23:49:46.869Z",
   "propertyId": "535755449",
   "periods": {
     "current": {
-      "startDate": "2026-12-03",
-      "endDate": "2026-12-30",
+      "startDate": "2026-12-04",
+      "endDate": "2026-12-31",
       "label": "直近28日"
     },
     "previous": {
-      "startDate": "2026-11-05",
-      "endDate": "2026-12-02",
+      "startDate": "2026-11-06",
+      "endDate": "2026-12-03",
       "label": "前の28日"
     }
   },
   "current": {
-    "sessions": 147,
-    "totalUsers": 140,
-    "share": 0.06840390879478828,
+    "sessions": 151,
+    "totalUsers": 144,
+    "share": 0.06762203313927452,
     "bySource": [
       {
         "source": "chatgpt.com",
-        "sessions": 141,
-        "totalUsers": 134
+        "sessions": 145,
+        "totalUsers": 138
       },
       {
         "source": "gemini.google.com",
@@ -32,13 +32,13 @@
     "topLandingPages": [
       {
         "landingPage": "/",
-        "sessions": 11,
-        "totalUsers": 11
+        "sessions": 10,
+        "totalUsers": 10
       },
       {
         "landingPage": "/en/festivals/labyrinth.html",
-        "sessions": 9,
-        "totalUsers": 7
+        "sessions": 8,
+        "totalUsers": 6
       },
       {
         "landingPage": "/en/articles/japan-festival-2026-november.html",
@@ -51,6 +51,11 @@
         "totalUsers": 6
       },
       {
+        "landingPage": "/en/venues/dj-bar-steam.html",
+        "sessions": 6,
+        "totalUsers": 5
+      },
+      {
         "landingPage": "/festivals/ala.html",
         "sessions": 6,
         "totalUsers": 6
@@ -59,11 +64,6 @@
         "landingPage": "/en/index.html",
         "sessions": 5,
         "totalUsers": 5
-      },
-      {
-        "landingPage": "/en/venues/dj-bar-steam.html",
-        "sessions": 5,
-        "totalUsers": 4
       },
       {
         "landingPage": "/festivals/raptvana.html",
@@ -96,6 +96,11 @@
         "totalUsers": 3
       },
       {
+        "landingPage": "/en/articles/intergalactic-2026-info.html",
+        "sessions": 3,
+        "totalUsers": 3
+      },
+      {
         "landingPage": "/en/articles/topia-2026-info.html",
         "sessions": 3,
         "totalUsers": 3
@@ -124,15 +129,10 @@
         "landingPage": "/articles/dei-fest-2026-info.html",
         "sessions": 2,
         "totalUsers": 2
-      },
-      {
-        "landingPage": "/articles/japan-festival-2026-november.html",
-        "sessions": 2,
-        "totalUsers": 2
       }
     ],
-    "allSessions": 2149,
-    "allTotalUsers": 1737
+    "allSessions": 2233,
+    "allTotalUsers": 1810
   },
   "previous": {
     "sessions": 0,
