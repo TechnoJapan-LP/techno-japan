@@ -236,6 +236,7 @@ run "CMS Instagram画像"                 node scripts/check_cms_instagram_image
 run "CMS Lineupリンク確認"              node scripts/check_cms_lineup_link_preview.mjs
 run "VENUES CMSエクスポート"             python3 scripts/check_venue_export_cms.py
 run "ARTICLE本番表示プレビュー"          node scripts/check_cms_article_generated_preview.mjs
+  run "ARTICLEプレビュー書き出し"           node scripts/check_cms_article_preview_export.mjs
   run "記事シェアボタンの描画サイズ"          node scripts/check_article_share.mjs
   run_timeout 120 "記事見出しの折り返し"        node scripts/check_article_heading_breaks.mjs
   run_timeout 120 "TOP THIS WEEK"             node scripts/check_top_this_week.mjs
