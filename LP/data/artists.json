@@ -1,5 +1,5 @@
 {
-  "_generatedAt": "2026-12-23T07:38:55.794Z",
+  "_generatedAt": "2026-12-31T21:16:44.543Z",
   "count": 163,
   "items": [
     {
@@ -24,8 +24,8 @@
     {
       "ID": "wata-igarashi",
       "NAME": "WATA IGARASHI",
-      "CITY": "TOKYO",
-      "COUNTRY": "JAPAN",
+      "CITY": "AMSTERDAM",
+      "COUNTRY": "NETHERLANDS",
       "GENRE": "TECHNO",
       "IMAGE": "images/artists/wata-igarashi.jpg",
       "BIO": "日本を代表するテクノDJ・プロデューサー。東京にルーツを持ち現在はアムステルダムを拠点に活動し、サイケデリックかつ宇宙的なスケール感を持つ独自のサウンドで世界的な評価を獲得している。緻密なサウンドデザインとタイトなミキシングでフロアを催眠的な空間へと導く。The Bunker NYやTime to Expressなどの名門レーベルから作品を発表し、Kompaktより『Agartha』、Dekmantelより『My Supernova』などのアルバムをリリース。ベルリンのBerghainや日本のLabyrinthなど世界中の主要クラブやフェスに出演し、現代テクノシーンの最前線で活躍を続けている。",
@@ -52,6 +52,8 @@
       "INSTAGRAM": "https://www.instagram.com/kotsu_dj/",
       "SOUNDCLOUD": "https://soundcloud.com/kotsu",
       "STATUS": "published",
+      "metaDescription": "大阪を拠点とするDJ、KOTSU。ディープハウス、ミニマル、マイクロハウスを行き来するセットを組む。CIRCUS Osakaをはじめ各地のクラブで続けてきた活動と、そのスタイルを紹介します。",
+      "name_en": "KOTSU",
       "bio_en": "Osaka selector with deep roots in the Kansai underground. Fluid sets moving between deep house, minimal, and micro-house. A fixture at CIRCUS Osaka and a regular across Japan's club circuit."
     },
     {
@@ -67,6 +69,8 @@
       "BANDCAMP": "https://kenishii.bandcamp.com/",
       "WEBSITE": "https://kenishii.com",
       "STATUS": "published",
+      "metaDescription": "90年代初頭から活動する東京のテクノDJ、プロデューサー、KEN ISHII。R&S RecordsやSublimeから作品を発表し、日本の電子音楽を国外へ伝えてきた。その歩みを紹介します。",
+      "name_en": "KEN ISHII",
       "bio_en": "Pioneer of Japanese techno since the early '90s. Internationally recognized through releases on R&S Records and Sublime. A living legend whose influence on Japan's electronic music scene is immeasurable."
     },
     {
@@ -81,6 +85,7 @@
       "WEBSITE": "http://djmiku.com/",
       "STATUS": "published",
       "metaDescription": "80年代ニューウェーブから始まりKEY-ENERGYのレジデントとして東京アンダーグラウンドを支えたDJ MIKU。1996年にNewStage Recordsを設立し、2012年から野外フェスGLOBAL ARKを主宰。掛ける側から場をつくる側へ広がった軌跡をたどる。",
+      "name_en": "DJ MIKU",
       "bio_en": "A DJ and producer rooted in 80s new wave, electro and techno. In the early 90s he was a resident at the KEY-ENERGY warehouse parties, present as Tokyo's underground took shape. He founded NewStage Records in 1996 and has run the open-air festival GLOBAL ARK since 2012, widening his role from playing the music to building the place where it happens."
     },
     {
@@ -94,6 +99,7 @@
       "SOUNDCLOUD": "https://soundcloud.com/dj_kensei",
       "STATUS": "published",
       "metaDescription": "東京生まれのDJ/プロデューサー、DJ KENSEIの軌跡。80年代半ばの始動から35年超、ミックスCDやアナログ盤、テープまで形を選ばず作品を残し、リミックスや制作も手がけながら東京の現場に立ち続けるキャリアを紹介します。",
+      "name_en": "DJ KENSEI",
       "bio_en": "A Tokyo-born DJ, producer and beat-maker who began in the mid-80s, with a career now spanning more than 35 years. He has left work across mix CDs, vinyl and tapes without preferring any one format, alongside long-running work as a remixer and producer. Through several changes of era, he has stayed on Tokyo's floors."
     },
     {
@@ -109,12 +115,13 @@
       "BANDCAMP": "https://upsetrecordings.bandcamp.com/",
       "STATUS": "published",
       "metaDescription": "1996年のDJデビューから、UPSETSとUPSET RECORDINGSを設立。ゴアやパンガン島、ロンドン、アムステルダムのレイヴを渡り歩き、東京のレコード店で15年。現場とリリースを止めずに日本のアンダーグラウンドを支え続けるDJ Yogurtの軌跡を辿る。",
+      "name_en": "DJ Yogurt",
       "bio_en": "DJing since 1996, he founded the unit UPSETS and the label UPSET RECORDINGS in 1998, having passed through raves in Goa, Koh Phangan, London and Amsterdam along the way. Fifteen years working in Tokyo record stores still shows in his selection. He plays over 70 parties a year and keeps releasing, supporting Japan's underground through sheer volume and persistence."
     },
     {
       "ID": "hidai",
       "NAME": "Hidai",
-      "CITY": "TOKYo",
+      "CITY": "TOKYO",
       "COUNTRY": "JAPAN",
       "GENRE": "TECHNO",
       "IMAGE": "images/artists/hidai.jpg",
@@ -137,6 +144,7 @@
       "SOUNDCLOUD": "https://soundcloud.com/dj-taichi-kawahira",
       "STATUS": "published",
       "metaDescription": "1997年から活動するTAICHI KAWAHIRAのプロフィール。サイケデリックでスペーシーなDJスタイル、ヒプノティックかつエモーショナルなプレイで国内フェスやクラブを席巻。主催する野外フェスBrightnessの魅力にも迫ります。",
+      "name_en": "TAICHI KAWAHIRA",
       "bio_en": "Began performing live and organizing events in 1997, releasing music on a range of labels along the way. In 2004 he launched his DJ career, built around a psychedelic, spacey sound. His sets fold a narrative, emotional sensibility into hypnotic, deep atmospheres, with an uplifting, trance-inflected drive. He has played festivals, Tokyo's major clubs and underground spaces alike, is equally at home with electronica, experimental and ambient sounds, and soundtracks galleries and art events. Now in its ninth year, Open Air Music & Art Festival Brightness, the festival he founded and runs, brings club and band scenes together in a crossover setting.",
       "imagePosition": "center top"
     },
@@ -149,8 +157,10 @@
       "IMAGE": "images/artists/tsutomu.jpg",
       "BIO": "DJ であり、Sawagi Festival のプロデューサー。代々木公園で開かれる Spring Love 春風の実行委員も務めるなど、フェスの作り手としての顔も持つ。掛ける側と、開く側の両方に立ち続けている人である。",
       "INSTAGRAM": "https://www.instagram.com/tsutomu_tabata/",
+      "SOUNDCLOUD": "https://soundcloud.com/tsutomusic",
       "STATUS": "published",
       "metaDescription": "DJとして、そしてSawagi Festivalのプロデューサーとしてフェスを作り続けるTSUTOMU。代々木公園のSpring Love春風では実行委員も務める。掛ける側と開く側、その両方に立ち続ける稀有な存在の歩みとその視点に迫ります。",
+      "name_en": "TSUTOMU",
       "bio_en": "A DJ and the producer of Sawagi Festival. He also sits on the organizing committee of Spring Love 春風, held in Yoyogi Park, giving him another face as a builder of festivals. He is someone who has kept one foot on each side: the person putting the records on, and the person opening the doors."
     },
     {
@@ -242,6 +252,7 @@
       "SOUNDCLOUD": "https://soundcloud.com/choko25",
       "STATUS": "published",
       "metaDescription": "横浜を拠点に活動するDJ兼グラフィックデザイナーCHOKO。94年にHIPHOP DJとして始動し、レイヴカルチャーに傾倒。DJ DaijiroとともにサイケデリックテクノパーティDIGITALBLOCKを主宰し、全国のコアなフロアを揺らす存在。スペインの人気レーベルSINCOPATのデザインも手がける。",
+      "name_en": "CHOKO",
       "bio_en": "A DJ and graphic designer affiliated with Digitalblock. He began his career in 1994 as a hip-hop DJ, later broadening his scope into house, breakbeats, jungle and other strains of dance music. Around the same time, the outdoor parties he started attending left a deep impression on him, drawing him fully into rave culture. In 2001, together with DJ Daijiro, he launched [DIGITALBLOCK], an underground psychedelic/techno party based in his hometown of Yokohama. With a style of play that moves in resonance with the mood of the floor, he continues to rock the country's most dedicated dancefloors, centred on the Kanto region. He is also active as a graphic designer, handling artwork for a wide range of party flyers as well as the label design for [SINCOPAT], the popular Spanish imprint headed by AFFKT."
     },
     {
@@ -311,6 +322,7 @@
       "SOUNDCLOUD": "https://soundcloud.com/benufo",
       "STATUS": "published",
       "metaDescription": "自作トラックをほとんど持たないまま、選曲だけで世界の第一線に立ち続けるUKのDJ、Ben UFO。Hessle Audioの共同主宰者としての歩みと、Rinse FMでの長年のレギュラー番組、そしてDJという職能の定義を実践で押し広げてきた軌跡をたどる。",
+      "name_en": "Ben UFO",
       "bio_en": "A UK DJ whose instincts were shaped by rave culture as it ran through dubstep and drum & bass. His selections cross house, techno, broken rhythms and the experimental, slipping surprise and play into a tightly built flow. In 2007 he co-founded Hessle Audio with Pearson Sound and Pangaea. The label has held to a spacious, percussive sound, putting out early records by Blawan, Peverelist, Untold and Joe. His Rinse FM show and the mix CDs Rinse:16 (2011) and FabricLive.67 (2013) document how that sound has evolved. His approach goes back to the sound system culture of Plastic People in London. From fabric and Panorama Bar to Golden Pudel in Hamburg and Contact in Tokyo, he works strange tracks and unreleased material into his sets.",
       "BOOKING_AGENCY": "THE·TEAM",
       "BOOKING_URL": "https://the.team/",
@@ -320,7 +332,8 @@
     {
       "ID": "daphni",
       "NAME": "Daphni",
-      "COUNTRY": "CANADA",
+      "CITY": "LONDON",
+      "COUNTRY": "UK",
       "GENRE": "HOUSE",
       "IMAGE": "images/artists/daphni.jpg",
       "BIO": "カナダの Daniel Snaith が、Caribou と使い分けるダンスフロア名義。2012年の『Jiaolong』から本格的に動き出した。同名のレーベル Jiaolong を自ら運営しCaribou よりも直接的に、フロアに向けた音を作る。名義を分けることで、二つの時間の流れを持っている作家である。",
@@ -329,7 +342,12 @@
       "BANDCAMP": "https://caribouband.bandcamp.com/",
       "STATUS": "published",
       "metaDescription": "CaribouことDaniel Snaithがダンスフロア専用に立ち上げた別名義Daphni。2012年のJiaolongを起点に自主レーベルを運営し、より直接的でクラブ寄りの音を追求する。二つの名義で異なる時間を刻むカナダ人作家の核心に迫る。",
-      "bio_en": "Daphni is the dancefloor alias that Canada's Daniel Snaith keeps separate from Caribou. The project began in earnest with 2012's *Jiaolong*, and he runs a label of the same name, Jiaolong, himself. The music here is aimed more directly at the floor than anything under Caribou. By splitting his output across two names, he's an artist who moves at two different tempos of time."
+      "name_en": "Daphni",
+      "bio_en": "Daphni is the dancefloor alias that Canada's Daniel Snaith keeps separate from Caribou. The project began in earnest with 2012's *Jiaolong*, and he runs a label of the same name, Jiaolong, himself. The music here is aimed more directly at the floor than anything under Caribou. By splitting his output across two names, he's an artist who moves at two different tempos of time.",
+      "BOOKING_AGENCY": "Pitch & Smith",
+      "BOOKING_URL": "https://pitchandsmith.com/",
+      "BOOKING_TERRITORY": "EU / UK",
+      "BOOKING_CHECKED": "2027-01"
     },
     {
       "ID": "dj-maria",
@@ -343,6 +361,7 @@
       "SOUNDCLOUD": "https://soundcloud.com/djmaria-jp",
       "STATUS": "published",
       "metaDescription": "東京発の新世代テクノを体現するDJ MARIA.。グルーヴィーなテクノとトランスを軸に、ダウンテンポやアンビエントまで織り込む没入感あるセットで注目を集める。ベルリンBerghain、ベルギーLa Nature、ノルウェーMonument、ポルトガルBOOMなど world級の舞台に立つ彼女の魅力に迫る。",
+      "name_en": "DJ MARIA.",
       "bio_en": "One of the DJs who define Tokyo's new-generation techno. Groovy techno and trance sit at the centre, with downtempo and ambient woven through, in sets known for building a narrative across a night. DJ MARIA. has played Berghain in Berlin, La Nature in Belgium, Monument in Norway and BOOM in Portugal.",
       "BOOKING_AGENCY": "Octopus Agents",
       "BOOKING_URL": "https://octopus-agents.com/",
@@ -359,6 +378,7 @@
       "BANDCAMP": "https://dungeon-eering.bandcamp.com/album/where-2-ep",
       "STATUS": "published",
       "metaDescription": "Albino SoundとD.A.N.のDaigosによる東京発のライブユニット、Dungeoneering。2025年の結成以来、岩壁音楽祭やRainbow Disco Clubに出演。二人が生み出す即興的なサウンドの魅力と活動の軌跡を紹介します。",
+      "name_en": "Dungeoneering",
       "bio_en": "A live duo of Tokyo producer Albino Sound and Daigos of the band D.A.N. Formed in 2025, they have already played Gampeki Music Festival and Rainbow Disco Club."
     },
     {
@@ -429,6 +449,7 @@
       "BANDCAMP": "https://gonno.bandcamp.com/",
       "STATUS": "published",
       "metaDescription": "日本のハウス/テクノシーンを牽引するDJ/プロデューサーGonnoのプロフィール。International FeelやOstgut-Tonなど海外レーベルからの作品、Pitchforkも評価した2ndアルバム、増村和彦とのライブユニットまで軌跡を紹介。",
+      "name_en": "Gonno",
       "bio_en": "A DJ and producer working in Japan's house and techno scene. He has released mainly on overseas labels including International Feel Recordings (Ibiza), Beats In Space (New York) and Ostgut Ton (Berlin). His second album, Remember The Life Is Beautiful (2015), was covered by Pitchfork and Resident Advisor and named among the year's best by Japan's Music Magazine. He also performs live with drummer and percussionist Kazuhiko Masumura as Gonno x Masumura, whose album In Circles pairs acid-tinged, melodic synths with live drumming shaped by Afrobeat.",
       "imagePosition": "center",
       "BOOKING_ASIA_AGENCY": "MIHN",
@@ -530,6 +551,7 @@
       "SOUNDCLOUD": "https://soundcloud.com/kikiorix",
       "STATUS": "published",
       "metaDescription": "東京拠点のDJ Kikiorix。Fabric LondonやTresor Berlin、Space Ibizaなど世界各地でプレイし、Fuji Rock Festivalにも出演。Rainbow Disco Clubのレジデントデザイナー兼DJとしての活動と経歴を紹介。",
+      "name_en": "Kikiorix",
       "bio_en": "Resident DJ and designer at Rainbow Disco Club, based in Tokyo. Kikiorix started out in London in the 2000s, holding a residency at the party HOLIC with Tomoki Tamura and cutting his teeth at small clubs across East London. In the 2010s, as part of TRESVIBES SOUNDSYSTEM, he played Fuji Rock Festival and ran a regular party at WOMB in Shibuya. Abroad he has played Rush Hour x RDC at ADE, Fabric London, Tresor Berlin, Space Ibiza, Dusk Camp Los Angeles, Potato Head Bali and Wonderfruit Festival in Thailand. On weekdays he works as a designer at Realrockdesign."
     },
     {
@@ -561,10 +583,12 @@
       "GENRE": "HOUSE",
       "IMAGE": "images/artists/nc4k.jpg",
       "BIO": "京都のダンスミュージック・レーベル NC4K（No Collar 4 Kicks）を動かす Stones Taro と Lomax のB2B。レーベルは2017年に始まり、2026年5月時点でデジタルを含め40以上のタイトルを出している。Stones Taro は Rinse FM のマンスリー・レジデントで、Scuffed Recordings などからも作品を発表。Lomax はレーベルの本拠、京都 West Harlem の現場を支える。",
+      "INSTAGRAM": "https://www.instagram.com/nc4k_jp/",
       "SOUNDCLOUD": "https://soundcloud.com/nc4k",
       "WEBSITE": "https://nc4k.xyz/",
       "STATUS": "published",
       "metaDescription": "京都発のダンスミュージック・レーベルNC4Kを率いるStones TaroとLomaxのB2B。2017年の始動から40タイトル以上をリリースし、Rinse FMレジデントとしても活躍する2人と、拠点West Harlemの現場に迫る。",
+      "name_en": "NC4K",
       "bio_en": "The B2B of Stones Taro and Lomax, the pair behind the Kyoto dance music label NC4K (No Collar 4 Kicks). Started in 2017, the label had more than 40 titles out, digital included, by May 2026. Stones Taro holds a monthly residency on Rinse FM and has released on Scuffed Recordings among others; Lomax keeps the floor at West Harlem, the Kyoto club NC4K calls home."
     },
     {
@@ -750,6 +774,7 @@
       "WEBSITE": "https://linktr.ee/Ground_jp",
       "STATUS": "published",
       "metaDescription": "大阪発のDJ / プロデューサーGround。野外パーティChill Mountainを土台にレーベルChill Mountain Recを主宰し、29カ国以上で公演。ESP InstituteやMulti Cultiからの作品、2025年の新作アルバムYaoyorozooまでその軌跡を紹介。",
+      "name_en": "Ground",
       "bio_en": "Osaka-based DJ and producer, and General Producer of the label Chill Mountain Rec. The foundation of his sound is Chill Mountain, the open-air party held in the mountains outside Osaka since 2005. With sound engineer Kabamix and designer Mt.chills he founded the label, releasing a range of new talent. He has performed at festivals and events in more than 29 countries, and played the Polygon stage at Wonderfruit Festival in Thailand three years running. In 2018 he released the album SUNIZM on ESP Institute in Los Angeles and the EP Syuiro Seki on Canada's Multi Culti, followed in 2025 by the album Yaoyorozoo on ESP Institute."
     },
     {
@@ -879,6 +904,7 @@
       "BANDCAMP": "https://tonbo.bandcamp.com/",
       "WEBSITE": "https://tonbo.bandcamp.com/",
       "STATUS": "published",
+      "metaDescription": "東京を拠点とするライブアーティスト、Tonbo。モジュラーシンセ、竹笛バンスリ、自らの声で即興のライブを行う。レーベルppq recの設立やDay Zeroへの出演など、その活動を紹介します。",
       "name_en": "Tonbo",
       "bio_en": "Tokyo live act working with modular synths, the bansuri (an Indian bamboo flute) and his own voice. The sets are improvised, drifting between techno, house, downtempo and ambient depending on the room and the hour. In 2025 he co-founded the label ppq rec with Nory Kimijima, and in January 2026 he became the first Japanese artist to play Day Zero in Tulum, Mexico."
     },
@@ -896,6 +922,7 @@
       "WEBSITE": "https://linktr.ee/SUNGA_EEZEE",
       "STATUS": "published",
       "metaDescription": "EEZEE、COREHEAD、BEACH WHISTLE、BLACKSHEEPに関わるDJ SUNGAのプロフィール。都内から全国の箱、野外パーティまで現場を積み上げてきたキャリアと、レコード店やイベントとの深い結びつきを紹介します。",
+      "name_en": "SUNGA",
       "bio_en": "A DJ involved with parties and crews including EEZEE, COREHEAD, BEACH WHISTLE and BLACKSHEEP. Playing mainly in Tokyo but also at venues across the country, with a solid reputation for his sets at open-air parties as well. He also maintains close ties with record shops and events, the type who has carved out his position by stacking up sheer numbers of appearances on the floor."
     },
     {
@@ -910,6 +937,7 @@
       "SOUNDCLOUD": "https://soundcloud.com/svozupq7gv6f",
       "STATUS": "published",
       "metaDescription": "90年代半ばから東京で活動するDJ Yazi。Think Tankの一員としてBlack Smoker Recordsと歩み、El Ninoのレジデントを20年。HarukaとのTwin Peaksでは即興で境界を溶かす。深く沈んだグルーヴを貫くキャリアを辿る。",
+      "name_en": "DJ Yazi",
       "bio_en": "A Tokyo DJ active since the mid-90s, part of the avant-garde hip hop collective Think Tank and its label Black Smoker Records. DJ Yazi has held a residency at the party El Nino for two decades, and as Twin Peaks with Haruka improvises across the line between live and DJ sets. The styles move freely, but the deep, tripped-out groove at the centre never does.",
       "imagePosition": "center"
     },
@@ -925,12 +953,14 @@
       "SOUNDCLOUD": "https://soundcloud.com/eisaku-ihashi",
       "STATUS": "published",
       "metaDescription": "東京を拠点に活動するテクノDJ、Iron。南青山VENTのパーティーSAMSARAのレジデントとして、Peter Van HoesenやEric Cloutier、Polar Inertiaらと共演。インドや韓国へのツアー、2026年1月のソウルvurt.公演まで、その歩みを紹介する。",
+      "name_en": "Iron",
       "bio_en": "Tokyo techno DJ Iron holds a residency at SAMSARA, the party at VENT, where he has shared the bill with international guests including Peter Van Hoesen, Eric Cloutier and Polar Inertia. He has toured India and South Korea, and in January 2026 played VANTA × SAMSARA at vurt. in Seoul.",
       "imagePosition": "center top"
     },
     {
       "ID": "kiko-dinucci",
       "NAME": "Kiko Dinucci",
+      "CITY": "SÃO PAULO",
       "COUNTRY": "BRAZIL",
       "GENRE": "LIVE",
       "IMAGE": "images/artists/kiko-dinucci.jpg",
@@ -940,21 +970,25 @@
       "BANDCAMP": "https://kikodinucci.bandcamp.com/",
       "STATUS": "published",
       "metaDescription": "Metá MetáとPasso Tortoの創設メンバー、サンパウロのギタリスト兼作曲家Kiko Dinucci。パンクとサンバのどちらにも属さないと語る彼の音楽性、Elza SoaresやTom Zé、Criolo、Marcelo D2との共演歴、激しいアコースティックギターと女性コーラスが交錯する独自のサウンドを紹介。",
+      "name_en": "Kiko Dinucci",
       "bio_en": "A guitarist and composer from São Paulo, and a founding member of both Metá Metá and Passo Torto. He has performed alongside Elza Soares, Tom Zé, Criolo, Jards Macalé and Marcelo D2. Punk and hardcore in his youth, and samba — he says he belongs fully to neither. At the core of his sound is a structure in which ferocious acoustic guitar is answered by a female chorus.",
       "imagePosition": "center"
     },
     {
       "ID": "the-master-musicians-of-joujouka",
       "NAME": "The Master Musicians of Joujouka",
+      "CITY": "JOUJOUKA",
       "COUNTRY": "MOROCCO",
       "GENRE": "LIVE",
       "IMAGE": "images/artists/the-master-musicians-of-joujouka.jpg",
       "BIO": "モロッコ北部リーフ山地、ジャジューカ村のスーフィー・トランス楽団。1950年代初頭から続き、村の50人を超える音楽家が名を連ねる。1971年、Brian Jones が録音した LP がローリング・ストーンズのレーベルから出た。それを機に、村の音楽は世界に知られることになる。2021年にはポンピドゥー・センターでのライヴ盤を発表している。",
       "INSTAGRAM": "https://www.instagram.com/mastermusiciansofjoujouka/",
+      "SOUNDCLOUD": "https://soundcloud.com/mastermusiciansofjoujouka",
       "BANDCAMP": "https://zehra.bandcamp.com/",
       "WEBSITE": "https://www.joujouka.org/",
       "STATUS": "published",
       "metaDescription": "モロッコ北部リーフ山地のジャジューカ村に伝わるスーフィー・トランス楽団を紹介。1971年のブライアン・ジョーンズ録音がローリング・ストーンズのレーベルから世界へ。50人を超える音楽家が受け継ぐ儀式音楽と、2021年のポンピドゥー・センター公演のライヴ盤まで。",
+      "name_en": "The Master Musicians of Joujouka",
       "bio_en": "A collective of Jbala Sufi trance musicians from the village of Joujouka in Morocco's Rif mountains, performing since the early 1950s and numbering over fifty musicians. In 1971 an LP recorded by Brian Jones was released on Rolling Stones Records, carrying the village's music to the world. A live album recorded at Centre Pompidou followed in 2021.",
       "imagePosition": "center top"
     },
@@ -967,6 +1001,7 @@
       "IMAGE": "images/artists/kuo-from-sunset-rollercoaster.jpg",
       "BIO": "台北のバンド落日飛車（Sunset Rollercoaster）で作曲、ボーカル、ギターを担う曾國宏（Kuo）。台北のライブハウス「地下社会」周辺の実験的なバンドを経て、2016年のEP『Jinji Kikko』でバンドをAORやシンセ・ファンクへ転換させた。2020年の『SOFT STORM』は台湾の金曲奨で最優秀バンド賞を受賞。2024年には韓国のHYUKOHとの共作『AAA』を発表した。",
       "INSTAGRAM": "https://www.instagram.com/sunsetrollercoaster/",
+      "SOUNDCLOUD": "https://soundcloud.com/sunsetrollercoaster",
       "WEBSITE": "https://festivaldefrue.com/music/kuo-from-sunset-rollercoaster.html",
       "STATUS": "published",
       "metaDescription": "落日飛車のフロントマン曾國宏（Kuo）。台北の地下音楽シーンから出発し、EP『Jinji Kikko』でAORとシンセ・ファンクへ転換。金曲奨最優秀バンド賞に輝いた『SOFT STORM』、HYUKOHとの共作『AAA』まで、その歩みを追う。",
@@ -976,15 +1011,18 @@
     {
       "ID": "sylvan-esso",
       "NAME": "Sylvan Esso",
+      "CITY": "DURHAM",
       "COUNTRY": "USA",
       "GENRE": "LIVE",
       "IMAGE": "images/artists/sylvan-esso.jpg",
       "BIO": "Amelia Meath と Nick Sanborn によるエレクトロニック・ポップ・デュオ。ノースカロライナ州ダーラムを拠点に4作のアルバムを発表し、グラミー賞に2度ノミネートされている。",
       "INSTAGRAM": "https://www.instagram.com/sylvanesso/",
+      "SOUNDCLOUD": "https://soundcloud.com/sylvanesso",
       "BANDCAMP": "https://sylvanesso.bandcamp.com/",
       "WEBSITE": "https://www.sylvanesso.com/",
       "STATUS": "published",
       "metaDescription": "Amelia MeathとNick Sanbornによるエレクトロニック・ポップ・デュオ、Sylvan Esso。米ノースカロライナ州ダーラムを拠点に4枚のアルバムを発表し、グラミー賞にも2度ノミネートされた実力派の魅力と歩みを紹介します。",
+      "name_en": "Sylvan Esso",
       "bio_en": "An electronic pop duo of Amelia Meath and Nick Sanborn based in Durham, North Carolina, with four albums and two Grammy nominations."
     },
     {
@@ -999,6 +1037,7 @@
       "SOUNDCLOUD": "https://soundcloud.com/acidpauli",
       "STATUS": "published",
       "metaDescription": "ベルリンを拠点に活動するMartin Gretschmannのソロ名義、Acid Pauli。Nico Stojanと共にレーベルOuïeを主宰し、ダンスフロアと実験性を自在に行き来するDJセットで唯一無二の存在感を放つアーティストのプロフィールを紹介します。",
+      "name_en": "Acid Pauli",
       "bio_en": "The solo alias of Berlin-based Martin Gretschmann. He co-runs the label Ouïe with Nico Stojan and is known for a distinctive strain of dance music—rooted in techno and house, yet psychedelic and experimental.",
       "BOOKING_AGENCY": "T S Agency",
       "BOOKING_URL": "https://t-s-agency.com/",
@@ -1007,30 +1046,43 @@
     {
       "ID": "alabaster-deplume",
       "NAME": "Alabaster DePlume",
+      "CITY": "LONDON",
       "COUNTRY": "UK",
       "GENRE": "LIVE",
       "IMAGE": "images/artists/alabaster-deplume.jpg",
       "BIO": "サックス奏者であり、詩人。シカゴのレーベル International Anthem から作品を発表している。『GOLD』（2022）、『Salty Road Dogs Victory Anthem』（2023）、『Come With Fierce Grace』（2023）と、短い間隔で作品を重ねてきた。ジャズと語りの境界を漂う表現は、他の誰にも似ていない。",
       "INSTAGRAM": "https://www.instagram.com/alabaster_deplume/",
+      "SOUNDCLOUD": "https://soundcloud.com/alabasterdeplume",
       "BANDCAMP": "https://alabasterdeplume.bandcamp.com/",
       "STATUS": "published",
       "metaDescription": "サックス奏者であり詩人でもあるAlabaster DePlume。シカゴの名門International Anthemから発表したGOLDやCome With Fierce Graceで見せた、ジャズと語りの境界を漂う唯一無二の音世界とその魅力を紹介します。",
-      "bio_en": "A saxophonist and poet releasing on Chicago's International Anthem, with \"GOLD\" (2022), \"Salty Road Dogs Victory Anthem\" (2023) and \"Come With Fierce Grace\" (2023) arriving in close succession. His drift between jazz and spoken word sounds like no one else."
+      "name_en": "Alabaster DePlume",
+      "bio_en": "A saxophonist and poet releasing on Chicago's International Anthem, with \"GOLD\" (2022), \"Salty Road Dogs Victory Anthem\" (2023) and \"Come With Fierce Grace\" (2023) arriving in close succession. His drift between jazz and spoken word sounds like no one else.",
+      "BOOKING_AGENCY": "Powerline Agency",
+      "BOOKING_URL": "https://powerline-agency.com/",
+      "BOOKING_CHECKED": "2027-01"
     },
     {
       "ID": "juana-molina",
       "NAME": "Juana Molina",
+      "CITY": "BUENOS AIRES",
       "COUNTRY": "ARGENTINA",
       "GENRE": "LIVE",
       "IMAGE": "images/artists/juana-molina.jpg",
       "BIO": "ブエノスアイレスのシンガーソングライター。ささやくような歌と反復するエレクトロニクスを重ね合わせる。『Un Día』『Halo』など、国際的に評価されたアルバムを重ねてきた。実験的でありながら、耳に残るポップの手触りを失わない。",
       "INSTAGRAM": "https://www.instagram.com/SOYJUANAMOLINA/",
+      "SOUNDCLOUD": "https://soundcloud.com/juana-molina-official",
       "BANDCAMP": "https://juanamolina.bandcamp.com/",
       "WEBSITE": "https://juanamolina.com",
       "STATUS": "published",
       "metaDescription": "ブエノスアイレス出身のシンガーソングライター、フアナ・モリーナ。ささやく歌声とループするエレクトロニクスが溶け合う独自の音世界を築き、Un DíaやHaloで国際的評価を獲得。実験性とポップの親しみやすさを両立させた稀有な音楽性を紹介します。",
+      "name_en": "Juana Molina",
       "bio_en": "A Buenos Aires singer-songwriter who layers whispered vocals over looping electronics. Across acclaimed albums including \"Un Día\" and \"Halo\", her work stays experimental without losing the feel of pop that lodges in the ear.",
-      "imagePosition": "center top"
+      "imagePosition": "center top",
+      "BOOKING_AGENCY": "Toutpartout",
+      "BOOKING_URL": "https://toutpartout.be/",
+      "BOOKING_TERRITORY": "EU / UK",
+      "BOOKING_CHECKED": "2027-01"
     },
     {
       "ID": "suimin",
@@ -1137,6 +1189,7 @@
       "INSTAGRAM": "https://www.instagram.com/danielbell_music/",
       "SOUNDCLOUD": "https://soundcloud.com/daniel-bell",
       "STATUS": "published",
+      "metaDescription": "ミニマル・テクノのDJ、プロデューサー、Daniel Bell。デトロイトでCybersonikとして活動し、DBX名義で「Losing Control」を発表。Accelerateの設立からベルリン移住までの歩みを紹介します。",
       "name_en": "DANIEL BELL",
       "bio_en": "Minimal techno DJ and producer Daniel Bell was born in Sacramento, grew up outside Toronto, and worked with Richie Hawtin as Cybersonik in Detroit. In 1991 Bell started the Accelerate label and released a run of records as DBX, including \"Losing Control\" (1994). A move to Berlin followed in 2000, along with a first mix CD, \"The Button-Down Mind of Daniel Bell\", on Tresor."
     },
@@ -1167,6 +1220,7 @@
       "SOUNDCLOUD": "https://soundcloud.com/akiram-en",
       "STATUS": "published",
       "metaDescription": "90年代中盤からDJとして活動するAKIRAM EN。レフトフィールドテクノやアヴァンギャルドをフロアマナーに沿って紡ぐエッジーなダンスセットから、オブスキュアな音に着想を得たディープなリスニングセットまで、聴覚と身体を揺さぶるプレイの魅力に迫る。",
+      "name_en": "AKIRAM EN",
       "bio_en": "Active as a DJ since the mid-'90s. From edgy dance sets that mix leftfield techno and avant-garde material according to the manners of the floor, through to deep listening sets drawn from obscure sound, his playing works on both the ears and the body, always conscious of the dancefloor, yet guiding the listener toward an experience of perceiving music at a far deeper level."
     },
     {
@@ -1300,9 +1354,14 @@
       "BANDCAMP": "https://ladyshaka.bandcamp.com/",
       "WEBSITE": "https://www.lady-shaka.com",
       "STATUS": "published",
+      "metaDescription": "アオテアロア出身、ロンドンを拠点とするDJ、Lady Shaka。太平洋文化のコレクティブPulotu Underworldを立ち上げ、Boiler Roomなどにも出演。ルーツと選曲、活動の歩みを紹介します。",
       "name_en": "Lady Shaka",
       "bio_en": "An Afro Pasifika DJ from Aotearoa, based in London, with Māori, Tahitian and Cape Verdean roots among others. In 2019 she founded Pulotu Underworld, the Pacific collective she still directs and curates, and she has played Boiler Room and Keep Hush. Her selections carry her queer identity as a femme queen and her ties to the moana, the ocean, and its diaspora.",
-      "imagePosition": "center top"
+      "imagePosition": "center top",
+      "BOOKING_AGENCY": "3 Feet High",
+      "BOOKING_URL": "https://www.3feethi.com/",
+      "BOOKING_TERRITORY": "UK / EU",
+      "BOOKING_CHECKED": "2027-01"
     },
     {
       "ID": "moodman",
@@ -1315,6 +1374,7 @@
       "INSTAGRAM": "https://www.instagram.com/moodman10/",
       "STATUS": "published",
       "metaDescription": "東京のハウス・シーンを長年支え続けるDJ MOODMAN。GODFATHER、HOUSE OF LIQUID、SLOWMOTIONなど数々のパーティーに深く関わり、日本のクラブカルチャーを現場から形づくってきたキーパーソンの歩みと功績を紹介します。",
+      "name_en": "MOODMAN",
       "bio_en": "A DJ who has long shaped Tokyo's house scene from the ground up, deeply involved in parties such as GODFATHER, HOUSE OF LIQUID and SLOWMOTION."
     },
     {
@@ -1326,6 +1386,7 @@
       "IMAGE": "images/artists/nasthug.jpg",
       "BIO": "東京を拠点とするDJ。千葉生まれで、ジャマイカ人の父と日本人の母を持つ。ヒップホップを軸に、ダンスホール、ジャージー・クラブ、アフロビートまで、ジャンルを決めずにプレイする。2023年に出演した Boiler Room Tokyo のセットで国外からも注目を集め、同年にはエージェンシー Wasserman と契約し、アジア10か所を回るツアーを行った。",
       "INSTAGRAM": "https://www.instagram.com/nasthug/",
+      "SOUNDCLOUD": "https://soundcloud.com/user-48185313",
       "STATUS": "published",
       "metaDescription": "東京を拠点に活動するDJ nasthug。千葉生まれ、ジャマイカ人の父と日本人の母を持ち、ヒップホップを軸にダンスホールやジャージー・クラブ、アフロビートまで自在に横断する。2023年のBoiler Room Tokyo出演で世界的注目を集め、Wassermanと契約しアジア10都市ツアーを実現した軌跡に迫る。",
       "name_en": "nasthug",
@@ -1344,6 +1405,7 @@
       "BANDCAMP": "https://halooo.bandcamp.com/",
       "STATUS": "published",
       "metaDescription": "全国のフェスからアンダーグラウンドなパーティーまで、場所やジャンルを問わず出演を重ねるDJ okadada。Maltine RecordsやBandcampでの楽曲リリースも含め、類を見ない幅広い活動で唯一無二の存在感を放つアーティストの魅力に迫ります。",
+      "name_en": "okadada",
       "bio_en": "Performing as a DJ at a wide range of parties across Japan, with releases on the net label maltine records and on Bandcamp. Appearing at—and simply hanging out at—everything from outdoor festivals to underground parties, regardless of scale, status, location or genre, he has carved out a presence and earned recognition across the board through an unparalleled breadth of activity."
     },
     {
@@ -1376,6 +1438,7 @@
       "WEBSITE": "https://powd.jp/",
       "STATUS": "published",
       "metaDescription": "長崎出身、東京拠点のDJ/プロデューサーPowder（Moko Shibata）。2017年のEP『H』以降、Beats in SpaceやESP Institute、The Trilogy Tapesから作品を発表。旋律とフロアのリズムを両立させるレフトフィールド・ハウスの旗手を紹介。",
+      "name_en": "Powder",
       "bio_en": "The solo alias of Moko Shibata, born in Nagasaki and based in Tokyo since 2011. Her EP \"H\" arrived on CockTail d'Amore in 2017, followed by releases on Beats in Space, ESP Institute and The Trilogy Tapes. Her intensely detailed tracks hold rich melody and dancefloor rhythm at once, and her name now travels internationally as a leading figure in left-field house."
     },
     {
@@ -1430,6 +1493,7 @@
       "SOUNDCLOUD": "https://soundcloud.com/oooccaaa",
       "STATUS": "published",
       "metaDescription": "札幌Precious Hallを拠点にパーティARCHIVを主宰するDJ、Occa。独自のサイケデリクスを追求し、能動的なミキシングと緻密な構築で多次元的なフロアを生み出す。Spekki Webuらとも共鳴し海外ツアーを重ねる注目のアーティストを紹介。",
+      "name_en": "Occa",
       "bio_en": "Based in Sapporo, Hokkaido. His home floor is \"ARCHIV\" at Precious Hall, the club long regarded as a sanctuary in Japan. He also organizes \"Telepath\" at Womb and \"Sect\" at Mitsuki. Through his own pursuit of psychedelics, he has absorbed a wide range of musical and spiritual perspectives, giving them form through active mixing and meticulous construction to build multidimensional structures on the dancefloor. The aim is to dissolve the sense of space and even time, and to expand the perception of everyone in the room. He holds regular bookings across Asia and Europe, and has played major clubs and festivals in Japan and abroad. In recent years his resonance with Spekki Webu, System Revival and Axces Recordings has pushed his psychedelic network into a new phase.",
       "imagePosition": "center top"
     },
@@ -1464,6 +1528,7 @@
       "SOUNDCLOUD": "https://soundcloud.com/idjutboys",
       "BANDCAMP": "https://idjutboys.bandcamp.com/",
       "STATUS": "published",
+      "metaDescription": "Dan TylerとConrad McDonnellによるロンドンのデュオ、Idjut Boys。レーベルU-Starを始め、ダブの効いたハウスを発表してきた。『Cellar Door』などの作品と歩みを紹介します。",
       "name_en": "Idjut Boys",
       "bio_en": "Dan Tyler and Conrad McDonnell work out of a North London studio as Idjut Boys. They started U-Star off the back of their club night of the same name, went on to run Noid and Droid too, and became known for dub-heavy, disco-sampling house. Their first album, Cellar Door, came out on Smalltown Supersound in 2012, and in 2025 they launched a new label, Bite The Day."
     },
@@ -1480,6 +1545,7 @@
       "WEBSITE": "https://linktr.ee/ysk_explore",
       "STATUS": "published",
       "metaDescription": "北九州出身のDJ YSK。ベルリンBerghain Säuleやプラハ Ankaliなど欧州、豪州、メキシコ、アジアへツアーを重ね、sound space α主宰、Undulate、レーベルEXPLORE、SECTを展開。テクノを軸に立体的な音像で物語を紡ぐDJスタイルを紹介。",
+      "name_en": "YSK",
       "bio_en": "From Kitakyushu. He has played clubs and open-air parties across Japan, and toured Europe, Australia, Mexico and Asia, including Säule at Berghain in Berlin and Ankali in Prague. His mixes have been released by labels around the world. He runs sound space α, the party and podcast series Undulate, and the recently launched label EXPLORE. Since 2021 he has also run SECT together with OCCA. His DJing is built on techno, layering sound with a three-dimensional sense of texture and letting the story unfold organically.",
       "imagePosition": "center"
     },
@@ -1511,6 +1577,7 @@
       "SOUNDCLOUD": "https://soundcloud.com/dj_so",
       "STATUS": "published",
       "metaDescription": "仙台で18歳からDJを始め、野外フェスThe Labyrinthのレジデント兼オーガナイザーとして20年以上活動するSo。滑らかなミックスと高揚感を紡ぐストーリーメイクを武器に、Waking LifeやGarbiczなど欧州の大型フェスへ出演し続けるその歩みを紹介。",
+      "name_en": "So",
       "bio_en": "He began DJing in Sendai at the age of 18. Since then, he has spent more than two decades as resident DJ and organizer of the open-air festival The Labyrinth. His signature style, rock-solid, seamless mixing paired with meticulous storytelling that builds euphoria little by little, is something he has refined over many years. More recently he has been a constant presence on Europe's major festival circuit, appearing at Waking Life in Portugal (for the third time), Garbicz in Poland, Draaimolen in the Netherlands and La Nature in Belgium, among others. Last year he also played Paral·lel Festival in Spain, where his set was hailed as one of the weekend's highlights. Year after year, his presence continues to grow."
     },
     {
@@ -1602,8 +1669,10 @@
       "GENRE": "TECHNO",
       "IMAGE": "images/artists/kazuma-onishi.jpg",
       "BIO": "大阪を拠点とする日本人DJ/プロデューサー。テクノを軸に、ミニマル、ハウス、エレクトロ、サイケデリックな要素を混ぜ合わせる。3曲を同時に重ねるミックスを多用し、ループやリズムが少しずつ形を変えていくセットを組み立てる。",
+      "INSTAGRAM": "https://www.instagram.com/kazuma__onishi/",
       "SOUNDCLOUD": "https://soundcloud.com/kazuma-onishi",
       "STATUS": "published",
+      "metaDescription": "大阪を拠点とするDJ、プロデューサー、KAZUMA ONISHI。テクノを軸に、ミニマル、ハウス、エレクトロを混ぜ合わせる。3曲を同時に重ねるミックスなど、そのスタイルを紹介します。",
       "name_en": "KAZUMA ONISHI",
       "bio_en": "Kazuma Onishi is a Japanese DJ and producer based in Osaka. His sets are rooted in techno and draw in minimal, house, electro and psychedelic elements, often with three tracks running at once so that loops and rhythms keep shifting."
     },
@@ -1672,6 +1741,7 @@
       "BANDCAMP": "https://jakojako.bandcamp.com/",
       "WEBSITE": "https://jakojako.com/",
       "STATUS": "published",
+      "metaDescription": "ベルリンを拠点とするプロデューサー、DJ、JakoJako。Berghainのレジデントで、モジュラーシンセを中心にしたライブで知られる。Muteから発表した『Têt 41』などの作品と歩みを紹介します。",
       "name_en": "JakoJako",
       "bio_en": "JakoJako is Sibel Koçer, a Berlin producer, live performer and Berghain resident. Modular synthesis sits at the centre of her studio and stage work, and she spent several years at SchneidersLaden, the Berlin synth shop where she first met Mute founder Daniel Miller. Mute released her EPs \"Verve\" (2023) and \"Segmente\" (2024), then her album \"Têt 41\" (2025), recorded in Vietnam over the Tết Lunar New Year.",
       "BOOKING_AGENCY": "LittleBig Music Agency",
@@ -1708,6 +1778,7 @@
       "BANDCAMP": "https://herbalistekmusic.bandcamp.com/",
       "STATUS": "published",
       "metaDescription": "東京拠点のプロデューサー／DJデュオHerbalistek。ダークでディープなベースミュージックを軸にテクノやダブステップを融合し、TREKKIE TRAXやBassrushからリリース。FUJI ROCK初出演や主宰イベントSECTORの活動まで紹介します。",
+      "name_en": "Herbalistek",
       "bio_en": "Tokyo producer and DJ duo working in dark, deep bass music, pulling in techno, dubstep, trap and downtempo. They've released on TREKKIE TRAX, Bassrush and more, won EDC Japan's Discovery Project in 2019, and made their Fuji Rock debut in 2024, the same year they first played the US. Their own event, SECTOR, has hosted GOTH-TRAD and DJ KRUSH."
     },
     {
@@ -1742,6 +1813,7 @@
       "SOUNDCLOUD": "https://soundcloud.com/anthonylinell",
       "BANDCAMP": "https://northernelectronics.bandcamp.com/",
       "STATUS": "published",
+      "metaDescription": "ストックホルムのプロデューサー、DJ、Anthony Linell。VargとNorthern Electronicsを運営し、Abdulla Rashim名義でも作品を発表してきた。テクノと実験音楽にまたがる活動を紹介します。",
       "name_en": "Anthony Linell",
       "bio_en": "Stockholm producer and DJ who runs Northern Electronics with Varg (Jonas Rönnberg). His early records came out as Abdulla Rashim, on a label of the same name, while more recent work drops the aliases altogether. Alongside the techno there is Lundin Oil, which edges toward noise and experimental music, and Ulwhednar, his duo with Varg.",
       "imagePosition": "center top",
@@ -1834,6 +1906,7 @@
       "INSTAGRAM": "https://www.instagram.com/shhhhh_kaneko/",
       "SOUNDCLOUD": "https://soundcloud.com/shhhhhsunhouse",
       "STATUS": "published",
+      "metaDescription": "東京を拠点とするDJ、Shhhhh。世界各地の民族音楽のリズムと電子音をつなぐセットを組み、ホーチミンのThe Observatoryでレジデントを務めてきた。El Folklore Paradoxなどの活動を紹介します。",
       "name_en": "Shhhhh",
       "bio_en": "Tokyo DJ Shhhhh threads folk and traditional rhythms from around the world into electronic dance music. Time spent in the extended circle around Boredoms meant helping on tours and sometimes DJing for the band, and since fall 2018 Shhhhh has held a residency at The Observatory in Ho Chi Minh City. The Gamelan Mix, made during the pandemic, was picked as RA's Mix of the Day. Shhhhh also advises on the lineup for EACH STORY and runs El Folklore Paradox, a concept and label built on the idea that traditional music and the newest techno share the same DNA.",
       "imagePosition": "center top"
@@ -1955,6 +2028,7 @@
       "IMAGE": "images/artists/olive-oil.webp",
       "BIO": "福岡を拠点とするプロデューサー／リミキサー／DJ。画家・VJのPopy Oilと2002年頃に始めた九州のクリエイティブ・レーベルOILWORKSの中心にいて、作品の制作から流通、国内外のツアーまでを自分たちの手で回す。カセットのみのビートテープ『PROTO TAPE』やジャズミックス『SOURCE JAZZ』など形を変えながら作品を出し続け、2026年10月に7枚目のアルバム『VITAMIN O』を発表した。",
       "INSTAGRAM": "https://www.instagram.com/olvoill/",
+      "SOUNDCLOUD": "https://soundcloud.com/oliveoil-2",
       "BANDCAMP": "https://oliveoil.bandcamp.com/",
       "WEBSITE": "http://www.oilworks.jp/",
       "STATUS": "published",
@@ -2115,6 +2189,7 @@
       "INSTAGRAM": "https://www.instagram.com/ree_k",
       "SOUNDCLOUD": "https://www.mixcloud.com/reek2013/",
       "STATUS": "published",
+      "metaDescription": "東京出身、九州を拠点とするDJ、REE.K。1997年にパーティーSpace Gatheringを始め、国内のレイブシーンの形成に関わった。『Cubism』やレーベルHypnodiskなど、その歩みを紹介します。",
       "name_en": "REE.K",
       "bio_en": "A Tokyo-born DJ who began making music in the mid-1980s and has been DJing since 1992. She launched the party Space Gathering in 1997 and helped build Japan's domestic rave scene, released the mix CD \"Cubism\" in 2001 and started her own label, Hypnodisk, in 2002. She has played in more than ten countries, and since 2012 has lived self-sufficiently in Kyushu."
     },
@@ -2213,6 +2288,7 @@
       "SOUNDCLOUD": "https://soundcloud.com/eve_violet",
       "BANDCAMP": "https://vixlatixn.bandcamp.com/",
       "STATUS": "published",
+      "metaDescription": "東京を拠点とするハードテクノのDJ、プロデューサー、EVE。2021年にDJを始め、翌年FUJI ROCK FESTIVALに出演。パーティー、レーベルのVIXLATIXNやTRAPEZEでの活動を紹介します。",
       "name_en": "EVE",
       "bio_en": "EVE is a Tokyo-based techno and hard techno DJ/producer. Born in South Korea in 2000, she moved to Japan at seven, started DJing in 2021 and made her debut at FUJI ROCK FESTIVAL in 2022, the same year she began producing. She runs VIXLATIXN, a hard techno and hardcore party and label, along with the party TRAPEZE, and played Berlin's HÖR in 2024.",
       "imagePosition": "center top"
@@ -2227,7 +2303,7 @@
       "BIO": "東京を拠点に、DJ、ライブ、作曲、サウンドデザインを行き来して活動するアーティスト。Contact Tokyo でのオープン・トゥ・ラストのほか、ブリストル、ベルリン、ワルシャワ、台北、ソウル、上海でもプレイしてきた。ブリストルの Noods Radio ではレジデントを持つ。初期インダストリアル、ニューウェーブ、UKダブステップ、ブリストルのベース・カルチャーを下地に、テクノやアンビエント、映画のような空気感も取り込んでセットを組む。",
       "INSTAGRAM": "https://www.instagram.com/mars89_nocturnal",
       "SOUNDCLOUD": "https://soundcloud.com/mars89",
-      "BANDCAMP": "http://mars89.com",
+      "BANDCAMP": "https://mars89.bandcamp.com/",
       "STATUS": "published",
       "metaDescription": "東京を拠点にDJ、ライブ、作曲、サウンドデザインを横断するMARS89。Contact Tokyoでのオープン・トゥ・ラストやブリストル、ベルリン、台北、ソウルでのプレイ、Noods Radioのレジデント、インダストリアルからUKダブステップまで独自の音世界を紹介する。",
       "name_en": "MARS89",
@@ -2496,7 +2572,11 @@
       "STATUS": "published",
       "metaDescription": "ガイアナ生まれ、ロンドン拠点のダブの巨匠 Mad Professor。自作スタジオから始動し、Ariwa は300タイトル超。Massive Attack のリミックスやLee Perry との共演、ライブ・エレクトロニック・ダブまでその歩みを辿る。",
       "name_en": "Mad Professor",
-      "bio_en": "Born Neil Fraser in Guyana in 1955, Mad Professor is a London-based dub producer and engineer. He began building electronics in the '70s, going on to make his own mixing desks, and in 1979 opened a studio he had assembled himself, where artists such as Sister Audrey and Mikey Dread recorded. In the '80s he produced records including Sandra Cross's \"Country Living\" and remixed Massive Attack and The Orb. He developed the Live Electronic Dub Show, mixing live on stage with tapes and musicians, and worked repeatedly with Lee \"Scratch\" Perry. His label Ariwa now has more than 300 titles, and he plays regularly at Sunflower Sound System, run by Floating Points."
+      "bio_en": "Born Neil Fraser in Guyana in 1955, Mad Professor is a London-based dub producer and engineer. He began building electronics in the '70s, going on to make his own mixing desks, and in 1979 opened a studio he had assembled himself, where artists such as Sister Audrey and Mikey Dread recorded. In the '80s he produced records including Sandra Cross's \"Country Living\" and remixed Massive Attack and The Orb. He developed the Live Electronic Dub Show, mixing live on stage with tapes and musicians, and worked repeatedly with Lee \"Scratch\" Perry. His label Ariwa now has more than 300 titles, and he plays regularly at Sunflower Sound System, run by Floating Points.",
+      "BOOKING_AGENCY": "Midnight Agency",
+      "BOOKING_URL": "https://midnightagency.com/",
+      "BOOKING_TERRITORY": "Canada",
+      "BOOKING_CHECKED": "2027-01"
     },
     {
       "ID": "ntski",
@@ -2523,6 +2603,7 @@
       "IMAGE": "images/artists/timothy-really-lab.webp",
       "BIO": "Zuyack、Ngtom、Tosi、Kon、y.、Sisi からなる西東京発のDJ集団。00年代初頭の東京アンダーグラウンドのパーティーシーンと、コズミック／バレアリック再興に触発され、2005年にレーベルとして発足した。初期 MCDE 作品を編んだ日本限定盤、混沌としたハードパーティー、オブスキュア音源を掘るブログなどを通じて、東京のシーンで遊び続けてきた。近年は6人編成（メンバー可変）のB2Bユニットとして、韓国やインドネシアにも出演。バレアリック／サイケデリックな楽曲、埋もれたディスコ／ハウス、偏執的なリエディットを行き来する。2026年、中核メンバーで Rainbow Disco Club のレジデントDJでもあった Sisi がコズミック・ワールドへと旅立った。OPPA-LA でのロングセット「the 7hours」などを経て、グループは新たなフェーズに入っている。",
       "INSTAGRAM": "https://www.instagram.com/timothy_really/",
+      "SOUNDCLOUD": "https://soundcloud.com/timothyreally",
       "STATUS": "published",
       "metaDescription": "西東京発のDJ集団Timothy Really Lab.。2005年のレーベル設立からコズミック／バレアリックを軸に東京アンダーグラウンドを遊び続け、6人B2Bでアジア各国へ。故Sisiを偲びロングセットthe 7hoursを経て新章へ進む軌跡を辿る。",
       "name_en": "Timothy Really Lab.",
@@ -2604,8 +2685,8 @@
     {
       "ID": "melina-serser",
       "NAME": "Melina Serser",
-      "CITY": "MONTEVIDEO",
-      "COUNTRY": "URUGUAY",
+      "CITY": "BARCELONA",
+      "COUNTRY": "SPAIN",
       "GENRE": "DOWNTEMPO",
       "IMAGE": "images/artists/melina-serser.jpg",
       "BIO": "Melina Serserはウルグアイ・モンテビデオ出身で、2019年からバルセロナを拠点に活動する。ダウンテンポをベースに、瞑想的なサイケデリック・ミュージックを探求してきた。DJ Koolt のDJスクールで学び、彼を師と仰ぐ。レコードを軸にした幅広い選曲で知られ、2020年に RA のポッドキャスト RA.752 を手がけたほか、Dekmantel Podcast にもミックスを提供。Dekmantel Selectors にも出演している。",
@@ -2665,6 +2746,7 @@
     {
       "ID": "sunju-hargun",
       "NAME": "Sunju Hargun",
+      "CITY": "BANGKOK",
       "COUNTRY": "THAILAND",
       "GENRE": "TECHNO · AMBIENT",
       "IMAGE": "images/artists/sunju-hargun.jpg",
@@ -2696,8 +2778,8 @@
       "name_en": "Takaaki Itoh",
       "bio_en": "Takaaki Itoh is a techno DJ and producer. He got involved in Japan's techno scene in the early '90s and began throwing parties in northern Japan in 1994. He started producing in 1996, and his first EP, Byte, came out on the UK label Electracom in 1998. In 2002 he co-founded the label Wols with Anti. He has also released on Modularz and Planet Rhythm, along with Overdue Notification on Att Series (2017) and Disciplinary Synthetics on Mord (2018). He has played rural (2015, 2016, 2025), OTSUKIMI (2020, 2021), Re:birth Festival (2017, 2021), SPRING LOVE Harukaze (2023), EDEN (2024) and Sawagi Festival (2024, 2025).",
       "BOOKING_ASIA_AGENCY": "WOLS",
-      "BOOKING_ASIA_URL": "wolsbooking@gmail.com",
-      "BOOKING_ASIA_TERRITORY": "JAPAN"
+      "BOOKING_ASIA_TERRITORY": "Japan",
+      "BOOKING_CHECKED": "2026-12"
     },
     {
       "ID": "satoshi-tomiie",
@@ -2715,11 +2797,11 @@
       "name_en": "Satoshi Tomiie",
       "bio_en": "Satoshi Tomiie is a Tokyo-born DJ and producer based in New York. In 1989 he released Tears on FFRR, co-produced with Frankie Knuckles and sung by Robert Owens, then moved to New York and worked as a producer and remixer as part of Def Mix. In the early '90s he toured with Ryuichi Sakamoto as a keyboard player. His remix credits include U2, Mariah Carey and David Bowie. He released his debut album Full Lick on Sony, and launched the label SAW Recordings with Hector Romero. In 2002 he mixed Nubreed 006 for Global Underground. In 2015 he released his second album, New Day, on his own label Abstract Architecture. He played MUTEK.JP in 2025.",
       "BOOKING_AGENCY": "Interwave",
-      "BOOKING_URL": "booking@interwave.live",
-      "BOOKING_TERRITORY": "https://interwave.live/",
-      "BOOKING_ASIA_AGENCY": "JAPAN",
-      "BOOKING_ASIA_URL": "seijihitomi@i.softbank.jp",
-      "BOOKING_ASIA_TERRITORY": "JAPAN"
+      "BOOKING_URL": "https://interwave.live/",
+      "BOOKING_TERRITORY": "Rest of World",
+      "BOOKING_ASIA_AGENCY": "Hitomi Production",
+      "BOOKING_ASIA_TERRITORY": "Japan",
+      "BOOKING_CHECKED": "2027-01"
     },
     {
       "ID": "tomoki-tamura",
@@ -2738,7 +2820,8 @@
       "bio_en": "Tomoki Tamura is an Osaka-born DJ and producer based in Berlin. After moving to London he started the party HOLIC in 2004, which held a residency at The End / AKA from 2007 to 2009 and later also ran at WOMB in Tokyo. In London he has also played Fabric and Ministry of Sound. In 2012 he launched the label Holic Trax, which he runs alongside the sub-labels Boothoic, Monoklo and Tom Tam Club. He has also released on Four:Twenty, SAW Recordings, Nite Grooves and Classic, among others, and works with Tuccillo as the duo Doublet. He has played THE STAR FESTIVAL (2013, 2016) and TREKs (2022, 2023).",
       "BOOKING_AGENCY": "Interwave",
       "BOOKING_URL": "https://interwave.live/",
-      "BOOKING_TERRITORY": "WORLDWIDE"
+      "BOOKING_TERRITORY": "Worldwide",
+      "BOOKING_CHECKED": "2027-01"
     }
   ]
 }
