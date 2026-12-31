@@ -5,8 +5,8 @@
     <link>https://techno-japan.media</link>
     <description>Japan&apos;s underground techno and house music media platform.</description>
     <language>ja-JP</language>
-    <lastBuildDate>Mon, 28 Dec 2026 23:40:31 +0900</lastBuildDate>
-    <!-- items-hash: 2997c7e01a353a3181a38134fc9868b58e0a18d2ea6c9bfeee5bba1a8071b16c -->
+    <lastBuildDate>Fri, 01 Jan 2027 05:23:10 +0900</lastBuildDate>
+    <!-- items-hash: aa6a49113baed71ca9945a44c9bfa4eb461705ee58572c24431ce7254202c55f -->
     <atom:link href="https://techno-japan.media/rss.xml" rel="self" type="application/rss+xml"/>
     <item>
       <title>Nippachi Festival</title>
@@ -446,6 +446,14 @@
       <guid isPermaLink="true">https://techno-japan.media/articles/new-years-eve-parties-2027-guide.html</guid>
       <pubDate>Mon, 28 Dec 2026 00:00:00 +0900</pubDate>
       <category>GUIDE</category>
+      <description></description>
+    </item>
+    <item>
+      <title>A Year at Techno Japan 2026 | 54のフェスティバルとレイヴを、月ごとにたどる</title>
+      <link>https://techno-japan.media/articles/techno-japan-2026-review.html</link>
+      <guid isPermaLink="true">https://techno-japan.media/articles/techno-japan-2026-review.html</guid>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 +0900</pubDate>
+      <category>COLUMN</category>
       <description></description>
     </item>
   </channel>

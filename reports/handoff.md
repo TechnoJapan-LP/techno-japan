@@ -23032,3 +23032,30 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 - **変更したパターン** 公開済み記事と下書きが使う生成プレビュー、空の記事IDのファイル名、複数枚 JPEG、A4 印刷、写真の読み込み失敗時の表示、CMS の案内文。
 - **未確認の類似パターン** 実機未確認。認証済み本番 CMS の実下書き、記事の保存、Publish pipeline / Publish Now、生成コミット、Safari と物理スマホ。印刷先の選択はローカル Chrome の PDF 出力機能で代替した。
 - **次の担当への注意・判断待ち** 公開後は CMS を Cmd+Shift+R で強制リロードする。認証済み本番 CMS と Publish の検証は公開を扱う別作業で行う。
+
+## 2027-01-01 / Claude / 総まとめ記事の公開で見つかった表示と一覧の修正
+
+### 実施
+- 総まとめ記事（`techno-japan-2026-review`）の本文（日英）で、下書きのフェス `super-rave-kitakagaya` へのリンクを文字に戻した。参照切れでページ生成とサイト配信が止まっていた。
+- 会場 `socore-factory` の画像指定を `LP/data.js` からいったん外した。画像が同期できず Publish pipeline が止まっていた。写真の入れ直し待ち。
+- 英語ページの本文中の `[[article:ID]]` などのリンクが日本語の題名で出ていたのを、英語の題名（`title_en`）を使うように直した（`scripts/build-detail-pages.mjs` の `makeEntityResolver`）。
+- 記事の種類の表に `COLUMN` を足した（`LP/magazine.js` と `scripts/build-detail-pages.mjs` の両方、`magazine.js` は v16）。`COLUMN` は `docs/DATA_SCHEMA.md` にある正式な種類で、表と検査にだけ無かった。検査2本の期待値にも足した。
+- 詳細ページ・サイトマップ・`articles.xml` などの記事一覧を、Publish pipeline と同じ順で作り直した。
+
+### コミット
+- ブランチ `article-preview-export` の `fix(data): 本番への反映を止めている2件を外す`（e5229e9d5）と、この記録を含む `fix(articles): 総まとめ記事の公開で見つかった表示と一覧を直す`。
+
+### 検証
+- 修正前の全件 preflight は157件中3件が失敗（記事フィードと関連記事 / EN画面の可視日本語 / 一覧の分け方）。どれも総まとめ記事が原因だった。
+- 修正後は、この3件と `check_taxonomy_mirror.mjs` を先に実行し、そのあと push 時のフックで全件 preflight を省略なしに実行する（通らなければ push されない）。
+
+### 変更したパターン
+- 下書きのフェスを指す本文リンク、届いていない会場画像の指定、英語ページの参照リンクの題名、記事の種類の表と検査の期待値、記事一覧の生成物。
+
+### 未確認の類似パターン
+- 本番CMSの下書きでのPDF・画像保存、Safari、スマホ実機。
+- 本番の Publish pipeline とサイト配信の成功。
+
+### 次の担当への注意・判断待ち
+- `socore-factory` の写真を CMS で入れ直す。`LP/data.js` は Publish で書き換わるため、シート側に画像指定が残っていると同じ失敗が戻る。
+- 公開後は CMS を Cmd+Shift+R で強制リロードする。

@@ -1,7 +1,7 @@
 {
   "artist:acid-pauli": {
-    "hash": "fd65933041871692b34db5f9e46985914827f273250269a34dbddb26a1323eaa",
-    "date": "2026-12-16"
+    "hash": "3ef54f294bd988ff8ef9ebc4ae0628eb7d7326d077d2403ecb405fc49f991a03",
+    "date": "2027-01-01"
   },
   "artist:adhemar": {
     "hash": "2fbf7e4120f6d5fd35e46dde055496ef9b3866d4376f3e2e3d8c06ed31b9138e",
@@ -16,16 +16,16 @@
     "date": "2026-10-22"
   },
   "artist:akiram-en": {
-    "hash": "09dea6b8983a5c9e8260f8330e6041c881a2a80f58386fb5a787b42c4b06eff5",
-    "date": "2026-12-16"
+    "hash": "4168c7e205bf786b49010b088d4b11675371dac0b4d97d192f333c167c1cfaad",
+    "date": "2027-01-01"
   },
   "artist:akuma-no-numa": {
     "hash": "fbbb4a868fa9ca25fa003b3ef3d676a94ad2c73cc38c20711918fc1bb711b76b",
     "date": "2027-01-01"
   },
   "artist:alabaster-deplume": {
-    "hash": "c6237b4cba2432069116f2c9eeb3509cabf0be39e72aa5580091ca35864fd329",
-    "date": "2026-09-15"
+    "hash": "0d84ff8f6271d601d1711000ec9067b424b65ea037008c5011d6e93f9b778fdc",
+    "date": "2027-01-01"
   },
   "artist:allen-mock": {
     "hash": "f60336f8d2f1fbea38bbf49c575604ad3345ff22884776acd7eea137e697290f",
@@ -52,8 +52,8 @@
     "date": "2026-12-15"
   },
   "artist:ben-ufo": {
-    "hash": "a364f23030d400f39b2d3bb75357714b31225117e281f3d9969a411f6447b83b",
-    "date": "2026-12-15"
+    "hash": "61ae48270e194bf246ef86d066132e76a2275172428a0a28b88bc90e26a4c01b",
+    "date": "2027-01-01"
   },
   "artist:calpiss": {
     "hash": "b619a34358fed3f1fc6c9e3a2c0e80d43e0af4a39b370e7dd1a6374290dd5a68",
@@ -76,8 +76,8 @@
     "date": "2026-12-16"
   },
   "artist:choko": {
-    "hash": "4f0ac67c6d06bdd65fca4e865a05eacf7376acd19848e74a74f77c884384eca4",
-    "date": "2026-12-16"
+    "hash": "a3b2c2183907e57b0fc73cc9925706657959032a44ec604d792ff6db3da601b8",
+    "date": "2027-01-01"
   },
   "artist:clipz": {
     "hash": "d8a8dd84fe9cfa369c05c1bf40838f971ad9a6bdbef7e3672bcbd6c29725f70e",
@@ -108,8 +108,8 @@
     "date": "2026-12-15"
   },
   "artist:daphni": {
-    "hash": "8adbc2310c3a22ea9ec5fcb32af95ca1a2155960bba253bd9078deb3c75778f7",
-    "date": "2026-12-06"
+    "hash": "4dd5bab6419d52cfb33659cf24c32838c012ada93f6bc546ef2addb9f7909a8a",
+    "date": "2027-01-01"
   },
   "artist:dea": {
     "hash": "2918116f160ad910692dcb4c012cacab92512f2702a91bc5c932cdf45a3255a5",
@@ -124,8 +124,8 @@
     "date": "2026-11-19"
   },
   "artist:dj-kensei": {
-    "hash": "5a71acfa0568ff53ec25d181b12456b6b6a52b15585c574caafe77b23ef1431a",
-    "date": "2026-12-16"
+    "hash": "0bc5cef93ae9b6712b4122f25949a179cf0e5b0d190bd6b4855fb92ef016ca3e",
+    "date": "2027-01-01"
   },
   "artist:dj-krush": {
     "hash": "1ad524a123dfe540aed7b6e53b0e89a19f9ceeaf362f86edec9a7a6a60bd1092",
@@ -136,16 +136,16 @@
     "date": "2026-12-16"
   },
   "artist:dj-maria": {
-    "hash": "70a3234708913e90c78874f12a9f2f2166531149e6d4e8b79ee884bb43a2cf33",
-    "date": "2026-12-23"
+    "hash": "7a21c30047450d50064fe51b2c6bab16c16dde56bed61088e3733cc2c3baffa7",
+    "date": "2027-01-01"
   },
   "artist:dj-masda": {
     "hash": "96a71c1a4e4627ebfc30227ec72a186c3ff782e9ca1aba6cb01720b1d436abd7",
     "date": "2026-12-16"
   },
   "artist:dj-miku": {
-    "hash": "0749bf09e2b7b111bd689fed8f40af1445069684958e025b7c9af0a34cc6640b",
-    "date": "2026-12-16"
+    "hash": "8009b5b2264a05b855e2bdca73b21a2b25ee24b72117196756c4b41b0d431c75",
+    "date": "2027-01-01"
   },
   "artist:dj-nobu": {
     "hash": "2d35093380f7789f6a11fc2c2cc677bbd1df673770681e5f18d17aa3cac9ec11",
@@ -156,12 +156,12 @@
     "date": "2027-01-01"
   },
   "artist:dj-yazi": {
-    "hash": "fe50a205f81d71c694ff3cf0c4d610adb6e13cd9df049d933f661172494993cc",
-    "date": "2026-12-23"
+    "hash": "89f833e7b91a3eaae2fee8d0335b64181dc9d0a68f6498d4d65e5717e2a34d9f",
+    "date": "2027-01-01"
   },
   "artist:dj-yogurt": {
-    "hash": "ee22a2ca50c75224ad54f84a2284938a888991c7a87a096c53d026d103a2eef0",
-    "date": "2026-12-16"
+    "hash": "61b0940ab7c92bf8ecb969b4a498f7e8fa99b53d7d95a06f8489cb49b9728cec",
+    "date": "2027-01-01"
   },
   "artist:djrum": {
     "hash": "57292ec937f4034bba6a0bd8f010fca541c00d6b80aed625ebdca405651eab13",
@@ -176,7 +176,7 @@
     "date": "2026-12-16"
   },
   "artist:dungeoneering": {
-    "hash": "0f9ccf7e04597004917607cfd0356fdaea43fdc999771c0817233af57fefbf13",
+    "hash": "afa127bc9ecc8df671829e805cf4a1d8593d05da53e9709d29a8959b49a08c1b",
     "date": "2027-01-01"
   },
   "artist:efdemin": {
@@ -224,16 +224,16 @@
     "date": "2026-12-15"
   },
   "artist:gonno": {
-    "hash": "fb1ca7b5c7320dc35db04fdfe0025fae62795313d2299a3d4ba04cd9e279ca0d",
-    "date": "2026-12-16"
+    "hash": "24694998ae489dd4df0cb353a458c110c709ec16d526c4fa787ba1240ae40ea3",
+    "date": "2027-01-01"
   },
   "artist:goth-trad": {
     "hash": "d493cd6a9842609dfc456afcd74d58aee24d1eaa34ceb18a5f44f9ab6fa4077b",
     "date": "2026-12-16"
   },
   "artist:ground": {
-    "hash": "6eccafa48a7d8a667af0580852f7079e999c6b0dd6567d2f10376ba24b67c937",
-    "date": "2026-12-16"
+    "hash": "d914ae3258b1077111c4c4f5c5ae3f194f78b55394dd0531d6ea4f32541f46ac",
+    "date": "2027-01-01"
   },
   "artist:guchon": {
     "hash": "19623be6d5a656373192e1dd12f4fd5a027e63b2b820a62c341ecba9df328dec",
@@ -252,8 +252,8 @@
     "date": "2026-12-15"
   },
   "artist:herbalistek": {
-    "hash": "6b96d2def34d0ab2975cf301db40b008615e164fc9269cf318015716d31543bc",
-    "date": "2026-12-07"
+    "hash": "dc8b1d8a0007fb577f79eb021b63b56198cc1dcc2c37add99a41f2cff52e37cb",
+    "date": "2027-01-01"
   },
   "artist:hidai": {
     "hash": "dda9605c1a41986aaeef60ce76e5270ff494f7825f98fc18acfff7bb6829330b",
@@ -272,8 +272,8 @@
     "date": "2026-11-19"
   },
   "artist:iron": {
-    "hash": "c6215db032ad002b207b195d8d25ac1ceca43177da1263e8a3a6f18fe7f71f1c",
-    "date": "2026-12-12"
+    "hash": "4476ce42d4d8297e6814015bc8699e17e8f1b90ad00107723530026ebde39825",
+    "date": "2027-01-01"
   },
   "artist:jakojako": {
     "hash": "950b8a8a82d121023ba88cf53cf6c9b79b5c74125a43f5e5803ed32c3e73e522",
@@ -308,32 +308,32 @@
     "date": "2026-12-15"
   },
   "artist:juana-molina": {
-    "hash": "876dcb8feac4ce6665284d654f7ebc0cda7f24f08d573496c2c28213a035f980",
-    "date": "2026-09-15"
+    "hash": "730fddc3110b78e5e14e66638c9b13dd1a0de64e906aefee6af8be26d2acd116",
+    "date": "2027-01-01"
   },
   "artist:jyoty": {
     "hash": "d31daea2b770b61f1fbf13a89aec85ba0569f6b547808cd4cd55b715576d3789",
     "date": "2026-12-15"
   },
   "artist:kazuma-onishi": {
-    "hash": "dcc6b9851fde27c172b9ea694e40643629e5a293be807e63e87229e43895ac1a",
-    "date": "2026-12-04"
+    "hash": "7cc93f2e6e7f4ce8bf8d7b676456d7a24f9cdb5a149bd034be8d45ac3b3ef621",
+    "date": "2027-01-01"
   },
   "artist:ken-ishii": {
-    "hash": "7c6fbe5a18922079091c6fee8621d618161ef44b751b8912731e89f5d480095b",
-    "date": "2026-12-16"
+    "hash": "cd52f61b87a6d9fa0ec58773248d8c561316e98d27270d487e9be2a6da125310",
+    "date": "2027-01-01"
   },
   "artist:kenji-takimi": {
     "hash": "78752431251ac9918800fceef1e1dd980fc46477089b57d100a23a3dd7fba4f7",
     "date": "2026-12-16"
   },
   "artist:kikiorix": {
-    "hash": "fb468e4318395dbfb8102d4b3e03f6329400a9e156f9c06a7c9fc888c88dfb29",
-    "date": "2026-12-06"
+    "hash": "b6138f18943c3d4a30888a0d3b975dbd0b526d63b6153b72994c4def66e6a673",
+    "date": "2027-01-01"
   },
   "artist:kiko-dinucci": {
-    "hash": "e69ca5cf37a51a851ea444145da6e2aba5ae270c736950b2f356e94586e2cc2f",
-    "date": "2026-09-15"
+    "hash": "bba9ce0b87bdd513ffd1ee544098a0b1f6fbb9c7474e42437524c11d4552b43a",
+    "date": "2027-01-01"
   },
   "artist:kohei": {
     "hash": "efa8b3d91d684fc0f5f2ccbc2ae630d3dce53b2cf9e5aaf93bc73ebf7dc47517",
@@ -344,8 +344,8 @@
     "date": "2026-12-15"
   },
   "artist:kotsu": {
-    "hash": "4a0799a3ac16fb908f866ff71b015cbc4104928e7bac50110fa7006533fe334e",
-    "date": "2026-12-06"
+    "hash": "140584db82c59e8201242a4563f18914c2acaab4e71677adbe51e410fc2f797c",
+    "date": "2027-01-01"
   },
   "artist:kugel": {
     "hash": "1d4ae34dad81d4ee30b84705486deecc7561146907b9a3a6d4ff0e476c95f36a",
@@ -356,8 +356,8 @@
     "date": "2027-01-01"
   },
   "artist:kuo-from-sunset-rollercoaster": {
-    "hash": "3978f9fd10417a2b82c2e3e269da4c7a45295fb4760612a041004c4943b600c3",
-    "date": "2026-11-19"
+    "hash": "92d676f1657cdc8ff0248acad63045cc3af3cf19a96208b6553df2e85949089c",
+    "date": "2027-01-01"
   },
   "artist:kyomi": {
     "hash": "956b6370c3daa6b87ea01036c081931fd584ecb08eae7b90aace0248e7724695",
@@ -408,8 +408,8 @@
     "date": "2026-12-16"
   },
   "artist:moodman": {
-    "hash": "3310127b10490b0a9ce5582686b29ac7fade46f3911a6ab4accddc69b7059326",
-    "date": "2026-12-16"
+    "hash": "8d2f88bf6f33110b118917fe873b49138c262a5bf3d41724f6beff6fbbda3850",
+    "date": "2027-01-01"
   },
   "artist:mr-disco-kid": {
     "hash": "1c9510c64288154246c867e3f156826752cee5c034e7ecdcfd2c656323cc9f6a",
@@ -420,12 +420,12 @@
     "date": "2026-12-06"
   },
   "artist:nasthug": {
-    "hash": "4ffb52f787c672df9136c5ca2a70a94abbf71a7fc6d41cf1cbc1ea0661cec749",
-    "date": "2026-12-16"
+    "hash": "72a2078f0736f5f990987f53d947907c765264b66271876e959fb31fdf24a7b7",
+    "date": "2027-01-01"
   },
   "artist:nc4k": {
-    "hash": "6b6103288bcb2b03fb3578b0ff99cbf120f8c769564c3cd040c9bb49ee06e772",
-    "date": "2026-10-22"
+    "hash": "b9801b0f257c5bbe9c195243debf1750cd05175e5c58d61744ee0efc195a3022",
+    "date": "2027-01-01"
   },
   "artist:noco": {
     "hash": "95d3525589a99c291d0e1973e0f3498acc643f5149a93fcd70af908dc888b34e",
@@ -436,20 +436,20 @@
     "date": "2026-12-16"
   },
   "artist:occa": {
-    "hash": "9af70be82768b5f1e1784f4a8c2fecb5ce56561b956688b17fe3b73df0ee8c0a",
-    "date": "2026-12-16"
+    "hash": "475cfdace1a6463b65bc0a82154a48b74ba5e8cff69da881572ccef545e7bb36",
+    "date": "2027-01-01"
   },
   "artist:ogazon": {
     "hash": "c1f969e2d6b6db8d0fe66dcbdefcb87b06370346ceebc70cf48e77cfa48a6252",
     "date": "2026-12-15"
   },
   "artist:okadada": {
-    "hash": "bdf3f953e0af3a92d52bc03593c5f2b49beaa0fb0edd66e175cc9809214d840a",
-    "date": "2026-12-16"
+    "hash": "0953683fbf85d972825221c2faf59d16731e46f9367c73b7db765234fbb8892a",
+    "date": "2027-01-01"
   },
   "artist:olive-oil": {
-    "hash": "e4ce117dfa5908f32a81fe7d23424efce1b276d3428f57959cc7981cf7a73ba4",
-    "date": "2026-10-22"
+    "hash": "78bc0680d34e8b09cc7aaadc2b398fc206746a4e09a4a3ca212e941ae7c465ea",
+    "date": "2027-01-01"
   },
   "artist:ouissam": {
     "hash": "dcc6b5464f338c8c0c189b1d19dd9e9811ddb716dd612eed93e5f5c0b1a15b13",
@@ -484,8 +484,8 @@
     "date": "2026-11-19"
   },
   "artist:powder": {
-    "hash": "9830a222b698add8242c80995cbe40dde0943cc55ac3debec639d6c74351c488",
-    "date": "2026-12-16"
+    "hash": "d9028127231b6024c6e97b22cf5e321b99a73bcb0f98563ead499197b501bf8c",
+    "date": "2027-01-01"
   },
   "artist:prins-thomas": {
     "hash": "be441f753b77e2454c9f2ba55982c75ded411fa34f51040b0aba51f27d02b371",
@@ -536,8 +536,8 @@
     "date": "2026-12-16"
   },
   "artist:so": {
-    "hash": "e1044faaba569e7bd18336a24d280f00f40e42015daf51e3d76050a9a7a8f580",
-    "date": "2026-12-16"
+    "hash": "d0fd0404d5a3a7cfeaf75ca7e51769fd5d5cf9cac69e813787aa8b349bdbbc81",
+    "date": "2027-01-01"
   },
   "artist:sofia-kourtesis": {
     "hash": "a4fa98bf9db5b890f3f7e175f446a18dbcb6bcf982d9f3526ce20f45598c12c7",
@@ -560,36 +560,36 @@
     "date": "2026-12-16"
   },
   "artist:sunga": {
-    "hash": "ec0b3a10e422e85da6ad45e5ff531ecd8ae911686a48ee18065761ae15b7e377",
-    "date": "2026-12-16"
+    "hash": "45abab66d9f582d2aa671e98e976df3c249071e65868a422a61ab490fe424596",
+    "date": "2027-01-01"
   },
   "artist:sunju-hargun": {
-    "hash": "1208ee2a5cecdd24217ac66ee7aa1734f1a368c8228332414996dfc9ce96d7f7",
-    "date": "2026-12-15"
+    "hash": "1d2b1de3ef81a49bb71eda0da58a353f0d2c277b4e799db7b8d989cc0ad8a997",
+    "date": "2027-01-01"
   },
   "artist:suze-ijo": {
     "hash": "96c3b10e800352057f3839d0afaf45cc52f6ed3b2b1349a6c72d670779eb7a3e",
     "date": "2026-12-15"
   },
   "artist:sylvan-esso": {
-    "hash": "84de486ccce3fbd7e2398207f03d60d8d547d641f145d53447c3b3bbf9966e6a",
-    "date": "2026-12-05"
+    "hash": "839121e6a991f19045c99fa0d70d3e01763f33e0390369b4e7e989cbd91f3d37",
+    "date": "2027-01-01"
   },
   "artist:taichi-kawahira": {
-    "hash": "827e36b4cece234f9dc7e412bee1e61d032c3ba442736a0dc3fda79d7d3afbae",
-    "date": "2026-12-16"
+    "hash": "1ba0e2523a39dc28d49ce498b792324aa66cfd7ac5b8829a6c1ba3ffff8e0ce6",
+    "date": "2027-01-01"
   },
   "artist:takaaki-itoh": {
     "hash": "a64bddf9602f5a046caf5c7945328f167aa80a09b3993fdf5f1d9f95330eed21",
     "date": "2026-12-23"
   },
   "artist:the-master-musicians-of-joujouka": {
-    "hash": "624b303c02fd6ed330305824bd3113588f2aae10e7e81d4363608ca145e6cbdd",
-    "date": "2026-12-16"
+    "hash": "d535d39690ac7cfdcad0ad282717c6b58ca93df92a10f86e7a4e726eabdc8781",
+    "date": "2027-01-01"
   },
   "artist:timothy-really-lab": {
-    "hash": "a9988affb6e0fa9755e0bdaf17c258db473eca40f3b78fe23a47932a90e69bf5",
-    "date": "2026-12-16"
+    "hash": "f271a0d90c1e80e7d3491d1687266034cf83a5cde453dfced452917e7c290452",
+    "date": "2027-01-01"
   },
   "artist:tomoki-tamura": {
     "hash": "753729c2fbcfde4ac6f141dbb5d7dcaa863a890ec8520dbb50b5ee63a73bac5b",
@@ -600,8 +600,8 @@
     "date": "2026-12-07"
   },
   "artist:tsutomu": {
-    "hash": "0a2fd89cd3981d54f26c5346682008d44947c4b67a7c0bfb0b0610de62da67ab",
-    "date": "2026-12-16"
+    "hash": "22b2287cb130751920c170e121745e085292864ecad7f88258e7f66de0d330ad",
+    "date": "2027-01-01"
   },
   "artist:upsammy": {
     "hash": "39bd68e41a724f8a62a82a8408a728e0bb7ccfcc83a26ed844b1413bfd53dd59",
@@ -636,8 +636,8 @@
     "date": "2026-12-07"
   },
   "artist:ysk": {
-    "hash": "7ea075120ef3ead04fc778df340e4d10868a4a51a29df352462533a371fdfe29",
-    "date": "2026-12-16"
+    "hash": "749fd69cf7777600ebdaf5a0b43c711ba102753917a479a7cb0f04bc850d863c",
+    "date": "2027-01-01"
   },
   "artist:yukimasa": {
     "hash": "fab29e83258e1c4f1a755d258650d96995b026255373a25d4e4fd4df56ef21ae",
@@ -1051,9 +1051,29 @@
     "hash": "5bdd0d1e28665b7b52c7716af9ef2f6b604c1898e08fd2f66448cb04b456e446",
     "date": "2026-12-24"
   },
+  "venue:azul": {
+    "hash": "449141a3013efa67b1194c6b537fbb5e11c3e7c6b494fd50e34ef7ef919c9f33",
+    "date": "2027-01-01"
+  },
+  "venue:azumaya": {
+    "hash": "e2e7e3a423e00bb92565e4eecab507ddb215cdc99e8136e1c9685891b71ee6d0",
+    "date": "2027-01-01"
+  },
+  "venue:bamuda": {
+    "hash": "98dfa3b8ed9d399e10cd542c632c3c3534cfd1333d9bb5aaca8f93f1ff0a3bd4",
+    "date": "2027-01-01"
+  },
   "venue:bar-boson": {
     "hash": "3fec10979c288b2f4c2f19239b2f3b13176d37c9133858ad1bd6abf382d00570",
     "date": "2026-12-10"
+  },
+  "venue:bar-edge": {
+    "hash": "8bc16bff5b54b05a683939fd531d89678299cb60f9e0608a54dce84958635e26",
+    "date": "2027-01-01"
+  },
+  "venue:bar-fader": {
+    "hash": "4bf08c825481b40b7413250fa9b82217e7e39559e32709db540c8da1aa019348",
+    "date": "2027-01-01"
   },
   "venue:bar-inc": {
     "hash": "8abbb17ab038e7032ea0d3130cc2d5aebf75b2d74b07f0a0b35d361e65791b33",
@@ -1119,9 +1139,21 @@
     "hash": "5a5c9dd1f93721032f1edd0b098ec46a4cc2bc5c8d30bbf2f27fe6e4185e58f7",
     "date": "2026-12-10"
   },
+  "venue:dazzbar": {
+    "hash": "6cf570522085c97a8d7b20eedd4284aa61972e9752ae66d3a93766f2064c65e6",
+    "date": "2027-01-01"
+  },
   "venue:debris-daikanyama": {
     "hash": "e522cefef096f2c7e3a8f59bda8b77edb00b5c3871f66731c60108d8a703649c",
     "date": "2026-12-10"
+  },
+  "venue:dj-bar-bridge-shibuya": {
+    "hash": "0dc4963d10729b70c5c990eb3c8f7627abaac972e7cc19c636aaa51132af6172",
+    "date": "2027-01-01"
+  },
+  "venue:dj-bar-bridge-shinjuku": {
+    "hash": "e0af43fca36cb5fdc7750257919fc9ed973b1ffffd1ec81f6309fafccd2f38e0",
+    "date": "2027-01-01"
   },
   "venue:dj-bar-steam": {
     "hash": "2e8dd894455a2567beb10486c98c88b979fecb06496be44f202388282be0d940",
@@ -1130,6 +1162,10 @@
   "venue:dna-paradise-kyoto": {
     "hash": "876408a3443b10ac995daf3a3e607d47d6e553b6a8fd5ceed4d0f63613566c94",
     "date": "2026-12-12"
+  },
+  "venue:dungeon-akihabara": {
+    "hash": "d6fe42fa6fd9d7089c84bbb24779ce86a8ff8ff1d11981e76f972ee40908d32b",
+    "date": "2027-01-01"
   },
   "venue:enbeach": {
     "hash": "7f2311ba8f3df7025098be7f01da2dd62fe21a972a8ad80d96c450bd794d4328",
@@ -1155,6 +1191,10 @@
     "hash": "535b9ab2f0efaac214d13a796a98fc4ea26830f5ef9ee44deae83d2a04ede005",
     "date": "2026-12-12"
   },
+  "venue:heavysick-zero": {
+    "hash": "71ff99985c8e52f5b150c883c263748453b89bae1c0758b733f9a61acd5458e2",
+    "date": "2027-01-01"
+  },
   "venue:hertzz": {
     "hash": "aa1f4cb45997af8b4349eb9919dd29f7ae885df981687dedfa11da111807e828",
     "date": "2026-12-12"
@@ -1162,6 +1202,10 @@
   "venue:hven": {
     "hash": "7cdbdf3ce7e76f8569cf8b74f31780c1c2b12cfe9ce88b25f2a776691b759b4e",
     "date": "2026-12-12"
+  },
+  "venue:ippen": {
+    "hash": "41f1aa5d42ddb926dff2f850ca3d02d2f22a492c3943c87e4a24bfdf66adbed6",
+    "date": "2027-01-01"
   },
   "venue:jb-s": {
     "hash": "ce516e4c81de4e28b25886c819353d3c5d00c6a451c56577431864ca6d29894f",
@@ -1171,13 +1215,33 @@
     "hash": "285b178da447e6044556f842df4371842807c428dae1d34d6099c3f57fc39eba",
     "date": "2026-12-12"
   },
+  "venue:kieth-flack": {
+    "hash": "d53d84edabacedc92aac752cc68f87075713e66f5a2d731f6af78cece49a1b03",
+    "date": "2027-01-01"
+  },
   "venue:liquidroom": {
     "hash": "8a6ba63d5a15871d881dce0e556d756ed86099e047b18c4b63bf9c36415b1cd0",
     "date": "2026-12-10"
   },
+  "venue:little-rockers": {
+    "hash": "f708d7293147bd23a1b870f4a4546fa80aca452b62e845b24cacb78aca03f272",
+    "date": "2027-01-01"
+  },
+  "venue:live-haus": {
+    "hash": "9e603bc8bdc2e638a0acdb8218e91329b939a057d4a6e082005d52bb9ea84ae2",
+    "date": "2027-01-01"
+  },
+  "venue:lux": {
+    "hash": "bffc1df012b124dd6a41866ce9a3bbbd461c0447932bfef40bbcd933a95982af",
+    "date": "2027-01-01"
+  },
   "venue:mago": {
     "hash": "f269c6b442dd596f9e548011fc856904638a4574bdcc6d2321f4b948a8cedad9",
     "date": "2026-12-16"
+  },
+  "venue:mairo": {
+    "hash": "5f185549c0b954bca61286ed64e1a08c511152d42f7042c43f49024e2a811b04",
+    "date": "2027-01-01"
   },
   "venue:meimei": {
     "hash": "f522830253118d8d8519ebd683e5f49e4db3c85235a643169df32488c01297b4",
@@ -1186,6 +1250,18 @@
   "venue:mitsuki": {
     "hash": "ef140abc5bb1226d36c6333723740002c734a8836bd7db290ba72106202af610",
     "date": "2026-12-10"
+  },
+  "venue:monkeybar": {
+    "hash": "e831a59a1f591eba37986913d857413f9a2ddc5dc19159bd8a9b674f62d9096d",
+    "date": "2027-01-01"
+  },
+  "venue:navaro": {
+    "hash": "875954212efd59df5d2f2ed021d35fb2f1964dc2507efef38b6daafa5237f1af",
+    "date": "2027-01-01"
+  },
+  "venue:neotopia": {
+    "hash": "0f33d5923190354e7f92722b8e1aa3f1c5ed62d6815241e710d5a43c7078a201",
+    "date": "2027-01-01"
   },
   "venue:noon": {
     "hash": "d37d37aa19db90f7729e4e6a242865e25e225b01835a785c349fd269316a918f",
@@ -1203,6 +1279,10 @@
     "hash": "8365a0ae4a4e515ae40cc84f158069e204d25abcf854eadc210be75b580700a1",
     "date": "2026-12-10"
   },
+  "venue:ofi": {
+    "hash": "894044594166049fa2cd48d71e2ce261d981eeedb2e7ecf7cb84d7a3f0e0cba2",
+    "date": "2027-01-01"
+  },
   "venue:ohjo-bldg": {
     "hash": "a1baf45aa7b72fd62a2737a8d2ed8cfd7c30045f7c7407ff930c7de589338787",
     "date": "2026-12-12"
@@ -1211,13 +1291,29 @@
     "hash": "7912745a96beba1e19ad8352716821aa40c83d1f4f01006fedcd7c4bad7a6980",
     "date": "2026-12-24"
   },
+  "venue:ondo": {
+    "hash": "86dc72612bfe02635f1d34a7ce57d78cf6ea2177a341228568f3ad357c217394",
+    "date": "2027-01-01"
+  },
+  "venue:or": {
+    "hash": "dc8571b03e480eddeb96a1db5f8364b0d53f80dcd97385c133d802e6994e2a67",
+    "date": "2027-01-01"
+  },
   "venue:output": {
     "hash": "c491e0e271ddbf0c84b6917c2fe6cc478e4dec25e0d5f4268d9641ca0e93cd02",
     "date": "2026-12-24"
   },
+  "venue:plastic-theater": {
+    "hash": "ad6a38db17557a52027459cb04460cb27ee416f2d3ceb5a21681bea611450947",
+    "date": "2027-01-01"
+  },
   "venue:precious-hall": {
     "hash": "dccbdb8c95f0708ebb81eff881e8a44abd8e864118e71960153d1f2225b0dee8",
     "date": "2026-12-12"
+  },
+  "venue:provo": {
+    "hash": "c6da0bfb6a40c81b1e9265a491832f6b7c8f205e6b5317dc62cc7138ea8082ff",
+    "date": "2027-01-01"
   },
   "venue:publichouse-ageya": {
     "hash": "1297ec4242f60894e5906eeb035be203e701ca0bd04754bec8d7b746cac5164d",
@@ -1227,6 +1323,10 @@
     "hash": "d060562c4fad5923d5e525ef0334865cf4ae9d6d6afdadde870c3d0b5b7f491d",
     "date": "2026-12-12"
   },
+  "venue:red-room": {
+    "hash": "ae62c11738894b2bd67c770a4663edce4bdf04f59d278adb92fdf3f1f9b78a06",
+    "date": "2027-01-01"
+  },
   "venue:redbar": {
     "hash": "b999be1e6144c0cc32d9a5e513709d32fedde432f230b3a954b51522232258b9",
     "date": "2026-12-24"
@@ -1235,13 +1335,29 @@
     "hash": "4b2183a24e34400966191004c5edbbf7387806fa19637393ced1b09882b2fdab",
     "date": "2026-12-12"
   },
+  "venue:ruby-room": {
+    "hash": "1177bdcd57927959b94422a13d2a1dcc191ac123a028c87d3f86ce64fec9b60d",
+    "date": "2027-01-01"
+  },
+  "venue:sakurazaka-g": {
+    "hash": "db3b2d434c391ec0f8574703c332eef47d5a05f0aac1b760742500dfd1fcba7a",
+    "date": "2027-01-01"
+  },
   "venue:saloon": {
     "hash": "944df65c2dc1d1d2aac1dda09a067a6e4a2be5ec12c2ccc30a52b3e46fc674bf",
     "date": "2026-12-10"
   },
+  "venue:shaft": {
+    "hash": "46fe74b0a0db70bd0daf12325e8322e044795c5503b7fbebc9664ca471f47acd",
+    "date": "2027-01-01"
+  },
   "venue:shelter": {
     "hash": "849fcee0b41d9fbd62d2c90a31ff308f61940610962feae237918177e9d601c8",
     "date": "2026-12-24"
+  },
+  "venue:socore-factory": {
+    "hash": "b57e7bd95aa37d0069bf562470eb7e2318708d5ad8334576d8447fea92b4cb33",
+    "date": "2027-01-01"
   },
   "venue:solfa": {
     "hash": "51344303f4cf869fa7dd55f9fafb6937095cb1ff279db1587ea5df7e4541c60f",
@@ -1275,17 +1391,33 @@
     "hash": "3741cee6181cd8dc2ca31daaf43f6555a0b26d8f6b776aaff4693a3e3d156065",
     "date": "2026-12-12"
   },
+  "venue:tengu-shokudo": {
+    "hash": "b37a8534308d0ea6e05c9f44044706fba5aeeb6628d80087633c92422dce73e4",
+    "date": "2027-01-01"
+  },
   "venue:teranoma-tidepool": {
     "hash": "52cb710e40039042677afbc8af3e4fc13981396820d69d560cfdec8170386c36",
     "date": "2026-12-12"
+  },
+  "venue:the-dark-room": {
+    "hash": "bbcf3477820a65d2832598b4c742034a79ed25a7ae251b62fdae78baab595253",
+    "date": "2027-01-01"
   },
   "venue:the-room": {
     "hash": "1a44aa6debcf25677d97cf90930ac27080facf762d05cb7c7b45d3a5f4ad2cb1",
     "date": "2026-12-10"
   },
+  "venue:timeless": {
+    "hash": "608bb2b85d5c63522b50cd5c663cd74d53f1664b5705523be71a7c4ed07829ae",
+    "date": "2027-01-01"
+  },
   "venue:traffic": {
     "hash": "b680697b480f350eab4e40e3c95c3731fb421197cf3c19186031eb0e1336ede9",
     "date": "2026-12-12"
+  },
+  "venue:transform": {
+    "hash": "10ed7307e72bffe5d1dace7537aaeff2a45ce686065c806acb002bbf86aaee08",
+    "date": "2027-01-01"
   },
   "venue:triangle": {
     "hash": "c71ac27cbd53bef41455b3620afd5bd29b9a66a747aad60b566cfb46d07355bb",
@@ -1294,6 +1426,10 @@
   "venue:unit": {
     "hash": "4559dbb6e0c0aecef9cdf893416c28e4eacf5af6e5bf164f2cbdde634769547b",
     "date": "2026-12-24"
+  },
+  "venue:upsidedown": {
+    "hash": "de3ed1586b7a6a1e05928645920d47bbec0f2cd3bc716fde393b1e56a6e0ae55",
+    "date": "2027-01-01"
   },
   "venue:vent": {
     "hash": "503e7b567453f24126b917a4c0004f7e93d3ff0e04bf1106165d56d2fecda556",
@@ -1311,8 +1447,20 @@
     "hash": "eb1d0097051555396e92389eb83365aaa207550a6dd0eb5dd877bc71c543436b",
     "date": "2026-12-12"
   },
+  "venue:yebisu-ya-pro": {
+    "hash": "47f79db9e292d91a7b96e28dc6a27ed64370ad249f020685e304f8b67688cd5d",
+    "date": "2027-01-01"
+  },
+  "venue:z-maruyama": {
+    "hash": "cc1f44312f29a0d1f3dff9de40758711f422c05dd66d7b3a72e0cc39cee367ec",
+    "date": "2027-01-01"
+  },
   "venue:zerotokyo": {
     "hash": "c542e63046dc5e4fbb3a282051a73ecc19b8e3dc45fe5858b796016672951f60",
     "date": "2026-12-24"
+  },
+  "venue:zubar": {
+    "hash": "9496afaf00291caa1390559a40370b46d2379bba1f5c92af432ec2201d3b42e6",
+    "date": "2027-01-01"
   }
 }
