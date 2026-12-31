@@ -48,7 +48,8 @@ if (window.self === window.top) {
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@200;300;400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/vendor/leaflet-1.9.4/leaflet.css?v=2">
 <script src="/vendor/leaflet-1.9.4/leaflet.js?v=2"></script>
-<link rel="stylesheet" href="cms.css?v=96">
+<link rel="stylesheet" href="cms.css?v=97">
+<link rel="stylesheet" href="/article-integrated-links.css?v=1">
 <link rel="stylesheet" href="/vendor/quill-1.3.7/quill.snow.css?v=1">
 <script src="/vendor/quill-1.3.7/quill.min.js?v=2"></script>
 <style>
@@ -657,6 +658,7 @@ if (window.self === window.top) {
             <button type="button" class="ar-editor-tab" data-mode="source" onclick="switchArticleEditor('source')">HTML</button>
             <button type="button" class="ar-editor-tab" id="ar-entity-toggle" onclick="toggleEntityLinkMenu()" style="margin-left:auto" title="フェス/アーティスト/ヴェニューへのリンクを本文に挿入">＠ ID</button>
             <button type="button" class="ar-editor-tab" id="ar-event-toggle" onclick="openArticleEventForm()" title="記事本文にイベントカードを挿入">📦 イベントカード</button>
+            <button type="button" class="ar-editor-tab" id="ar-article-card-toggle" onclick="openArticleCardPicker()">記事カード</button>
             <button type="button" class="ar-editor-tab" id="ar-pullquote-toggle" onclick="openArticlePullquoteForm()" title="本文の一文を大きく抜き出して見せるプルクオートを挿入">❝ プルクオート</button>
             <button type="button" class="ar-editor-tab" id="ar-embed-toggle" onclick="openArticleEmbedForm()" title="YouTube・SoundCloud・Mixcloud・Bandcamp のプレーヤーを本文に挿入">▶ 動画・音源</button>
             <button type="button" class="ar-editor-tab" id="ar-interview-toggle" onclick="toggleInterviewBlockMenu()" title="インタビュー用のブロック（プロフィール・年表・発言・質問）を挿入">🎤 インタビュー ▾</button>
@@ -790,9 +792,9 @@ if (window.self === window.top) {
 </div>
 
 <script src="magazine.js?v=16" defer></script>
-<script type="module" src="article-shortcodes.js?v=18"></script>
+<script type="module" src="article-shortcodes.js?v=19"></script>
 <script src="/festival-programs.js?v=5"></script>
-<script src="cms.js?v=324" defer></script>
+<script src="cms.js?v=325" defer></script>
 <script src="cms-world.js?v=7" defer></script>
 </body>
 </html>
