@@ -1,5 +1,5 @@
 {
-  "_generatedAt": "2026-12-29T09:53:48.114Z",
+  "_generatedAt": "2026-12-31T18:35:56.209Z",
   "count": 5316,
   "items": [
     {
@@ -53,6 +53,7 @@
     {
       "EDITION_ID": "arch-2026",
       "ARTIST_ID": "captain-k",
+      "ACT_LABEL": "CAPTAIN-K",
       "SET_TYPE": "dj",
       "SORT": "2"
     },
@@ -176,6 +177,7 @@
     },
     {
       "EDITION_ID": "rainbow-disco-club-2026",
+      "ARTIST_ID": "dungeoneering",
       "ACT_LABEL": "Dungeoneering (Albino Sound & Daigos)",
       "SET_TYPE": "dj",
       "SORT": "5"
@@ -370,6 +372,7 @@
     {
       "EDITION_ID": "transcendence-2026",
       "ARTIST_ID": "dj-kuri",
+      "ACT_LABEL": "DJ KURI",
       "SET_TYPE": "dj",
       "SORT": "1"
     },
@@ -394,12 +397,14 @@
     {
       "EDITION_ID": "transcendence-2026",
       "ARTIST_ID": "kohra",
+      "ACT_LABEL": "Kohra",
       "SET_TYPE": "dj",
       "SORT": "5"
     },
     {
       "EDITION_ID": "transcendence-2026",
       "ARTIST_ID": "paquita-gordon",
+      "ACT_LABEL": "Paquita Gordon",
       "SET_TYPE": "dj",
       "SORT": "6"
     },
@@ -418,12 +423,14 @@
     {
       "EDITION_ID": "transcendence-2026",
       "ARTIST_ID": "upsammy",
+      "ACT_LABEL": "upsammy",
       "SET_TYPE": "dj",
       "SORT": "9"
     },
     {
       "EDITION_ID": "transcendence-2026",
       "ARTIST_ID": "ysk",
+      "ACT_LABEL": "YSK",
       "SET_TYPE": "dj",
       "SORT": "10"
     },
@@ -442,6 +449,7 @@
     {
       "EDITION_ID": "99flags-2026",
       "ARTIST_ID": "moodman",
+      "ACT_LABEL": "MOODMAN",
       "SET_TYPE": "dj",
       "SORT": "1"
     },
@@ -472,6 +480,7 @@
     {
       "EDITION_ID": "99flags-2026",
       "ARTIST_ID": "levolant",
+      "ACT_LABEL": "LEVOLANT",
       "SET_TYPE": "dj",
       "SORT": "6"
     },
@@ -520,30 +529,35 @@
     {
       "EDITION_ID": "the-star-festival-2026",
       "ARTIST_ID": "clipz",
+      "ACT_LABEL": "CLIPZ",
       "SET_TYPE": "dj",
       "SORT": "1"
     },
     {
       "EDITION_ID": "the-star-festival-2026",
       "ARTIST_ID": "dj-hype",
+      "ACT_LABEL": "DJ HYPE",
       "SET_TYPE": "dj",
       "SORT": "2"
     },
     {
       "EDITION_ID": "the-star-festival-2026",
       "ARTIST_ID": "dj-masda",
+      "ACT_LABEL": "dj masda",
       "SET_TYPE": "dj",
       "SORT": "3"
     },
     {
       "EDITION_ID": "the-star-festival-2026",
       "ARTIST_ID": "guchon",
+      "ACT_LABEL": "Guchon",
       "SET_TYPE": "dj",
       "SORT": "4"
     },
     {
       "EDITION_ID": "the-star-festival-2026",
       "ARTIST_ID": "lady-shaka",
+      "ACT_LABEL": "Lady Shaka",
       "SET_TYPE": "dj",
       "SORT": "5"
     },
@@ -568,18 +582,21 @@
     {
       "EDITION_ID": "the-star-festival-2026",
       "ARTIST_ID": "nasthug",
+      "ACT_LABEL": "nasthug",
       "SET_TYPE": "dj",
       "SORT": "9"
     },
     {
       "EDITION_ID": "the-star-festival-2026",
       "ARTIST_ID": "okadada",
+      "ACT_LABEL": "okadada",
       "SET_TYPE": "dj",
       "SORT": "10"
     },
     {
       "EDITION_ID": "the-star-festival-2026",
       "ARTIST_ID": "powder",
+      "ACT_LABEL": "Powder",
       "SET_TYPE": "dj",
       "SORT": "11"
     },
@@ -604,6 +621,7 @@
     {
       "EDITION_ID": "the-star-festival-2026",
       "ARTIST_ID": "sherelle",
+      "ACT_LABEL": "SHERELLE",
       "SET_TYPE": "dj",
       "SORT": "15"
     },
@@ -647,6 +665,7 @@
     {
       "EDITION_ID": "paramount-2026",
       "ARTIST_ID": "noco",
+      "ACT_LABEL": "NOCO",
       "SET_TYPE": "dj",
       "SORT": "7"
     },
@@ -665,36 +684,42 @@
     {
       "EDITION_ID": "matricaria-2026",
       "ARTIST_ID": "prins-thomas",
+      "ACT_LABEL": "Prins Thomas",
       "SET_TYPE": "dj",
       "SORT": "1"
     },
     {
       "EDITION_ID": "matricaria-2026",
       "ARTIST_ID": "eric-cloutier",
+      "ACT_LABEL": "Eric Cloutier",
       "SET_TYPE": "dj",
       "SORT": "2"
     },
     {
       "EDITION_ID": "matricaria-2026",
       "ARTIST_ID": "pianeti-sintetici",
+      "ACT_LABEL": "Pianeti Sintetici",
       "SET_TYPE": "dj",
       "SORT": "3"
     },
     {
       "EDITION_ID": "matricaria-2026",
       "ARTIST_ID": "adhemar",
+      "ACT_LABEL": "Adhémar",
       "SET_TYPE": "dj",
       "SORT": "4"
     },
     {
       "EDITION_ID": "matricaria-2026",
       "ARTIST_ID": "akie",
+      "ACT_LABEL": "Akie",
       "SET_TYPE": "dj",
       "SORT": "5"
     },
     {
       "EDITION_ID": "matricaria-2026",
       "ARTIST_ID": "allen-mock",
+      "ACT_LABEL": "Allen Mock",
       "SET_TYPE": "dj",
       "SORT": "6"
     },
@@ -707,6 +732,7 @@
     {
       "EDITION_ID": "matricaria-2026",
       "ARTIST_ID": "dj-yazi",
+      "ACT_LABEL": "DJ Yazi",
       "SET_TYPE": "dj",
       "SORT": "8"
     },
@@ -720,24 +746,28 @@
     {
       "EDITION_ID": "matricaria-2026",
       "ARTIST_ID": "fuji",
+      "ACT_LABEL": "FUJI",
       "SET_TYPE": "dj",
       "SORT": "10"
     },
     {
       "EDITION_ID": "matricaria-2026",
       "ARTIST_ID": "ground",
+      "ACT_LABEL": "Ground",
       "SET_TYPE": "dj",
       "SORT": "11"
     },
     {
       "EDITION_ID": "matricaria-2026",
       "ARTIST_ID": "iron",
+      "ACT_LABEL": "Iron",
       "SET_TYPE": "dj",
       "SORT": "12"
     },
     {
       "EDITION_ID": "matricaria-2026",
       "ARTIST_ID": "joma",
+      "ACT_LABEL": "Joma",
       "SET_TYPE": "dj",
       "SORT": "13"
     },
@@ -756,18 +786,21 @@
     {
       "EDITION_ID": "matricaria-2026",
       "ARTIST_ID": "rami",
+      "ACT_LABEL": "RAMI",
       "SET_TYPE": "dj",
       "SORT": "16"
     },
     {
       "EDITION_ID": "matricaria-2026",
       "ARTIST_ID": "suguru-mochizuki",
+      "ACT_LABEL": "Suguru Mochizuki",
       "SET_TYPE": "dj",
       "SORT": "17"
     },
     {
       "EDITION_ID": "matricaria-2026",
       "ARTIST_ID": "sunga",
+      "ACT_LABEL": "SUNGA",
       "SET_TYPE": "dj",
       "SORT": "18"
     },
@@ -781,12 +814,14 @@
     {
       "EDITION_ID": "matricaria-2026",
       "ARTIST_ID": "yukimasa",
+      "ACT_LABEL": "YUKIMASA",
       "SET_TYPE": "dj",
       "SORT": "20"
     },
     {
       "EDITION_ID": "matricaria-2026",
       "ARTIST_ID": "gonno",
+      "ACT_LABEL": "gonno",
       "SET_TYPE": "dj",
       "SORT": "21"
     },
@@ -877,6 +912,7 @@
     {
       "EDITION_ID": "colors-presents-soundcamp-2025",
       "ARTIST_ID": "occa",
+      "ACT_LABEL": "OCCA",
       "SET_TYPE": "dj",
       "SORT": "10"
     },
@@ -955,6 +991,7 @@
     {
       "EDITION_ID": "circus-2025",
       "ARTIST_ID": "okadada",
+      "ACT_LABEL": "okadada",
       "SET_TYPE": "dj",
       "SORT": "8"
     },
@@ -991,6 +1028,7 @@
     {
       "EDITION_ID": "odyssey-2025",
       "ARTIST_ID": "choko",
+      "ACT_LABEL": "Choko",
       "SET_TYPE": "dj",
       "SORT": "4"
     },
@@ -1087,12 +1125,14 @@
     {
       "EDITION_ID": "odyssey-2025",
       "ARTIST_ID": "suimin",
+      "ACT_LABEL": "suimin",
       "SET_TYPE": "dj",
       "SORT": "20"
     },
     {
       "EDITION_ID": "odyssey-2025",
       "ARTIST_ID": "sunga",
+      "ACT_LABEL": "SUNGA",
       "SET_TYPE": "dj",
       "SORT": "21"
     },
@@ -1135,12 +1175,14 @@
     {
       "EDITION_ID": "odyssey-2025",
       "ARTIST_ID": "yuta",
+      "ACT_LABEL": "YUTA",
       "SET_TYPE": "dj",
       "SORT": "28"
     },
     {
       "EDITION_ID": "ffkt-2025",
       "ARTIST_ID": "akiram-en",
+      "ACT_LABEL": "AKIRAM EN",
       "SET_TYPE": "dj",
       "SORT": "1"
     },
@@ -1219,6 +1261,7 @@
     {
       "EDITION_ID": "ffkt-2025",
       "ARTIST_ID": "powder",
+      "ACT_LABEL": "Powder",
       "SET_TYPE": "dj",
       "SORT": "14"
     },
@@ -1243,12 +1286,14 @@
     {
       "EDITION_ID": "otsukimi-2025",
       "ARTIST_ID": "dj-hi-c",
+      "ACT_LABEL": "DJ HI-C",
       "SET_TYPE": "dj",
       "SORT": "2"
     },
     {
       "EDITION_ID": "otsukimi-2025",
       "ARTIST_ID": "you-forgot",
+      "ACT_LABEL": "YouForgot",
       "SET_TYPE": "dj",
       "SORT": "3"
     },
@@ -1261,6 +1306,7 @@
     {
       "EDITION_ID": "otsukimi-2025",
       "ARTIST_ID": "haruka",
+      "ACT_LABEL": "Haruka",
       "SET_TYPE": "dj",
       "SORT": "5"
     },
@@ -1291,12 +1337,14 @@
     {
       "EDITION_ID": "otsukimi-2025",
       "ARTIST_ID": "shhhhh",
+      "ACT_LABEL": "Shhhhh",
       "SET_TYPE": "dj",
       "SORT": "10"
     },
     {
       "EDITION_ID": "otsukimi-2025",
       "ARTIST_ID": "so",
+      "ACT_LABEL": "So",
       "SET_TYPE": "dj",
       "SORT": "11"
     },
@@ -1309,6 +1357,7 @@
     {
       "EDITION_ID": "otsukimi-2025",
       "ARTIST_ID": "suimin",
+      "ACT_LABEL": "Suimin",
       "SET_TYPE": "dj",
       "SORT": "13"
     },
@@ -2456,6 +2505,7 @@
     {
       "EDITION_ID": "rainbow-disco-club-2024",
       "ARTIST_ID": "kuniyuki",
+      "ACT_LABEL": "Kuniyuki",
       "SET_TYPE": "live",
       "SORT": "8"
     },
@@ -2627,6 +2677,7 @@
     {
       "EDITION_ID": "99flags-2024",
       "ARTIST_ID": "yama",
+      "ACT_LABEL": "YAMA",
       "SET_TYPE": "dj",
       "SORT": "4"
     },
@@ -2970,6 +3021,7 @@
     {
       "EDITION_ID": "forest-sound-camp-2026",
       "ARTIST_ID": "feline",
+      "ACT_LABEL": "feline",
       "SET_TYPE": "dj",
       "SORT": "2"
     },
@@ -2994,6 +3046,7 @@
     {
       "EDITION_ID": "forest-sound-camp-2026",
       "ARTIST_ID": "guchon",
+      "ACT_LABEL": "guchon",
       "SET_TYPE": "dj",
       "SORT": "6"
     },
@@ -3042,6 +3095,7 @@
     {
       "EDITION_ID": "forest-sound-camp-2026",
       "ARTIST_ID": "sunga",
+      "ACT_LABEL": "sunga",
       "SET_TYPE": "dj",
       "SORT": "14"
     },
@@ -3336,6 +3390,7 @@
     {
       "EDITION_ID": "sub-tide-2026",
       "ARTIST_ID": "hidai",
+      "ACT_LABEL": "hidai",
       "SET_TYPE": "dj",
       "SORT": "5"
     },
@@ -3378,6 +3433,7 @@
     {
       "EDITION_ID": "sub-tide-2026",
       "ARTIST_ID": "mimu",
+      "ACT_LABEL": "mimu",
       "SET_TYPE": "dj",
       "SORT": "12"
     },
@@ -3684,12 +3740,14 @@
     },
     {
       "EDITION_ID": "rural-2026",
+      "ARTIST_ID": "akuma-no-numa",
       "ACT_LABEL": "悪魔の沼",
       "SET_TYPE": "dj",
       "SORT": "30"
     },
     {
       "EDITION_ID": "rural-2026",
+      "ARTIST_ID": "kyomi",
       "ACT_LABEL": "鏡民",
       "SET_TYPE": "dj",
       "SORT": "31"
@@ -3697,36 +3755,42 @@
     {
       "EDITION_ID": "moment-2026",
       "ARTIST_ID": "akira-arasawa",
+      "ACT_LABEL": "Akira Arasawa",
       "SET_TYPE": "dj",
       "SORT": "1"
     },
     {
       "EDITION_ID": "moment-2026",
       "ARTIST_ID": "azu-tiwaline",
+      "ACT_LABEL": "Azu Tiwaline",
       "SET_TYPE": "dj",
       "SORT": "2"
     },
     {
       "EDITION_ID": "moment-2026",
       "ARTIST_ID": "chida",
+      "ACT_LABEL": "CHIDA",
       "SET_TYPE": "dj",
       "SORT": "3"
     },
     {
       "EDITION_ID": "moment-2026",
       "ARTIST_ID": "cmt",
+      "ACT_LABEL": "CMT",
       "SET_TYPE": "dj",
       "SORT": "4"
     },
     {
       "EDITION_ID": "moment-2026",
       "ARTIST_ID": "dj-hi-c",
+      "ACT_LABEL": "DJ HI-C",
       "SET_TYPE": "dj",
       "SORT": "5"
     },
     {
       "EDITION_ID": "moment-2026",
       "ARTIST_ID": "dj-maria",
+      "ACT_LABEL": "DJ MARIA.",
       "SET_TYPE": "dj",
       "SORT": "6"
     },
@@ -3769,12 +3833,14 @@
     {
       "EDITION_ID": "moment-2026",
       "ARTIST_ID": "hybrid-man",
+      "ACT_LABEL": "Hybrid Man",
       "SET_TYPE": "dj",
       "SORT": "13"
     },
     {
       "EDITION_ID": "moment-2026",
       "ARTIST_ID": "jakojako",
+      "ACT_LABEL": "JakoJako",
       "SET_TYPE": "dj",
       "SORT": "14"
     },
@@ -3787,12 +3853,14 @@
     {
       "EDITION_ID": "moment-2026",
       "ARTIST_ID": "kazuma-onishi",
+      "ACT_LABEL": "KAZUMA ONISHI",
       "SET_TYPE": "dj",
       "SORT": "16"
     },
     {
       "EDITION_ID": "moment-2026",
       "ARTIST_ID": "kuniyuki",
+      "ACT_LABEL": "Kuniyuki",
       "SET_TYPE": "dj",
       "SORT": "17"
     },
@@ -3817,12 +3885,14 @@
     {
       "EDITION_ID": "moment-2026",
       "ARTIST_ID": "olive-oil",
+      "ACT_LABEL": "Olive Oil",
       "SET_TYPE": "dj",
       "SORT": "21"
     },
     {
       "EDITION_ID": "moment-2026",
       "ARTIST_ID": "kyomi",
+      "ACT_LABEL": "Kyomi",
       "SET_TYPE": "dj",
       "SORT": "22"
     },
@@ -3835,12 +3905,14 @@
     {
       "EDITION_ID": "moment-2026",
       "ARTIST_ID": "yama",
+      "ACT_LABEL": "YAMA",
       "SET_TYPE": "dj",
       "SORT": "24"
     },
     {
       "EDITION_ID": "moment-2026",
       "ARTIST_ID": "yamarchy",
+      "ACT_LABEL": "Yamarchy",
       "SET_TYPE": "dj",
       "SORT": "25"
     },
@@ -3853,6 +3925,7 @@
     {
       "EDITION_ID": "moment-2026",
       "ARTIST_ID": "you-forgot",
+      "ACT_LABEL": "You Forgot",
       "SET_TYPE": "dj",
       "SORT": "27"
     },
@@ -3865,6 +3938,7 @@
     {
       "EDITION_ID": "moment-2026",
       "ARTIST_ID": "zundoko-disco",
+      "ACT_LABEL": "Zundoko Disco",
       "SET_TYPE": "dj",
       "SORT": "29"
     },
@@ -3961,12 +4035,14 @@
     {
       "EDITION_ID": "orbit-2026",
       "ARTIST_ID": "taichi-kawahira",
+      "ACT_LABEL": "TAICHI KAWAHIRA",
       "SET_TYPE": "dj",
       "SORT": "16"
     },
     {
       "EDITION_ID": "orbit-2026",
       "ARTIST_ID": "tsutomu",
+      "ACT_LABEL": "TSUTOMU",
       "SET_TYPE": "dj",
       "SORT": "17"
     },
@@ -4021,6 +4097,7 @@
     {
       "EDITION_ID": "circus-2026",
       "ARTIST_ID": "nasthug",
+      "ACT_LABEL": "nasthug",
       "SET_TYPE": "dj",
       "SORT": "4"
     },
@@ -4154,18 +4231,21 @@
     {
       "EDITION_ID": "otsukimi-2026",
       "ARTIST_ID": "vril",
+      "ACT_LABEL": ".VRIL",
       "SET_TYPE": "dj",
       "SORT": "1"
     },
     {
       "EDITION_ID": "otsukimi-2026",
       "ARTIST_ID": "anthony-linell",
+      "ACT_LABEL": "Anthony Linell",
       "SET_TYPE": "dj",
       "SORT": "2"
     },
     {
       "EDITION_ID": "otsukimi-2026",
       "ARTIST_ID": "dj-hi-c",
+      "ACT_LABEL": "DJ HI-C",
       "SET_TYPE": "dj",
       "SORT": "3"
     },
@@ -4178,6 +4258,7 @@
     {
       "EDITION_ID": "otsukimi-2026",
       "ARTIST_ID": "efdemin",
+      "ACT_LABEL": "Efdemin",
       "SET_TYPE": "dj",
       "SORT": "5"
     },
@@ -4190,12 +4271,14 @@
     {
       "EDITION_ID": "otsukimi-2026",
       "ARTIST_ID": "haruka",
+      "ACT_LABEL": "Haruka",
       "SET_TYPE": "dj",
       "SORT": "7"
     },
     {
       "EDITION_ID": "otsukimi-2026",
       "ARTIST_ID": "herbalistek",
+      "ACT_LABEL": "Herbalistek",
       "SET_TYPE": "dj",
       "SORT": "8"
     },
@@ -4245,12 +4328,14 @@
     {
       "EDITION_ID": "otsukimi-2026",
       "ARTIST_ID": "so",
+      "ACT_LABEL": "So",
       "SET_TYPE": "dj",
       "SORT": "14"
     },
     {
       "EDITION_ID": "otsukimi-2026",
       "ARTIST_ID": "yama",
+      "ACT_LABEL": "YAMA",
       "SET_TYPE": "dj",
       "SORT": "15"
     },
@@ -4341,6 +4426,7 @@
     {
       "EDITION_ID": "snow-machine-japan-2027",
       "ARTIST_ID": "risa-taniguchi",
+      "ACT_LABEL": "Risa Taniguchi",
       "SET_TYPE": "dj",
       "SORT": "14"
     },
@@ -4739,6 +4825,7 @@
     {
       "EDITION_ID": "re-birth-festival-2026",
       "ARTIST_ID": "rrose",
+      "ACT_LABEL": "Rrose",
       "SET_TYPE": "dj",
       "SORT": "1"
     },
@@ -4835,6 +4922,7 @@
     {
       "EDITION_ID": "re-birth-festival-2026",
       "ARTIST_ID": "choko",
+      "ACT_LABEL": "Choko",
       "SET_TYPE": "dj",
       "SORT": "17"
     },
@@ -4871,6 +4959,7 @@
     {
       "EDITION_ID": "re-birth-festival-2026",
       "ARTIST_ID": "dj-yazi",
+      "ACT_LABEL": "DJ Yazi",
       "SET_TYPE": "dj",
       "SORT": "23"
     },
@@ -4901,6 +4990,7 @@
     {
       "EDITION_ID": "re-birth-festival-2026",
       "ARTIST_ID": "goth-trad",
+      "ACT_LABEL": "GOTH-TRAD",
       "SET_TYPE": "dj",
       "SORT": "28"
     },
@@ -4919,6 +5009,7 @@
     {
       "EDITION_ID": "re-birth-festival-2026",
       "ARTIST_ID": "joma",
+      "ACT_LABEL": "Joma",
       "SET_TYPE": "dj",
       "SORT": "31"
     },
@@ -4943,6 +5034,7 @@
     {
       "EDITION_ID": "re-birth-festival-2026",
       "ARTIST_ID": "kuniyuki",
+      "ACT_LABEL": "Kuniyuki",
       "SET_TYPE": "dj",
       "SORT": "35"
     },
@@ -5015,6 +5107,7 @@
     {
       "EDITION_ID": "re-birth-festival-2026",
       "ARTIST_ID": "noco",
+      "ACT_LABEL": "NOCO",
       "SET_TYPE": "dj",
       "SORT": "47"
     },
@@ -5045,12 +5138,14 @@
     {
       "EDITION_ID": "re-birth-festival-2026",
       "ARTIST_ID": "qmico",
+      "ACT_LABEL": "Qmico",
       "SET_TYPE": "dj",
       "SORT": "52"
     },
     {
       "EDITION_ID": "re-birth-festival-2026",
       "ARTIST_ID": "reek",
+      "ACT_LABEL": "Ree.K",
       "SET_TYPE": "dj",
       "SORT": "53"
     },
@@ -5069,12 +5164,14 @@
     {
       "EDITION_ID": "re-birth-festival-2026",
       "ARTIST_ID": "risa-taniguchi",
+      "ACT_LABEL": "RISA TANIGUCHI",
       "SET_TYPE": "dj",
       "SORT": "56"
     },
     {
       "EDITION_ID": "re-birth-festival-2026",
       "ARTIST_ID": "sakuma",
+      "ACT_LABEL": "Sakuma",
       "SET_TYPE": "dj",
       "SORT": "57"
     },
@@ -5099,6 +5196,7 @@
     {
       "EDITION_ID": "re-birth-festival-2026",
       "ARTIST_ID": "shhhhh",
+      "ACT_LABEL": "Shhhhh",
       "SET_TYPE": "dj",
       "SORT": "61"
     },
@@ -5117,6 +5215,7 @@
     {
       "EDITION_ID": "re-birth-festival-2026",
       "ARTIST_ID": "taichi-kawahira",
+      "ACT_LABEL": "Taichi Kawahira",
       "SET_TYPE": "dj",
       "SORT": "64"
     },
@@ -5153,6 +5252,7 @@
     {
       "EDITION_ID": "re-birth-festival-2026",
       "ARTIST_ID": "tsutomu",
+      "ACT_LABEL": "Tsutomu",
       "SET_TYPE": "dj",
       "SORT": "70"
     },
@@ -5177,6 +5277,7 @@
     {
       "EDITION_ID": "re-birth-festival-2026",
       "ARTIST_ID": "tonbo",
+      "ACT_LABEL": "Tonbo",
       "SET_TYPE": "dj",
       "SORT": "74"
     },
@@ -5195,6 +5296,7 @@
     {
       "EDITION_ID": "big-fun-2026",
       "ARTIST_ID": "kuniyuki",
+      "ACT_LABEL": "Kuniyuki",
       "SET_TYPE": "dj",
       "SORT": "3"
     },
@@ -5213,6 +5315,7 @@
     {
       "EDITION_ID": "big-fun-2026",
       "ARTIST_ID": "yama",
+      "ACT_LABEL": "YAMA",
       "SET_TYPE": "dj",
       "SORT": "6"
     },
@@ -5951,6 +6054,7 @@
     {
       "EDITION_ID": "ffkt-2026",
       "ARTIST_ID": "akiram-en",
+      "ACT_LABEL": "AKIRAM EN",
       "SET_TYPE": "dj",
       "SORT": "2"
     },
@@ -6117,6 +6221,7 @@
     {
       "EDITION_ID": "colors-presents-soundcamp-2026",
       "ARTIST_ID": "feline",
+      "ACT_LABEL": "FELINE",
       "SET_TYPE": "dj",
       "SORT": "2"
     },
@@ -6153,6 +6258,7 @@
     {
       "EDITION_ID": "colors-presents-soundcamp-2026",
       "ARTIST_ID": "noco",
+      "ACT_LABEL": "NOCO",
       "SET_TYPE": "dj",
       "SORT": "8"
     },
@@ -6165,6 +6271,7 @@
     {
       "EDITION_ID": "colors-presents-soundcamp-2026",
       "ARTIST_ID": "occa",
+      "ACT_LABEL": "OCCA",
       "SET_TYPE": "dj",
       "SORT": "10"
     },
@@ -6177,12 +6284,14 @@
     {
       "EDITION_ID": "colors-presents-soundcamp-2026",
       "ARTIST_ID": "you-forgot",
+      "ACT_LABEL": "YOUFORGOT",
       "SET_TYPE": "dj",
       "SORT": "12"
     },
     {
       "EDITION_ID": "colors-presents-soundcamp-2026",
       "ARTIST_ID": "yamarchy",
+      "ACT_LABEL": "Yamarchy",
       "SET_TYPE": "dj",
       "SORT": "13"
     },
@@ -6207,12 +6316,14 @@
     {
       "EDITION_ID": "ringo-festival-2026",
       "ARTIST_ID": "foodman",
+      "ACT_LABEL": "Foodman",
       "SET_TYPE": "dj",
       "SORT": "3"
     },
     {
       "EDITION_ID": "ringo-festival-2026",
       "ARTIST_ID": "sapphire-slows",
+      "ACT_LABEL": "Sapphire Slows",
       "SET_TYPE": "dj",
       "SORT": "4"
     },
@@ -6243,6 +6354,7 @@
     {
       "EDITION_ID": "ringo-festival-2026",
       "ARTIST_ID": "sunga",
+      "ACT_LABEL": "SUNGA",
       "SET_TYPE": "dj",
       "SORT": "9"
     },
@@ -6261,6 +6373,7 @@
     {
       "EDITION_ID": "ringo-festival-2026",
       "ARTIST_ID": "olive-oil",
+      "ACT_LABEL": "Olive Oil",
       "SET_TYPE": "dj",
       "SORT": "12"
     },
@@ -6291,6 +6404,7 @@
     {
       "EDITION_ID": "ringo-festival-2026",
       "ARTIST_ID": "levolant",
+      "ACT_LABEL": "LEVOLANT",
       "SET_TYPE": "dj",
       "SORT": "17"
     },
@@ -6442,6 +6556,7 @@
     {
       "EDITION_ID": "each-story-2025",
       "ARTIST_ID": "shhhhh",
+      "ACT_LABEL": "Shhhhh",
       "SET_TYPE": "dj",
       "SORT": "23"
     },
@@ -6587,6 +6702,7 @@
     {
       "EDITION_ID": "each-story-2026",
       "ARTIST_ID": "shhhhh",
+      "ACT_LABEL": "Shhhhh",
       "SET_TYPE": "dj",
       "SORT": "21"
     },
@@ -6935,6 +7051,7 @@
     {
       "EDITION_ID": "labyrinth-2026",
       "ARTIST_ID": "architectural",
+      "ACT_LABEL": "Architectural",
       "SET_TYPE": "dj",
       "SORT": "1"
     },
@@ -6947,6 +7064,7 @@
     {
       "EDITION_ID": "labyrinth-2026",
       "ARTIST_ID": "donato-dozzy",
+      "ACT_LABEL": "Donato Dozzy",
       "SET_TYPE": "dj",
       "SORT": "3"
     },
@@ -6959,6 +7077,7 @@
     {
       "EDITION_ID": "labyrinth-2026",
       "ARTIST_ID": "jonathan-fitoussi",
+      "ACT_LABEL": "Jonathan Fitoussi",
       "SET_TYPE": "dj",
       "SORT": "5"
     },
@@ -6971,24 +7090,28 @@
     {
       "EDITION_ID": "labyrinth-2026",
       "ARTIST_ID": "kyomi",
+      "ACT_LABEL": "Kyomi",
       "SET_TYPE": "dj",
       "SORT": "7"
     },
     {
       "EDITION_ID": "labyrinth-2026",
       "ARTIST_ID": "napirelly",
+      "ACT_LABEL": "Napirelly",
       "SET_TYPE": "dj",
       "SORT": "8"
     },
     {
       "EDITION_ID": "labyrinth-2026",
       "ARTIST_ID": "petar-dundov",
+      "ACT_LABEL": "Petar Dundov",
       "SET_TYPE": "dj",
       "SORT": "9"
     },
     {
       "EDITION_ID": "labyrinth-2026",
       "ARTIST_ID": "peter-van-hoesen",
+      "ACT_LABEL": "Peter Van Hoesen",
       "SET_TYPE": "dj",
       "SORT": "10"
     },
@@ -7001,6 +7124,7 @@
     {
       "EDITION_ID": "labyrinth-2026",
       "ARTIST_ID": "so",
+      "ACT_LABEL": "So",
       "SET_TYPE": "dj",
       "SORT": "12"
     },
@@ -7025,6 +7149,7 @@
     {
       "EDITION_ID": "labyrinth-2025",
       "ARTIST_ID": "dj-masda",
+      "ACT_LABEL": "DJ Masda",
       "SET_TYPE": "dj",
       "SORT": "3"
     },
@@ -7073,18 +7198,21 @@
     {
       "EDITION_ID": "labyrinth-2025",
       "ARTIST_ID": "peter-van-hoesen",
+      "ACT_LABEL": "Peter Van Hoesen",
       "SET_TYPE": "dj",
       "SORT": "11"
     },
     {
       "EDITION_ID": "labyrinth-2025",
       "ARTIST_ID": "so",
+      "ACT_LABEL": "So",
       "SET_TYPE": "dj",
       "SORT": "12"
     },
     {
       "EDITION_ID": "labyrinth-2025",
       "ARTIST_ID": "sunju-hargun",
+      "ACT_LABEL": "Sunju Hargun",
       "SET_TYPE": "dj",
       "SORT": "13"
     },
@@ -7199,6 +7327,7 @@
     {
       "EDITION_ID": "lost-find-2026",
       "ARTIST_ID": "ken-ishii",
+      "ACT_LABEL": "KEN ISHII",
       "SET_TYPE": "dj",
       "SORT": "1"
     },
@@ -7325,6 +7454,7 @@
     {
       "EDITION_ID": "annahme-2025",
       "ARTIST_ID": "dj-yazi",
+      "ACT_LABEL": "DJ YAZI",
       "SET_TYPE": "dj",
       "SORT": "4"
     },
@@ -7439,12 +7569,14 @@
     {
       "EDITION_ID": "annahme-2025",
       "ARTIST_ID": "yama",
+      "ACT_LABEL": "YAMA",
       "SET_TYPE": "dj",
       "SORT": "23"
     },
     {
       "EDITION_ID": "annahme-2025",
       "ARTIST_ID": "yamarchy",
+      "ACT_LABEL": "YAMARCHY",
       "SET_TYPE": "dj",
       "SORT": "24"
     },
@@ -8002,42 +8134,49 @@
     {
       "EDITION_ID": "festival-de-frue-2026",
       "ARTIST_ID": "acid-pauli",
+      "ACT_LABEL": "Acid Pauli",
       "SET_TYPE": "dj",
       "SORT": "1"
     },
     {
       "EDITION_ID": "festival-de-frue-2026",
       "ARTIST_ID": "alabaster-deplume",
+      "ACT_LABEL": "Alabaster DePlume",
       "SET_TYPE": "dj",
       "SORT": "2"
     },
     {
       "EDITION_ID": "festival-de-frue-2026",
       "ARTIST_ID": "juana-molina",
+      "ACT_LABEL": "Juana Molina",
       "SET_TYPE": "dj",
       "SORT": "3"
     },
     {
       "EDITION_ID": "festival-de-frue-2026",
       "ARTIST_ID": "kiko-dinucci",
+      "ACT_LABEL": "Kiko Dinucci",
       "SET_TYPE": "dj",
       "SORT": "4"
     },
     {
       "EDITION_ID": "festival-de-frue-2026",
       "ARTIST_ID": "kuo-from-sunset-rollercoaster",
+      "ACT_LABEL": "Kuo from Sunset Rollercoaster",
       "SET_TYPE": "dj",
       "SORT": "5"
     },
     {
       "EDITION_ID": "festival-de-frue-2026",
       "ARTIST_ID": "sylvan-esso",
+      "ACT_LABEL": "Sylvan Esso",
       "SET_TYPE": "dj",
       "SORT": "6"
     },
     {
       "EDITION_ID": "festival-de-frue-2026",
       "ARTIST_ID": "the-master-musicians-of-joujouka",
+      "ACT_LABEL": "The Master Musicians of Joujouka",
       "SET_TYPE": "dj",
       "SORT": "7"
     },
@@ -8247,12 +8386,14 @@
     {
       "EDITION_ID": "topia-2025",
       "ARTIST_ID": "ken-ishii",
+      "ACT_LABEL": "KEN ISHII",
       "SET_TYPE": "dj",
       "SORT": "3"
     },
     {
       "EDITION_ID": "topia-2025",
       "ARTIST_ID": "mars89",
+      "ACT_LABEL": "Mars89",
       "SET_TYPE": "dj",
       "SORT": "4"
     },
@@ -8355,6 +8496,7 @@
     {
       "EDITION_ID": "intergalactic-2026",
       "ARTIST_ID": "herbalistek",
+      "ACT_LABEL": "Herbalistek",
       "SET_TYPE": "dj",
       "SORT": "13"
     },
@@ -8493,30 +8635,35 @@
     {
       "EDITION_ID": "parallel-world-2026",
       "ARTIST_ID": "choko",
+      "ACT_LABEL": "CHOKO",
       "SET_TYPE": "dj",
       "SORT": "1"
     },
     {
       "EDITION_ID": "parallel-world-2026",
       "ARTIST_ID": "hidai",
+      "ACT_LABEL": "HIDAI",
       "SET_TYPE": "dj",
       "SORT": "2"
     },
     {
       "EDITION_ID": "parallel-world-2026",
       "ARTIST_ID": "lisa-mizuno",
+      "ACT_LABEL": "LISA MIZUNO",
       "SET_TYPE": "dj",
       "SORT": "3"
     },
     {
       "EDITION_ID": "parallel-world-2026",
       "ARTIST_ID": "occa",
+      "ACT_LABEL": "OCCA",
       "SET_TYPE": "dj",
       "SORT": "4"
     },
     {
       "EDITION_ID": "parallel-world-2026",
       "ARTIST_ID": "sunga",
+      "ACT_LABEL": "SUNGA",
       "SET_TYPE": "dj",
       "SORT": "5"
     },
@@ -8607,6 +8754,7 @@
     {
       "EDITION_ID": "annahme-2026",
       "ARTIST_ID": "occa",
+      "ACT_LABEL": "OCCA",
       "SET_TYPE": "dj",
       "SORT": "18"
     },
@@ -8619,6 +8767,7 @@
     {
       "EDITION_ID": "annahme-2026",
       "ARTIST_ID": "rami",
+      "ACT_LABEL": "RAMI",
       "SET_TYPE": "dj",
       "SORT": "20"
     },
@@ -8673,6 +8822,7 @@
     {
       "EDITION_ID": "annahme-2026",
       "ARTIST_ID": "yamarchy",
+      "ACT_LABEL": "Yamarchy",
       "SET_TYPE": "dj",
       "SORT": "29"
     },
@@ -8685,6 +8835,7 @@
     {
       "EDITION_ID": "denki-bodhisattva-2026",
       "ARTIST_ID": "dj-maria",
+      "ACT_LABEL": "DJ MARIA.",
       "SET_TYPE": "dj",
       "SORT": "1"
     },
@@ -8703,6 +8854,7 @@
     {
       "EDITION_ID": "denki-bodhisattva-2026",
       "ARTIST_ID": "eve",
+      "ACT_LABEL": "EVE",
       "SET_TYPE": "dj",
       "SORT": "4"
     },
@@ -8751,12 +8903,14 @@
     {
       "EDITION_ID": "denki-bodhisattva-2026",
       "ARTIST_ID": "mars89",
+      "ACT_LABEL": "MARS89",
       "SET_TYPE": "dj",
       "SORT": "12"
     },
     {
       "EDITION_ID": "denki-bodhisattva-2026",
       "ARTIST_ID": "mayudepth",
+      "ACT_LABEL": "MAYUDEPTH",
       "SET_TYPE": "dj",
       "SORT": "13"
     },
@@ -8811,6 +8965,7 @@
     {
       "EDITION_ID": "denki-bodhisattva-2026",
       "ARTIST_ID": "yellowuhuru",
+      "ACT_LABEL": "YELLOWUHURU",
       "SET_TYPE": "dj",
       "SORT": "22"
     },
@@ -8835,6 +8990,7 @@
     {
       "EDITION_ID": "topia-2026",
       "ARTIST_ID": "feline",
+      "ACT_LABEL": "FELINE",
       "SET_TYPE": "dj",
       "SORT": "4"
     },
@@ -9747,6 +9903,7 @@
     {
       "EDITION_ID": "nu-festival-2026",
       "ARTIST_ID": "meitei",
+      "ACT_LABEL": "Meitei",
       "SET_TYPE": "dj",
       "SORT": "4"
     },
@@ -9832,6 +9989,7 @@
     {
       "EDITION_ID": "nu-festival-2026",
       "ARTIST_ID": "daito-manabe",
+      "ACT_LABEL": "DAITO MANABE",
       "SET_TYPE": "dj",
       "SORT": "18"
     },
@@ -9931,6 +10089,7 @@
     {
       "EDITION_ID": "nu-festival-2026",
       "ARTIST_ID": "meitei",
+      "ACT_LABEL": "MEITEI",
       "SET_TYPE": "dj",
       "SORT": "34"
     },
@@ -10677,6 +10836,7 @@
     {
       "EDITION_ID": "ensou-2026",
       "ARTIST_ID": "sunju-hargun",
+      "ACT_LABEL": "Sunju Hargun",
       "SET_TYPE": "dj",
       "SORT": "4"
     },
@@ -21893,6 +22053,7 @@
     {
       "EDITION_ID": "moment-2023",
       "ARTIST_ID": "you-forgot",
+      "ACT_LABEL": "YOUFORGOT",
       "SET_TYPE": "dj",
       "SORT": "19"
     },
@@ -23269,6 +23430,7 @@
     {
       "EDITION_ID": "otsukimi-2022",
       "ARTIST_ID": "you-forgot",
+      "ACT_LABEL": "YOUFORGOT",
       "SET_TYPE": "dj",
       "SORT": "14"
     },
@@ -23355,6 +23517,7 @@
     {
       "EDITION_ID": "otsukimi-2023",
       "ARTIST_ID": "you-forgot",
+      "ACT_LABEL": "YOUFORGOT",
       "SET_TYPE": "dj",
       "SORT": "11"
     },
@@ -27883,7 +28046,7 @@
     {
       "EDITION_ID": "letus-music-camp-2023",
       "ARTIST_ID": "yama",
-      "ACT_LABEL": "yama'",
+      "ACT_LABEL": "YAMA",
       "SET_TYPE": "dj",
       "SORT": "4"
     },
@@ -28393,6 +28556,7 @@
     {
       "EDITION_ID": "re-birth-festival-2014",
       "ARTIST_ID": "haruka",
+      "ACT_LABEL": "Haruka",
       "SET_TYPE": "dj",
       "SORT": "6"
     },
@@ -28488,6 +28652,7 @@
     {
       "EDITION_ID": "re-birth-festival-2015",
       "ARTIST_ID": "gonno",
+      "ACT_LABEL": "Gonno",
       "SET_TYPE": "dj",
       "SORT": "8"
     },
@@ -28610,6 +28775,7 @@
     {
       "EDITION_ID": "re-birth-festival-2017",
       "ARTIST_ID": "petar-dundov",
+      "ACT_LABEL": "Petar Dundov",
       "SET_TYPE": "dj",
       "SORT": "1"
     },
@@ -28764,6 +28930,7 @@
     {
       "EDITION_ID": "re-birth-festival-2019",
       "ARTIST_ID": "gonno",
+      "ACT_LABEL": "Gonno",
       "SET_TYPE": "dj",
       "SORT": "7"
     },
@@ -29052,6 +29219,7 @@
     {
       "EDITION_ID": "sawagi-festival-2016",
       "ARTIST_ID": "haruka",
+      "ACT_LABEL": "Haruka",
       "SET_TYPE": "dj",
       "SORT": "9"
     },
@@ -29519,6 +29687,7 @@
     },
     {
       "EDITION_ID": "synapse-festival-2024",
+      "ARTIST_ID": "kuniyuki",
       "ACT_LABEL": "koss aka kuniyuki",
       "SET_TYPE": "dj",
       "SORT": "3"
@@ -30646,6 +30815,7 @@
     {
       "EDITION_ID": "mirrorball-village-2024",
       "ARTIST_ID": "gonno",
+      "ACT_LABEL": "GONNO",
       "SET_TYPE": "dj",
       "SORT": "2"
     },
@@ -32277,6 +32447,7 @@
     },
     {
       "EDITION_ID": "mutek-2023",
+      "ARTIST_ID": "dj-sodeyama",
       "ACT_LABEL": "Sodeyama",
       "SET_TYPE": "dj",
       "SORT": "15"
@@ -32582,6 +32753,7 @@
     {
       "EDITION_ID": "mutek-2024",
       "ARTIST_ID": "sapphire-slows",
+      "ACT_LABEL": "Sapphire Slows",
       "SET_TYPE": "dj",
       "SORT": "12"
     },
@@ -32866,6 +33038,7 @@
     {
       "EDITION_ID": "treks-2022-2",
       "ARTIST_ID": "dj-hi-c",
+      "ACT_LABEL": "DJ HI-C",
       "SET_TYPE": "dj",
       "SORT": "4"
     },
@@ -33054,6 +33227,7 @@
     {
       "EDITION_ID": "re-birth-festival-2021",
       "ARTIST_ID": "calpiss",
+      "ACT_LABEL": "CALPISS",
       "SET_TYPE": "dj",
       "SORT": "4"
     },
@@ -33121,6 +33295,7 @@
     {
       "EDITION_ID": "re-birth-festival-2021",
       "ARTIST_ID": "dj-kuri",
+      "ACT_LABEL": "DJ Kuri",
       "SET_TYPE": "dj",
       "SORT": "15"
     },
@@ -33157,6 +33332,7 @@
     {
       "EDITION_ID": "re-birth-festival-2021",
       "ARTIST_ID": "occa",
+      "ACT_LABEL": "Occa",
       "SET_TYPE": "dj",
       "SORT": "21"
     },
@@ -33228,6 +33404,7 @@
     {
       "EDITION_ID": "re-birth-festival-2021",
       "ARTIST_ID": "yukimasa",
+      "ACT_LABEL": "YUKIMASA",
       "SET_TYPE": "dj",
       "SORT": "32"
     },
