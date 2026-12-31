@@ -14,7 +14,7 @@ TABLES = {
     "catalog_proposals": "proposal_id",
     "catalog_state": "id",
 }
-PAGE_SIZE = 100
+PAGE_SIZE = 500
 
 
 def header(query):

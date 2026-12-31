@@ -137,6 +137,50 @@ def inputs():
     return site, records
 
 
+class WranglerTests(unittest.TestCase):
+    def setUp(self):
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        root = Path(directory.name)
+        self.sql = root / "sync.sql"
+        self.sql.write_text("SELECT 1;\n", encoding="utf-8")
+        self.args_log = root / "args"
+        npx = root / "npx"
+        npx.write_text("""#!/bin/sh
+printf '%s\\n' "$@" > "$FAKE_NPX_ARGS"
+case " $* " in
+  *" --file "*)
+    printf '%s\\n' '├ Checking if file needs uploading' '🌀 Uploading sync.sql'
+    printf '%s\\n' '[{"success":true}]'
+    exit "${FAKE_NPX_EXIT:-0}"
+    ;;
+  *" --command "*)
+    printf '%s\\n' '[{"success":true,"results":[{"source":"cms"}]}]'
+    ;;
+  *) exit 2 ;;
+esac
+""", encoding="utf-8")
+        npx.chmod(0o755)
+        fake_env = patch.dict(os.environ, {
+            "PATH": str(root), "FAKE_NPX_ARGS": str(self.args_log), "FAKE_NPX_EXIT": "0",
+        })
+        fake_env.start()
+        self.addCleanup(fake_env.stop)
+
+    def test_file_accepts_progress_output_on_success(self):
+        d1_remote.execute("--file", str(self.sql))
+        self.assertNotIn("--json", self.args_log.read_text().splitlines())
+
+    def test_file_rejects_nonzero_exit_with_progress_output(self):
+        with patch.dict(os.environ, {"FAKE_NPX_EXIT": "1"}):
+            with self.assertRaisesRegex(sync.SyncError, "^d1_execute_failed$"):
+                d1_remote.execute("--file", str(self.sql))
+
+    def test_command_reads_json(self):
+        self.assertEqual(d1_remote.source(), "cms")
+        self.assertIn("--json", self.args_log.read_text().splitlines())
+
+
 class CatalogTests(unittest.TestCase):
     def setUp(self):
         self.db = self.new_db()
@@ -313,6 +357,34 @@ class CatalogTests(unittest.TestCase):
             catalog_source.switch(self.db, "airtable", "execute", "gha-44", archive)
         archive.assert_called_once()
         self.assertEqual(self.db.source(), "airtable")
+
+    def test_snapshot_pages_large_history_rows(self):
+        before = json.dumps({"memo": "試験" * 600}, ensure_ascii=False)
+        after = json.dumps({"memo": "更新" * 600}, ensure_ascii=False)
+        self.db.query(f"""
+            WITH RECURSIVE numbers(n) AS (
+                VALUES (1) UNION ALL SELECT n + 1 FROM numbers WHERE n < 501
+            )
+            INSERT INTO catalog_changes
+                (change_id, at, entity, entity_id, action, base_version, "before", "after")
+            SELECT printf('change-%04d', n), '{STAMP}', 'edition', '{AIR_ED}',
+                   'update', 1, {sync.sql_value(before)}, {sync.sql_value(after)}
+            FROM numbers
+        """)
+        page_lengths = []
+
+        def query(sql):
+            rows = self.db.query(sql)
+            if sql.startswith("SELECT * FROM catalog_changes"):
+                page_lengths.append(len(rows))
+            return rows
+
+        changes = catalog_storage.snapshot(query)["tables"]["catalog_changes"]
+        self.assertEqual(page_lengths, [500, 1])
+        self.assertEqual(
+            [(row["change_id"], row["before"], row["after"]) for row in changes],
+            [(f"change-{n:04d}", before, after) for n in range(1, 502)],
+        )
 
     def test_backup_round_trip_all_fields_and_concurrent_update(self):
         self.cms()

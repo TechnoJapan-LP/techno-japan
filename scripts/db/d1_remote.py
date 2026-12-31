@@ -10,6 +10,14 @@ COMMAND = ["npx", "--yes", "wrangler@4.20.0", "d1", "execute",
 
 def execute(*args):
     try:
+        if "--file" in args:
+            # Wrangler prints upload progress even with --json in non-interactive runs.
+            subprocess.run(
+                [*COMMAND, *args], check=True, stdout=subprocess.DEVNULL,
+                stderr=subprocess.PIPE, timeout=480,
+            )
+            return
+
         result = subprocess.run(
             [*COMMAND, "--json", *args], check=True, capture_output=True,
             encoding="utf-8", timeout=480,
