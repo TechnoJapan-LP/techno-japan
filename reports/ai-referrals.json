@@ -1,27 +1,27 @@
 {
-  "generatedAt": "2026-12-30T23:49:46.869Z",
+  "generatedAt": "2026-12-31T23:55:45.714Z",
   "propertyId": "535755449",
   "periods": {
     "current": {
-      "startDate": "2026-12-04",
-      "endDate": "2026-12-31",
+      "startDate": "2026-12-05",
+      "endDate": "2027-01-01",
       "label": "直近28日"
     },
     "previous": {
-      "startDate": "2026-11-06",
-      "endDate": "2026-12-03",
+      "startDate": "2026-11-07",
+      "endDate": "2026-12-04",
       "label": "前の28日"
     }
   },
   "current": {
-    "sessions": 151,
-    "totalUsers": 144,
-    "share": 0.06762203313927452,
+    "sessions": 155,
+    "totalUsers": 148,
+    "share": 0.06901157613535173,
     "bySource": [
       {
         "source": "chatgpt.com",
-        "sessions": 145,
-        "totalUsers": 138
+        "sessions": 149,
+        "totalUsers": 142
       },
       {
         "source": "gemini.google.com",
@@ -41,24 +41,24 @@
         "totalUsers": 6
       },
       {
+        "landingPage": "(not set)",
+        "sessions": 7,
+        "totalUsers": 7
+      },
+      {
         "landingPage": "/en/articles/japan-festival-2026-november.html",
         "sessions": 7,
         "totalUsers": 6
       },
       {
-        "landingPage": "(not set)",
-        "sessions": 6,
-        "totalUsers": 6
+        "landingPage": "/festivals/ala.html",
+        "sessions": 7,
+        "totalUsers": 7
       },
       {
         "landingPage": "/en/venues/dj-bar-steam.html",
         "sessions": 6,
         "totalUsers": 5
-      },
-      {
-        "landingPage": "/festivals/ala.html",
-        "sessions": 6,
-        "totalUsers": 6
       },
       {
         "landingPage": "/en/index.html",
@@ -74,6 +74,11 @@
         "landingPage": "/en/articles/the-vault-denki-bodhisattva-2026-info.html",
         "sessions": 4,
         "totalUsers": 2
+      },
+      {
+        "landingPage": "/festivals/transcendence.html",
+        "sessions": 4,
+        "totalUsers": 4
       },
       {
         "landingPage": "/articles/feature-yuta.html",
@@ -92,11 +97,6 @@
       },
       {
         "landingPage": "/en/articles/fly-to-the-moon-2026-info.html",
-        "sessions": 3,
-        "totalUsers": 3
-      },
-      {
-        "landingPage": "/en/articles/intergalactic-2026-info.html",
         "sessions": 3,
         "totalUsers": 3
       },
@@ -121,18 +121,18 @@
         "totalUsers": 3
       },
       {
-        "landingPage": "/festivals/transcendence.html",
-        "sessions": 3,
-        "totalUsers": 3
+        "landingPage": "/articles/dei-fest-2026-info.html",
+        "sessions": 2,
+        "totalUsers": 2
       },
       {
-        "landingPage": "/articles/dei-fest-2026-info.html",
+        "landingPage": "/articles/japan-festival-2026-november.html",
         "sessions": 2,
         "totalUsers": 2
       }
     ],
-    "allSessions": 2233,
-    "allTotalUsers": 1810
+    "allSessions": 2246,
+    "allTotalUsers": 1821
   },
   "previous": {
     "sessions": 0,
@@ -192,6 +192,11 @@
         "totalUsers": 0
       },
       {
+        "landingPage": "/articles/new-years-eve-parties-2027-guide.html",
+        "sessions": 0,
+        "totalUsers": 0
+      },
+      {
         "landingPage": "/articles/querico-yoyaku-2026-info.html",
         "sessions": 0,
         "totalUsers": 0
@@ -243,11 +248,6 @@
       },
       {
         "landingPage": "/en/articles/bondisco-2026-info.html",
-        "sessions": 0,
-        "totalUsers": 0
-      },
-      {
-        "landingPage": "/en/articles/dei-fest-2026-info.html",
         "sessions": 0,
         "totalUsers": 0
       }
