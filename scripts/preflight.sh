@@ -94,6 +94,7 @@ run "記事の主役・関連フェス欄"            node scripts/check_article
 run "記事シェア画像"                    node scripts/check_article_share_card.mjs
 run "記事とアーティスト・会場の明示リンク" node scripts/check_article_entity_links.mjs
 run "内部リンクが生きている"            python3 scripts/check_internal_links.py
+run "404 の元になるリンクが無い"           node scripts/check_404_sources.mjs
 run "位置へ飛ぶリンクの行き先がある"      node scripts/check_anchor_targets.mjs   # 2026-12: href="#x"・"ページ#x" の id があるか（上の検査は # から後ろを見ない）
 run "日本語・英語トップURL"              python3 scripts/check_top_links.py
 run "構造化データと AI 向けファイル"       node scripts/check_jsonld.mjs
