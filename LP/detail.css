@@ -2418,10 +2418,7 @@ h1 + .article-byline { margin: 12px 0 36px; }
 .article-next-arrow { margin-left: auto; color: var(--accent-ink); }
 .article-festival-mobile-next { display: none; }
 
-@media (601px <= width <= 900px) {
-  .article-sidebar .article-overview:has(.article-overview-next) { display: block; }
-}
-@media (max-width: 600px) {
+@media (max-width: 900px) {
   .article-related-fest { border-top: 0; padding-top: 0; }
   .article-related-fest-card img { flex-basis: 96px; width: 96px; height: 96px; }
   .article-festival-mobile-next { display: flex; padding: 12px 10px; border: 1px solid var(--text-a14); border-top: 0; }
