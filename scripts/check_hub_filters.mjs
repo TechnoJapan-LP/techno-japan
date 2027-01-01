@@ -24,6 +24,9 @@ const ARTICLES = readConst('ARTICLES').filter((a) => String(a?.status || '').toL
 const popularData = JSON.parse(fs.readFileSync(path.join(LP, 'data/popular.json'), 'utf8'));
 const mostViewed = [...popularData.items].sort((a, b) => b.views - a.views)
   .find((item) => ARTICLES.some((article) => article.id === item.id));
+const regionGroups = new Function('return ' + fs.readFileSync(path.join(LP, 'venues-phase3.js'), 'utf8').match(/var regionGroups = (\{[\s\S]*?\n  \});/)[1])();
+const prefectureOf = (v) => v.city === 'HAKUBA' ? 'NAGANO' : v.city;
+const regionOf = (v) => Object.keys(regionGroups).find((region) => regionGroups[region].includes(prefectureOf(v)));
 const JA_RE = /[぀-ヿ一-鿿]/;
 
 const CATEGORY_ORDER = ['NEWS', 'FESTIVAL&RAVE', 'INTERVIEW', 'REPORT', 'GUIDE', 'COLUMN'];
@@ -439,11 +442,11 @@ try {
     for (const width of [1366, 390, 320]) {
       await open(`${pathname}?region=kansai&subarea=SHIBUYA`, width, venueReady);
       const all = await evaluate(venueState);
-      const expectedCities = ['TOKYO', 'OSAKA', 'AICHI', 'KYOTO', 'HOKKAIDO', 'HAKUBA'];
-      for (const city of new Set(VENUES.map(v => v.city).filter(Boolean))) {
-        if (!expectedCities.includes(city)) expectedCities.push(city);
-      }
-      const expectedCounts = [['ALL', VENUES.length], ...expectedCities.map(city => [city, VENUES.filter(v => v.city === city).length]).filter(([, n]) => n)];
+      // 地方の下に県。どちらも登録数の多い順（同じ数なら名前順）。北海道と沖縄は地方と県が同じなので1段。
+      const byCount = (list, nameOf) => [...new Set(list.map(nameOf))].map((name) => [name, list.filter((v) => nameOf(v) === name)])
+        .sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0]));
+      const expectedCounts = [['ALL', VENUES.length], ...byCount(VENUES, regionOf).flatMap(([region, list]) => [[region, list.length],
+        ...byCount(list, prefectureOf).filter(([name]) => name !== region).map(([name, venues]) => [name, venues.length])])];
       if (all.area || all.subarea || all.region || all.oldRows || all.label !== `ALL JAPAN ${VENUES.length}` || all.grid !== allGrid ||
           all.types.join(',') !== 'ALL,club,bar,livehouse' || !all.fits ||
           JSON.stringify(all.cities) !== JSON.stringify(expectedCounts) ||
@@ -466,6 +469,12 @@ try {
     if (cleared.area || cleared.subarea || cleared.grid !== allGrid) failures.push(`${pathname}: 都市を解除した後 ${JSON.stringify(cleared)}`);
     await evaluate('history.back()');
     if (!await waitFor(`(${venueState}).subarea === "shibuya"`, 5000)) failures.push(`${pathname}: 戻るでエリアの絞り込みに復帰しない`);
+    for (const [param, label] of [['KANSAI', 'KANSAI'], ['CHUGOKU-SHIKOKU', 'CHUGOKU / SHIKOKU'], ['HAKUBA', 'NAGANO']]) {
+      await open(`${pathname}?area=${param}`, 390, venueReady);
+      const state = await evaluate(venueState);
+      const n = VENUES.filter((v) => regionOf(v) === param || v.city === param).length;
+      if (state.label !== `${label} ${n}` || state.grid !== `${n - 1} / ${VENUES.length}` || state.areas.length || !state.fits) failures.push(`${pathname}?area=${param}: ${JSON.stringify(state)}`);
+    }
     for (const [area, groups] of [['AICHI', ['nagoya', 'toyohashi']], ['HOKKAIDO', ['sapporo', 'niseko']]]) {
       const total = VENUES.filter((v) => v.city === area).length;
       for (const slug of groups) {

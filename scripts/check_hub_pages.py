@@ -110,7 +110,7 @@ live.addEventListener('load', async () => {
   doc.querySelector('[data-venues-map-toggle]')?.click();
   const value = await waitFor(() => {
     const map = doc.getElementById('venue-map');
-    return {status: map?.dataset.mapStatus, leaflet: !!map?.querySelector('.leaflet-container'), pins: map?.querySelectorAll('.club-pin, .bar-pin').length || 0};
+    return {status: map?.dataset.mapStatus, leaflet: !!map?.querySelector('.leaflet-container'), pins: [...(map?.querySelectorAll('.venue-bubble .venue-bubble-count, .venue-map-okinawa:not([hidden]) .venue-bubble-count') || [])].reduce((sum, el) => sum + Number(el.textContent), 0)};  // 全国は地方の丸。会場の数の合計を見る
   }, value => value.status === 'ready' && value.leaflet);
   setResult('mapResult', value.status === 'ready' && value.leaflet && value.pins === expected ? 'pass' : 'fail', JSON.stringify(value));
 });

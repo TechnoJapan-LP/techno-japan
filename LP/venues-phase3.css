@@ -34,7 +34,7 @@ html.tj-venues-hydrating:not(.tj-venues-rendered) .venues-grid-section {
 .maplbl a { pointer-events: auto; color: var(--text); }
 .maplbl-full-map { pointer-events: auto; }
 .maplbl-full-map::after { content: ""; position: absolute; z-index: 0; pointer-events: auto; inset: -11px 0 -10px; }
-.maplbl-featured { color: var(--text); }
+.maplbl-featured { color: var(--text); max-width: calc(100% - 208px); box-sizing: border-box; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .venue-featured-card { display: flex; flex-direction: column; justify-content: space-between; gap: 10px; min-width: 0; align-self: stretch; overflow: hidden; }
 .venue-featured-image { flex: 1 1 0; min-height: 180px; overflow: hidden; background: rgba(240,237,232,.04); }
 .venue-featured-image img, .venue-grid-image img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .7s cubic-bezier(.2,.7,.2,1); }
@@ -86,7 +86,8 @@ html.tj-venues-hydrating:not(.tj-venues-rendered) .venues-grid-section {
   .venues-head .pagehead { font-size: 88px; }
   .venues-featured { grid-template-columns: 1fr; gap: 28px; }
   .venue-map {
-    aspect-ratio: 4 / 3;
+    /* 地方の名前が重ならない高さにする（2027-01）。 */
+    aspect-ratio: 1 / 1;
     /* Safari lets grid stretch win over aspect-ratio here, collapsing the absolute-only map to 0px (2026-10-30). */
     align-self: start;
   }
@@ -206,18 +207,22 @@ html.tj-venues-hydrating .hub-toolbar[hidden] {
 }
 #venue-regions[hidden] { display: none; }
 .hub-areas { border-left: 1px solid var(--text-a18); }
-/* 都市の札が出ている間は、選択中のピンの名前を札に重ねない（名前は地図の左下に出る）。 */
-.venue-map.has-city-labels .pin-lbl { display: none; }
-.venue-city-marker { white-space: nowrap; }
-.venue-city-button {
-  padding: 4px 6px;
-  border: 1px solid var(--text-a18);
-  background: var(--bg);
-  color: var(--text);
-  font: 12px var(--font-mono);
-  cursor: pointer;
-}
-.venue-city-button span { color: var(--accent-ink); }
+/* 絞り込みの一覧：地方の下に県を1段下げて並べる。 */
+.hub-region .hub-option:not(:first-child) { padding-left: 26px; }
+.hub-region .hub-option:first-child { background: var(--text-a10); }
+/* 地図の丸。大きさは会場の数。札の位置は venues-phase3.js が重ならない側に決める。 */
+.venue-bubble { position: absolute; width: 0; height: 0; padding: 0; border: 0; background: none; color: var(--text); font: 12px var(--font-mono); white-space: nowrap; cursor: pointer; }
+.venue-bubble-dot { position: absolute; width: var(--size); height: var(--size); left: calc(var(--size) / -2); top: calc(var(--size) / -2); border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 2px rgba(8,8,8,.8); }
+.venue-bubble-dot::after { content: ""; position: absolute; inset: 50% auto auto 50%; width: 36px; height: 36px; transform: translate(-50%, -50%); }
+.venue-bubble-label, .venue-map-okinawa { padding: 4px 6px; border: 1px solid var(--text-a18); background: var(--bg); color: var(--text); font: 12px var(--font-mono); }
+.venue-bubble-label { position: absolute; }
+.venue-bubble-count { color: var(--accent-ink); }
+.venue-bubble:focus-visible { outline: none; }
+.venue-bubble:focus-visible .venue-bubble-label { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (hover: hover) { .venue-bubble:hover .venue-bubble-label, .venue-map-okinawa:hover { border-color: var(--accent); } }
+.venue-map-okinawa { position: absolute; z-index: 600; left: 14px; bottom: 34px; cursor: pointer; }
+.venue-map-okinawa::after { content: ""; position: absolute; inset: -10px -8px; }
+.venue-map-okinawa[hidden] { display: none; }
 /* エリアを選んでいる間だけ、地図の右上に全国へ戻るボタンを出す。押せる範囲は上下に広げて44px以上。 */
 .venue-map:focus { outline: none; }
 .venue-map-reset {
