@@ -54,7 +54,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/common.css?v=72">
 <link rel="stylesheet" href="/vendor/leaflet-1.9.4/leaflet.css?v=2" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="/venues-phase3.css?v=23">
+<link rel="stylesheet" href="/venues-phase3.css?v=24">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -169,6 +169,7 @@
         <div class="tjmap tj-map" id="venue-map-surface"></div>
         <span class="mono maplbl" style="left:14px;top:12px" id="venue-map-count"></span>
         <button class="venue-map-reset" id="venue-map-reset" type="button" aria-label="Back to all Japan" hidden><span aria-hidden="true">←</span> ALL JAPAN</button>
+        <button class="venue-map-okinawa" id="venue-map-okinawa" type="button" hidden>OKINAWA <span class="venue-bubble-count"></span> <span aria-hidden="true">↙</span></button>
         <span class="mono maplbl maplbl-featured" style="left:14px;bottom:34px" id="venue-map-featured"></span>
         <a class="mono maplbl maplbl-full-map" style="right:14px;bottom:34px" href="/map.html">Open full map →</a>
       </div>
@@ -327,7 +328,7 @@
 <script src="/image-dimensions.js?v=169"></script>
 <script src="/data-hub.js?v=11"></script>
 <script src="/map-tiles.js?v=2"></script>
-<script src="/venues-phase3.js?v=24"></script>
+<script src="/venues-phase3.js?v=25"></script>
 <!-- Service Worker registration -->
 <script>
   if ('serviceWorker' in navigator) {

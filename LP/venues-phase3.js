@@ -157,10 +157,35 @@
     var order = ['club', 'bar', 'livehouse'];
     return order.filter(function (type) { return venues.some(function (venue) { return venue.type === type; }); });
   }
-  var cityOrder = ['TOKYO', 'OSAKA', 'AICHI', 'KYOTO', 'HOKKAIDO', 'HAKUBA'];
-  var cities = Array.from(new Set(venues.map(function (venue) { return venue.city; }).filter(Boolean)));
-  cities = cityOrder.filter(function (city) { return cities.includes(city); })
-    .concat(cities.filter(function (city) { return !cityOrder.includes(city); }));
+  /* 地図と絞り込みの分け方。地方 → 県。CITY が県名でない会場は cityPrefecture で県に直す。
+     北海道と沖縄は地方と県が同じ名前なので、1段だけになる。 */
+  var regionGroups = {
+    'HOKKAIDO': ['HOKKAIDO'],
+    'TOHOKU': ['AOMORI', 'IWATE', 'MIYAGI', 'AKITA', 'YAMAGATA', 'FUKUSHIMA'],
+    'KANTO': ['TOKYO', 'KANAGAWA', 'CHIBA', 'SAITAMA', 'IBARAKI', 'TOCHIGI', 'GUNMA'],
+    'CHUBU': ['AICHI', 'NAGANO', 'NIIGATA', 'TOYAMA', 'ISHIKAWA', 'FUKUI', 'YAMANASHI', 'GIFU', 'SHIZUOKA'],
+    'KANSAI': ['OSAKA', 'KYOTO', 'HYOGO', 'NARA', 'SHIGA', 'WAKAYAMA', 'MIE'],
+    'CHUGOKU-SHIKOKU': ['HIROSHIMA', 'OKAYAMA', 'TOTTORI', 'SHIMANE', 'YAMAGUCHI', 'KAGAWA', 'TOKUSHIMA', 'EHIME', 'KOCHI'],
+    'KYUSHU': ['FUKUOKA', 'SAGA', 'NAGASAKI', 'KUMAMOTO', 'OITA', 'MIYAZAKI', 'KAGOSHIMA'],
+    'OKINAWA': ['OKINAWA']
+  };
+  var cityPrefecture = { HAKUBA: 'NAGANO' };
+  function prefectureOf(venue) { return cityPrefecture[venue.city] || venue.city || ''; }
+  function regionOf(venue) {
+    var prefecture = prefectureOf(venue);
+    return Object.keys(regionGroups).find(function (region) { return regionGroups[region].includes(prefecture); }) || prefecture;
+  }
+  function placeLabel(value) { return value === 'CHUGOKU-SHIKOKU' ? 'CHUGOKU / SHIKOKU' : value; }
+  /* 名前ごとの会場を、数の多い順に並べる。同じ数なら名前順。 */
+  function groupVenues(list, nameOf) {
+    var groups = {};
+    list.forEach(function (venue) {
+      var name = nameOf(venue);
+      if (name) (groups[name] = groups[name] || []).push(venue);
+    });
+    return Object.keys(groups).map(function (name) { return { name: name, venues: groups[name] }; })
+      .sort(function (a, b) { return b.venues.length - a.venues.length || a.name.localeCompare(b.name); });
+  }
   var areaGroups = {
     TOKYO: {
       'SHIBUYA': ['SHIBUYA'],
@@ -182,13 +207,15 @@
 
   function areaLabel(venue) {
     var area = String(venue.area || '').trim().toUpperCase();
-    var groups = areaGroups[venue.city];
+    var groups = areaGroups[prefectureOf(venue)];
     if (!groups) return area || 'OTHER AREAS';
     return Object.keys(groups).find(function (label) { return groups[label].includes(area); }) || 'OTHER AREAS';
   }
   function areaSlug(label) {
     return label.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   }
+  /* place は県か地方の名前。 */
+  function inPlace(venue, place) { return prefectureOf(venue) === place || regionOf(venue) === place; }
   function hasAreas(city) {
     return city === 'OSAKA' || !!areaGroups[city];
   }
@@ -197,11 +224,12 @@
     var params = url.searchParams;
     var area = params.get('area');
     var type = params.get('type') || new URLSearchParams(location.hash.replace(/^#/, '')).get('type');
-    state.city = cities.includes(area) ? area : 'ALL';
+    area = cityPrefecture[area] || area;
+    state.city = venues.some(function (venue) { return prefectureOf(venue) === area || regionOf(venue) === area; }) ? area : 'ALL';
     state.type = typeValues().includes(type) ? type : 'ALL';
     var subarea = params.get('subarea');
     state.subarea = hasAreas(state.city) && venues.some(function (venue) {
-      return venue.city === state.city && areaSlug(areaLabel(venue)) === subarea;
+      return inPlace(venue, state.city) && areaSlug(areaLabel(venue)) === subarea;
     }) ? subarea : '';
     if (params.has('region') || (params.has('subarea') && !state.subarea)) {
       params.delete('region');
@@ -309,22 +337,25 @@
   }
 
   function matchesRegion(venue) {
-    return state.city === 'ALL' || (venue.city === state.city
+    return state.city === 'ALL' || (inPlace(venue, state.city)
       && (!state.subarea || areaSlug(areaLabel(venue)) === state.subarea));
   }
 
   function renderFilters(count) {
     var typePool = venues.filter(function (venue) { return state.type === 'ALL' || venue.type === state.type; });
     var cityOptions = option('ALL', 'ALL JAPAN', typePool.length, state.city === 'ALL')
-      + cities.map(function (city) {
-        return option(city, city, typePool.filter(function (venue) { return venue.city === city; }).length, city === state.city);
+      + groupVenues(typePool, regionOf).map(function (region) {
+        var prefectures = groupVenues(region.venues, prefectureOf).filter(function (item) { return item.name !== region.name; });
+        return '<div class="hub-region" role="group" aria-label="' + esc(placeLabel(region.name)) + '">'
+          + option(region.name, placeLabel(region.name), region.venues.length, region.name === state.city)
+          + prefectures.map(function (item) { return option(item.name, item.name, item.venues.length, item.name === state.city); }).join('') + '</div>';
       }).join('');
-    var regionLabel = state.city === 'ALL' ? 'ALL JAPAN' : state.city;
+    var regionLabel = state.city === 'ALL' ? 'ALL JAPAN' : placeLabel(state.city);
     var areaOptions = '';
     if (hasAreas(state.city)) {
-      var cityPool = typePool.filter(function (venue) { return venue.city === state.city; });
+      var cityPool = typePool.filter(function (venue) { return inPlace(venue, state.city); });
       var counts = new Map();
-      venues.filter(function (venue) { return venue.city === state.city; }).forEach(function (venue) {
+      venues.filter(function (venue) { return inPlace(venue, state.city); }).forEach(function (venue) {
         var label = areaLabel(venue);
         if (!counts.has(label)) counts.set(label, 0);
         if (state.type === 'ALL' || venue.type === state.type) counts.set(label, counts.get(label) + 1);
@@ -358,7 +389,9 @@
   }
   function updateMapLabels(count, featured) {
     if (mapReset) mapReset.hidden = state.city === 'ALL';
-    document.getElementById('venue-map-count').textContent = 'Map · ' + count + ' pins';
+    var grouped = mapWrap.classList.contains('has-bubbles');
+    document.getElementById('venue-map-count').textContent = 'Map · ' + count + (grouped ? ' venue' : ' pin') + (count === 1 ? '' : 's');
+    document.getElementById('venue-map-featured').hidden = grouped;
     document.getElementById('venue-map-featured').textContent = (window.matchMedia('(hover: none) and (pointer: coarse)').matches ? 'Tap a pin · ' : 'Hover a pin · ') + (featured ? loc(featured.name, '', featured.name_en) : '');
   }
   function renderFeatured(featured) {
@@ -420,17 +453,26 @@
     updateMapLabels(pins.length, current.featured);
     setActivePin(current.featured && current.featured.id);
   }
-  var cityMarkers;
+  var bubbles = [];
+  var mapOkinawa = document.getElementById('venue-map-okinawa');
+  /* 全国は地方ごと、県が2つ以上ある地方は県ごとの丸にまとめる。それより細かい時は会場のピンを出す。 */
+  function mapGroups(pins) {
+    if (state.city === 'ALL') return groupVenues(pins, regionOf);
+    if (!regionGroups[state.city]) return null;
+    var groups = groupVenues(pins, prefectureOf);
+    return groups.length > 1 ? groups : null;
+  }
   function clearLeafletMarkers() {
-    if (cityMarkers) cityMarkers.clearLayers();
     Object.keys(leafletMarkers).forEach(function (id) { leafletMap.removeLayer(leafletMarkers[id]); });
     leafletMarkers = {};
+    bubbles = [];
   }
-  function renderLeaflet() {
-    if (!leafletMap) return;
-    var current = values();
-    clearLeafletMarkers();
-    current.pins.forEach(function (venue) {
+  function selectFromMap(place) {
+    selectRegion(place, '');
+    toolbar.querySelector('.hub-trigger').focus({ preventScroll: true });
+  }
+  function renderPins(pins) {
+    pins.forEach(function (venue) {
       var id = String(venue.id);
       var name = esc(loc(venue.name, '', venue.name_en));
       var pinClass = venue.type === 'bar' ? 'bar-pin' : 'club-pin';
@@ -441,45 +483,121 @@
       if (marker._icon) marker._icon.setAttribute('aria-label', name);
       leafletMarkers[id] = marker;
     });
-    var showCities = !mobileQuery.matches && state.city === 'ALL';
-    mapWrap.classList.toggle('has-city-labels', showCities);
-    if (showCities) {
-      if (!cityMarkers || !leafletMap.hasLayer(cityMarkers)) cityMarkers = L.layerGroup().addTo(leafletMap);
-      var offsets = { TOKYO: [-12, 12], OSAKA: [92, 0], KYOTO: [88, 33], AICHI: [-12, -24], HAKUBA: [75, 45], HOKKAIDO: [-12, 12] };
-      cities.forEach(function (city) {
-        var pins = current.pins.filter(function (venue) { return venue.city === city; });
-        if (!pins.length) return;
-        var center = ['lat', 'lng'].map(function (key) {
-          return pins.reduce(function (sum, venue) { return sum + Number(venue[key]); }, 0) / pins.length;
+    /* 動きを付けない。動いている途中で次のエリアを押すと、前の位置に引き戻されるため。 */
+    if (pins.length) leafletMap.fitBounds(pinBounds(pins), { padding: [48, 48], maxZoom: 14, animate: false });
+  }
+  function pinBounds(pins) {
+    return L.latLngBounds(pins.map(function (venue) { return [Number(venue.lat), Number(venue.lng)]; }));
+  }
+  function renderBubbles(groups) {
+    var national = state.city === 'ALL';
+    var small = mobileQuery.matches;
+    var centers = [];
+    groups.forEach(function (group) {
+      /* 沖縄まで1画面に入れると本州が小さくなるので、全国では左下のボタンにする。 */
+      if (national && group.name === 'OKINAWA') return;
+      var count = group.venues.length;
+      var center = ['lat', 'lng'].map(function (key) {
+        return group.venues.reduce(function (sum, venue) { return sum + Number(venue[key]); }, 0) / count;
+      });
+      var size = Math.round((small ? 8 : 10) + Math.min(Math.sqrt(count), 8) * (small ? 2 : 2.8));
+      var icon = L.divIcon({ className: 'venue-bubble-marker', iconSize: [0, 0],
+        html: '<button type="button" class="venue-bubble" data-place="' + esc(group.name) + '" style="--size:' + size + 'px"><span class="venue-bubble-dot" aria-hidden="true"></span>'
+          + '<span class="venue-bubble-label">' + esc(placeLabel(group.name)) + ' <span class="venue-bubble-count">' + count + '</span></span></button>' });
+      var marker = L.marker(center, { icon: icon, keyboard: false }).addTo(leafletMap);
+      var button = marker.getElement().querySelector('button');
+      button.addEventListener('click', function (event) {
+        L.DomEvent.stopPropagation(event);
+        selectFromMap(group.name);
+      });
+      leafletMarkers['place:' + group.name] = marker;
+      bubbles.push({ marker: marker, size: size, label: button.querySelector('.venue-bubble-label') });
+      centers.push(center);
+    });
+    if (national) leafletMap.fitBounds([[31.5, 130.2], [43.3, 141.6]], { padding: small ? [0, 12] : [20, 34], animate: false });
+    else leafletMap.fitBounds(L.latLngBounds(centers), { padding: small ? [64, 64] : [110, 80], maxZoom: 9, animate: false });
+  }
+  /* 名前の札を、ほかの札・丸・地図の上の表示と重ならない側に置く。会場や県が増えても手で直さなくてよい。 */
+  function placeBubbleLabels() {
+    if (!leafletMap || !bubbles.length) return;
+    var frame = mapWrap.getBoundingClientRect();
+    if (!frame.width) return;
+    var overlap = function (a, b) {
+      return Math.max(0, Math.min(a.right, b.right) - Math.max(a.left, b.left)) * Math.max(0, Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top));
+    };
+    var taken = Array.from(mapWrap.querySelectorAll('.maplbl, .venue-map-reset, .venue-map-okinawa, .leaflet-control-attribution')).map(function (el) {
+      var rect = el.getBoundingClientRect();
+      return { left: rect.left - frame.left, right: rect.right - frame.left, top: rect.top - frame.top, bottom: rect.bottom - frame.top };
+    });
+    var items = bubbles.map(function (bubble) {
+      var point = leafletMap.latLngToContainerPoint(bubble.marker.getLatLng());
+      var half = bubble.size / 2 + 2;
+      /* よその丸のすぐ横に札が来ると、その丸の名前に見えるので、8px 余分に空ける。 */
+      var dot = { left: point.x - half - 8, right: point.x + half + 8, top: point.y - half - 8, bottom: point.y + half + 8 };
+      return { dot: dot, point: point, half: half, label: bubble.label, width: bubble.label.offsetWidth, height: bubble.label.offsetHeight };
+    });
+    /* 先に置いた札が場所を取りすぎないよう、全部置いた後にもう2回だけ選び直す。 */
+    for (var pass = 0; pass < 3; pass += 1) {
+      items.forEach(function (item) {
+        var others = taken.slice(), labels = [];
+        items.forEach(function (other) {
+          if (other === item) return;
+          others.push(other.dot);
+          if (other.box) labels.push(other.box);
         });
-        var count = current.list.filter(function (venue) { return venue.city === city; }).length;
-        var icon = L.divIcon({ className: 'venue-city-marker', iconAnchor: offsets[city] || [-12, 12],
-          html: '<button type="button" class="venue-city-button">' + esc(city) + ' <span>' + count + '</span></button>' });
-        var marker = L.marker(center, { icon: icon, keyboard: false, zIndexOffset: 500 }).addTo(cityMarkers);
-        marker.getElement().querySelector('button').addEventListener('click', function (event) {
-          L.DomEvent.stopPropagation(event);
-          selectRegion(city, '');
-          toolbar.querySelector('.hub-trigger').focus({ preventScroll: true });
-        });
+        item.box = bestLabelBox(item, others, labels, frame, overlap);
       });
     }
-    if (current.pins.length) {
-      var bounds = L.latLngBounds(current.pins.map(function (venue) { return [Number(venue.lat), Number(venue.lng)]; }));
-      leafletMap.fitBounds(bounds, { padding: [48, 48], maxZoom: 14 });
-    }
+    items.forEach(function (item) {
+      item.label.style.left = (item.box.left - item.point.x).toFixed(1) + 'px';
+      item.label.style.top = (item.box.top - item.point.y).toFixed(1) + 'px';
+    });
+  }
+  function bestLabelBox(item, others, labels, frame, overlap) {
+    var w = item.width, h = item.height, best = null;
+    [item.half + 4, item.half + 18].forEach(function (gap, far) {
+      var offsets = [[gap, -h / 2], [-gap - w, -h / 2]];
+      [0.5, 0.25, 0.75, 0, 1].forEach(function (slide) { offsets.push([-w * slide, gap], [-w * slide, -gap - h]); });
+      offsets.forEach(function (offset) {
+        var left = item.point.x + offset[0], top = item.point.y + offset[1];
+        var box = { left: left, right: left + w, top: top, bottom: top + h };
+        var padded = { left: left - 2, right: left + w + 2, top: top - 2, bottom: top + h + 2 };
+        var inside = overlap(box, { left: 4, top: 4, right: frame.width - 4, bottom: frame.height - 4 });
+        var cost = (w * h - inside) * 4 + far * 20 + others.reduce(function (sum, other) { return sum + overlap(padded, other); }, 0)
+          + labels.reduce(function (sum, other) { return sum + overlap(padded, other) * 4; }, 0);
+        if (!best || cost < best.cost - 0.5) best = { cost: cost, box: box };
+      });
+    });
+    return best.box;
+  }
+  function renderLeaflet() {
+    if (!leafletMap) return;
+    var current = values();
+    var groups = mapGroups(current.pins);
+    clearLeafletMarkers();
+    /* 途中の拡大率は、地図の細かさより全国の収まりを優先する全国表示だけで使う。 */
+    leafletMap.options.zoomSnap = state.city === 'ALL' ? 0.25 : 1;
+    mapWrap.classList.toggle('has-bubbles', !!groups);
+    if (groups) renderBubbles(groups); else renderPins(current.pins);
+    var okinawa = state.city === 'ALL' && groups.find(function (group) { return group.name === 'OKINAWA'; });
+    mapOkinawa.hidden = !okinawa;
+    if (okinawa) mapOkinawa.querySelector('.venue-bubble-count').textContent = okinawa.venues.length;
     mapWrap.dataset.mapStatus = 'ready';
     alignMapTop();
     updateMapLabels(current.pins.length, current.featured);
     setActivePin(current.featured && current.featured.id);
+    placeBubbleLabels();
   }
   function initLeaflet() {
     if (!window.L || leafletMap || !mapSurface) return;
     mapSurface.classList.remove('tjmap-local');
-    leafletMap = L.map(mapSurface, { center: [35.658, 139.699], zoom: 13, minZoom: 5, maxZoom: 18, zoomControl: false, attributionControl: true, scrollWheelZoom: false });
+    leafletMap = L.map(mapSurface, { center: [35.658, 139.699], zoom: 13, minZoom: 4, maxZoom: 18, zoomControl: false, attributionControl: true, scrollWheelZoom: false });
     mapWrap.dataset.mapStatus = 'ready';
-    window.tjAddMapTiles(leafletMap, { timeout: 15000, onOffline: function () { if (leafletMap) { leafletMap.remove(); leafletMap = null; } renderLocal(); } });
+    window.tjAddMapTiles(leafletMap, { timeout: 15000, onOffline: function () { mapWrap.classList.remove('has-bubbles'); mapOkinawa.hidden = true; bubbles = []; leafletMarkers = {}; if (leafletMap) { leafletMap.remove(); leafletMap = null; } renderLocal(); } });
     renderLeaflet();
     leafletMap.invalidateSize({ pan: false });
+    leafletMap.on('zoomend resize', placeBubbleLabels);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(placeBubbleLabels);
   }
   function saveState() {
     try {
@@ -567,6 +685,7 @@
     selectRegion('ALL', '');
     mapWrap.focus({ preventScroll: true });
   });
+  mapOkinawa?.addEventListener('click', function () { selectFromMap('OKINAWA'); });
   mapSurface?.addEventListener('mouseover', function (event) {
     var pin = event.target.closest('.lpin');
     if (pin && mapSurface.contains(pin)) choose(pin.dataset.id);
