@@ -312,7 +312,10 @@ try {
       assert.equal(await evaluate(`document.querySelector('.finder-languages [aria-current]').lang`), language);
       assert.equal(await evaluate('document.querySelector("body > nav .logo").getAttribute("href")'), japanese ? '/' : '/en/index.html');
       assert.equal(await evaluate('document.querySelector(".nav-ov-sub a").textContent'), japanese ? '掲載申請' : 'Apply');
-      assert.equal(await evaluate('document.querySelector("footer a").getAttribute("href")'), japanese ? '/news.html' : '/en/news.html');
+      // 2027-01: フッターの先頭はロゴと TOP（どちらもトップ）。言語ごとの行き先は News の項目でも見る。
+      assert.equal(await evaluate('document.querySelector("footer .footer-logo a").getAttribute("href")'), japanese ? '/' : '/en/index.html');
+      assert.equal(await evaluate('document.querySelector("footer .footer-links a").getAttribute("href")'), japanese ? '/' : '/en/index.html');
+      assert.equal(await evaluate('document.querySelector("footer .footer-links a:nth-child(2)").getAttribute("href")'), japanese ? '/news.html' : '/en/news.html');
       assert.equal(await evaluate(`[...document.querySelectorAll('.finder-languages a')].every(a => a.lang === a.hreflang)`), true);
     };
     const mobile = width === 390;
