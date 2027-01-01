@@ -1,0 +1,24 @@
+{
+  "generated_at": "2027-01-01T09:30:00+09:00",
+  "proposals": [
+    {
+      "PROPOSAL_ID": "yamauto-2026",
+      "FESTIVAL_ID": "yamauto",
+      "EDITION": "2026",
+      "DATE_START": "2026-08-22",
+      "DATE_END": "2026-08-30",
+      "VENUE_CHANGED": "no",
+      "LOCATION": "",
+      "LOCATION_JA": "",
+      "PREF": "",
+      "ADDRESS": "",
+      "LAT": "",
+      "LNG": "",
+      "SOURCE_URL": "https://yamauto.net/entryfee2026/",
+      "SOURCE_QUOTE": "山水人2026 8/22sat〜8/30sun",
+      "CONFIDENCE": "high",
+      "FOUND_AT": "2027-01-01",
+      "NOTES": "開催済みの回（EDITIONS に抜け）。EDITIONS の最新は yamauto-2025 だが FESTIVALS の DATE は 2026-08-22/2026-08-30。公式の参加協力費ページを curl で取得し「山水人2026 8/22sat〜8/30sun」「通し券｜8/22-30」を確認。公式トップに「山水人2026 無事におわりました」。会場は従来と同じ山水人エコビレッジ（滋賀県高島市朽木生杉）。2027回は未発表"
+    }
+  ]
+}
