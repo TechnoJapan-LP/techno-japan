@@ -67,6 +67,7 @@
   font-size: 14px; line-height: 1.7; color: var(--meta);
   max-width: 520px; margin: 0 auto 48px;
 }
+.notfound-msg[lang="ja"] { margin-bottom: 8px; }
 .notfound-actions {
   position: relative; z-index: 1;
   display: flex; gap: 16px; flex-wrap: wrap; justify-content: center;
@@ -132,12 +133,24 @@
   <div class="notfound-eyebrow">● ERROR / OFF THE GRID</div>
   <div class="notfound-num">404</div>
   <h1 class="notfound-title">PAGE NOT FOUND</h1>
-  <p class="notfound-msg">The page you're looking for has either moved, been re-edited, or never existed. Maybe the underground is hiding it from you. Try the links below.</p>
+  <p class="notfound-msg" lang="ja">お探しのページは、移動したか、公開を終了した可能性があります。</p>
+  <p class="notfound-msg" lang="en">The page you're looking for has either moved or is no longer available.</p>
   <div class="notfound-actions">
-    <a href="index.html" class="notfound-btn primary">BACK TO TOP</a>
-    <a href="news.html" class="notfound-btn">READ THE NEWS</a>
+    <a href="/" class="notfound-btn primary" id="notfound-top">BACK TO TOP</a>
+    <a href="/news.html" class="notfound-btn" id="notfound-list">READ THE NEWS</a>
   </div>
 </main>
+<script>
+// どの階層のURLでも開くので、リンクは必ず / から書く。英語のURLなら英語版へ、フェス等のURLならその一覧へ案内する。
+(() => {
+  const [, en, section] = location.pathname.match(/^\/(en\/)?(festivals|artists|venues)?/) || [];
+  const base = en ? '/en/' : '/';
+  const list = document.getElementById('notfound-list');
+  if (en) document.getElementById('notfound-top').setAttribute('href', '/en/index.html');
+  list.setAttribute('href', `${base}${section || 'news'}.html`);
+  if (section) list.textContent = `BROWSE ${section.toUpperCase()}`;
+})();
+</script>
 
 <script src="/common.js?v=25" defer></script>
 <script src="/search.js?v=18" defer data-hub-src="/data-hub.js?v=11"></script>

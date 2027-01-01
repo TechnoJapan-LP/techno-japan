@@ -305,6 +305,11 @@ function render() {
 
   let html = '';
 
+  // リンク先を属性の中で組み立てると、Google が置き換え前の文字列をURLとして拾い404になる。
+  const festivalUrl = id => `/en/festivals/${encodeURIComponent(id)}.html`;
+  const artistUrl = id => `/en/artists/${encodeURIComponent(id)}.html`;
+  const venueUrl = id => `/en/venues/${encodeURIComponent(id)}.html`;
+
   // Festivals
   const festivals = (typeof FESTIVALS !== 'undefined' ? FESTIVALS : []).filter(f => festIds.includes(f.id));
   if (festivals.length) {
@@ -316,7 +321,7 @@ function render() {
         </div>
         <div class="fav-grid">
           ${festivals.map((f, i) => `
-            <a href="/en/festivals/${encodeURIComponent(f.id)}.html" class="fav-card">
+            <a href="${festivalUrl(f.id)}" class="fav-card">
               <div class="fav-card-img" style="${makeCardImg(f.image, i)}"></div>
               <div class="fav-card-overlay"></div>
               <div class="fav-card-content">
@@ -341,7 +346,7 @@ function render() {
         </div>
         <div class="fav-grid">
           ${artists.map((a, i) => `
-            <a href="/en/artists/${encodeURIComponent(a.id)}.html" class="fav-card">
+            <a href="${artistUrl(a.id)}" class="fav-card">
               <div class="fav-card-img" style="${makeCardImg(a.image, i)}"></div>
               <div class="fav-card-overlay"></div>
               <div class="fav-card-content">
@@ -366,7 +371,7 @@ function render() {
         </div>
         <div class="fav-grid">
           ${venues.map((v, i) => `
-            <a href="/en/venues/${encodeURIComponent(v.id)}.html" class="fav-card">
+            <a href="${venueUrl(v.id)}" class="fav-card">
               <div class="fav-card-img" style="${makeCardImg(v.image, i)}"></div>
               <div class="fav-card-overlay"></div>
               <div class="fav-card-content">

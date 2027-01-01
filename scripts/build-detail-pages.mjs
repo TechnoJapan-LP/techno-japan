@@ -366,6 +366,8 @@ const ARTIST_ID_FIXES = {
   //    redirectStubs が「旧IDが消えて新IDが出てから」しかスタブを出さないため、
   //    先に入れておいても安全（順序を気にしなくてよい）。
   'suze-ij': 'suze-ijo',
+  // 同じデュオが別IDで2件登録され、片方を非公開にした（2026-12-04）。
+  zundokodisco: 'zundoko-disco',
 };
 
 // 名称の転記誤りに伴う旧ID→新ID。
@@ -378,6 +380,8 @@ const ARTIST_ID_FIXES = {
 // リダイレクトが妥当（存在すべきでないコンテンツの 404 とは扱いが違う）。
 const FESTIVAL_ID_FIXES = {
   fulirock: 'fuji-rock',
+  // 同じフェス（公式サイト sangenjaya-mf.com）。2025年の回の名称で登録した旧IDを 2026-10 に削除した。
+  'sangenjaya-music-festival': 'sangenjaya-art-music-festival',
 };
 
 /* ---------- data.js を読み込む ---------- */
@@ -5814,7 +5818,11 @@ function main() {
   // ID変更に伴う旧URLのリダイレクトスタブ（writeAll の掃除で消されないよう wanted に含める）
   // { dir: { oldId: newId } }
   const REDIRECTS = {
-    articles: { transcendence: 'transcendence-2025-report' },
+    articles: {
+      transcendence: 'transcendence-2025-report',
+      // Google が今も覚えている初期の記事URL（2027-01 の Search Console で確認）。
+      'labyrinth-2026': 'labyrinth-2026-info',
+    },
     // 一括登録時に ID 欄へ NAME をそのまま貼ってしまった7件（大文字・スペース入り、
     // DATA_SCHEMA §1.1 違反）。URL に %20 が出ていたため slug へ修正した。
     // 発行済みIDの変更なので旧URLからのリダイレクトを必ず残す。
