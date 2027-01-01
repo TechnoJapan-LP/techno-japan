@@ -98,7 +98,7 @@ const ARTICLE_FX_CSS_VERSION = 30;   // 30: JS なし・動きを減らす設定
 /* 全ページ共通アセットの版。ここも同じ理由でべた書きしない
    （変更しても次のビルドで戻り、直したつもりが直らない）。 */
 const COMMON_JS_VERSION = 25;   // 2026-12-18 言語の切替で絞り込みを引き継ぐ
-const COMMON_CSS_VERSION = 71;   // 70: 位置へ飛ぶリンクの行き先の間（#main-content・#statement）。 69: SUBSCRIBE を乗せた時の赤い面をやめた（検収の直し）。 68: メニューと絞り込みの札と一覧の題を英語だけの1段に（編集部の決定（2026-12-23））。67: 黒基調に戻した（編集部の決定 2026-12-23）。線の背景を出す。66: 頭のコメントをリポジトリの中で通じる文に（main 取り込みの段の直し）。65: ユニット4（分け方の絞り込みの札・一覧の日本語の題。使っていない流れる文字の指定を外した）。2026-12-18 読みやすさ改修。64: 入力欄の薄い字を --meta に（検収の直し）
+const COMMON_CSS_VERSION = 72;   // 72: フッターの TOP とロゴのリンク（2027-01）。 70: 位置へ飛ぶリンクの行き先の間（#main-content・#statement）。 69: SUBSCRIBE を乗せた時の赤い面をやめた（検収の直し）。 68: メニューと絞り込みの札と一覧の題を英語だけの1段に（編集部の決定（2026-12-23））。67: 黒基調に戻した（編集部の決定 2026-12-23）。線の背景を出す。66: 頭のコメントをリポジトリの中で通じる文に（main 取り込みの段の直し）。65: ユニット4（分け方の絞り込みの札・一覧の日本語の題。使っていない流れる文字の指定を外した）。2026-12-18 読みやすさ改修。64: 入力欄の薄い字を --meta に（検収の直し）
 const DETAIL_JS_VERSION = 10;     // 8: share-sheet.js の版（共有の窓の札を英語に）。2026-12-18 share-sheet.css の版。7: 記事のイベントカードの is-past をページで付ける
 const DATA_HUB_VERSION = 11;
 const SEARCH_JS_VERSION = 16;
@@ -1316,11 +1316,16 @@ function navItems() {
   return NAV_ITEMS.filter(([key]) => key !== 'tour' || SHOW_TOUR);
 }
 
+/* 上のメニューとフッターの並び。先頭に TOP を置く（携帯のメニューと同じ。2027-01-01 編集部の決定）。 */
+function navItemsWithTop() {
+  return [['top', 'TOP', 'Top', 'index.html'], ...navItems()];
+}
+
 function menuOverlayHtml(lang, currentKey = '', altHref = null) {
   const en = lang === 'en';
   const prefix = en ? '/en' : '';
   const notes = { top: '', news: 'Stories', festivals: 'Index', artists: 'Database', venues: 'Clubs & sites', tour: '', about: '' };
-  const labels = [['top', 'TOP', 'Top', 'index.html'], ...navItems()]
+  const labels = navItemsWithTop()
     .map(([key, , label, file]) => [key, label, notes[key] || '', file]);
   const href = (file) => file === 'index.html' ? (en ? '/en/index.html' : '/') : navLink(lang, file);
   const items = labels.map(([key, label, note, file], i) => `    <a href="${href(file)}" class="nav-ov-item" style="animation-delay:${(0.06 + i * 0.06).toFixed(2)}s"${key === currentKey ? ' aria-current="page"' : ''}><span class="nav-ov-num">${String(i + 1).padStart(2, '0')}</span><span class="nav-ov-label">${label}</span><span class="nav-ov-note">${note}</span></a>`).join('\n');
@@ -1354,7 +1359,7 @@ function navBarHtml(lang, altHref, currentKey = '') {
         ? `<span class="nav-lang"><span class="nav-lang-cur">JA</span><span class="nav-lang-sep">/</span><a href="${altHref}">EN</a></span>`
         : `<span class="nav-lang"><a href="${altHref}">JA</a><span class="nav-lang-sep">/</span><span class="nav-lang-cur">EN</span></span>`)
     : '';
-  const items = navItems().map(([key, jaLabel, enLabel, file]) => {
+  const items = navItemsWithTop().map(([key, jaLabel, enLabel, file]) => {
     const current = key === currentKey ? ' aria-current="page"' : '';
     return `    <a href="${navLink(lang, file)}"${current}>${en ? enLabel : jaLabel}</a>`;
   }).join('\n');
@@ -1383,10 +1388,10 @@ function footerHtml(lang) {
   return `<!-- tj:footer:start -->
 <footer>
   <div class="footer-top">
-    <div class="footer-logo"><img src="/images/logo-wordmark.png?v=1" alt="TECHNO JAPAN" width="158" height="13" loading="lazy" decoding="async"></div>
+    <div class="footer-logo"><a href="${navLink(lang, 'index.html')}"><img src="/images/logo-wordmark.png?v=1" alt="TECHNO JAPAN" width="158" height="13" loading="lazy" decoding="async"></a></div>
     <div class="footer-link-group">
       <div class="footer-links">
-${navItems().map(([, jaLabel, enLabel, file]) => `        <a href="${navLink(lang, file)}">${en ? enLabel : jaLabel}</a>`).join('\n')}
+${navItemsWithTop().map(([, jaLabel, enLabel, file]) => `        <a href="${navLink(lang, file)}">${en ? enLabel : jaLabel}</a>`).join('\n')}
         <a href="${submissionHref}">${submissionLabel}</a>
         <a href="${en ? '/en/writers.html' : '/writers.html'}">${en ? 'Writers' : 'WRITER'}</a>
         <a href="${favoritesHref}">${en ? 'Favorites' : 'FAVORITES'}</a>
