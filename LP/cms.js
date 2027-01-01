@@ -3191,7 +3191,7 @@ async function previewRenderBody_(body){
 function writeArticleSimplePreview_(win, title, body){
   const safeBody = String(body || '').replace(/<script/gi, '&lt;script');
   win.document.open();
-      win.document.write(`<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title><link rel="stylesheet" href="/common.css?v=72"><link rel="stylesheet" href="/detail.css?v=134"><link rel="stylesheet" href="/article-fx.css?v=30"><link rel="stylesheet" href="/article-integrated-links.css?v=1"><style>/* フォールバックでは common.js を読まないためネイティブカーソルに戻す */*{cursor:auto !important}a,button,[role="button"],summary{cursor:pointer !important}</style></head><body><main class="article-detail"><div class="article-detail-inner"><div class="article-meta-top"><span class="cat-pill">ARTICLE PREVIEW</span></div><h1>${esc(title)}</h1><div class="article-body">${safeBody}</div></div></main><script src="/article-fx.js?v=23"><\/script></body></html>`);
+      win.document.write(`<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title><link rel="stylesheet" href="/common.css?v=72"><link rel="stylesheet" href="/detail.css?v=134"><link rel="stylesheet" href="/article-fx.css?v=30"><link rel="stylesheet" href="/article-integrated-links.css?v=2"><style>/* フォールバックでは common.js を読まないためネイティブカーソルに戻す */*{cursor:auto !important}a,button,[role="button"],summary{cursor:pointer !important}</style></head><body><main class="article-detail"><div class="article-detail-inner"><div class="article-meta-top"><span class="cat-pill">ARTICLE PREVIEW</span></div><h1>${esc(title)}</h1><div class="article-body">${safeBody}</div></div></main><script src="/article-fx.js?v=23"><\/script></body></html>`);
   win.document.close();
 }
 async function openArticleGeneratedPreview(){
@@ -3265,7 +3265,7 @@ async function openArticleGeneratedPreview(){
     if (renderedBody.includes('class="tj-article-') && !doc.querySelector('link[href^="/article-integrated-links.css"]')) {
       const styles = doc.createElement('link');
       styles.rel = 'stylesheet';
-      styles.href = '/article-integrated-links.css?v=1';
+      styles.href = '/article-integrated-links.css?v=2';
       doc.head.appendChild(styles);
     }
     const articleFx = doc.querySelector('script[src^="/article-fx.js"]');
