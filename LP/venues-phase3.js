@@ -418,7 +418,7 @@
     return groupVenues(list, areaLabel).sort(function (a, b) { return (a.name === 'OTHER AREAS') - (b.name === 'OTHER AREAS'); })
       .map(function (group) { return { city: state.city, subarea: areaSlug(group.name), label: areaText(group.name, state.city), count: group.venues.length }; });
   }
-  /* 地図の上の横並びのボタン。次に選べる場所。その先が無い時は、同じ段のほかの場所を出す。
+  /* 地図の上の横並びのボタン（スマホだけ）。次に選べる場所。その先が無い時は、同じ段のほかの場所を出す。
      戻るボタンは地図の右上にあるので、ここにはスマホで地図を閉じている時だけ出す。 */
   function renderPlaces() {
     var pool = venues.filter(function (venue) { return state.type === 'ALL' || venue.type === state.type; });

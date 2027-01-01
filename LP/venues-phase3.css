@@ -246,7 +246,7 @@ html.tj-venues-hydrating .hub-toolbar[hidden] {
 .venue-map-zoom { position: absolute; z-index: 600; top: 50%; right: 14px; transform: translateY(-50%); border: 1px solid var(--text-a18); background: var(--bg); }
 .venue-map-zoom button { display: block; width: 36px; height: 44px; padding: 0; border: 0; background: none; color: var(--text); font: 18px/1 var(--font-mono); cursor: pointer; }
 .venue-map-zoom button + button { border-top: 1px solid var(--text-a18); }
-/* 地図の上の横並びのボタン。高さは描画前から同じ。戻るボタンは動かさず、場所の名前だけ横に送れる。 */
+/* 地図の上の横並びのボタン。スマホだけ（PC は地図の丸に名前が全部出る。編集部の決定 2027-01-01）。高さは描画前から同じ。戻るボタンは動かさず、場所の名前だけ横に送れる。 */
 .venue-places { display: flex; gap: 8px; height: 44px; margin-bottom: 16px; }
 .venue-places-list { display: flex; gap: 8px; min-width: 0; overflow-x: auto; scrollbar-width: none; }
 .venue-places-list::-webkit-scrollbar { display: none; }
@@ -254,6 +254,7 @@ html.tj-venues-hydrating .hub-toolbar[hidden] {
 .venue-place[aria-pressed="true"] { border-color: var(--accent); color: var(--accent-ink); }
 .venue-place-back { background: var(--text-a10); }
 .venue-place:focus-visible { outline-offset: -2px; }
+@media (min-width: 901px) { .venue-places { display: none; } }
 @media (hover: hover) { .venue-map-reset:hover, .venue-place:hover { border-color: var(--accent); } }
 @media (max-width: 900px) {
   .hub-toolbar::after, .hub-panel { left: 16px; right: 16px; }

@@ -123,6 +123,7 @@ window.addEventListener('load', async () => {
     // 地図の上のボタンでも同じ段をたどれる。
     const place = (city, subarea) => document.querySelector('.venue-place[data-city="' + city + '"][data-subarea="' + subarea + '"]');
     place('KANTO', '').click(); place('TOKYO', '').click(); place('TOKYO', 'shibuya').click();
+    out.placeHidden = !document.getElementById('venue-places').offsetHeight;
     out.placeUrl = location.search;
     out.placePressed = document.querySelector('.venue-place[aria-pressed=true]')?.textContent.trim();
     for (let i = 0; i < 3; i++) reset.click();
@@ -172,6 +173,7 @@ if (result.overlaps?.length) failures.push(`地図の札の重なり: ${result.o
 if (JSON.stringify(result.tokyoLabels?.sort()) !== JSON.stringify(expectedTokyoLabels) || result.tokyoLoose !== expectedTokyoLoose) failures.push(`TOKYO のエリアの丸: ${JSON.stringify([result.tokyoLabels, result.tokyoLoose])} / 期待 ${JSON.stringify([expectedTokyoLabels, expectedTokyoLoose])}`);
 if (result.subareaPins !== expectedShibuyaPins || result.cityLabelsAfter !== 0 || result.subareaUrl !== '?area=TOKYO&subarea=shibuya' || !(result.pinGap > 15)) failures.push(`エリアの選択後のピン: ${JSON.stringify([result.subareaPins, result.cityLabelsAfter, result.subareaUrl, result.pinGap])}`);
 if (JSON.stringify(result.steps) !== JSON.stringify(['← TOKYO ?area=TOKYO', '← KANTO ?area=KANTO', '← ALL JAPAN '])) failures.push(`1つ前に戻る: ${JSON.stringify(result.steps)}`);
+if (!result.placeHidden) failures.push('PC で地図の上の場所ボタンが出ている（スマホだけ）');
 if (result.placeUrl !== '?area=TOKYO&subarea=shibuya' || result.placePressed !== 'SHIBUYA ' + expectedShibuyaPins) failures.push(`地図の上の場所ボタン: ${JSON.stringify([result.placeUrl, result.placePressed])}`);
 if (!result.reset?.before || !result.reset.shown || !result.reset.after || result.reset.pins !== expectedPins || result.reset.labels !== expectedRegionLabels.length || result.reset.url) failures.push(`地図の「全国へ戻る」ボタン: ${JSON.stringify(result.reset)}`);
 if (result.errors.length) failures.push(result.errors.join(' / '));
@@ -268,6 +270,7 @@ if (typeof WebSocket === 'undefined') {
     const filters = document.querySelector('.venues-filters').getBoundingClientRect();
     const readPins = () => map.querySelectorAll('.club-pin, .bar-pin').length + [...map.querySelectorAll('.venue-bubble-dot')].reduce((sum, el) => sum + Number(el.textContent), 0);
     const tokyoPins = await wait(readPins, count => count === ${expectedTokyoPins});
+    if (!document.getElementById('venue-places').offsetHeight) throw new Error('スマホで地図の上の場所ボタンが出ていない');
     const reset = document.getElementById('venue-map-reset');
     const resetRect = reset.getBoundingClientRect();
     const resetHit = document.elementFromPoint(resetRect.left + resetRect.width / 2, resetRect.top + resetRect.height / 2)?.closest('button') === reset;
