@@ -1,5 +1,5 @@
 {
-  "_generatedAt": "2026-12-31T18:35:56.209Z",
+  "_generatedAt": "2027-01-01T07:32:05.816Z",
   "count": 5316,
   "items": [
     {
@@ -6568,6 +6568,7 @@
     },
     {
       "EDITION_ID": "each-story-2025",
+      "ARTIST_ID": "yama",
       "ACT_LABEL": "YAMA a.k.a Sahib",
       "SET_TYPE": "dj",
       "SORT": "25"
@@ -6714,6 +6715,7 @@
     },
     {
       "EDITION_ID": "each-story-2026",
+      "ARTIST_ID": "yama",
       "ACT_LABEL": "YAMA a.k.a. Sahib",
       "SET_TYPE": "dj",
       "SORT": "23"
