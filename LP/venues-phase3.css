@@ -57,6 +57,9 @@ html.tj-venues-hydrating:not(.tj-venues-rendered) .venues-grid-section {
 .venues-results { display: flex; justify-content: space-between; align-items: center; padding-top: 40px; }
 .venues-empty { padding-top: 40px; color: var(--text); }
 .venue-pin { position: relative; display: block; width: 10px; height: 10px; }
+/* ピンは隣と離すため元の位置から動く。元の位置に残る透明な枠が、隣のピンを押す邪魔をしないようにする。 */
+#venue-map .leaflet-marker-icon:has(> .venue-pin) { pointer-events: none; }
+#venue-map .leaflet-marker-icon > .venue-pin { pointer-events: auto; }
 .club-pin { display: block; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); border: 2px solid rgba(8,8,8,.8); transition: all .25s cubic-bezier(.16,1,.3,1); cursor: pointer; box-sizing: content-box; }
 .club-pin:hover { width: 14px; height: 14px; border-color: var(--text); margin-left: -2px; margin-top: -2px; }
 .club-pin.active { background: var(--text); width: 16px; height: 16px; border-color: var(--text); margin-left: -3px; margin-top: -3px; box-shadow: 0 0 0 6px rgba(255,45,45,.18); animation: venue-pin-pulse 2.4s ease-in-out infinite; }
