@@ -3244,7 +3244,7 @@ async function previewArticleFestivalAside_(inner){
 function writeArticleSimplePreview_(win, title, body){
   const safeBody = String(body || '').replace(/<script/gi, '&lt;script');
   win.document.open();
-      win.document.write(`<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title><link rel="stylesheet" href="/common.css?v=72"><link rel="stylesheet" href="/detail.css?v=135"><link rel="stylesheet" href="/article-fx.css?v=30"><link rel="stylesheet" href="/article-integrated-links.css?v=2"><style>/* フォールバックでは common.js を読まないためネイティブカーソルに戻す */*{cursor:auto !important}a,button,[role="button"],summary{cursor:pointer !important}</style></head><body><main class="article-detail"><div class="article-detail-inner"><div class="article-meta-top"><span class="cat-pill">ARTICLE PREVIEW</span></div><h1>${esc(title)}</h1><div class="article-body">${safeBody}</div></div></main><script src="/article-fx.js?v=23"><\/script></body></html>`);
+      win.document.write(`<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title><link rel="stylesheet" href="/common.css?v=72"><link rel="stylesheet" href="/detail.css?v=136"><link rel="stylesheet" href="/article-fx.css?v=30"><link rel="stylesheet" href="/article-integrated-links.css?v=2"><style>/* フォールバックでは common.js を読まないためネイティブカーソルに戻す */*{cursor:auto !important}a,button,[role="button"],summary{cursor:pointer !important}</style></head><body><main class="article-detail"><div class="article-detail-inner"><div class="article-meta-top"><span class="cat-pill">ARTICLE PREVIEW</span></div><h1>${esc(title)}</h1><div class="article-body">${safeBody}</div></div></main><script src="/article-fx.js?v=23"><\/script></body></html>`);
   win.document.close();
 }
 async function openArticleGeneratedPreview(){
@@ -3325,7 +3325,7 @@ async function openArticleGeneratedPreview(){
     if (articleFx) articleFx.src = '/article-fx.js?v=23';
     const inner = doc.querySelector('.article-detail-inner');
     const detailStyles = doc.querySelector('link[href^="/detail.css"]');
-    if (detailStyles) detailStyles.href = '/detail.css?v=135';
+    if (detailStyles) detailStyles.href = '/detail.css?v=136';
     await previewArticleFestivalAside_(inner);
     const oldVisual = inner.querySelector('.article-hero, .article-meta-top');
     const oldH1 = Array.from(inner.children).find(el => el.tagName === 'H1');
