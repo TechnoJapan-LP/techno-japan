@@ -26,7 +26,8 @@
 :is(.article-body, .ar-prev-body) .tj-article-copy { display: grid; gap: 5px; min-width: 0; overflow-wrap: anywhere; }
 :is(.article-body, .ar-prev-body) .tj-article-card .tj-article-copy { padding: 17px 22px; }
 :is(.article-body, .ar-prev-body) :is(.tj-article-meta, .tj-article-read, .tj-article-list-heading) {
-  font: 11px/1.4 var(--font-mono, monospace);
+  /* 12px 未満にしない（文字の大きさの検査。一覧の見出しが 11px で落ちた） */
+  font: 12px/1.4 var(--font-mono, monospace);
   letter-spacing: .14em;
 }
 :is(.article-body, .ar-prev-body) .tj-article-meta { color: var(--accent-ink, var(--accent)); }

@@ -23215,3 +23215,27 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 ### 次の担当への注意・判断待ち
 - 都道府県の表は `LP/venues-phase3.js` の `regionGroups`。CITY に県名以外を入れる時は `cityPrefecture` にも足す。
 - 本番への反映は編集部が2027-01-01に承認済み。反映後に本番の画面を確認する。
+
+## 2027-01-01 / Claude / 記事カードの小さな文字を 12px にする（全件検査「文字と地の色の比」の修正）
+
+### 実施
+- `LP/article-integrated-links.css` の `.tj-article-meta` / `.tj-article-read` / `.tj-article-list-heading` を 11px から 12px にした。
+- `article-integrated-links.css?v=2`、`cms.js?v=327` に上げ、記事ページ80枚を作り直した。
+- 原因: 総まとめ記事（techno-japan-2026-review）に関連記事一覧を入れて公開したところ、一覧の見出しが 11px で「12px未満」に当たり、main で検査が落ちた。PR 75 の検査の時点では、公開済みの記事に一覧もカードも無かったので検出されなかった。
+
+### コミット
+- ブランチ `fix-article-list-heading` の「fix(article-cards): 記事カードの小さな文字を12pxにする」。
+
+### 検証
+- `node scripts/check_contrast_theme.mjs`（クラウド環境、main 取り込み直後）: 修正前は 12px未満 4件（総まとめ記事の日英 × 1366/390）で失敗、修正後は 0件で成功。
+- `bash scripts/preflight.sh` の全件は未実施（Mac で通してから本番に入れる）。
+
+### 変更したパターン
+- 記事カードと関連記事一覧の等幅の小さな文字3種（区分と日付、READ、一覧の見出し）。
+
+### 未確認の類似パターン
+- 横長カード（`[[article-card:ID]]`）を使った公開記事はまだ無いので、カード側の文字は検査で測られていない（同じ指定なので 12px になっている）。
+- 実ブラウザでの見た目（12px にしたあとの折り返し）は未確認。
+
+### 次の担当への注意・判断待ち
+- 本番へ入れるのは「VENUEの地図を見やすくする」のあと。Perkey の承認が要る。入れたあと Publish pipeline と CMS の確認（`LP/cms.js` / `LP/cms.html` を変えているため）。
