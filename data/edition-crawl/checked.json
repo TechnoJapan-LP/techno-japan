@@ -1,6 +1,6 @@
 {
   "99flags": {
-    "checked_at": "2026-12-15",
+    "checked_at": "2027-01-01",
     "result": "no-news",
     "note": "[公式/チケット推測/festival-life(2027検索全頁)/検索] 2027情報なし"
   },
@@ -9,53 +9,228 @@
     "result": "proposed",
     "note": "2027/4/24-25 を提案（high・会場未発表）"
   },
+  "annahme": {
+    "checked_at": "2027-01-01",
+    "result": "no-news",
+    "note": "[公式/チケット推測/festival-life(2027検索全頁)/検索] 2027情報なし"
+  },
   "arch": {
-    "checked_at": "2026-12-15",
+    "checked_at": "2027-01-01",
+    "result": "no-news",
+    "note": "[公式/チケット推測/festival-life(2027検索全頁)/検索] 2027情報なし"
+  },
+  "asagiri-jam": {
+    "checked_at": "2027-01-01",
+    "result": "hiatus",
+    "note": "[公式/festival-life/検索] 2026は休止。公式に「2027年の開催に向けて準備」とあるが日程未発表"
+  },
+  "axiom": {
+    "checked_at": "2027-01-01",
+    "result": "no-news",
+    "note": "[公式/チケット推測/festival-life(2027検索全頁)/検索] 2027情報なし"
+  },
+  "balance": {
+    "checked_at": "2027-01-01",
+    "result": "no-news",
+    "note": "[公式/チケット推測/festival-life(2027検索全頁)/検索] 2027情報なし"
+  },
+  "big-fun": {
+    "checked_at": "2027-01-01",
     "result": "no-news",
     "note": "[公式/チケット推測/festival-life(2027検索全頁)/検索] 2027情報なし"
   },
   "body-soul": {
-    "checked_at": "2026-12-15",
+    "checked_at": "2027-01-01",
     "result": "no-news",
-    "note": "[公式/zaiko(bodyandsoul27=404)/festival-life(2027検索全頁)/検索] 2027未発表。例年3月ごろ告知"
+    "note": "[公式/zaiko(bodyandsoul27=404)/festival-life/検索] 2027未発表"
+  },
+  "bondisco": {
+    "checked_at": "2027-01-01",
+    "result": "no-news",
+    "note": "[公式/チケット推測/festival-life(2027検索全頁)/検索] 2027情報なし"
+  },
+  "bonna-pot": {
+    "checked_at": "2027-01-01",
+    "result": "no-news",
+    "note": "[公式/チケット推測/festival-life(2027検索全頁)/検索] 2027情報なし"
+  },
+  "brightness": {
+    "checked_at": "2027-01-01",
+    "result": "no-news",
+    "note": "[公式/チケット推測/festival-life(2027検索全頁)/検索] 2027情報なし"
+  },
+  "car-multimedia": {
+    "checked_at": "2027-01-01",
+    "result": "no-news",
+    "note": "[公式/チケット推測/festival-life(2027検索全頁)/検索] 2027情報なし"
+  },
+  "circus": {
+    "checked_at": "2027-01-01",
+    "result": "no-news",
+    "note": "[公式/チケット推測/festival-life(2027検索全頁)/検索] 2027情報なし"
+  },
+  "colors-presents-soundcamp": {
+    "checked_at": "2027-01-01",
+    "result": "no-news",
+    "note": "[公式/チケット推測/festival-life(2027検索全頁)/検索] 2027情報なし"
+  },
+  "delta-commit": {
+    "checked_at": "2027-01-01",
+    "result": "no-news",
+    "note": "[公式/チケット推測/festival-life(2027検索全頁)/検索] 2027情報なし"
+  },
+  "denki-bodhisattva": {
+    "checked_at": "2027-01-01",
+    "result": "no-news",
+    "note": "[公式/チケット推測/festival-life(2027検索全頁)/検索] 2027情報なし"
+  },
+  "detox": {
+    "checked_at": "2027-01-01",
+    "result": "no-news",
+    "note": "[公式/チケット推測/festival-life(2027検索全頁)/検索] 2027情報なし"
   },
   "dots": {
-    "checked_at": "2026-12-15",
+    "checked_at": "2027-01-01",
+    "result": "no-news",
+    "note": "[公式/チケット推測/festival-life(2027検索全頁)/検索] 2027情報なし"
+  },
+  "dream-festival": {
+    "checked_at": "2027-01-01",
+    "result": "no-news",
+    "note": "[公式/チケット推測/festival-life(2027検索全頁)/検索] 2027情報なし"
+  },
+  "e-groove": {
+    "checked_at": "2027-01-01",
+    "result": "no-news",
+    "note": "[公式/チケット推測/festival-life(2027検索全頁)/検索] 2027情報なし"
+  },
+  "each-story": {
+    "checked_at": "2027-01-01",
+    "result": "no-news",
+    "note": "[公式/チケット推測/festival-life(2027検索全頁)/検索] 2027情報なし"
+  },
+  "eden": {
+    "checked_at": "2027-01-01",
     "result": "no-news",
     "note": "[公式/チケット推測/festival-life(2027検索全頁)/検索] 2027情報なし"
   },
   "ensou": {
-    "checked_at": "2026-12-15",
+    "checked_at": "2027-01-01",
     "result": "no-news",
     "note": "[公式/チケット推測/festival-life(2027検索全頁)/検索] 2027情報なし"
   },
   "etsuetsu": {
-    "checked_at": "2026-12-15",
+    "checked_at": "2027-01-01",
     "result": "no-news",
     "note": "[公式/チケット推測/festival-life(2027検索全頁)/検索] 2027情報なし"
+  },
+  "euphoria": {
+    "checked_at": "2027-01-01",
+    "result": "no-news",
+    "note": "[公式/チケット推測/festival-life(2027検索全頁)/検索] 2027情報なし"
+  },
+  "fabulous": {
+    "checked_at": "2027-01-01",
+    "result": "no-news",
+    "note": "[公式/チケット推測/festival-life(2027検索全頁)/検索] 2027情報なし"
+  },
+  "festival-de-frue": {
+    "checked_at": "2026-12-15",
+    "result": "proposed",
+    "note": "[search/公式shop抜粋/festival-life抜粋] 2027/11/13-14 を提案（high・ユーザー確認済み）"
   },
   "festival-fruezinho": {
     "checked_at": "2026-12-15",
     "result": "proposed",
     "note": "[search/festival-life抜粋] 2027/6/12 を提案（medium・ユーザー確認済み）"
   },
+  "ffkt": {
+    "checked_at": "2027-01-01",
+    "result": "no-news",
+    "note": "[公式/チケット推測/festival-life(2027検索全頁)/検索] 2027情報なし"
+  },
+  "forest-sound-camp": {
+    "checked_at": "2027-01-01",
+    "result": "no-news",
+    "note": "[公式/チケット推測/festival-life(2027検索全頁)/検索] 2027情報なし"
+  },
   "fuji-rock": {
     "checked_at": "2026-11-26",
     "result": "proposed",
     "note": "[festival-life/official] 2027/7/23-25 反映済み（medium）"
   },
+  "gampeki": {
+    "checked_at": "2027-01-01",
+    "result": "ended",
+    "note": "[公式] 公式タイトル「岩壁音楽祭 THE FINAL」のまま。2025で終了"
+  },
+  "global-ark": {
+    "checked_at": "2027-01-01",
+    "result": "no-news",
+    "note": "[公式/チケット推測/festival-life(2027検索全頁)/検索] 2027情報なし"
+  },
+  "grow-the-culture-open-air": {
+    "checked_at": "2027-01-01",
+    "result": "ended",
+    "note": "[公式/festival-life/検索] 検索抜粋で公式Xが「2026年で終了、翌年以降は開催しない」と投稿（11/6）。公式サイト本文には記載なし（確度 medium）"
+  },
+  "hacha-mecha": {
+    "checked_at": "2027-01-01",
+    "result": "no-news",
+    "note": "[公式/チケット推測/festival-life(2027検索全頁)/検索] 2027情報なし"
+  },
+  "halola-camp": {
+    "checked_at": "2027-01-01",
+    "result": "no-news",
+    "note": "[公式/チケット推測/festival-life(2027検索全頁)/検索] 2027情報なし"
+  },
+  "intergalactic": {
+    "checked_at": "2027-01-01",
+    "result": "no-news",
+    "note": "[公式/チケット推測/festival-life(2027検索全頁)/検索] 2027情報なし"
+  },
+  "ishinoko": {
+    "checked_at": "2027-01-01",
+    "result": "hiatus",
+    "note": "[公式/festival-life/検索] 検索抜粋で公式Facebookに「2026年はお休み」。公式サイトに2027情報なし"
+  },
+  "iyasaka-rave-festival": {
+    "checked_at": "2027-01-01",
+    "result": "no-news",
+    "note": "[公式/チケット推測/festival-life(2027検索全頁)/検索] 2027情報なし"
+  },
   "japonism": {
-    "checked_at": "2026-12-15",
+    "checked_at": "2027-01-01",
+    "result": "no-news",
+    "note": "[公式/チケット推測/festival-life(2027検索全頁)/検索] 2027情報なし"
+  },
+  "lab": {
+    "checked_at": "2027-01-01",
+    "result": "no-news",
+    "note": "[公式/チケット推測/festival-life(2027検索全頁)/検索] 2027情報なし"
+  },
+  "labyrinth": {
+    "checked_at": "2027-01-01",
     "result": "no-news",
     "note": "[公式/チケット推測/festival-life(2027検索全頁)/検索] 2027情報なし"
   },
   "letus-music-camp": {
-    "checked_at": "2026-12-15",
+    "checked_at": "2027-01-01",
     "result": "no-news",
     "note": "[公式/チケット推測/festival-life(2027検索全頁)/検索] 2027情報なし"
   },
   "link-open-air": {
-    "checked_at": "2026-12-15",
+    "checked_at": "2027-01-01",
+    "result": "no-news",
+    "note": "[公式/チケット推測/festival-life(2027検索全頁)/検索] 2027情報なし"
+  },
+  "loa-lost-paradise": {
+    "checked_at": "2027-01-01",
+    "result": "no-news",
+    "note": "[公式/チケット推測/festival-life(2027検索全頁)/検索] 2027情報なし"
+  },
+  "lost-find": {
+    "checked_at": "2027-01-01",
     "result": "no-news",
     "note": "[公式/チケット推測/festival-life(2027検索全頁)/検索] 2027情報なし"
   },
@@ -64,28 +239,83 @@
     "result": "proposed",
     "note": "[公式/festival-life(2027検索全頁)/zaiko] 公式トップに 2027/5/28-30 苗場グリーンランド。high で提案"
   },
+  "midnight-cult-rave": {
+    "checked_at": "2027-01-01",
+    "result": "no-news",
+    "note": "[公式/チケット推測/festival-life(2027検索全頁)/検索] 2027情報なし"
+  },
+  "mirrorball-village": {
+    "checked_at": "2027-01-01",
+    "result": "no-news",
+    "note": "[公式/チケット推測/festival-life(2027検索全頁)/検索] 2027情報なし"
+  },
   "moment": {
-    "checked_at": "2026-12-15",
+    "checked_at": "2027-01-01",
     "result": "no-news",
     "note": "[公式/チケット推測/festival-life(2027検索全頁)/検索] 2027情報なし"
   },
   "mori-michi-ichiba": {
-    "checked_at": "2026-12-15",
+    "checked_at": "2027-01-01",
     "result": "no-news",
-    "note": "[公式/festival-life(2027検索全頁)/検索] 公式サイトの題名は「森、道、市場2027」に更新済みだが日程・会場は未掲載"
+    "note": "[公式/festival-life(2027検索全頁)/検索] 公式サイトの題名は「森、道、市場2027」だが日程・会場は未掲載"
+  },
+  "music": {
+    "checked_at": "2027-01-01",
+    "result": "no-news",
+    "note": "[公式/チケット推測/festival-life(2027検索全頁)/検索] 2027情報なし"
+  },
+  "mutek": {
+    "checked_at": "2027-01-01",
+    "result": "no-news",
+    "note": "[公式/チケット推測/festival-life(2027検索全頁)/検索] 2027情報なし"
+  },
+  "nippachi": {
+    "checked_at": "2027-01-01",
+    "result": "no-news",
+    "note": "[公式/チケット推測/festival-life(2027検索全頁)/検索] 2027情報なし"
   },
   "nu-festival": {
     "checked_at": "2026-12-15",
     "result": "proposed",
     "note": "[search/prtimes抜粋] 2027/3/12-14 を提案（high・ユーザー確認済み）"
   },
+  "odyssey": {
+    "checked_at": "2027-01-01",
+    "result": "no-news",
+    "note": "[公式/チケット推測/festival-life(2027検索全頁)/検索] 2027情報なし"
+  },
+  "one-music-camp": {
+    "checked_at": "2027-01-01",
+    "result": "hiatus",
+    "note": "[公式/検索] 2026回は2027年へ延期と公式発表。2027の日程は未発表"
+  },
+  "one-park-festival": {
+    "checked_at": "2027-01-01",
+    "result": "no-news",
+    "note": "[公式/チケット推測/festival-life(2027検索全頁)/検索] 2027情報なし"
+  },
+  "one-park-riverfes": {
+    "checked_at": "2027-01-01",
+    "result": "hiatus",
+    "note": "[公式/festival-life/検索] 公式「2026 開催見送りのお知らせ」。2027の美濃加茂開催は検討中で日程なし"
+  },
   "orbit": {
-    "checked_at": "2026-12-15",
+    "checked_at": "2027-01-01",
     "result": "no-news",
     "note": "[公式/チケット推測/festival-life(2027検索全頁)/検索] 2027情報なし"
   },
   "osukinidouzo": {
-    "checked_at": "2026-12-15",
+    "checked_at": "2027-01-01",
+    "result": "no-news",
+    "note": "[公式/チケット推測/festival-life(2027検索全頁)/検索] 2027情報なし"
+  },
+  "otsukimi": {
+    "checked_at": "2027-01-01",
+    "result": "no-news",
+    "note": "[公式/チケット推測/festival-life(2027検索全頁)/検索] 2027情報なし"
+  },
+  "parallel-world": {
+    "checked_at": "2027-01-01",
     "result": "no-news",
     "note": "[公式/チケット推測/festival-life(2027検索全頁)/検索] 2027情報なし"
   },
@@ -94,10 +324,45 @@
     "result": "proposed",
     "note": "[公式/festival-life(2027検索全頁)] 公式トップに 2027/5/22-23 群馬サイクルスポーツセンター。high で提案"
   },
+  "prox": {
+    "checked_at": "2027-01-01",
+    "result": "no-news",
+    "note": "[公式/チケット推測/festival-life(2027検索全頁)/検索] 2027情報なし"
+  },
+  "pure-rave": {
+    "checked_at": "2027-01-01",
+    "result": "no-news",
+    "note": "[公式/チケット推測/festival-life(2027検索全頁)/検索] 2027情報なし"
+  },
   "rainbow-disco-club": {
     "checked_at": "2026-11-26",
     "result": "proposed",
     "note": "2027/4/16-18 を提案（medium・駐車場日程から）"
+  },
+  "raptvana": {
+    "checked_at": "2027-01-01",
+    "result": "no-news",
+    "note": "[公式/チケット推測/festival-life(2027検索全頁)/検索] 2027情報なし"
+  },
+  "rare-groove": {
+    "checked_at": "2027-01-01",
+    "result": "no-news",
+    "note": "[festival-life/検索/太陽と音のBlog] 2027情報なし。まとめブログに2026/10/3-4 山梨シークレットキャンプ村の記載（low・公式未確認、EDITIONS に2026回なし）"
+  },
+  "re-birth-festival": {
+    "checked_at": "2027-01-01",
+    "result": "no-news",
+    "note": "[公式/チケット推測/festival-life(2027検索全頁)/検索] 2027情報なし"
+  },
+  "resonance": {
+    "checked_at": "2027-01-01",
+    "result": "no-news",
+    "note": "[公式/チケット推測/festival-life(2027検索全頁)/検索] 2027情報なし"
+  },
+  "ringo-festival": {
+    "checked_at": "2027-01-01",
+    "result": "no-news",
+    "note": "[公式/チケット推測/festival-life(2027検索全頁)/検索] 2027情報なし。festival-life の「RINGO MUSIC FES. 2027」(9/18-19) は青森・弘前の別イベント。CAMPFIREで継続が危ぶまれると記載"
   },
   "rural": {
     "checked_at": "2026-11-26",
@@ -105,12 +370,32 @@
     "note": "[festival-life/zaiko/ticket/official] 2027/7/16-19 反映済み（high）"
   },
   "samsara": {
-    "checked_at": "2026-12-15",
+    "checked_at": "2027-01-01",
+    "result": "no-news",
+    "note": "[公式/チケット推測/festival-life(2027検索全頁)/検索] 2027情報なし"
+  },
+  "sangenjaya-art-music-festival": {
+    "checked_at": "2027-01-01",
+    "result": "no-news",
+    "note": "[公式/チケット推測/festival-life(2027検索全頁)/検索] 2027情報なし"
+  },
+  "sawagi-festival": {
+    "checked_at": "2027-01-01",
     "result": "no-news",
     "note": "[公式/チケット推測/festival-life(2027検索全頁)/検索] 2027情報なし"
   },
   "signal": {
-    "checked_at": "2026-12-15",
+    "checked_at": "2027-01-01",
+    "result": "no-news",
+    "note": "[公式/チケット推測/festival-life(2027検索全頁)/検索] 2027情報なし"
+  },
+  "snow-machine-japan": {
+    "checked_at": "2026-11-26",
+    "result": "no-news",
+    "note": "[festival-life/ra/official] DB最新2027-03-02〜07が次回。2028発表なし"
+  },
+  "soul-beat-asia": {
+    "checked_at": "2027-01-01",
     "result": "no-news",
     "note": "[公式/チケット推測/festival-life(2027検索全頁)/検索] 2027情報なし"
   },
@@ -120,137 +405,42 @@
     "note": "2027/3/27-28 を提案（high）"
   },
   "sub-tide": {
-    "checked_at": "2026-12-15",
+    "checked_at": "2027-01-01",
+    "result": "no-news",
+    "note": "[公式/チケット推測/festival-life(2027検索全頁)/検索] 2027情報なし"
+  },
+  "synapse-festival": {
+    "checked_at": "2027-01-01",
+    "result": "no-news",
+    "note": "[公式/チケット推測/festival-life(2027検索全頁)/検索] 2027情報なし"
+  },
+  "takarajima-beach-cleaning-party": {
+    "checked_at": "2027-01-01",
     "result": "no-news",
     "note": "[公式/チケット推測/festival-life(2027検索全頁)/検索] 2027情報なし"
   },
   "technogaoka": {
-    "checked_at": "2026-12-15",
+    "checked_at": "2027-01-01",
     "result": "no-news",
     "note": "[公式/チケット推測/festival-life(2027検索全頁)/検索] 2027情報なし"
   },
   "the-star-festival": {
-    "checked_at": "2026-12-15",
+    "checked_at": "2027-01-01",
     "result": "no-news",
-    "note": "[公式/zaiko/festival-life(2027検索全頁)/検索] 2027未発表（japantravelの「2027」は日程未確定の汎用ページ）"
+    "note": "[公式/zaiko(2027kyoto=404)/festival-life/検索] 2027未発表（japantravel の「Mid May 2027」は日程未確定の旧ページ）"
+  },
+  "topia": {
+    "checked_at": "2027-01-01",
+    "result": "no-news",
+    "note": "[公式/チケット推測/festival-life(2027検索全頁)/検索] 2027情報なし"
   },
   "transcendence": {
     "checked_at": "2026-11-26",
     "result": "proposed",
     "note": "[festival-life/ra/official] 2027/5/8-10 反映済み（high・公式）"
   },
-  "waifu": {
-    "checked_at": "2026-12-15",
-    "result": "no-news",
-    "note": "[公式/チケット推測/festival-life(2027検索全頁)/検索] 2027情報なし"
-  },
-  "bonna-pot": {
-    "checked_at": "2026-12-15",
-    "result": "no-news",
-    "note": "[公式/チケット推測/festival-life(2027検索全頁)/検索] 2027情報なし"
-  },
-  "lab": {
-    "checked_at": "2026-12-15",
-    "result": "no-news",
-    "note": "[公式/チケット推測/festival-life(2027検索全頁)/検索] 2027情報なし"
-  },
-  "axiom": {
-    "checked_at": "2026-12-15",
-    "result": "no-news",
-    "note": "[公式/チケット推測/festival-life(2027検索全頁)/検索] 2027情報なし"
-  },
-  "balance": {
-    "checked_at": "2026-12-15",
-    "result": "no-news",
-    "note": "[公式/チケット推測/festival-life(2027検索全頁)/検索] 2027情報なし"
-  },
-  "euphoria": {
-    "checked_at": "2026-12-15",
-    "result": "no-news",
-    "note": "[公式/チケット推測/festival-life(2027検索全頁)/検索] 2027情報なし"
-  },
-  "one-music-camp": {
-    "checked_at": "2026-12-15",
-    "result": "hiatus",
-    "note": "[公式/検索] 2026回は2027年へ延期と公式発表（2026/5/1）。2027の日程は未発表"
-  },
-  "gampeki": {
-    "checked_at": "2026-11-26",
-    "result": "ended",
-    "note": "[official] 公式タイトル「岩壁音楽祭 THE FINAL」。2025で終了"
-  },
-  "rare-groove": {
-    "checked_at": "2026-12-15",
-    "result": "no-news",
-    "note": "[festival-life(2027検索全頁)/検索/sunflowers-of-today] 2027情報なし。個人ブログに2026/10/3-4開催の記載（EDITIONSに2026回なし・確度low）"
-  },
-  "asagiri-jam": {
-    "checked_at": "2026-12-15",
-    "result": "hiatus",
-    "note": "[公式] 2026は休止。公式に「2027年の開催に向けて準備」とあるが日程未発表"
-  },
-  "one-park-riverfes": {
-    "checked_at": "2026-12-15",
-    "result": "hiatus",
-    "note": "[公式/チケット推測/festival-life(2027検索全頁)/検索] 2027情報なし。前回: [festival-life/official] 公式2026.06.08で2026開催見送り。2027は検討中で日程未定"
-  },
-  "brightness": {
-    "checked_at": "2026-12-15",
-    "result": "no-news",
-    "note": "[公式/チケット推測/festival-life(2027検索全頁)/検索] 2027情報なし"
-  },
-  "midnight-cult-rave": {
-    "checked_at": "2026-12-15",
-    "result": "no-news",
-    "note": "[公式/チケット推測/festival-life(2027検索全頁)/検索] 2027情報なし"
-  },
-  "mirrorball-village": {
-    "checked_at": "2026-12-15",
-    "result": "no-news",
-    "note": "[公式/チケット推測/festival-life(2027検索全頁)/検索] 2027情報なし"
-  },
-  "iyasaka-rave-festival": {
-    "checked_at": "2026-12-15",
-    "result": "no-news",
-    "note": "[公式/チケット推測/festival-life(2027検索全頁)/検索] 2027情報なし"
-  },
-  "e-groove": {
-    "checked_at": "2026-12-15",
-    "result": "no-news",
-    "note": "[公式/チケット推測/festival-life(2027検索全頁)/検索] 2027情報なし"
-  },
-  "hacha-mecha": {
-    "checked_at": "2026-12-15",
-    "result": "no-news",
-    "note": "[公式/チケット推測/festival-life(2027検索全頁)/検索] 2027情報なし"
-  },
-  "global-ark": {
-    "checked_at": "2026-12-15",
-    "result": "no-news",
-    "note": "[公式/チケット推測/festival-life(2027検索全頁)/検索] 2027情報なし"
-  },
-  "bondisco": {
-    "checked_at": "2026-12-15",
-    "result": "no-news",
-    "note": "[公式/チケット推測/festival-life(2027検索全頁)/検索] 2027情報なし"
-  },
-  "yamauto": {
-    "checked_at": "2026-12-15",
-    "result": "no-news",
-    "note": "[公式/チケット推測/festival-life(2027検索全頁)/検索] 2027情報なし"
-  },
-  "one-park-festival": {
-    "checked_at": "2026-12-15",
-    "result": "no-news",
-    "note": "[公式/チケット推測/festival-life(2027検索全頁)/検索] 2027情報なし"
-  },
-  "big-fun": {
-    "checked_at": "2026-12-15",
-    "result": "no-news",
-    "note": "[公式/チケット推測/festival-life(2027検索全頁)/検索] 2027情報なし"
-  },
-  "re-birth-festival": {
-    "checked_at": "2026-12-15",
+  "treks": {
+    "checked_at": "2027-01-01",
     "result": "no-news",
     "note": "[公式/チケット推測/festival-life(2027検索全頁)/検索] 2027情報なし"
   },
@@ -259,209 +449,24 @@
     "result": "proposed",
     "note": "2027/9/18-19 反映済み（high）"
   },
-  "colors-presents-soundcamp": {
-    "checked_at": "2026-12-15",
+  "waifu": {
+    "checked_at": "2027-01-01",
     "result": "no-news",
-    "note": "[公式/チケット推測/festival-life(2027検索全頁)/検索] 2027情報なし"
-  },
-  "circus": {
-    "checked_at": "2026-12-15",
-    "result": "no-news",
-    "note": "[公式/チケット推測/festival-life(2027検索全頁)/検索] 2027情報なし"
-  },
-  "odyssey": {
-    "checked_at": "2026-12-15",
-    "result": "no-news",
-    "note": "[公式/チケット推測/festival-life(2027検索全頁)/検索] 2027情報なし"
-  },
-  "otsukimi": {
-    "checked_at": "2026-12-15",
-    "result": "no-news",
-    "note": "[公式/チケット推測/festival-life(2027検索全頁)/検索] 2027情報なし"
-  },
-  "ffkt": {
-    "checked_at": "2026-12-15",
-    "result": "no-news",
-    "note": "[公式/チケット推測/festival-life(2027検索全頁)/検索] 2027情報なし"
-  },
-  "ringo-festival": {
-    "checked_at": "2026-12-15",
-    "result": "no-news",
-    "note": "[公式/チケット推測/festival-life(2027検索全頁)/検索] 2027情報なし"
-  },
-  "synapse-festival": {
-    "checked_at": "2026-12-15",
-    "result": "no-news",
-    "note": "[公式/チケット推測/festival-life(2027検索全頁)/検索] 2027情報なし"
-  },
-  "each-story": {
-    "checked_at": "2026-12-15",
-    "result": "no-news",
-    "note": "[公式/チケット推測/festival-life(2027検索全頁)/検索] 2027情報なし"
-  },
-  "labyrinth": {
-    "checked_at": "2026-12-15",
-    "result": "no-news",
-    "note": "[公式/チケット推測/festival-life(2027検索全頁)/検索] 2027情報なし"
-  },
-  "treks": {
-    "checked_at": "2026-12-15",
-    "result": "no-news",
-    "note": "[公式/チケット推測/festival-life(2027検索全頁)/検索] 2027情報なし"
-  },
-  "intergalactic": {
-    "checked_at": "2026-12-15",
-    "result": "no-news",
-    "note": "[公式/チケット推測/festival-life(2027検索全頁)/検索] 2027情報なし"
-  },
-  "annahme": {
-    "checked_at": "2026-12-15",
-    "result": "no-news",
-    "note": "[公式/チケット推測/festival-life(2027検索全頁)/検索] 2027情報なし"
-  },
-  "lost-find": {
-    "checked_at": "2026-12-15",
-    "result": "no-news",
-    "note": "[公式/チケット推測/festival-life(2027検索全頁)/検索] 2027情報なし"
+    "note": "[公式/チケット推測/festival-life(2027検索全頁)/検索] 2027/1/9 の渋谷R Lounge回はクラブ開催で野外回ではない。野外回の2027情報なし"
   },
   "wonderfruit-kyoto": {
-    "checked_at": "2026-12-15",
-    "result": "no-news",
-    "note": "[公式/チケット推測/festival-life(2027検索全頁)/検索] 2027情報なし"
-  },
-  "sawagi-festival": {
-    "checked_at": "2026-12-15",
-    "result": "no-news",
-    "note": "[公式/チケット推測/festival-life(2027検索全頁)/検索] 2027情報なし"
-  },
-  "topia": {
-    "checked_at": "2026-12-15",
-    "result": "no-news",
-    "note": "[公式/チケット推測/festival-life(2027検索全頁)/検索] 2027情報なし"
-  },
-  "festival-de-frue": {
-    "checked_at": "2026-12-15",
-    "result": "proposed",
-    "note": "[search/公式shop抜粋/festival-life抜粋] 2027/11/13-14 を提案（high・ユーザー確認済み）"
-  },
-  "grow-the-culture-open-air": {
-    "checked_at": "2026-12-15",
-    "result": "no-news",
-    "note": "[公式/festival-life(2027検索全頁)/検索] 2027情報なし。検索抜粋で「2026回で終了」とのX投稿の言及あり（公式本文では未確認）"
-  },
-  "prox": {
-    "checked_at": "2026-12-15",
-    "result": "no-news",
-    "note": "[公式/チケット推測/festival-life(2027検索全頁)/検索] 2027情報なし"
-  },
-  "sangenjaya-art-music-festival": {
-    "checked_at": "2026-12-15",
-    "result": "no-news",
-    "note": "[公式/チケット推測/festival-life(2027検索全頁)/検索] 2027情報なし"
-  },
-  "mutek": {
-    "checked_at": "2026-12-15",
-    "result": "no-news",
-    "note": "[公式/チケット推測/festival-life(2027検索全頁)/検索] 2027情報なし"
-  },
-  "soul-beat-asia": {
-    "checked_at": "2026-12-15",
-    "result": "no-news",
-    "note": "[公式/チケット推測/festival-life(2027検索全頁)/検索] 2027情報なし"
-  },
-  "snow-machine-japan": {
-    "checked_at": "2026-11-26",
-    "result": "no-news",
-    "note": "[festival-life/ra/official] DB最新2027-03-02〜07が次回。2028発表なし"
-  },
-  "takarajima-beach-cleaning-party": {
-    "checked_at": "2026-12-15",
-    "result": "no-news",
-    "note": "[公式/チケット推測/festival-life(2027検索全頁)/検索] 2027情報なし"
-  },
-  "pure-rave": {
-    "checked_at": "2026-12-15",
-    "result": "no-news",
-    "note": "[公式/チケット推測/festival-life(2027検索全頁)/検索] 2027情報なし"
-  },
-  "delta-commit": {
-    "checked_at": "2026-12-15",
-    "result": "no-news",
-    "note": "[公式/チケット推測/festival-life(2027検索全頁)/検索] 2027情報なし"
-  },
-  "ishinoko": {
-    "checked_at": "2026-12-15",
-    "result": "no-news",
-    "note": "[公式/チケット推測/festival-life(2027検索全頁)/検索] 2027情報なし"
-  },
-  "music": {
-    "checked_at": "2026-12-15",
-    "result": "no-news",
-    "note": "[公式/チケット推測/festival-life(2027検索全頁)/検索] 2027情報なし"
-  },
-  "dream-festival": {
-    "checked_at": "2026-12-15",
-    "result": "no-news",
-    "note": "[公式/チケット推測/festival-life(2027検索全頁)/検索] 2027情報なし"
-  },
-  "halola-camp": {
-    "checked_at": "2026-12-15",
-    "result": "no-news",
-    "note": "[公式/チケット推測/festival-life(2027検索全頁)/検索] 2027情報なし"
-  },
-  "car-multimedia": {
-    "checked_at": "2026-12-15",
-    "result": "no-news",
-    "note": "[公式/チケット推測/festival-life(2027検索全頁)/検索] 2027情報なし"
-  },
-  "loa-lost-paradise": {
-    "checked_at": "2026-12-15",
-    "result": "no-news",
-    "note": "[公式/チケット推測/festival-life(2027検索全頁)/検索] 2027情報なし"
-  },
-  "fabulous": {
-    "checked_at": "2026-12-15",
-    "result": "no-news",
-    "note": "[公式/チケット推測/festival-life(2027検索全頁)/検索] 2027情報なし"
-  },
-  "forest-sound-camp": {
-    "checked_at": "2026-12-15",
-    "result": "no-news",
-    "note": "[公式/チケット推測/festival-life(2027検索全頁)/検索] 2027情報なし"
-  },
-  "detox": {
-    "checked_at": "2026-12-15",
-    "result": "no-news",
-    "note": "[公式/チケット推測/festival-life(2027検索全頁)/検索] 2027情報なし"
-  },
-  "denki-bodhisattva": {
-    "checked_at": "2026-12-15",
-    "result": "no-news",
-    "note": "[公式/チケット推測/festival-life(2027検索全頁)/検索] 2027情報なし"
-  },
-  "parallel-world": {
-    "checked_at": "2026-12-15",
-    "result": "no-news",
-    "note": "[公式/チケット推測/festival-life(2027検索全頁)/検索] 2027情報なし"
-  },
-  "raptvana": {
-    "checked_at": "2026-12-15",
+    "checked_at": "2027-01-01",
     "result": "no-news",
     "note": "[公式/チケット推測/festival-life(2027検索全頁)/検索] 2027情報なし"
   },
   "wormhole": {
-    "checked_at": "2026-12-15",
+    "checked_at": "2027-01-01",
     "result": "no-news",
     "note": "[公式/チケット推測/festival-life(2027検索全頁)/検索] 2027情報なし"
   },
-  "resonance": {
-    "checked_at": "2026-12-15",
-    "result": "no-news",
-    "note": "[公式/チケット推測/festival-life(2027検索全頁)/検索] 2027情報なし"
-  },
-  "nippachi": {
-    "checked_at": "2026-12-15",
-    "result": "no-news",
-    "note": "[公式/festival-life(2027検索全頁)/検索/RA] 2026/12/12東京回まで。2027未発表"
+  "yamauto": {
+    "checked_at": "2027-01-01",
+    "result": "proposed",
+    "note": "[公式/festival-life/検索] 開催済みの2026回（8/22-30）を EDITIONS 抜けとして提案（high）。2027は未発表"
   }
 }
