@@ -2939,7 +2939,7 @@ function buildArticleArtistData(){
   return out;
 }
 
-function updateArticlePreview(html, force, festivalsChecked = false){
+function updateArticlePreview(html, force, festivalsChecked = false, articlesChecked = false){
   const el = document.getElementById('ar-preview-content');
   if (!el) return;
   // プレビューが閉じている間は再描画しない（開いた時に反映）
@@ -2962,13 +2962,23 @@ function updateArticlePreview(html, force, festivalsChecked = false){
   if (!trimmed || trimmed === '<p><br></p>') {
     el.innerHTML = '<div class="ar-prev-empty">本文を書くとここにプレビューが表示されます</div>';
   } else {
-    const entityHtml = resolveEntityLinksPreview(trimmed);
+    if (!articlesChecked && /\[\[article(?:-card|-list)?:/.test(trimmed) && !readSheetCache('article')) {
+      ensureSheetCache('article').then(() => {
+        if (_lastPreviewHtml === trimmed) {
+          _lastPreviewHtml = null;
+          updateArticlePreview(undefined, false, festivalsChecked, true);
+        }
+      });
+      return;
+    }
+    const articleRows = readSheetCache('article') || [];
+    const entityHtml = resolveEntityLinksPreview(trimmed, articleRows);
     const shortcodeApi = globalThis.TJArticleShortcodes;
     if (shortcodeApi?.renderArticleShortcodes) {
       try {
         if (!festivalsChecked && entityHtml.includes('[[event|')) {
           loadArticlePreviewFestivals(entityHtml).then(() => {
-            if (_lastPreviewHtml === trimmed) updateArticlePreview(undefined, true, true);
+            if (_lastPreviewHtml === trimmed) updateArticlePreview(undefined, true, true, articlesChecked);
           }).catch(error => console.warn('記事プレビューのフェス情報を確認できません', error));
         }
         const festivalRows = articleFestivalRows();
@@ -2977,6 +2987,7 @@ function updateArticlePreview(html, force, festivalsChecked = false){
           lang: document.documentElement.lang === 'en' ? 'en' : 'ja',
           festivalData: buildArticleFestivalData(festivalRows),
           artistData: buildArticleArtistData(),
+          articles: articleRows, articleId: previewArticleValue_('ar-id'),
           missing: articleFestivalMissing,
           ...(festivalIds.length ? { festivalIds } : {})
         }).html;
@@ -3003,7 +3014,7 @@ function renderArticleFxPreview(root){
   let figIndex = 0;
   images.forEach((img) => {
     if (img.closest('.preview-fx-img')) return;
-    if (img.closest('.tj-event, .tj-artist-card')) return;
+    if (img.closest('.tj-event, .tj-artist-card, .tj-article-card, .tj-article-row')) return;
     figIndex++;
     const originalSrc = img.getAttribute('src');
     const originalAlt = img.getAttribute('alt') || '';
@@ -3164,13 +3175,15 @@ async function previewRenderBody_(body){
   const cachedArtists = readSheetCache('artist');
   const artists = Array.isArray(cachedArtists) && cachedArtists.length ? cachedArtists : (ARTIST_DB || []);
   const linkedArtists = shortcodeApi?.autolinkArtists ? shortcodeApi.autolinkArtists(String(body || ''), artists) : String(body || '');
-  const entityHtml = resolveEntityLinksPreview(linkedArtists);
+  const articleRows = /\[\[article(?:-card|-list)?:/.test(linkedArtists) ? await ensureSheetCache('article') : [];
+  const entityHtml = resolveEntityLinksPreview(linkedArtists, articleRows || []);
   if (!shortcodeApi?.renderArticleShortcodes) return entityHtml;
   await loadArticlePreviewFestivals(entityHtml);
   const festivalRows = articleFestivalRows();
   const festivalIds = festivalRows.map(r => r.id).filter(Boolean);
   return shortcodeApi.renderArticleShortcodes(entityHtml, {
     lang: 'ja', festivalData: buildArticleFestivalData(festivalRows), artistData: buildArticleArtistData(),
+    articles: articleRows || [], articleId: previewArticleValue_('ar-id'),
     missing: articleFestivalMissing,
     ...(festivalIds.length ? { festivalIds } : {})
   }).html;
@@ -3178,7 +3191,7 @@ async function previewRenderBody_(body){
 function writeArticleSimplePreview_(win, title, body){
   const safeBody = String(body || '').replace(/<script/gi, '&lt;script');
   win.document.open();
-      win.document.write(`<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title><link rel="stylesheet" href="/common.css?v=72"><link rel="stylesheet" href="/detail.css?v=134"><link rel="stylesheet" href="/article-fx.css?v=30"><style>/* フォールバックでは common.js を読まないためネイティブカーソルに戻す */*{cursor:auto !important}a,button,[role="button"],summary{cursor:pointer !important}</style></head><body><main class="article-detail"><div class="article-detail-inner"><div class="article-meta-top"><span class="cat-pill">ARTICLE PREVIEW</span></div><h1>${esc(title)}</h1><div class="article-body">${safeBody}</div></div></main><script src="/article-fx.js?v=22"><\/script></body></html>`);
+      win.document.write(`<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title><link rel="stylesheet" href="/common.css?v=72"><link rel="stylesheet" href="/detail.css?v=134"><link rel="stylesheet" href="/article-fx.css?v=30"><link rel="stylesheet" href="/article-integrated-links.css?v=1"><style>/* フォールバックでは common.js を読まないためネイティブカーソルに戻す */*{cursor:auto !important}a,button,[role="button"],summary{cursor:pointer !important}</style></head><body><main class="article-detail"><div class="article-detail-inner"><div class="article-meta-top"><span class="cat-pill">ARTICLE PREVIEW</span></div><h1>${esc(title)}</h1><div class="article-body">${safeBody}</div></div></main><script src="/article-fx.js?v=23"><\/script></body></html>`);
   win.document.close();
 }
 async function openArticleGeneratedPreview(){
@@ -3249,6 +3262,14 @@ async function openArticleGeneratedPreview(){
     }
     if (!templateDoc) throw new Error(templateError || '公開済みの記事テンプレートが見つかりません');
     const doc = templateDoc;
+    if (renderedBody.includes('class="tj-article-') && !doc.querySelector('link[href^="/article-integrated-links.css"]')) {
+      const styles = doc.createElement('link');
+      styles.rel = 'stylesheet';
+      styles.href = '/article-integrated-links.css?v=1';
+      doc.head.appendChild(styles);
+    }
+    const articleFx = doc.querySelector('script[src^="/article-fx.js"]');
+    if (articleFx) articleFx.src = '/article-fx.js?v=23';
     const inner = doc.querySelector('.article-detail-inner');
     const oldVisual = inner.querySelector('.article-hero, .article-meta-top');
     const oldH1 = Array.from(inner.children).find(el => el.tagName === 'H1');
@@ -3942,6 +3963,11 @@ function insertArticleShortcode(text, options = {}){
       const fragment = source.value.slice(from, start) + esc(value) + source.value.slice(end, to);
       const block = globalThis.TJArticleShortcodes.replaceEmbedBlocks(fragment, raw => '<p>[[embed|' + raw + ']]</p>');
       source.setRangeText(block, from, to, 'end');
+    } else if (options.articleBlock) {
+      const paragraph = Array.from(source.value.matchAll(/<p(?:\s[^>]*)?>[\s\S]*?<\/p>/gi))
+        .find(match => match.index < start && start < match.index + match[0].length);
+      const offset = paragraph ? paragraph.index + paragraph[0].length : start;
+      source.setRangeText('<p>' + esc(value) + '</p>\n', offset, paragraph ? offset : end, 'end');
     } else {
       source.setRangeText(insertion, start, end, 'end');
     }
@@ -4036,6 +4062,7 @@ const ARTICLE_BODY_HELP = [
     { name: '公開時に自動で', how: '画面幅ごとの派生画像（srcset）、幅・高さの属性（表示のガタつき防止）、遅延読み込み、スクロールで現れる演出、FIG.01 のような図版番号', note: '', action: null }
   ]},
   { title: '3. ブロック（本文に1行書くと、公開時にまとまった部品になる）', items: [
+    { name: '記事カード・記事一覧', how: '「記事カード」→ カード（1本）または一覧（複数）→ 公開済みの記事を選ぶ', note: '一覧は1〜8件。選択順に並び、見出しを指定できます', action: 'openArticleCardPicker' },
     { name: 'イベントカード', how: '「📦 イベントカード」→ フォーム入力 → [[event|名前|日程|場所|URL|出演者|補足|フェスID]]', note: '日程・名前・場所・LINEUP・公式リンク。フェスIDを選ぶと写真と最新 LINEUP が自動で入り、フェス詳細へリンク', action: 'openArticleEventForm' },
     { name: '開催カレンダー', how: '「📅 カレンダーを挿入」→ [[calendar]]（[[calendar|2026-12〜2027-02]] で月を絞れる）', note: 'その記事のイベントカードを月ごとに自動で一覧化。カードが0件だとエラー', action: 'insertArticleCalendar' },
     { name: 'アーティストカード', how: '「＠ ID」→ アーティストを検索 → 行の右の「▣ カード」→ [[artist-card:dj-nobu]]（|一言 を足せる）', note: '写真・名前・ジャンル・拠点・経歴の冒頭・SNS。中身はスプレッドシート ARTISTS から。一言を書くと経歴の代わりに出る', action: 'toggleEntityLinkMenu' },
@@ -4136,6 +4163,114 @@ function openArticleBodyHelp(){
     if (typeof window[action] === 'function') window[action]();
     else toast('この機能は開けませんでした', 'warning');
   });
+}
+
+async function articleReferenceSaveError(payload){
+  const api = globalThis.TJArticleShortcodes;
+  const rows = await ensureSheetCache('article');
+  if (!api || !rows) return '記事の参照先を確認できません。記事一覧を読み込んでから保存してください。';
+  try {
+    api.validateArticleReferences(payload.body, rows, payload.id);
+    api.validateArticleReferences(payload.body_en, rows, payload.id);
+    return '';
+  } catch (error) {
+    return error.message;
+  }
+}
+
+async function openArticleCardPicker(){
+  if (document.getElementById('ar-article-card-picker')) return;
+  const trigger = document.getElementById('ar-article-card-toggle');
+  const range = articleQuill?.getSelection() || undefined;
+  const self = previewArticleValue_('ar-id');
+  const dialog = document.createElement('dialog');
+  dialog.id = 'ar-article-card-picker';
+  dialog.className = 'dialog-box';
+  dialog.setAttribute('aria-labelledby', 'ar-article-card-picker-title');
+  dialog.innerHTML = `<h3 id="ar-article-card-picker-title">記事カード</h3>
+    <div class="form-group">
+      <label for="ar-article-card-format">表示形式</label>
+      <select id="ar-article-card-format"><option value="card">カード（1本）</option><option value="list">一覧（複数）</option></select>
+    </div>
+    <div class="form-group" id="ar-article-heading-field" hidden>
+      <label for="ar-article-heading">見出し（任意）</label>
+      <input id="ar-article-heading" type="text" placeholder="RELATED ARTICLES">
+    </div>
+    <div class="form-group">
+      <label for="ar-article-card-search">公開済みの記事を検索</label>
+      <input id="ar-article-card-search" type="search" autofocus>
+    </div>
+    <div class="ar-article-card-results" id="ar-article-card-results"></div>
+    <div class="label-hint" id="ar-article-card-selected" role="status">記事一覧を読み込み中…</div>
+    <div class="btn-row"><button type="button" class="btn" id="ar-article-card-cancel">キャンセル</button>
+      <button type="button" class="btn btn-accent" id="ar-article-card-insert" disabled>本文に挿入</button></div>`;
+  document.body.appendChild(dialog);
+  const field = id => dialog.querySelector('#ar-article-' + id);
+  const mode = field('card-format');
+  const search = field('card-search');
+  const results = field('card-results');
+  const status = field('card-selected');
+  const insert = field('card-insert');
+  const selected = new Map();
+  let rows = [];
+  const render = () => {
+    const query = search.value.trim().toLowerCase();
+    results.replaceChildren();
+    for (const row of rows) {
+      if (!`${row.id} ${row.title || ''} ${row.title_en || ''}`.toLowerCase().includes(query)) continue;
+      const label = document.createElement('label');
+      const choice = document.createElement('input');
+      choice.type = mode.value === 'list' ? 'checkbox' : 'radio';
+      choice.name = 'ar-article-choice';
+      choice.checked = selected.has(row.id);
+      choice.disabled = mode.value === 'list' && selected.size >= 8 && !choice.checked;
+      choice.addEventListener('change', () => {
+        if (mode.value === 'card') selected.clear();
+        if (choice.checked) selected.set(row.id, row.title || row.id);
+        else selected.delete(row.id);
+        updateSelection();
+        for (const input of results.querySelectorAll('input[type="checkbox"]')) {
+          input.disabled = selected.size >= 8 && !input.checked;
+        }
+      });
+      label.append(choice, document.createTextNode(row.title || row.id));
+      results.appendChild(label);
+    }
+    if (!results.children.length && rows.length) results.textContent = '該当する記事がありません';
+  };
+  const updateSelection = () => {
+    status.textContent = selected.size ? [...selected.values()].join(' → ') : '記事を選んでください';
+    insert.disabled = selected.size === 0;
+  };
+  mode.addEventListener('change', () => {
+    field('heading-field').hidden = mode.value !== 'list';
+    if (mode.value === 'card' && selected.size > 1) selected.clear();
+    render();
+    updateSelection();
+  });
+  search.addEventListener('input', render);
+  dialog.addEventListener('close', () => {
+    dialog.remove();
+    if (dialog.returnValue !== 'insert') trigger?.focus();
+  });
+  field('card-cancel').addEventListener('click', () => dialog.close());
+  insert.addEventListener('click', () => {
+    const heading = mode.value === 'list' ? normalizeShortcodeValue(field('heading').value) : '';
+    dialog.close('insert');
+    insertArticleShortcode(`[[article-${mode.value}:${[...selected.keys()].join(',')}${heading ? '|' + heading : ''}]]`, { range, articleBlock: true });
+  });
+  dialog.showModal();
+  const articles = await ensureSheetCache('article');
+  if (!dialog.open) return;
+  const api = globalThis.TJArticleShortcodes;
+  if (!articles || !api) {
+    status.textContent = '記事一覧を読み込めませんでした。';
+    return;
+  }
+  rows = articles.filter(row => /^[a-z0-9-]+$/.test(row.id) && row.id !== self && api.isArticleReferencePublished(row));
+  render();
+  updateSelection();
+  if (!rows.length) status.textContent = '選べる公開済みの記事がありません。';
 }
 
 function openArticleEventForm(){
@@ -4579,8 +4714,12 @@ function openArticleDetailsForm(){
 }
 
 /* プレビュー用: ショートコードをリンク表示に変換 */
-function resolveEntityLinksPreview(html){
+function resolveEntityLinksPreview(html, articleRows = []){
   return String(html || '').replace(/\[\[(festival|artist|venue|article):([a-z0-9-]+)(?:\|([^\]]+))?\]\]/g, (m, type, id, label) => {
+    const renderArticleLink = globalThis.TJArticleShortcodes?.renderArticleInlineLink;
+    if (type === 'article' && renderArticleLink) {
+      return renderArticleLink(id, label, articleRows.find(row => row.id === id), 'ja');
+    }
     let name = label;
     if (!name){
       if (type === 'artist'){ const a = (ARTIST_DB||[]).find(x => x.id === id); name = a && a.name; }
@@ -8526,7 +8665,7 @@ function savedNextStepMessage_(section, payload){
     : '保存しました。サイトに出すには管理者が「サイトに公開」を押します';
 }
 
-function saveEdit(section){
+async function saveEdit(section){
   const state=editState[section];
   let autoEditionYear='';
   if(!state)return;
@@ -8614,7 +8753,13 @@ function saveEdit(section){
   // Publishing fields をマージ（author以外）
   if(section !== 'author') Object.assign(payload, getPubFields(section));
   else Object.assign(payload,{lastEditedAt:new Date().toISOString(),lastEditedBy:cmsEditorName()||'editor'});
-  if(section === 'article') prepareArticlePayload_(payload);
+  if(section === 'article'){
+    prepareArticlePayload_(payload);
+    if (/\[\[article-(?:card|list):/.test(payload.body + '\n' + payload.body_en)) {
+      const error = await articleReferenceSaveError(payload);
+      if (error) return aiFail('記事保存', error);
+    }
+  }
 
   // 新規登録だけでなく既存Festivalの編集も同じ入口検査を通す。
   // 保存後にEDITIONSや座標の不正が発覚すると、Publish時まで気づけないため。
@@ -9904,7 +10049,7 @@ async function removeTrashPermanent(id){
 /* ==============================================================
    SUBMIT TO SHEET (new row)
    ============================================================== */
-function submitToSheet(section){
+async function submitToSheet(section){
   if (section === 'article') flushArticleEditorSync();
   let payload, autoCreatedEditionYear='';
   if(section==='venue'){
@@ -9960,7 +10105,13 @@ function submitToSheet(section){
   }
   // Publishing fields をマージ（author以外）
   if(section !== 'author') Object.assign(payload, getPubFields(section));
-  if(section === 'article') prepareArticlePayload_(payload);
+  if(section === 'article'){
+    prepareArticlePayload_(payload);
+    if (/\[\[article-(?:card|list):/.test(payload.body + '\n' + payload.body_en)) {
+      const error = await articleReferenceSaveError(payload);
+      if (error) return aiFail('記事保存', error);
+    }
+  }
   // バリデーション
   const errors = validateBeforeSave(section, payload);
   if(errors.length){

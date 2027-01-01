@@ -54,7 +54,7 @@
     var imgs = [].slice.call(body.querySelectorAll('img'));
     var figIndex = 0;
     imgs.forEach(function(img){
-      if (img.closest('figure.fx-img, .tj-event, .tj-artist-card, .article-inline-story')) return; // 処理済みの画像とカードのサムネイルを除く
+      if (img.closest('figure.fx-img, .tj-event, .tj-artist-card, .tj-article-card, .tj-article-row, .article-inline-story')) return; // 処理済みの画像とカードのサムネイルを除く
       var p = img.closest('p');
       var textOnly = p && p.textContent.trim() === '' && p.querySelectorAll('img').length === 1;
       var host = textOnly ? p : img;           // 画像単独の<p>なら<p>ごと置換
