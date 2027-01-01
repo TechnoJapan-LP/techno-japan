@@ -667,7 +667,88 @@ function replaceEmbedBlocks(html, render) {
   });
 }
 
-function renderArticleShortcodes(source, { lang = 'en', festivalIds, festivalData, artistData, now, warn, missing, placeJa } = {}) {
+const ARTICLE_BLOCK_MARK = /\[\[article-(?:card|list):/;
+const ARTICLE_BLOCK_PARAGRAPH = /<p(?:\s[^>]*)?>\s*(\[\[(article-card|article-list):([^\]\r\n]*)\]\])\s*<\/p>/gi;
+
+function articleLinkPath(id, lang) {
+  return `${lang === 'en' ? '/en' : ''}/articles/${encodeURIComponent(id)}.html`;
+}
+
+function articleReferenceTitle(article, lang) {
+  const title = String((lang === 'en' && String(article?.title_en || '').trim()) || article?.title || '').trim();
+  const separator = title.indexOf(' | ');
+  return separator < 0 ? { name: title, subtitle: '' } : {
+    name: title.slice(0, separator).trim(),
+    subtitle: title.slice(separator + 3).trim(),
+  };
+}
+
+function renderArticleInlineLink(id, label, article, lang) {
+  const text = label || articleReferenceTitle(article, lang).name || id;
+  return `<a class="entity-link" href="${articleLinkPath(id, lang)}">${escapeHtml(text)}</a>`;
+}
+
+function isArticleReferencePublished(article) {
+  // 空欄は既存の公開記事。予約のままの行は編集部が公開済みに切り替えるまで選ばない。
+  return Boolean(article) && !['draft', 'scheduled'].includes(String(article.status || '').trim().toLowerCase());
+}
+
+function articleBlockEntries(source, articles, articleId) {
+  const lookup = new Map((articles || []).map(article => [String(article.id || '').trim(), article]));
+  const text = String(source || '');
+  const entries = [];
+  const remainder = text.replace(ARTICLE_BLOCK_PARAGRAPH, (paragraph, shortcode, type, payload) => {
+    const fail = message => { throw new Error(`${articleId || '(no-id)'}: ${shortcode} — ${message}`); };
+    const list = type === 'article-list';
+    const separator = payload.indexOf('|');
+    const ids = (separator < 0 ? payload : payload.slice(0, separator)).split(',').map(id => id.trim());
+    if (ids.length > (list ? 8 : 1) || ids.some(id => !/^[a-z0-9-]+$/.test(id)) || (!list && separator >= 0)) {
+      fail(list ? '記事IDを1〜8個指定してください' : '記事IDを1個指定してください');
+    }
+    const records = ids.map(id => {
+      if (id === articleId) fail(`自分自身の記事は紹介できません（${id}）`);
+      const article = lookup.get(id);
+      if (!article) fail(`記事IDが存在しません（${id}）`);
+      if (!isArticleReferencePublished(article)) fail(`公開済みの記事を指定してください（${id}）`);
+      return article;
+    });
+    const heading = (separator < 0 ? '' : decodeHtmlEntities(payload.slice(separator + 1)).trim()) || 'RELATED ARTICLES';
+    entries.push({ list, records, heading });
+    return '';
+  });
+  const malformed = remainder.match(/\[\[article-(?:card|list):[^\r\n<]*/);
+  if (malformed) throw new Error(`${articleId || '(no-id)'}: ${malformed[0]} — 1行・1段落で書いてください`);
+  return entries;
+}
+
+function validateArticleReferences(source, articles, articleId) {
+  if (ARTICLE_BLOCK_MARK.test(source)) articleBlockEntries(source, articles, articleId);
+}
+
+function renderArticleReference(article, lang, list) {
+  const { name, subtitle } = articleReferenceTitle(article, lang);
+  const rawImage = String(article.image || '').trim();
+  const imageUrl = rawImage && (/^[a-z][a-z0-9+.-]*:|^\/\//i.test(rawImage)
+    ? safeUrl(rawImage) : '/' + rawImage.replace(/^\/+/, ''));
+  const photo = imageUrl ? `<img class="${list ? 'tj-article-row-photo' : 'tj-article-card-photo'}" src="${escapeHtml(imageUrl)}" alt="" loading="lazy" decoding="async" width="${list ? 96 : 240}" height="${list ? 64 : 160}">` : '';
+  const metadata = [article.category, String(article.date || '').split('/')[0].replace(/-/g, '.')].filter(Boolean).join(' · ');
+  const meta = !list && metadata ? `<span class="tj-article-meta">${escapeHtml(metadata)}</span>` : '';
+  return `<a class="${list ? 'tj-article-row' : 'tj-article-card'}${photo ? ' has-photo' : ''}" href="${articleLinkPath(article.id, lang)}">${photo}<span class="tj-article-copy">${meta}<strong class="tj-article-name">${escapeHtml(name || article.id)}</strong>${subtitle ? `<span class="tj-article-subtitle">${escapeHtml(subtitle)}</span>` : ''}${list ? '' : '<span class="tj-article-read" aria-hidden="true">READ →</span>'}</span>${list ? '<span class="tj-article-arrow" aria-hidden="true">→</span>' : ''}</a>`;
+}
+
+function renderArticleReferenceBlocks(source, articles, articleId, lang) {
+  if (!ARTICLE_BLOCK_MARK.test(source)) return source;
+  const entries = articleBlockEntries(source, articles, articleId);
+  let index = 0;
+  return source.replace(ARTICLE_BLOCK_PARAGRAPH, () => {
+    const { list, records, heading } = entries[index++];
+    if (!list) return renderArticleReference(records[0], lang, false);
+    const items = records.map(article => `<li>${renderArticleReference(article, lang, true)}</li>`).join('');
+    return `<div class="tj-article-list"><div class="tj-article-list-heading">${escapeHtml(heading)}</div><ul>${items}</ul></div>`;
+  });
+}
+
+function renderArticleShortcodes(source, { lang = 'en', festivalIds, festivalData, artistData, articles, articleId, now, warn, missing, placeJa } = {}) {
   const text = String(source || '');
   let details = 0;
   const detailsError = 'detailsの開始と終了が対応していません（[[/details]] の閉じ忘れ、または入れ子）';
@@ -766,9 +847,10 @@ function renderArticleShortcodes(source, { lang = 'en', festivalIds, festivalDat
     blockCounts.embeds += 1;
     return renderEmbed(raw, lang);
   });
+  html = renderArticleReferenceBlocks(html, articles, articleId, lang);
   return { html, events, calendars: calendarMatches.length, artistCards, pullquotes: pullquotes.length, details, ...blockCounts };
 }
 
-const API = { parseEventFields, parseEvents, siteEventFestival, publicEventFestival, selectEventEdition, resolveEvent, editionDate, parseTimelineFields, parseProfileFields, parseEmbedUrl, replaceEmbedBlocks, renderEvent, renderArtistCard, renderPullquote, renderEmbed, renderQuote, renderQuestion, renderSubhead, renderTimeline, renderProfile, renderDetails, renderCalendar, renderArticleShortcodes, autolinkArtists, safeUrl };
+const API = { parseEventFields, parseEvents, siteEventFestival, publicEventFestival, selectEventEdition, resolveEvent, editionDate, parseTimelineFields, parseProfileFields, parseEmbedUrl, replaceEmbedBlocks, renderEvent, renderArtistCard, renderPullquote, renderEmbed, renderQuote, renderQuestion, renderSubhead, renderTimeline, renderProfile, renderDetails, renderCalendar, renderArticleShortcodes, autolinkArtists, safeUrl, articleLinkPath, articleReferenceTitle, renderArticleInlineLink, isArticleReferencePublished, validateArticleReferences };
 globalThis.TJArticleShortcodes = API;
-export { parseEventFields, parseEvents, siteEventFestival, publicEventFestival, selectEventEdition, resolveEvent, editionDate, parseMonthFilter, parseTimelineFields, parseProfileFields, parseEmbedUrl, renderEvent, renderArtistCard, renderPullquote, renderEmbed, renderQuote, renderQuestion, renderSubhead, renderTimeline, renderProfile, renderDetails, renderCalendar, renderArticleShortcodes, autolinkArtists, safeUrl };
+export { parseEventFields, parseEvents, siteEventFestival, publicEventFestival, selectEventEdition, resolveEvent, editionDate, parseMonthFilter, parseTimelineFields, parseProfileFields, parseEmbedUrl, renderEvent, renderArtistCard, renderPullquote, renderEmbed, renderQuote, renderQuestion, renderSubhead, renderTimeline, renderProfile, renderDetails, renderCalendar, renderArticleShortcodes, autolinkArtists, safeUrl, articleLinkPath, articleReferenceTitle, renderArticleInlineLink, isArticleReferencePublished, validateArticleReferences };

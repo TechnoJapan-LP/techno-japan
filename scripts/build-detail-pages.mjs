@@ -27,7 +27,7 @@ import { fileURLToPath } from 'node:url';
 import { articleBodySlot, linksTo, planFestivalStories, planStoryLinks, storyEvidence, storyTiming, tokyoStoryDate } from './lib/story-links.mjs';
 import { imageSizeAttrs } from './lib/image-size.mjs';
 import { addHeadingPhraseBreaks, clauseBreaks } from './lib/phrase-breaks.mjs';
-import { autolinkArtists, parseEvents, renderArticleShortcodes, resolveEvent, siteEventFestival } from '../LP/article-shortcodes.js';
+import { autolinkArtists, parseEvents, renderArticleInlineLink, renderArticleShortcodes, resolveEvent, siteEventFestival } from '../LP/article-shortcodes.js';
 import { articleMatchesArtist, artistNameMatches } from './lib/artist-page-utils.mjs';
 import { articleEditionFor } from './lib/article-edition.mjs';
 import { articleRefIds, ENTITY_MARK_RE, prioritizeEntityArticles, venueNameMatches, venueStoryNames } from './lib/article-entity-links.mjs';
@@ -90,14 +90,15 @@ const DETAIL_CSS_VERSION = 134;   // 記事の関連アーティスト・会場�
    落ちる場所と直す場所がずれていて原因に辿り着けなかった。AUDIT §9-58。
 
    article-fx.js / article-fx.css を変更したら、ここを上げる。 */
-const ARTICLE_FX_JS_VERSION = 22;
+const ARTICLE_FX_JS_VERSION = 23;
+const ARTICLE_INTEGRATED_LINKS_CSS_VERSION = 1;
 const ARTICLE_FX_CSS_VERSION = 30;   // 30: JS なし・動きを減らす設定で大見出しの下線を即時表示
 // 29: main の本文画像の直し（27）を取り込み、黒い地に戻した。28: 写真の説明文 fx-fig を 13px に
 
 /* 全ページ共通アセットの版。ここも同じ理由でべた書きしない
    （変更しても次のビルドで戻り、直したつもりが直らない）。 */
 const COMMON_JS_VERSION = 25;   // 2026-12-18 言語の切替で絞り込みを引き継ぐ
-const COMMON_CSS_VERSION = 71;   // 70: 位置へ飛ぶリンクの行き先の間（#main-content・#statement）。 69: SUBSCRIBE を乗せた時の赤い面をやめた（検収の直し）。 68: メニューと絞り込みの札と一覧の題を英語だけの1段に（編集部の決定（2026-12-23））。67: 黒基調に戻した（編集部の決定 2026-12-23）。線の背景を出す。66: 頭のコメントをリポジトリの中で通じる文に（main 取り込みの段の直し）。65: ユニット4（分け方の絞り込みの札・一覧の日本語の題。使っていない流れる文字の指定を外した）。2026-12-18 読みやすさ改修。64: 入力欄の薄い字を --meta に（検収の直し）
+const COMMON_CSS_VERSION = 72;   // 72: フッターの TOP とロゴのリンク（2027-01）。 70: 位置へ飛ぶリンクの行き先の間（#main-content・#statement）。 69: SUBSCRIBE を乗せた時の赤い面をやめた（検収の直し）。 68: メニューと絞り込みの札と一覧の題を英語だけの1段に（編集部の決定（2026-12-23））。67: 黒基調に戻した（編集部の決定 2026-12-23）。線の背景を出す。66: 頭のコメントをリポジトリの中で通じる文に（main 取り込みの段の直し）。65: ユニット4（分け方の絞り込みの札・一覧の日本語の題。使っていない流れる文字の指定を外した）。2026-12-18 読みやすさ改修。64: 入力欄の薄い字を --meta に（検収の直し）
 const DETAIL_JS_VERSION = 10;     // 8: share-sheet.js の版（共有の窓の札を英語に）。2026-12-18 share-sheet.css の版。7: 記事のイベントカードの is-past をページで付ける
 const DATA_HUB_VERSION = 11;
 const SEARCH_JS_VERSION = 16;
@@ -1005,6 +1006,18 @@ const DRIVE_WIDTHS = [480, 800, 1200];
    JPEG と WebP の差は PSNR 34.3dB。同じ原本を別方式で圧縮した差であり、
    この容量帯では WebP の方が実質的に有利。 */
 const DRIVE_WEBP = '-rw';
+function articleBodyImageSizes(tag, source) {
+  const card = tag.includes('class="tj-article-card-photo"');
+  if (!card && !tag.includes('class="tj-article-row-photo"')) return '(max-width: 700px) 100vw, 1200px';
+  const size = IMAGE_DIMENSIONS[source.replace(/^\//, '')];
+  const ratio = size ? size[0] / size[1] : 1;
+  // object-fit: cover で横が切れる場合は、画像全体の幅で候補を選ぶ。
+  const coverWidth = (width, height) => Math.ceil(Math.max(width, Math.round(height * ratio * 100) / 100));
+  const mobile = card ? coverWidth(112, 112) : coverWidth(72, 54);
+  const desktop = card ? coverWidth(240, 160) : coverWidth(96, 64);
+  return `(max-width: 640px) ${mobile}px, ${desktop}px`;
+}
+
 function addDriveImageSrcset(html) {
   return String(html || '').replace(DRIVE_IMG, (tag, head, _q, base, w, tail) => {
     if (/\bsrcset=/i.test(tag)) return tag;           // 既にあるものは触らない
@@ -1013,7 +1026,7 @@ function addDriveImageSrcset(html) {
        PC は article-fx.css で figure.fx-full が min(100vw, 1200px)。
        視差の拡大込みで実測1332px。ここを実際より小さく書くと
        ブラウザは正直に小さい画像を選び、ぼやける。 */
-    const attrs = ` srcset="${esc(set)}" sizes="(max-width: 700px) 100vw, 1200px"`;
+    const attrs = ` srcset="${esc(set)}" sizes="${articleBodyImageSizes(tag, `${base}=w${w}`)}"`;
     const lazy = /\bloading=/i.test(tag) ? '' : ' loading="lazy" decoding="async"';
     return `${head}${base}=w${w}${DRIVE_WEBP}${tail.slice(0, 1)}${attrs}${lazy}${tail.slice(1)}`;
   });
@@ -1029,8 +1042,8 @@ function addLocalImageSrcset(html) {
   return String(html || '').replace(LOCAL_ARTICLE_IMG, (tag, head, _q, source, tail) => {
     if (/\bsrcset=/i.test(tag)) return tag;           // 既にあるものは触らない
     // 本文用派生が無い既存の自サイト画像は、従来のカード用派生へフォールバックする。
-    const attrs = bodySrcsetAttr(source, '(max-width: 700px) 100vw, 1200px')
-      || srcsetAttr(source, '(max-width: 700px) 100vw, 1200px');
+    const sizes = articleBodyImageSizes(tag, source);
+    const attrs = bodySrcsetAttr(source, sizes) || srcsetAttr(source, sizes);
     if (!attrs) return tag;                           // 派生が無いものはそのまま
     const lazy = /\bloading=/i.test(tag) ? '' : ' loading="lazy" decoding="async"';
     return `${head}${source}${tail.slice(0, 1)}${attrs}${lazy}${tail.slice(1)}`;
@@ -1148,13 +1161,13 @@ function makeEntityResolver(data, festivalData = null, artistData = null) {
   return (html, lang = 'en', articleId) => {
     const entityHtml = String(html || '').replace(ENTITY_MARK_RE, (m, type, id, label) => {
     const rec = (table[type] || []).find((x) => x.id === id);
+    if (type === 'article') return renderArticleInlineLink(id, label, rec, lang);
     const name = label || (rec && localizedValue(rec.name || rec.title, '', rec.name_en || rec.title_en, lang)) || id;
-    const dir = type === 'article' ? 'articles' : type + 's';
-    return `<a class="entity-link" href="/${dir}/${id}.html">${esc(name)}</a>`;
+    return `<a class="entity-link" href="/${type}s/${id}.html">${esc(name)}</a>`;
     });
     // 終了ラベルは detail.js が開催地の現地日付で出す。
     return renderArticleShortcodes(entityHtml, {
-      lang, festivalIds, festivalData, artistData, now: null, placeJa,
+      lang, festivalIds, festivalData, artistData, articles: table.article, articleId, now: null, placeJa,
       warn: message => console.warn(`${articleId}[${lang}]: ${message}`),
     }).html;
   };
@@ -1189,7 +1202,7 @@ function validateArticleShortcodes(data) {
       }
       artistCardRe.lastIndex = 0;
       try {
-        renderArticleShortcodes(text, { lang, festivalIds: table.festival, festivalData: data.articleFestivals });
+        renderArticleShortcodes(text, { lang, festivalIds: table.festival, festivalData: data.articleFestivals, articles: data.ARTICLES, articleId: article.id });
       } catch (error) {
         errors.push(`${article.id || '(no-id)'}[${lang}]: ${error.message}`);
       }
@@ -1303,11 +1316,16 @@ function navItems() {
   return NAV_ITEMS.filter(([key]) => key !== 'tour' || SHOW_TOUR);
 }
 
+/* 上のメニューとフッターの並び。先頭に TOP を置く（携帯のメニューと同じ。2027-01-01 編集部の決定）。 */
+function navItemsWithTop() {
+  return [['top', 'TOP', 'Top', 'index.html'], ...navItems()];
+}
+
 function menuOverlayHtml(lang, currentKey = '', altHref = null) {
   const en = lang === 'en';
   const prefix = en ? '/en' : '';
   const notes = { top: '', news: 'Stories', festivals: 'Index', artists: 'Database', venues: 'Clubs & sites', tour: '', about: '' };
-  const labels = [['top', 'TOP', 'Top', 'index.html'], ...navItems()]
+  const labels = navItemsWithTop()
     .map(([key, , label, file]) => [key, label, notes[key] || '', file]);
   const href = (file) => file === 'index.html' ? (en ? '/en/index.html' : '/') : navLink(lang, file);
   const items = labels.map(([key, label, note, file], i) => `    <a href="${href(file)}" class="nav-ov-item" style="animation-delay:${(0.06 + i * 0.06).toFixed(2)}s"${key === currentKey ? ' aria-current="page"' : ''}><span class="nav-ov-num">${String(i + 1).padStart(2, '0')}</span><span class="nav-ov-label">${label}</span><span class="nav-ov-note">${note}</span></a>`).join('\n');
@@ -1341,7 +1359,7 @@ function navBarHtml(lang, altHref, currentKey = '') {
         ? `<span class="nav-lang"><span class="nav-lang-cur">JA</span><span class="nav-lang-sep">/</span><a href="${altHref}">EN</a></span>`
         : `<span class="nav-lang"><a href="${altHref}">JA</a><span class="nav-lang-sep">/</span><span class="nav-lang-cur">EN</span></span>`)
     : '';
-  const items = navItems().map(([key, jaLabel, enLabel, file]) => {
+  const items = navItemsWithTop().map(([key, jaLabel, enLabel, file]) => {
     const current = key === currentKey ? ' aria-current="page"' : '';
     return `    <a href="${navLink(lang, file)}"${current}>${en ? enLabel : jaLabel}</a>`;
   }).join('\n');
@@ -1370,10 +1388,10 @@ function footerHtml(lang) {
   return `<!-- tj:footer:start -->
 <footer>
   <div class="footer-top">
-    <div class="footer-logo"><img src="/images/logo-wordmark.png?v=1" alt="TECHNO JAPAN" width="158" height="13" loading="lazy" decoding="async"></div>
+    <div class="footer-logo"><a href="${navLink(lang, 'index.html')}"><img src="/images/logo-wordmark.png?v=1" alt="TECHNO JAPAN" width="158" height="13" loading="lazy" decoding="async"></a></div>
     <div class="footer-link-group">
       <div class="footer-links">
-${navItems().map(([, jaLabel, enLabel, file]) => `        <a href="${navLink(lang, file)}">${en ? enLabel : jaLabel}</a>`).join('\n')}
+${navItemsWithTop().map(([, jaLabel, enLabel, file]) => `        <a href="${navLink(lang, file)}">${en ? enLabel : jaLabel}</a>`).join('\n')}
         <a href="${submissionHref}">${submissionLabel}</a>
         <a href="${en ? '/en/writers.html' : '/writers.html'}">${en ? 'Writers' : 'WRITER'}</a>
         <a href="${favoritesHref}">${en ? 'Favorites' : 'FAVORITES'}</a>
@@ -2488,7 +2506,8 @@ function articlePage(a, resolveEntities, lang = 'ja', festivals = [], editionsBy
   const altHref = hasAlt ? (lang === 'ja' ? `/en/articles/${a.id}.html` : `/articles/${a.id}.html`) : null;
   const canonical = `${BASE}${L.prefix}/articles/${a.id}.html`;
   const hubHref = `${L.prefix}/news.html`;
-  const desc = L.excerpt || truncate(stripTags(L.body), 160);
+  const bodyText = stripTags(String(L.body || '').replace(/\[\[article-(?:card|list):[^\]]*\]\]/g, ''));
+  const desc = L.excerpt || truncate(bodyText, 160);
   const image = absUrl(a.image);
   const tags = (a.tags || []).map((t) => `<span class="article-tag">#${esc(t)}</span>`).join('');
   const rawAuthorName = String(a.author || '').trim();
@@ -2570,7 +2589,7 @@ function articlePage(a, resolveEntities, lang = 'ja', festivals = [], editionsBy
       '@type': 'SpeakableSpecification',
       cssSelector: ['h1', '.article-excerpt'],
     },
-    wordCount: stripTags(L.body || '').length,
+    wordCount: bodyText.length,
     thumbnailUrl: articleImages[0] || image,
     ...(about.length ? { about } : {}),
     ...(linkedVenues.length ? { mentions: linkedVenues.map((venue) => { const url = `${BASE}${L.prefix}/venues/${encodeURIComponent(venue.id)}.html`; return { '@type': 'Place', name: venue.name, url, sameAs: url }; }) } : {}),
@@ -2739,7 +2758,7 @@ function articlePage(a, resolveEntities, lang = 'ja', festivals = [], editionsBy
         <div class="article-excerpt">${esc(L.excerpt || '')}</div>
         <div class="article-body">${bodyWithStory}</div>
         ${relatedStoriesHtml}
-        <div class="article-share">${festivalShareButtons(L.title, canonical, lang, { excerpt: L.excerpt || truncate(stripTags(L.body || ''), 160), category: a.category || 'NEWS', date: a.date, image: a.image })}</div>
+        <div class="article-share">${festivalShareButtons(L.title, canonical, lang, { excerpt: desc, category: a.category || 'NEWS', date: a.date, image: a.image })}</div>
         ${articlePreferredSourceHtml()}
       </div>
       <aside class="article-sidebar">
@@ -2761,7 +2780,7 @@ ${festivalAside ? `        ${festivalAside}\n` : ''}${articleOverview ? `       
   </div>
 </article>`;
 
-  return { file: path.join(LP_DIR, ...(lang === 'en' ? ['en', 'articles'] : ['articles']), `${a.id}.html`), html: page({ title, desc, canonical, image, jsonLd: [jsonLd, ORG_JSONLD, breadcrumbLd('/news.html', L.title, canonical, lang), ...eventJsonLd], body, lang, altHref, currentKey: 'news', backgroundLayer: true, extraScripts: `\n<link rel="stylesheet" href="/article-fx.css?v=${ARTICLE_FX_CSS_VERSION}">\n<script src="/article-fx.js?v=${ARTICLE_FX_JS_VERSION}" defer></script>` }) };
+  return { file: path.join(LP_DIR, ...(lang === 'en' ? ['en', 'articles'] : ['articles']), `${a.id}.html`), html: page({ title, desc, canonical, image, jsonLd: [jsonLd, ORG_JSONLD, breadcrumbLd('/news.html', L.title, canonical, lang), ...eventJsonLd], body, lang, altHref, currentKey: 'news', backgroundLayer: true, extraScripts: `\n<link rel="stylesheet" href="/article-integrated-links.css?v=${ARTICLE_INTEGRATED_LINKS_CSS_VERSION}">\n<link rel="stylesheet" href="/article-fx.css?v=${ARTICLE_FX_CSS_VERSION}">\n<script src="/article-fx.js?v=${ARTICLE_FX_JS_VERSION}" defer></script>` }) };
 }
 
 /* ---------- フェスティバルページ ---------- */

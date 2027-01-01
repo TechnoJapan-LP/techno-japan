@@ -81,10 +81,14 @@ assert(!hub.includes('bookingAgency'), 'data-hub.js に bookingAgency が残っ�
 const dataContext = {};
 vm.createContext(dataContext);
 vm.runInContext(`${fs.readFileSync('LP/data.js', 'utf8')}\n;globalThis.__artists = ARTISTS;`, dataContext);
+// 生成側（artistBookingHtml）と同じく、日本時間の今月を基準にする。年月を固定すると月が変わるたびに落ちる。
+const nowParts = Object.fromEntries(new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Tokyo', year: 'numeric', month: '2-digit' })
+  .formatToParts(new Date(process.env.TJ_BUILD_NOW || Date.now())).map(part => [part.type, part.value]));
+const nowMonths = Number(nowParts.year) * 12 + Number(nowParts.month);
 let generatedBookingPages = 0;
 for (const artist of dataContext.__artists) {
   const checked = String(artist.bookingChecked || '').match(/^(\d{4})-(0[1-9]|1[0-2])$/);
-  const age = checked ? (2026 * 12 + 12) - (Number(checked[1]) * 12 + Number(checked[2])) : Infinity;
+  const age = checked ? nowMonths - (Number(checked[1]) * 12 + Number(checked[2])) : Infinity;
   const expected = (artist.bookingAsiaAgency || artist.bookingAgency) && age >= 0 && age <= 6;
   const ja = fs.readFileSync(`LP/artists/${artist.id}.html`, 'utf8');
   const en = fs.readFileSync(`LP/en/artists/${artist.id}.html`, 'utf8');

@@ -924,3 +924,25 @@ body.ar-focus-open .ar-editor-wrap.focus-mode #ar-body-editor .ql-editor{
 .world-proposal dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 12px; }
 .world-proposal dd { margin: 0; white-space: pre-wrap; }
 .world-proposal dd a { color: var(--text); text-decoration: underline; }
+
+#ar-article-card-picker {
+  width: min(520px, calc(100vw - 28px));
+  max-height: calc(100dvh - 28px);
+  overflow: auto;
+  margin: auto;
+  color: var(--text);
+}
+#ar-article-card-picker::backdrop { background: rgba(0, 0, 0, .72); }
+#ar-article-card-picker [hidden] { display: none; }
+.ar-article-card-results { max-height: 26vh; overflow: auto; }
+.ar-article-card-results label {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 8px;
+  padding: 7px 2px;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+#ar-article-card-selected { margin: 10px 0; overflow-wrap: anywhere; }
+#ar-article-card-picker .btn-row { justify-content: flex-end; }

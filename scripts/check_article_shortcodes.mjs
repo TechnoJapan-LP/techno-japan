@@ -2,6 +2,7 @@ import { runInNewContext } from 'node:vm';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
+  articleLinkPath, articleReferenceTitle, renderArticleInlineLink, validateArticleReferences,
   parseEmbedUrl,
   renderEmbed,
   parseEventFields,
@@ -11,6 +12,46 @@ import {
   renderArticleShortcodes, siteEventFestival,
   safeUrl,
 } from '../LP/article-shortcodes.js';
+
+const cardArticles = [
+  { id: 'photo', title: '記事名 | 日本語 | 続き', title_en: 'Article <name> | English', category: 'NEWS', date: '2026-12-18', image: 'images/articles/test.webp' },
+  { id: 'text-only', title: '画像なし' },
+  { id: 'draft', status: 'draft' },
+  { id: 'scheduled', status: 'scheduled' },
+];
+const articleBlocks = '<p>[[article-card:photo]]</p><p>[[article-list:text-only, photo|注目 &amp; 関連]]</p>';
+const articleOptions = { articles: cardArticles, articleId: 'current', lang: 'en' };
+const cardsEn = renderArticleShortcodes(articleBlocks, articleOptions).html;
+assert.match(cardsEn, /class="tj-article-card has-photo" href="\/en\/articles\/photo.html"/);
+assert.match(cardsEn, /loading="lazy"[^>]+width="240" height="160"/);
+assert.match(cardsEn, /NEWS · 2026.12.18/);
+assert.match(cardsEn, /Article &lt;name&gt;[\s\S]*English/);
+assert.match(cardsEn, /注目 &amp; 関連/);
+assert.match(cardsEn, /class="tj-article-row"[^>]+text-only.html"><span/);
+assert.match(cardsEn, /text-only.html[\s\S]*class="tj-article-row has-photo"/);
+const cardsJa = renderArticleShortcodes(articleBlocks, { ...articleOptions, lang: 'ja' }).html;
+assert.match(cardsJa, /href="\/articles\/photo.html"[\s\S]*記事名[\s\S]*日本語 \| 続き/);
+assert.match(renderArticleShortcodes('<p>[[article-list:photo]]</p>', articleOptions).html, /RELATED ARTICLES/);
+assert.deepEqual(articleReferenceTitle(cardArticles[0], 'ja'), { name: '記事名', subtitle: '日本語 | 続き' });
+assert.equal(articleReferenceTitle(cardArticles[1], 'en').name, '画像なし');
+assert.equal(articleLinkPath('photo', 'en'), '/en/articles/photo.html');
+assert.equal(renderArticleInlineLink('photo', 'A &amp; B', cardArticles[0], 'ja'),
+  '<a class="entity-link" href="/articles/photo.html">A &amp; B</a>');
+assert.equal(renderArticleInlineLink('photo', '', cardArticles[0], 'en'),
+  '<a class="entity-link" href="/en/articles/photo.html">Article &lt;name&gt;</a>');
+for (const [code, error] of [
+  ['article-card:missing', /current.*article-card:missing.*存在しません/],
+  ['article-card:current', /current.*article-card:current.*自分自身/],
+  ['article-list:photo,draft', /current.*article-list:photo,draft.*公開済み/],
+  ['article-list:scheduled', /current.*article-list:scheduled.*公開済み/],
+  ['article-card:photo,text-only', /記事IDを1個/],
+  ['article-list:' + Array(9).fill('photo').join(','), /記事IDを1〜8個/],
+]) {
+  const body = `<p>[[${code}]]</p>`;
+  assert.throws(() => validateArticleReferences(body, cardArticles, 'current'), error);
+  assert.throws(() => renderArticleShortcodes(body, articleOptions), error);
+}
+assert.throws(() => renderArticleShortcodes('<p>本文 [[article-card:photo]]</p>', articleOptions), /1行・1段落/);
 
 // 項目の並びは [[event|名前|日程|場所|URL|出演者|補足|フェスID]]
 const input = 'Intro\n[[event|Epizode|2026-12-28〜2027-01-08|Phu Quoc, Vietnam|https://epizode.com|DJ NOBU;WATA IGARASHI|Techno;House]]\n[[calendar]]';

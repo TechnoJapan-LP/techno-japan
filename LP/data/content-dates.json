@@ -620,8 +620,8 @@
     "date": "2026-12-15"
   },
   "artist:yama": {
-    "hash": "deb1454f3e68518616dfe8a42100a319d4f311e5b2e558d84d79c1748664fe61",
-    "date": "2026-12-16"
+    "hash": "39dac5d5dbe68850c8ca58c6cd9aca7b6535284b200bd39d54904660383dbefc",
+    "date": "2027-01-01"
   },
   "artist:yamarchy": {
     "hash": "4a32cb12db7d80603678f6639d8f598f3670e63d579ff2f9998c6e10db2d32e3",
@@ -736,7 +736,7 @@
     "date": "2026-12-29"
   },
   "festival:each-story": {
-    "hash": "9d547c848e6e329b92d6f57cf0987f1f981dc65c0b5bfb5526862bb1abbf9c4a",
+    "hash": "e4333cb9d8f52ebccfbbd3e67a78027bddbaaec38f64f4ea8381c41c7952d35b",
     "date": "2027-01-01"
   },
   "festival:eden": {

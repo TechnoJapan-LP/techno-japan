@@ -45,6 +45,14 @@ for file, rel, text in pages:
     footer = text.split("<!-- tj:footer:start -->", 1)[-1].split("<!-- tj:footer:end -->", 1)[0]
     if "footer-watermark" in footer or "<svg" in footer or "ALL RIGHTS RESERVED" in footer or "2024" in footer:
         errors.append(f"{rel}: 旧フッターが残っています")
+    # 2027-01-01 編集部の決定: 上のメニューとフッターの先頭に TOP、フッターのロゴもトップへのリンク。
+    top = "/en/index.html" if re.search(r'<html\b[^>]*\blang="en"', text) else "/"
+    for name, source, css in (("上のメニュー", text, "nav-links"), ("フッター", footer, "footer-links")):
+        first = re.search(rf'<div class="{css}">\s*<a href="([^"]+)"[^>]*>([^<]+)</a>', source)
+        if not first or first.group(1) != top or first.group(2).lower() != "top":
+            errors.append(f"{rel}: {name}の先頭に TOP（{top}）がありません")
+    if f'<div class="footer-logo"><a href="{top}"><img' not in footer:
+        errors.append(f"{rel}: フッターのロゴがトップ（{top}）へのリンクではありません")
     numbers = re.findall(r'<span class="nav-ov-num">(\d+)</span>', text)
     if numbers != [f"{n:02d}" for n in range(1, len(numbers) + 1)]:
         errors.append(f"{rel}: 携帯メニューの番号に欠番があります")
