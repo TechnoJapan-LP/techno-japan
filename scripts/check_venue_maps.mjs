@@ -116,6 +116,10 @@ window.addEventListener('load', async () => {
     // ピンどうしが、押し分けられる間隔まで離れているか。
     const pins = [...map.querySelectorAll('.venue-pin')].map(el => el.getBoundingClientRect());
     out.pinGap = Math.min(...pins.flatMap((a, i) => pins.slice(i + 1).map(b => Math.hypot(a.left - b.left, a.top - b.top))));
+    // どの会場を選んでいても、どのピンも真ん中を押せるか（動かす前の位置に残る枠が重なっていないか）。
+    map.scrollIntoView({ block: 'center' });
+    const pinEls = [...map.querySelectorAll('.venue-pin')];
+    out.blockedPins = pinEls.filter(el => { const r = el.getBoundingClientRect(); return !el.contains(document.elementFromPoint(r.left + 6, r.top + 6)); }).map(el => el.dataset.id);
     // 1つ前の段へ、1段ずつ戻る。
     out.reset.shown = !reset.hidden;
     out.steps = [];
@@ -172,6 +176,7 @@ if (JSON.stringify(result.kantoLabels?.sort()) !== JSON.stringify(expectedKantoL
 if (result.overlaps?.length) failures.push(`地図の札の重なり: ${result.overlaps.join(' / ')}`);
 if (JSON.stringify(result.tokyoLabels?.sort()) !== JSON.stringify(expectedTokyoLabels) || result.tokyoLoose !== expectedTokyoLoose) failures.push(`TOKYO のエリアの丸: ${JSON.stringify([result.tokyoLabels, result.tokyoLoose])} / 期待 ${JSON.stringify([expectedTokyoLabels, expectedTokyoLoose])}`);
 if (result.subareaPins !== expectedShibuyaPins || result.cityLabelsAfter !== 0 || result.subareaUrl !== '?area=TOKYO&subarea=shibuya' || !(result.pinGap > 15)) failures.push(`エリアの選択後のピン: ${JSON.stringify([result.subareaPins, result.cityLabelsAfter, result.subareaUrl, result.pinGap])}`);
+if (result.blockedPins?.length !== 0) failures.push(`押せない会場のピン: ${JSON.stringify(result.blockedPins)}`);
 if (JSON.stringify(result.steps) !== JSON.stringify(['← TOKYO ?area=TOKYO', '← KANTO ?area=KANTO', '← ALL JAPAN '])) failures.push(`1つ前に戻る: ${JSON.stringify(result.steps)}`);
 if (!result.placeHidden) failures.push('PC で地図の上の場所ボタンが出ている（スマホだけ）');
 if (result.placeUrl !== '?area=TOKYO&subarea=shibuya' || result.placePressed !== 'SHIBUYA ' + expectedShibuyaPins) failures.push(`地図の上の場所ボタン: ${JSON.stringify([result.placeUrl, result.placePressed])}`);
