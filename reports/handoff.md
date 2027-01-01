@@ -23346,5 +23346,5 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 - 実機の iPhone・Safari。`akaaki-ito` は `takaaki-itoh` の誤記に見えるが根拠が無く、転送していない。
 
 ### 次の担当への注意・判断待ち
-- 本番への反映は編集部の承認待ち。公開後に Search Console で「修正を検証」は押さない（404のままが正しいページが大半で、必ず不合格になる）。
+- 本番への反映は編集部が2027-01-01に承認済み。公開後に Search Console で「修正を検証」は押さない（404のままが正しいページが大半で、必ず不合格になる）。
 - 全件検査はクラウドでコピー3つに分けて実行（158件）。残る失敗は `check_news_flash`、`check_hub_filters`、`check_festival_finder`（821pxの横幅）の3件で、どれも main でも同じ失敗。
