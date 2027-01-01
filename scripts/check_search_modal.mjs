@@ -124,10 +124,15 @@ try {
     const state = await cdp(ws, 'Runtime.evaluate', { expression: `(() => { const modal=document.querySelector('#global-search-modal'),input=document.querySelector('#gs-input'); if(!modal||!input) return {ok:false,reason:'search modal or input missing'}; const r=input.getBoundingClientRect(); const hit=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2); const hitOk=hit===input||!!hit?.closest('.gs-input-wrap'); const active=modal.classList.contains('active'); const focused=document.activeElement===input; return {ok:active&&hitOk&&focused,active,hitOk,focused}; })()`, returnByValue: true }, page);
     const value = state.result?.value || {};
     if (!value.ok) throw new Error(`${page}: input hit=${value.hitOk} active=${value.active}`);
+    // 2027-01: 日付を見ずに全フェスを Upcoming と出していた。終わったフェスが混ざらない・近い順に並ぶことを見る。
+    const upcoming = await cdp(ws, 'Runtime.evaluate', { expression: `(() => { const today=new Date(Date.now()+9*3600000).toISOString().slice(0,10); const dates=f=>String(f.date||'').match(/\\d{4}-\\d{2}-\\d{2}/g)||[]; const want=FESTIVALS.filter(f=>(dates(f).pop()||'')>=today).map(f=>f.date).sort().slice(0,6); const section=[...document.querySelectorAll('.gs-section')].find(s=>s.querySelector('.gs-section-head')?.textContent==='Upcoming'); const got=[...(section?.querySelectorAll('.gs-result-meta')||[])].map(e=>e.textContent.split(' · ')); return {ok:JSON.stringify(got.map(g=>g[1]))===JSON.stringify(want)&&got.every(g=>g[2]==='Upcoming'),want,got}; })()`, returnByValue: true }, page);
+    if (!upcoming.result?.value?.ok) throw new Error(`${page}: UPCOMING 欄が今後のフェスと一致しない ${JSON.stringify(upcoming.result?.value || upcoming)}`);
     await cdp(ws, 'Input.insertText', { text: 'laby' }, page);
     await delay(250);
     const results = await cdp(ws, 'Runtime.evaluate', { expression: `document.querySelectorAll('.gs-result').length`, returnByValue: true }, page);
     if ((results.result?.value || 0) < 1) throw new Error(`${page}: no search results for laby`);
+    const statuses = await cdp(ws, 'Runtime.evaluate', { expression: `(() => { const today=new Date(Date.now()+9*3600000).toISOString().slice(0,10); return [...document.querySelectorAll('.gs-result[href*="/festivals/"] .gs-result-meta')].map(e=>e.textContent).filter(t=>{ const end=(t.match(/\\d{4}-\\d{2}-\\d{2}/g)||[]).pop(); return end&&t.endsWith(end>=today?'Archive':'Upcoming'); }); })()`, returnByValue: true }, page);
+    if (statuses.result?.value?.length !== 0) throw new Error(`${page}: 検索結果の開催状況が日付と違う ${JSON.stringify(statuses.result?.value || statuses)}`);
     console.log(`search_modal: ${page} ok`);
   }
 } finally {
