@@ -101,7 +101,7 @@ const COMMON_JS_VERSION = 25;   // 2026-12-18 言語の切替で絞り込みを�
 const COMMON_CSS_VERSION = 72;   // 72: フッターの TOP とロゴのリンク（2027-01）。 70: 位置へ飛ぶリンクの行き先の間（#main-content・#statement）。 69: SUBSCRIBE を乗せた時の赤い面をやめた（検収の直し）。 68: メニューと絞り込みの札と一覧の題を英語だけの1段に（編集部の決定（2026-12-23））。67: 黒基調に戻した（編集部の決定 2026-12-23）。線の背景を出す。66: 頭のコメントをリポジトリの中で通じる文に（main 取り込みの段の直し）。65: ユニット4（分け方の絞り込みの札・一覧の日本語の題。使っていない流れる文字の指定を外した）。2026-12-18 読みやすさ改修。64: 入力欄の薄い字を --meta に（検収の直し）
 const DETAIL_JS_VERSION = 10;     // 8: share-sheet.js の版（共有の窓の札を英語に）。2026-12-18 share-sheet.css の版。7: 記事のイベントカードの is-past をページで付ける
 const DATA_HUB_VERSION = 11;
-const SEARCH_JS_VERSION = 16;
+const SEARCH_JS_VERSION = 17;
 const LANG_TOGGLE_VERSION = 4;
 const SUBMIT_FORM_VERSION = 7;
 const WRITER_FORM_VERSION = 3;
@@ -3645,7 +3645,7 @@ function festivalPageV2Body({ f, editions, lineupsByEdition, programs = [], arti
       <div class="festival-panel-heading"><h2 class="disp">${sectionHeadingHtml('editions')}</h2><span class="mono">${editions.length} indexed</span></div>
       <div class="festival-edition-rows">${editions.map((edition) => {
         const editionStatus = String(edition.STATUS || '').trim().toLowerCase();
-        const editionEnded = editionStatus === 'finished' || (ISO_DATE.test(String(edition.DATE_END || edition.DATE_START || '')) && String(edition.DATE_END || edition.DATE_START) < jstToday());
+        const editionEnded = editionStatus === 'finished' || editionStatus === 'cancelled' || (ISO_DATE.test(String(edition.DATE_END || edition.DATE_START || '')) && String(edition.DATE_END || edition.DATE_START) < jstToday());
         const place = editionPlace(edition, lang);
         return `<div class="festival-edition-row"><span class="disp festival-edition-year">${esc(editionLabel(editionIdentifier(edition)) || edition.EDITION_ID)}</span><span class="festival-edition-name">${esc(name)} ${esc(editionLabel(editionIdentifier(edition)) || '')}</span><span class="festival-edition-place">${esc(place || '—')}</span><span class="mono ${editionEnded ? '' : 'red'}">${editionEnded ? 'ARCHIVE' : 'UPCOMING'}</span></div>`;
       }).join('')}</div>
