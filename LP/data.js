@@ -8370,7 +8370,7 @@ const ARTICLES = [
     category: "COLUMN",
     date: "2026-12-31",
     author: "TECHNO JAPAN 編集部",
-    image: "images/articles/techno-japan-2026-review.webp",
+    image: "images/articles/techno-japan-2026-review-top2.webp",
     artistIds: ["pianeti-sintetici","tobias","doltz","yuta"],
     readTime: 5,
     tags: ["japan","festival","rave","party","2026"],
