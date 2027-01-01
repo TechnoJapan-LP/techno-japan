@@ -611,6 +611,62 @@
     720,
     1039
   ],
+  "images/articles/fusion-festival-2026-report.webp": [
+    1800,
+    1200
+  ],
+  "images/articles/fusion2026-aerial.webp": [
+    1600,
+    900
+  ],
+  "images/articles/fusion2026-camp.webp": [
+    1200,
+    1600
+  ],
+  "images/articles/fusion2026-cloud-cuckoo.webp": [
+    1600,
+    1152
+  ],
+  "images/articles/fusion2026-oaky-doaky.webp": [
+    1600,
+    1200
+  ],
+  "images/articles/fusion2026-palapa-night.webp": [
+    1200,
+    1600
+  ],
+  "images/articles/fusion2026-rainbow.webp": [
+    1200,
+    1600
+  ],
+  "images/articles/fusion2026-signpost.webp": [
+    1600,
+    1365
+  ],
+  "images/articles/fusion2026-sunrise.webp": [
+    1200,
+    1600
+  ],
+  "images/articles/fusion2026-tent-note.webp": [
+    1344,
+    1088
+  ],
+  "images/articles/fusion2026-theater.webp": [
+    1200,
+    1600
+  ],
+  "images/articles/fusion2026-trancefloor.webp": [
+    1600,
+    1067
+  ],
+  "images/articles/fusion2026-turmbuehne-midnight.webp": [
+    1600,
+    1067
+  ],
+  "images/articles/fusion2026-turmbuehne-red.webp": [
+    1600,
+    1067
+  ],
   "images/articles/intergalactic-2026-info-1791981928579.webp": [
     1920,
     2560
@@ -2446,6 +2502,10 @@
   "images/articles/techno-japan-2026-review-list.webp": [
     1080,
     1440
+  ],
+  "images/articles/techno-japan-2026-review-top2.webp": [
+    1800,
+    1200
   ],
   "images/articles/techno-japan-2026-review.webp": [
     1800,
@@ -5538,6 +5598,230 @@
   "images/derivatives/card/articles/forest-sound-camp-info-body03-40cc8638--e21814fa-body-md.webp": [
     800,
     963
+  ],
+  "images/derivatives/card/articles/fusion-festival-2026-report--65d1f68b-lg.webp": [
+    960,
+    640
+  ],
+  "images/derivatives/card/articles/fusion-festival-2026-report--65d1f68b-md.webp": [
+    720,
+    480
+  ],
+  "images/derivatives/card/articles/fusion-festival-2026-report--65d1f68b-sm.webp": [
+    480,
+    320
+  ],
+  "images/derivatives/card/articles/fusion-festival-2026-report--65d1f68b-xs.webp": [
+    240,
+    160
+  ],
+  "images/derivatives/card/articles/fusion2026-aerial--c989deb7-lg.webp": [
+    960,
+    540
+  ],
+  "images/derivatives/card/articles/fusion2026-aerial--c989deb7-md.webp": [
+    720,
+    405
+  ],
+  "images/derivatives/card/articles/fusion2026-aerial--c989deb7-sm.webp": [
+    480,
+    270
+  ],
+  "images/derivatives/card/articles/fusion2026-aerial--c989deb7-xs.webp": [
+    240,
+    135
+  ],
+  "images/derivatives/card/articles/fusion2026-camp--00b683f3-lg.webp": [
+    720,
+    960
+  ],
+  "images/derivatives/card/articles/fusion2026-camp--00b683f3-md.webp": [
+    540,
+    720
+  ],
+  "images/derivatives/card/articles/fusion2026-camp--00b683f3-sm.webp": [
+    360,
+    480
+  ],
+  "images/derivatives/card/articles/fusion2026-camp--00b683f3-xs.webp": [
+    180,
+    240
+  ],
+  "images/derivatives/card/articles/fusion2026-cloud-cuckoo--a53d58e7-lg.webp": [
+    960,
+    691
+  ],
+  "images/derivatives/card/articles/fusion2026-cloud-cuckoo--a53d58e7-md.webp": [
+    720,
+    518
+  ],
+  "images/derivatives/card/articles/fusion2026-cloud-cuckoo--a53d58e7-sm.webp": [
+    480,
+    346
+  ],
+  "images/derivatives/card/articles/fusion2026-cloud-cuckoo--a53d58e7-xs.webp": [
+    240,
+    173
+  ],
+  "images/derivatives/card/articles/fusion2026-oaky-doaky--502e4988-lg.webp": [
+    960,
+    720
+  ],
+  "images/derivatives/card/articles/fusion2026-oaky-doaky--502e4988-md.webp": [
+    720,
+    540
+  ],
+  "images/derivatives/card/articles/fusion2026-oaky-doaky--502e4988-sm.webp": [
+    480,
+    360
+  ],
+  "images/derivatives/card/articles/fusion2026-oaky-doaky--502e4988-xs.webp": [
+    240,
+    180
+  ],
+  "images/derivatives/card/articles/fusion2026-palapa-night--9d079fc2-lg.webp": [
+    720,
+    960
+  ],
+  "images/derivatives/card/articles/fusion2026-palapa-night--9d079fc2-md.webp": [
+    540,
+    720
+  ],
+  "images/derivatives/card/articles/fusion2026-palapa-night--9d079fc2-sm.webp": [
+    360,
+    480
+  ],
+  "images/derivatives/card/articles/fusion2026-palapa-night--9d079fc2-xs.webp": [
+    180,
+    240
+  ],
+  "images/derivatives/card/articles/fusion2026-rainbow--cbd4e554-lg.webp": [
+    720,
+    960
+  ],
+  "images/derivatives/card/articles/fusion2026-rainbow--cbd4e554-md.webp": [
+    540,
+    720
+  ],
+  "images/derivatives/card/articles/fusion2026-rainbow--cbd4e554-sm.webp": [
+    360,
+    480
+  ],
+  "images/derivatives/card/articles/fusion2026-rainbow--cbd4e554-xs.webp": [
+    180,
+    240
+  ],
+  "images/derivatives/card/articles/fusion2026-signpost--76fdef42-lg.webp": [
+    960,
+    819
+  ],
+  "images/derivatives/card/articles/fusion2026-signpost--76fdef42-md.webp": [
+    720,
+    614
+  ],
+  "images/derivatives/card/articles/fusion2026-signpost--76fdef42-sm.webp": [
+    480,
+    410
+  ],
+  "images/derivatives/card/articles/fusion2026-signpost--76fdef42-xs.webp": [
+    240,
+    205
+  ],
+  "images/derivatives/card/articles/fusion2026-sunrise--3115fa3d-lg.webp": [
+    720,
+    960
+  ],
+  "images/derivatives/card/articles/fusion2026-sunrise--3115fa3d-md.webp": [
+    540,
+    720
+  ],
+  "images/derivatives/card/articles/fusion2026-sunrise--3115fa3d-sm.webp": [
+    360,
+    480
+  ],
+  "images/derivatives/card/articles/fusion2026-sunrise--3115fa3d-xs.webp": [
+    180,
+    240
+  ],
+  "images/derivatives/card/articles/fusion2026-tent-note--a9910496-lg.webp": [
+    960,
+    777
+  ],
+  "images/derivatives/card/articles/fusion2026-tent-note--a9910496-md.webp": [
+    720,
+    583
+  ],
+  "images/derivatives/card/articles/fusion2026-tent-note--a9910496-sm.webp": [
+    480,
+    389
+  ],
+  "images/derivatives/card/articles/fusion2026-tent-note--a9910496-xs.webp": [
+    240,
+    194
+  ],
+  "images/derivatives/card/articles/fusion2026-theater--bd59d941-lg.webp": [
+    720,
+    960
+  ],
+  "images/derivatives/card/articles/fusion2026-theater--bd59d941-md.webp": [
+    540,
+    720
+  ],
+  "images/derivatives/card/articles/fusion2026-theater--bd59d941-sm.webp": [
+    360,
+    480
+  ],
+  "images/derivatives/card/articles/fusion2026-theater--bd59d941-xs.webp": [
+    180,
+    240
+  ],
+  "images/derivatives/card/articles/fusion2026-trancefloor--90be149d-lg.webp": [
+    960,
+    640
+  ],
+  "images/derivatives/card/articles/fusion2026-trancefloor--90be149d-md.webp": [
+    720,
+    480
+  ],
+  "images/derivatives/card/articles/fusion2026-trancefloor--90be149d-sm.webp": [
+    480,
+    320
+  ],
+  "images/derivatives/card/articles/fusion2026-trancefloor--90be149d-xs.webp": [
+    240,
+    160
+  ],
+  "images/derivatives/card/articles/fusion2026-turmbuehne-midnight--36f486c4-lg.webp": [
+    960,
+    640
+  ],
+  "images/derivatives/card/articles/fusion2026-turmbuehne-midnight--36f486c4-md.webp": [
+    720,
+    480
+  ],
+  "images/derivatives/card/articles/fusion2026-turmbuehne-midnight--36f486c4-sm.webp": [
+    480,
+    320
+  ],
+  "images/derivatives/card/articles/fusion2026-turmbuehne-midnight--36f486c4-xs.webp": [
+    240,
+    160
+  ],
+  "images/derivatives/card/articles/fusion2026-turmbuehne-red--2fdd24fc-lg.webp": [
+    960,
+    640
+  ],
+  "images/derivatives/card/articles/fusion2026-turmbuehne-red--2fdd24fc-md.webp": [
+    720,
+    480
+  ],
+  "images/derivatives/card/articles/fusion2026-turmbuehne-red--2fdd24fc-sm.webp": [
+    480,
+    320
+  ],
+  "images/derivatives/card/articles/fusion2026-turmbuehne-red--2fdd24fc-xs.webp": [
+    240,
+    160
   ],
   "images/derivatives/card/articles/intergalactic-2026-info--7204ebfb-fourThree-center.webp": [
     1200,
@@ -11971,10 +12255,6 @@
     800,
     1000
   ],
-  "images/derivatives/card/articles/techno-japan-2026-review--f3c1940c-fourThree-center.webp": [
-    1200,
-    900
-  ],
   "images/derivatives/card/articles/techno-japan-2026-review--f3c1940c-lg.webp": [
     960,
     640
@@ -11987,25 +12267,9 @@
     480,
     320
   ],
-  "images/derivatives/card/articles/techno-japan-2026-review--f3c1940c-square-center.webp": [
-    1200,
-    1200
-  ],
-  "images/derivatives/card/articles/techno-japan-2026-review--f3c1940c-wide-center.webp": [
-    1200,
-    675
-  ],
-  "images/derivatives/card/articles/techno-japan-2026-review--f3c1940c-xl.webp": [
-    1440,
-    960
-  ],
   "images/derivatives/card/articles/techno-japan-2026-review--f3c1940c-xs.webp": [
     240,
     160
-  ],
-  "images/derivatives/card/articles/techno-japan-2026-review--f3c1940c-xxl.webp": [
-    1800,
-    1200
   ],
   "images/derivatives/card/articles/techno-japan-2026-review-1798730179345--af41c678-lg.webp": [
     720,
@@ -12150,6 +12414,42 @@
   "images/derivatives/card/articles/techno-japan-2026-review-list--c411f6af-xs.webp": [
     180,
     240
+  ],
+  "images/derivatives/card/articles/techno-japan-2026-review-top2--4e790350-fourThree-center.webp": [
+    1200,
+    900
+  ],
+  "images/derivatives/card/articles/techno-japan-2026-review-top2--4e790350-lg.webp": [
+    960,
+    640
+  ],
+  "images/derivatives/card/articles/techno-japan-2026-review-top2--4e790350-md.webp": [
+    720,
+    480
+  ],
+  "images/derivatives/card/articles/techno-japan-2026-review-top2--4e790350-sm.webp": [
+    480,
+    320
+  ],
+  "images/derivatives/card/articles/techno-japan-2026-review-top2--4e790350-square-center.webp": [
+    1200,
+    1200
+  ],
+  "images/derivatives/card/articles/techno-japan-2026-review-top2--4e790350-wide-center.webp": [
+    1200,
+    675
+  ],
+  "images/derivatives/card/articles/techno-japan-2026-review-top2--4e790350-xl.webp": [
+    1440,
+    960
+  ],
+  "images/derivatives/card/articles/techno-japan-2026-review-top2--4e790350-xs.webp": [
+    240,
+    160
+  ],
+  "images/derivatives/card/articles/techno-japan-2026-review-top2--4e790350-xxl.webp": [
+    1800,
+    1200
   ],
   "images/derivatives/card/articles/the-vault-denki-bodhisattva-2026-info--c35ac2e9-fourThree-center.webp": [
     1200,
