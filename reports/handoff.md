@@ -23329,7 +23329,7 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 ### 実施
 - Search Console の404（95件、12/28時点）を分類。大半は 2026-08〜12 に非公開・削除にしたアーティストとフェスのページで、404のままが正しい。
 - 同じ内容のページが今もある3件を転送：`zundokodisco`→`zundoko-disco`、`sangenjaya-music-festival`→`sangenjaya-art-music-festival`（公式サイトが同じ）、`labyrinth-2026`→`labyrinth-2026-info`。
-- 404ページの2つのボタンが相対リンクで、`/artists/…` などからは押した先も404だった。`/` から始まるリンクにし、URLに合わせて英語版や一覧へ案内する。文言は日英併記。
+- 404ページの2つのボタンが相対リンクで、`/artists/…` などからは押した先も404だった。`/` から始まるリンクにし、URLに合わせて英語版や一覧へ案内する。文言は決定どおり英語だけ。
 - `favorites.html` と `submit.html` の `href="/…${…}"` を Google がURLとして拾っていたので、属性の外で組み立てる形に変更。
 - 再発防止の `scripts/check_404_sources.mjs` を追加し、preflight に登録。
 
@@ -23347,3 +23347,4 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 
 ### 次の担当への注意・判断待ち
 - 本番への反映は編集部の承認待ち。公開後に Search Console で「修正を検証」は押さない（404のままが正しいページが大半で、必ず不合格になる）。
+- 全件検査はクラウドでコピー3つに分けて実行（158件）。残る失敗は `check_news_flash`、`check_hub_filters`、`check_festival_finder`（821pxの横幅）の3件で、どれも main でも同じ失敗。
