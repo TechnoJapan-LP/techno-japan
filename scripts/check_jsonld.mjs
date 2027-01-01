@@ -396,9 +396,13 @@ for (const article of publishedArticles) {
     check(`${rel} のimageが16:9・1:1・4:3の3件で実在する`, imageFiles.length === 3 && imageFiles.every((file) => file && fs.existsSync(file)),
       JSON.stringify(ld.image || []));
     if (article.festivalId) {
-      const aboutId = ld.about?.[0]?.['@id'];
-      const aboutFile = aboutId ? localPathFromSiteUrl(aboutId.replace(/#festival$/, '')) : null;
-      check(`${rel} のabout参照先が実在する`, !!aboutId && !!aboutFile && fs.existsSync(aboutFile), aboutId || 'aboutなし');
+      const key = article.festivalRole === 'related' ? 'mentions' : 'about';
+      const festivalId = `https://techno-japan.media/festivals/${encodeURIComponent(article.festivalId)}.html#festival`;
+      const ref = ld[key]?.find(item => item['@id'] === festivalId)?.['@id'];
+      const file = ref ? localPathFromSiteUrl(ref.replace(/#festival$/, '')) : null;
+      const otherKey = key === 'about' ? 'mentions' : 'about';
+      check(`${rel} の${key}がフェス詳細を参照する`, !!file && fs.existsSync(file)
+        && !ld[otherKey]?.some(item => item['@id'] === festivalId), ref || `${key}なし`);
     }
   }
 }

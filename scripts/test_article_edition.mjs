@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 import assert from 'node:assert/strict';
-import { articleEditionFor } from './lib/article-edition.mjs';
+import { articleEditionFor, nextEditionFor } from './lib/article-edition.mjs';
 import { articleMatchReason, artistNameMatches } from './lib/artist-page-utils.mjs';
 
 const editions = [
@@ -9,6 +9,19 @@ const editions = [
   { EDITION_ID: 'fest-2026-2', EDITION: '2026-2', DATE_START: '2026-12-20' },
   { EDITION_ID: 'fest-2027', EDITION: '2027', DATE_START: '2027-11-21' },
 ];
+assert.equal(nextEditionFor(editions, '2027-11-22'), null);
+assert.equal(nextEditionFor([
+  { DATE_START: '2026-12', DATE_END: '2026-12-31' },
+  { DATE_START: '2026-02-30', DATE_END: '2026-12-31' },
+  { DATE_START: '2026-12-01', STATUS: 'Cancelled' },
+  { DATE_START: '2026-12-01', STATUS: 'canceled' },
+  { DATE_START: '2026-12-01', STATUS: ' draft ' },
+], '2026-12-01'), null);
+const ongoing = { DATE_START: '2026-12-01', DATE_END: '2026-12-03' };
+assert.equal(nextEditionFor([editions[3], ongoing], '2026-12-03'), ongoing);
+assert.equal(nextEditionFor([...editions].reverse(), '2026-11-22'), editions[1]);
+assert.equal(nextEditionFor([...editions].reverse(), '2026-11-23'), editions[2]);
+
 const annualEditions = editions.filter((edition) => edition.EDITION_ID !== 'fest-2026-2');
 const festival = { id: 'fest', name: 'Test Festival' };
 const byFestival = new Map([['fest', editions]]);

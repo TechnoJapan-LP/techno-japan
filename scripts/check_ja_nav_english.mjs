@@ -53,13 +53,13 @@ const ALLOW = [
   ['.top2-festival-card h3, .phase3-card-name, .related-card-name, .apply-card-title, .festival-hero-title, .festival-edition-name', 'フェスの名前'],
   ['.top2-venue h3, .venue-grid-title, .venue-featured-copy > h2, #venue-map-featured, .venue-title, .venue-kana, .pin-lbl, .venue-nearby-name', '会場の名前と読み'],
   ['.lineup-item, .artist-appearance-festival', '出演者の名前・出演したフェスの名前'],
-  ['.article-festival-name, .article-festival-copy > .disp', '記事の横のフェスの名前'],
+  ['.article-festival-name, .article-festival-copy > .disp, .article-related-fest-copy > .disp', '記事の横のフェスの名前'],
   ['#top-ssr-links li > a', 'JS が無い時のリンクの一覧（フェスの名前と会場・記事の題）'],
   // 地名・日付・値（項目名は英語、値は日本語のまま）
   ['.top2-festival-card p, .phase3-card-meta, .phase3-next-copy > .mono, .apply-card-meta, .related-card-loc, .venue-nearby-card > .mono', 'カードの地名と会場の名前'],
   ['.venue-head-meta > .mono, .venue-fact > dd, .festival-facts .fact > b, .festival-access > .mono, .artist-facts .fact > span', '表の値'],
   ['.festival-edition-place, .edition-place, .artist-appearance-location', '開催の記録の会場と地名'],
-  ['.article-overview-row > dd, .article-festival-copy > .mono', '記事の横のフェスの日付と会場'],
+  ['.article-overview-row > dd, .article-festival-copy > .mono, .article-related-fest-copy > .article-related-fest-place', '記事の横のフェスの日付と会場'],
   ['.article-entity-meta', '記事に出てくる会場の地名（種類の名前は英語）'],
   // 説明の文
   ['.phase3-desc, .artist-bio, .venue-featured-desc', 'フェス・アーティスト・会場の紹介文'],
@@ -85,6 +85,8 @@ const ALLOW = [
    ENTITY_OK: 記事に出てくる物の行は「Venue · 地名」の形だけ。PLACE_ROWS: 会場の表は、この項目の値だけ。
    PIN_OK: 会場一覧の地図の右上は「Hover a pin · 会場の名前」の形だけ（注目の会場は開くたびに変わるので、名前が日本語の会場の時だけ日本語が出る）。 */
 const ENTITY_OK = /^Venue · /;
+// NEXT と関連カードの日付は値。日付と同じ要素に案内の文が入った場合も落とす。
+const ARTICLE_FESTIVAL_DATE_OK = /^\d{4}年\d{1,2}月\d{1,2}日(?:〜(?:\d{4}年)?(?:\d{1,2}月)?\d{1,2}日)?$/;
 const PIN_OK = /^(?:Hover|Tap) a pin · /;
 const PLACE_ROWS = ['Area', 'Address', 'Access'];
 
@@ -194,6 +196,8 @@ const COLLECT = `((allow, placeRows) => {
     // Upcoming と同じ正式名を使うため、日本語名のフェス（例：りんご音楽祭）も出る。
     if (el.matches('#top2-artists .top2-artist > p') && / · [0-9]{2}\\.[0-9]{2}(?:–[0-9]{2}\\.[0-9]{2})?$/.test(t)) continue;
     if (el.matches('.gs-empty-query, #festivals-phase3 .next-festival-name')) continue; // 検索語とフェス名はデータ由来
+    if (el.matches('.article-overview-next > span:nth-child(2), .article-festival-mobile-next > span:nth-child(2), .article-related-fest-copy > .disp + span:not(.article-related-fest-place)')
+        && ${ARTICLE_FESTIVAL_DATE_OK}.test(el.textContent.trim())) continue;
     const entity = el.closest('.article-entity-meta'), pin = el.closest('#venue-map-featured'), row = el.closest('.venue-fact > dd');
     if ((entity && !${ENTITY_OK}.test(entity.textContent.trim())) || (pin && !${PIN_OK}.test(pin.textContent.trim())) || (row && !placeRows.includes(row.parentElement.querySelector('dt')?.textContent.trim()))) { bad.push([where(el), t.slice(0, 50)]); continue; }
     // 本文カードの札は、本文全体の日本語許可より先に検査する。
@@ -272,6 +276,10 @@ try {
     ['/festivals.html', '[aria-controls=festival-seasons] .hub-label'], ['/venues.html?area=TOKYO', '[aria-controls=venue-regions] .hub-label'], ['/venues.html', '[aria-controls=venue-types] .hub-label'], ...(SHOW_ABOUT_TEAM ? [['/about.html', '.about-team-row dt']] : []), [tourRoute, '.tour-h2'], [tourRoute, '.tour-fact dt'], [tourRoute, '[data-tour-cta]'],
     ['/festivals/mutek.html', '[data-festival-tab]'], ['/festivals/mutek.html', '.festival-panel-heading h2'], ['/venues/womb.html', '.venue-fact dt'], ['/venues.html', '.venue-grid-city'], ['/submit.html', 'footer a'], ['/writers.html', 'footer a'], [articles[0], '.cat-pill, .pill']];
   probes.push(
+    ...(fs.readFileSync(path.join(LP, 'articles/transcendence-2025-report.html'), 'utf8').includes('class="article-overview-next"') ? [
+      ['/articles/transcendence-2025-report.html', '.article-overview-next > .mono'],
+      ['/articles/transcendence-2025-report.html', '.article-overview-next > span:nth-child(2)'],
+    ] : []),
     ['/articles/mutek-jp-2026-info.html', '.article-story-inline .article-story-kind'],
     ['/articles/mutek-jp-2026-info.html', '.article-related-stories .article-story-kind'],
     ['/articles/mutek-jp-2026-info.html', '#read-next-title'],

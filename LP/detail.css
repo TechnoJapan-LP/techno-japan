@@ -2402,3 +2402,27 @@ h1 + .article-byline { margin: 12px 0 36px; }
 .article-footer :is(.article-back, .detail-back) { padding-block: 4px; margin-top: -4px !important; margin-bottom: -4px !important; }
 .artist-footer .article-back { margin-bottom: 56px !important; }
 @media (max-width: 768px) { .article-detail .article-footer .article-back { padding-block: 10px; margin-top: 0 !important; margin-bottom: 0 !important; } }
+
+/* Article festival sidebar */
+.article-related-fest { border-top: 1px solid var(--line-strong); padding-top: 14px; }
+.article-related-fest h2 { margin: 0 0 12px; font-size: 12px; font-weight: 400; letter-spacing: .15em; text-transform: uppercase; }
+.article-related-fest-card { display: flex; align-items: center; gap: 14px; min-width: 0; padding: 10px; border: 1px solid var(--text-a14); color: var(--text); }
+.article-related-fest-card img { flex: 0 0 76px; width: 76px; height: 76px; object-fit: cover; display: block; }
+.article-related-fest-copy { display: flex; flex-direction: column; gap: 6px; min-width: 0; font: 12px/1.4 var(--font-body); overflow-wrap: anywhere; }
+.article-related-fest-copy .disp { font-size: 26px; line-height: 1; text-transform: uppercase; }
+.article-related-fest-place { color: var(--meta); }
+.article-related-fest-card .article-festival-arrow { margin-left: auto; }
+.article-overview-next, .article-festival-mobile-next { align-items: baseline; gap: 10px; color: var(--text); font: 12px/1.4 var(--font-body); }
+.article-overview-next { display: flex; margin: 16px 0 0; padding-top: 12px; border-top: 1px solid var(--text-a14); }
+.article-overview-next .mono, .article-festival-mobile-next .mono { letter-spacing: .15em; text-transform: uppercase; }
+.article-next-arrow { margin-left: auto; color: var(--accent-ink); }
+.article-festival-mobile-next { display: none; }
+
+@media (601px <= width <= 900px) {
+  .article-sidebar .article-overview:has(.article-overview-next) { display: block; }
+}
+@media (max-width: 600px) {
+  .article-related-fest { border-top: 0; padding-top: 0; }
+  .article-related-fest-card img { flex-basis: 96px; width: 96px; height: 96px; }
+  .article-festival-mobile-next { display: flex; padding: 12px 10px; border: 1px solid var(--text-a14); border-top: 0; }
+}

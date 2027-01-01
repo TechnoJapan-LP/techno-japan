@@ -1949,7 +1949,7 @@ function saveArticleDraft(){
     const draft = {
       id: g('ar-id'), title: g('ar-title'), category: g('ar-category'),
       date: g('ar-date'), updatedAt: g('ar-updatedAt'), updated_at: g('ar-updatedAt'), author: g('ar-author'), image: g('ar-image'),
-      cardRatio: g('ar-cardRatio'), heroRatio: g('ar-heroRatio'), festivalId: g('ar-festivalId'),
+      cardRatio: g('ar-cardRatio'), heroRatio: g('ar-heroRatio'), festivalId: g('ar-festivalId'), festivalRole: g('ar-festivalRole'),
       artistIds: g('ar-artistIds'), venueIds: g('ar-venueIds'),
       readTime: g('ar-readTime'), views: g('ar-views'),
       featured: document.getElementById('ar-featured')?.value || 'false',
@@ -1962,7 +1962,7 @@ function saveArticleDraft(){
     localStorage.setItem(ARTICLE_DRAFT_KEY, JSON.stringify(draft));
   } catch(e){}
 }
-function clearArticleDraft(){ localStorage.removeItem(ARTICLE_DRAFT_KEY); }
+function clearArticleDraft(){ clearTimeout(articleDraftTimer); localStorage.removeItem(ARTICLE_DRAFT_KEY); }
 function loadArticleDraft(){
   try { const raw = localStorage.getItem(ARTICLE_DRAFT_KEY); return raw ? JSON.parse(raw) : null; }
   catch(e){ return null; }
@@ -1976,7 +1976,7 @@ function tryRecoverArticleDraft(){
     setVal('ar-id', draft.id); setVal('ar-title', draft.title);
     setVal('ar-category', draft.category||'REPORT'); setVal('ar-date', fmtDate(draft.date)); setVal('ar-updatedAt', fmtDate(draft.updated_at || draft.updatedAt));
     setVal('ar-cardRatio', draft.cardRatio||''); setVal('ar-heroRatio', draft.heroRatio||'');
-    festPickerSetValue(draft.festivalId||'');
+    festPickerSetValue(draft.festivalId || '', draft.festivalRole ?? 'main');
     entityPickerSetValue('artist', draft.artistIds || '');
     entityPickerSetValue('venue', draft.venueIds || '');
     setVal('ar-author', draft.author||'TECHNO JAPAN 編集部'); setVal('ar-image', draft.image);
@@ -2871,7 +2871,8 @@ function loadArticleFestivalData(){
       read('/data/festivals.json').then(({ items }) => {
         articleFestivalSiteRows = items.map(row => ({
           id: row.ID, name: row.NAME, url: row.URL, status: row.STATUS, country: row.COUNTRY,
-          image: row.IMAGE, editions: row.EDITIONS, location: row.LOCATION, city: row.CITY,
+          image: row.IMAGE, flyer: row.FLYER, editions: row.EDITIONS, location: row.LOCATION, city: row.CITY,
+          genre: row.GENRE, sound: row.SOUND,
         }));
       }),
       read('/data/editions.json').then(({ items }) => {
@@ -3188,10 +3189,62 @@ async function previewRenderBody_(body){
     ...(festivalIds.length ? { festivalIds } : {})
   }).html;
 }
+async function previewArticleFestivalAside_(inner){
+  const sidebar = inner.querySelector('.article-sidebar');
+  if (!sidebar) return;
+  const previousOverview = sidebar.querySelector('.article-overview');
+  sidebar.querySelectorAll('.article-festival, .article-related-fest, .article-overview').forEach(section => section.remove());
+  const id = previewArticleValue_('ar-festivalId');
+  const related = previewArticleValue_('ar-festivalRole') === 'related';
+  const festival = articleFestivalRows().find(row => row.id === id && String(row.status || '').toLowerCase() !== 'draft');
+  if (!festival) return;
+
+  const [{ articleEditionFor, nextEditionFor, articleNextEdition }, { articleFestivalAsideHtml, articleFestivalNextHtml, articleFestivalOverviewHtml, fmtMetaDateJa }] = await Promise.all([
+    import('/article-edition.js?v=1'), import('/article-festival-aside.js?v=1')
+  ]);
+  const editions = articleFestivalEditions?.get(id) || [];
+  const today = newsFlashTodayJst_();
+  const date = previewArticleValue_('ar-date');
+  const article = { id: previewArticleValue_('ar-id'), title: previewArticleValue_('ar-title'), date, publishAt: previewArticleValue_('ar-publishAt') };
+  const next = nextEditionFor(editions, today);
+  const edition = related ? next : articleEditionFor(article, id, editions);
+  const dateLabel = row => row ? fmtMetaDateJa(row.DATE_START, row.DATE_END) : '';
+  const nextDate = related ? '' : dateLabel(articleNextEdition(edition, next, today));
+  const venue = edition?.LOCATION_JA || edition?.LOCATION || edition?.LOCATION_EN || '';
+  const place = edition ? [venue, related ? (edition.PREF || festival.city) : festival.city].filter(Boolean).join(related ? ', ' : ' · ') : '';
+  const href = '/festivals/' + encodeURIComponent(id) + '.html';
+  const image = festival.image || festival.flyer;
+  const name = festival.name || id;
+  const imageHtml = image ? '<img src="' + esc(previewImageSrc_(webp(image))) + '" alt="' + (related ? '' : esc(name)) + '">' : '';
+  const end = edition?.DATE_END || edition?.DATE_START || '';
+  const back = sidebar.querySelector('.article-sidebar-back');
+  back?.insertAdjacentHTML('beforebegin', articleFestivalAsideHtml({
+    related, name, href, imageHtml, date: dateLabel(edition), place, status: end >= today ? 'Upcoming' : 'Archive', nextDate
+  }));
+  if (related || !edition || !back) return;
+
+  const nextHtml = nextDate ? articleFestivalNextHtml(href, nextDate) : '';
+  const editionId = edition.EDITION_ID || edition.EDITION;
+  if (previousOverview?.querySelector('.article-overview-source')?.textContent === 'From festivals DB · ' + editionId) {
+    previousOverview.querySelector('.article-overview-next')?.remove();
+    previousOverview.querySelector('.article-overview-source').insertAdjacentHTML('beforebegin', nextHtml);
+    back.before(previousOverview);
+    return;
+  }
+  const response = await fetch('/data/lineups.json');
+  const { items = [] } = response.ok ? await response.json() : {};
+  const lineup = items.filter(row => row.EDITION_ID === editionId && row.ACT_LABEL && String(row.STATUS || '').toLowerCase() !== 'draft')
+    .map(row => '<span>' + esc(row.ACT_LABEL) + '</span>').join('<span class="article-overview-sep">, </span>');
+  back.insertAdjacentHTML('beforebegin', articleFestivalOverviewHtml({
+    date: dateLabel(edition), venue: [venue, festival.city].filter(Boolean).join(', '), lineup,
+    genre: Array.isArray(festival.genre) ? festival.genre.join(' / ') : festival.genre,
+    sound: festival.sound, status: String(edition.STATUS || '').trim(), editionId, nextHtml
+  }));
+}
 function writeArticleSimplePreview_(win, title, body){
   const safeBody = String(body || '').replace(/<script/gi, '&lt;script');
   win.document.open();
-      win.document.write(`<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title><link rel="stylesheet" href="/common.css?v=72"><link rel="stylesheet" href="/detail.css?v=134"><link rel="stylesheet" href="/article-fx.css?v=30"><link rel="stylesheet" href="/article-integrated-links.css?v=2"><style>/* フォールバックでは common.js を読まないためネイティブカーソルに戻す */*{cursor:auto !important}a,button,[role="button"],summary{cursor:pointer !important}</style></head><body><main class="article-detail"><div class="article-detail-inner"><div class="article-meta-top"><span class="cat-pill">ARTICLE PREVIEW</span></div><h1>${esc(title)}</h1><div class="article-body">${safeBody}</div></div></main><script src="/article-fx.js?v=23"><\/script></body></html>`);
+      win.document.write(`<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title><link rel="stylesheet" href="/common.css?v=72"><link rel="stylesheet" href="/detail.css?v=135"><link rel="stylesheet" href="/article-fx.css?v=30"><link rel="stylesheet" href="/article-integrated-links.css?v=2"><style>/* フォールバックでは common.js を読まないためネイティブカーソルに戻す */*{cursor:auto !important}a,button,[role="button"],summary{cursor:pointer !important}</style></head><body><main class="article-detail"><div class="article-detail-inner"><div class="article-meta-top"><span class="cat-pill">ARTICLE PREVIEW</span></div><h1>${esc(title)}</h1><div class="article-body">${safeBody}</div></div></main><script src="/article-fx.js?v=23"><\/script></body></html>`);
   win.document.close();
 }
 async function openArticleGeneratedPreview(){
@@ -3271,6 +3324,9 @@ async function openArticleGeneratedPreview(){
     const articleFx = doc.querySelector('script[src^="/article-fx.js"]');
     if (articleFx) articleFx.src = '/article-fx.js?v=23';
     const inner = doc.querySelector('.article-detail-inner');
+    const detailStyles = doc.querySelector('link[href^="/detail.css"]');
+    if (detailStyles) detailStyles.href = '/detail.css?v=135';
+    await previewArticleFestivalAside_(inner);
     const oldVisual = inner.querySelector('.article-hero, .article-meta-top');
     const oldH1 = Array.from(inner.children).find(el => el.tagName === 'H1');
     if (oldH1) oldH1.remove();
@@ -3441,21 +3497,54 @@ function festPickerFilter(){
         : '<div class="fp-empty">該当なし</div>');
   list.hidden = false;
 }
-function festPickerSelect(id, name){
-  document.getElementById('ar-festivalId').value = id;
+function renderArticleFestivalRole(id, role){
+  const options = document.getElementById('ar-festival-role-options');
+  const value = id && /^(main|related)$/.test(role) ? role : '';
+  setVal('ar-festivalRole', value);
+  options.hidden = !id;
+  options.querySelectorAll('input[type="radio"]').forEach(input => { input.checked = input.value === value; });
+  document.getElementById('ar-festival-role-error').textContent = '';
+}
+function selectArticleFestivalRole(role){
+  renderArticleFestivalRole(g('ar-festivalId'), role);
+  markFormDirty();
+  scheduleArticleDraftSave();
+}
+function requireArticleFestivalRole(payload){
+  const needsRole = payload.festivalId && /^(published|scheduled)$/i.test(payload.status)
+    && !/^(main|related)$/.test(payload.festivalRole);
+  document.getElementById('ar-festival-role-error').textContent = needsRole ? '主役か関連かを選んでください' : '';
+  if (needsRole) {
+    openFormSectionForField('ar-festivalId-picker');
+    document.querySelector('#ar-festival-role-options input[type="radio"]').focus();
+  }
+  return !needsRole;
+}
+function renderFestPickerSelection(id, name){
   const sel = document.getElementById('ar-festivalId-selected');
   sel.innerHTML = '◆ ' + esc(name || id) + ' <span style="opacity:.45;font-family:var(--font-mono);font-size:.75em">' + esc(id) + '</span>'
                 + '<button type="button" class="fp-clear" onclick="festPickerClear()" title="解除">×</button>';
   sel.hidden = false;
   document.getElementById('ar-festivalId-search').value = '';
   document.getElementById('ar-festivalId-list').hidden = true;
+}
+function festPickerSelect(id, name){
+  const role = g('ar-festivalId') === id ? g('ar-festivalRole') : '';
+  setVal('ar-festivalId', id);
+  renderFestPickerSelection(id, name);
+  renderArticleFestivalRole(id, role);
   markFormDirty();
+  scheduleArticleDraftSave();
   if (typeof newsFlashShowFestival_ === 'function') newsFlashShowFestival_();
 }
-function festPickerClear(){
-  document.getElementById('ar-festivalId').value = '';
+function festPickerClear(userAction = true){
+  setVal('ar-festivalId', '');
   document.getElementById('ar-festivalId-selected').hidden = true;
-  markFormDirty();
+  renderArticleFestivalRole('', '');
+  if (userAction) {
+    markFormDirty();
+    scheduleArticleDraftSave();
+  }
   if (typeof newsFlashShowFestival_ === 'function') newsFlashShowFestival_();
 }
 
@@ -3571,16 +3660,19 @@ function eventFestPickerClear(){
   document.getElementById('ar-event-festival-warning').textContent = '';
 }
 /* 編集を開いた時などに、保存済みIDから選択表示を復元する */
-function festPickerSetValue(id){
-  if (!id){ festPickerClear(); return; }
+function festPickerSetValue(id, role = ''){
+  if (!id){ festPickerClear(false); return; }
+  setVal('ar-festivalId', id);
+  renderArticleFestivalRole(id, role);
   const cached = readSheetCache('festival');
   const r = (cached || []).find(x => x.id === id);
-  festPickerSelect(id, r && r.name);
+  renderFestPickerSelection(id, r && r.name);
+  if (typeof newsFlashShowFestival_ === 'function') newsFlashShowFestival_();
   if (!cached){
     // 名前がキャッシュに無ければ取得して選択表示を更新
     ensureSheetCache('festival').then(rows=>{
       const rr = (rows||[]).find(x => x.id === id);
-      if (rr && rr.name && document.getElementById('ar-festivalId').value === id) festPickerSelect(id, rr.name);
+      if (rr && rr.name && document.getElementById('ar-festivalId').value === id) renderFestPickerSelection(id, rr.name);
     });
   }
 }
@@ -6133,7 +6225,7 @@ async function createNewsFlashDraft(){
     const date = newsFlashTodayJst_();
     const body = newsFlashBodyWithArtistLinks_(newsFlashSanitizeLineup_(draft.body, verification.rejectedArtists), verification.artists);
     const bodyEn = newsFlashSanitizeLineup_(draft.body_en, verification.rejectedArtists);
-    setVal('ar-category','NEWS'); setVal('ar-festivalId',festival.id); festPickerSetValue(festival.id);
+    setVal('ar-category','NEWS');
     setVal('ar-title',draft.title); setVal('ar-title_en',draft.title_en); setVal('ar-excerpt',draft.excerpt); setVal('ar-excerpt_en',draft.excerpt_en);
     setVal('ar-date',date); setArticleBody(body); setVal('ar-body_en',bodyEn);
     setVal('ar-status','draft');
@@ -7433,7 +7525,7 @@ const debouncedFilterAuthor = debounce(()=>filterAuthorList(), 200);
    まだ知らない列を扱う箇所が壊れる）。AUDIT §9-69。 */
 const SHEET_FIELD_NAMES = [
   // ARTICLES
-  'title_en','excerpt_en','body_en','cardRatio','heroRatio','festivalId','artistIds','venueIds','readTime','updatedAt',
+  'title_en','excerpt_en','body_en','cardRatio','heroRatio','festivalId','festivalRole','artistIds','venueIds','readTime','updatedAt',
   'metaDescription','publishAt','ogImage','editorNotes','authorId',
   // FESTIVALS / VENUES / ARTISTS
   'name_en','desc_en','bio_en','location_ja','name_ja','ticketUrl','venueId','venueIds','instagramUrl',
@@ -7960,7 +8052,7 @@ function editRow(section, rowNum){
        data.js の中では updatedAt に統一する。 */
     setVal('ar-category',row.category||'REPORT'); setVal('ar-date',fmtDate(row.date)); setVal('ar-updatedAt',fmtDate(row.updated_at || row.updatedAt));
     setVal('ar-cardRatio',row.cardRatio||''); setVal('ar-heroRatio',row.heroRatio||'');
-    festPickerSetValue(row.festivalId||'');
+    festPickerSetValue(row.festivalId || '', row.festivalRole === 'related' ? 'related' : 'main');
     entityPickerSetValue('artist', row.artistIds || row.artistids || '');
     entityPickerSetValue('venue', row.venueIds || row.venueids || '');
     setVal('ar-title_en',row.title_en||''); setVal('ar-excerpt_en',row.excerpt_en||''); setVal('ar-body_en',row.body_en||''); renderEnglishBodyAltEditor();
@@ -8138,7 +8230,7 @@ function restoreEditConflictBackup_(section,state,backup){
     'ar-body-source', 'ar-body', 'ar-body-editor', 'instagram-caption'
   ]);
   const pickerIds = section === 'article'
-    ? new Set(['ar-festivalId', 'ar-artistIds', 'ar-venueIds'])
+    ? new Set(['ar-festivalId', 'ar-festivalRole', 'ar-artistIds', 'ar-venueIds'])
     : section === 'artist'
       ? new Set(['a-venueIds'])
       : new Set();
@@ -8152,7 +8244,7 @@ function restoreEditConflictBackup_(section,state,backup){
     else setVal(id, form[id]);
   });
   if (section === 'article') {
-    festPickerSetValue(form['ar-festivalId'] || '');
+    festPickerSetValue(form['ar-festivalId'] || '', form['ar-festivalRole'] || '');
     entityPickerSetValue('artist', form['ar-artistIds'] || '');
     entityPickerSetValue('venue', form['ar-venueIds'] || '');
     const rich=backup?.rich||{};
@@ -8740,7 +8832,7 @@ async function saveEdit(section){
   else if(section==='article'){
     Object.assign(payload,{id:g('ar-id'),title:g('ar-title'),category:g('ar-category'),
       date:g('ar-date'),updatedAt:g('ar-updatedAt'),updated_at:g('ar-updatedAt'),author:g('ar-author'),image:g('ar-image'),readTime:g('ar-readTime'),
-      cardRatio:g('ar-cardRatio'),heroRatio:g('ar-heroRatio'),festivalId:g('ar-festivalId'),artistIds:g('ar-artistIds'),venueIds:g('ar-venueIds'),
+      cardRatio:g('ar-cardRatio'),heroRatio:g('ar-heroRatio'),festivalId:g('ar-festivalId'),festivalRole:g('ar-festivalRole'),artistIds:g('ar-artistIds'),venueIds:g('ar-venueIds'),
       title_en:g('ar-title_en'),excerpt_en:g('ar-excerpt_en'),body_en:g('ar-body_en'),
       views:g('ar-views'),featured:g('ar-featured'),excerpt:g('ar-excerpt'),
       body:getArticleBodyForSave(),tags:g('ar-tags'),status:g('ar-status')});
@@ -8754,6 +8846,7 @@ async function saveEdit(section){
   if(section !== 'author') Object.assign(payload, getPubFields(section));
   else Object.assign(payload,{lastEditedAt:new Date().toISOString(),lastEditedBy:cmsEditorName()||'editor'});
   if(section === 'article'){
+    if (!requireArticleFestivalRole(payload)) return;
     prepareArticlePayload_(payload);
     if (/\[\[article-(?:card|list):/.test(payload.body + '\n' + payload.body_en)) {
       const error = await articleReferenceSaveError(payload);
@@ -8803,7 +8896,7 @@ function commitEdit(section,payload,ctx){
   // ---- 楽観的UI: GAS応答を待たずにリストへ即反映 ----
   applyOptimisticUpdate(section, rowNum, payload);
   clearFormDirty();
-  if (section === 'article') { clearArticleDraft(); if (typeof festPickerClear === 'function') festPickerClear(); }
+  if (section === 'article') { clearArticleDraft(); if (typeof festPickerClear === 'function') festPickerClear(false); }
   cancelEdit(section);
   switchTab(section,'list');
   rerenderListFromCache(section);
@@ -10088,7 +10181,7 @@ async function submitToSheet(section){
   else if(section==='article'){
     payload={action:'add_article',id:g('ar-id'),title:g('ar-title'),category:g('ar-category'),
       date:g('ar-date'),updatedAt:g('ar-updatedAt'),updated_at:g('ar-updatedAt'),author:g('ar-author'),image:g('ar-image'),readTime:g('ar-readTime'),
-      cardRatio:g('ar-cardRatio'),heroRatio:g('ar-heroRatio'),festivalId:g('ar-festivalId'),artistIds:g('ar-artistIds'),venueIds:g('ar-venueIds'),
+      cardRatio:g('ar-cardRatio'),heroRatio:g('ar-heroRatio'),festivalId:g('ar-festivalId'),festivalRole:g('ar-festivalRole'),artistIds:g('ar-artistIds'),venueIds:g('ar-venueIds'),
       title_en:g('ar-title_en'),excerpt_en:g('ar-excerpt_en'),body_en:g('ar-body_en'),
       views:g('ar-views'),featured:g('ar-featured'),excerpt:g('ar-excerpt'),
       body:getArticleBodyForSave(),tags:g('ar-tags'),status:g('ar-status')};
@@ -10106,6 +10199,7 @@ async function submitToSheet(section){
   // Publishing fields をマージ（author以外）
   if(section !== 'author') Object.assign(payload, getPubFields(section));
   if(section === 'article'){
+    if (!requireArticleFestivalRole(payload)) return;
     prepareArticlePayload_(payload);
     if (/\[\[article-(?:card|list):/.test(payload.body + '\n' + payload.body_en)) {
       const error = await articleReferenceSaveError(payload);
@@ -11038,7 +11132,7 @@ function publishSanityCheck(d){
      **「惜しい」列だけを指す。**大小文字・記号・空白を取り除いた形が
      既知の項目と一致するものだけ挙げる。AUDIT §9-68。 */
   const ARTICLE_FIELDS = ['id','title','title_en','excerpt','excerpt_en','body','body_en',
-    'category','date','updatedAt','author','authorId','image','cardRatio','heroRatio','festivalId','artistIds','venueIds',
+    'category','date','updatedAt','author','authorId','image','cardRatio','heroRatio','festivalId','festivalRole','artistIds','venueIds',
     'featured','views','readTime','tags','status','metaDescription','publishAt','ogImage','editorNotes'];
   const norm = s => String(s).toLowerCase().replace(/[^a-z0-9]/g,'');
   const known = new Map(ARTICLE_FIELDS.map(f => [norm(f), f]));
@@ -11795,6 +11889,8 @@ function buildArticlesJs(rows){
     if(r.image) l.push('    image: "'+q(articleImagePath(r.image))+'",');
     if(r.cardRatio) l.push('    cardRatio: "'+q(r.cardRatio)+'",');
     if(r.festivalId) l.push('    festivalId: "'+q(r.festivalId)+'",');
+    const festivalRole = r.festivalRole ?? r.festivalrole;
+    if(r.festivalId && /^(main|related)$/.test(festivalRole)) l.push('    festivalRole: "'+festivalRole+'",');
     const articleRefIds = (value) => [...new Set((Array.isArray(value) ? value : String(value || '').split(',')).map(v => String(v).trim().toLowerCase()).filter(v => /^[a-z0-9-]+$/.test(v)))];
     const artistIds = articleRefIds(r.artistIds || r.artistids);
     const venueIds = articleRefIds(r.venueIds || r.venueids);
@@ -11930,9 +12026,12 @@ function submitArticle(){
     id:g('ar-id'),title:g('ar-title'),excerpt:g('ar-excerpt'),body:getArticleBodyForSave(),
     category:g('ar-category'),date:g('ar-date'),author:g('ar-author'),image:g('ar-image'),
     featured:g('ar-featured'),views:g('ar-views'),readTime:g('ar-readTime'),
-    status:g('ar-status'),tags:g('ar-tags')
+    status:g('ar-status'),tags:g('ar-tags'),
+    festivalId: g('ar-festivalId'), festivalRole:g('ar-festivalRole'),
+    cardRatio:g('ar-cardRatio'),heroRatio:g('ar-heroRatio')
   };
   if(!d.id||!d.title){ openFormSectionForField(!d.id?'ar-id':'ar-title'); return toast('IDとタイトルを入れてください','error'); }
+  if (!requireArticleFestivalRole(d)) return;
   const normalizedPublishAt=normalizePublishAt(g('ar-publishAt'));
   if(String(d.status||'').trim().toLowerCase()==='scheduled' && !normalizedPublishAt){
     openFormSectionForField('ar-publishAt');
@@ -11950,6 +12049,10 @@ function submitArticle(){
     `    date: '${d.date}',`,
     `    author: '${escSingle(d.author||'TECHNO JAPAN 編集部')}',`,
     ...(d.image ? [`    image: '${escSingle(articleImagePath(d.image))}',`] : []),
+    ...(d.cardRatio ? [`    cardRatio: '${escSingle(d.cardRatio)}',`] : []),
+    ...(d.heroRatio ? [`    heroRatio: '${escSingle(d.heroRatio)}',`] : []),
+    ...(d.festivalId ? [`    festivalId: '${escSingle(d.festivalId)}',`] : []),
+    ...(d.festivalId && d.festivalRole ? [`    festivalRole: '${escSingle(d.festivalRole)}',`] : []),
   ];
   if(d.featured==='true')lines.push(`    featured: true,`);
   lines.push(
@@ -11982,7 +12085,7 @@ function resetForm(section){
     festival:['f-id','f-name','f-name_ja','f-city','f-sound','f-location','f-location_ja','f-url','f-ticketUrl','f-instagram','f-address','f-lat','f-lng','f-dateStart','f-dateEnd','f-image','f-imagePosition','f-flyer','f-heroGradient','f-desc','f-imageUrl','f-flyerUrl'],
     artist:['a-id','a-name','a-city','a-country','a-genre','a-image','a-imagePosition','a-bio','a-venueIds','a-instagram','a-soundcloud','a-bandcamp','a-website','a-bookingAgency','a-bookingUrl','a-bookingTerritory','a-bookingAsiaAgency','a-bookingAsiaUrl','a-bookingAsiaTerritory','a-bookingChecked','a-imageUrl'],
     event:['e-name','e-date','e-venue','e-city','e-time','e-desc','e-link'],
-    article:['ar-id','ar-title','ar-category','ar-date','ar-updatedAt','ar-author','ar-image','ar-imageUrl','ar-readTime','ar-views','ar-excerpt','ar-body','ar-tags','ar-cardRatio','ar-heroRatio','ar-festivalId','ar-artistIds','ar-venueIds','ar-title_en','ar-excerpt_en','ar-body_en'],
+    article:['ar-id','ar-title','ar-category','ar-date','ar-updatedAt','ar-author','ar-image','ar-imageUrl','ar-readTime','ar-views','ar-excerpt','ar-body','ar-tags','ar-cardRatio','ar-heroRatio','ar-festivalId','ar-festivalRole','ar-artistIds','ar-venueIds','ar-title_en','ar-excerpt_en','ar-body_en'],
     author:['au-id','au-name','au-bio','au-image','au-instagram','au-twitter','au-website'],
   }[section];
   fields.forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
@@ -11992,7 +12095,7 @@ function resetForm(section){
   if(section==='festival'){document.getElementById('f-type').value='festival';document.querySelectorAll('#f-genre .chip').forEach(c=>c.classList.remove('selected'));document.querySelectorAll('#f-gradientPresets .gradient-swatch').forEach(s=>s.classList.remove('selected'));lineups.f=[];renderLineupTags('f');editions.length=0;editionsProvisionalSnapshot=new Map();renderEditions();document.getElementById('lineup-fetch-status').style.display='none';document.getElementById('gradient-preview').style.display='none';document.getElementById('bulk-lineup-wrap').style.display='none'}
   if(section==='festival') { setFestivalDateEditingMode(false); setSoundGalleryAvailability('festival',false); }
   if(section==='event'){lineups.e=[];renderLineupTags('e')}
-  if(section==='article'){document.getElementById('ar-category').value='REPORT';document.getElementById('ar-featured').value='false';document.getElementById('ar-status').value='draft';document.getElementById('ar-author').value='TECHNO JAPAN 編集部';entityPickerRender('artist');entityPickerRender('venue');artistBulkClear();setArticleBody('')}
+  if(section==='article'){festPickerClear(false);document.getElementById('ar-category').value='REPORT';document.getElementById('ar-featured').value='false';document.getElementById('ar-status').value='draft';document.getElementById('ar-author').value='TECHNO JAPAN 編集部';entityPickerRender('artist');entityPickerRender('venue');artistBulkClear();setArticleBody('')}
   if(section==='artist') entityPickerRender('artistVenue');
   // Publishing fields をクリア（author以外）
   if(section !== 'author') clearPubFields(section);

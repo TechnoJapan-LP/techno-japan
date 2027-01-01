@@ -29,7 +29,9 @@ import { imageSizeAttrs } from './lib/image-size.mjs';
 import { addHeadingPhraseBreaks, clauseBreaks } from './lib/phrase-breaks.mjs';
 import { autolinkArtists, parseEvents, renderArticleInlineLink, renderArticleShortcodes, resolveEvent, siteEventFestival } from '../LP/article-shortcodes.js';
 import { articleMatchesArtist, artistNameMatches } from './lib/artist-page-utils.mjs';
-import { articleEditionFor } from './lib/article-edition.mjs';
+import { articleEditionFor, nextEditionFor } from './lib/article-edition.mjs';
+import { articleNextEdition } from '../LP/article-edition.js';
+import { articleFestivalAsideHtml, articleFestivalNextHtml, articleFestivalOverviewHtml, fmtMetaDateJa } from '../LP/article-festival-aside.js';
 import { articleRefIds, ENTITY_MARK_RE, prioritizeEntityArticles, venueNameMatches, venueStoryNames } from './lib/article-entity-links.mjs';
 import { loadArticleImageMap, replaceMappedArticleImages } from './lib/article-body-images.mjs';
 import { contentHash, contentRow } from './lib/content-dates.mjs';
@@ -77,7 +79,7 @@ const DATA_PATH = path.join(LP_DIR, 'data.js');
    次に共通ルールを触ったときは 226ページに新CSSが届かない。
    呼び出し側で上書きできる引数にしておくと同じことが起きるので定数にする。
    CSS を変更したら、ここを上げて全詳細ページを再生成する。AUDIT §9-44。 */
-const DETAIL_CSS_VERSION = 134;   // 記事の関連アーティスト・会場をスマホで2列表示
+const DETAIL_CSS_VERSION = 135;   // 記事の関連フェスと次回案内
 // 122: 記事の写真の上の種類の札に暗い地を敷いた（検収の直し）。 121: 区画の見出しを英語だけにした（使わなくなった日本語と英字の2段の指定を外した）。120: 黒基調に戻した（編集部の決定 2026-12-23）。119: 段D の検収の直し（出演のつなぎの文字を --meta の色に・コメントの言い方）。118: ユニットF（本文の写真を改修前の幅に戻す・単独の小さなリンクの押せる高さ・段落の中の ql-font-bebas）。117: main の取り込みの後の直し（Bandcamp のプレーヤーの枠を暗い地に）。116: main の取り込み（main 側の 112 は記事本文のプレーヤーの CSS。枝の 112〜115 と番号が重なったので両方より上げた）。115: 段B の直し（本文の見出しと段落の中の ql-size・ql-font を打ち消す）。114: ユニット3（本文 17px・小見出し・題の下の1行・区画の見出しの日本語）。2026-12-18 読みやすさ改修（明るい地・12px の下限・本文の色の打ち消し）。113: 検収の直し（写真の上の区画の地・縦書きの幕・赤い面のボタン・メニューの言語の切替）
 
 /* 記事ページの演出アセット。**べた書きしないこと。**
@@ -1216,15 +1218,6 @@ function validateArticleShortcodes(data) {
 const MONTHS = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
 function fmtDate(d) {
   return fmtDateDots(d);
-}
-function fmtMetaDateJa(start, end) {
-  if (!ISO_DATE.test(String(start || ''))) return '';
-  const [sy, sm, sd] = String(start).split('-').map(Number);
-  if (!ISO_DATE.test(String(end || '')) || end === start) return `${sy}年${sm}月${sd}日`;
-  const [ey, em, ed] = String(end).split('-').map(Number);
-  if (sy === ey && sm === em) return `${sy}年${sm}月${sd}日〜${ed}日`;
-  if (sy === ey) return `${sy}年${sm}月${sd}日〜${em}月${ed}日`;
-  return `${sy}年${sm}月${sd}日〜${ey}年${em}月${ed}日`;
 }
 function fmtMetaDateEn(start, end) {
   if (!ISO_DATE.test(String(start || ''))) return '';
@@ -2390,7 +2383,7 @@ function selectRelatedFestivals(article, body, festivals, editionsByFestival, pr
   return selected;
 }
 
-function articleOverviewHtml(festival, edition, lineupsByEdition, artists, allArtists, lang) {
+function articleOverviewHtml(festival, edition, lineupsByEdition, artists, allArtists, lang, nextHtml) {
   if (!festival || !edition) return '';
   const publicArtistsById = new Map((artists || []).map((artist) => [String(artist.id || '').trim(), artist]));
   const allArtistsById = new Map((allArtists || []).map((artist) => [String(artist.ID || artist.id || '').trim(), artist]).filter(([id]) => id));
@@ -2428,23 +2421,8 @@ function articleOverviewHtml(festival, edition, lineupsByEdition, artists, allAr
   const genre = Array.isArray(festival.genre) ? festival.genre.join(' / ') : String(festival.genre || '').trim();
   const sound = String(festival.sound || festival.SOUND || '').trim();
   const status = String(edition.STATUS || '').trim();
-  const statusHtml = status && status.toLowerCase() !== 'announced'
-    ? `<div class="article-overview-row is-status"><dt>STATUS</dt><dd>${esc(status)}</dd></div>`
-    : '';
-  const optionalRows = [
-    lineup ? `<div class="article-overview-row"><dt>ARTISTS</dt><dd class="article-overview-artists">${lineup}</dd></div>` : '',
-    genre ? `<div class="article-overview-row"><dt>GENRE</dt><dd>${esc(genre)}</dd></div>` : '',
-    sound ? `<div class="article-overview-row"><dt>SOUND</dt><dd>${esc(sound)}</dd></div>` : '',
-    statusHtml,
-  ].filter(Boolean).join('\n    ');
-  return `<section class="article-overview">
-  <h2 class="mono red">${sectionHeadingHtml('overview')}</h2>
-  <dl>
-    <div class="article-overview-row"><dt>DATE</dt><dd>${esc(date || '—')}</dd></div>
-    <div class="article-overview-row"><dt>VENUE</dt><dd>${esc(venue || '—')}</dd></div>
-${optionalRows ? `    ${optionalRows}\n` : ''}  </dl>
-  <p class="article-overview-source mono">From festivals DB · ${esc(edition.EDITION_ID || edition.EDITION || '')}</p>
-</section>`;
+  return articleFestivalOverviewHtml({ date, venue, lineup, genre, sound, status, nextHtml,
+    editionId: edition.EDITION_ID || edition.EDITION, heading: sectionHeadingHtml('overview') });
 }
 
 /* 読む時間（分）。2026-12 読みやすさ改修 ユニット3。
@@ -2518,10 +2496,18 @@ function articlePage(a, resolveEntities, lang = 'ja', festivals = [], editionsBy
   const relatedFestival = festivalId
     ? (festivals || []).find((f) => String(f.id) === festivalId && isPublishedFestival(f))
     : null;
-  const selectedEdition = relatedFestival ? articleEditionFor(a, festivalId, editionsByFestival.get(festivalId) || []) : null;
+  const festivalEditions = editionsByFestival.get(festivalId) || [];
+  const selectedEdition = relatedFestival ? articleEditionFor(a, festivalId, festivalEditions) : null;
+  const festivalIsRelated = a.festivalRole === 'related';
+  const today = tokyoStoryDate(buildNow());
+  const nextEdition = relatedFestival ? nextEditionFor(festivalEditions, today) : null;
+  const festivalHref = relatedFestival ? `${L.prefix}/festivals/${encodeURIComponent(relatedFestival.id)}.html` : '';
+  const formatEditionDate = (edition) => edition
+    ? (lang === 'en' ? fmtMetaDateEn : fmtMetaDateJa)(edition.DATE_START, edition.DATE_END)
+    : '';
   const hasIdYear = /(?:^|[^0-9])20\d{2}(?![0-9])/.test(String(a.id || ''));
   const hasArticleDate = Boolean(String(a.date || '').trim() || String(a.publishAt || '').trim());
-  const relatedEdition = relatedFestival && (selectedEdition || (!hasIdYear && !hasArticleDate ? latestEdition(editionsByFestival.get(festivalId) || []) : null));
+  const relatedEdition = relatedFestival && (selectedEdition || (!hasIdYear && !hasArticleDate ? latestEdition(festivalEditions) : null));
   const title = lang === 'en'
     ? articleSeoTitle(L.title)
     : japaneseArticleSeoTitle(L.title);
@@ -2562,16 +2548,26 @@ function articlePage(a, resolveEntities, lang = 'ja', festivals = [], editionsBy
     : [];
   const linkedArtists = [...manualArtists, ...automaticArtists.filter((artist) => !manualArtists.some((manual) => String(manual.id) === String(artist.id)))];
   const linkedVenues = (venues || []).filter((venue) => articleRefIds(a, 'venueIds').includes(String(venue.id || '').toLowerCase()) && String(venue.status || '').toLowerCase() !== 'draft');
-  const about = relatedFestival && fs.existsSync(relatedFestivalPath)
-    ? [{ '@id': `${BASE}/festivals/${encodeURIComponent(relatedFestival.id)}.html#festival` }]
-    : [];
+  const festivalEntity = relatedFestival && fs.existsSync(relatedFestivalPath)
+    ? { '@id': `${BASE}/festivals/${encodeURIComponent(relatedFestival.id)}.html#festival` }
+    : null;
+  const about = festivalEntity && !festivalIsRelated ? [festivalEntity] : [];
+  const mentions = linkedVenues.map((venue) => {
+    const url = `${BASE}${L.prefix}/venues/${encodeURIComponent(venue.id)}.html`;
+    return { '@type': 'Place', name: venue.name, url, sameAs: url };
+  });
+  if (festivalEntity && festivalIsRelated) mentions.push(festivalEntity);
   about.push(...linkedArtists.map((artist) => {
     const url = `${BASE}${L.prefix}/artists/${encodeURIComponent(artist.id)}.html`;
     return { '@type': artistSchemaType(artist), name: lang === 'en' ? (artist.name_en || artist.name) : artist.name, url, sameAs: url };
   }));
   const articleImages = articleImageVariants(a.image, a.imagePosition);
   const isOrganizationAuthor = authorView.isOrganization;
-  const articleOverview = articleOverviewHtml(relatedFestival, relatedEdition, lineupsByEdition, artists, allArtists, lang);
+  const nextDate = !festivalIsRelated ? formatEditionDate(articleNextEdition(relatedEdition, nextEdition, today)) : '';
+  const articleOverview = festivalIsRelated ? ''
+    : articleOverviewHtml(relatedFestival, relatedEdition, lineupsByEdition, artists, allArtists, lang,
+      nextDate ? `  ${articleFestivalNextHtml(festivalHref, nextDate)}
+` : '');
   const articlePublished = a.publishedAt || (a.date ? isoDateTime(a.date) : '');
   const articleModified = a.updatedAt && String(a.updatedAt) > String(a.date || '') ? isoDateTime(a.updatedAt) : articlePublished;
 
@@ -2592,7 +2588,7 @@ function articlePage(a, resolveEntities, lang = 'ja', festivals = [], editionsBy
     wordCount: bodyText.length,
     thumbnailUrl: articleImages[0] || image,
     ...(about.length ? { about } : {}),
-    ...(linkedVenues.length ? { mentions: linkedVenues.map((venue) => { const url = `${BASE}${L.prefix}/venues/${encodeURIComponent(venue.id)}.html`; return { '@type': 'Place', name: venue.name, url, sameAs: url }; }) } : {}),
+    ...(mentions.length ? { mentions } : {}),
     inLanguage: lang,
     ...(articlePublished ? { datePublished: articlePublished } : {}),
     ...(articleModified ? { dateModified: articleModified } : {}),
@@ -2703,7 +2699,7 @@ function articlePage(a, resolveEntities, lang = 'ja', festivals = [], editionsBy
   const relatedFestivalHtml = relatedFestivals.length
     ? `<section class="related-festivals">
     <div class="related-section-head"><h2 class="disp">Related festivals</h2></div>
-    <div class="related-festivals-track">${relatedFestivals.map((festival) => relatedFestivalCardHtml(festival, lang, L.prefix, editionsByFestival, null, relatedFestivalSrcsetAttr, true)).join('')}</div>
+    <div class="related-festivals-track">${relatedFestivals.map((festival) => relatedFestivalCardHtml(festival, lang, L.prefix, editionsByFestival, festival.id === festivalId ? nextEdition : null, relatedFestivalSrcsetAttr, true)).join('')}</div>
   </section>`
     : '';
   const linkedEntityHtml = relatedEntityHtml(linkedArtists, linkedVenues, lang, L.prefix);
@@ -2719,30 +2715,21 @@ function articlePage(a, resolveEntities, lang = 'ja', festivals = [], editionsBy
     ? (lang === 'en' ? (relatedFestival.name_en || relatedFestival.name) : relatedFestival.name)
     : '';
   const festivalImage = relatedFestival?.image || relatedFestival?.flyer || '';
-  const festivalDate = relatedEdition
-    ? (lang === 'en' ? fmtMetaDateEn(relatedEdition.DATE_START, relatedEdition.DATE_END) : fmtMetaDateJa(relatedEdition.DATE_START, relatedEdition.DATE_END))
+  const displayEdition = festivalIsRelated ? nextEdition : relatedEdition;
+  const festivalPlace = displayEdition
+    ? [editionLocationName(displayEdition, lang), festivalIsRelated ? (displayEdition.PREF || relatedFestival.city) : relatedFestival.city]
+      .filter(Boolean).join(festivalIsRelated ? ', ' : ' · ')
     : '';
-  const festivalPlace = relatedEdition
-    ? [editionLocationName(relatedEdition, lang), relatedFestival.city].filter(Boolean).join(' · ')
+  const festivalEnd = relatedEdition?.DATE_END || relatedEdition?.DATE_START || '';
+  const festivalStatus = ISO_DATE.test(festivalEnd) && festivalEnd >= today ? 'Upcoming' : 'Archive';
+  const festivalImageHtml = festivalImage
+    ? `<img ${dimensionAttrs(cardImagePath(festivalImage))} src="/${cardImagePath(festivalImage)}"${relatedFestivalSrcsetAttr(festivalImage)} alt="${festivalIsRelated ? '' : esc(festivalName)}" loading="lazy" decoding="async"${imagePositionStyle(relatedFestival)}>`
     : '';
-  const festivalStatus = relatedEdition && ISO_DATE.test(String(relatedEdition.DATE_END || relatedEdition.DATE_START || '')) && String(relatedEdition.DATE_END || relatedEdition.DATE_START) >= jstToday()
-    ? 'Upcoming'
-    : 'Archive';
-  const festivalHref = relatedFestival ? `${L.prefix}/festivals/${encodeURIComponent(relatedFestival.id)}.html` : '';
-  const festivalAside = relatedFestival
-    ? `<section class="article-festival">
-    <div class="article-festival-desktop">
-      <h2 class="mono red">${sectionHeadingHtml('festival')}</h2>
-      <a class="article-festival-name disp" href="${festivalHref}">${esc(festivalName)}</a>
-      <a class="article-festival-details mono" href="${festivalHref}">Festival details →</a>
-    </div>
-    <a class="article-festival-mobile" href="${festivalHref}">
-      <span class="article-festival-thumb">${festivalImage ? `<img ${dimensionAttrs(cardImagePath(festivalImage))} src="/${cardImagePath(festivalImage)}"${relatedFestivalSrcsetAttr(festivalImage)} alt="${esc(festivalName)}" loading="lazy" decoding="async"${imagePositionStyle(relatedFestival)}>` : ''}</span>
-      <span class="article-festival-copy"><span class="mono red">${esc(festivalDate)} · ${esc(festivalStatus)}</span><span class="disp">${esc(festivalName)}</span><span class="mono">${esc(festivalPlace)}</span></span>
-      <span class="mono article-festival-arrow" aria-hidden="true">→</span>
-    </a>
-  </section>`
-    : '';
+  const festivalAside = relatedFestival ? articleFestivalAsideHtml({
+    related: festivalIsRelated, name: festivalName, href: festivalHref, imageHtml: festivalImageHtml,
+    date: formatEditionDate(displayEdition), place: festivalPlace, status: festivalStatus, nextDate,
+    festivalHeading: sectionHeadingHtml('festival'),
+  }) : '';
   const renderedBody = preparedBody?.html ?? renderArticleBody(a, lang, resolveEntities, artists);
   const slot = preparedBody?.slot;
   const bodyWithStory = slot != null && storyPlan?.inline

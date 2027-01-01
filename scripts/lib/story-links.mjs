@@ -125,7 +125,7 @@ export function storyTiming(article, refs, editionsByFestival, today) {
   const title = [article.title, article.title_en].filter(Boolean).join(' ');
   const years = new Set(title.match(/\b20\d{2}\b/g) || []);
   const ends = refs.events.map((event) => event.date.end);
-  if (article.festivalId) {
+  if (article.festivalId && article.festivalRole !== 'related') {
     const editions = (editionsByFestival.get(article.festivalId) || [])
       .filter((edition) => !/^(draft|cancelled|canceled)$/i.test(edition.STATUS || ''));
     const matching = years.size
