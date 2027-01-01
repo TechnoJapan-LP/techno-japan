@@ -23250,6 +23250,29 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 ### 次の担当への注意・判断待ち
 - 本番へ入れるのは「VENUEの地図を見やすくする」のあと。Perkey の承認が要る。入れたあと Publish pipeline と CMS の確認（`LP/cms.js` / `LP/cms.html` を変えているため）。
 
+## 2027-01-01 / Claude / 検索画面の LATEST STORIES を新しい順にする
+
+### 実施
+- `LP/search.js`: LATEST STORIES がデータの並び（古い順）のまま先頭4件を出していたのを、公開日の新しい順にした。予約公開の記事は `publishAt`（日本時間）の日付で数え、表示もその日付にする（トップ・記事一覧と同じ）。
+- `scripts/check_search_modal.mjs`: 最新の4件が新しい順に並ぶことを検査に足した。
+- `search.js` を v18 に上げ、詳細ページを作り直した。
+
+### コミット
+- ブランチ `search-latest-stories` の、この記録を含むコミット。
+
+### 検証
+- 足した検査は修正前の `search.js` で失敗し、修正後は10ページすべて成功。
+- ローカルの headless Chrome で `/festivals/matricaria.html`（1440×800）と `/en/index.html`（390×844）の検索画面を開き、LATEST STORIES の4件と並びを確認。
+
+### 変更したパターン
+- 検索画面の LATEST STORIES の並びと、予約公開の記事の日付表示（検索結果の記事の札を含む）。
+
+### 未確認の類似パターン
+- トップ・記事一覧は以前から新しい順に並べている（確認済み・0件）。実機の iPhone と Safari は未確認。
+
+### 次の担当への注意・判断待ち
+- 本番への反映は Perkey の確認待ち。
+
 ## 2027-01-01 / Claude / VENUES の地図に4段目（エリア）と「1つ前に戻る」を足す
 
 ### 実施
