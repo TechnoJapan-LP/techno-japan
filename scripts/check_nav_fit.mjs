@@ -15,7 +15,7 @@
    1. 三本線が出ていない幅では、ロゴの右端 + 16px ≦ メニューの最初の項目の左端
    2. メニューの項目どうしが重ならず、文字が箱からはみ出さない
    2b. メニューの項目の縦の中心のずれが 8px 以内（折り返していない）
-   2c. メニューの項目がどれも1行で、日本語を含まない（日本語ページも）。並びは News から About までの6つ
+   2c. メニューの項目がどれも1行で、日本語を含まない（日本語ページも）。並びは Top から About まで（2027-01-01 に先頭へ TOP を足した）
    3. 上のメニューの高さが 64px
    4. 三本線が出る幅では、メニューの項目が見えず三本線が見える。押すと携帯のメニューが開く
    5. 幅 1366 で .cursor-dot の背景が白、.cursor-ring の線が白、どちらも mix-blend-mode: difference。
@@ -37,7 +37,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const LP = path.join(ROOT, 'LP');
-const NAV_LABELS = ['news', 'festivals', 'artists', 'venues', ...(SHOW_TOUR ? ['tour'] : []), 'about'];
+const NAV_LABELS = ['top', 'news', 'festivals', 'artists', 'venues', ...(SHOW_TOUR ? ['tour'] : []), 'about'];
 const SWEEP = process.argv.includes('--sweep');
 const PAGES = ['/', '/news.html', '/articles/bondisco-2026-info.html', '/about.html',
   '/en/index.html', '/en/news.html', '/en/articles/bondisco-2026-info.html', '/en/about.html',

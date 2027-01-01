@@ -276,6 +276,12 @@ body > nav .logo, .footer-logo {
   margin-top: -17px;
   margin-bottom: -18px;
 }
+/* フッターのロゴは中の <a> が当たり判定。外枠の 48px をそのまま埋める（外枠の高さは動かない）。 */
+.footer-logo a {
+  display: block;
+  padding: 17px 0 18px;
+  margin: -17px 0 -18px;
+}
 body > nav .nav-links {
   display: flex;
   gap: 32px;
@@ -827,6 +833,8 @@ html[lang="en"] .event-signup-label [lang="en"] { display: inline; }
   .footer-logo { justify-content: center; }
   .footer-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; width: 100%; }
   .footer-links a { justify-content: center; }
+  /* 項目が奇数の時は先頭の TOP だけ1行使い、最後の1つが片側に余らないようにする。 */
+  .footer-links a:first-child:nth-last-child(odd) { grid-column: 1 / -1; }
   .footer-copy { white-space: normal; line-height: 1.5; }
 }
 

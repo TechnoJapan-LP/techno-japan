@@ -23059,3 +23059,28 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 ### 次の担当への注意・判断待ち
 - `socore-factory` の写真を CMS で入れ直す。`LP/data.js` は Publish で書き換わるため、シート側に画像指定が残っていると同じ失敗が戻る。
 - 公開後は CMS を Cmd+Shift+R で強制リロードする。
+
+## 2027-01-01 / Claude / ヘッダーとフッターに TOP を追加
+
+### 実施
+- 上のメニュー（PC）とフッターの先頭に TOP（英語は Top）を足し、フッターのロゴもトップへのリンクにした。編集部の決定（2027-01-01）。携帯の三本線メニューには前から TOP がある。
+- スマホのフッターは2列なので、項目が奇数の時だけ先頭の TOP が1行を使う。
+- `common.css` v72、`cms.js` v325（プレビューが読む `common.css` の版だけ変更）。全ページを作り直した。
+
+### コミット
+- ブランチ `claude/top-nav-link` の `feat(nav): ヘッダーとフッターに TOP を追加` ほか。
+
+### 検証
+- ヘッドレス Chrome で10ページ（トップ・一覧・About・404・世界フェス検索・記事、日英）× 幅 1440・1024・820・390・320。上の TOP、フッターの TOP、フッターのロゴを押し、日本語は `/`、英語は `/en/index.html` に着いた。ロゴの当たり判定 158×48px、フッターの最後の項目は2列で揃う。
+- preflight の157件を、リポジトリのコピー3つに分けて実行し150件が成功。落ちた7件のうち4件は、直した後または単独の再実行で成功（?v の上げ忘れ・世界フェス検索・ARTICLE本番表示プレビュー・世界のフェス CMS）。?v の検査はこの環境では約4分かかり、単独で実行した。最終コミットで1回に全件を通した結果ではない。
+- 残る3件は変更前の main でも同じ所で落ちる: アーティストのBOOKING欄（検査の「今月」が2026年12月に固定。PR 75 で修正中）、NEWS速報の表示回帰、一覧の分け方（どちらも指で横に送る操作）。
+
+### 変更したパターン
+- `navBarHtml` / `footerHtml` / `menuOverlayHtml` の並びを `navItemsWithTop()` に統一。手書きの `festival-finder.html`・`map.html` の版。検査 `check_nav_fit`・`check_shared_chrome`・`check_festival_finder` の期待値。
+
+### 未確認の類似パターン
+- 実機の iPhone・Safari。`cms.js` を触ったので、公開後の Publish pipeline と本番 CMS の記事プレビュー。
+
+### 次の担当への注意・判断待ち
+- PR 75 も `cms.js` v325 と全ページの作り直しを含む。後からマージする側は main を取り込み、`cms.js` の版をさらに上げて `node scripts/build-detail-pages.mjs` で作り直す。
+- 公開後は CMS を Cmd+Shift+R で強制リロードする。
