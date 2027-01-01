@@ -9,11 +9,13 @@
   var loc = window.tjLocalized || function (primary, ja, en) { return isEn ? (en || primary || ja || '') : (primary || ja || en || ''); };
   var venues = (typeof VENUES !== 'undefined' ? VENUES : []).filter(function (venue) { return venue && venue.id; });
   var orderRank = {};
-  var state = { city: 'ALL', subarea: '', type: 'ALL', featuredId: '', restored: false };
+  var state = { city: 'ALL', subarea: '', type: 'ALL', featuredId: '', picked: false, restored: false };
   var stateKey = 'tj:venue-hub-state:v1';
   var mapWrap = document.getElementById('venue-map');
   var mapSurface = document.getElementById('venue-map-surface');
   var mapReset = document.getElementById('venue-map-reset');
+  var mapZoom = document.getElementById('venue-map-zoom');
+  var placeBar = document.getElementById('venue-places');
   var leafletMap = null;
   var leafletMarkers = {};
   var mapAlignFrame = 0;
@@ -58,7 +60,7 @@
     var toolbar = root.querySelector('.venues-filters');
     var navHeightValue = navHeight();
     var toolbarHeight = toolbar ? toolbar.getBoundingClientRect().height : 0;
-    return Math.max(0, mapWrap.getBoundingClientRect().top + scrollY - navHeightValue - toolbarHeight);
+    return Math.max(0, placeBar.getBoundingClientRect().top + scrollY - navHeightValue - toolbarHeight);
   }
   function scrollMapIntoView() {
     requestAnimationFrame(function () {
@@ -133,6 +135,7 @@
       mapOpen = true;
       mapWrap.hidden = false;
     }
+    renderPlaces();
     if (!isMobile && !leafletMap && !mapWrap.classList.contains('tjmap-local')) {
       tjLoadLeaflet().then(initLeaflet).catch(function () { renderLocal(); });
     }
@@ -193,7 +196,15 @@
       'SHIMOKITAZAWA': ['SHIMOKITAZAWA'],
       'AOYAMA / HARAJUKU': ['AOYAMA', 'OMOTESANDO', 'JINGUMAE', 'HARAJUKU'],
       'SHINJUKU': ['SHINJUKU', 'KABUKICHO', 'HATAGAYA'],
-      'ROPPONGI': ['ROPPONGI', 'NISHI-AZABU', 'NISHIAZABU', 'AZABU', 'AKASAKA']
+      'ROPPONGI': ['ROPPONGI', 'NISHI-AZABU', 'NISHIAZABU', 'AZABU', 'AKASAKA'],
+      'AKIHABARA / ASAKUSA': ['AKIHABARA', 'JIMBOCHO', 'ASAKUSABASHI', 'ASAKUSA', 'UENO', 'YOSHIWARA', 'KITA-SENJU'],
+      'NAKANO / KOENJI': ['NAKANO', 'HIGASHI-KOENJI', 'KOENJI', 'OCHIAI', 'TAKADANOBABA'],
+      'SANGENJAYA / IKEJIRI': ['SANGENJAYA', 'IKEJIRI-OHASHI']
+    },
+    OSAKA: {
+      'SHINSAIBASHI / NAMBA': ['SHINSAIBASHI', 'SOEMONCHO', 'MINAMI-HORIE', 'URA-NAMBA', 'NAMBA'],
+      'HONMACHI / KITAHAMA': ['SAKAISUJI-HONMACHI', 'HONMACHI', 'KITAHAMA'],
+      'UMEDA': ['UMEDA']
     },
     AICHI: {
       'NAGOYA': ['NAGOYA', 'SAKAE', 'SHINSAKAE', 'IMAIKE', 'FUSHIMI', 'OSU', 'MEIEKI', 'KANAYAMA', 'CHIKUSA'],
@@ -211,14 +222,28 @@
     if (!groups) return area || 'OTHER AREAS';
     return Object.keys(groups).find(function (label) { return groups[label].includes(area); }) || 'OTHER AREAS';
   }
+  /* OTHER AREAS は、中身が3か所までなら地名で見せる（例 HACHIOJI / MAGOME）。 */
+  function areaText(label, place) {
+    if (label !== 'OTHER AREAS') return label;
+    var names = groupVenues(venues.filter(function (venue) { return inPlace(venue, place) && areaLabel(venue) === label; }), function (venue) { return String(venue.area || '').toUpperCase(); });
+    return names.length && names.length <= 3 ? names.map(function (group) { return group.name; }).join(' / ') : label;
+  }
   function areaSlug(label) {
     return label.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   }
   /* place は県か地方の名前。 */
   function inPlace(venue, place) { return prefectureOf(venue) === place || regionOf(venue) === place; }
-  function hasAreas(city) {
-    return city === 'OSAKA' || !!areaGroups[city];
+  function hasAreas(city) { return !!areaGroups[city]; }
+  /* 1つ前の段。エリア → 県 → 地方 → 全国。会場のある県が1つだけの地方は、県と同じ画面になるので飛ばす。 */
+  function parentPlace() {
+    if (state.city === 'ALL') return null;
+    if (state.subarea) return state.city;
+    var venue = venues.find(function (item) { return prefectureOf(item) === state.city; });
+    var region = venue && regionOf(venue);
+    if (!region || region === state.city) return 'ALL';
+    return venues.some(function (item) { return regionOf(item) === region && prefectureOf(item) !== state.city; }) ? region : 'ALL';
   }
+  function parentLabel(parent) { return parent === 'ALL' ? 'ALL JAPAN' : placeLabel(parent); }
   function readUrl() {
     var url = new URL(location.href);
     var params = url.searchParams;
@@ -228,9 +253,11 @@
     state.city = venues.some(function (venue) { return prefectureOf(venue) === area || regionOf(venue) === area; }) ? area : 'ALL';
     state.type = typeValues().includes(type) ? type : 'ALL';
     var subarea = params.get('subarea');
-    state.subarea = hasAreas(state.city) && venues.some(function (venue) {
-      return inPlace(venue, state.city) && areaSlug(areaLabel(venue)) === subarea;
-    }) ? subarea : '';
+    /* まとめる前のエリア名（例 shinsaibashi）の古いアドレスは、今のまとまりに読み替える。 */
+    var inArea = hasAreas(state.city) && subarea && venues.find(function (venue) {
+      return inPlace(venue, state.city) && [areaSlug(areaLabel(venue)), areaSlug(String(venue.area || ''))].includes(subarea);
+    });
+    state.subarea = inArea ? areaSlug(areaLabel(inArea)) : '';
     if (params.has('region') || (params.has('subarea') && !state.subarea)) {
       params.delete('region');
       if (!state.subarea) params.delete('subarea');
@@ -364,12 +391,11 @@
         + Array.from(counts.keys()).sort(function (a, b) {
           if (a === 'OTHER AREAS') return 1;
           if (b === 'OTHER AREAS') return -1;
-          return counts.get(b) - counts.get(a) || (areaGroups[state.city]
-            ? Object.keys(areaGroups[state.city]).indexOf(a) - Object.keys(areaGroups[state.city]).indexOf(b) : a.localeCompare(b));
+          return counts.get(b) - counts.get(a) || a.localeCompare(b);
         }).map(function (label) {
           var slug = areaSlug(label);
-          if (slug === state.subarea) regionLabel = label;
-          return option(slug, label, counts.get(label), slug === state.subarea);
+          if (slug === state.subarea) regionLabel = areaText(label, state.city);
+          return option(slug, areaText(label, state.city), counts.get(label), slug === state.subarea);
         }).join('') + '</div>';
     }
     setFilter('venue-regions', regionLabel, count, state.city !== 'ALL', '<div>' + cityOptions + '</div>' + areaOptions);
@@ -384,15 +410,58 @@
     state.city = city;
     state.subarea = subarea;
     state.featuredId = '';
+    state.picked = false;
     syncUrl(true);
     render();
   }
+  function areaItems(list) {
+    return groupVenues(list, areaLabel).sort(function (a, b) { return (a.name === 'OTHER AREAS') - (b.name === 'OTHER AREAS'); })
+      .map(function (group) { return { city: state.city, subarea: areaSlug(group.name), label: areaText(group.name, state.city), count: group.venues.length }; });
+  }
+  /* 地図の上の横並びのボタン（スマホだけ）。次に選べる場所。その先が無い時は、同じ段のほかの場所を出す。
+     戻るボタンは地図の右上にあるので、ここにはスマホで地図を閉じている時だけ出す。 */
+  function renderPlaces() {
+    var pool = venues.filter(function (venue) { return state.type === 'ALL' || venue.type === state.type; });
+    var parent = parentPlace();
+    var toItem = function (group) { return { city: group.name, subarea: '', label: placeLabel(group.name), count: group.venues.length }; };
+    var items;
+    if (!parent) items = groupVenues(pool, regionOf).map(toItem);
+    else if (hasAreas(state.city)) items = areaItems(pool.filter(function (venue) { return inPlace(venue, state.city); }));
+    else if (regionGroups[state.city] && groupVenues(venues.filter(function (venue) { return regionOf(venue) === state.city; }), prefectureOf).length > 1) {
+      items = groupVenues(pool.filter(function (venue) { return regionOf(venue) === state.city; }), prefectureOf).map(toItem);
+    } else items = groupVenues(pool.filter(function (venue) { return parent === 'ALL' || regionOf(venue) === parent; }), parent === 'ALL' ? regionOf : prefectureOf).map(toItem);
+    var html = parent && mapWrap.hidden ? '<button type="button" class="venue-place venue-place-back" data-back aria-label="Back to ' + esc(parentLabel(parent)) + '"><span aria-hidden="true">←</span> ' + esc(parentLabel(parent)) + '</button>' : '';
+    placeBar.innerHTML = html + '<div class="venue-places-list">' + items.map(function (item) {
+      var active = item.city === state.city && item.subarea === state.subarea;
+      return '<button type="button" class="venue-place" aria-pressed="' + active + '" data-city="' + esc(item.city) + '" data-subarea="' + esc(item.subarea) + '">' + esc(item.label) + ' <span class="venue-bubble-count">' + item.count + '</span></button>';
+    }).join('') + '</div>';
+    var list = placeBar.querySelector('.venue-places-list');
+    var current = list.querySelector('[aria-pressed="true"]');
+    if (current) list.scrollLeft = current.offsetLeft - list.offsetLeft - 24;
+  }
+  function goBack() {
+    var parent = parentPlace();
+    if (!parent) return;
+    closeMenu(false);
+    selectRegion(parent, '');
+  }
   function updateMapLabels(count, featured) {
-    if (mapReset) mapReset.hidden = state.city === 'ALL';
+    var parent = parentPlace();
+    mapReset.hidden = !parent;
+    mapZoom.hidden = !parent || !leafletMap;
+    if (parent) {
+      mapReset.lastElementChild.textContent = parentLabel(parent);
+      mapReset.setAttribute('aria-label', 'Back to ' + parentLabel(parent));
+    }
     var grouped = mapWrap.classList.contains('has-bubbles');
     document.getElementById('venue-map-count').textContent = 'Map · ' + count + (grouped ? ' venue' : ' pin') + (count === 1 ? '' : 's');
-    document.getElementById('venue-map-featured').hidden = grouped;
-    document.getElementById('venue-map-featured').textContent = (window.matchMedia('(hover: none) and (pointer: coarse)').matches ? 'Tap a pin · ' : 'Hover a pin · ') + (featured ? loc(featured.name, '', featured.name_en) : '');
+    /* 選ぶ前は使い方、選んだ後はその会場のページへのリンクにする。 */
+    var label = document.getElementById('venue-map-featured');
+    var picked = state.picked && featured;
+    label.hidden = grouped && !picked;
+    if (picked) label.href = detailHref(featured); else label.removeAttribute('href');
+    label.textContent = picked ? loc(featured.name, '', featured.name_en) + ' →'
+      : (window.matchMedia('(hover: none) and (pointer: coarse)').matches ? 'Tap a pin' : 'Hover a pin');
   }
   function renderFeatured(featured) {
     var card = document.getElementById('venue-featured-card');
@@ -411,12 +480,15 @@
     grid.querySelectorAll('[data-fav-mount]').forEach(function (mount) { window.tjFav?.attachHeart(mount, 'venue', mount.dataset.favId, { size: 'sm' }); });
   }
   function setActivePin(id) {
+    /* 選んだ会場の名前が、隣のピンの下に隠れないよう一番上に出す。 */
+    shownPins.forEach(function (venue) { leafletMarkers[venue.id]?.setZIndexOffset(String(venue.id) === id ? 1000 : 0); });
     document.querySelectorAll('#venue-map .club-pin, #venue-map .bar-pin').forEach(function (pin) { pin.classList.toggle('active', pin.dataset.id === id); });
     document.querySelectorAll('#venue-map .venue-pin').forEach(function (pin) { pin.classList.toggle('active', pin.dataset.id === id); });
     document.querySelectorAll('#venue-map .lpin').forEach(function (pin) { pin.classList.toggle('active', pin.dataset.id === id); });
   }
   function choose(id) {
     state.featuredId = id;
+    state.picked = true;
     var current = values();
     renderFeatured(current.featured);
     updateMapLabels(current.pins.length, current.featured);
@@ -454,24 +526,35 @@
     setActivePin(current.featured && current.featured.id);
   }
   var bubbles = [];
+  var shownPins = [];
   var mapOkinawa = document.getElementById('venue-map-okinawa');
-  /* 全国は地方ごと、県が2つ以上ある地方は県ごとの丸にまとめる。それより細かい時は会場のピンを出す。 */
+  /* 全国は地方ごと、県が2つ以上ある地方は県ごと、エリア分けのある県はエリアごとの丸にまとめる。
+     どのまとまりにも入らない会場（OTHER AREAS）は loose として、ピンのまま出す。 */
   function mapGroups(pins) {
     if (state.city === 'ALL') return groupVenues(pins, regionOf);
-    if (!regionGroups[state.city]) return null;
-    var groups = groupVenues(pins, prefectureOf);
-    return groups.length > 1 ? groups : null;
+    if (regionGroups[state.city]) {
+      var groups = groupVenues(pins, prefectureOf);
+      if (groups.length > 1) return groups;
+    }
+    if (!hasAreas(state.city) || state.subarea) return null;
+    var areas = groupVenues(pins, areaLabel);
+    var named = areas.filter(function (group) { return group.name !== 'OTHER AREAS'; });
+    if (!named.length || areas.length < 2) return null;
+    named.loose = areas.filter(function (group) { return group.name === 'OTHER AREAS'; }).flatMap(function (group) { return group.venues; });
+    return named;
   }
   function clearLeafletMarkers() {
     Object.keys(leafletMarkers).forEach(function (id) { leafletMap.removeLayer(leafletMarkers[id]); });
     leafletMarkers = {};
     bubbles = [];
+    shownPins = [];
   }
-  function selectFromMap(place) {
-    selectRegion(place, '');
+  function selectFromMap(place, subarea) {
+    selectRegion(place, subarea || '');
     toolbar.querySelector('.hub-trigger').focus({ preventScroll: true });
   }
-  function renderPins(pins) {
+  function renderPins(pins, loose) {
+    shownPins = pins;
     pins.forEach(function (venue) {
       var id = String(venue.id);
       var name = esc(loc(venue.name, '', venue.name_en));
@@ -484,13 +567,46 @@
       leafletMarkers[id] = marker;
     });
     /* 動きを付けない。動いている途中で次のエリアを押すと、前の位置に引き戻されるため。 */
-    if (pins.length) leafletMap.fitBounds(pinBounds(pins), { padding: [48, 48], maxZoom: 14, animate: false });
+    if (pins.length && !loose) leafletMap.fitBounds(pinBounds(pins), { padding: [48, 48], maxZoom: 16, animate: false });
+    spreadPins();
+  }
+  /* 同じビルや隣どうしの会場は、どこまで拡大しても重なる。押し分けられる間隔まで、画面の上で少しずつ離す。 */
+  function spreadPins() {
+    if (!leafletMap) return;
+    var items = spread(shownPins.map(function (venue) { return leafletMap.latLngToContainerPoint([Number(venue.lat), Number(venue.lng)]); }), mobileQuery.matches ? 24 : 18);
+    items.forEach(function (item, index) {
+      var pin = leafletMarkers[shownPins[index].id]?.getElement().querySelector('.venue-pin');
+      if (!pin) return;
+      pin.classList.toggle('is-right', item.x > mapWrap.clientWidth * 0.6);
+      pin.style.left = (item.x - item.startX).toFixed(1) + 'px';
+      pin.style.top = (item.y - item.startY).toFixed(1) + 'px';
+    });
+  }
+  function spread(points, gap) {
+    var items = points.map(function (point, index) { return { x: point.x, y: point.y, startX: point.x, startY: point.y, angle: index * 2.4 }; });
+    for (var pass = 0; pass < 60; pass += 1) {
+      var moved = false;
+      items.forEach(function (a, i) {
+        items.slice(i + 1).forEach(function (b) {
+          var dx = b.x - a.x, dy = b.y - a.y, distance = Math.hypot(dx, dy);
+          if (distance >= gap - 0.5) return;
+          if (distance < 0.01) { dx = Math.cos(b.angle); dy = Math.sin(b.angle); distance = 0; }
+          var push = (gap - distance) / 2, length = distance || 1;
+          a.x -= dx / length * push; a.y -= dy / length * push;
+          b.x += dx / length * push; b.y += dy / length * push;
+          moved = true;
+        });
+      });
+      if (!moved) break;
+    }
+    return items;
   }
   function pinBounds(pins) {
     return L.latLngBounds(pins.map(function (venue) { return [Number(venue.lat), Number(venue.lng)]; }));
   }
   function renderBubbles(groups) {
     var national = state.city === 'ALL';
+    var areas = !!groups.loose;
     var small = mobileQuery.matches;
     var centers = [];
     groups.forEach(function (group) {
@@ -501,21 +617,27 @@
         return group.venues.reduce(function (sum, venue) { return sum + Number(venue[key]); }, 0) / count;
       });
       var size = Math.round((small ? 8 : 10) + Math.min(Math.sqrt(count), 8) * (small ? 2 : 2.8));
+      /* スマホのエリアは丸が近いので、軒数を丸の中に出し、名前は重ならない所だけに付ける。名前は地図の上のボタンにもある。 */
+      var compact = areas && small;
+      if (compact) size = Math.max(26, size + 8);
+      var text = compact ? group.name.split(' / ')[0] : placeLabel(group.name);
       var icon = L.divIcon({ className: 'venue-bubble-marker', iconSize: [0, 0],
-        html: '<button type="button" class="venue-bubble" data-place="' + esc(group.name) + '" style="--size:' + size + 'px"><span class="venue-bubble-dot" aria-hidden="true"></span>'
-          + '<span class="venue-bubble-label">' + esc(placeLabel(group.name)) + ' <span class="venue-bubble-count">' + count + '</span></span></button>' });
+        html: '<button type="button" class="venue-bubble" data-place="' + esc(group.name) + '" aria-label="' + esc(placeLabel(group.name)) + ' ' + count + '" style="--size:' + size + 'px"><span class="venue-bubble-dot" aria-hidden="true">' + (compact ? count : '') + '</span>'
+          + '<span class="venue-bubble-label">' + esc(text) + (compact ? '' : ' <span class="venue-bubble-count">' + count + '</span>') + '</span></button>' });
       var marker = L.marker(center, { icon: icon, keyboard: false }).addTo(leafletMap);
       var button = marker.getElement().querySelector('button');
       button.addEventListener('click', function (event) {
         L.DomEvent.stopPropagation(event);
-        selectFromMap(group.name);
+        if (areas) selectFromMap(state.city, areaSlug(group.name)); else selectFromMap(group.name);
       });
       leafletMarkers['place:' + group.name] = marker;
-      bubbles.push({ marker: marker, size: size, label: button.querySelector('.venue-bubble-label') });
+      bubbles.push({ marker: marker, button: button, compact: compact, count: count, size: size, label: button.querySelector('.venue-bubble-label') });
       centers.push(center);
     });
     if (national) leafletMap.fitBounds([[31.5, 130.2], [43.3, 141.6]], { padding: small ? [0, 12] : [20, 34], animate: false });
-    else leafletMap.fitBounds(L.latLngBounds(centers), { padding: small ? [64, 64] : [110, 80], maxZoom: 9, animate: false });
+    else leafletMap.fitBounds(L.latLngBounds(centers), { padding: small ? (areas ? [28, 56] : [64, 64]) : [110, 80], maxZoom: areas ? 13 : 9, animate: false });
+    /* 遠くの1軒に合わせて縮尺が広がらないよう、丸だけで範囲を決めた後にピンを足す。 */
+    if (areas) renderPins(groups.loose, true);
   }
   /* 名前の札を、ほかの札・丸・地図の上の表示と重ならない側に置く。会場や県が増えても手で直さなくてよい。 */
   function placeBubbleLabels() {
@@ -525,17 +647,45 @@
     var overlap = function (a, b) {
       return Math.max(0, Math.min(a.right, b.right) - Math.max(a.left, b.left)) * Math.max(0, Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top));
     };
-    var taken = Array.from(mapWrap.querySelectorAll('.maplbl, .venue-map-reset, .venue-map-okinawa, .leaflet-control-attribution')).map(function (el) {
+    var taken = Array.from(mapWrap.querySelectorAll('.maplbl, .venue-map-reset, .venue-map-okinawa, .venue-map-zoom, .leaflet-control-attribution')).map(function (el) {
       var rect = el.getBoundingClientRect();
       return { left: rect.left - frame.left, right: rect.right - frame.left, top: rect.top - frame.top, bottom: rect.bottom - frame.top };
     });
-    var items = bubbles.map(function (bubble) {
-      var point = leafletMap.latLngToContainerPoint(bubble.marker.getLatLng());
+    shownPins.forEach(function (venue) {
+      var point = leafletMap.latLngToContainerPoint([Number(venue.lat), Number(venue.lng)]);
+      taken.push({ left: point.x - 12, right: point.x + 12, top: point.y - 12, bottom: point.y + 12 });
+    });
+    bubbles.sort(function (a, b) { return b.count - a.count; });
+    var points = bubbles.map(function (bubble) { return leafletMap.latLngToContainerPoint(bubble.marker.getLatLng()); });
+    if (bubbles[0].compact) points = spread(points, 32);
+    /* 前の配置で隠した札も、幅を測り直せるよう一度出す。 */
+    bubbles.forEach(function (bubble) { bubble.label.hidden = false; });
+    var items = bubbles.map(function (bubble, index) {
+      var point = points[index];
+      if (bubble.compact) {
+        bubble.button.style.left = (point.x - point.startX).toFixed(1) + 'px';
+        bubble.button.style.top = (point.y - point.startY).toFixed(1) + 'px';
+      }
       var half = bubble.size / 2 + 2;
       /* よその丸のすぐ横に札が来ると、その丸の名前に見えるので、8px 余分に空ける。 */
       var dot = { left: point.x - half - 8, right: point.x + half + 8, top: point.y - half - 8, bottom: point.y + half + 8 };
-      return { dot: dot, point: point, half: half, label: bubble.label, width: bubble.label.offsetWidth, height: bubble.label.offsetHeight };
+      return { bubble: bubble, dot: dot, point: point, half: half, label: bubble.label, width: bubble.label.offsetWidth, height: bubble.label.offsetHeight };
     });
+    if (bubbles[0].compact) {
+      var placed = [];
+      items.forEach(function (item) {
+        var others = taken.concat(items.filter(function (other) { return other !== item; }).map(function (other) {
+          return { left: other.dot.left + 7, right: other.dot.right - 7, top: other.dot.top + 7, bottom: other.dot.bottom - 7 };
+        }), placed);
+        var best = bestLabelBox(item, others, [], frame, overlap);
+        item.label.hidden = others.some(function (other) { return overlap(best, other) > 0; });
+        if (item.label.hidden) return;
+        placed.push(best);
+        item.label.style.left = (best.left - item.point.x).toFixed(1) + 'px';
+        item.label.style.top = (best.top - item.point.y).toFixed(1) + 'px';
+      });
+      return;
+    }
     /* 先に置いた札が場所を取りすぎないよう、全部置いた後にもう2回だけ選び直す。 */
     for (var pass = 0; pass < 3; pass += 1) {
       items.forEach(function (item) {
@@ -575,8 +725,8 @@
     var current = values();
     var groups = mapGroups(current.pins);
     clearLeafletMarkers();
-    /* 途中の拡大率は、地図の細かさより全国の収まりを優先する全国表示だけで使う。 */
-    leafletMap.options.zoomSnap = state.city === 'ALL' ? 0.25 : 1;
+    /* 途中の拡大率は、地図の細かさより収まりを優先する全国とエリアの丸だけで使う。 */
+    leafletMap.options.zoomSnap = groups && (state.city === 'ALL' || groups.loose) ? 0.25 : 1;
     mapWrap.classList.toggle('has-bubbles', !!groups);
     if (groups) renderBubbles(groups); else renderPins(current.pins);
     var okinawa = state.city === 'ALL' && groups.find(function (group) { return group.name === 'OKINAWA'; });
@@ -593,10 +743,10 @@
     mapSurface.classList.remove('tjmap-local');
     leafletMap = L.map(mapSurface, { center: [35.658, 139.699], zoom: 13, minZoom: 4, maxZoom: 18, zoomControl: false, attributionControl: true, scrollWheelZoom: false });
     mapWrap.dataset.mapStatus = 'ready';
-    window.tjAddMapTiles(leafletMap, { timeout: 15000, onOffline: function () { mapWrap.classList.remove('has-bubbles'); mapOkinawa.hidden = true; bubbles = []; leafletMarkers = {}; if (leafletMap) { leafletMap.remove(); leafletMap = null; } renderLocal(); } });
+    window.tjAddMapTiles(leafletMap, { timeout: 15000, onOffline: function () { mapWrap.classList.remove('has-bubbles'); mapOkinawa.hidden = true; mapZoom.hidden = true; bubbles = []; shownPins = []; leafletMarkers = {}; if (leafletMap) { leafletMap.remove(); leafletMap = null; } renderLocal(); } });
     renderLeaflet();
     leafletMap.invalidateSize({ pan: false });
-    leafletMap.on('zoomend resize', placeBubbleLabels);
+    leafletMap.on('zoomend resize', function () { spreadPins(); placeBubbleLabels(); });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(placeBubbleLabels);
   }
   function saveState() {
@@ -642,6 +792,7 @@
   function render() {
     var current = values();
     renderFilters(current.list.length);
+    renderPlaces();
     renderFeatured(current.featured);
     renderGrid(current.list, current.featured);
     updateMapLabels(current.pins.length, current.featured);
@@ -667,6 +818,7 @@
       if (type) {
         state.type = value;
         state.featuredId = '';
+        state.picked = false;
         syncUrl(false);
         render();
       } else {
@@ -679,11 +831,21 @@
     var link = event.target.closest('[data-venue-detail-link]');
     if (link) saveState();
   });
-  /* 種類の絞り込みは残し、地域だけ全国に戻す。ボタンは消えるので、フォーカスは地図に移す。 */
-  mapReset?.addEventListener('click', function () {
-    closeMenu(false);
-    selectRegion('ALL', '');
-    mapWrap.focus({ preventScroll: true });
+  /* 種類の絞り込みは残し、場所だけ1つ前の段に戻す。全国に戻るとボタンが消えるので、フォーカスは地図に移す。 */
+  mapReset.addEventListener('click', function () {
+    goBack();
+    (mapReset.hidden ? mapWrap : mapReset).focus({ preventScroll: true });
+  });
+  placeBar.addEventListener('click', function (event) {
+    var button = event.target.closest('.venue-place');
+    if (!button) return;
+    if (button.hasAttribute('data-back')) goBack();
+    else selectRegion(button.dataset.city, button.dataset.subarea);
+    (placeBar.querySelector('[aria-pressed="true"]') || placeBar.querySelector('button'))?.focus({ preventScroll: true });
+  });
+  mapZoom.addEventListener('click', function (event) {
+    var button = event.target.closest('button');
+    if (button && leafletMap) leafletMap.setZoom(leafletMap.getZoom() + Number(button.dataset.zoom), { animate: false });
   });
   mapOkinawa?.addEventListener('click', function () { selectFromMap('OKINAWA'); });
   mapSurface?.addEventListener('mouseover', function (event) {
@@ -719,6 +881,7 @@
   window.addEventListener('popstate', function () {
     closeMenu(false);
     state.featuredId = '';
+    state.picked = false;
     readUrl();
     render();
   });

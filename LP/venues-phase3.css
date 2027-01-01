@@ -32,7 +32,7 @@ html.tj-venues-hydrating:not(.tj-venues-rendered) .venues-grid-section {
 .tjmap-local .lgrid { position: absolute; inset: 0; background-image: repeating-linear-gradient(90deg, rgba(240,237,232,.06) 0 1px, transparent 1px 48px), repeating-linear-gradient(0deg, rgba(240,237,232,.06) 0 1px, transparent 1px 48px); }
 .maplbl { position: absolute; z-index: 500; pointer-events: none; background: rgba(8,8,8,.68); padding: 4px 6px; }
 .maplbl a { pointer-events: auto; color: var(--text); }
-.maplbl-full-map { pointer-events: auto; }
+.maplbl-full-map, .maplbl-featured[href] { pointer-events: auto; }
 .maplbl-full-map::after { content: ""; position: absolute; z-index: 0; pointer-events: auto; inset: -11px 0 -10px; }
 .maplbl-featured { color: var(--text); max-width: calc(100% - 208px); box-sizing: border-box; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .venue-featured-card { display: flex; flex-direction: column; justify-content: space-between; gap: 10px; min-width: 0; align-self: stretch; overflow: hidden; }
@@ -65,6 +65,7 @@ html.tj-venues-hydrating:not(.tj-venues-rendered) .venues-grid-section {
 .bar-pin.active { background: var(--text); width: 14px; height: 14px; border-color: var(--text); margin-left: -2.5px; margin-top: -2.5px; box-shadow: 0 0 0 6px rgba(255,45,45,.18); }
 .pin-lbl { display: none; position: absolute; left: 18px; top: 50%; transform: translateY(-50%); font-family: var(--font-mono); font-size: 12px; letter-spacing: .15em; text-transform: uppercase; color: var(--text); white-space: nowrap; background: rgba(8,8,8,.78); padding: 3px 6px; pointer-events: none; }
 .venue-pin.active .pin-lbl { display: block; }
+.venue-pin.is-right .pin-lbl { left: auto; right: 18px; }
 .lpin { position: absolute; width: 24px; height: 24px; margin: -12px 0 0 -12px; padding: 0; border: 0; background: none; cursor: pointer; display: flex; align-items: center; justify-content: center; }
 .lpin.active { z-index: 3; }
 .lpin.active .club-pin, .lpin.active .bar-pin { background: var(--text); border-color: var(--text); box-shadow: 0 0 0 6px rgba(255,45,45,.18); animation: venue-pin-pulse 2.4s ease-in-out infinite; }
@@ -213,6 +214,8 @@ html.tj-venues-hydrating .hub-toolbar[hidden] {
 /* 地図の丸。大きさは会場の数。札の位置は venues-phase3.js が重ならない側に決める。 */
 .venue-bubble { position: absolute; width: 0; height: 0; padding: 0; border: 0; background: none; color: var(--text); font: 12px var(--font-mono); white-space: nowrap; cursor: pointer; }
 .venue-bubble-dot { position: absolute; width: var(--size); height: var(--size); left: calc(var(--size) / -2); top: calc(var(--size) / -2); border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 2px rgba(8,8,8,.8); }
+.venue-bubble-dot:not(:empty) { display: grid; place-items: center; color: #080808; font-weight: 700; }
+.venue-bubble-label[hidden] { display: none; }
 .venue-bubble-dot::after { content: ""; position: absolute; inset: 50% auto auto 50%; width: 36px; height: 36px; transform: translate(-50%, -50%); }
 .venue-bubble-label, .venue-map-okinawa { padding: 4px 6px; border: 1px solid var(--text-a18); background: var(--bg); color: var(--text); font: 12px var(--font-mono); }
 .venue-bubble-label { position: absolute; }
@@ -239,12 +242,26 @@ html.tj-venues-hydrating .hub-toolbar[hidden] {
   cursor: pointer;
 }
 .venue-map-reset::after { content: ""; position: absolute; inset: -10px -8px; }
-.venue-map-reset[hidden] { display: none; }
-@media (hover: hover) { .venue-map-reset:hover { border-color: var(--accent); } }
+.venue-map-reset[hidden], .venue-map-zoom[hidden] { display: none; }
+.venue-map-zoom { position: absolute; z-index: 600; top: 50%; right: 14px; transform: translateY(-50%); border: 1px solid var(--text-a18); background: var(--bg); }
+.venue-map-zoom button { display: block; width: 36px; height: 44px; padding: 0; border: 0; background: none; color: var(--text); font: 18px/1 var(--font-mono); cursor: pointer; }
+.venue-map-zoom button + button { border-top: 1px solid var(--text-a18); }
+/* 地図の上の横並びのボタン。スマホだけ（PC は地図の丸に名前が全部出る。編集部の決定 2027-01-01）。高さは描画前から同じ。戻るボタンは動かさず、場所の名前だけ横に送れる。 */
+.venue-places { display: flex; gap: 8px; height: 44px; margin-bottom: 16px; }
+.venue-places-list { display: flex; gap: 8px; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.venue-places-list::-webkit-scrollbar { display: none; }
+.venue-place { flex: none; height: 44px; padding: 0 12px; border: 1px solid var(--text-a18); background: transparent; color: var(--text); font: 12px var(--font-mono); white-space: nowrap; cursor: pointer; }
+.venue-place[aria-pressed="true"] { border-color: var(--accent); color: var(--accent-ink); }
+.venue-place-back { background: var(--text-a10); }
+.venue-place:focus-visible { outline-offset: -2px; }
+@media (min-width: 901px) { .venue-places { display: none; } }
+@media (hover: hover) { .venue-map-reset:hover, .venue-place:hover { border-color: var(--accent); } }
 @media (max-width: 900px) {
   .hub-toolbar::after, .hub-panel { left: 16px; right: 16px; }
   #venue-regions:has(.hub-areas) { width: auto; }
   .hub-option { padding-inline: 8px; }
+  /* スマホは2本の指で拡大できるので、狭い地図にボタンを置かない。 */
+  .venue-map-zoom { display: none; }
   .venues-map-toggle { height: 44px; margin-left: auto; flex: none; }
 }
 @media (prefers-reduced-motion: reduce) {
