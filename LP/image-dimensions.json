@@ -619,6 +619,34 @@
     1600,
     900
   ],
+  "images/articles/fusion2026-artist-acid-pauli.webp": [
+    960,
+    720
+  ],
+  "images/articles/fusion2026-artist-ben-boehmer.webp": [
+    1600,
+    1200
+  ],
+  "images/articles/fusion2026-artist-caleb-jackson.webp": [
+    1066,
+    799
+  ],
+  "images/articles/fusion2026-artist-dekel.webp": [
+    1024,
+    768
+  ],
+  "images/articles/fusion2026-artist-super-jet-kinoko.webp": [
+    1600,
+    1200
+  ],
+  "images/articles/fusion2026-artist-turmbuehne-midnight.webp": [
+    1600,
+    660
+  ],
+  "images/articles/fusion2026-artist-turmbuehne-morning.webp": [
+    1600,
+    660
+  ],
   "images/articles/fusion2026-camp.webp": [
     1200,
     1600
@@ -3007,9 +3035,17 @@
     1920,
     1080
   ],
+  "images/artists/dj-kudo.webp": [
+    800,
+    800
+  ],
   "images/artists/dj-kuri.webp": [
     1920,
     1920
+  ],
+  "images/artists/dj-mamezuka.webp": [
+    562,
+    750
   ],
   "images/artists/dj-maria.webp": [
     1920,
@@ -3070,6 +3106,10 @@
   "images/artists/eve.webp": [
     904,
     786
+  ],
+  "images/artists/eye.webp": [
+    463,
+    662
   ],
   "images/artists/feline.webp": [
     828,
@@ -3135,6 +3175,10 @@
     225,
     225
   ],
+  "images/artists/hiyoshi.webp": [
+    500,
+    500
+  ],
   "images/artists/hunee.webp": [
     900,
     643
@@ -3146,6 +3190,10 @@
   "images/artists/idjut-boys.webp": [
     1920,
     2560
+  ],
+  "images/artists/inoyamaland.webp": [
+    1920,
+    1282
   ],
   "images/artists/iron.webp": [
     1920,
@@ -3162,6 +3210,10 @@
   "images/artists/jeff-mills.webp": [
     1920,
     1280
+  ],
+  "images/artists/jim-o-rourke.webp": [
+    1500,
+    927
   ],
   "images/artists/joma.webp": [
     194,
@@ -3271,6 +3323,10 @@
     1000,
     1000
   ],
+  "images/artists/mayuri.webp": [
+    800,
+    800
+  ],
   "images/artists/meitei.webp": [
     1000,
     1250
@@ -3278,6 +3334,10 @@
   "images/artists/melina-serser.webp": [
     660,
     440
+  ],
+  "images/artists/midori-takada.webp": [
+    505,
+    396
   ],
   "images/artists/mimu.webp": [
     640,
@@ -3351,6 +3411,10 @@
     1440,
     1440
   ],
+  "images/artists/phew.webp": [
+    1200,
+    699
+  ],
   "images/artists/philipp-otterbach.webp": [
     1920,
     1080
@@ -3411,6 +3475,10 @@
     1440,
     1440
   ],
+  "images/artists/sisi.webp": [
+    1920,
+    1280
+  ],
   "images/artists/so.webp": [
     1477,
     1108
@@ -3450,6 +3518,10 @@
   "images/artists/sylvan-esso.webp": [
     639,
     480
+  ],
+  "images/artists/taaahhh.webp": [
+    500,
+    360
   ],
   "images/artists/taichi-kawahira.webp": [
     800,
@@ -5630,6 +5702,118 @@
   "images/derivatives/card/articles/fusion2026-aerial--c989deb7-xs.webp": [
     240,
     135
+  ],
+  "images/derivatives/card/articles/fusion2026-artist-acid-pauli--21ef36e8-lg.webp": [
+    960,
+    720
+  ],
+  "images/derivatives/card/articles/fusion2026-artist-acid-pauli--21ef36e8-md.webp": [
+    720,
+    540
+  ],
+  "images/derivatives/card/articles/fusion2026-artist-acid-pauli--21ef36e8-sm.webp": [
+    480,
+    360
+  ],
+  "images/derivatives/card/articles/fusion2026-artist-acid-pauli--21ef36e8-xs.webp": [
+    240,
+    180
+  ],
+  "images/derivatives/card/articles/fusion2026-artist-ben-boehmer--1bc9fb7c-lg.webp": [
+    960,
+    720
+  ],
+  "images/derivatives/card/articles/fusion2026-artist-ben-boehmer--1bc9fb7c-md.webp": [
+    720,
+    540
+  ],
+  "images/derivatives/card/articles/fusion2026-artist-ben-boehmer--1bc9fb7c-sm.webp": [
+    480,
+    360
+  ],
+  "images/derivatives/card/articles/fusion2026-artist-ben-boehmer--1bc9fb7c-xs.webp": [
+    240,
+    180
+  ],
+  "images/derivatives/card/articles/fusion2026-artist-caleb-jackson--f37b9002-lg.webp": [
+    960,
+    720
+  ],
+  "images/derivatives/card/articles/fusion2026-artist-caleb-jackson--f37b9002-md.webp": [
+    720,
+    540
+  ],
+  "images/derivatives/card/articles/fusion2026-artist-caleb-jackson--f37b9002-sm.webp": [
+    480,
+    360
+  ],
+  "images/derivatives/card/articles/fusion2026-artist-caleb-jackson--f37b9002-xs.webp": [
+    240,
+    180
+  ],
+  "images/derivatives/card/articles/fusion2026-artist-dekel--c1c39959-lg.webp": [
+    960,
+    720
+  ],
+  "images/derivatives/card/articles/fusion2026-artist-dekel--c1c39959-md.webp": [
+    720,
+    540
+  ],
+  "images/derivatives/card/articles/fusion2026-artist-dekel--c1c39959-sm.webp": [
+    480,
+    360
+  ],
+  "images/derivatives/card/articles/fusion2026-artist-dekel--c1c39959-xs.webp": [
+    240,
+    180
+  ],
+  "images/derivatives/card/articles/fusion2026-artist-super-jet-kinoko--8cb3cd68-lg.webp": [
+    960,
+    720
+  ],
+  "images/derivatives/card/articles/fusion2026-artist-super-jet-kinoko--8cb3cd68-md.webp": [
+    720,
+    540
+  ],
+  "images/derivatives/card/articles/fusion2026-artist-super-jet-kinoko--8cb3cd68-sm.webp": [
+    480,
+    360
+  ],
+  "images/derivatives/card/articles/fusion2026-artist-super-jet-kinoko--8cb3cd68-xs.webp": [
+    240,
+    180
+  ],
+  "images/derivatives/card/articles/fusion2026-artist-turmbuehne-midnight--73bcfddb-lg.webp": [
+    960,
+    396
+  ],
+  "images/derivatives/card/articles/fusion2026-artist-turmbuehne-midnight--73bcfddb-md.webp": [
+    720,
+    297
+  ],
+  "images/derivatives/card/articles/fusion2026-artist-turmbuehne-midnight--73bcfddb-sm.webp": [
+    480,
+    198
+  ],
+  "images/derivatives/card/articles/fusion2026-artist-turmbuehne-midnight--73bcfddb-xs.webp": [
+    240,
+    99
+  ],
+  "images/derivatives/card/articles/fusion2026-artist-turmbuehne-morning--a74acc8b-lg.webp": [
+    960,
+    396
+  ],
+  "images/derivatives/card/articles/fusion2026-artist-turmbuehne-morning--a74acc8b-md.webp": [
+    720,
+    297
+  ],
+  "images/derivatives/card/articles/fusion2026-artist-turmbuehne-morning--a74acc8b-sm.webp": [
+    480,
+    198
+  ],
+  "images/derivatives/card/articles/fusion2026-artist-turmbuehne-morning--a74acc8b-xs.webp": [
+    240,
+    99
   ],
   "images/derivatives/card/articles/fusion2026-camp--00b683f3-lg.webp": [
     720,
@@ -14303,6 +14487,22 @@
     240,
     135
   ],
+  "images/derivatives/card/artists/dj-kudo--f331620c-lg.webp": [
+    800,
+    800
+  ],
+  "images/derivatives/card/artists/dj-kudo--f331620c-md.webp": [
+    720,
+    720
+  ],
+  "images/derivatives/card/artists/dj-kudo--f331620c-sm.webp": [
+    480,
+    480
+  ],
+  "images/derivatives/card/artists/dj-kudo--f331620c-xs.webp": [
+    240,
+    240
+  ],
   "images/derivatives/card/artists/dj-kuri--a7b8ef63-lg.webp": [
     960,
     960
@@ -14317,6 +14517,22 @@
   ],
   "images/derivatives/card/artists/dj-kuri--a7b8ef63-xs.webp": [
     240,
+    240
+  ],
+  "images/derivatives/card/artists/dj-mamezuka--c7099373-lg.webp": [
+    562,
+    750
+  ],
+  "images/derivatives/card/artists/dj-mamezuka--c7099373-md.webp": [
+    540,
+    720
+  ],
+  "images/derivatives/card/artists/dj-mamezuka--c7099373-sm.webp": [
+    360,
+    480
+  ],
+  "images/derivatives/card/artists/dj-mamezuka--c7099373-xs.webp": [
+    180,
     240
   ],
   "images/derivatives/card/artists/dj-maria--4b7b47c2-lg.webp": [
@@ -14558,6 +14774,22 @@
   "images/derivatives/card/artists/eve--dc198373-xs.webp": [
     240,
     209
+  ],
+  "images/derivatives/card/artists/eye--2498b8a0-lg.webp": [
+    463,
+    662
+  ],
+  "images/derivatives/card/artists/eye--2498b8a0-md.webp": [
+    463,
+    662
+  ],
+  "images/derivatives/card/artists/eye--2498b8a0-sm.webp": [
+    336,
+    480
+  ],
+  "images/derivatives/card/artists/eye--2498b8a0-xs.webp": [
+    168,
+    240
   ],
   "images/derivatives/card/artists/feline--6253304e-lg.webp": [
     701,
@@ -14815,6 +15047,22 @@
     225,
     225
   ],
+  "images/derivatives/card/artists/hiyoshi--27b5583e-lg.webp": [
+    500,
+    500
+  ],
+  "images/derivatives/card/artists/hiyoshi--27b5583e-md.webp": [
+    500,
+    500
+  ],
+  "images/derivatives/card/artists/hiyoshi--27b5583e-sm.webp": [
+    480,
+    480
+  ],
+  "images/derivatives/card/artists/hiyoshi--27b5583e-xs.webp": [
+    240,
+    240
+  ],
   "images/derivatives/card/artists/hunee--2bd5a79c-lg.webp": [
     900,
     643
@@ -14862,6 +15110,22 @@
   "images/derivatives/card/artists/idjut-boys--8c059a32-xs.webp": [
     180,
     240
+  ],
+  "images/derivatives/card/artists/inoyamaland--bebd5a37-lg.webp": [
+    960,
+    641
+  ],
+  "images/derivatives/card/artists/inoyamaland--bebd5a37-md.webp": [
+    720,
+    481
+  ],
+  "images/derivatives/card/artists/inoyamaland--bebd5a37-sm.webp": [
+    480,
+    321
+  ],
+  "images/derivatives/card/artists/inoyamaland--bebd5a37-xs.webp": [
+    240,
+    160
   ],
   "images/derivatives/card/artists/iron--ed6c8247-lg.webp": [
     912,
@@ -14926,6 +15190,22 @@
   "images/derivatives/card/artists/jeff-mills--9ee65b0d-xs.webp": [
     240,
     160
+  ],
+  "images/derivatives/card/artists/jim-o-rourke--db83972a-lg.webp": [
+    960,
+    593
+  ],
+  "images/derivatives/card/artists/jim-o-rourke--db83972a-md.webp": [
+    720,
+    445
+  ],
+  "images/derivatives/card/artists/jim-o-rourke--db83972a-sm.webp": [
+    480,
+    297
+  ],
+  "images/derivatives/card/artists/jim-o-rourke--db83972a-xs.webp": [
+    240,
+    148
   ],
   "images/derivatives/card/artists/joma--51d4393b-lg.webp": [
     194,
@@ -15359,6 +15639,22 @@
     240,
     240
   ],
+  "images/derivatives/card/artists/mayuri--53e74f46-lg.webp": [
+    800,
+    800
+  ],
+  "images/derivatives/card/artists/mayuri--53e74f46-md.webp": [
+    720,
+    720
+  ],
+  "images/derivatives/card/artists/mayuri--53e74f46-sm.webp": [
+    480,
+    480
+  ],
+  "images/derivatives/card/artists/mayuri--53e74f46-xs.webp": [
+    240,
+    240
+  ],
   "images/derivatives/card/artists/meitei--2c10c775-lg.webp": [
     768,
     960
@@ -15390,6 +15686,22 @@
   "images/derivatives/card/artists/melina-serser--a0cf49c0-xs.webp": [
     240,
     160
+  ],
+  "images/derivatives/card/artists/midori-takada--77ba3d64-lg.webp": [
+    505,
+    396
+  ],
+  "images/derivatives/card/artists/midori-takada--77ba3d64-md.webp": [
+    505,
+    396
+  ],
+  "images/derivatives/card/artists/midori-takada--77ba3d64-sm.webp": [
+    480,
+    376
+  ],
+  "images/derivatives/card/artists/midori-takada--77ba3d64-xs.webp": [
+    240,
+    188
   ],
   "images/derivatives/card/artists/mimu--5bcf2ea0-lg.webp": [
     640,
@@ -15679,6 +15991,22 @@
     240,
     240
   ],
+  "images/derivatives/card/artists/phew--54e3fd20-lg.webp": [
+    960,
+    559
+  ],
+  "images/derivatives/card/artists/phew--54e3fd20-md.webp": [
+    720,
+    419
+  ],
+  "images/derivatives/card/artists/phew--54e3fd20-sm.webp": [
+    480,
+    280
+  ],
+  "images/derivatives/card/artists/phew--54e3fd20-xs.webp": [
+    240,
+    140
+  ],
   "images/derivatives/card/artists/philipp-otterbach--e605569e-lg.webp": [
     960,
     540
@@ -15919,6 +16247,22 @@
     240,
     240
   ],
+  "images/derivatives/card/artists/sisi--dda9cf73-lg.webp": [
+    960,
+    640
+  ],
+  "images/derivatives/card/artists/sisi--dda9cf73-md.webp": [
+    720,
+    480
+  ],
+  "images/derivatives/card/artists/sisi--dda9cf73-sm.webp": [
+    480,
+    320
+  ],
+  "images/derivatives/card/artists/sisi--dda9cf73-xs.webp": [
+    240,
+    160
+  ],
   "images/derivatives/card/artists/so--523afd19-lg.webp": [
     960,
     720
@@ -16078,6 +16422,22 @@
   "images/derivatives/card/artists/sylvan-esso--b1b06910-xs.webp": [
     240,
     180
+  ],
+  "images/derivatives/card/artists/taaahhh--258e1374-lg.webp": [
+    500,
+    360
+  ],
+  "images/derivatives/card/artists/taaahhh--258e1374-md.webp": [
+    500,
+    360
+  ],
+  "images/derivatives/card/artists/taaahhh--258e1374-sm.webp": [
+    480,
+    346
+  ],
+  "images/derivatives/card/artists/taaahhh--258e1374-xs.webp": [
+    240,
+    173
   ],
   "images/derivatives/card/artists/taichi-kawahira--e2ffea7a-lg.webp": [
     800,
