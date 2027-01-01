@@ -5087,9 +5087,7 @@ function enHubFromJa(html, page) {
   if (page === 'index.html') s = fillTopTour(s, TOUR, 'en');
 
   if (page === 'about.html') {
-    s = fillAboutTeam(s, 'en')
-      .replace('運営：TECHNO JAPAN', 'Operated by TECHNO JAPAN')
-      .replace('お問い合わせ・情報提供・取材：<a', 'Contact, news tips and press: <a');
+    s = fillAboutTeam(s, 'en');
     const jaPerson = editorPersonJsonLd('ja');
     if (jaPerson) {
       const jaPersonBlock = ldBlock(jaPerson);
