@@ -23215,3 +23215,13 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 ### 次の担当への注意・判断待ち
 - 都道府県の表は `LP/venues-phase3.js` の `regionGroups`。CITY に県名以外を入れる時は `cityPrefecture` にも足す。
 - 本番への反映は編集部が2027-01-01に承認済み。反映後に本番の画面を確認する。
+
+## 2027-01-01 / Claude / 世界フェス検索: 画像を出さないフェスを4件追加
+
+### 実施
+- 2027-01-01 に自動で入った95件の画像を目で見て、4件を `cloudflare/festival-image-overrides.json` に `"none"` で追加した。フェスの情報は変えていない。
+  - 過去の年の日付: `infrasound-festival`（2021）、`karrusel-festival`（2026）、`lunchmeat-festival`（2026）
+  - フェスの画像に見えない: `brixton-disco-festival`（服の市場のような写真）
+
+### 次の担当への注意・判断待ち
+- 戻すときは、その行を消して画像の取り込みを実行する。D1 の行は次の全件取り込み（毎週月曜 JST 12:30）で消える。
