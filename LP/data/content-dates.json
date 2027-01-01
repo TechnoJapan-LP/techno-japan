@@ -1056,7 +1056,7 @@
     "date": "2027-01-01"
   },
   "venue:azumaya": {
-    "hash": "e2e7e3a423e00bb92565e4eecab507ddb215cdc99e8136e1c9685891b71ee6d0",
+    "hash": "8adeed575e330e6d3e7b2acf0786cea414feb167738fe1805b61bc3ee6140a7b",
     "date": "2027-01-01"
   },
   "venue:bamuda": {
@@ -1068,7 +1068,7 @@
     "date": "2026-12-10"
   },
   "venue:bar-edge": {
-    "hash": "8bc16bff5b54b05a683939fd531d89678299cb60f9e0608a54dce84958635e26",
+    "hash": "89ee3eade4b782914a8961ecef21c358e159384448e193540f8529ce069a7b9a",
     "date": "2027-01-01"
   },
   "venue:bar-fader": {
@@ -1164,7 +1164,7 @@
     "date": "2026-12-12"
   },
   "venue:dungeon-akihabara": {
-    "hash": "d6fe42fa6fd9d7089c84bbb24779ce86a8ff8ff1d11981e76f972ee40908d32b",
+    "hash": "e6dcc4a264d217b36bb63e74d9de825732e6405e9fe989e943c14585b0a4354a",
     "date": "2027-01-01"
   },
   "venue:enbeach": {
@@ -1216,7 +1216,7 @@
     "date": "2026-12-12"
   },
   "venue:kieth-flack": {
-    "hash": "d53d84edabacedc92aac752cc68f87075713e66f5a2d731f6af78cece49a1b03",
+    "hash": "af31d07761a83168b61f3ed386987a0eabdfd79e3f6c1ce59e2baf94b6cf2dcf",
     "date": "2027-01-01"
   },
   "venue:liquidroom": {
@@ -1292,11 +1292,11 @@
     "date": "2026-12-24"
   },
   "venue:ondo": {
-    "hash": "86dc72612bfe02635f1d34a7ce57d78cf6ea2177a341228568f3ad357c217394",
+    "hash": "bb42f2be5b6f59258798a99922bb68f82d5ff49825f1ab7c743ad60dbb85c0a8",
     "date": "2027-01-01"
   },
   "venue:or": {
-    "hash": "dc8571b03e480eddeb96a1db5f8364b0d53f80dcd97385c133d802e6994e2a67",
+    "hash": "9632b9db7b68773e766797c724cad30c948367f3f94468b6c4756a6522a8bc38",
     "date": "2027-01-01"
   },
   "venue:output": {
@@ -1304,7 +1304,7 @@
     "date": "2026-12-24"
   },
   "venue:plastic-theater": {
-    "hash": "ad6a38db17557a52027459cb04460cb27ee416f2d3ceb5a21681bea611450947",
+    "hash": "38242ac1ee4a6ad3c0c767df7b5e6814dd521708a363f301c7d7d03215a98803",
     "date": "2027-01-01"
   },
   "venue:precious-hall": {
@@ -1336,7 +1336,7 @@
     "date": "2026-12-12"
   },
   "venue:ruby-room": {
-    "hash": "1177bdcd57927959b94422a13d2a1dcc191ac123a028c87d3f86ce64fec9b60d",
+    "hash": "5e6847b63878c26a2cd53107d5babc9c70418559feeb138d5c00f59732388c6d",
     "date": "2027-01-01"
   },
   "venue:sakurazaka-g": {
@@ -1356,7 +1356,7 @@
     "date": "2026-12-24"
   },
   "venue:socore-factory": {
-    "hash": "b57e7bd95aa37d0069bf562470eb7e2318708d5ad8334576d8447fea92b4cb33",
+    "hash": "12aac9e12376265ff0df1d923c6c1a4e634de8e0064b2206eaac83c63b2d35c6",
     "date": "2027-01-01"
   },
   "venue:solfa": {
@@ -1416,7 +1416,7 @@
     "date": "2026-12-12"
   },
   "venue:transform": {
-    "hash": "10ed7307e72bffe5d1dace7537aaeff2a45ce686065c806acb002bbf86aaee08",
+    "hash": "35b283d1a93c8550cc8b7f25d8157bec2d2565500c07453dbcf91db0f18c04c3",
     "date": "2027-01-01"
   },
   "venue:triangle": {
@@ -1428,7 +1428,7 @@
     "date": "2026-12-24"
   },
   "venue:upsidedown": {
-    "hash": "de3ed1586b7a6a1e05928645920d47bbec0f2cd3bc716fde393b1e56a6e0ae55",
+    "hash": "9dd6f5c6de6493ccaca2b9554fdf286ae864e1ca16f6a1cbf900d400171ad4e6",
     "date": "2027-01-01"
   },
   "venue:vent": {

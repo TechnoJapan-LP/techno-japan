@@ -23161,6 +23161,31 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 - PR 75 も `cms.js` v325 と全ページの作り直しを含む。後からマージする側は main を取り込み、`cms.js` の版をさらに上げて `node scripts/build-detail-pages.mjs` で作り直す。
 - 公開後は CMS を Cmd+Shift+R で強制リロードする。
 
+## 2027-01-01 / Claude / 検索画面の UPCOMING に終了したフェスが出る不具合
+
+### 実施
+- `LP/search.js`: 開催状況を日付（日本時間の今日と最終日）から決めるようにした。以前はデータに無い `upcoming` という項目を見ていたため、全95件が Upcoming になっていた。UPCOMING 欄は開催が近い順に並べる。
+- `scripts/build-detail-pages.mjs`: フェス詳細の開催回一覧で、中止（`STATUS=cancelled`）で日付の無い回が UPCOMING と出ていたのを ARCHIVE にした（該当は `paramount-2020` の1件）。
+- `scripts/check_search_modal.mjs`: UPCOMING 欄が今後のフェスと一致すること、検索結果の開催状況が日付と合うことを検査に足した。
+- `search.js` を v17 に上げ、詳細ページを作り直した。
+
+### コミット
+- ブランチ `fix-search-upcoming` の、この記録を含むコミット。
+
+### 検証
+- 足した検査は修正前の `search.js` で失敗し、修正後は10ページすべて成功。
+- ローカルの headless Chrome で PC 幅とスマホ幅の検索画面を開いて確認。全件 preflight の結果はブランチの報告に記す。
+
+### 変更したパターン
+- 検索画面の UPCOMING 欄、検索結果の開催状況の札、フェス詳細の開催回一覧。
+
+### 未確認の類似パターン
+- FESTIVALS 一覧・トップ・アーティスト一覧は日付で判定している（確認済み・0件）。生成済みの詳細ページで、日付が過ぎたのに UPCOMING と出ているもの: `paramount` 以外は0件。
+- 実機の iPhone と Safari は未確認。
+
+### 次の担当への注意・判断待ち
+- 本番への反映は Perkey の確認待ち。
+
 ## 2027-01-01 / Claude / VENUES の地図と絞り込みを地方ごとにまとめる
 
 ### 実施
