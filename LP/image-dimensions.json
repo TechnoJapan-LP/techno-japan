@@ -22031,6 +22031,22 @@
     240,
     160
   ],
+  "images/derivatives/card/venues/socore-factory--d8055fef-lg.webp": [
+    960,
+    540
+  ],
+  "images/derivatives/card/venues/socore-factory--d8055fef-md.webp": [
+    720,
+    405
+  ],
+  "images/derivatives/card/venues/socore-factory--d8055fef-sm.webp": [
+    480,
+    270
+  ],
+  "images/derivatives/card/venues/socore-factory--d8055fef-xs.webp": [
+    240,
+    135
+  ],
   "images/derivatives/card/venues/solfa--28163aee-lg.webp": [
     960,
     641
@@ -24222,6 +24238,10 @@
   "images/venues/shelter.webp": [
     1480,
     986
+  ],
+  "images/venues/socore-factory.webp": [
+    1200,
+    675
   ],
   "images/venues/solfa.webp": [
     1920,
