@@ -48,7 +48,7 @@ if (window.self === window.top) {
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@200;300;400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/vendor/leaflet-1.9.4/leaflet.css?v=2">
 <script src="/vendor/leaflet-1.9.4/leaflet.js?v=2"></script>
-<link rel="stylesheet" href="cms.css?v=97">
+<link rel="stylesheet" href="cms.css?v=98">
 <link rel="stylesheet" href="/article-integrated-links.css?v=2">
 <link rel="stylesheet" href="/vendor/quill-1.3.7/quill.snow.css?v=1">
 <script src="/vendor/quill-1.3.7/quill.min.js?v=2"></script>
@@ -606,6 +606,15 @@ if (window.self === window.top) {
           <input type="hidden" id="ar-festivalId">
           <div class="fest-picker-selected" id="ar-festivalId-selected" hidden></div>
           <div class="fest-picker-list" id="ar-festivalId-list" hidden></div>
+          <fieldset id="ar-festival-role-options" class="article-festival-role" hidden aria-describedby="ar-festival-role-error">
+            <legend>関連フェスの役割</legend>
+            <input type="hidden" id="ar-festivalRole">
+            <div class="article-festival-role-choices">
+              <label><input type="radio" name="ar-festival-role" value="main" onchange="selectArticleFestivalRole(this.value)"><span><strong>主役</strong><span>この開催回について書いた記事。横に日程・出演者を出し、年は固定</span></span></label>
+              <label><input type="radio" name="ar-festival-role" value="related" onchange="selectArticleFestivalRole(this.value)"><span><strong>関連</strong><span>別の話題の記事。横には次回の日程だけを出し、自動で更新</span></span></label>
+            </div>
+            <p id="ar-festival-role-error" role="alert"></p>
+          </fieldset>
         </div>
       </div>
       <div class="form-group full"><label>関連アーティスト（複数可） <span class="label-hint">選ぶとそのアーティストの詳細ページに記事が表示される</span></label>
@@ -794,7 +803,7 @@ if (window.self === window.top) {
 <script src="magazine.js?v=16" defer></script>
 <script type="module" src="article-shortcodes.js?v=19"></script>
 <script src="/festival-programs.js?v=5"></script>
-<script src="cms.js?v=327" defer></script>
+<script src="cms.js?v=329" defer></script>
 <script src="cms-world.js?v=7" defer></script>
 </body>
 </html>

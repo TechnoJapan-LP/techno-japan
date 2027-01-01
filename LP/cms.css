@@ -946,3 +946,18 @@ body.ar-focus-open .ar-editor-wrap.focus-mode #ar-body-editor .ql-editor{
 }
 #ar-article-card-selected { margin: 10px 0; overflow-wrap: anywhere; }
 #ar-article-card-picker .btn-row { justify-content: flex-end; }
+
+.article-festival-role { min-width: 0; margin: 8px 0 0; padding: 0; border: 0; }
+.article-festival-role legend { margin-bottom: 6px; font-size: 12px; }
+.article-festival-role-choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.article-festival-role-choices label { display: flex; align-items: baseline; gap: 8px; margin: 0; padding: 10px; border: 1px solid var(--border, #333); border-radius: 6px; background: #171717; cursor: pointer; }
+.article-festival-role-choices input { width: auto; margin: 0; accent-color: var(--accent); }
+.article-festival-role-choices label:has(:checked) { border-color: var(--accent); background: #1c1010; }
+.article-festival-role-choices strong { display: block; margin-bottom: 4px; font-size: 14px; }
+.article-festival-role-choices label span span { color: var(--text-muted, #aaa); font-size: 12px; line-height: 1.5; }
+#ar-festival-role-error { color: #ff6666; font-size: 12px; margin: 6px 0 0; }
+#ar-festival-role-error:empty { margin: 0; }
+
+@media (max-width: 600px) {
+  .article-festival-role-choices { grid-template-columns: minmax(0, 1fr); }
+}

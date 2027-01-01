@@ -127,7 +127,7 @@ try {
           const payload = JSON.parse(options.body);
           if (payload.action !== 'update_row' || payload.sheet !== 'ARTICLES') throw new Error('Unexpected GAS write');
           testWrites.push(payload);
-          Object.assign(testArticle, {body:payload.body});
+          Object.assign(testArticle, {body:payload.body, festivalId:payload.festivalId, festivalrole:payload.festivalRole});
           return Response.json({status:'ok'});
         }
         return Response.json({status:'ok', rows:sheet === 'ARTICLES' ? [testArticle] : []});
@@ -318,6 +318,82 @@ try {
     await evaluate(() => cancelEdit('article'));
     console.log(`✅ ${url} ${width}×${height}: ${id} → ${place}、挿入・キャンセル・プレビュー再表示・保存・記事再表示（挿入ボタンの下端 ${bottom}px）`);
   }
+  for (const width of [390, 1440]) {
+    await page('Emulation.setDeviceMetricsOverride', {width, height:760, mobile:width === 390, deviceScaleFactor:2});
+    await evaluate(() => {
+      Object.assign(testArticle, {festivalId:'transcendence', festivalrole:'', status:'published'});
+      listCache.article = canonicalizeRows([{...testArticle}]);
+      editRow('article', 2);
+    });
+    assert(await evaluate(() => g('ar-festivalRole') === 'main' && !formDirty && document.querySelector('[name="ar-festival-role"][value="main"]').checked));
+    const count = await evaluate(() => testWrites.length);
+    await click('#article-edit-banner .btn-yellow', true);
+    await until(count => testWrites.length === count + 1, count);
+    assert.equal(await evaluate(() => testWrites.at(-1).festivalRole), 'main');
+    await evaluate(() => {
+      listCache.article = canonicalizeRows([{...testArticle}]);
+      editRow('article', 2);
+      festPickerSelect('matricaria', 'MATRICARIA');
+    });
+    for (const status of ['published', 'scheduled']) {
+      await evaluate(status => setVal('ar-status', status), status);
+      await click('#article-edit-banner .btn-yellow', true);
+      assert.equal(await evaluate(() => testWrites.length), count + 1);
+      assert(await evaluate(() => document.activeElement.value === 'main'
+        && document.querySelector('#ar-festival-role-error').textContent === '主役か関連かを選んでください'));
+    }
+
+    await page('Input.dispatchKeyEvent', {type:'keyDown', key:'ArrowRight', code:'ArrowRight', windowsVirtualKeyCode:39});
+    await page('Input.dispatchKeyEvent', {type:'keyUp', key:'ArrowRight', code:'ArrowRight', windowsVirtualKeyCode:39});
+    assert.equal(await evaluate(() => g('ar-festivalRole')), 'related');
+    const layout = await evaluate(() => [...document.querySelectorAll('.article-festival-role-choices label')].map(label => {
+      const {top, right} = label.getBoundingClientRect();
+      return {top, right, viewport:innerWidth};
+    }));
+    assert(layout.every(box => box.right <= box.viewport));
+    assert.equal(layout[0].top === layout[1].top, width > 600);
+
+    const preview = await evaluate(async () => {
+      const doc = new DOMParser().parseFromString('<aside class="article-sidebar"><section class="article-overview"></section><a class="article-sidebar-back"></a></aside>', 'text/html');
+      await previewArticleFestivalAside_(doc);
+      return {
+        name:doc.querySelector('.article-related-fest-copy .disp')?.textContent,
+        overview:!!doc.querySelector('.article-overview'),
+      };
+    });
+    assert.deepEqual(preview, {name:'MATRICARIA', overview:false});
+
+    await evaluate(() => {
+      setVal('ar-status', 'draft');
+      saveArticleDraft();
+      festPickerClear();
+      window.confirm = () => true;
+      tryRecoverArticleDraft();
+    });
+    assert.deepEqual(await evaluate(() => [g('ar-festivalId'), g('ar-festivalRole')]), ['matricaria', 'related']);
+    await click('#article-edit-banner .btn-yellow', true);
+    await until(count => testWrites.length === count + 2, count);
+    assert.equal(await evaluate(() => testWrites.at(-1).festivalRole), 'related');
+    await evaluate(() => {
+      listCache.article = canonicalizeRows([{...testArticle}]);
+      editRow('article', 2);
+    });
+    assert.equal(await evaluate(() => g('ar-festivalRole')), 'related');
+    const exported = await evaluate(() => {
+      const records = canonicalizeRows([{...testArticle, status:'published'}]);
+      return [buildFullDataJs({ARTICLES:records}), buildHubDataJs({ARTICLES:records})];
+    });
+    for (const output of exported) assert.match(output, /festivalRole: "related"/);
+    await evaluate(() => {
+      festPickerClear();
+      submitArticle();
+    });
+    assert(await evaluate(() => !g('ar-festivalRole') && document.querySelector('#ar-festival-role-options').hidden));
+    assert.doesNotMatch(await evaluate(() => document.querySelector('#code-article').textContent), /festivalRole/);
+    await evaluate(() => cancelEdit('article'));
+    console.log(`✅ ${url} ${width}px: 既存記事・役割のキーボード選択・復元・近接エラー・プレビュー・保存・書き出し`);
+  }
+
 } finally {
   if (browser && browser.exitCode === null && browser.signalCode === null) {
     const exited = once(browser, 'exit');

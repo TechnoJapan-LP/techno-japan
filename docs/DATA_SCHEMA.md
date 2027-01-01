@@ -391,6 +391,7 @@ LINEUPS の末尾列。PROGRAMS の `PROGRAM_ID` を参照し、出演者をプ�
 | IMAGE | `images/articles/transcendence-2026.webp` | ファイル名もslug準拠 |
 | cardRatio | `auto` / `4:5` / `1:1` / `3:2` / `16:9` / 空 | **トップページのカード**での画像表示比率。空欄なら従来の見た目のまま。`auto`は元画像の縦横比で切り抜かない |
 | heroRatio | `auto` / `4:5` / `1:1` / `3:2` / `16:9` / 空 | **記事詳細ページのヒーロー**での画像表示比率。空欄なら16:9。縦長写真は`auto`推奨 |
+| festivalRole | `main` / `related` / 空 | `festivalId` の役割。主役は記事が扱う開催回を表示し、関連は次回だけを表示する。空欄・未知の値・列がない場合は主役として扱う。 |
 | READTIME | `2` | 分。ビルド時にbodyから自動計算も可 |
 | festivalId | `transcendence` | 関連フェスのID。設定するとフェス詳細ページ（SPA/静的とも）に RELATED STORIES として記事カードが表示される |
 | body_en | HTML | 英語版本文。**title_en か body_en がある記事だけ `/en/articles/` が生成される**。CMSの「✨ 本文をまるごと英訳」でAI下書き生成可 |

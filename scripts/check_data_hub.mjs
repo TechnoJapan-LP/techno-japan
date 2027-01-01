@@ -16,7 +16,7 @@ const REQUIRED = {
   VENUES: ['id', 'name', 'name_en', 'city', 'area', 'genre', 'image', 'imagePosition', 'type',
     'subtype', 'name_kana', 'access', 'access_en', 'features', 'lat', 'lng', 'desc', 'desc_en', 'status'],
   ARTICLES: ['id', 'title', 'title_en', 'excerpt', 'excerpt_en', 'image', 'imagePosition',
-    'date', 'category', 'readTime', 'tags', 'views', 'status', 'featured', 'festivalId'],
+    'date', 'category', 'readTime', 'tags', 'views', 'status', 'featured', 'festivalId', 'festivalRole'],
 };
 const EXCLUDED = {
   FESTIVALS: ['desc', 'desc_en', 'editions', 'sound'],
