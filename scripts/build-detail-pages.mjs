@@ -91,7 +91,7 @@ const DETAIL_CSS_VERSION = 134;   // 記事の関連アーティスト・会場�
 
    article-fx.js / article-fx.css を変更したら、ここを上げる。 */
 const ARTICLE_FX_JS_VERSION = 23;
-const ARTICLE_INTEGRATED_LINKS_CSS_VERSION = 1;
+const ARTICLE_INTEGRATED_LINKS_CSS_VERSION = 2;
 const ARTICLE_FX_CSS_VERSION = 30;   // 30: JS なし・動きを減らす設定で大見出しの下線を即時表示
 // 29: main の本文画像の直し（27）を取り込み、黒い地に戻した。28: 写真の説明文 fx-fig を 13px に
 
