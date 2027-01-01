@@ -259,9 +259,9 @@ function normalizePublishAt(value){
     else return '';
   }
   if(isNaN(date.getTime())) return '';
-  const p=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(date);
+  const p=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).formatToParts(date);
   const v=Object.fromEntries(p.filter(x=>x.type!=='literal').map(x=>[x.type,x.value]));
-  return `${v.year}-${v.month}-${v.day}T${v.hour}:${v.minute}:00+09:00`;
+  return `${v.year}-${v.month}-${v.day}T${v.hour}:${v.minute}:${v.second}+09:00`;
 }
 function parsePublishAtCms(value){ const normalized=normalizePublishAt(value); return normalized ? new Date(normalized) : null; }
 function buildNowCms(){ return new Date(); }
@@ -7105,9 +7105,18 @@ function validateBeforeSave(section, payload){
   return errors;
 }
 
-function prepareArticlePayload_(payload){
+function prepareArticlePayload_(payload, previous){
   const status=String(payload.status||'').trim().toLowerCase();
-  const normalized=normalizePublishAt(payload.publishAt);
+  const now=buildNowCms();
+  const existing=normalizePublishAt(previous?.publishAt);
+  const wasLive=previous && isArticleLiveCms(previous, now);
+  const input=String(payload.publishAt||'').trim();
+  let normalized=normalizePublishAt(payload.publishAt);
+  // datetime-local は分まで表示する。再保存で記録済みの秒を落とさない。
+  if(existing && (!input || existing.slice(0,16)===normalized.slice(0,16))) normalized=existing;
+  if(status==='published' && !wasLive && !input && !normalized){
+    normalized=normalizePublishAt(now);
+  }
   payload.publishAt=normalized;
   if(status==='scheduled' && !normalized){
     payload.__articleVisibilityError='予約公開には Publish At（日本時間）が必要です';
@@ -8847,7 +8856,7 @@ async function saveEdit(section){
   else Object.assign(payload,{lastEditedAt:new Date().toISOString(),lastEditedBy:cmsEditorName()||'editor'});
   if(section === 'article'){
     if (!requireArticleFestivalRole(payload)) return;
-    prepareArticlePayload_(payload);
+    prepareArticlePayload_(payload, state);
     if (/\[\[article-(?:card|list):/.test(payload.body + '\n' + payload.body_en)) {
       const error = await articleReferenceSaveError(payload);
       if (error) return aiFail('記事保存', error);
@@ -9566,7 +9575,7 @@ async function bulkSaveRow(section, row, changes){
   delete payload._row;
 
   /* get_sheet は日付型セルを Date.toString() 形式で返すことがある。
-     ARTICLES の日付列だけは通常保存と同じ YYYY-MM-DD に戻す。
+     ARTICLES の日付列は YYYY-MM-DD、公開日時は秒とタイムゾーンを含む正規形に戻す。
      それ以外の列は、列名を把握しないまま日付型セルを書き戻すと
      データを壊すため、変更点を重ねる前に保存を止める。 */
   Object.keys(payload).forEach(key=>{
@@ -9577,7 +9586,7 @@ async function bulkSaveRow(section, row, changes){
       throw new Error('日付型の列 '+key+' があるため一括保存を中止しました');
     }
     payload[key] = sheet === 'ARTICLES' && key.toLowerCase() === 'publishat'
-      ? normalizePublishAt(payload[key]).slice(0,16)
+      ? normalizePublishAt(payload[key])
       : fmtDate(payload[key]);
   });
 

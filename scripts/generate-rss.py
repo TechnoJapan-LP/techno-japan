@@ -13,6 +13,7 @@ from datetime import datetime, date, timezone, timedelta
 from email.utils import format_datetime
 
 sys.path.insert(0, os.path.dirname(__file__))
+from article_data import article_publication_date, read_articles
 from article_visibility import build_now, is_article_live
 
 BASE_URL = "https://techno-japan.media"
@@ -192,18 +193,15 @@ def main():
         })
 
     # Articles (if any)
-    article_blocks = extract_blocks(data, "ARTICLES")
     articles = []
-    for block in article_blocks:
-        a = parse_block(block)
+    for a in read_articles(data):
         if not a.get("id") or not (a.get("title") or a.get("name")):
             continue
         if not is_article_live(a, build_now_value):
             continue
         title = strip_title_markdown(a.get("title") or a.get("name"))
         link = f"{BASE_URL}/articles/{a['id']}.html"
-        pub_str = a.get("publishedAt") or a.get("publishAt")
-        pub = parse_date_value(pub_str) or parse_date_value(a.get("date"))
+        pub = article_publication_date(a)
         if pub is None:
             continue
         items.append({
@@ -214,8 +212,7 @@ def main():
             "pubDate": to_rfc822(pub),
             "category": a.get("category", "Article"),
         })
-        if is_article_live(a, build_now_value):
-            articles.append(a)
+        articles.append(a)
 
     # Build RSS
     item_signature = "\n".join(
@@ -256,15 +253,12 @@ def main():
 
     # 記事専用フィード。混在フィードの既存出力は上で維持する。
     def article_sort_key(article):
-        value = article.get("publishedAt") or article.get("publishAt") or article.get("date") or ""
-        # 日付だけの値と時刻つきの値が混ざるので、どちらも日本時間つきにそろえて比べる。
-        return parse_date_value(value) or datetime.min.replace(tzinfo=JST)
+        return article_publication_date(article)
 
     article_items = []
     for a in sorted(articles, key=article_sort_key, reverse=True)[:20]:
         link = f"{BASE_URL}/articles/{a['id']}.html"
-        pub_str = a.get("publishedAt") or a.get("publishAt") or a.get("date")
-        pub = parse_date_value(pub_str) or parse_date_value(a.get("date"))
+        pub = article_publication_date(a)
         if pub is None:
             continue
         article_items.append({

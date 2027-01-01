@@ -164,17 +164,19 @@ check(movedError === '行の位置が変わっています。ページを再読�
 check(sent.length === 0, '行ずれ時にupdate_rowを送っている');
 
 // Date型セルを get_sheet が返す JS Date.toString() 形式から、
-// ARTICLES の日付列だけ YYYY-MM-DD に戻す。GAS へは送らず fetch を記録する。
+// ARTICLES の日付と公開日時をそれぞれ正規化する。GAS へは送らず fetch を記録する。
 sent.length = 0;
 latestRows = [{
   _row: 4,
   id: 'article-1',
   title: 'Article',
   date: 'Sat Oct 10 2026 00:00:00 GMT+0900 (日本標準時)',
+  publishAt: 'Sat Oct 10 2026 13:24:37 GMT+0900 (日本標準時)',
 }];
 await ctx.__T.bulkSaveRow('article', {_row:4, id:'article-1', title:'Article'}, {title:'Changed'});
 const articlePayload = sent[0] || {};
 check(articlePayload.date === '2026-10-10', 'ARTICLES の date を YYYY-MM-DD に正規化していない');
+check(articlePayload.publishAt === '2026-10-10T13:24:37+09:00', 'ARTICLES の publishAt の秒とタイムゾーンを保持していない');
 
 sent.length = 0;
 latestRows = [{

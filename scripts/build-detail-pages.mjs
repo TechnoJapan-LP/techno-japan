@@ -269,6 +269,8 @@ const ABOUT_TITLE_EN = SHOW_ABOUT_TEAM ? 'About TECHNO JAPAN | Who We Are' : 'Ab
 const ABOUT_DESCRIPTIONS_JA = ['日本のアンダーグラウンドなテクノ・ハウスシーンを厳選して届けるメディア、TECHNO JAPAN について。編集方針とお問い合わせ先。', '日本のアンダーグラウンドなテクノ・ハウスシーンを厳選して届けるメディア、TECHNO JAPAN について。編集方針、運営、広告と協賛の扱い、お問い合わせ先。'];
 
 const EDITOR_IN_CHIEF = Object.freeze({ ja: '', en: '', titleJa: '編集長', titleEn: 'Editor-in-Chief' });
+const ARTICLE_RSS_LINK = '<link rel="alternate" type="application/rss+xml" title="TECHNO JAPAN" href="https://techno-japan.media/articles.xml">';
+
 const EDITOR_ID = `${BASE}/about.html#editor-in-chief`;
 const hasEditorInChief = () => SHOW_ABOUT_TEAM && Boolean(String(EDITOR_IN_CHIEF.ja || '').trim());
 /* 決まっている事だけを書く: 開始 2024年2月・拠点は日本・公式 Instagram。
@@ -278,6 +280,7 @@ const ORG_JSONLD = {
   '@type': 'NewsMediaOrganization',
   '@id': ORG_ID,
   name: 'TECHNO JAPAN',
+  email: 'news@techno-japan.media',
   url: `${BASE}/`,
   logo: { '@type': 'ImageObject', url: ORG_LOGO, width: 512, height: 512 },
   sameAs: [
@@ -1558,6 +1561,7 @@ function page({ title, desc, canonical, image, ogType = 'article', jsonLd, body,
 <html lang="${lang}">
 <head>
 <meta charset="UTF-8">
+${ARTICLE_RSS_LINK}
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="${csp}">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
@@ -5083,7 +5087,9 @@ function enHubFromJa(html, page) {
   if (page === 'index.html') s = fillTopTour(s, TOUR, 'en');
 
   if (page === 'about.html') {
-    s = fillAboutTeam(s, 'en');
+    s = fillAboutTeam(s, 'en')
+      .replace('運営：TECHNO JAPAN', 'Operated by TECHNO JAPAN')
+      .replace('お問い合わせ・情報提供・取材：<a', 'Contact, news tips and press: <a');
     const jaPerson = editorPersonJsonLd('ja');
     if (jaPerson) {
       const jaPersonBlock = ldBlock(jaPerson);
@@ -5833,6 +5839,7 @@ function main() {
         file: path.join(LP_DIR, dirName, `${oldId}.html`),
         html: `<!DOCTYPE html>
 <html lang="ja"><head><meta charset="UTF-8">
+${ARTICLE_RSS_LINK}
 <meta http-equiv="Content-Security-Policy" content="${CSP}">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <meta name="referrer" content="strict-origin-when-cross-origin">

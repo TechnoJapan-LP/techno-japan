@@ -23377,3 +23377,12 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 ### 次の担当への注意・判断待ち
 - 本番への反映は編集部が2027-01-01に承認済み。公開後に Search Console で「修正を検証」は押さない（404のままが正しいページが大半で、必ず不合格になる）。
 - 全件検査はクラウドでコピー3つに分けて実行（158件）。残る失敗は `check_news_flash`、`check_hub_filters`、`check_festival_finder`（821pxの横幅）の3件で、どれも main でも同じ失敗。
+
+## 2027-01-02 Google ニュース・Discover 対応（google-news）
+
+- **実施** (1) CMS で記事を初めて公開したとき、publishAt が空ならその時点の日本時間を秒つきで記録。公開済みの再保存では入れず、編集者が分を変えたときだけ置き換える。一括保存も秒とタイムゾーンを保つ。(2) sitemap-news.xml は48時間を過ぎた最新10本を URL だけで残し、title_en と body_en のある記事は英語版も載せる。(3) ABOUT 日英に運営者名と news@techno-japan.media、NewsMediaOrganization に email。(4) 全ページの head に articles.xml の案内。(5) トップの WebSite の alternateName を3つの配列に。最新の main（1a5e1172d、フェス欄の PR 82 を含む）に載せ直し、競合した LP/cms.js は両方の変更を残し、cms.js は ?v=330。生成物は作り直した。
+- **コミット** この記録を含むコミット（google-news、未 push）。
+- **検証** preflight 全件: 成功158・失敗1・省略0。失敗は「日本語ページの案内は英語だけ」で、/about.html に足した日本語の2行が原因。main との比較で日英82ページの byline・PUBLISHED 欄・datePublished の変化0件。予約公開記事1本でページ・articles.xml・sitemap-news（公開当日を再現）の時刻が一致。main 取り込み前に、手元のブラウザで ABOUT（日 375px・英 1280px）の表示と横はみ出し0、トップの構造化データ、CMS の公開時刻の処理7通りを確認。
+- **変更したパターン** 初回公開、下書きからの公開、公開済み記事の日時訂正と再保存、日時記録のない記事の再保存、予約公開、一括保存。
+- **未確認の類似パターン** 実機未確認。認証済み CMS の編集・保存、Publish Now、Publish pipeline。予約中の記事を予定時刻より前に「公開」へ変えた場合は予定時刻が残る（指示どおり上書きしない）。
+- **次の担当への注意・判断待ち** ABOUT 日本語ページの2行を英語にするか、検査の許可に足すかは Perkey の判断待ち。決めて直し、preflight を全件通すまで push しない。CMS は Cmd+Shift+R で強制リロードする。

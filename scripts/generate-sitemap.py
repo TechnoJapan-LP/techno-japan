@@ -4,8 +4,8 @@
 Usage: python3 scripts/generate-sitemap.py
 Output: LP/sitemap.xml
 
-Google News sitemap は古い記事を受け付けないため、追加出力は publication_date
-が過去48時間以内の記事だけに限定する。
+Google News sitemap は直近48時間の記事にニュース情報を付け、
+それ以前の記事は最新10本の URL を残す。
 """
 import os
 import re
@@ -19,6 +19,7 @@ from urllib.parse import quote, unquote, urlparse
 from xml.sax.saxutils import escape
 
 sys.path.insert(0, os.path.dirname(__file__))
+from article_data import article_publication_date, read_articles
 from article_visibility import build_now, is_article_live
 
 BASE_URL = "https://techno-japan.media"
@@ -90,36 +91,6 @@ def extract_venue_ids(data):
             if id_m:
                 ids.append(id_m.group(1))
     return ids
-
-
-def extract_article_blocks(data):
-    pattern = re.compile(r'const\s+ARTICLES\s*=\s*\[(.*?)\];', re.DOTALL)
-    m = pattern.search(data)
-    if not m:
-        return []
-    return re.findall(r'\{[^{}]*\}', m.group(1))
-
-
-def parse_article_block(block):
-    out = {}
-    for key in ("id", "title", "date", "publishedAt", "publishAt", "updatedAt", "status"):
-        m = re.search(rf'{key}:\s*["\']([^"\']*)["\']', block)
-        if m:
-            out[key] = m.group(1)
-    return out
-
-
-def article_publication_date(article):
-    value = article.get("publishedAt") or article.get("publishAt") or article.get("date")
-    if not value:
-        return None
-    if re.fullmatch(r"\d{4}-\d{2}-\d{2}", value):
-        return datetime.fromisoformat(value).replace(tzinfo=timezone(timedelta(hours=9)))
-    try:
-        parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
-    except ValueError:
-        return None
-    return parsed.replace(tzinfo=timezone.utc) if parsed.tzinfo is None else parsed
 
 
 def parse_date(value):
@@ -349,14 +320,12 @@ def main():
         })
 
     # Writers: only authors with at least one published article receive a page.
-    article_blocks = extract_article_blocks(data)
-    published_author_names = set()
-    for block in article_blocks:
-        article = parse_article_block(block)
-        if is_article_live(article, build_now_value):
-            author = re.search(r'author:\s*["\']([^"\']*)["\']', block)
-            if author and author.group(1).strip():
-                published_author_names.add(author.group(1).strip().casefold())
+    articles = read_articles(data)
+    published_author_names = {
+        article.get("author", "").strip().casefold()
+        for article in articles
+        if is_article_live(article, build_now_value)
+    }
     for author in authors:
         aid = str(author.get("id") or "").strip()
         name = str(author.get("name") or "").strip()
@@ -395,7 +364,7 @@ def main():
     article_ids = []
     article_data = {
         article.get("id"): article
-        for article in (parse_article_block(block) for block in extract_article_blocks(data))
+        for article in articles
         if article.get("id")
     }
     article_root = os.path.join(LP_DIR, "articles")
@@ -480,45 +449,51 @@ def main():
     print(f"  Articles: {len(article_ids)}")
     print(f"  → {OUT_PATH}")
 
-    # Google News sitemap は直近48時間の記事だけを受け付けるため、古い記事は含めない。
     news_path = os.path.join(LP_DIR, "sitemap-news.xml")
-    news_articles = []
-    now = build_now_value.astimezone(timezone.utc)
-    for block in extract_article_blocks(data):
-        article = parse_article_block(block)
+    news_xml, recent_count, older_count = build_news_sitemap(articles, build_now_value)
+    with open(news_path, "w", encoding="utf-8") as f:
+        f.write(news_xml)
+    print(f"✓ sitemap-news.xml generated: {recent_count} recent articles / {older_count} older articles")
+
+
+def build_news_sitemap(articles, now):
+    recent = []
+    older = []
+    cutoff = now - timedelta(hours=48)
+    for article in articles:
+        if not (article.get("id") and article.get("title") and is_article_live(article, now)):
+            continue
         publication_date = article_publication_date(article)
-        if (is_article_live(article, build_now_value) and article.get("id") and
-                article.get("title") and publication_date and
-                now - timedelta(hours=48) <= publication_date.astimezone(timezone.utc) <= now):
-            news_articles.append((publication_date, article))
-    news_articles.sort(key=lambda item: item[0], reverse=True)
-    if not news_articles:
-        news_lines = ['<?xml version="1.0" encoding="UTF-8"?>',
-                      '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9"/>']
-    else:
-        news_lines = ['<?xml version="1.0" encoding="UTF-8"?>',
-                      '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"',
-                      '        xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">']
-        for publication_date, article in news_articles:
-            iso = publication_date.isoformat()
-            article_loc = escape(quote(f"{BASE_URL}/articles/{article['id']}.html", safe=":/%"))
-            news_lines.extend([
-                '  <url>',
-                f'    <loc>{article_loc}</loc>',
-                '    <news:news>',
-                '      <news:publication>',
-                '        <news:name>TECHNO JAPAN</news:name>',
-                '        <news:language>ja</news:language>',
-                '      </news:publication>',
-                f'      <news:publication_date>{iso}</news:publication_date>',
-                f'      <news:title>{escape(article["title"])}</news:title>',
-                '    </news:news>',
-                '  </url>',
-            ])
-        news_lines.append('</urlset>')
-    with open(news_path, "w") as f:
-        f.write("\n".join(news_lines) + "\n")
-    print(f"✓ sitemap-news.xml generated: {len(news_articles)} articles (過去48時間)")
+        if publication_date is None or publication_date > now:
+            continue
+        (recent if publication_date >= cutoff else older).append((publication_date, article))
+
+    lines = ['<?xml version="1.0" encoding="UTF-8"?>',
+             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"',
+             '        xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">']
+    older = sorted(older, key=lambda item: item[0], reverse=True)[:10]
+    for with_news, entries in ((True, sorted(recent, key=lambda item: item[0], reverse=True)), (False, older)):
+        for publication_date, article in entries:
+            versions = [("ja", "", article["title"])]
+            if article.get("title_en", "").strip() and article.get("body_en", "").strip():
+                versions.append(("en", "/en", article["title_en"]))
+            for language, prefix, title in versions:
+                loc = escape(quote(f"{BASE_URL}{prefix}/articles/{article['id']}.html", safe=":/%"))
+                lines.extend(['  <url>', f'    <loc>{loc}</loc>'])
+                if with_news:
+                    lines.extend([
+                        '    <news:news>',
+                        '      <news:publication>',
+                        '        <news:name>TECHNO JAPAN</news:name>',
+                        f'        <news:language>{language}</news:language>',
+                        '      </news:publication>',
+                        f'      <news:publication_date>{publication_date.isoformat()}</news:publication_date>',
+                        f'      <news:title>{escape(title)}</news:title>',
+                        '    </news:news>',
+                    ])
+                lines.append('  </url>')
+    lines.append('</urlset>')
+    return "\n".join(lines) + "\n", len(recent), len(older)
 
 
 if __name__ == "__main__":
