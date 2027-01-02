@@ -58,13 +58,36 @@ ARTICLE_ASPECTS = {
 ARTICLE_POSITIONS = ("center", "top", "bottom", "left", "right")
 
 
-def save_derivative_if_missing(target: Path, image: Image.Image, quality: int) -> tuple[int, int]:
-    """既存の同一ハッシュ派生は保存し直さず、実体の寸法だけ返す。"""
-    if target.exists():
+def derivative_size(target, source, quality, *, edge=None, width=None, crop=None):
+    try:
         with Image.open(target) as existing:
             return existing.size
-    image.save(target, "WEBP", quality=quality, method=6)
-    return image.size
+    except OSError:
+        pass
+
+    with Image.open(source) as original:
+        image = ImageOps.exif_transpose(original)
+        if image.mode not in ("RGB", "RGBA"):
+            image = image.convert("RGB")
+        if edge is not None and max(image.size) > edge:
+            image.thumbnail((edge, edge), Image.Resampling.LANCZOS)
+        if width is not None and image.width > width:
+            height = round(image.height * width / image.width)
+            image = image.resize((width, height), Image.Resampling.LANCZOS)
+        if crop is not None:
+            size, position = crop
+            image = ImageOps.fit(image, size, method=Image.Resampling.LANCZOS,
+                                 centering=crop_centering(position))
+        image.save(target, "WEBP", quality=quality, method=6)
+        return image.size
+
+
+def oriented_size(source):
+    with Image.open(source) as image:
+        width, height = image.size
+        if image.getexif().get(274) in (5, 6, 7, 8):
+            return height, width
+        return width, height
 
 
 def articles_section() -> str:
@@ -155,17 +178,11 @@ def main() -> None:
             if not body_only:
                 for suffix, max_edge in SIZES:
                     target = out_dir / f"{source.stem}--{digest}-{suffix}.webp"
-                    with Image.open(source) as image:
-                        image = ImageOps.exif_transpose(image)
-                        if image.mode not in ("RGB", "RGBA"):
-                            image = image.convert("RGB")
-                        if max(image.size) > max_edge:
-                            image.thumbnail((max_edge, max_edge), Image.Resampling.LANCZOS)
-                        saved_size = save_derivative_if_missing(target, image, QUALITY)
-                        entry[suffix] = {
-                            "path": f"images/derivatives/card/{kind}/{target.name}",
-                            "w": saved_size[0],
-                        }
+                    saved_size = derivative_size(target, source, QUALITY, edge=max_edge)
+                    entry[suffix] = {
+                        "path": f"images/derivatives/card/{kind}/{target.name}",
+                        "w": saved_size[0],
+                    }
                 # 既定(src)はlg。srcsetを解釈しない環境でも従来どおり表示できる。
                 mapping[source_key] = {
                     "src": entry["lg"]["path"],
@@ -174,21 +191,13 @@ def main() -> None:
                 }
                 if kind == "festivals":
                     festival_hero_srcset = []
-                    with Image.open(source) as probe:
-                        source_image = ImageOps.exif_transpose(probe)
-                        source_edge = max(source_image.size)
+                    source_edge = max(oriented_size(source))
                     if source_edge > FESTIVAL_HERO_SIZES[0][1]:
                         for suffix, max_edge in FESTIVAL_HERO_SIZES:
                             hero_target = out_dir / f"{source.stem}--{digest}-{suffix}.webp"
-                            with Image.open(source) as image:
-                                image = ImageOps.exif_transpose(image)
-                                if image.mode not in ("RGB", "RGBA"):
-                                    image = image.convert("RGB")
-                                if max(image.size) > max_edge:
-                                    image.thumbnail((max_edge, max_edge), Image.Resampling.LANCZOS)
-                                saved_size = save_derivative_if_missing(
-                                    hero_target, image, ARTICLE_HERO_QUALITY
-                                )
+                            saved_size = derivative_size(
+                                hero_target, source, ARTICLE_HERO_QUALITY, edge=max_edge
+                            )
                             festival_hero_srcset.append([
                                 f"images/derivatives/card/{kind}/{hero_target.name}",
                                 saved_size[0],
@@ -200,20 +209,13 @@ def main() -> None:
             if kind == "articles" and source_key in article_bodies:
                 body_srcset = []
                 widths = set()
-                with Image.open(source) as probe:
-                    source_width = ImageOps.exif_transpose(probe).size[0]
+                source_width = oriented_size(source)[0]
                 for suffix, max_width in ARTICLE_BODY_SIZES:
                     if source_width <= max_width:
                         break
                     body_target = out_dir / f"{source.stem}--{digest}-{suffix}.webp"
-                    with Image.open(source) as image:
-                        image = ImageOps.exif_transpose(image)
-                        if image.mode not in ("RGB", "RGBA"):
-                            image = image.convert("RGB")
-                        target_height = round(image.height * max_width / image.width)
-                        image = image.resize((max_width, target_height), Image.Resampling.LANCZOS)
-                        save_derivative_if_missing(body_target, image, QUALITY)
-                    body_srcset.append([f"images/derivatives/card/{kind}/{body_target.name}", max_width])
+                    saved_size = derivative_size(body_target, source, QUALITY, width=max_width)
+                    body_srcset.append([f"images/derivatives/card/{kind}/{body_target.name}", saved_size[0]])
                     widths.add(max_width)
                 # 1440pxを超える原本は、src属性の原本をsrcsetへ重複登録しない。
                 # 1440px以下の原本だけ、生成できる最大候補として原本を1回入れる。
@@ -224,54 +226,37 @@ def main() -> None:
             # 幅基準のxlは記事フォルダ専用。フェスの長辺基準のxlと同名なので混ぜない。
             if kind == "articles" and source_key in article_heroes:
                 hero_srcset = []
-                with Image.open(source) as probe:
-                    source_width = ImageOps.exif_transpose(probe).size[0]
+                source_width = oriented_size(source)[0]
                 for suffix, max_width in ARTICLE_HERO_SIZES:
                     if suffix == "xxl" and source_width <= ARTICLE_HERO_SIZES[0][1]:
                         continue
                     hero_target = out_dir / f"{source.stem}--{digest}-{suffix}.webp"
-                    with Image.open(source) as image:
-                        image = ImageOps.exif_transpose(image)
-                        if image.mode not in ("RGB", "RGBA"):
-                            image = image.convert("RGB")
-                        target_width = min(max_width, image.width)
-                        if image.width > target_width:
-                            target_height = round(image.height * target_width / image.width)
-                            image = image.resize((target_width, target_height), Image.Resampling.LANCZOS)
-                        saved_size = save_derivative_if_missing(
-                            hero_target, image, ARTICLE_HERO_QUALITY
-                        )
-                        hero_srcset.append([
-                            f"images/derivatives/card/{kind}/{hero_target.name}", saved_size[0]
-                        ])
+                    saved_size = derivative_size(
+                        hero_target, source, ARTICLE_HERO_QUALITY, width=max_width
+                    )
+                    hero_srcset.append([
+                        f"images/derivatives/card/{kind}/{hero_target.name}", saved_size[0]
+                    ])
                 mapping[source_key]["heroSrcset"] = hero_srcset
             # 記事詳細のsrcsetには原本も入る。他フォルダにはJSON-LD用の切り抜きだけ足す。
             if source_key in article_heroes:
                 aspect_entries = {}
-                with Image.open(source) as original:
-                    original = ImageOps.exif_transpose(original)
-                    if original.mode not in ("RGB", "RGBA"):
-                        original = original.convert("RGB")
-                    for aspect_name, (rw, rh) in ARTICLE_ASPECTS.items():
-                        # Discover/News向けに1200pxを目標にするが、原本は拡大しない。
-                        target_w = min(1200, original.size[0])
-                        target_h = round(target_w * rh / rw)
-                        positions = {}
-                        for position in sorted(article_positions.get(source_key, {"center"})):
-                            target = out_dir / f"{source.stem}--{digest}-{aspect_name}-{position}.webp"
-                            cropped = ImageOps.fit(
-                                original,
-                                (target_w, target_h),
-                                method=Image.Resampling.LANCZOS,
-                                centering=crop_centering(position),
-                            )
-                            saved_size = save_derivative_if_missing(target, cropped, QUALITY)
-                            positions[position] = {
-                                "path": f"images/derivatives/card/{kind}/{target.name}",
-                                "w": saved_size[0],
-                                "h": saved_size[1],
-                            }
-                        aspect_entries[aspect_name] = positions
+                # Discover/News向けに1200pxを目標にするが、原本は拡大しない。
+                target_w = min(1200, oriented_size(source)[0])
+                for aspect_name, (rw, rh) in ARTICLE_ASPECTS.items():
+                    target_h = round(target_w * rh / rw)
+                    positions = {}
+                    for position in sorted(article_positions.get(source_key, {"center"})):
+                        target = out_dir / f"{source.stem}--{digest}-{aspect_name}-{position}.webp"
+                        saved_size = derivative_size(
+                            target, source, QUALITY, crop=((target_w, target_h), position)
+                        )
+                        positions[position] = {
+                            "path": f"images/derivatives/card/{kind}/{target.name}",
+                            "w": saved_size[0],
+                            "h": saved_size[1],
+                        }
+                    aspect_entries[aspect_name] = positions
                 mapping[source_key]["aspect"] = aspect_entries
             n += 1
         counts[kind] = n
