@@ -1627,6 +1627,26 @@
     1280,
     864
   ],
+  "images/articles/p5f-c2c-tokyo-2027-info-logo.webp": [
+    1200,
+    1200
+  ],
+  "images/articles/p5f-c2c-tokyo-2027-info-poster.webp": [
+    1500,
+    2000
+  ],
+  "images/articles/p5f-c2c-tokyo-2027-info-program.webp": [
+    1500,
+    2000
+  ],
+  "images/articles/p5f-c2c-tokyo-2027-info-talk.webp": [
+    2000,
+    978
+  ],
+  "images/articles/p5f-c2c-tokyo-2027-info.webp": [
+    2000,
+    1125
+  ],
   "images/articles/post-20251120-1786110992752.webp": [
     1100,
     733
@@ -9426,6 +9446,86 @@
   "images/derivatives/card/articles/otsukimi-2026-info-body09-4ba71900--5ed32494-body-xl.webp": [
     1440,
     1006
+  ],
+  "images/derivatives/card/articles/p5f-c2c-tokyo-2027-info--ea64ebf9-lg.webp": [
+    960,
+    540
+  ],
+  "images/derivatives/card/articles/p5f-c2c-tokyo-2027-info--ea64ebf9-md.webp": [
+    720,
+    405
+  ],
+  "images/derivatives/card/articles/p5f-c2c-tokyo-2027-info--ea64ebf9-sm.webp": [
+    480,
+    270
+  ],
+  "images/derivatives/card/articles/p5f-c2c-tokyo-2027-info--ea64ebf9-xs.webp": [
+    240,
+    135
+  ],
+  "images/derivatives/card/articles/p5f-c2c-tokyo-2027-info-logo--124ff48f-lg.webp": [
+    960,
+    960
+  ],
+  "images/derivatives/card/articles/p5f-c2c-tokyo-2027-info-logo--124ff48f-md.webp": [
+    720,
+    720
+  ],
+  "images/derivatives/card/articles/p5f-c2c-tokyo-2027-info-logo--124ff48f-sm.webp": [
+    480,
+    480
+  ],
+  "images/derivatives/card/articles/p5f-c2c-tokyo-2027-info-logo--124ff48f-xs.webp": [
+    240,
+    240
+  ],
+  "images/derivatives/card/articles/p5f-c2c-tokyo-2027-info-poster--3f8678c4-lg.webp": [
+    720,
+    960
+  ],
+  "images/derivatives/card/articles/p5f-c2c-tokyo-2027-info-poster--3f8678c4-md.webp": [
+    540,
+    720
+  ],
+  "images/derivatives/card/articles/p5f-c2c-tokyo-2027-info-poster--3f8678c4-sm.webp": [
+    360,
+    480
+  ],
+  "images/derivatives/card/articles/p5f-c2c-tokyo-2027-info-poster--3f8678c4-xs.webp": [
+    180,
+    240
+  ],
+  "images/derivatives/card/articles/p5f-c2c-tokyo-2027-info-program--202b7df0-lg.webp": [
+    720,
+    960
+  ],
+  "images/derivatives/card/articles/p5f-c2c-tokyo-2027-info-program--202b7df0-md.webp": [
+    540,
+    720
+  ],
+  "images/derivatives/card/articles/p5f-c2c-tokyo-2027-info-program--202b7df0-sm.webp": [
+    360,
+    480
+  ],
+  "images/derivatives/card/articles/p5f-c2c-tokyo-2027-info-program--202b7df0-xs.webp": [
+    180,
+    240
+  ],
+  "images/derivatives/card/articles/p5f-c2c-tokyo-2027-info-talk--3894585e-lg.webp": [
+    960,
+    469
+  ],
+  "images/derivatives/card/articles/p5f-c2c-tokyo-2027-info-talk--3894585e-md.webp": [
+    720,
+    352
+  ],
+  "images/derivatives/card/articles/p5f-c2c-tokyo-2027-info-talk--3894585e-sm.webp": [
+    480,
+    235
+  ],
+  "images/derivatives/card/articles/p5f-c2c-tokyo-2027-info-talk--3894585e-xs.webp": [
+    240,
+    117
   ],
   "images/derivatives/card/articles/post-20251120--c9f44d12-fourThree-center.webp": [
     1200,
