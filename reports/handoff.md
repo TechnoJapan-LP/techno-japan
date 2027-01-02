@@ -23495,6 +23495,8 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 ### 検証
 - 修正前の生成で同じ2件の失敗を、修正後の生成で `check_jsonld.mjs` の成功を確認。
 - preflight 全件をコピー3つに分けてクラウドで実行。残る失敗は3件。`check_news_flash`・`check_hub_filters`・`check_festival_finder` は素の main でも同じ失敗。`check_en_visible_japanese` は新しい記事の英語本文に残る日本語6か所（画像の説明5、会場名1）で落ちたため、CMSで英語に直し、同じ内容を LP/data.js に入れて再実行した。
+- 手元の配信を Chrome で確認。日本語ページ（390px）は「2027年12月 日程未定」「後日発表, 東京」、英語ページ（1280px）は「TBA 2027-12」「Venue TBA, Tokyo」と英語の画像説明5つが出て、横はみ出し0。本番は未確認。
+- 英語を直した後は、関係する検査10件だけを再実行して成功。preflight 全件の再実行はしていない。
 
 ### 変更したパターン
 - 記事のイベントカードが `TBA YYYY-MM`／`YYYY-MM` のとき（フェスIDあり・なしの両方）の Event JSON-LD。
