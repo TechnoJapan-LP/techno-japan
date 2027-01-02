@@ -3,6 +3,28 @@
 セッション間の短期的な引き継ぎ専用ログです。
 長い背景説明・事故の経緯・設計判断は [AUDIT_TECHNO_JAPAN.md](../AUDIT_TECHNO_JAPAN.md) に記録し、ここからリンクしてください。
 
+## 2027-01-02 / Claude / PCのTOP 最上部と Feature の間の余白をそろえる
+
+### 実施
+- LP/top-phase2.css: 861px以上の .top2-feature の下の余白（56px）を0にした。次の .top2-section の margin-top（88px）と足されて144pxになっていたため。
+- 版: top-phase2.css v35→36（日英の index.html）。
+
+### コミット
+- ブランチ claude/top-gap-unify。
+
+### 検証
+- ローカル配信の / と /en/ を Chrome で 1440・1299・861・390px 幅で表示。最上部と Feature の間は 144px→88px になり、ほかの区画の間（88px）と同じ。390px は変更前と同じ36px。横はみ出し0。
+- scripts/check_top_intro.mjs 成功。
+
+### 変更したパターン
+- TOPの最上部と次の区画の間の余白（861px以上、日英）。
+
+### 未確認の類似パターン
+- 実機の Mac Safari・iPad。ほかのページの余白のばらつき（記事・アーティスト・会場・フェスの詳細、申請、ライター募集のフッター手前など）は実測済みで、直すかどうかは判断待ち。
+
+### 次の担当への注意・判断待ち
+- 区画の間の余白は .top2-section の margin-top だけで作る。区画の側に下の余白を足すと二重になる。
+
 ## 2027-01-02 / Claude / PCのTOP 主役記事と Latest の上下をそろえる
 
 ### 実施
