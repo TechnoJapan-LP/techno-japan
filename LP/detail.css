@@ -4,7 +4,7 @@
    news.html の記事詳細と同じ見た目に揃えてある。
    ========================================================== */
 
-.article-detail { padding: 0 0 112px; margin: 0 auto; overflow: clip; }
+.article-detail { padding: 0; margin: 0 auto; overflow: clip; }
 .article-detail-inner { max-width: 1360px; margin: 0 auto; padding: 0 40px; }
 .article-back {
   display: inline-flex; align-items: center; gap: 12px;
@@ -671,7 +671,8 @@ h1 + .article-byline { margin: 12px 0 36px; }
   margin: 40px 0 0;
 }
 .article-detail .article-newsletter {
-  margin-top: 64px;
+  margin-top: var(--section-gap);
+  padding-block: 56px;
 }
 
 /* ==============================================================
@@ -713,7 +714,7 @@ h1 + .article-byline { margin: 12px 0 36px; }
   width: 100%;
   max-width: none;
   margin: 0;
-  padding: 0 0 112px;
+  padding: 0 0 var(--section-gap);
   overflow: clip;
 }
 .artist-detail-v2 .artist-detail-wrap {
@@ -840,7 +841,7 @@ h1 + .article-byline { margin: 12px 0 36px; }
   color: var(--text);
 }
 .artist-appearances {
-  margin-top: 104px;
+  margin-top: var(--section-gap);
 }
 .artist-appearance-columns,
 .artist-appearance-row {
@@ -895,7 +896,7 @@ h1 + .article-byline { margin: 12px 0 36px; }
 }
 .artist-related-artists,
 .artist-stories {
-  margin-top: 96px;
+  margin-top: var(--section-gap);
 }
 .artist-related-grid {
   display: grid;
@@ -999,7 +1000,7 @@ h1 + .article-byline { margin: 12px 0 36px; }
   line-height: 1.45;
 }
 .artist-detail-v2 .festival-faq-details {
-  margin-top: 96px;
+  margin-top: var(--section-gap);
 }
 .artist-detail-v2 .artist-footer {
   margin-top: 48px;
@@ -1016,7 +1017,7 @@ h1 + .article-byline { margin: 12px 0 36px; }
   width: 100%;
   max-width: none;
   margin: 0;
-  padding: 0 0 112px;
+  padding: 0 0 var(--section-gap);
   overflow: clip;
 }
 .venue-detail-v2 .venue-detail-wrap {
@@ -1189,7 +1190,7 @@ h1 + .article-byline { margin: 12px 0 36px; }
 .venue-events,
 .venue-nearby,
 .venue-stories,
-.venue-faq { margin-top: 104px; }
+.venue-faq { margin-top: var(--section-gap); }
 .venue-detail-v2 .festival-section-heading,
 .venue-detail-v2 .festival-faq-details > .festival-section-heading {
   display: flex;
@@ -1248,7 +1249,6 @@ h1 + .article-byline { margin: 12px 0 36px; }
   overflow-wrap: normal;
   word-break: keep-all;
 }
-.venue-nearby { margin-top: 96px; }
 .venue-nearby-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -1270,8 +1270,6 @@ h1 + .article-byline { margin: 12px 0 36px; }
   word-break: keep-all;
 }
 .venue-nearby-card:hover .venue-nearby-name { color: var(--accent-ink); }
-.venue-stories { margin-top: 96px; }
-.venue-faq { margin-top: 96px; }
 .venue-detail-v2 .festival-faq-details { margin-top: 0; }
 .venue-detail-v2 .festival-faq-list details { padding: 0 0 24px; border-top: 1px solid var(--text-a10); }
 .venue-detail-v2 .festival-faq-list summary { padding-top: 18px; cursor: pointer; list-style: none; font-size: 16px; font-weight: 400; line-height: 1.6; }
@@ -1374,7 +1372,7 @@ h1 + .article-byline { margin: 12px 0 36px; }
    ========================================================== */
 .festival-design-v2 {
   margin: 0;
-  padding: 0 0 96px;
+  padding: 0 0 var(--section-gap);
   max-width: none;
 }
 .festival-design-v2 .festival-detail-inner { width: 100%; }
@@ -1927,7 +1925,7 @@ h1 + .article-byline { margin: 12px 0 36px; }
   overflow-wrap: break-word;
 }
 .festival-design-v2 .festival-stories-panel .related-story-card:hover .related-story-title { color: var(--accent-ink); }
-.festival-design-v2 .festival-lower-content { padding-top: 104px; }
+.festival-design-v2 .festival-lower-content { padding-top: var(--section-gap); }
 .festival-design-v2 .festival-share-section, .detail-share-section { padding: 18px 0 44px; border-top: 1px solid var(--text-a12); }
 .festival-design-v2 .share-buttons, .detail-share-section .share-buttons { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 .festival-design-v2 .share-buttons-label, .detail-share-section .share-buttons-label { margin-right: 8px; color: var(--meta); font-family: var(--font-mono); font-size: 12px; letter-spacing: .2em; }
@@ -2052,7 +2050,6 @@ h1 + .article-byline { margin: 12px 0 36px; }
   .festival-design-v2 .festival-edition-name { font-size: 15px; }
   .festival-design-v2 .festival-stories-panel .related-story-card { grid-template-columns: 1fr; gap: 12px; }
   .festival-design-v2 .festival-stories-panel .related-story-thumb { aspect-ratio: 16 / 9; }
-  .festival-design-v2 .festival-lower-content { padding-top: 72px; }
   .festival-design-v2 .festival-section-heading h2 { font-size: 38px; }
   .artist-detail-v2 .festival-section-heading h2 {
     font-size: 34px;
@@ -2237,7 +2234,8 @@ h1 + .article-byline { margin: 12px 0 36px; }
 /* ==========================================================
    NEWS DETAIL — phase 4-1 final article layout
    ========================================================== */
-.article-detail { padding-bottom: 112px; overflow: clip; }
+/* 記事の最後はニュースレター。下の余白はニュースレター側の56pxだけにする（二重にしない） */
+.article-detail { padding-bottom: 0; overflow: clip; }
 .article-detail-inner { max-width: 1360px; padding: 0 40px; }
 .article-main-grid { display: grid; grid-template-columns: minmax(0, 1fr) 300px; column-gap: 56px; align-items: start; }
 .article-content { min-width: 0; max-width: 720px; }
@@ -2338,7 +2336,9 @@ h1 + .article-byline { margin: 12px 0 36px; }
   .article-story-lead .article-story-title { font-size: 18px; }
 }
 .article-hero + .article-main-grid { margin-top: 56px; }
-.related-festivals { margin-top: 72px; }
+.related-festivals { margin-top: var(--section-gap); }
+/* シェアの列は下に44px持つので、その分を引いて線までをほかの区画の間とそろえる */
+.festival-design-v2 .festival-share-section + .related-festivals { margin-top: calc(var(--section-gap) - 44px); }
 .article-detail .related-festivals { display: block; }
 .related-section-head { display: block; margin-bottom: 20px; }
 .related-section-head h2 { font-size: 40px; }
@@ -2371,7 +2371,6 @@ h1 + .article-byline { margin: 12px 0 36px; }
   .article-festival-copy .mono { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .article-festival-arrow { margin-left: auto; color: var(--text); }
   .article-sidebar-back { display: block; margin-top: 28px; }
-  .related-festivals { margin-top: 56px; }
   .related-section-head h2 { font-size: 40px; }
   .article-detail .related-festivals-track { display: flex; gap: 16px; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; padding-bottom: 8px; scrollbar-width: none; }
   .article-detail .related-festivals-track::-webkit-scrollbar { display: none; }
@@ -2400,7 +2399,6 @@ h1 + .article-byline { margin: 12px 0 36px; }
 .venue-fact-link, .artist-booking-line a, .tj-event-name-link { padding-block: 4px; }
 /* 一覧へ戻るリンクは生成物が style="margin:0" を直に書いているので、外の余白だけ !important で上書きする（足した余白と同じ分）。 */
 .article-footer :is(.article-back, .detail-back) { padding-block: 4px; margin-top: -4px !important; margin-bottom: -4px !important; }
-.artist-footer .article-back { margin-bottom: 56px !important; }
 @media (max-width: 768px) { .article-detail .article-footer .article-back { padding-block: 10px; margin-top: 0 !important; margin-bottom: 0 !important; } }
 
 /* Article festival sidebar */

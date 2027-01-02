@@ -145,7 +145,7 @@ html.tj-home-js #main-content > #top-ssr-links{display:none!important}
 .top2-tour-city-count{font:400 22px/1 var(--font-display)}
 
 /* ニュースレター: フッターのすぐ上に、フッターとつなげる（運営の決定） */
-.top2-newsletter{margin-top:104px;padding:16px 40px 0}
+.top2-newsletter{margin-top:calc(var(--section-gap) - 16px);padding:16px 40px 0}
 .top2-newsletter .mag-newsletter{max-width:1280px;margin:0 auto;border-bottom:0}
 
 .top2-fx{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}
@@ -188,7 +188,7 @@ html.tj-home-js #main-content > #top-ssr-links{display:none!important}
   .top2-tour-grid{grid-template-columns:1fr}
   .top2-tour-name{font-size:36px}
   .top2-tour-card.has-photo{min-height:400px;padding:24px 20px}
-  .top2-newsletter{margin-top:72px;padding:8px 16px 0}
+  .top2-newsletter{margin-top:calc(var(--section-gap) - 8px);padding:8px 16px 0}
 }
 @media (prefers-reduced-motion:reduce){.top2-fx,.top2-fx.is-in{opacity:1;transform:none}.top2-image img{transition:none}}
 @media (pointer:coarse){.top2-head>a,.top2-foot a{position:relative}.top2-head>a::after,.top2-foot a::after{content:"";position:absolute;left:0;right:0;top:50%;height:44px;transform:translateY(-50%)}}

@@ -1,7 +1,7 @@
 /* ARTISTS magazine phase 3-3. */
 #artists-phase3 {
   overflow-anchor: none;
-  padding-bottom: 96px;
+  padding-bottom: var(--section-gap);
 }
 html.tj-artists-hydrating .ssr-link-list {
   display: none;

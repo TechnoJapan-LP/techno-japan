@@ -34,11 +34,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/common.css?v=72">
+<link rel="stylesheet" href="/common.css?v=73">
 <style>
 *,*::before,*::after{box-sizing:border-box}
 body{overflow-x:hidden}
-.writer-page{position:relative;overflow:clip;padding-bottom:40px}
+.writer-page{position:relative;overflow:clip;padding-bottom:var(--section-gap)}
 /* 格子の線は全ページ共通の線の背景（common.css の .tj-bg）で出す。このページだけの線は二重になるので外した（2026-12-23）。 */
 .writer-wrap{position:relative;width:100%;max-width:1360px;margin:0 auto;padding:0 40px}
 .disp{font-family:var(--font-display);font-weight:400;line-height:.95;text-transform:uppercase;margin:0}
@@ -53,7 +53,7 @@ body{overflow-x:hidden}
 .btn:hover{background:transparent;color:var(--text);box-shadow:inset 0 0 0 1px var(--accent)}
 .btn2{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 24px;border:1px solid var(--text-a40);background:none;color:var(--text);font:12px var(--font-mono);letter-spacing:.2em;text-transform:uppercase;cursor:pointer}
 .btn2:hover{border-color:var(--accent);color:var(--accent-ink)}
-.writer-section{padding-top:96px}
+.writer-section{padding-top:var(--section-gap)}
 .author-count{margin-inline-start:8px;font:12px var(--font-mono);color:var(--meta)}
 .writer-section-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px}
 .writer-sec{border-top:1px solid var(--text-a14);padding-top:18px}
@@ -77,7 +77,7 @@ body{overflow-x:hidden}
 .tj-honeypot{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .writer-form-note{color:var(--meta);font-size:12px;line-height:1.7}
 @media(max-width:900px){.writer-wrap{padding-inline:16px}.writer-head-grid,.writer-section-grid,.writer-form{grid-template-columns:1fr}.writer-actions{justify-self:start}.writer-sec h2{font-size:56px}.writer-field.full,.writer-submit{grid-column:auto}.writer-page h1{font-size:88px}}
-@media(max-width:560px){.writer-head{padding-top:40px}.writer-page h1{font-size:64px}.writer-lead{font-size:17px}.writer-section{padding-top:72px}.writer-form{gap:24px}.writer-actions{width:100%}.writer-actions .btn,.writer-actions .btn2{width:100%}.writer-submit{width:100%;min-height:48px}}
+@media(max-width:560px){.writer-head{padding-top:40px}.writer-page h1{font-size:64px}.writer-lead{font-size:17px}.writer-form{gap:24px}.writer-actions{width:100%}.writer-actions .btn,.writer-actions .btn2{width:100%}.writer-submit{width:100%;min-height:48px}}
 </style>
 <!-- Google Analytics 4 -->
 <script>
