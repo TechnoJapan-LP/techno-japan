@@ -23397,6 +23397,7 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 
 ### 検証
 - 手元の配信を Chromium で操作。`/venues.html` と `/en/venues.html`（402px）で余白 40→16px、KANTO を押した後も16px、MAP を押して地図が開くこと、横はみ出し0を確認。820px も16px、1440px は40pxのまま。
+- preflight 全件をコピー3つに分けて実行。失敗は `check_news_flash` と `check_hub_filters`（どちらも /news.html の種類タブの横送り）で、素の main でも同じ失敗。`check_asset_versions` は並列実行中に240秒で時間切れ、単独では268秒で成功。ほかは成功。
 
 ### 変更したパターン
 - 会場一覧の注目枠の上の余白（スマホ・タブレット幅、日英共通）。
