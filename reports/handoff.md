@@ -23590,3 +23590,26 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 
 ### 次の担当への注意・判断待ち
 - この2枚を消したり名前を変えたりする時は、先に Buttondown の Settings → Subscribing → Redirects を変える。
+
+## 2027-01-03 / Claude / CHECK YOUR EMAIL の画面を直す（登録の離脱を減らす）
+
+### 実施
+- `LP/newsletter-check-email.html` に「あと1ステップです。／One more step.」を大きく足し、主のボタンを OPEN GMAIL（Gmail で news@techno-japan.media の直近1日のメールを、迷惑メールも含めて検索する）に変えた。READ THE NEWS は2番目、BACK TO TOP は外した。
+- 600px 以下は上下の余白を詰め、最初の画面に OPEN GMAIL が入るようにした。
+- リポジトリの外：Buttondown の紹介文の「確認メールのボタンを押すと」を「確認ボタンを押すと」に直した。
+
+### コミット
+- ブランチ `newsletter-open-gmail` にこの記録を含める。
+
+### 検証
+- 手元の配信を Chromium で操作。1440×900 と iPhone 13 の幅（390×664）で横はみ出し0、OPEN GMAIL が最初の画面に入ること（スマホは下端 644px）、別タブで開くこと、READ THE NEWS の行き先を確認。Gmail の検索 URL は Mac の Chrome で開き、検索欄に条件が入ることを確認。
+- 公開前に Mac で preflight を省略なしで実行する。結果は PR に書く。
+
+### 変更したパターン
+- 1ページの文とボタンだけ。共通ファイルは変えていない。
+
+### 未確認の類似パターン
+- 実機の iPhone で OPEN GMAIL を押した時の動き（Gmail アプリが開くか、検索条件が引き継がれるか）。
+
+### 次の担当への注意・判断待ち
+- Buttondown は通常の登録フォームでは確認メールを外さない方針なので、確認は残す。送信元のアドレスを変える時は OPEN GMAIL の検索条件も変える。
