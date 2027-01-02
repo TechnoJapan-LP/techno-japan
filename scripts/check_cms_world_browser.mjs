@@ -84,6 +84,9 @@ try {
     } while (Date.now() < deadline);
     throw new Error('画面の更新を確認できません: ' + fn);
   }
+  // 一覧の読み込みで画面の高さが変わる間は、測った場所と押す場所がずれて空振りする。
+  const listReady = () => until(() => !document.querySelector('#world-list').hidden &&
+    !document.querySelector('#world-status').textContent);
   async function click(selector, scroll = false) {
     const point = await evaluate(({selector, scroll}) => {
       const button = document.querySelector(selector);
@@ -508,6 +511,7 @@ try {
     await until(() => document.querySelectorAll('.world-proposal').length === 4);
     assert.ok(await evaluate(() => !document.querySelector('#world-proposals button, #world-proposals input')));
     await click('#world-list-tab', true);
+    await listReady();
     await evaluate(() => { window.editorOnly = false; });
     await click('#world-proposals-tab', true);
     await until(() => document.querySelectorAll('.world-proposal input').length === 3);
@@ -535,6 +539,7 @@ try {
     ]);
     console.log(`✅ ${url} ${width}×900: 提案の閲覧権限、チェック初期値、選択承認、競合の再確認、却下、HTML と危険な出典の無効化`);
     await click('#world-list-tab', true);
+    await listReady();
     await evaluate(() => window.loadBulkProposals());
     await click('#world-proposals-tab', true);
     await until(() => document.querySelectorAll('.world-proposal input:checked').length === 12);
