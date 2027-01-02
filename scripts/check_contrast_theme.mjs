@@ -59,6 +59,7 @@ import { createServer as createNetServer } from 'node:net';
 import http from 'node:http';
 import { setTimeout as delay } from 'node:timers/promises';
 import { SHOW_TOUR } from './build-detail-pages.mjs';
+import { readPart, takePart } from './lib/check-part.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -91,6 +92,7 @@ const PAGES = [
   ...articlePages('articles', '/articles'),
   ...articlePages(path.join('en', 'articles'), '/en/articles'),
 ];
+const part = readPart();   // --part=2/3 で3組に分けた2組目だけを測る
 const ONLY = process.env.ONLY ? process.env.ONLY.split(',') : null;
 const pages = ONLY || PAGES;
 /* 開いて出る窓。root は測る範囲。query は検索の窓に入れる語。 */
@@ -316,16 +318,21 @@ const debugPort = await freePort();
 const profile = fs.mkdtempSync(path.join(process.env.TMPDIR || '/tmp', 'tj-contrast-'));
 const chrome = spawn(chromePath(), ['--headless=new', '--no-sandbox', '--disable-gpu', '--no-first-run', '--disable-extensions', '--hide-scrollbars', `--user-data-dir=${profile}`, `--remote-debugging-port=${debugPort}`, 'about:blank'], { stdio: 'ignore' });
 const results = [];
-let exitCode = 0, hoverTried = 0;
+let exitCode = 0, hoverTried = 0, expected = 0;
 try {
   let ok = false;
   for (let i = 0; i < 100 && !ok; i++) { await delay(100); try { await (await fetch(`http://127.0.0.1:${debugPort}/json/version`)).json(); ok = true; } catch {} }
   if (!ok) throw new Error('Chrome DevTools に接続できません');
-  const jobs = [];
+  let jobs = [];
   for (const [w, h, mobile] of WIDTHS) for (const p of pages) jobs.push({ p, w, h, mobile });
+  jobs = takePart(jobs, part);
+  const pageScreens = jobs.length;
   /* 窓は1つのタブで順に、タブを前に出して測る（後ろのタブでは窓の出る動きが進まず、文字が0件になった） */
-  const stateJobs = [];
+  let stateJobs = [];
   for (const [w, h, mobile] of WIDTHS) for (const st of STATES) if (mobile || !st.mobileOnly) stateJobs.push({ ...st, w, h, mobile });
+  stateJobs = takePart(stateJobs, part);
+  const hoverPages = takePart(HOVER_PAGES, part);
+  expected = pageScreens + stateJobs.length + hoverPages.length;
   async function worker(jobs, front = false) {
     const t = await (await fetch(`http://127.0.0.1:${debugPort}/json/new?about:blank`, { method: 'PUT' })).json();
     const ws = new WebSocket(t.webSocketDebuggerUrl);
@@ -393,7 +400,7 @@ try {
   }
   await Promise.all(Array.from({ length: Math.min(CONCURRENCY, jobs.length) }, () => worker(jobs)));
   if (stateJobs.length) await worker(stateJobs, true);
-  if (HOVER_PAGES.length) await worker(HOVER_PAGES.map((p) => ({ p, w: 1366, h: 768, mobile: false, state: 'hover' })), true);
+  if (hoverPages.length) await worker(hoverPages.map((p) => ({ p, w: 1366, h: 768, mobile: false, state: 'hover' })), true);
 } finally {
   chrome.kill('SIGTERM');
   server.close();
@@ -406,6 +413,6 @@ const nFail = results.reduce((s, r) => s + (r.fails?.length || 0), 0);
 const nSmall = results.reduce((s, r) => s + (r.small?.length || 0), 0);
 const nErr = results.filter((r) => r.error).length;
 const nChecked = results.reduce((s, r) => s + (r.checked || 0), 0);
-console.log(`contrast_theme: ${results.length} 画面（${pages.length}ページ × ${WIDTHS.length}幅 ＋ 窓 ${results.length - pages.length * WIDTHS.length - HOVER_PAGES.length} ＋ 乗せた時など ${HOVER_PAGES.length}）/ 測った文字 ${nChecked} / 乗せた・押した・選んだ ${hoverTried} 回 / 比の失敗 ${nFail} / 12px未満 ${nSmall} / 測れなかった画面 ${nErr}  → reports/contrast-theme.json`);
-if (nFail || nSmall || nErr) exitCode = 1;
+console.log(`contrast_theme: ${results.length} 画面（組 ${part.index}/${part.count}・予定 ${expected}）/ 測った文字 ${nChecked} / 乗せた・押した・選んだ ${hoverTried} 回 / 比の失敗 ${nFail} / 12px未満 ${nSmall} / 測れなかった画面 ${nErr}  → reports/contrast-theme.json`);
+if (nFail || nSmall || nErr || !expected || results.length !== expected) exitCode = 1;
 process.exitCode = exitCode;

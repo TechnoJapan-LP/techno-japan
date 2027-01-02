@@ -1,6 +1,6 @@
 name: Full Check
 
-# 手元の `bash scripts/preflight.sh` と同じ全検査を、クラウドの6台に分けて同時に流す。
+# 手元の `bash scripts/preflight.sh` と同じ全検査を、クラウドの8台に分けて同時に流す。
 # 検査だけを行い、コミットも配信もしない。秘密の値は使わない。
 
 on:
@@ -16,17 +16,17 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  SHARDS: '6'
+  SHARDS: '8'
 
 jobs:
   shard:
-    name: 検査 ${{ matrix.shard }}/6
+    name: 検査 ${{ matrix.shard }}/8
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2, 3, 4, 5, 6]
+        shard: [1, 2, 3, 4, 5, 6, 7, 8]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
@@ -46,10 +46,14 @@ jobs:
 
       # 借りる機械には日本語の字が無い。無いままだと読み込み中だけ字の幅が変わり、
       # 実際のスマホや PC（日本語の字が入っている）では起きないずれを数えてしまう。
-      - name: Install Japanese fonts
+      # apt は混むと10分以上かかる事があったため、字のファイルを1つだけ、版と中身を固定して取る。
+      - name: Install a Japanese font
         run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq --no-install-recommends fonts-noto-cjk
+          mkdir -p ~/.fonts
+          curl -fsSL --retry 5 --retry-all-errors --max-time 120 -o ~/.fonts/NotoSansCJKjp-Regular.otf \
+            https://raw.githubusercontent.com/notofonts/noto-cjk/Sans2.004/Sans/OTF/Japanese/NotoSansCJKjp-Regular.otf
+          echo "68a3fc98800b2a27b371f2fb79991daf3633bd89309d4ffaa6946fd587f375b5  $HOME/.fonts/NotoSansCJKjp-Regular.otf" | sha256sum -c -
+          fc-cache -f
           [ -n "$(fc-list :lang=ja)" ]
 
       # 借りたばかりの機械は Chrome の初回起動が遅く、最初の検査が待ちきれない事がある。

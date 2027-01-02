@@ -11,6 +11,7 @@
 import http from 'node:http';
 import fs from 'node:fs';
 import os from 'node:os';
+import { readPart, takePart } from './lib/check-part.mjs';
 import path from 'node:path';
 import { createServer } from 'node:net';
 import { spawn, spawnSync } from 'node:child_process';
@@ -27,6 +28,7 @@ const pages = [
   '/festivals/ala.html', '/artists/dj-nobu.html',
   '/venues/womb.html', '/articles/transcendence-2025-report.html',
 ];
+const part = readPart();
 const compactPages = pages.slice(0, 4);
 const viewports = [
   { name: 'mobile', width: 412, height: 823, dpr: 1.75, mobile: true },
@@ -298,7 +300,11 @@ try {
   await cdp(ws, 'Network.setCacheDisabled', { cacheDisabled: true });
   await cdp(ws, 'Page.addScriptToEvaluateOnNewDocument', { source: observerScript });
 
+  // 組に分けて流しても、1ページごとの測り方と条件は変えない。
+  const jobs = takePart(viewports.flatMap((viewport) => (viewport.pages || pages).map((page) => ({ viewport, page }))), part);
   for (const viewport of viewports) {
+    const viewportPages = jobs.filter((job) => job.viewport === viewport).map((job) => job.page);
+    if (!viewportPages.length) continue;
     await cdp(ws, 'Emulation.setDeviceMetricsOverride', {
       width: viewport.width,
       height: viewport.height,
@@ -316,7 +322,7 @@ try {
       uploadThroughput: UPLOAD,
     });
 
-    for (const page of viewport.pages || pages) {
+    for (const page of viewportPages) {
       try {
         await cdp(ws, 'Page.navigate', { url: `${base}${page}` });
         await waitForPage(ws);

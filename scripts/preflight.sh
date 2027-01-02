@@ -133,6 +133,7 @@ run "世界のフェス CMS API・編集・復元・提案"               node s
 run "開催回フライヤー選択"                  node scripts/test_pick_flyer.mjs
 run "preflight runner 自己テスト"             bash scripts/test_preflight_runner.sh
 run "全検査の分割（クラウド用）"             bash scripts/test_preflight_shards.sh
+run "長い検査の分割"                     node scripts/test_check_parts.mjs
 run "確認用URLが本番に触れない"             node scripts/check_preview_worker.mjs
 run "preflight の同時実行ロック" bash scripts/check_preflight_lock.sh
 
@@ -228,7 +229,9 @@ else
   run "全ページのスクロール"            node scripts/check_page_scroll.mjs
   run "世界フェス検索の実ブラウザ操作"    node scripts/check_festival_finder.mjs
   run "世界のフェス CMS の認証・閲覧・編集・提案を実ブラウザで操作" node scripts/check_cms_world_browser.mjs
-  run_timeout 600 "読み込み中のずれ（CLS）"       node scripts/check_hub_cls.mjs
+  for part in 1 2 3 4; do
+    run_timeout 600 "読み込み中のずれ（CLS ${part}/4）" node scripts/check_hub_cls.mjs --part="${part}/4"
+  done
   run_timeout 600 "EN画面の可視日本語"       node scripts/check_en_visible_japanese.mjs
   run "CMS フォームの重なり"            node scripts/check_cms_layout.mjs
   run "CMS 集中モード"                  node scripts/check_cms_focus_mode.mjs
@@ -274,7 +277,9 @@ run "TOP の件数表示が無いこと"                    node scripts/check_t
   run_timeout 300 "ツアーのページ"             node scripts/check_tour_page.mjs
   # 2026-12 読みやすさ改修: 全種類のページ × 幅2（1366・390）で、黒い地の文字の比（4.5 / 大きい字 3）、明るい面の残り、線の背景（.tj-bg）と
   # 12px 未満の文字を数える。ボタンなどを乗せた時・押した時・選んだ時の色と、赤い面も見る。1回 約4分（実測 241秒）。重いので FAST では省き、時間切れは 600 秒にした。
-  run_timeout 600 "文字と地の色の比（全ページ）"  node scripts/check_contrast_theme.mjs
+  for part in 1 2 3; do
+    run_timeout 600 "文字と地の色の比（全ページ ${part}/3）" node scripts/check_contrast_theme.mjs --part="${part}/3"
+  done
 fi
 
 echo
