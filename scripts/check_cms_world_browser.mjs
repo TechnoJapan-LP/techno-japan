@@ -88,7 +88,7 @@ try {
   const listReady = () => until(() => !document.querySelector('#world-list').hidden &&
     !document.querySelector('#world-status').textContent);
   async function click(selector, scroll = false) {
-    const point = await evaluate(({selector, scroll}) => {
+    const locate = () => evaluate(({selector, scroll}) => {
       const button = document.querySelector(selector);
       if (scroll) button.scrollIntoView({block:'center', behavior:'instant'});
       const {top, bottom, left, right} = button.getBoundingClientRect();
@@ -98,6 +98,12 @@ try {
       return {x, y, top, bottom, hit:hit?.className || hit?.tagName,
         clickable:top >= 0 && bottom <= innerHeight && !button.disabled && button.contains(hit)};
     }, {selector, scroll});
+    // 画面を組み替えている途中は、ほかの要素に重なって押せない事がある。押せる形に落ち着くまで待つ（最大5秒）。
+    let point = await locate();
+    for (let attempt = 0; attempt < 50 && !point.clickable; attempt += 1) {
+      await new Promise((resolve) => setTimeout(resolve, 100));
+      point = await locate();
+    }
     assert(point.clickable, `${selector} が押せません: ${JSON.stringify(point)}`);
     for (const type of ['mousePressed', 'mouseReleased']) {
       await page('Input.dispatchMouseEvent', {type, x:point.x, y:point.y, button:'left', clickCount:1});

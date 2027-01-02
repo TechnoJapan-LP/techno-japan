@@ -72,7 +72,9 @@ wait_for_low_load_() {
 run_once_() {
   local timeout="$1"; shift
   local name="$1"; shift
-  local started now elapsed pid status out_file
+  local started now elapsed pid status out_file lines=12
+  # クラウドでは手元でやり直して確かめにくいので、落ちた検査の出力を長めに残す。
+  [ "${GITHUB_ACTIONS:-}" = "true" ] && lines=200
   RUN_ONCE_TIMED_OUT=0
   RUN_ONCE_ELAPSED=0
   started=$(date +%s)
@@ -87,7 +89,7 @@ run_once_() {
       kill "$pid" 2>/dev/null || true
       wait "$pid" 2>/dev/null || true
       echo "  ❌ $name — TIMEOUT after ${elapsed}s (limit ${timeout}s)"
-      tail -12 "$out_file" | sed 's/^/      /'
+      tail -"$lines" "$out_file" | sed 's/^/      /'
       rm -f "$out_file"
       RUN_ONCE_TIMED_OUT=1
       RUN_ONCE_ELAPSED="$elapsed"
@@ -106,7 +108,7 @@ run_once_() {
     echo "  ✅ $name (${elapsed}s)"
   else
     echo "  ❌ $name (${elapsed}s)"
-    tail -12 "$out_file" | sed 's/^/      /'
+    tail -"$lines" "$out_file" | sed 's/^/      /'
   fi
   rm -f "$out_file"
   return "$status"
