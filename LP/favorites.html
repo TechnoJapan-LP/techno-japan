@@ -53,7 +53,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/common.css?v=72">
+<link rel="stylesheet" href="/common.css?v=73">
 
 <!-- Google Analytics 4 -->
 <script>
@@ -85,7 +85,7 @@ nav .nav-links { align-items: center; }
 .page-subtitle { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.2em; opacity: 0; animation: fadeSlideUp 0.6s ease forwards; animation-delay: 0.4s; color: var(--meta); margin-top: 16px; }
 
 /* SECTIONS */
-.fav-main { max-width: 1400px; margin: 0 auto; padding: 60px 40px 120px; }
+.fav-main { max-width: 1400px; margin: 0 auto; padding: 60px 40px var(--section-gap); }
 .fav-section { margin-bottom: 80px; }
 .fav-section-header {
   display: flex; align-items: baseline; gap: 16px; padding-bottom: 16px;
@@ -178,7 +178,7 @@ nav .nav-links { align-items: center; }
 
 @media (max-width: 900px) {
   .page-header { padding: 140px 24px 40px; }
-  .fav-main { padding: 40px 24px 80px; }
+  .fav-main { padding: 40px 24px var(--section-gap); }
   .fav-section { margin-bottom: 60px; }
 }
 @media (hover: none) and (pointer: coarse) {

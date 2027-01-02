@@ -1,6 +1,6 @@
 .festivals-phase3 {
   padding-top: 40px;
-  padding-bottom: 96px;
+  padding-bottom: var(--section-gap);
 }
 /* 止まった帯の地は .95。下を黒い写真が通っても札の字の比 4.5 以上（.85 では 4.3 前後。2026-12 検収2回目） */
 .festivals-phase3 .phase3-main-filters.is-stuck {

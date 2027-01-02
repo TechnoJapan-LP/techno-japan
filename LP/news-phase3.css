@@ -1,7 +1,7 @@
 .news-page {
   position: relative;
   z-index: 1;
-  padding: 28px 0 100px;
+  padding: 28px 0 0;
   color: var(--text);
 }
 

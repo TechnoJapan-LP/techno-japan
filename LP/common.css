@@ -564,10 +564,13 @@ footer {
   letter-spacing: 0.1em;
   opacity: 0.62;
 }
+/* 区画の間・ニュースレターの前・フッターの前の余白（2027-01）。ページごとに数字を書かず、これを使う。 */
+:root { --section-gap: 88px; }
+@media (max-width: 900px) { :root { --section-gap: 56px; } }
 /* ===================== NEWSLETTER ===================== */
 .newsletter {
   border-top: 1px solid var(--text-a08);
-  padding: 80px 40px;
+  padding: 56px 40px;
   text-align: center;
   position: relative;
   overflow: hidden;
@@ -645,15 +648,12 @@ html[lang="en"] .event-signup-label [lang="en"] { display: inline; }
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 48px;
   align-items: center;
-  border-top: 1px solid var(--text-a30);
-  border-bottom: 1px solid var(--text-a30);
+  border-top: 1px solid var(--text-a30); /* 下の線はフッターの線に任せる（二重にしない） */
   padding: 56px 0;
 }
-.top2-newsletter {
-  margin-top: 112px;
-}
+.top2-newsletter,
 .news-newsletter {
-  margin-top: 80px;
+  margin-top: var(--section-gap);
 }
 .mag-newsletter-meta {
   margin: 0 0 16px;
@@ -735,12 +735,6 @@ html[lang="en"] .event-signup-label [lang="en"] { display: inline; }
   color: var(--text);
 }
 @media (max-width: 900px) {
-  .top2-newsletter {
-    margin-top: 112px;
-  }
-  .news-newsletter {
-    margin-top: 72px;
-  }
   .mag-newsletter {
     grid-template-columns: 1fr;
     gap: 32px;
@@ -806,7 +800,7 @@ html[lang="en"] .event-signup-label [lang="en"] { display: inline; }
   .nav-hamburger { display: flex; top: calc(10px + var(--safe-t)); right: calc(17px + var(--safe-r)); }
   body > nav .nav-links { display: none; }
   .footer-links { gap: 20px; flex-wrap: wrap; justify-content: center; }
-  .newsletter { padding: 60px 24px; }
+  .newsletter { padding: 56px 24px; }
   .newsletter-form { flex-direction: column; }
   .newsletter-form button { padding: 14px; }
   /* iOS auto-zoom prevention */

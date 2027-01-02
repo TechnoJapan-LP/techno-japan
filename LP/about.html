@@ -54,7 +54,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/common.css?v=72">
+<link rel="stylesheet" href="/common.css?v=73">
 <style>
 *, *::before, *::after {
   box-sizing: border-box;
@@ -109,7 +109,7 @@ body {
 }
 .about-section {
   width: 100%;
-  padding-top: 96px;
+  padding-top: var(--section-gap);
 }
 .about-section-head {
   display: flex;
@@ -213,6 +213,8 @@ body {
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 24px;
 }
+/* 最後のタイルの下の余白28pxを引いて、次の線までをほかの区画の間とそろえる */
+.about-cover-grid { margin-bottom: -28px; }
 .about-tile {
   display: flex;
   flex-direction: column;
@@ -398,7 +400,7 @@ body {
   line-height: 1.95;
 }
 .about-page .top2-newsletter {
-  margin-top: 112px;
+  margin-top: var(--section-gap);
 }
 @media (max-width: 900px) {
   .about-hero-foot {
@@ -408,9 +410,6 @@ body {
   .about-hero-counts {
     justify-self: start;
     text-align: left;
-  }
-  .about-section {
-    padding-top: 64px;
   }
   .about-g2,
   .about-statement,
@@ -460,9 +459,6 @@ body {
   }
   .about-hero-tagline {
     font-size: 17px;
-  }
-  .about-section {
-    padding-top: 48px;
   }
   .about-contact-copy h2,
   .about-intro h2 {

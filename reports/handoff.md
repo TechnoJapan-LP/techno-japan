@@ -3,6 +3,31 @@
 セッション間の短期的な引き継ぎ専用ログです。
 長い背景説明・事故の経緯・設計判断は [AUDIT_TECHNO_JAPAN.md](../AUDIT_TECHNO_JAPAN.md) に記録し、ここからリンクしてください。
 
+## 2027-01-02 / Claude / 区画の間・ニュースレター前・フッター前の余白をサイト全体でそろえる
+
+### 実施
+- LP/common.css に --section-gap（88px、900px以下は56px）を追加。区画の間・ニュースレターの前・フッターの前の余白は、ページごとの数字をやめてこれを使う。
+- 対象: TOPのニュースレター前、News・About・掲載申請・ライター募集・お気に入り・世界のフェス検索・Artists/Venues/Festivals 一覧、記事・アーティスト・会場・フェスの詳細。
+- ニュースレターの中の上下は56pxにそろえ、下の線はフッターの線と二重になるので外した（News・About）。記事の最後は下の余白を足さない。
+- 版: common v73、detail v137、top-phase2 v37、news-phase3 v15、artists-phase3 v19、festivals-phase3 v25、venues-phase3 v30、festival-finder v6、cms.js v331。詳細ページは build-detail-pages.mjs で再生成。
+
+### コミット
+- ブランチ claude/spacing-unify。
+
+### 検証
+- ローカル配信の15ページを Chrome の 1440px・390px 幅で測り、線の上までの空きが 88px／56px（文字の行の高さなどの差を除く）になったことを確認。
+- preflight の全検査をクラウドで分割して実行。失敗が残るのは「NEWS速報の表示回帰」「世界フェス検索の実ブラウザ操作」「一覧の分け方」の3件だけで、変更前の main でも同じ内容で落ちる。「ARTICLE本番表示プレビュー」は cms.js が読む CSS の版を 73／137 に直して成功。「モバイルの言語切替」「CMS フォームの重なり」は Chrome の起動待ちなどで1度落ち、単独の再実行で成功。
+- LP/cms.js は読む CSS の版の数字だけを変更（cms.js v331）。公開後に Publish pipeline の実行と CMS のプレビューの確認が必要（未確認）。
+
+### 変更したパターン
+- 区画の margin-top / padding-top、ページ最後の padding-bottom、ニュースレターの上下の余白。
+
+### 未確認の類似パターン
+- 実機の iPhone・Mac Safari・iPad。TOPのスマホの区画の間（36px）、404、記事の本文の中の余白、アーティスト詳細の APPEARANCES の下（行の余白17pxが足される）は変えていない。
+
+### 次の担当への注意・判断待ち
+- 新しい区画を作る時は margin-top: var(--section-gap) を使い、区画の側に下の余白を足さない。
+
 ## 2027-01-02 / Claude / PCのTOP 最上部と Feature の間の余白をそろえる
 
 ### 実施

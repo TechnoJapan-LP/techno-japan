@@ -9,7 +9,7 @@ html.tj-venues-hydrating:not(.tj-venues-rendered) .venues-grid-section {
   visibility: hidden;
 }
 
-#venues-list-view { padding-top: 40px; padding-bottom: 96px; }
+#venues-list-view { padding-top: 40px; padding-bottom: var(--section-gap); }
 #venues-list-view .venues-head,
 #venues-list-view .venues-filters,
 #venues-list-view .venues-featured-section,
@@ -86,7 +86,7 @@ html.tj-venues-hydrating:not(.tj-venues-rendered) .venues-grid-section {
   html.tj-venues-hydrating:not(.tj-venues-rendered) #venue-featured-card {
     min-height: 476px;
   }
-  #venues-list-view { padding-top: 24px; padding-bottom: 80px; }
+  #venues-list-view { padding-top: 24px; }
   .venues-head .pagehead { font-size: 88px; }
   .venues-featured { grid-template-columns: 1fr; gap: 28px; }
   .venue-map {
