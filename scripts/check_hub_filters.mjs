@@ -472,7 +472,9 @@ try {
     for (const [param, label] of [['KANSAI', 'KANSAI'], ['CHUGOKU-SHIKOKU', 'CHUGOKU / SHIKOKU'], ['HAKUBA', 'NAGANO']]) {
       await open(`${pathname}?area=${param}`, 390, venueReady);
       const state = await evaluate(venueState);
-      const n = VENUES.filter((v) => regionOf(v) === param || v.city === param).length;
+      const n = VENUES.filter((v) => Object.hasOwn(regionGroups, param)
+        ? regionOf(v) === param
+        : prefectureOf(v) === label).length;
       if (state.label !== `${label} ${n}` || state.grid !== `${n - 1} / ${VENUES.length}` || state.areas.length || !state.fits) failures.push(`${pathname}?area=${param}: ${JSON.stringify(state)}`);
     }
     for (const [area, groups] of [['AICHI', ['nagoya', 'toyohashi']], ['HOKKAIDO', ['sapporo', 'niseko']]]) {

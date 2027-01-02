@@ -97,10 +97,11 @@ try {
   assert.match(sidebar(page(synthasia)), /2027年5月28日〜30日/);
   const article = byId.get(synthasia);
   const refs = storyEvidence(article, [], [], []);
+  const mainArticle = { ...article, festivalRole: 'main' };
   const relatedArticle = { ...article, festivalRole: 'related' };
-  assert.equal(storyTiming(article, refs, editions, today), 'ended');
+  assert.equal(storyTiming(mainArticle, refs, editions, today), 'ended');
   assert.equal(storyTiming(relatedArticle, { events: [] }, editions, today), 'unknown');
-  assert.equal(storyTiming(article, { events: [] }, editions, today), 'ended');
+  assert.equal(storyTiming(mainArticle, { events: [] }, editions, today), 'ended');
   // The real article also contains a separately dated Seoul event in both languages.
   assert.equal(storyTiming(relatedArticle, refs, editions, today), 'ended');
   assert.deepEqual(storyEvidence(relatedArticle, [], [], []), refs);
