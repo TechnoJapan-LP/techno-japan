@@ -3,7 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
-import { buildNow, isArticleLive } from './article-visibility.mjs';
+import { buildNow, isArticleLive, parsePublishAt } from './article-visibility.mjs';
 
 const root = path.join(process.cwd(), 'LP');
 const errors = [];
@@ -137,54 +137,85 @@ const newsSitemap = checkXml(path.join(root, 'sitemap-news.xml'), 'sitemap-news.
 if (newsSitemap && !newsSitemap.includes('xmlns:news="http://www.google.com/schemas/sitemap-news/0.9"')) {
   fail('sitemap-news.xml に news 名前空間がない');
 }
-const parseDate = (article) => {
-  const value = article.publishedAt || article.publishAt || article.date;
-  if (!value) return NaN;
-  return /^\d{4}-\d{2}-\d{2}$/.test(value) ? Date.parse(`${value}T00:00:00+09:00`) : Date.parse(value);
-};
-export function checkNewsSitemap(newsXml, articlesForLookup, now = Date.now()) {
+const parseDate = (article) =>
+  (parsePublishAt(article.publishedAt) || parsePublishAt(article.publishAt) || parsePublishAt(article.date))?.getTime() ?? NaN;
+const NEWS_WINDOW = 48 * 60 * 60 * 1000;
+const hasEnglish = (article) => String(article.title_en || '').trim() && String(article.body_en || '').trim();
+
+export function checkNewsSitemap(newsXml, articlesForLookup, now = buildNow().getTime()) {
   const errors = [];
   const warnings = [];
-  const publishedArticles = articlesForLookup.filter((article) => isArticleLive(article, buildNow()) && article.id);
-  const expectedNews = new Set(publishedArticles.filter((article) => {
-    const time = parseDate(article);
-    return Number.isFinite(time) && time <= now && now - time <= 48 * 60 * 60 * 1000;
-  }).map((article) => article.id));
-  const actualNews = new Set([...newsXml.matchAll(/<loc>https:\/\/techno-japan\.media\/articles\/([^<]+)\.html<\/loc>/g)].map((m) => m[1]));
-  for (const id of actualNews) {
-    const article = articlesForLookup.find((item) => item?.id === id);
-    if (!article || !isArticleLive(article, buildNow())) {
-      errors.push(`sitemap-news.xml に非公開または存在しない記事: ${id}`);
+  const published = new Map(articlesForLookup.filter((article) =>
+    article.id && isArticleLive(article, new Date(now))).map((article) => [article.id, article]));
+  const actualNews = new Set();
+  const seen = new Set();
+  for (const [, entry] of newsXml.matchAll(/<url>([\s\S]*?)<\/url>/g)) {
+    const loc = entry.match(/<loc>https:\/\/techno-japan\.media(\/en)?\/articles\/([^<]+)\.html<\/loc>/);
+    if (!loc) {
+      errors.push('sitemap-news.xml に記事以外の URL');
+      continue;
+    }
+    const [, prefix = '', encodedId] = loc;
+    const id = decodeURIComponent(encodedId);
+    const key = prefix + '/' + id;
+    const article = published.get(id);
+    if (seen.has(key)) errors.push(`sitemap-news.xml に重複した URL: ${key}`);
+    seen.add(key);
+    if (!article || (prefix && !hasEnglish(article))) {
+      errors.push(`sitemap-news.xml に非公開または存在しない記事: ${key}`);
       continue;
     }
     const time = parseDate(article);
     if (!Number.isFinite(time) || time > now) {
-      errors.push(`sitemap-news.xml の公開日時が不正または未来の記事: ${id}`);
-    } else if (now - time > 48 * 60 * 60 * 1000) {
-      warnings.push(`⚠ sitemap-news.xml に48時間を超えた記事が残っています: ${id}（公開時に自動で作り直されるので検査は止めません）`);
+      errors.push(`sitemap-news.xml の公開日時が不正または未来の記事: ${key}`);
+      continue;
+    }
+    if (!entry.includes('<news:news>')) continue;
+    actualNews.add(key);
+    if (now - time > NEWS_WINDOW) {
+      warnings.push(`⚠ sitemap-news.xml に48時間を超えたニュース情報が残っています: ${key}（次回生成時に更新）`);
+    }
+    const date = entry.match(/<news:publication_date>([^<]+)<\/news:publication_date>/)?.[1];
+    if (Date.parse(date) !== time) errors.push(`sitemap-news.xml の公開日時が記事と不一致: ${key}`);
+    if (!entry.includes(`<news:language>${prefix ? 'en' : 'ja'}</news:language>`)) {
+      errors.push(`sitemap-news.xml の言語が URL と不一致: ${key}`);
     }
   }
-  for (const id of expectedNews) if (!actualNews.has(id)) {
-    errors.push(`sitemap-news.xml に直近48時間の記事がない: ${id}`);
+  for (const [id, article] of published) {
+    const time = parseDate(article);
+    if (!(time <= now && now - time <= NEWS_WINDOW)) continue;
+    for (const prefix of hasEnglish(article) ? ['', '/en'] : ['']) {
+      const key = prefix + '/' + id;
+      if (!actualNews.has(key)) errors.push(`sitemap-news.xml に直近48時間の記事のニュース情報がない: ${key}`);
+    }
   }
   return { errors, warnings, actualNews };
 }
 
-const now = Date.now();
-const newsCheck = checkNewsSitemap(newsSitemap, articles, now);
+const newsCheck = checkNewsSitemap(newsSitemap, articles);
 for (const message of newsCheck.errors) fail(message);
 for (const message of newsCheck.warnings) warnings.push(message);
 
 if (process.argv.includes('--self-test')) {
   const at = Date.parse('2026-10-21T12:00:00Z');
-  const xml = (id) => `<url><loc>https://techno-japan.media/articles/${id}.html</loc></url>`;
-  const stale = checkNewsSitemap(xml('old'), [{ id: 'old', status: 'published', publishedAt: '2026-10-18T12:00:00Z' }], at);
-  if (stale.errors.length || stale.warnings.length !== 1) throw new Error('48時間超の記事は警告のみであるべき');
+  const xml = (id, metadata = '', prefix = '') =>
+    `<url><loc>https://techno-japan.media${prefix}/articles/${id}.html</loc>${metadata}</url>`;
+  const metadata = (date, lang) =>
+    `<news:news><news:language>${lang}</news:language><news:publication_date>${date}</news:publication_date></news:news>`;
+  const old = { id: 'old', status: 'published', publishedAt: '2026-10-18T12:00:00Z' };
+  const archive = checkNewsSitemap(xml('old'), [old], at);
+  if (archive.errors.length || archive.warnings.length) throw new Error('48時間超の loc は収録できる');
+  const stale = checkNewsSitemap(xml('old', metadata(old.publishedAt, 'ja')), [old], at);
+  if (stale.errors.length || stale.warnings.length !== 1) throw new Error('48時間超のニュース情報は警告する');
   const draft = checkNewsSitemap(xml('draft'), [{ id: 'draft', status: 'draft', publishedAt: '2026-10-21T11:00:00Z' }], at);
   if (draft.errors.length !== 1 || draft.warnings.length) throw new Error('draft記事はfailであるべき');
-  const fresh = checkNewsSitemap(xml('fresh'), [{ id: 'fresh', status: 'published', publishedAt: '2026-10-21T11:00:00Z' }], at);
-  if (fresh.errors.length || fresh.warnings.length) throw new Error('正常な記事は成功すべき');
-  console.log('✅ check_feeds news sitemap self-test: stale warning / draft failure / fresh success');
+  const article = { id: 'fresh', status: 'published', publishAt: '2026-10-21T11:00:00Z', title_en: 'Fresh', body_en: 'Body' };
+  const ja = xml('fresh', metadata(article.publishAt, 'ja'));
+  const en = xml('fresh', metadata(article.publishAt, 'en'), '/en');
+  const fresh = checkNewsSitemap(ja + en, [article], at);
+  if (fresh.errors.length || fresh.warnings.length) throw new Error('日英の記事は成功すべき');
+  if (checkNewsSitemap(ja, [article], at).errors.length !== 1) throw new Error('英語版の欠落を検出する');
+  console.log('✅ check_feeds news sitemap self-test: archive / stale warning / draft failure / bilingual success');
   process.exit(0);
 }
 
