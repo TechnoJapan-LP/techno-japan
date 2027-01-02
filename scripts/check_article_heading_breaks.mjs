@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 /* 記事見出し（タイトル・副題・h2・h3）のモバイル折り返しを全記事・3幅で検査する。 */
+import { removeProfile } from './lib/remove-profile.mjs';
 import http from 'node:http';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -227,5 +228,5 @@ try {
   if (ws) ws.close();
   await stopProcess(browser);
   if (server.listening) await new Promise((resolve) => server.close(resolve));
-  if (profileDir) fs.rmSync(profileDir, { recursive: true, force: true });
+  if (profileDir) await removeProfile(profileDir);
 }

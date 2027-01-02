@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 /* CMSの本番表示からJPEG保存と印刷表示をChromeで検査する。 */
+import { removeProfile } from './lib/remove-profile.mjs';
 import assert from 'node:assert/strict';
 import {spawn, spawnSync} from 'node:child_process';
-import {createReadStream, existsSync, mkdtempSync, rmSync, statSync} from 'node:fs';
+import {createReadStream, existsSync, mkdtempSync, statSync} from 'node:fs';
 import http from 'node:http';
 import os from 'node:os';
 import path from 'node:path';
@@ -232,5 +233,5 @@ try {
     await once(browser, 'exit').catch(() => {});
   }
   server.close();
-  rmSync(profile, {recursive:true, force:true, maxRetries:5});
+  await removeProfile(profile);
 }

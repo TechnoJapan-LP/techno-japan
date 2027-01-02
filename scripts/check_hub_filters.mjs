@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 /* ニュースの種類と履歴、フェスの時期、会場の都市リンク、携帯の並び方を日英の実ブラウザで確かめる。 */
+import { removeProfile } from './lib/remove-profile.mjs';
 import { swipeX } from './lib/touch-swipe.mjs';
 import http from 'node:http';
 import fs from 'node:fs';
@@ -790,5 +791,5 @@ try {
   await stopProcess(browser);
   if (server.listening) await new Promise((resolve) => server.close(resolve));
   // Chrome の子プロセスが終了直後まで一時ファイルを書き込む場合がある。
-  if (profileDir) fs.rmSync(profileDir, { recursive: true, force: true, maxRetries: 5 });
+  if (profileDir) await removeProfile(profileDir);
 }

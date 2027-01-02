@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 /* CMS の世界フェス画面をモック API と実ブラウザで操作する。 */
+import { removeProfile } from './lib/remove-profile.mjs';
 import assert from 'node:assert/strict';
 import {spawn, spawnSync} from 'node:child_process';
-import {createReadStream, existsSync, mkdtempSync, rmSync, statSync} from 'node:fs';
+import {createReadStream, existsSync, mkdtempSync, statSync} from 'node:fs';
 import http from 'node:http';
 import os from 'node:os';
 import path from 'node:path';
@@ -660,5 +661,5 @@ try {
     await exited;
   }
   server.close();
-  rmSync(profile, {recursive:true, force:true, maxRetries:10, retryDelay:100});
+  await removeProfile(profile);
 }

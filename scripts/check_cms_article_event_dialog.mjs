@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 /* CMSの記事イベントカードを開き、短い画面で場所の補完・必須欄の案内・記事保存を確認する。 */
+import { removeProfile } from './lib/remove-profile.mjs';
 import assert from 'node:assert/strict';
 import {spawn, spawnSync} from 'node:child_process';
-import {createReadStream, existsSync, mkdtempSync, readFileSync, rmSync, statSync} from 'node:fs';
+import {createReadStream, existsSync, mkdtempSync, readFileSync, statSync} from 'node:fs';
 import http from 'node:http';
 import os from 'node:os';
 import path from 'node:path';
@@ -407,5 +408,5 @@ try {
     await exited;
   }
   server.close();
-  rmSync(profile, {recursive:true, force:true, maxRetries:10, retryDelay:100});
+  await removeProfile(profile);
 }

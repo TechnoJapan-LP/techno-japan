@@ -13,6 +13,7 @@
    に合わせ、日付を固定して「30日以内」「31日目」「印が無い」の3通りを描き、主役と新着5本（主役を除いた新しい順）を見る。 */
 // 5. 仕様変更（編集部の決定（2026-12-23））: 日本語ページの h1 は英語ページと同じ英語の文、これからのフェスの見出しは日英とも
 //    一字一句「Upcoming Festival & Rave」、区画の見出しは日英で同じ英語。
+import { removeProfile } from './lib/remove-profile.mjs';
 import http from 'node:http';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -257,5 +258,5 @@ try {
   if (browser) browser.kill('SIGTERM');
   if (server.listening) await new Promise((resolve) => server.close(resolve));
   await wait(300);
-  if (profileDir) fs.rmSync(profileDir, {recursive: true, force: true});
+  if (profileDir) await removeProfile(profileDir);
 }

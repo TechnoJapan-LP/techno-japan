@@ -44,6 +44,14 @@ jobs:
       - name: Install Python packages
         run: python3 -m pip install --quiet --disable-pip-version-check pyyaml pillow
 
+      # 借りる機械には日本語の字が無い。無いままだと読み込み中だけ字の幅が変わり、
+      # 実際のスマホや PC（日本語の字が入っている）では起きないずれを数えてしまう。
+      - name: Install Japanese fonts
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends fonts-noto-cjk
+          fc-list :lang=ja | grep -q .
+
       # 借りたばかりの機械は Chrome の初回起動が遅く、最初の検査が待ちきれない事がある。
       - name: Start Chrome once
         run: google-chrome --headless=new --no-sandbox --disable-gpu --dump-dom about:blank
