@@ -47,7 +47,7 @@ wait_for_low_load_() {
   load="$(preflight_load_)"
   cpu="$(preflight_cpu_count_)"
   [ -n "$load" ] && [ -n "$cpu" ] || return 0
-  if awk -v load="$load" -v cpu="$cpu" 'BEGIN { exit !(load < cpu) }'; then
+  if awk -v now="$load" -v cpu="$cpu" 'BEGIN { exit !(now < cpu) }'; then
     return 0
   fi
 
@@ -58,7 +58,7 @@ wait_for_low_load_() {
     waited=$(( $(date +%s) - start ))
     load="$(preflight_load_)"
     cpu="$(preflight_cpu_count_)"
-    if [ -n "$load" ] && [ -n "$cpu" ] && awk -v load="$load" -v cpu="$cpu" 'BEGIN { exit !(load < cpu) }'; then
+    if [ -n "$load" ] && [ -n "$cpu" ] && awk -v now="$load" -v cpu="$cpu" 'BEGIN { exit !(now < cpu) }'; then
       break
     fi
   done
@@ -115,7 +115,7 @@ run_once_() {
 }
 
 # クラウドで全検査を n 台に分けるときだけ使う（PREFLIGHT_SHARD=i/n）。
-# 検査に 1 から番号を振り、担当の番号だけを流す。省いた検査は「成功」に数えない。
+# 検査に 1 から番号を振り、担当の分だけを流す。省いた検査は「成功」に数えない。
 # 番号と結果は PREFLIGHT_SHARD_REPORT に残し、scripts/check_preflight_shards.py が
 # 全台ぶんを突き合わせて、1件でも流れていなければ失敗にする。
 shard_index=0; shard_count=0; run_index=0; other_shards=0
@@ -139,6 +139,19 @@ shard_setup_() {
   : > "$PREFLIGHT_SHARD_REPORT"
 }
 
+# 次の検査を受け持つ台を shard_owner に入れる。それまでの目安の合計がいちばん小さい台に渡す。
+# どの台も同じ順番で同じ計算をするので、割り振りは全台で一致する。
+shard_loads=()
+shard_assign_() {
+  local weight n least
+  weight="$(awk -F '\t' -v name="$1" '$2 == name { print $1; exit }' "${PREFLIGHT_WEIGHTS:-scripts/preflight-weights.tsv}")"
+  shard_owner=1; least="${shard_loads[1]:-0}"
+  for (( n = 2; n <= shard_count; n++ )); do
+    if [ "${shard_loads[$n]:-0}" -lt "$least" ]; then shard_owner="$n"; least="${shard_loads[$n]:-0}"; fi
+  done
+  shard_loads[$shard_owner]=$((least + ${weight:-3}))
+}
+
 shard_report_() {
   [ "$shard_count" -gt 0 ] || return 0
   printf '%s\t%s\t%s\n' "$1" "$2" "$3" >> "$PREFLIGHT_SHARD_REPORT"
@@ -147,11 +160,14 @@ shard_report_() {
 run_timeout() {
   local name="$2" failed_before="$fail"
   run_index=$((run_index+1))
-  if [ "$shard_count" -gt 0 ] && [ "$name" != "詳細ページを生成できる" ] &&
-     [ $(( (run_index - 1) % shard_count + 1 )) -ne "$shard_index" ]; then
-    other_shards=$((other_shards+1))
-    shard_report_ "$run_index" other "$name"
-    return 0
+  # 詳細ページの生成は、ほかの検査の土台なので全台で流す。
+  if [ "$shard_count" -gt 0 ] && [ "$name" != "詳細ページを生成できる" ]; then
+    shard_assign_ "$name"
+    if [ "$shard_owner" -ne "$shard_index" ]; then
+      other_shards=$((other_shards+1))
+      shard_report_ "$run_index" other "$name"
+      return 0
+    fi
   fi
   run_checked_ "$@"
   if [ "$fail" -gt "$failed_before" ]; then
