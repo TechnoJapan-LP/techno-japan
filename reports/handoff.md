@@ -23542,6 +23542,7 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 ### 実施
 - 登録後に開く `LP/newsletter-check-email.html`（CHECK YOUR EMAIL）と、確認ボタンの後に開く `LP/newsletter-confirmed.html`（YOU'RE IN）を足した。形は 404.html と同じで、日英の説明文を1枚に並べる。noindex、sitemap には載せない。Buttondown の転送先に使う。
 - `build-detail-pages.mjs` の共通ヘッダー・フッターの対象に2枚を足し、EN の切り替えは 404 と同じくトップ（/en/index.html）へ送る。
+- `normalizeStaticChrome` の common.js の版の書き換えが `/common.js`（先頭に / がある形）に当たらず、版が上がっても追従しなかったので直した。この2枚は v=25 のままになり、PR の版の検査で見つかった。
 
 ### コミット
 - ブランチ `newsletter-signup-pages` にこの記録を含める。

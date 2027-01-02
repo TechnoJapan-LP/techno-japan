@@ -1462,7 +1462,7 @@ function normalizeStaticChrome(fileName, lang) {
     : replaceElement(next, 'footer', footerStart, footer);
   next = next.replace(/(<\/footer>)(?:\r?\n[ \t]*){2,}(?=<script\b)/g, '$1\n');
   next = next.replace(/href="(?:\.\/|\/)?common\.css\?v=\d+"/g, `href="/common.css?v=${COMMON_CSS_VERSION}"`)
-    .replace(/(?:src|href)="(?:\.\/)?common\.js\?v=\d+"/g, (m) => m.replace(/"[^"/]*common\.js/, `"/common.js`).replace(/\?v=\d+/, `?v=${COMMON_JS_VERSION}`))
+    .replace(/(?:src|href)="(?:\.\/|\/)?common\.js\?v=\d+"/g, (m) => m.replace(/"[^"/]*common\.js/, `"/common.js`).replace(/\?v=\d+/, `?v=${COMMON_JS_VERSION}`))
     .replace(/src="(?:\.\/|\/)?magazine\.js\?v=\d+"/g, `src="/magazine.js?v=${MAGAZINE_JS_VERSION}"`)
     .replace(/src="(?:\.\/|\/)?submit-form\.js\?v=\d+"/g, `src="/submit-form.js?v=${SUBMIT_FORM_VERSION}"`)
     .replace(/src="(?:\.\/|\/)?writer-form\.js\?v=\d+"/g, `src="/writer-form.js?v=${WRITER_FORM_VERSION}"`);
