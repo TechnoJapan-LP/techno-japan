@@ -222,7 +222,7 @@ const profile = fs.mkdtempSync(path.join(process.env.TMPDIR || '/tmp', 'tj-janav
 const chrome = spawn(chromePath(), ['--headless=new', '--no-sandbox', '--disable-gpu', '--no-first-run', '--disable-extensions', '--hide-scrollbars', `--user-data-dir=${profile}`, `--remote-debugging-port=${debugPort}`, 'about:blank'], { stdio: 'ignore' });
 try {
   let target;
-  for (let i = 0; i < 100 && !target; i++) { await delay(100); try { target = (await (await fetch(`http://127.0.0.1:${debugPort}/json`)).json()).find((t) => t.type === 'page'); } catch {} }
+  for (let i = 0; i < 300 && !target; i++) { await delay(100); try { target = (await (await fetch(`http://127.0.0.1:${debugPort}/json`)).json()).find((t) => t.type === 'page'); } catch {} }
   if (!target) throw new Error('Chrome DevTools に接続できません');
   const ws = new WebSocket(target.webSocketDebuggerUrl);
   await new Promise((r, j) => { ws.addEventListener('open', r); ws.addEventListener('error', j); });
@@ -240,7 +240,9 @@ try {
   };
   const waitFor = async (expression, ms = 6000) => { for (let i = 0; i < ms / 100; i++) { if (await evaluate(`!!(${expression})`)) return true; await delay(100); } return false; };
   const collect = async (tag, minimum = 20) => {
-    const r = await evaluate(COLLECT);
+    let r = await evaluate(COLLECT);
+    // 混んでいる機械では、読み込み完了から 0.25 秒では描き終わらない事がある。文字が出そろうまで待つ（最大6秒）。
+    for (let i = 0; i < 60 && r.n < minimum; i++) { await delay(100); r = await evaluate(COLLECT); }
     checkedTexts += r.n; r.used.forEach((i) => usedAllow.add(i));
     if (r.n < minimum) failures.push(`${tag}: 文字が ${r.n} 個しか無い（描けていない）`);
     for (const [where, text] of r.bad) failures.push(`${tag}: 案内に日本語「${text}」 ${where}`);

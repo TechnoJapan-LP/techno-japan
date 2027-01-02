@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 /* CMS の世界フェス画面をモック API と実ブラウザで操作する。 */
+import { removeProfile } from './lib/remove-profile.mjs';
 import assert from 'node:assert/strict';
 import {spawn, spawnSync} from 'node:child_process';
-import {createReadStream, existsSync, mkdtempSync, rmSync, statSync} from 'node:fs';
+import {createReadStream, existsSync, mkdtempSync, statSync} from 'node:fs';
 import http from 'node:http';
 import os from 'node:os';
 import path from 'node:path';
@@ -84,8 +85,11 @@ try {
     } while (Date.now() < deadline);
     throw new Error('画面の更新を確認できません: ' + fn);
   }
+  // 一覧の読み込みで画面の高さが変わる間は、測った場所と押す場所がずれて空振りする。
+  const listReady = () => until(() => !document.querySelector('#world-list').hidden &&
+    !document.querySelector('#world-status').textContent);
   async function click(selector, scroll = false) {
-    const point = await evaluate(({selector, scroll}) => {
+    const locate = () => evaluate(({selector, scroll}) => {
       const button = document.querySelector(selector);
       if (scroll) button.scrollIntoView({block:'center', behavior:'instant'});
       const {top, bottom, left, right} = button.getBoundingClientRect();
@@ -95,6 +99,12 @@ try {
       return {x, y, top, bottom, hit:hit?.className || hit?.tagName,
         clickable:top >= 0 && bottom <= innerHeight && !button.disabled && button.contains(hit)};
     }, {selector, scroll});
+    // 画面を組み替えている途中は、ほかの要素に重なって押せない事がある。押せる形に落ち着くまで待つ（最大5秒）。
+    let point = await locate();
+    for (let attempt = 0; attempt < 50 && !point.clickable; attempt += 1) {
+      await new Promise((resolve) => setTimeout(resolve, 100));
+      point = await locate();
+    }
     assert(point.clickable, `${selector} が押せません: ${JSON.stringify(point)}`);
     for (const type of ['mousePressed', 'mouseReleased']) {
       await page('Input.dispatchMouseEvent', {type, x:point.x, y:point.y, button:'left', clickCount:1});
@@ -508,6 +518,7 @@ try {
     await until(() => document.querySelectorAll('.world-proposal').length === 4);
     assert.ok(await evaluate(() => !document.querySelector('#world-proposals button, #world-proposals input')));
     await click('#world-list-tab', true);
+    await listReady();
     await evaluate(() => { window.editorOnly = false; });
     await click('#world-proposals-tab', true);
     await until(() => document.querySelectorAll('.world-proposal input').length === 3);
@@ -535,6 +546,7 @@ try {
     ]);
     console.log(`✅ ${url} ${width}×900: 提案の閲覧権限、チェック初期値、選択承認、競合の再確認、却下、HTML と危険な出典の無効化`);
     await click('#world-list-tab', true);
+    await listReady();
     await evaluate(() => window.loadBulkProposals());
     await click('#world-proposals-tab', true);
     await until(() => document.querySelectorAll('.world-proposal input:checked').length === 12);
@@ -649,5 +661,5 @@ try {
     await exited;
   }
   server.close();
-  rmSync(profile, {recursive:true, force:true, maxRetries:10, retryDelay:100});
+  await removeProfile(profile);
 }

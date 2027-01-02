@@ -223,7 +223,7 @@ let failed = 0;
 
 try {
   let target;
-  for (let attempt = 0; attempt < 60 && !target; attempt += 1) {
+  for (let attempt = 0; attempt < 300 && !target; attempt += 1) {
     await delay(100);
     try {
       const targets = await (await fetch(`http://127.0.0.1:${debugPort}/json`)).json();

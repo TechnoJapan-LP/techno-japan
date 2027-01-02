@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { removeProfile } from './lib/remove-profile.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import http from 'node:http';
@@ -371,7 +372,7 @@ async function checkBrowser() {
     }
   } finally {
     server.close();
-    fs.rmSync(profile, { recursive: true, force: true });
+    await removeProfile(profile);
   }
 }
 

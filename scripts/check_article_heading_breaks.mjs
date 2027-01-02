@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 /* 記事見出し（タイトル・副題・h2・h3）のモバイル折り返しを全記事・3幅で検査する。 */
+import { removeProfile } from './lib/remove-profile.mjs';
 import http from 'node:http';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -105,7 +106,7 @@ try {
   profileDir = fs.mkdtempSync(path.join(os.tmpdir(), 'tj-article-heading-'));
   browser = spawn(chrome, ['--headless=new', '--no-sandbox', '--no-first-run', '--disable-extensions', `--user-data-dir=${profileDir}`, `--remote-debugging-port=${debugPort}`, 'about:blank'], { stdio: 'ignore' });
   let target;
-  for (let attempt = 0; attempt < 60 && !target; attempt += 1) {
+  for (let attempt = 0; attempt < 300 && !target; attempt += 1) {
     await delay(100);
     try { target = (await (await fetch(`http://127.0.0.1:${debugPort}/json`)).json()).find((item) => item.type === 'page'); } catch { /* 起動待ち */ }
   }
@@ -227,5 +228,5 @@ try {
   if (ws) ws.close();
   await stopProcess(browser);
   if (server.listening) await new Promise((resolve) => server.close(resolve));
-  if (profileDir) fs.rmSync(profileDir, { recursive: true, force: true });
+  if (profileDir) await removeProfile(profileDir);
 }

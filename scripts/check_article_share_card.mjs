@@ -77,7 +77,7 @@ async function browserCheck() {
   server = http.createServer((req, res) => { const url = new URL(req.url, 'http://x'); const file = path.join(lp, decodeURIComponent(url.pathname).replace(/^\//, '') || 'index.html'); if (!file.startsWith(lp) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) { res.writeHead(404); return res.end(); } res.writeHead(200, {'Content-Type':mime[path.extname(file)] || 'application/octet-stream'}); res.end(fs.readFileSync(file)); });
   await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
   profile = fs.mkdtempSync(path.join(os.tmpdir(), 'tj-story-')); const port = 10100 + Math.floor(Math.random() * 300); chrome = spawn(cp, ['--headless=new','--disable-gpu','--no-sandbox',`--remote-debugging-port=${port}`,`--user-data-dir=${profile}`,'about:blank'], {stdio:'ignore'});
-  let target; for (let i=0;i<60 && !target;i++) { try { target = (await (await fetch(`http://127.0.0.1:${port}/json`)).json()).find((item) => item.type === 'page'); } catch {} await sleep(100); }
+  let target; for (let i=0;i< 300 && !target;i++) { try { target = (await (await fetch(`http://127.0.0.1:${port}/json`)).json()).find((item) => item.type === 'page'); } catch {} await sleep(100); }
   if (!target) throw new Error('Chrome DevTools のページを取得できませんでした');
   ws = new WebSocket(target.webSocketDebuggerUrl); await new Promise((resolve, reject) => { ws.onopen = resolve; ws.onerror = reject; }); ws.onmessage = (event) => { const msg = JSON.parse(event.data); if (msg.id && pending.has(msg.id)) { pending.get(msg.id)(msg); pending.delete(msg.id); } };
   await send('Page.enable');

@@ -13,6 +13,7 @@
    に合わせ、日付を固定して「30日以内」「31日目」「印が無い」の3通りを描き、主役と新着5本（主役を除いた新しい順）を見る。 */
 // 5. 仕様変更（編集部の決定（2026-12-23））: 日本語ページの h1 は英語ページと同じ英語の文、これからのフェスの見出しは日英とも
 //    一字一句「Upcoming Festival & Rave」、区画の見出しは日英で同じ英語。
+import { removeProfile } from './lib/remove-profile.mjs';
 import http from 'node:http';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -154,7 +155,7 @@ try {
   profileDir = fs.mkdtempSync(path.join(os.tmpdir(), 'tj-top-first-'));
   browser = spawn(chrome, ['--headless=new', '--no-sandbox', '--disable-gpu', '--no-first-run', '--disable-extensions', `--user-data-dir=${profileDir}`, `--remote-debugging-port=${debugPort}`, 'about:blank'], {stdio: 'ignore'});
   let target;
-  for (let attempt = 0; attempt < 60 && !target; attempt += 1) {
+  for (let attempt = 0; attempt < 300 && !target; attempt += 1) {
     await wait(100);
     try { target = (await (await fetch(`http://127.0.0.1:${debugPort}/json`)).json()).find((item) => item.type === 'page'); } catch {}
   }
@@ -257,5 +258,5 @@ try {
   if (browser) browser.kill('SIGTERM');
   if (server.listening) await new Promise((resolve) => server.close(resolve));
   await wait(300);
-  if (profileDir) fs.rmSync(profileDir, {recursive: true, force: true});
+  if (profileDir) await removeProfile(profileDir);
 }

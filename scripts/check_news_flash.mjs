@@ -11,6 +11,8 @@ import path from 'node:path';
 import vm from 'node:vm';
 import { isArticleLive } from './article-visibility.mjs';
 import { planFestivalStories, planStoryLinks, storyEvidence } from './lib/story-links.mjs';
+import { removeProfile } from './lib/remove-profile.mjs';
+import { swipeX } from './lib/touch-swipe.mjs';
 import process from 'node:process';
 import { fileURLToPath } from 'node:url';
 
@@ -168,7 +170,7 @@ async function checkMobileNewsLayout() {
     let target;
     // Chrome の立ち上がりは preflight で他の検査と重なると 5 秒を超える事がある（2026-12-18 --fast 1回目で実測）。
     // 待つ時間だけを 15 秒に延ばす。確かめる中身は変えない。
-    for (let i = 0; i < 150 && !target; i++) {
+    for (let i = 0; i < 300 && !target; i++) {
       await delay(100);
       try { target = (await (await fetch(`http://127.0.0.1:${debugPort}/json`)).json()).find((item) => item.type === 'page'); } catch {}
     }
@@ -245,9 +247,7 @@ async function checkMobileNewsLayout() {
     assert.equal(tabs.pageOverflow, 0);
     assert.equal(tabs.right, 390);
 
-    await cdp(ws, 'Input.synthesizeScrollGesture', {
-      x: 300, y: tabs.y, xDistance: -220, yDistance: 0, gestureSourceType: 'touch',
-    });
+    await swipeX((method, params) => cdp(ws, method, params), { x: 300, y: tabs.y, distance: -220 });
     const swipe = (await cdp(ws, 'Runtime.evaluate', {
       expression: "document.querySelector('#top2-cats').scrollLeft",
       returnByValue: true,
@@ -260,7 +260,7 @@ async function checkMobileNewsLayout() {
     if (chrome.exitCode === null && chrome.signalCode === null) {
       await new Promise((resolve) => { chrome.once('exit', resolve); chrome.kill('SIGTERM'); });
     }
-    fs.rmSync(profile, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 });
+    await removeProfile(profile);
   }
 }
 
@@ -279,7 +279,7 @@ async function checkNewsMorePlacesBrowser() {
     let target;
     // Chrome の立ち上がりは preflight で他の検査と重なると 5 秒を超える事がある（2026-12-18 --fast 1回目で実測）。
     // 待つ時間だけを 15 秒に延ばす。確かめる中身は変えない。
-    for (let i = 0; i < 150 && !target; i++) {
+    for (let i = 0; i < 300 && !target; i++) {
       await delay(100);
       try { target = (await (await fetch(`http://127.0.0.1:${debugPort}/json`)).json()).find((item) => item.type === 'page'); } catch {}
     }
@@ -407,7 +407,7 @@ async function checkNewsMorePlacesBrowser() {
     if (chrome.exitCode === null && chrome.signalCode === null) {
       await new Promise((resolve) => { chrome.once('exit', resolve); chrome.kill('SIGTERM'); });
     }
-    fs.rmSync(profile, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 });
+    await removeProfile(profile);
   }
 }
 

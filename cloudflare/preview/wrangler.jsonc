@@ -1,0 +1,18 @@
+{
+  // 確認用URL（PR ごと）だけの Worker。本番の techno-japan とは別物。
+  // 本番のドメイン・データベース・秘密の値は、ここに絶対に足さない
+  // （scripts/check_preview_worker.mjs が止める）。
+  "name": "techno-japan-preview",
+  "compatibility_date": "2025-06-01",
+  "main": "worker.js",
+  "workers_dev": true,
+  "preview_urls": true,
+  "assets": {
+    "directory": "../../LP",
+    "binding": "ASSETS",
+    "html_handling": "none",
+    "not_found_handling": "none",
+    // 検索避けと計測止めを全ページに付けるため、必ず worker.js を先に通す。
+    "run_worker_first": true
+  }
+}
