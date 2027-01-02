@@ -154,7 +154,7 @@ try {
   profileDir = fs.mkdtempSync(path.join(os.tmpdir(), 'tj-top-first-'));
   browser = spawn(chrome, ['--headless=new', '--no-sandbox', '--disable-gpu', '--no-first-run', '--disable-extensions', `--user-data-dir=${profileDir}`, `--remote-debugging-port=${debugPort}`, 'about:blank'], {stdio: 'ignore'});
   let target;
-  for (let attempt = 0; attempt < 60 && !target; attempt += 1) {
+  for (let attempt = 0; attempt < 300 && !target; attempt += 1) {
     await wait(100);
     try { target = (await (await fetch(`http://127.0.0.1:${debugPort}/json`)).json()).find((item) => item.type === 'page'); } catch {}
   }

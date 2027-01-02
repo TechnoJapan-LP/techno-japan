@@ -170,7 +170,7 @@ async function checkMobileNewsLayout() {
     let target;
     // Chrome の立ち上がりは preflight で他の検査と重なると 5 秒を超える事がある（2026-12-18 --fast 1回目で実測）。
     // 待つ時間だけを 15 秒に延ばす。確かめる中身は変えない。
-    for (let i = 0; i < 150 && !target; i++) {
+    for (let i = 0; i < 300 && !target; i++) {
       await delay(100);
       try { target = (await (await fetch(`http://127.0.0.1:${debugPort}/json`)).json()).find((item) => item.type === 'page'); } catch {}
     }
@@ -279,7 +279,7 @@ async function checkNewsMorePlacesBrowser() {
     let target;
     // Chrome の立ち上がりは preflight で他の検査と重なると 5 秒を超える事がある（2026-12-18 --fast 1回目で実測）。
     // 待つ時間だけを 15 秒に延ばす。確かめる中身は変えない。
-    for (let i = 0; i < 150 && !target; i++) {
+    for (let i = 0; i < 300 && !target; i++) {
       await delay(100);
       try { target = (await (await fetch(`http://127.0.0.1:${debugPort}/json`)).json()).find((item) => item.type === 'page'); } catch {}
     }

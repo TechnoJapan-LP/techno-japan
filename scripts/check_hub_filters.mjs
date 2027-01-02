@@ -228,7 +228,7 @@ try {
   // 別の場所の色を測ってしまうため、Mac と同じく幅を取らせない。
   browser = spawn(chrome, ['--headless=new', '--hide-scrollbars', '--no-sandbox', '--no-first-run', '--disable-extensions', `--user-data-dir=${profileDir}`, `--remote-debugging-port=${debugPort}`, 'about:blank'], { stdio: 'ignore' });
   let target;
-  for (let attempt = 0; attempt < 150 && !target; attempt += 1) {
+  for (let attempt = 0; attempt < 300 && !target; attempt += 1) {
     await delay(100);
     try { target = (await (await fetch(`http://127.0.0.1:${debugPort}/json`)).json()).find((item) => item.type === 'page'); } catch { /* 起動待ち */ }
   }

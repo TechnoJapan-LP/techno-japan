@@ -44,6 +44,10 @@ jobs:
       - name: Install Python packages
         run: python3 -m pip install --quiet --disable-pip-version-check pyyaml pillow
 
+      # 借りたばかりの機械は Chrome の初回起動が遅く、最初の検査が待ちきれない事がある。
+      - name: Start Chrome once
+        run: google-chrome --headless=new --no-sandbox --disable-gpu --dump-dom about:blank
+
       - name: Run this shard
         env:
           PREFLIGHT_SHARD: ${{ matrix.shard }}/${{ env.SHARDS }}

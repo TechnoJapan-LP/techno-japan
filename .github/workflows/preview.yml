@@ -42,7 +42,8 @@ jobs:
       # 本番の配信と同じ手順で作り直す（deploy-pages.yml）。
       - name: Build detail pages
         run: |
-          export TJ_BUILD_NOW="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          TJ_BUILD_NOW="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          export TJ_BUILD_NOW
           node scripts/build-detail-pages.mjs
 
       - name: Keep the preview away from production
@@ -70,3 +71,14 @@ jobs:
           test -n "$url"
           echo "url=$url" >> "$GITHUB_OUTPUT"
           echo "確認用URL: $url" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Check the live preview
+        env:
+          URL: ${{ steps.upload.outputs.url }}
+        run: |
+          set -euo pipefail
+          status() { curl -sS -o /dev/null -w '%{http_code}' "$URL$1"; }
+          for _ in $(seq 1 20); do [ "$(status /)" = 200 ] && break; sleep 3; done
+          [ "$(status /)" = 200 ] && [ "$(status /en/index.html)" = 200 ]
+          [ "$(status /cms.html)" = 404 ] && [ "$(status /api/cms/session)" = 404 ]
+          curl -sSI "$URL/" | grep -i '^x-robots-tag:.*noindex'

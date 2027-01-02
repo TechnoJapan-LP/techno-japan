@@ -268,7 +268,7 @@ async function runWorker(workerPages, base, browser, workerNumber) {
   const failures = [];
   try {
     let target;
-    for (let attempt = 0; attempt < 100 && !target; attempt += 1) {
+    for (let attempt = 0; attempt < 300 && !target; attempt += 1) {
       await delay(100);
       try {
         const targets = await (await fetch(`http://127.0.0.1:${debugPort}/json`)).json();
