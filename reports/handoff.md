@@ -23481,3 +23481,25 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 
 ### 次の担当への注意・判断待ち
 - Perkey が2027-01-02に8pxでの公開を承認。公開後に本番の表示を確認する。
+
+## 2027-01-02 / Claude / 日程未定のイベントカードで Publish が止まる不具合
+
+### 実施
+- 2027-01-02 19:24 JST の Publish pipeline が「Check structured data & AI surface」で失敗（run 53284248811）。記事 `p5f-c2c-tokyo-2027-info` のイベントカードが `TBA 2027-12`（仕様書どおりの書き方）で、startDate の無い Event JSON-LD が出ていた。
+- `scripts/build-detail-pages.mjs` の記事の Event JSON-LD を、開始日が決まっているイベントだけに出すようにした。カードの表示は変えていない。
+- 新しい記事の画像の軽量版と生成物を作り直した。
+
+### コミット
+- ブランチ claude/tba-event-jsonld。
+
+### 検証
+- 修正前の生成で同じ2件の失敗を、修正後の生成で `check_jsonld.mjs` の成功を確認。
+
+### 変更したパターン
+- 記事のイベントカードが `TBA YYYY-MM`／`YYYY-MM` のとき（フェスIDあり・なしの両方）の Event JSON-LD。
+
+### 未確認の類似パターン
+- 日程未定のカードを使う公開中の記事は、この1本だけ。
+
+### 次の担当への注意・判断待ち
+- 本番への反映と公開のやり直しは Perkey が2027-01-02に承認。

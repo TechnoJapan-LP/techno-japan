@@ -1,6 +1,6 @@
 {
   "https://techno-japan.media/": {
-    "hash": "37902210a5ffc21603e059722078b34153eceae3fd420b3b322c3e5f770b2b8f",
+    "hash": "451d44bce8e89039dad372098471abe06ffe8e7e830627e662a922cb269f3c15",
     "date": "2027-01-02"
   },
   "https://techno-japan.media/about.html": {
@@ -60,7 +60,7 @@
     "date": "2026-09-09"
   },
   "https://techno-japan.media/articles/kyotophonie-2027-info.html": {
-    "hash": "d8a215dca3191a23a2ecc9b5750c5dd0f20a4b91ec0c00a4dbb7772b4fd1c5de",
+    "hash": "95c6f3ae1037b0357e0be5b3d17e4e6917685aa0242ab28b41b8ac568101c04c",
     "date": "2026-12-16"
   },
   "https://techno-japan.media/articles/labyrinth-2026-info.html": {
@@ -68,7 +68,7 @@
     "date": "2026-10-09"
   },
   "https://techno-japan.media/articles/loa-lost-paradise-2026-info.html": {
-    "hash": "a37433d6f61a4fbe6704a516dd20c47fa183eb00aca60a3179575a721ae589a2",
+    "hash": "d4488ab930772a7a6357b7ee2b8b1b0eb54fb00eec24993710e4a2591083b209",
     "date": "2026-08-09"
   },
   "https://techno-japan.media/articles/mutek-jp-2026-info.html": {
@@ -84,7 +84,7 @@
     "date": "2026-12-01"
   },
   "https://techno-japan.media/articles/odyssey-2026-info.html": {
-    "hash": "8dcf9ba61311ec834e5e0506eb27bc860fd55d400fc03650cf61c2f30e4884b6",
+    "hash": "899b9f26714e4a44a455b1b8d974b486edc1cd7570d09cb775ec256d86bb60aa",
     "date": "2026-09-24"
   },
   "https://techno-japan.media/articles/ondoland1012-2026-info.html": {
@@ -95,16 +95,20 @@
     "hash": "506b431cfe0b3b0eeb5fb7aceecf0dbe56f89b1ec8c3e421c7532fcdf4222ff0",
     "date": "2026-09-14"
   },
+  "https://techno-japan.media/articles/p5f-c2c-tokyo-2027-info.html": {
+    "hash": "5dbc62c1cc4de44d0fd3ade49b2245cd6f52b1713005f608bf4c634a42400fe5",
+    "date": "2027-01-02"
+  },
   "https://techno-japan.media/articles/post-20251120.html": {
-    "hash": "a00c91e1dbc3fcf54ece0b81aa3447799024cbe835a87cd7b6a6c7c81226bbdb",
+    "hash": "f457125acfe4387fe4444e4f83aae28ea80a14aa79ff28a3078db66470515470",
     "date": "2026-01-09"
   },
   "https://techno-japan.media/articles/querico-yoyaku-2026-info.html": {
-    "hash": "c1267613a85134b15f0911c5d716aeff05287db22d966cdff45411276fbcd4ed",
+    "hash": "6b77d3a682ed0599a164a180da52de20cc77c592623e9c0d82abae93b3e9cda6",
     "date": "2026-12-15"
   },
   "https://techno-japan.media/articles/rdc-2027-lineup.html": {
-    "hash": "64909978714b708017d791a90a2edb6c353347a1a8df2cba38ac1a5d2e945bf5",
+    "hash": "19bdf56255af6ca765ee80847f2233046152b3c96fee451910387cee8dec38bb",
     "date": "2026-12-05"
   },
   "https://techno-japan.media/articles/rebirth-2026-info.html": {
@@ -140,19 +144,19 @@
     "date": "2026-09-21"
   },
   "https://techno-japan.media/articles/synthasia-chamber-matricaria-2026-info.html": {
-    "hash": "39da30eb6f707734761d97c8a58ba7764c3d38395204be2e2c101cd764143dc4",
+    "hash": "833e1ca82d184620551e9b28ae51c092224aad1953c49ae19483d7d3e17864a8",
     "date": "2026-12-18"
   },
   "https://techno-japan.media/articles/techno-japan-2026-review.html": {
-    "hash": "f2d01060cfe194bc09135d567df35a024a2f7476c8bf562da7ff618d26369cf5",
+    "hash": "67fb2ca7a06a34def546fe2f2af232b3c744adcb8cb2349d91f2c3f5a7af9f73",
     "date": "2026-12-31"
   },
   "https://techno-japan.media/articles/the-vault-denki-bodhisattva-2026-info.html": {
-    "hash": "e8c1b94c444297ef25ccc45c819cad2ee7a79b1165e2860b7c3c25d90146d556",
+    "hash": "0e87ce62b6ee7662d2cae4235ed3da3afb39fec1f4de4bee8d5468ca41a0dbe9",
     "date": "2026-12-07"
   },
   "https://techno-japan.media/articles/topia-2026-info.html": {
-    "hash": "4261ecb877c97e88c8efc32a8016e5c4208294daa99f96e78dac42229ecb59db",
+    "hash": "40a93d8d32f84dadc8e7759595d6224cfcbfece76500eb64a46c50a412d55c59",
     "date": "2026-10-17"
   },
   "https://techno-japan.media/articles/transcendence-2025-report.html": {
@@ -160,7 +164,7 @@
     "date": "2025-06-20"
   },
   "https://techno-japan.media/articles/treak-2026-info.html": {
-    "hash": "2bc3c883f66a4124f44e3c0c786d07cf4344820c6b6b45f2c21574ba395e9128",
+    "hash": "bb6860a9fdb987bfc9efc029358ef182d1e0f432f764de9dd8db0428c5e2fa33",
     "date": "2026-10-10"
   },
   "https://techno-japan.media/articles/weekend-select-2026-12-25.html": {
@@ -376,7 +380,7 @@
     "date": "2026-12-16"
   },
   "https://techno-japan.media/artists/dr-nishimura.html": {
-    "hash": "edb9c88ab31c15e78013c25e64041f552fc78d0ada347fd620026b55a1c9c857",
+    "hash": "dab45bb7579253de8a06c244647e23de27e602197ad27a03d90b49caa4fa6c71",
     "date": "2027-01-02"
   },
   "https://techno-japan.media/artists/dungeoneering.html": {
@@ -480,7 +484,7 @@
     "date": "2027-01-01"
   },
   "https://techno-japan.media/artists/hiyoshi.html": {
-    "hash": "eac90b20a3d6ef7ac7cbb446b3995b68deaa4a0a04a69d64d56201e53ac9323b",
+    "hash": "9c46408d1592e95d13bcfe116af8904ed3fc467105f8b17ec54f34000ec230a0",
     "date": "2027-01-02"
   },
   "https://techno-japan.media/artists/hunee.html": {
@@ -656,7 +660,7 @@
     "date": "2027-01-02"
   },
   "https://techno-japan.media/artists/minilogue.html": {
-    "hash": "46c8abba3b591325d38472cc0a58d216e3d8b00cf93e48e6bb51b8e12dda5f61",
+    "hash": "51cdaef6e62fce5d090a9c3ee829aa5b0ddbe8b700d273cd44c5caf38d07e766",
     "date": "2027-01-02"
   },
   "https://techno-japan.media/artists/minna-no-kimochi.html": {
@@ -812,7 +816,7 @@
     "date": "2027-01-02"
   },
   "https://techno-japan.media/artists/so.html": {
-    "hash": "d9923be98a9efa0c578bc072694b62e310b743db742abf8fe61ada9341756323",
+    "hash": "9e7efc6b60a0241bb25d43ee368bc27aeae925ebd550faa8f2fe3f5e5fb886f5",
     "date": "2027-01-02"
   },
   "https://techno-japan.media/artists/sofia-kourtesis.html": {
@@ -1000,7 +1004,7 @@
     "date": "2026-09-09"
   },
   "https://techno-japan.media/en/articles/kyotophonie-2027-info.html": {
-    "hash": "b81715e9bbd077abb252110c187848fb4138a9df674c208b730fe3f9b36d4fea",
+    "hash": "1b15b264c671c7465c389bc9cba8e6d3d4a080a81b2246e9d11c86e3d70c7cb3",
     "date": "2026-12-16"
   },
   "https://techno-japan.media/en/articles/labyrinth-2026-info.html": {
@@ -1008,7 +1012,7 @@
     "date": "2026-10-09"
   },
   "https://techno-japan.media/en/articles/loa-lost-paradise-2026-info.html": {
-    "hash": "aa513eba457a5d6f629cde4288434403cc80219582e29fce77ef52d6a0033a39",
+    "hash": "70db750fb3cc25d64439cfc70b1f4813955e1f2838854cba379d9c380baa9a7e",
     "date": "2026-08-09"
   },
   "https://techno-japan.media/en/articles/mutek-jp-2026-info.html": {
@@ -1024,7 +1028,7 @@
     "date": "2026-12-01"
   },
   "https://techno-japan.media/en/articles/odyssey-2026-info.html": {
-    "hash": "002027f5322a6fb420d0dc9505c06a3f3ba06cbafcec554a436dc5d6bbd76da6",
+    "hash": "a10dcabc790b61210de1023c4176202bb87975db86bbaf4209928688c7d79b88",
     "date": "2026-09-24"
   },
   "https://techno-japan.media/en/articles/ondoland1012-2026-info.html": {
@@ -1035,16 +1039,20 @@
     "hash": "a75d794d46cbab90560dfd365d96daee3981835dc08f317d2bfc9c1838c84b27",
     "date": "2026-09-14"
   },
+  "https://techno-japan.media/en/articles/p5f-c2c-tokyo-2027-info.html": {
+    "hash": "6f9aba0a33c0771879784ee5cf447f5d2897c07d7517b9b5ae510670353d32ce",
+    "date": "2027-01-02"
+  },
   "https://techno-japan.media/en/articles/post-20251120.html": {
-    "hash": "0051e18189379772c39c4d097fffe23367d5529e2636e1a857a3abb9daefbd3e",
+    "hash": "3467f29b1ddd3197e13e7d4f1db53cea12bb81c38ea8f3a7ff4a1dd30dbc421d",
     "date": "2026-01-09"
   },
   "https://techno-japan.media/en/articles/querico-yoyaku-2026-info.html": {
-    "hash": "f04241218946a340ff753027e2ebf01b0f7930fe2bd86a5fbcd63e1ac3f924dd",
+    "hash": "11d9aa643d03aabf709dd9fc66ca73bc268cfb3a0855259294122ac858d4df6c",
     "date": "2026-12-15"
   },
   "https://techno-japan.media/en/articles/rdc-2027-lineup.html": {
-    "hash": "354fd78728340453135fdd5a50d7d7118ecd8ddfcfd043f14475b250227fe9a1",
+    "hash": "bb268885653d63a9f3ed5f6aefb9e36386ec5875826da87f0aaa74a007360981",
     "date": "2026-12-05"
   },
   "https://techno-japan.media/en/articles/rebirth-2026-info.html": {
@@ -1080,19 +1088,19 @@
     "date": "2026-09-21"
   },
   "https://techno-japan.media/en/articles/synthasia-chamber-matricaria-2026-info.html": {
-    "hash": "bdec6596bb30bab112f53b40537ba134fa719702bb0280fbe870c610191a8908",
+    "hash": "667e4b0a0a28efe7e4c57ee799bedf60540801f2652a4d93a5fd3edbe87fe4a8",
     "date": "2026-12-18"
   },
   "https://techno-japan.media/en/articles/techno-japan-2026-review.html": {
-    "hash": "1c9f7dfc528b56940f51bb417d4147f7971dbf9e978a35067883acb782595e45",
+    "hash": "d73127f34af1733b1d9c84f8006e0de3945f95495382b07c155a84fe1d09236b",
     "date": "2026-12-31"
   },
   "https://techno-japan.media/en/articles/the-vault-denki-bodhisattva-2026-info.html": {
-    "hash": "f3a384ce0e0afc4a4eb38dfb87a84284ae1dd5e49336e2317ef3e6efc03e4764",
+    "hash": "49736704db438b5878e03f4f31306f9297298df913235b7b4efcbb75aff4de82",
     "date": "2026-12-07"
   },
   "https://techno-japan.media/en/articles/topia-2026-info.html": {
-    "hash": "ce4b896bd4da04ebfd657863b52c820eb485349c71e90c09747c2feb2fb4da45",
+    "hash": "720951a10d14b71859c7d985bb5ba0efe955d8b557bd0c65059ece1ff53c841b",
     "date": "2026-10-17"
   },
   "https://techno-japan.media/en/articles/transcendence-2025-report.html": {
@@ -1100,7 +1108,7 @@
     "date": "2025-06-20"
   },
   "https://techno-japan.media/en/articles/treak-2026-info.html": {
-    "hash": "10b101beb8d4eb1a6ff6f77af3d38c7e8a7dc4900d1b45ea911bc2d1d7cbb798",
+    "hash": "62eb5032e6253f80f4df46d8af6840a11b8b92d0bdc16526738861bfb83b82bc",
     "date": "2026-10-10"
   },
   "https://techno-japan.media/en/articles/weekend-select-2026-12-25.html": {
@@ -1316,7 +1324,7 @@
     "date": "2026-12-16"
   },
   "https://techno-japan.media/en/artists/dr-nishimura.html": {
-    "hash": "f1921620e1b9b10c91b691884842b865650105090b5677034c7d033a16117d21",
+    "hash": "7d84d3a7d363d28fb4ff568c5d509f5f6283a6645a6e0e7dec3f9a6b8d58c2ec",
     "date": "2027-01-02"
   },
   "https://techno-japan.media/en/artists/dungeoneering.html": {
@@ -1420,7 +1428,7 @@
     "date": "2027-01-01"
   },
   "https://techno-japan.media/en/artists/hiyoshi.html": {
-    "hash": "db7007506f2761f17ea9adfbface0b190640d0a5805ff1349c81746f4c50c91c",
+    "hash": "fad4e228a19b8851dc8084cff5500c2889382dba789719a56a4ef91458ccdf17",
     "date": "2027-01-02"
   },
   "https://techno-japan.media/en/artists/hunee.html": {
@@ -1596,7 +1604,7 @@
     "date": "2027-01-02"
   },
   "https://techno-japan.media/en/artists/minilogue.html": {
-    "hash": "5167fac846bdf5546e46ef31efd773c60cebf52a6ec6ff2101b1b870a9c426e2",
+    "hash": "6974f4eb009eb596ad2616e0751c8fd77ed1b7815abecd5701e4fc19f67556f6",
     "date": "2027-01-02"
   },
   "https://techno-japan.media/en/artists/minna-no-kimochi.html": {
@@ -1752,7 +1760,7 @@
     "date": "2027-01-02"
   },
   "https://techno-japan.media/en/artists/so.html": {
-    "hash": "e08af4afe2ab9fb56de7a7ef9d915ad7fcaf13584cd6158ed9f6884b5105b4a8",
+    "hash": "a87f84ba8231cf6be3368ca9881fd84a489cb6c80a3f20dc4c980d5c90e2f525",
     "date": "2027-01-02"
   },
   "https://techno-japan.media/en/artists/sofia-kourtesis.html": {
@@ -2268,11 +2276,11 @@
     "date": "2026-12-16"
   },
   "https://techno-japan.media/en/index.html": {
-    "hash": "12504accee2562277596e83159834f9110442131ca73dae2291b1eb9ea261e49",
+    "hash": "3fc9226cf537ec0bf686a5ea2fd93c096882bdd21294ca49774ac9c499ceac2b",
     "date": "2027-01-02"
   },
   "https://techno-japan.media/en/news.html": {
-    "hash": "5ff1a06c2cfaa45ee1aa71d4eb5565e772f404c04a5514022f255289ea7211fd",
+    "hash": "1f3bf2f81ab959827621d9a4eb8ba2e8c95ec1e72525312f1079ce531132696c",
     "date": "2027-01-02"
   },
   "https://techno-japan.media/en/submit.html": {
@@ -3112,7 +3120,7 @@
     "date": "2026-12-16"
   },
   "https://techno-japan.media/news.html": {
-    "hash": "5bace1fbc6aedac699392c081d5b7b43935b7985e71527e65d070135490e46ec",
+    "hash": "86626474b55fbaf22999a6f3e4d04dcf946dc7b396756b2b422daaf059fe5942",
     "date": "2027-01-02"
   },
   "https://techno-japan.media/submit.html": {

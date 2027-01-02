@@ -5,8 +5,8 @@
     <link>https://techno-japan.media</link>
     <description>Japan&apos;s underground techno and house music media platform.</description>
     <language>ja-JP</language>
-    <lastBuildDate>Sat, 02 Jan 2027 03:02:59 +0900</lastBuildDate>
-    <!-- items-hash: a43abd37bd3f0167936dc4fc5c1b9fbf238fad71f1211004d98ed292a8bfff8b -->
+    <lastBuildDate>Sat, 02 Jan 2027 19:49:45 +0900</lastBuildDate>
+    <!-- items-hash: c31bdba226a679959e705099dad31d590e6609da96f9ee0aebb2916aab60933c -->
     <atom:link href="https://techno-japan.media/rss.xml" rel="self" type="application/rss+xml"/>
     <item>
       <title>Nippachi Festival</title>
@@ -454,6 +454,14 @@
       <guid isPermaLink="true">https://techno-japan.media/articles/techno-japan-2026-review.html</guid>
       <pubDate>Thu, 31 Dec 2026 00:00:00 +0900</pubDate>
       <category>COLUMN</category>
+      <description></description>
+    </item>
+    <item>
+      <title>P5F X C2C TOKYO | トリノのC2Cと東京のP5Fが、音楽イベントのつくり手を1年かけて育てる</title>
+      <link>https://techno-japan.media/articles/p5f-c2c-tokyo-2027-info.html</link>
+      <guid isPermaLink="true">https://techno-japan.media/articles/p5f-c2c-tokyo-2027-info.html</guid>
+      <pubDate>Sat, 02 Jan 2027 18:16:56 +0900</pubDate>
+      <category>NEWS</category>
       <description></description>
     </item>
   </channel>

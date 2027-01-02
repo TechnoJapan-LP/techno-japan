@@ -2,6 +2,28 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://techno-japan.media/articles/p5f-c2c-tokyo-2027-info.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TECHNO JAPAN</news:name>
+        <news:language>ja</news:language>
+      </news:publication>
+      <news:publication_date>2027-01-02T18:16:56+09:00</news:publication_date>
+      <news:title>P5F X C2C TOKYO | トリノのC2Cと東京のP5Fが、音楽イベントのつくり手を1年かけて育てる</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://techno-japan.media/en/articles/p5f-c2c-tokyo-2027-info.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>TECHNO JAPAN</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2027-01-02T18:16:56+09:00</news:publication_date>
+      <news:title>P5F X C2C TOKYO | Turin's C2C and Tokyo's P5F open a year-long lab for event makers</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://techno-japan.media/articles/techno-japan-2026-review.html</loc>
   </url>
   <url>

@@ -2623,6 +2623,9 @@ function articlePage(a, resolveEntities, lang = 'ja', festivals = [], editionsBy
     const data = original.festivalId && Object.hasOwn(festivalData || {}, original.festivalId)
       ? festivalData[original.festivalId] : null;
     const event = resolveEvent(original, data, lang, null, undefined, placeJa);
+    /* 日程未定（TBA YYYY-MM）は Event を出さない。startDate は Google の必須項目で、
+       日付の無い Event は check_jsonld.mjs が止める。カードの表示はそのまま残る。 */
+    if (!event.date.start) return null;
     const eventFestivalId = String(event.festivalId ? (data ? event.festivalId : '') : festivalId).trim();
     const eventFestival = eventFestivalId
       ? (festivals || []).find((f) => String(f.id) === eventFestivalId && isPublishedFestival(f))
@@ -2634,9 +2637,8 @@ function articlePage(a, resolveEntities, lang = 'ja', festivals = [], editionsBy
       '@context': 'https://schema.org',
       '@type': 'Event',
       name: event.name,
-      ...(event.date.start
-        ? { startDate: event.date.start, endDate: event.date.end || event.date.start }
-        : event.enriched && event.date.tba ? { startDate: event.date.tba } : {}),
+      startDate: event.date.start,
+      endDate: event.date.end || event.date.start,
       location: venue
         ? {
             '@type': 'Place',
@@ -2660,7 +2662,7 @@ function articlePage(a, resolveEntities, lang = 'ja', festivals = [], editionsBy
         ? { performer: (event.artists.length ? event.artists : festivalData[event.festivalId].lineup).map((name) => ({ '@type': 'Person', name })) }
         : {}),
     };
-  });
+  }).filter(Boolean);
 
   const updatedDate = String(a.updatedAt || '').trim();
   const updatedHtml = updatedDate && updatedDate !== String(a.date || '').trim()
