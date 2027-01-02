@@ -262,6 +262,8 @@ html.tj-venues-hydrating .hub-toolbar[hidden] {
 @media (max-width: 900px) {
   .hub-toolbar::after, .hub-panel { left: 16px; right: 16px; }
   #venue-regions:has(.hub-areas) { width: auto; }
+  /* 絞り込みの線と地方のボタンの間。編集部の希望で詰めて 8px（2027-01-02）。 */
+  #venues-list-view .venues-featured-section { padding-top: 8px; }
   .hub-option { padding-inline: 8px; }
   /* スマホは2本の指で拡大できるので、狭い地図にボタンを置かない。 */
   .venue-map-zoom { display: none; }
