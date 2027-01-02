@@ -1,6 +1,6 @@
 {
-  "_generatedAt": "2027-01-01T18:18:23.405Z",
-  "count": 5316,
+  "_generatedAt": "2027-01-02T10:05:11.648Z",
+  "count": 5499,
   "items": [
     {
       "EDITION_ID": "waifu-2026",
@@ -3665,6 +3665,7 @@
     {
       "EDITION_ID": "rural-2026",
       "ARTIST_ID": "kiss-nuka",
+      "ACT_LABEL": "Kiss Nuka",
       "SET_TYPE": "dj",
       "SORT": "12"
     },
@@ -11926,6 +11927,7 @@
     },
     {
       "EDITION_ID": "rainbow-disco-club-2013",
+      "ARTIST_ID": "dj-sodeyama",
       "ACT_LABEL": "The People In Fog",
       "SET_TYPE": "live",
       "STAGE": "THE TOP",
@@ -18297,6 +18299,7 @@
     },
     {
       "EDITION_ID": "rural-2014",
+      "ARTIST_ID": "anthony-linell",
       "ACT_LABEL": "Abdulla Rashim",
       "SET_TYPE": "dj",
       "SORT": "1"
@@ -19836,7 +19839,7 @@
     },
     {
       "EDITION_ID": "rural-2022",
-      "ACT_LABEL": "120",
+      "ACT_LABEL": "0120",
       "SET_TYPE": "dj",
       "SORT": "25"
     },
@@ -19860,12 +19863,6 @@
       "ACT_LABEL": "DJ Yazi",
       "SET_TYPE": "dj",
       "SORT": "3"
-    },
-    {
-      "EDITION_ID": "rural-2023",
-      "ACT_LABEL": "Fumiya Tanaka",
-      "SET_TYPE": "dj",
-      "SORT": "4"
     },
     {
       "EDITION_ID": "rural-2023",
@@ -19979,13 +19976,6 @@
       "ACT_LABEL": "Compuma",
       "SET_TYPE": "dj",
       "SORT": "22"
-    },
-    {
-      "EDITION_ID": "rural-2023",
-      "ARTIST_ID": "dr-nishimura",
-      "ACT_LABEL": "Dr. Nishimura",
-      "SET_TYPE": "dj",
-      "SORT": "23"
     },
     {
       "EDITION_ID": "rural-2023",
@@ -20736,12 +20726,6 @@
     },
     {
       "EDITION_ID": "labyrinth-2012",
-      "ACT_LABEL": "Emeralds",
-      "SET_TYPE": "dj",
-      "SORT": "4"
-    },
-    {
-      "EDITION_ID": "labyrinth-2012",
       "ACT_LABEL": "Atom™",
       "SET_TYPE": "dj",
       "SORT": "5"
@@ -21170,12 +21154,6 @@
     },
     {
       "EDITION_ID": "labyrinth-2019",
-      "ACT_LABEL": "The Transcendence Orchestra",
-      "SET_TYPE": "live",
-      "SORT": "4"
-    },
-    {
-      "EDITION_ID": "labyrinth-2019",
       "ACT_LABEL": "Steve Bicknell",
       "SET_TYPE": "dj",
       "SORT": "5"
@@ -21195,22 +21173,10 @@
     },
     {
       "EDITION_ID": "labyrinth-2019",
-      "ACT_LABEL": "Batu",
-      "SET_TYPE": "dj",
-      "SORT": "8"
-    },
-    {
-      "EDITION_ID": "labyrinth-2019",
       "ARTIST_ID": "jonathan-fitoussi",
       "ACT_LABEL": "Jonathan Fitoussi",
       "SET_TYPE": "live",
       "SORT": "9"
-    },
-    {
-      "EDITION_ID": "labyrinth-2019",
-      "ACT_LABEL": "Grand River",
-      "SET_TYPE": "live",
-      "SORT": "10"
     },
     {
       "EDITION_ID": "labyrinth-2019",
@@ -21230,13 +21196,6 @@
       "ACT_LABEL": "Steve Good",
       "SET_TYPE": "live",
       "SORT": "13"
-    },
-    {
-      "EDITION_ID": "labyrinth-2019",
-      "ARTIST_ID": "hiyoshi",
-      "ACT_LABEL": "Hiyoshi",
-      "SET_TYPE": "dj",
-      "SORT": "14"
     },
     {
       "EDITION_ID": "labyrinth-2022",
@@ -28072,12 +28031,6 @@
     },
     {
       "EDITION_ID": "labyrinth-2008",
-      "ACT_LABEL": "Tyrant",
-      "SET_TYPE": "dj",
-      "SORT": "13"
-    },
-    {
-      "EDITION_ID": "labyrinth-2008",
       "ACT_LABEL": "Dave Mothersole",
       "SET_TYPE": "dj",
       "SORT": "14"
@@ -34495,6 +34448,1189 @@
       "EDITION_ID": "e-groove-2026-2",
       "ACT_LABEL": "Tosho",
       "SET_TYPE": "live",
+      "SORT": "9"
+    },
+    {
+      "EDITION_ID": "labyrinth-2009",
+      "ACT_LABEL": "natural/electronic.system",
+      "SET_TYPE": "dj",
+      "SORT": "14"
+    },
+    {
+      "EDITION_ID": "labyrinth-2009",
+      "ACT_LABEL": "Eavesdropper",
+      "SET_TYPE": "dj",
+      "SORT": "15"
+    },
+    {
+      "EDITION_ID": "labyrinth-2009",
+      "ARTIST_ID": "so",
+      "ACT_LABEL": "So",
+      "SET_TYPE": "dj",
+      "SORT": "16"
+    },
+    {
+      "EDITION_ID": "labyrinth-2009",
+      "ARTIST_ID": "hiyoshi",
+      "ACT_LABEL": "Hiyoshi",
+      "SET_TYPE": "dj",
+      "SORT": "17"
+    },
+    {
+      "EDITION_ID": "labyrinth-2010",
+      "ARTIST_ID": "so",
+      "ACT_LABEL": "So",
+      "SET_TYPE": "dj",
+      "SORT": "16"
+    },
+    {
+      "EDITION_ID": "labyrinth-2010",
+      "ARTIST_ID": "hiyoshi",
+      "ACT_LABEL": "Hiyoshi",
+      "SET_TYPE": "dj",
+      "SORT": "17"
+    },
+    {
+      "EDITION_ID": "labyrinth-2011",
+      "ACT_LABEL": "Atom™ & Pink Elln",
+      "SET_TYPE": "live",
+      "SORT": "13"
+    },
+    {
+      "EDITION_ID": "labyrinth-2011",
+      "ARTIST_ID": "so",
+      "ACT_LABEL": "So",
+      "SET_TYPE": "dj",
+      "SORT": "14"
+    },
+    {
+      "EDITION_ID": "labyrinth-2011",
+      "ARTIST_ID": "hiyoshi",
+      "ACT_LABEL": "Hiyoshi",
+      "SET_TYPE": "dj",
+      "SORT": "15"
+    },
+    {
+      "EDITION_ID": "labyrinth-2012",
+      "ARTIST_ID": "so",
+      "ACT_LABEL": "So",
+      "SET_TYPE": "dj",
+      "SORT": "14"
+    },
+    {
+      "EDITION_ID": "labyrinth-2012",
+      "ARTIST_ID": "hiyoshi",
+      "ACT_LABEL": "Hiyoshi",
+      "SET_TYPE": "dj",
+      "SORT": "15"
+    },
+    {
+      "EDITION_ID": "labyrinth-2013",
+      "ACT_LABEL": "Imaginary Softwoods",
+      "SET_TYPE": "live",
+      "SORT": "11"
+    },
+    {
+      "EDITION_ID": "labyrinth-2013",
+      "ACT_LABEL": "Atom™",
+      "SET_TYPE": "live",
+      "SORT": "12"
+    },
+    {
+      "EDITION_ID": "labyrinth-2013",
+      "ARTIST_ID": "so",
+      "ACT_LABEL": "So",
+      "SET_TYPE": "dj",
+      "SORT": "13"
+    },
+    {
+      "EDITION_ID": "labyrinth-2013",
+      "ARTIST_ID": "hiyoshi",
+      "ACT_LABEL": "Hiyoshi",
+      "SET_TYPE": "dj",
+      "SORT": "14"
+    },
+    {
+      "EDITION_ID": "labyrinth-2014",
+      "ARTIST_ID": "so",
+      "ACT_LABEL": "So",
+      "SET_TYPE": "dj",
+      "SORT": "16"
+    },
+    {
+      "EDITION_ID": "labyrinth-2014",
+      "ARTIST_ID": "hiyoshi",
+      "ACT_LABEL": "Hiyoshi",
+      "SET_TYPE": "dj",
+      "SORT": "17"
+    },
+    {
+      "EDITION_ID": "labyrinth-2015",
+      "ACT_LABEL": "John Elliott",
+      "SET_TYPE": "dj",
+      "SORT": "13"
+    },
+    {
+      "EDITION_ID": "labyrinth-2015",
+      "ARTIST_ID": "so",
+      "ACT_LABEL": "So",
+      "SET_TYPE": "dj",
+      "SORT": "14"
+    },
+    {
+      "EDITION_ID": "labyrinth-2015",
+      "ARTIST_ID": "hiyoshi",
+      "ACT_LABEL": "Hiyoshi",
+      "SET_TYPE": "dj",
+      "SORT": "15"
+    },
+    {
+      "EDITION_ID": "labyrinth-2016",
+      "ACT_LABEL": "Ishq",
+      "SET_TYPE": "live",
+      "SORT": "10"
+    },
+    {
+      "EDITION_ID": "labyrinth-2016",
+      "ACT_LABEL": "John Elliott",
+      "SET_TYPE": "dj",
+      "SORT": "11"
+    },
+    {
+      "EDITION_ID": "labyrinth-2016",
+      "ARTIST_ID": "so",
+      "ACT_LABEL": "So",
+      "SET_TYPE": "dj",
+      "SORT": "12"
+    },
+    {
+      "EDITION_ID": "labyrinth-2016",
+      "ARTIST_ID": "hiyoshi",
+      "ACT_LABEL": "Hiyoshi",
+      "SET_TYPE": "dj",
+      "SORT": "13"
+    },
+    {
+      "EDITION_ID": "labyrinth-2017",
+      "ACT_LABEL": "Ishq",
+      "SET_TYPE": "live",
+      "SORT": "11"
+    },
+    {
+      "EDITION_ID": "labyrinth-2017",
+      "ARTIST_ID": "so",
+      "ACT_LABEL": "So",
+      "SET_TYPE": "dj",
+      "SORT": "12"
+    },
+    {
+      "EDITION_ID": "labyrinth-2017",
+      "ARTIST_ID": "hiyoshi",
+      "ACT_LABEL": "Hiyoshi",
+      "SET_TYPE": "dj",
+      "SORT": "13"
+    },
+    {
+      "EDITION_ID": "rural-2012",
+      "ACT_LABEL": "Claudio PRC",
+      "SET_TYPE": "dj",
+      "SORT": "8"
+    },
+    {
+      "EDITION_ID": "rural-2012",
+      "ACT_LABEL": "Ness",
+      "SET_TYPE": "dj",
+      "SORT": "9"
+    },
+    {
+      "EDITION_ID": "rural-2013",
+      "ACT_LABEL": "Cezar",
+      "SET_TYPE": "dj",
+      "SORT": "24"
+    },
+    {
+      "EDITION_ID": "rural-2013",
+      "ARTIST_ID": "kohei",
+      "ACT_LABEL": "Kohei",
+      "SET_TYPE": "dj",
+      "SORT": "25"
+    },
+    {
+      "EDITION_ID": "rural-2013",
+      "ACT_LABEL": "Ko Umehara",
+      "SET_TYPE": "dj",
+      "SORT": "26"
+    },
+    {
+      "EDITION_ID": "rural-2013",
+      "ACT_LABEL": "OZMZO",
+      "SET_TYPE": "dj",
+      "SORT": "27"
+    },
+    {
+      "EDITION_ID": "rural-2013",
+      "ACT_LABEL": "chariwot",
+      "SET_TYPE": "dj",
+      "SORT": "28"
+    },
+    {
+      "EDITION_ID": "rural-2013",
+      "ACT_LABEL": "KOYASU",
+      "SET_TYPE": "live",
+      "SORT": "29"
+    },
+    {
+      "EDITION_ID": "rural-2013",
+      "ACT_LABEL": "DJ FUNNEL",
+      "SET_TYPE": "dj",
+      "SORT": "30"
+    },
+    {
+      "EDITION_ID": "rural-2013",
+      "ACT_LABEL": "morissy",
+      "SET_TYPE": "dj",
+      "SORT": "31"
+    },
+    {
+      "EDITION_ID": "rural-2013",
+      "ACT_LABEL": "Matsusaka Daisuke",
+      "SET_TYPE": "dj",
+      "SORT": "32"
+    },
+    {
+      "EDITION_ID": "rural-2013",
+      "ACT_LABEL": "7e",
+      "SET_TYPE": "dj",
+      "SORT": "33"
+    },
+    {
+      "EDITION_ID": "rural-2013",
+      "ACT_LABEL": "Killy",
+      "SET_TYPE": "dj",
+      "SORT": "34"
+    },
+    {
+      "EDITION_ID": "rural-2013",
+      "ACT_LABEL": "KOMATSU",
+      "SET_TYPE": "dj",
+      "SORT": "35"
+    },
+    {
+      "EDITION_ID": "rural-2013",
+      "ACT_LABEL": "KOBA",
+      "SET_TYPE": "dj",
+      "SORT": "36"
+    },
+    {
+      "EDITION_ID": "rural-2013",
+      "ACT_LABEL": "circus",
+      "SET_TYPE": "dj",
+      "SORT": "37"
+    },
+    {
+      "EDITION_ID": "rural-2013",
+      "ACT_LABEL": "'NOV'",
+      "SET_TYPE": "dj",
+      "SORT": "38"
+    },
+    {
+      "EDITION_ID": "rural-2013",
+      "ACT_LABEL": "Okuda",
+      "SET_TYPE": "dj",
+      "SORT": "39"
+    },
+    {
+      "EDITION_ID": "rural-2013",
+      "ACT_LABEL": "Bruna",
+      "SET_TYPE": "dj",
+      "SORT": "40"
+    },
+    {
+      "EDITION_ID": "rural-2013",
+      "ACT_LABEL": "RYO",
+      "SET_TYPE": "dj",
+      "SORT": "41"
+    },
+    {
+      "EDITION_ID": "rural-2013",
+      "ACT_LABEL": "Nao",
+      "SET_TYPE": "dj",
+      "SORT": "42"
+    },
+    {
+      "EDITION_ID": "rural-2013",
+      "ACT_LABEL": "Maki Shimoda",
+      "SET_TYPE": "dj",
+      "SORT": "43"
+    },
+    {
+      "EDITION_ID": "rural-2013",
+      "ACT_LABEL": "SECO",
+      "SET_TYPE": "dj",
+      "SORT": "44"
+    },
+    {
+      "EDITION_ID": "rural-2013",
+      "ACT_LABEL": "YASU",
+      "SET_TYPE": "dj",
+      "SORT": "45"
+    },
+    {
+      "EDITION_ID": "rural-2013",
+      "ACT_LABEL": "Shimano",
+      "SET_TYPE": "dj",
+      "SORT": "46"
+    },
+    {
+      "EDITION_ID": "rural-2014",
+      "ACT_LABEL": "AIDA",
+      "SET_TYPE": "dj",
+      "SORT": "30"
+    },
+    {
+      "EDITION_ID": "rural-2014",
+      "ACT_LABEL": "BRUNA",
+      "SET_TYPE": "dj",
+      "SORT": "31"
+    },
+    {
+      "EDITION_ID": "rural-2014",
+      "ACT_LABEL": "circus",
+      "SET_TYPE": "dj",
+      "SORT": "32"
+    },
+    {
+      "EDITION_ID": "rural-2014",
+      "ACT_LABEL": "ENA",
+      "SET_TYPE": "dj",
+      "SORT": "33"
+    },
+    {
+      "EDITION_ID": "rural-2014",
+      "ACT_LABEL": "GATE",
+      "SET_TYPE": "live",
+      "SORT": "34"
+    },
+    {
+      "EDITION_ID": "rural-2014",
+      "ACT_LABEL": "Kakiuchi",
+      "SET_TYPE": "dj",
+      "SORT": "35"
+    },
+    {
+      "EDITION_ID": "rural-2014",
+      "ACT_LABEL": "KOBA",
+      "SET_TYPE": "dj",
+      "SORT": "36"
+    },
+    {
+      "EDITION_ID": "rural-2014",
+      "ACT_LABEL": "Ko Umehara",
+      "SET_TYPE": "dj",
+      "SORT": "37"
+    },
+    {
+      "EDITION_ID": "rural-2014",
+      "ACT_LABEL": "Matsusaka Daisuke",
+      "SET_TYPE": "dj",
+      "SORT": "38"
+    },
+    {
+      "EDITION_ID": "rural-2014",
+      "ACT_LABEL": "Naoki",
+      "SET_TYPE": "dj",
+      "SORT": "39"
+    },
+    {
+      "EDITION_ID": "rural-2014",
+      "ACT_LABEL": "'NOV'",
+      "SET_TYPE": "dj",
+      "SORT": "40"
+    },
+    {
+      "EDITION_ID": "rural-2014",
+      "ACT_LABEL": "OZMZO",
+      "SET_TYPE": "dj",
+      "SORT": "41"
+    },
+    {
+      "EDITION_ID": "rural-2014",
+      "ACT_LABEL": "raudica",
+      "SET_TYPE": "live",
+      "SORT": "42"
+    },
+    {
+      "EDITION_ID": "rural-2014",
+      "ACT_LABEL": "sali",
+      "SET_TYPE": "dj",
+      "SORT": "43"
+    },
+    {
+      "EDITION_ID": "rural-2014",
+      "ACT_LABEL": "SECO",
+      "SET_TYPE": "dj",
+      "SORT": "44"
+    },
+    {
+      "EDITION_ID": "rural-2014",
+      "ACT_LABEL": "Shimano",
+      "SET_TYPE": "dj",
+      "SORT": "45"
+    },
+    {
+      "EDITION_ID": "rural-2014",
+      "ACT_LABEL": "TEANT",
+      "SET_TYPE": "dj",
+      "SORT": "46"
+    },
+    {
+      "EDITION_ID": "rural-2014",
+      "ARTIST_ID": "kohei",
+      "ACT_LABEL": "Kohei",
+      "SET_TYPE": "dj",
+      "SORT": "47"
+    },
+    {
+      "EDITION_ID": "rural-2014",
+      "ACT_LABEL": "KO-JAX",
+      "SET_TYPE": "dj",
+      "SORT": "48"
+    },
+    {
+      "EDITION_ID": "rural-2014",
+      "ACT_LABEL": "Nao",
+      "SET_TYPE": "dj",
+      "SORT": "49"
+    },
+    {
+      "EDITION_ID": "rural-2014",
+      "ACT_LABEL": "YOSHIKI",
+      "SET_TYPE": "dj",
+      "SORT": "50"
+    },
+    {
+      "EDITION_ID": "rural-2015",
+      "ACT_LABEL": "Albert Kohein",
+      "SET_TYPE": "dj",
+      "SORT": "38"
+    },
+    {
+      "EDITION_ID": "rural-2015",
+      "ACT_LABEL": "CHIRO",
+      "SET_TYPE": "dj",
+      "SORT": "39"
+    },
+    {
+      "EDITION_ID": "rural-2015",
+      "ACT_LABEL": "Fabio",
+      "SET_TYPE": "dj",
+      "SORT": "40"
+    },
+    {
+      "EDITION_ID": "rural-2015",
+      "ACT_LABEL": "jitsumitsu",
+      "SET_TYPE": "dj",
+      "SORT": "41"
+    },
+    {
+      "EDITION_ID": "rural-2015",
+      "ACT_LABEL": "KOBA",
+      "SET_TYPE": "live",
+      "SORT": "42"
+    },
+    {
+      "EDITION_ID": "rural-2015",
+      "ACT_LABEL": "Matsusaka Daisuke",
+      "SET_TYPE": "dj",
+      "SORT": "43"
+    },
+    {
+      "EDITION_ID": "rural-2015",
+      "ACT_LABEL": "Michihiko Ishidomaru",
+      "SET_TYPE": "dj",
+      "SORT": "44"
+    },
+    {
+      "EDITION_ID": "rural-2015",
+      "ACT_LABEL": "'NOV'",
+      "SET_TYPE": "dj",
+      "SORT": "45"
+    },
+    {
+      "EDITION_ID": "rural-2015",
+      "ACT_LABEL": "R N S T",
+      "SET_TYPE": "live",
+      "SORT": "46"
+    },
+    {
+      "EDITION_ID": "rural-2015",
+      "ACT_LABEL": "Shimano",
+      "SET_TYPE": "dj",
+      "SORT": "47"
+    },
+    {
+      "EDITION_ID": "rural-2015",
+      "ACT_LABEL": "Stone Neck",
+      "SET_TYPE": "dj",
+      "SORT": "48"
+    },
+    {
+      "EDITION_ID": "rural-2015",
+      "ARTIST_ID": "yuta",
+      "SET_TYPE": "dj",
+      "SORT": "49"
+    },
+    {
+      "EDITION_ID": "rural-2015",
+      "ACT_LABEL": "Nao",
+      "SET_TYPE": "dj",
+      "SORT": "50"
+    },
+    {
+      "EDITION_ID": "rural-2015",
+      "ACT_LABEL": "SECO",
+      "SET_TYPE": "dj",
+      "SORT": "51"
+    },
+    {
+      "EDITION_ID": "rural-2016",
+      "ARTIST_ID": "cmt",
+      "ACT_LABEL": "CMT",
+      "SET_TYPE": "dj",
+      "SORT": "41"
+    },
+    {
+      "EDITION_ID": "rural-2016",
+      "ACT_LABEL": "Chee Shimizu",
+      "SET_TYPE": "dj",
+      "SORT": "42"
+    },
+    {
+      "EDITION_ID": "rural-2016",
+      "ACT_LABEL": "R N S T",
+      "SET_TYPE": "live",
+      "SORT": "43"
+    },
+    {
+      "EDITION_ID": "rural-2016",
+      "ACT_LABEL": "Apollo",
+      "SET_TYPE": "dj",
+      "SORT": "44"
+    },
+    {
+      "EDITION_ID": "rural-2016",
+      "ACT_LABEL": "halptribe",
+      "SET_TYPE": "dj",
+      "SORT": "45"
+    },
+    {
+      "EDITION_ID": "rural-2016",
+      "ACT_LABEL": "Stone Neck",
+      "SET_TYPE": "dj",
+      "SORT": "46"
+    },
+    {
+      "EDITION_ID": "rural-2016",
+      "ACT_LABEL": "C_Olvrin",
+      "SET_TYPE": "dj",
+      "SORT": "47"
+    },
+    {
+      "EDITION_ID": "rural-2016",
+      "ACT_LABEL": "Matsusaka Daisuke",
+      "SET_TYPE": "dj",
+      "SORT": "48"
+    },
+    {
+      "EDITION_ID": "rural-2016",
+      "ACT_LABEL": "BLACKMAMBA",
+      "SET_TYPE": "dj",
+      "SORT": "49"
+    },
+    {
+      "EDITION_ID": "rural-2016",
+      "ACT_LABEL": "ARARE",
+      "SET_TYPE": "dj",
+      "SORT": "50"
+    },
+    {
+      "EDITION_ID": "rural-2016",
+      "ACT_LABEL": "'NOV'",
+      "SET_TYPE": "dj",
+      "SORT": "51"
+    },
+    {
+      "EDITION_ID": "rural-2016",
+      "ACT_LABEL": "SECO",
+      "SET_TYPE": "dj",
+      "SORT": "52"
+    },
+    {
+      "EDITION_ID": "rural-2016",
+      "ACT_LABEL": "Shimano",
+      "SET_TYPE": "dj",
+      "SORT": "53"
+    },
+    {
+      "EDITION_ID": "rural-2016",
+      "ACT_LABEL": "KOBA",
+      "SET_TYPE": "dj",
+      "SORT": "54"
+    },
+    {
+      "EDITION_ID": "rural-2016",
+      "ACT_LABEL": "Nao",
+      "SET_TYPE": "dj",
+      "SORT": "55"
+    },
+    {
+      "EDITION_ID": "rural-2017",
+      "ACT_LABEL": "Apollo",
+      "SET_TYPE": "dj",
+      "SORT": "37"
+    },
+    {
+      "EDITION_ID": "rural-2017",
+      "ACT_LABEL": "halptribe",
+      "SET_TYPE": "dj",
+      "SORT": "38"
+    },
+    {
+      "EDITION_ID": "rural-2017",
+      "ACT_LABEL": "Ko Umehara",
+      "SET_TYPE": "dj",
+      "SORT": "39"
+    },
+    {
+      "EDITION_ID": "rural-2017",
+      "ACT_LABEL": "Stone Neck",
+      "SET_TYPE": "dj",
+      "SORT": "40"
+    },
+    {
+      "EDITION_ID": "rural-2017",
+      "ACT_LABEL": "Matsusaka Daisuke",
+      "SET_TYPE": "dj",
+      "SORT": "41"
+    },
+    {
+      "EDITION_ID": "rural-2017",
+      "ACT_LABEL": "C_Olvrin",
+      "SET_TYPE": "dj",
+      "SORT": "42"
+    },
+    {
+      "EDITION_ID": "rural-2017",
+      "ACT_LABEL": "R N S T",
+      "SET_TYPE": "live",
+      "SORT": "43"
+    },
+    {
+      "EDITION_ID": "rural-2017",
+      "ARTIST_ID": "mimu",
+      "ACT_LABEL": "Mimu",
+      "SET_TYPE": "dj",
+      "SORT": "44"
+    },
+    {
+      "EDITION_ID": "rural-2017",
+      "ACT_LABEL": "Nari",
+      "SET_TYPE": "dj",
+      "SORT": "45"
+    },
+    {
+      "EDITION_ID": "rural-2017",
+      "ACT_LABEL": "Shimano",
+      "SET_TYPE": "dj",
+      "SORT": "46"
+    },
+    {
+      "EDITION_ID": "rural-2017",
+      "ACT_LABEL": "Yuki Moriyama",
+      "SET_TYPE": "dj",
+      "SORT": "47"
+    },
+    {
+      "EDITION_ID": "rural-2017",
+      "ACT_LABEL": "SECO",
+      "SET_TYPE": "dj",
+      "SORT": "48"
+    },
+    {
+      "EDITION_ID": "rural-2017",
+      "ACT_LABEL": "Takahashi",
+      "SET_TYPE": "dj",
+      "SORT": "49"
+    },
+    {
+      "EDITION_ID": "rural-2017",
+      "ACT_LABEL": "Nao",
+      "SET_TYPE": "dj",
+      "SORT": "50"
+    },
+    {
+      "EDITION_ID": "rural-2017",
+      "ACT_LABEL": "YOSHIKI",
+      "SET_TYPE": "dj",
+      "SORT": "51"
+    },
+    {
+      "EDITION_ID": "rural-2017",
+      "ARTIST_ID": "kohei",
+      "ACT_LABEL": "Kohei",
+      "SET_TYPE": "dj",
+      "SORT": "52"
+    },
+    {
+      "EDITION_ID": "rural-2017",
+      "ACT_LABEL": "KOBA",
+      "SET_TYPE": "dj",
+      "SORT": "53"
+    },
+    {
+      "EDITION_ID": "rural-2017",
+      "ACT_LABEL": "BLACKMAMBA",
+      "SET_TYPE": "dj",
+      "SORT": "54"
+    },
+    {
+      "EDITION_ID": "rural-2018",
+      "ACT_LABEL": "YOSHIKI",
+      "SET_TYPE": "dj",
+      "SORT": "50"
+    },
+    {
+      "EDITION_ID": "rural-2018",
+      "ARTIST_ID": "kohei",
+      "ACT_LABEL": "Kohei",
+      "SET_TYPE": "dj",
+      "SORT": "51"
+    },
+    {
+      "EDITION_ID": "rural-2018",
+      "ACT_LABEL": "Apollo",
+      "SET_TYPE": "dj",
+      "SORT": "52"
+    },
+    {
+      "EDITION_ID": "rural-2018",
+      "ACT_LABEL": "Nari",
+      "SET_TYPE": "dj",
+      "SORT": "53"
+    },
+    {
+      "EDITION_ID": "rural-2018",
+      "ACT_LABEL": "Naoki Takebayashi",
+      "SET_TYPE": "dj",
+      "SORT": "54"
+    },
+    {
+      "EDITION_ID": "rural-2018",
+      "ACT_LABEL": "C_Olvrin",
+      "SET_TYPE": "dj",
+      "SORT": "55"
+    },
+    {
+      "EDITION_ID": "rural-2018",
+      "ACT_LABEL": "halptribe",
+      "SET_TYPE": "dj",
+      "SORT": "56"
+    },
+    {
+      "EDITION_ID": "rural-2018",
+      "ACT_LABEL": "KOBA",
+      "SET_TYPE": "dj",
+      "SORT": "57"
+    },
+    {
+      "EDITION_ID": "rural-2018",
+      "ACT_LABEL": "Ko Umehara",
+      "SET_TYPE": "dj",
+      "SORT": "58"
+    },
+    {
+      "EDITION_ID": "rural-2018",
+      "ACT_LABEL": "CICA",
+      "SET_TYPE": "dj",
+      "SORT": "59"
+    },
+    {
+      "EDITION_ID": "rural-2018",
+      "ARTIST_ID": "mimu",
+      "ACT_LABEL": "Mimu",
+      "SET_TYPE": "dj",
+      "SORT": "60"
+    },
+    {
+      "EDITION_ID": "rural-2018",
+      "ACT_LABEL": "Nao",
+      "SET_TYPE": "dj",
+      "SORT": "61"
+    },
+    {
+      "EDITION_ID": "rural-2018",
+      "ACT_LABEL": "R N S T",
+      "SET_TYPE": "live",
+      "SORT": "62"
+    },
+    {
+      "EDITION_ID": "rural-2018",
+      "ACT_LABEL": "Silentwave",
+      "SET_TYPE": "live",
+      "SORT": "63"
+    },
+    {
+      "EDITION_ID": "rural-2018",
+      "ACT_LABEL": "Stone Neck",
+      "SET_TYPE": "dj",
+      "SORT": "64"
+    },
+    {
+      "EDITION_ID": "rural-2018",
+      "ACT_LABEL": "Takahashi",
+      "SET_TYPE": "dj",
+      "SORT": "65"
+    },
+    {
+      "EDITION_ID": "rural-2018",
+      "ACT_LABEL": "YUI",
+      "SET_TYPE": "dj",
+      "SORT": "66"
+    },
+    {
+      "EDITION_ID": "rural-2018",
+      "ACT_LABEL": "Jacopo",
+      "SET_TYPE": "dj",
+      "SORT": "67"
+    },
+    {
+      "EDITION_ID": "rural-2018",
+      "ACT_LABEL": "INO",
+      "SET_TYPE": "dj",
+      "SORT": "68"
+    },
+    {
+      "EDITION_ID": "rural-2019",
+      "ACT_LABEL": "Ko Umehara",
+      "SET_TYPE": "dj",
+      "SORT": "29"
+    },
+    {
+      "EDITION_ID": "rural-2019",
+      "ACT_LABEL": "R N S T",
+      "SET_TYPE": "live",
+      "SORT": "30"
+    },
+    {
+      "EDITION_ID": "rural-2019",
+      "ACT_LABEL": "C_Olvrin",
+      "SET_TYPE": "dj",
+      "SORT": "31"
+    },
+    {
+      "EDITION_ID": "rural-2019",
+      "ACT_LABEL": "dit sese",
+      "SET_TYPE": "live",
+      "SORT": "32"
+    },
+    {
+      "EDITION_ID": "rural-2019",
+      "ACT_LABEL": "LAP",
+      "SET_TYPE": "live",
+      "SORT": "33"
+    },
+    {
+      "EDITION_ID": "rural-2019",
+      "ACT_LABEL": "REIZEN",
+      "SET_TYPE": "live",
+      "SORT": "34"
+    },
+    {
+      "EDITION_ID": "rural-2019",
+      "ARTIST_ID": "akuma-no-numa",
+      "ACT_LABEL": "Akuma No Numa",
+      "SET_TYPE": "dj",
+      "SORT": "35"
+    },
+    {
+      "EDITION_ID": "rural-2019",
+      "ARTIST_ID": "tonbo",
+      "ACT_LABEL": "Tonbo",
+      "SET_TYPE": "live",
+      "SORT": "36"
+    },
+    {
+      "EDITION_ID": "rural-2022",
+      "ACT_LABEL": "Altz",
+      "SET_TYPE": "dj",
+      "SORT": "26"
+    },
+    {
+      "EDITION_ID": "rural-2022",
+      "ACT_LABEL": "Asyl Cahier",
+      "SET_TYPE": "dj",
+      "SORT": "27"
+    },
+    {
+      "EDITION_ID": "rural-2022",
+      "ACT_LABEL": "DJ mew",
+      "SET_TYPE": "dj",
+      "SORT": "28"
+    },
+    {
+      "EDITION_ID": "rural-2022",
+      "ACT_LABEL": "Mitayo",
+      "SET_TYPE": "dj",
+      "SORT": "29"
+    },
+    {
+      "EDITION_ID": "rural-2022",
+      "ACT_LABEL": "pAradice",
+      "SET_TYPE": "dj",
+      "SORT": "30"
+    },
+    {
+      "EDITION_ID": "rural-2022",
+      "ACT_LABEL": "Nao",
+      "SET_TYPE": "dj",
+      "SORT": "31"
+    },
+    {
+      "EDITION_ID": "rural-2022",
+      "ACT_LABEL": "Rilla",
+      "SET_TYPE": "dj",
+      "SORT": "32"
+    },
+    {
+      "EDITION_ID": "rural-2022",
+      "ACT_LABEL": "Kimochizu",
+      "SET_TYPE": "dj",
+      "SORT": "33"
+    },
+    {
+      "EDITION_ID": "rural-2023",
+      "ACT_LABEL": "KAKUHAN",
+      "SET_TYPE": "live",
+      "SORT": "33"
+    },
+    {
+      "EDITION_ID": "rural-2023",
+      "ACT_LABEL": "A.S.F.",
+      "SET_TYPE": "dj",
+      "SORT": "34"
+    },
+    {
+      "EDITION_ID": "rural-2023",
+      "ACT_LABEL": "KRAIT",
+      "SET_TYPE": "dj",
+      "SORT": "35"
+    },
+    {
+      "EDITION_ID": "rural-2023",
+      "ACT_LABEL": "MITAYO",
+      "SET_TYPE": "dj",
+      "SORT": "36"
+    },
+    {
+      "EDITION_ID": "rural-2023",
+      "ACT_LABEL": "OLAibi",
+      "SET_TYPE": "live",
+      "SORT": "37"
+    },
+    {
+      "EDITION_ID": "rural-2023",
+      "ACT_LABEL": "Pixie",
+      "SET_TYPE": "dj",
+      "SORT": "38"
+    },
+    {
+      "EDITION_ID": "rural-2023",
+      "ACT_LABEL": "Toner",
+      "SET_TYPE": "dj",
+      "SORT": "39"
+    },
+    {
+      "EDITION_ID": "rural-2024",
+      "ACT_LABEL": "DJ mew",
+      "SET_TYPE": "dj",
+      "SORT": "31"
+    },
+    {
+      "EDITION_ID": "rural-2024",
+      "ARTIST_ID": "dr-nishimura",
+      "ACT_LABEL": "Dr. Nishimura",
+      "SET_TYPE": "dj",
+      "SORT": "32"
+    },
+    {
+      "EDITION_ID": "rural-2024",
+      "ACT_LABEL": "DJ HISUI",
+      "SET_TYPE": "dj",
+      "SORT": "33"
+    },
+    {
+      "EDITION_ID": "rural-2024",
+      "ARTIST_ID": "dj-kuri",
+      "ACT_LABEL": "DJ KURI",
+      "SET_TYPE": "dj",
+      "SORT": "34"
+    },
+    {
+      "EDITION_ID": "rural-2024",
+      "ACT_LABEL": "KAPI",
+      "SET_TYPE": "dj",
+      "SORT": "35"
+    },
+    {
+      "EDITION_ID": "rural-2024",
+      "ACT_LABEL": "LAP",
+      "SET_TYPE": "live",
+      "SORT": "36"
+    },
+    {
+      "EDITION_ID": "rural-2024",
+      "ACT_LABEL": "Manabe",
+      "SET_TYPE": "dj",
+      "SORT": "37"
+    },
+    {
+      "EDITION_ID": "rural-2024",
+      "ARTIST_ID": "zundoko-disco",
+      "ACT_LABEL": "ZUNDOKO DISCO",
+      "SET_TYPE": "dj",
+      "SORT": "38"
+    },
+    {
+      "EDITION_ID": "rural-2025",
+      "ARTIST_ID": "dj-kuri",
+      "ACT_LABEL": "DJ KURI",
+      "SET_TYPE": "dj",
+      "SORT": "36"
+    },
+    {
+      "EDITION_ID": "rural-2025",
+      "ACT_LABEL": "illrinai",
+      "SET_TYPE": "dj",
+      "SORT": "37"
+    },
+    {
+      "EDITION_ID": "rural-2025",
+      "ACT_LABEL": "Lily",
+      "SET_TYPE": "dj",
+      "SORT": "38"
+    },
+    {
+      "EDITION_ID": "rural-2025",
+      "ACT_LABEL": "Santaka + Yuki Nakagawa",
+      "SET_TYPE": "live",
+      "SORT": "39"
+    },
+    {
+      "EDITION_ID": "rural-2026",
+      "ARTIST_ID": "dr-nishimura",
+      "ACT_LABEL": "Dr. Nishimura",
+      "SET_TYPE": "b2b",
+      "SORT": "32"
+    },
+    {
+      "EDITION_ID": "rural-2026",
+      "ACT_LABEL": "Spekki Webu",
+      "SET_TYPE": "b2b",
+      "SORT": "33"
+    },
+    {
+      "EDITION_ID": "rural-2026",
+      "ARTIST_ID": "occa",
+      "ACT_LABEL": "OCCA",
+      "SET_TYPE": "b2b",
+      "SORT": "34"
+    },
+    {
+      "EDITION_ID": "rural-2026",
+      "ACT_LABEL": "Vladimir Ivkovic",
+      "SET_TYPE": "b2b",
+      "SORT": "35"
+    },
+    {
+      "EDITION_ID": "rural-2026",
+      "ACT_LABEL": "Yadin Moha",
+      "SET_TYPE": "b2b",
+      "SORT": "36"
+    },
+    {
+      "EDITION_ID": "labyrinth-2008",
+      "ACT_LABEL": "DJ Three",
+      "SET_TYPE": "dj",
+      "SORT": "21"
+    },
+    {
+      "EDITION_ID": "labyrinth-2008",
+      "ARTIST_ID": "so",
+      "ACT_LABEL": "So",
+      "SET_TYPE": "dj",
+      "SORT": "22"
+    },
+    {
+      "EDITION_ID": "labyrinth-2008",
+      "ARTIST_ID": "hiyoshi",
+      "ACT_LABEL": "Hiyoshi",
+      "SET_TYPE": "dj",
+      "SORT": "23"
+    },
+    {
+      "EDITION_ID": "labyrinth-2005",
+      "ACT_LABEL": "Extrawelt",
+      "SET_TYPE": "live",
+      "SORT": "1"
+    },
+    {
+      "EDITION_ID": "labyrinth-2005",
+      "ARTIST_ID": "minilogue",
+      "ACT_LABEL": "Minilogue",
+      "SET_TYPE": "live",
+      "SORT": "2"
+    },
+    {
+      "EDITION_ID": "labyrinth-2005",
+      "ACT_LABEL": "Midimiliz",
+      "SET_TYPE": "live",
+      "SORT": "3"
+    },
+    {
+      "EDITION_ID": "labyrinth-2005",
+      "ACT_LABEL": "Son Kite",
+      "SET_TYPE": "live",
+      "SORT": "4"
+    },
+    {
+      "EDITION_ID": "labyrinth-2005",
+      "ACT_LABEL": "Kasey Taylor",
+      "SET_TYPE": "dj",
+      "SORT": "5"
+    },
+    {
+      "EDITION_ID": "labyrinth-2005",
+      "ACT_LABEL": "D-Nox",
+      "SET_TYPE": "dj",
+      "SORT": "6"
+    },
+    {
+      "EDITION_ID": "labyrinth-2005",
+      "ACT_LABEL": "Peter Didjital",
+      "SET_TYPE": "dj",
+      "SORT": "7"
+    },
+    {
+      "EDITION_ID": "labyrinth-2005",
+      "ARTIST_ID": "mathew-jonson",
+      "ACT_LABEL": "Mathew Jonson",
+      "SET_TYPE": "dj",
+      "SORT": "8"
+    },
+    {
+      "EDITION_ID": "labyrinth-2005",
+      "ACT_LABEL": "Dave Mothersole",
+      "SET_TYPE": "dj",
       "SORT": "9"
     }
   ]

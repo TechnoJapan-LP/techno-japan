@@ -20,8 +20,8 @@
     "date": "2027-01-01"
   },
   "artist:akuma-no-numa": {
-    "hash": "fbbb4a868fa9ca25fa003b3ef3d676a94ad2c73cc38c20711918fc1bb711b76b",
-    "date": "2027-01-01"
+    "hash": "6aaffc0ec6b57dc493ab8ebd0b69e5c1479459027fa12abc2e17b8308b4c570c",
+    "date": "2027-01-02"
   },
   "artist:alabaster-deplume": {
     "hash": "eb85679a54705b528b53a7c71545446273c507ec4c4ea729d7ffa786a5d3d3fd",
@@ -36,8 +36,8 @@
     "date": "2026-12-15"
   },
   "artist:anthony-linell": {
-    "hash": "e138e95cea1d0118788fe3670b530b330749ecd504a1c7f258d34ee662556ea6",
-    "date": "2026-12-15"
+    "hash": "f6a17e0d21619a87fa2bd97e73c7aab22554c3223d94303a64602d8f915e4036",
+    "date": "2027-01-02"
   },
   "artist:aoki-takamasa": {
     "hash": "89e0bd94a793c59a330733ceabf3c3fbe7949698ba39ee43e68e80f7d0f7d0c0",
@@ -88,8 +88,8 @@
     "date": "2026-12-15"
   },
   "artist:cmt": {
-    "hash": "a753fc3baacb78cefaa76e3e34b5b941347e955ee20196fde3c73e88fd216c18",
-    "date": "2026-12-12"
+    "hash": "94a515b3601fa7c5b3b867fcc11439638dc89c622cedd713a65accd2c198098b",
+    "date": "2027-01-02"
   },
   "artist:compuma": {
     "hash": "d5969b0b2d16a5f6a702486452b68c0fde12507c8b68fed80b0c6a1799bfb4e8",
@@ -144,8 +144,8 @@
     "date": "2027-01-02"
   },
   "artist:dj-kuri": {
-    "hash": "d7a656f647db0434687ea7c9e78966caa9686487d9ce5d8361809c6c6309d4cf",
-    "date": "2026-12-16"
+    "hash": "c53d3d239714e8698154684cdfc2ac037be91bb5f5acf79b3c47f2eaa3b3fd8b",
+    "date": "2027-01-02"
   },
   "artist:dj-mamezuka": {
     "hash": "b1e31a1db9aec52e0d68878752f250792d106d336e111db23f709e808fcb5078",
@@ -172,8 +172,8 @@
     "date": "2027-01-02"
   },
   "artist:dj-sodeyama": {
-    "hash": "665ee8379a2b099f475e8fb837b49f9b97e8422b8e2bc7f3b4124df8f66f5aec",
-    "date": "2027-01-01"
+    "hash": "bc0fde39ac356608e3adfef9454e4a99ef6eb3e54c02d23e8a1dc1c034dfc886",
+    "date": "2027-01-02"
   },
   "artist:dj-sprinkles": {
     "hash": "5d3441ee8bbee04e3b86b187d45c2fdf03204debc4b17cd2a2c5746cfeda6834",
@@ -204,7 +204,7 @@
     "date": "2026-12-16"
   },
   "artist:dr-nishimura": {
-    "hash": "9ad75393386c578e7c75cf10d7ae62e4641aa66a60e318010df89450c82763fa",
+    "hash": "aaf1c82b2986f43792d005878f984489fbcf1554585e4d349ad37fc5f18f9afc",
     "date": "2027-01-02"
   },
   "artist:dungeoneering": {
@@ -308,7 +308,7 @@
     "date": "2027-01-01"
   },
   "artist:hiyoshi": {
-    "hash": "293091f72ae95529303606e9dc40fbff212d9239e79ded8e07ea25a4ddaafcef",
+    "hash": "1136774a3e2f1c9de68f65673210e3105fdd03d77205b128663f88f77eb66acf",
     "date": "2027-01-02"
   },
   "artist:hunee": {
@@ -400,8 +400,8 @@
     "date": "2027-01-02"
   },
   "artist:kohei": {
-    "hash": "efa8b3d91d684fc0f5f2ccbc2ae630d3dce53b2cf9e5aaf93bc73ebf7dc47517",
-    "date": "2026-12-16"
+    "hash": "f8c79c0aeea180b8fab467889664765acc36d6276f34162be5f275000f956852",
+    "date": "2027-01-02"
   },
   "artist:kohra": {
     "hash": "0883eeb1a3329ef91a94f634745a4eae68e0a4d1b42d9eddf26e475ee410bca9",
@@ -452,7 +452,7 @@
     "date": "2027-01-01"
   },
   "artist:mathew-jonson": {
-    "hash": "f30a2a0eb53a97868bab98bf27a48fc62463b26bec8d6e56695cc8b1a92d8b33",
+    "hash": "a28ef1843f83e2f750865ce699467d2fa576790468fb470af82b957f57fa996d",
     "date": "2027-01-02"
   },
   "artist:max-cooper": {
@@ -480,11 +480,11 @@
     "date": "2027-01-02"
   },
   "artist:mimu": {
-    "hash": "7f4d7863ff7e7470bb8ea64d9a1fd4216fe0eb070e0df65a60f2039cae00237f",
-    "date": "2026-12-16"
+    "hash": "ac811561b0df803c0b04529e2e365a9df9eb13210a823a218dae18e47cbd1f87",
+    "date": "2027-01-02"
   },
   "artist:minilogue": {
-    "hash": "6059b3419c020808214b51530825ab6bfd43e3dd779d00565ba99c158baf24eb",
+    "hash": "f04c6756633012fb586d949d1e8966c653398fc5aa22d8d2ccedea251aab59fd",
     "date": "2027-01-02"
   },
   "artist:minna-no-kimochi": {
@@ -640,8 +640,8 @@
     "date": "2027-01-02"
   },
   "artist:so": {
-    "hash": "d0fd0404d5a3a7cfeaf75ca7e51769fd5d5cf9cac69e813787aa8b349bdbbc81",
-    "date": "2027-01-01"
+    "hash": "fb9af4d221fe8647bb352945be2fafda39d8b9e23b97ab1a9aec63b71d3f76cf",
+    "date": "2027-01-02"
   },
   "artist:sofia-kourtesis": {
     "hash": "a4fa98bf9db5b890f3f7e175f446a18dbcb6bcf982d9f3526ce20f45598c12c7",
@@ -708,8 +708,8 @@
     "date": "2027-01-01"
   },
   "artist:tonbo": {
-    "hash": "b3b2734dea485258314498438a30476fb9c7482ad4283bdb3e47044fce1dbc76",
-    "date": "2026-12-07"
+    "hash": "3173822f9c384aa76dd6496d20ee689ed99a0ea8b827f2390d3690de8f55f9ab",
+    "date": "2027-01-02"
   },
   "artist:toshiki": {
     "hash": "6a4d34edaca12ab72f8b95ac329dcbdb14ac6d39004c519d42c295860f804014",
@@ -760,16 +760,16 @@
     "date": "2026-12-16"
   },
   "artist:yuta": {
-    "hash": "6e70e58693589ecffc03ac8c58167a87281d88b27919b08959d5b98b9389c89c",
-    "date": "2026-12-23"
+    "hash": "9d7f101b2bb932c916bd70d4022b8dc56c8926ebcd4acb0e8ddc22506de23fb1",
+    "date": "2027-01-02"
   },
   "artist:zip": {
     "hash": "1ee9f5b56e6d72e476e851cbc91f9fb4feaf0bbb2a74c920d7e28d2889d92296",
     "date": "2027-01-02"
   },
   "artist:zundoko-disco": {
-    "hash": "5f6a8f4169e42220f6ca842edf6304702f2defa427404472a69122f9094efc6d",
-    "date": "2026-12-06"
+    "hash": "0139dcaa0f821987e4346cf7e68007ef14f34732b79d0ff64f71ac590cba378c",
+    "date": "2027-01-02"
   },
   "festival:99flags": {
     "hash": "7909c7573ddc654ff041472f538b0c4166695d15e160537eec305b91eb70d95e",
@@ -944,7 +944,7 @@
     "date": "2026-12-06"
   },
   "festival:labyrinth": {
-    "hash": "dc1e79ab31c5e211c8cc79cb3c4157a04f134fb541bf7573878e4dd249260622",
+    "hash": "43c0c54ae54fee0ea8f444f06951954dd4b7e24ad6d16905bcad8f3a8e51c2ec",
     "date": "2027-01-02"
   },
   "festival:letus-music-camp": {
@@ -1044,7 +1044,7 @@
     "date": "2026-12-06"
   },
   "festival:rainbow-disco-club": {
-    "hash": "dd426a75fa1b4f00e91e51f800748d80e9a941d9cc3d540ac4ce601d75389012",
+    "hash": "205364baf45b0d11e7c87680de8e0bab7d8c6d9850d7b185840a994426331b5d",
     "date": "2027-01-02"
   },
   "festival:raptvana": {
@@ -1068,7 +1068,7 @@
     "date": "2027-01-02"
   },
   "festival:rural": {
-    "hash": "55706f58527d72a72cc438d931c5489d3fd7ab8893c1ac3d0a917ccf0a2d8903",
+    "hash": "a167ee72efbf8714bcb12de18d08d948c460d62c02237ecc934ca118945f5546",
     "date": "2027-01-02"
   },
   "festival:samsara": {
