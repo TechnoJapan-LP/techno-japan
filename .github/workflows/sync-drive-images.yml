@@ -44,6 +44,8 @@ jobs:
           python3 << 'PYTHON'
           import urllib.request
           import urllib.parse
+          from concurrent.futures import ThreadPoolExecutor
+          import tempfile
           import json
           import os
           import time     # 一時的な通信失敗の再試行に使う
@@ -80,6 +82,50 @@ jobs:
                   " — CMS_AUTH_HASH が現在のパスワードの SHA-256 と一致しているか確認してください"
               )
           print("Logged in: session token acquired")
+
+          def download_webp(folder_type, img):
+              name = img['name']
+              destination = f"LP/images/{folder_type}/{name}"
+              for attempt in range(1, 4):
+                  try:
+                      with tempfile.TemporaryDirectory(dir=os.path.dirname(destination)) as tmp_dir:
+                          file_path = os.path.join(tmp_dir, 'download.webp')
+                          with urllib.request.urlopen(img['url'], timeout=60) as response:
+                              payload = response.read()
+                          with open(file_path, 'wb') as output:
+                              output.write(payload)
+                          with Image.open(file_path, formats=['WEBP']) as im:
+                              im.load()
+                          # CMS の compressImage（q0.85）は細密なフライヤーで 1MB を超える。
+                          # Drive の webp は同期のたびに上書きされるため、ローカルで縮めても戻る。
+                          # 同期側で縮める（2026-09-24 定量診断）。画素サイズは維持する。
+                          size = os.path.getsize(file_path)
+                          if size > MAX_BYTES:
+                              recompressed = False
+                              for quality in (80, 72, 65):
+                                  try:
+                                      recompressed_path = os.path.join(tmp_dir, 'recompressed.webp')
+                                      with Image.open(file_path) as im:
+                                          im.save(recompressed_path, 'WEBP', quality=quality, method=6)
+                                      os.replace(recompressed_path, file_path)
+                                      new_size = os.path.getsize(file_path)
+                                      if new_size <= MAX_BYTES:
+                                          print(f"Recompressed (>1MB): {name} {size/1024:.0f}KB -> {new_size/1024:.0f}KB")
+                                          recompressed = True
+                                          break
+                                  except Exception as e:
+                                      print(f"Recompress failed: {name} — {e}")
+                                      break
+                              if not recompressed and os.path.getsize(file_path) > MAX_BYTES:
+                                  print(f"Recompress warning (>1MB remains): {name} {os.path.getsize(file_path)/1024:.0f}KB")
+                          os.replace(file_path, destination)
+                      print(f"Downloaded: {name}")
+                      return None
+                  except Exception as e:
+                      if attempt == 3:
+                          print(f"Failed: {name} — {e}")
+                          return f"{folder_type}/{name} (download)"
+                      time.sleep(attempt * 10)
 
           # 各フォルダタイプを同期
           FOLDERS = ["venues", "festivals", "artists", "articles"]
@@ -132,37 +178,18 @@ jobs:
                   for i in images if i['name'].lower().endswith('.webp')
               }
 
+              # 同名のファイルは同じ保存先を使うため、一覧順に処理する。
+              webp_by_name = {}
               for img in images:
-                  name = img['name']
-                  if not name.lower().endswith('.webp'):
-                      continue
-                  file_path = f"LP/images/{folder_type}/{name}"
-                  try:
-                      urllib.request.urlretrieve(img['url'], file_path)
-                      print(f"Downloaded: {name}")
-                      # CMS の compressImage（q0.85）は細密なフライヤーで 1MB を超える。
-                      # Drive の webp は同期のたびに上書きされるため、ローカルで縮めても戻る。
-                      # 同期側で縮める（2026-09-24 定量診断）。画素サイズは維持する。
-                      size = os.path.getsize(file_path)
-                      if size > MAX_BYTES:
-                          recompressed = False
-                          for quality in (80, 72, 65):
-                              try:
-                                  with Image.open(file_path) as im:
-                                      im.save(file_path, 'WEBP', quality=quality, method=6)
-                                  new_size = os.path.getsize(file_path)
-                                  if new_size <= MAX_BYTES:
-                                      print(f"Recompressed (>1MB): {name} {size/1024:.0f}KB -> {new_size/1024:.0f}KB")
-                                      recompressed = True
-                                      break
-                              except Exception as e:
-                                  print(f"Recompress failed: {name} — {e}")
-                                  break
-                          if not recompressed and os.path.getsize(file_path) > MAX_BYTES:
-                              print(f"Recompress warning (>1MB remains): {name} {os.path.getsize(file_path)/1024:.0f}KB")
-                  except Exception as e:
-                      print(f"Failed: {name} — {e}")
-                      convert_failures.append(f"{folder_type}/{name} (download)")
+                  if img['name'].lower().endswith('.webp'):
+                      webp_by_name.setdefault(img['name'], []).append(img)
+
+              def sync_webp_group(group):
+                  return [download_webp(folder_type, img) for img in group]
+
+              with ThreadPoolExecutor(max_workers=8) as pool:
+                  for results in pool.map(sync_webp_group, webp_by_name.values()):
+                      convert_failures.extend(failure for failure in results if failure)
 
               # ---- 原本 → webp 変換（webp が存在しないものだけ）----
               for img in images:

@@ -99,7 +99,7 @@ const ARTICLE_FX_CSS_VERSION = 30;   // 30: JS なし・動きを減らす設定
 
 /* 全ページ共通アセットの版。ここも同じ理由でべた書きしない
    （変更しても次のビルドで戻り、直したつもりが直らない）。 */
-const COMMON_JS_VERSION = 25;   // 2026-12-18 言語の切替で絞り込みを引き継ぐ
+const COMMON_JS_VERSION = 26;   // 記事内の関連記事・関連リンクの到達とクリックを計測
 const COMMON_CSS_VERSION = 73;   // 73: 区画の間の余白 --section-gap（2027-01）。 72: フッターの TOP とロゴのリンク（2027-01）。 70: 位置へ飛ぶリンクの行き先の間（#main-content・#statement）。 69: SUBSCRIBE を乗せた時の赤い面をやめた（検収の直し）。 68: メニューと絞り込みの札と一覧の題を英語だけの1段に（編集部の決定（2026-12-23））。67: 黒基調に戻した（編集部の決定 2026-12-23）。線の背景を出す。66: 頭のコメントをリポジトリの中で通じる文に（main 取り込みの段の直し）。65: ユニット4（分け方の絞り込みの札・一覧の日本語の題。使っていない流れる文字の指定を外した）。2026-12-18 読みやすさ改修。64: 入力欄の薄い字を --meta に（検収の直し）
 const DETAIL_JS_VERSION = 10;     // 8: share-sheet.js の版（共有の窓の札を英語に）。2026-12-18 share-sheet.css の版。7: 記事のイベントカードの is-past をページで付ける
 const DATA_HUB_VERSION = 11;
@@ -2299,8 +2299,8 @@ function relatedFestivalCardHtml(festival, lang, prefix, editionsByFestival, edi
   const date = current?.DATE_START
     ? [current.DATE_START, current.DATE_END].filter(Boolean).filter((v, i, arr) => arr.indexOf(v) === i).join(' — ')
     : (festival.date || '');
-  const today = jstToday();
-  const end = current?.DATE_END || current?.DATE_START || '';
+  const today = articleContext ? tokyoStoryDate(buildNow()) : jstToday();
+  const end = ISO_DATE.test(String(current?.DATE_END || '')) ? current.DATE_END : current?.DATE_START || '';
   const status = ISO_DATE.test(String(end)) && end >= today
     ? 'Upcoming'
     : 'Archive';
@@ -2347,9 +2347,23 @@ function relatedEntityHtml(artists, venues, lang, prefix) {
   return `<section class="article-entities"><div class="related-section-head"><h2 class="disp">In this story</h2></div><div class="article-entities-grid">${cards}${more}</div></section>`;
 }
 
-function selectRelatedFestivals(article, body, festivals, editionsByFestival, primaryFestivalId) {
-  const maxRelatedFestivals = 6;
-  const published = (festivals || []).filter(isPublishedFestival);
+function selectRelatedFestivals(body, festivals, editionsByFestival, primaryFestivalId) {
+  const maxRelatedFestivals = 3;
+  const today = tokyoStoryDate(buildNow());
+  const activeEditions = new Map();
+  const published = (festivals || []).filter(isPublishedFestival).filter((festival) => {
+    const editions = (editionsByFestival.get(String(festival.id)) || [])
+      .filter((edition) => {
+        const start = String(edition.DATE_START || '');
+        const end = ISO_DATE.test(String(edition.DATE_END || '')) ? edition.DATE_END : start;
+        const status = String(edition.STATUS || '').trim().toLowerCase();
+        return ISO_DATE.test(start) && end >= today && !['cancelled', 'draft', 'finished'].includes(status);
+      })
+      .sort((a, b) => String(a.DATE_START).localeCompare(String(b.DATE_START)));
+    if (!editions.length) return false;
+    activeEditions.set(festival.id, editions[0]);
+    return true;
+  });
   const byId = new Map(published.map((festival) => [String(festival.id), festival]));
   const selected = [];
   const add = (festival) => {
@@ -2367,29 +2381,19 @@ function selectRelatedFestivals(article, body, festivals, editionsByFestival, pr
     if (name.length >= 4 && plainBody.includes(name.toLocaleLowerCase())) add(festival);
   }
 
-  if (selected.length >= maxRelatedFestivals) return selected;
-  const today = new Date().toISOString().slice(0, 10);
   const primaryEditions = editionsByFestival.get(String(primaryFestivalId || '')) || [];
   const primaryPrefs = new Set(primaryEditions.map((edition) => String(edition.PREF || '').trim().toLowerCase()).filter(Boolean));
   const upcoming = [];
   for (const festival of published) {
     if (selected.some((item) => String(item.id) === String(festival.id))) continue;
-    const editions = (editionsByFestival.get(String(festival.id)) || [])
-      .filter((edition) => {
-        const start = String(edition.DATE_START || '');
-        const end = ISO_DATE.test(String(edition.DATE_END || '')) ? edition.DATE_END : start;
-        return ISO_DATE.test(start) && end >= today && String(edition.STATUS || '').trim().toLowerCase() !== 'cancelled';
-      })
-      .sort((a, b) => String(a.DATE_START).localeCompare(String(b.DATE_START)));
-    if (!editions.length) continue;
-    const edition = editions[0];
+    const edition = activeEditions.get(festival.id);
     upcoming.push({ festival, edition, samePref: primaryPrefs.has(String(edition.PREF || '').trim().toLowerCase()) });
   }
   upcoming.sort((a, b) => Number(b.samePref) - Number(a.samePref)
     || String(a.edition.DATE_START).localeCompare(String(b.edition.DATE_START))
     || String(a.festival.name || '').localeCompare(String(b.festival.name || '')));
   upcoming.forEach(({ festival }) => add(festival));
-  return selected;
+  return selected.map((festival) => ({ festival, edition: activeEditions.get(festival.id) }));
 }
 
 function articleOverviewHtml(festival, edition, lineupsByEdition, artists, allArtists, lang, nextHtml) {
@@ -2706,11 +2710,11 @@ function articlePage(a, resolveEntities, lang = 'ja', festivals = [], editionsBy
      §9-23 で回遊が切れたときと同じ形なので、対にしておく。
 
      カード画像はハブと同じ縮小版を使う（§9-51）。 */
-  const relatedFestivals = selectRelatedFestivals(a, L.body, festivals, editionsByFestival, festivalId);
+  const relatedFestivals = selectRelatedFestivals(L.body, festivals, editionsByFestival, festivalId);
   const relatedFestivalHtml = relatedFestivals.length
     ? `<section class="related-festivals">
     <div class="related-section-head"><h2 class="disp">Related festivals</h2></div>
-    <div class="related-festivals-track">${relatedFestivals.map((festival) => relatedFestivalCardHtml(festival, lang, L.prefix, editionsByFestival, festival.id === festivalId ? nextEdition : null, relatedFestivalSrcsetAttr, true)).join('')}</div>
+    <div class="related-festivals-track">${relatedFestivals.map(({ festival, edition }) => relatedFestivalCardHtml(festival, lang, L.prefix, editionsByFestival, edition, relatedFestivalSrcsetAttr, true)).join('')}</div>
   </section>`
     : '';
   const linkedEntityHtml = relatedEntityHtml(linkedArtists, linkedVenues, lang, L.prefix);
