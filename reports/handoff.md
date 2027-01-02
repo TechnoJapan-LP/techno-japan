@@ -23390,14 +23390,14 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 ## 2027-01-02 / Claude / スマホのVENUESの余白
 
 ### 実施
-- 絞り込みの線と地方のボタンの間を、900px以下だけ 40px から 8px に詰めた（最初の案は16px、Perkey の希望で8px）。`venues-phase3.css` は ?v=28。
+- 絞り込みの線と地方のボタンの間を、900px以下だけ 40px から 8px に詰めた（最初の案は16px、Perkey の希望で8px）。`venues-phase3.css` は ?v=29。
 
 ### コミット
 - ブランチ `venues-mobile-gap` にこの記録を含める。
 
 ### 検証
 - 手元の配信を Chromium で操作。`/venues.html` と `/en/venues.html`（402px）で余白 40→8px、KANTO を押した後も8px、MAP を押して地図が開くこと、横はみ出し0を確認。820px も8px、1440px は40pxのまま。
-- preflight 全件をコピー3つに分けて実行。失敗は `check_news_flash` と `check_hub_filters`（どちらも /news.html の種類タブの横送り）で、素の main でも同じ失敗。`check_asset_versions` は並列実行中に240秒で時間切れ、単独では268秒で成功。ほかは成功。全件検査は16pxの版で実行し、8pxにした後は会場の地図の検査（check_venue_maps）だけ再実行。
+- preflight 全件をコピー3つに分けて実行。失敗は `check_news_flash` と `check_hub_filters`（どちらも /news.html の種類タブの横送り）で、素の main でも同じ失敗。`check_asset_versions` は並列実行中に240秒で時間切れ、単独では268秒で成功。ほかは成功。16pxの版と8pxの版（main 取り込み後）で2回実行。8px版では ?v=28 のままCSSを変えたため版番号の検査が落ち、?v=29 に上げて落ちた検査と会場ページの検査を再実行。
 
 ### 変更したパターン
 - 会場一覧の注目枠の上の余白（スマホ・タブレット幅、日英共通）。
