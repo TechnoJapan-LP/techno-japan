@@ -23406,4 +23406,4 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 - 実機の iPhone・Safari。
 
 ### 次の担当への注意・判断待ち
-- 本番への公開は Perkey の承認待ち。
+- Perkey が2027-01-02に8pxでの公開を承認。公開後に本番の表示を確認する。
