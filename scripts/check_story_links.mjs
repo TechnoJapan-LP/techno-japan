@@ -45,7 +45,13 @@ const evidence = new Map(articles.map((article) => [
 ]));
 const timing = new Map(articles.map((article) => [article.id, storyTiming(article, evidence.get(article.id), editions, today)]));
 const festivalPlan = planFestivalStories(festivals, articles, evidence, editions, lineups, timing);
-const restricted = (source, id) => timing.get(id) === 'ended' && !storyRelationship(byId.get(source), byId.get(id), evidence);
+const eligible = articles.filter(({ id }) => timing.get(id) !== 'ended').map(({ id }) => id);
+const activeEditions = new Map([...editions].map(([id, rows]) => [id, rows.filter((row) => {
+  const isoDate = /^\d{4}-\d{2}-\d{2}$/;
+  const end = isoDate.test(row.DATE_END || '') ? row.DATE_END : row.DATE_START;
+  return isoDate.test(row.DATE_START || '') && end >= today
+    && !['cancelled', 'draft', 'finished'].includes(String(row.STATUS || '').trim().toLowerCase());
+})]));
 const isClass = (node, name) => attribute(node.tag, 'class').split(/\s+/).includes(name);
 const inside = (html, node) => html.slice(node.open, node.close);
 const max = (counts) => Math.max(0, ...counts.values());
@@ -98,7 +104,7 @@ function checkArticle(html, id, prefix) {
   const share = nodes.find((node) => isClass(node, 'article-share'));
   const [next] = sections;
   assert(body && share, `${label}: 本文または共有欄がない`);
-  assert.equal(sections.length, Number(articles.length > 1), `${label}: Read next の区画数`);
+  assert(sections.length <= 1, `${label}: Read next の区画数`);
   if (next) {
     assert(body.parent === next.parent && next.parent === share.parent && body.end <= next.start && next.end <= share.start
       && !html.slice(body.end, next.start).trim() && !html.slice(next.end, share.start).trim(),
@@ -107,9 +113,9 @@ function checkArticle(html, id, prefix) {
   }
   const nextHtml = next ? inside(html, next) : '';
   const nextIds = linksTo(nextHtml, 'articles');
-  assert.equal(nextIds.length, articles.length > 1 ? 3 : 0, `${label}: Read next の本数`);
-  assert.equal(new Set(nextIds).size, Math.min(3, articles.length - 1), `${label}: Read next の重複`);
+  assert.equal(new Set(nextIds).size, nextIds.length, `${label}: Read next の重複`);
   validateTargets(nextHtml, nextIds, prefix, id, label);
+  assert(nextIds.every((target) => timing.get(target) !== 'ended'), `${label}: Read next に会期終了記事`);
   checkCards(nextHtml, nextIds, prefix, label);
 
   const cards = nodes.filter((node) => isClass(node, 'article-inline-story'));
@@ -120,7 +126,6 @@ function checkArticle(html, id, prefix) {
     : inside(html, body);
   const originalIds = linksTo(original, 'articles');
   assert(!nextIds.some((target) => originalIds.includes(target)), `${label}: 本文の既存リンクと Read next が重複`);
-  assert(!nextIds.length || !restricted(id, nextIds[0]), `${label}: 関連のない会期終了記事が先頭`);
   const slot = articleBodySlot(original, id, live);
   const inline = card ? linksTo(inside(html, card), 'articles') : [];
   if (card) {
@@ -131,11 +136,25 @@ function checkArticle(html, id, prefix) {
     assert.equal(inline.length, 1, `${label}: Related story の本数`);
     validateTargets(inside(html, card), inline, prefix, id, label);
     checkCards(inside(html, card), inline, prefix, label, true);
-    assert(!restricted(id, inline[0]), `${label}: 関連のない会期終了記事が本文内`);
-    if (articles.length >= 5) assert(!nextIds.includes(inline[0]), `${label}: Read next と Related story が重複`);
+    assert(timing.get(inline[0]) !== 'ended', `${label}: 本文内に会期終了記事`);
+    assert(!originalIds.includes(inline[0]), `${label}: 本文の既存リンクと Related story が重複`);
   }
-  if (articles.length >= 4) assert.equal(Boolean(card), slot != null, `${label}: 長い本文の関連記事リンク`);
-  return { nextIds, inline, slot, originalIds };
+  const related = nodes.filter((node) => isClass(node, 'related-festivals'));
+  assert(related.length <= 1, `${label}: 記事下のフェス欄の重複`);
+  const festivalIds = related.flatMap((node) => linksTo(inside(html, node), 'festivals'));
+  assert(festivalIds.length <= 3 && new Set(festivalIds).size === festivalIds.length, `${label}: 記事下のフェスカード数・重複`);
+  assert(festivalIds.every((target) => activeEditions.get(target)?.length), `${label}: 記事下に終了済み、または開催回のないフェス`);
+  for (const node of related) {
+    const section = inside(html, node);
+    assert(!hasText(section, 'span', 'Archive'), `${label}: フェスカードに終了済みの表示`);
+    assert(festivalIds.every((target) => section.includes(`href="${prefix}/festivals/${target}.html"`)), `${label}: フェスカードの言語`);
+  }
+  const primary = String(byId.get(id).festivalId || '').trim();
+  const primaryFestival = festivals.find((festival) => festival.id === primary);
+  if (primaryFestival && String(primaryFestival.status || '').toLowerCase() !== 'draft' && activeEditions.get(primary)?.length) {
+    assert.equal(festivalIds[0], primary, `${label}: 主役のフェスが先頭`);
+  }
+  return { nextIds, inline, slot, originalIds, hasNext: Boolean(next) };
 }
 
 function checkFestival(html, id, prefix) {
@@ -171,13 +190,15 @@ function verify(readPage) {
   const inlineIds = new Set();
   const ja = new Map();
   const bodyLinks = new Map();
+  const pageResults = new Map();
   const combined = new Map();
   const nextCounts = new Map();
   const moreCounts = new Map();
   for (const { id } of articles) {
     const japanese = checkArticle(readPage(`articles/${id}.html`), id, '');
     const english = checkArticle(readPage(`en/articles/${id}.html`), id, '/en');
-    assert.deepEqual(english.nextIds, japanese.nextIds, `${id}: Read next の日英差`);
+    pageResults.set(id, japanese);
+    pageResults.set('en/' + id, english);
     if (english.inline.length && japanese.inline.length) {
       assert.deepEqual(english.inline, japanese.inline, `${id}: Related story の日英差`);
     }
@@ -190,16 +211,25 @@ function verify(readPage) {
   const plan = planStoryLinks(articles, evidence, inlineIds, bodyLinks, timing);
   assert.deepEqual(planStoryLinks([...articles].reverse(), evidence, inlineIds, bodyLinks, timing), plan, '記事の入力順で選定が変わる');
   for (const [id, { next, inline }] of plan) {
+    const candidateCount = eligible.filter((target) => target !== id && !bodyLinks.get(id).has(target)).length;
+    const expectedSlots = Math.min(3, candidateCount);
+    for (const prefix of ['', 'en/']) {
+      const page = pageResults.get(prefix + id);
+      assert.equal(page.hasNext, expectedSlots > 0, `${prefix}${id}: Read next の区画数`);
+      assert.equal(page.nextIds.length, expectedSlots, `${prefix}${id}: Read next の本数`);
+      if (candidateCount >= 4) assert(!page.nextIds.includes(page.inline[0]), `${prefix}${id}: Read next と Related story が重複`);
+      if (candidateCount >= 3) assert.equal(Boolean(page.inline.length), page.slot != null, `${prefix}${id}: 長い本文の関連記事リンク`);
+    }
+    assert.deepEqual(pageResults.get('en/' + id).nextIds, pageResults.get(id).nextIds, `${id}: Read next の日英差`);
     assert.deepEqual(ja.get(id), { nextIds: next.map((article) => article.id), inline: inline?.id || null },
       `${id}: 選定結果と生成HTMLが不一致`);
   }
-  if (articles.length > 1) assert.equal(nextCounts.size, articles.length, 'Read next に一度も出ない公開記事');
+  const recommendable = eligible.filter((target) => [...bodyLinks].some(([id, links]) => id !== target && !links.has(target)));
+  assert.equal(nextCounts.size, recommendable.length, 'Read next に一度も出ない適格な公開記事');
   const ended = articles.filter(({ id }) => timing.get(id) === 'ended').map(({ id }) => id);
-  const endedLeads = [...ja.values()].filter(({ nextIds }) => ended.includes(nextIds[0])).length;
-  const maxEnded = Math.max(0, ...ended.map((id) => nextCounts.get(id) || 0));
-  assert(maxEnded <= 3, '会期終了記事の出現上限 3');
-  if (articles.length >= 4) assert(max(nextCounts) <= 6, 'Read next の出現上限 6');
-  if (articles.length >= 5) assert(max(combined) <= 8, '本文カード込みの出現上限 8');
+  assert(ended.every((id) => !combined.has(id)), '会期終了記事の出現数は0');
+  assert(max(nextCounts) <= 16, 'Read next の出現上限 16');
+  assert(max(combined) <= 20, '本文カード込みの出現上限 20');
   for (const { id } of festivals) {
     const japanese = checkFestival(readPage(`festivals/${id}.html`), id, '');
     const english = checkFestival(readPage(`en/festivals/${id}.html`), id, '/en');
@@ -209,7 +239,21 @@ function verify(readPage) {
   if (articles.length * 12 >= [...moreCounts.values()].reduce((sum, n) => sum + n, 0)) {
     assert(max(moreCounts) <= 12, 'More stories の出現上限 12');
   }
-  return { today, ended: ended.length, endedLeads, maxEnded, next: nextCounts.size, maxNext: max(nextCounts), maxCombined: max(combined), maxMore: max(moreCounts) };
+  const min = (counts) => counts.size ? Math.min(...counts.values()) : 0;
+  const byLanguage = Object.fromEntries(['ja', 'en'].map((lang) => {
+    const exposures = new Map(eligible.map((id) => [id, 0]));
+    for (const { id } of articles) {
+      const { nextIds, inline } = pageResults.get(lang === 'en' ? 'en/' + id : id);
+      for (const target of [...nextIds, ...inline]) exposures.set(target, exposures.get(target) + 1);
+    }
+    const endedRecommendations = articles.flatMap(({ id }) => {
+      const { nextIds, inline } = pageResults.get(lang === 'en' ? 'en/' + id : id);
+      return [...nextIds, ...inline];
+    }).filter((target) => timing.get(target) === 'ended').length;
+    return [lang, { min: min(exposures), max: max(exposures), endedRecommendations }];
+  }));
+  return { today, ended: ended.length, next: nextCounts.size, minNext: min(nextCounts),
+    maxNext: max(nextCounts), byLanguage, maxMore: max(moreCounts) };
 }
 
 function checkGeometry(result, width) {
@@ -264,9 +308,10 @@ async function checkBrowser() {
       response.setHeader('Content-Type', 'text/html; charset=utf-8');
       response.end(`<!doctype html><meta name="viewport" content="width=device-width, initial-scale=1">
         <style>iframe { width: 100%; height: 320px; border: 0; }</style>
-        <iframe src="${prefix}/articles/kyotophonie-2027-info.html" data-card=".article-inline-story a"></iframe>
-        <iframe src="${prefix}/articles/kyotophonie-2027-info.html" data-card=".article-next-list a"></iframe>
-        <iframe src="${prefix}/festivals/${moreFestival.id}.html" data-card=".festival-more-stories a.article-story-card"></iframe>
+        <iframe src="${prefix}/articles/kyotophonie-2027-info.html" data-card=".article-inline-story a" data-destination=".article-body"></iframe>
+        <iframe src="${prefix}/articles/kyotophonie-2027-info.html" data-card=".article-next-list a" data-destination=".article-body"></iframe>
+        <iframe src="${prefix}/festivals/${moreFestival.id}.html" data-card=".festival-more-stories a.article-story-card" data-destination=".article-body"></iframe>
+        <iframe src="${prefix}/articles/kyotophonie-2027-info.html" data-card=".related-festivals a.related-card" data-destination=".festival-detail-page"></iframe>
         <script>
           let checked = 0;
           for (const frame of document.querySelectorAll('iframe')) {
@@ -279,7 +324,7 @@ async function checkBrowser() {
                 target = new URL(card.href).pathname;
                 card.focus();
                 if (doc.activeElement === card) card.click();
-              } else if (frame.contentWindow.location.pathname === target && doc.querySelector('.article-body')) {
+              } else if (frame.contentWindow.location.pathname === target && doc.querySelector(frame.dataset.destination)) {
                 checked++;
                 document.body.dataset.verifiedNavigations = checked;
               }
@@ -320,8 +365,8 @@ async function checkBrowser() {
         const result = JSON.parse(raw.replace(/&quot;/g, '"'));
         checkGeometry(result, width);
         const navigation = await render('/__story_navigation' + (prefix ? '?en' : ''));
-        assert(navigation.stdout.includes('data-verified-navigations="3"'), `${prefix || '/ja'} ${width}px: 3種のカードからの遷移`);
-        console.log(`story links: ${base}${file} ${width}px、最終行から題まで ${result.distance}px、3種のカードから記事に遷移`);
+        assert(navigation.stdout.includes('data-verified-navigations="4"'), `${prefix || '/ja'} ${width}px: 4種のカードからの遷移`);
+        console.log(`story links: ${base}${file} ${width}px、最終行から題まで ${result.distance}px、4種のカードから記事・フェスに遷移`);
       }
     }
   } finally {
@@ -387,24 +432,29 @@ if (process.argv.includes('--self-test')) {
     new Map(), fixtureTiming).get('unrelated').more.map(({ id }) => id);
   assert.deepEqual(fixtureMore(), ['upcoming', 'interview', 'report'], 'More stories は会期終了記事を後回し');
   const fallback = planStoryLinks(fixtures, fixtureEvidence, new Set(['upcoming']), new Map(), fixtureTiming);
-  assert.deepEqual(fallback.get('upcoming').next.map(({ id }) => id), ['interview', 'report', 'old'],
-    'Read next の3本を確保し、会期終了記事は後ろに置く');
-  assert.equal(fallback.get('upcoming').inline.id, 'interview', '古い日付不明の告知は本文カードから外す');
+  assert.deepEqual(fallback.get('upcoming').next.map(({ id }) => id), ['interview', 'report'],
+    '候補が2本なら会期終了記事を足さない');
+  assert.equal(fallback.get('upcoming').inline, null, '本文カードの候補が不足');
   fixtureEvidence.get('old').venueIds.add('shared');
   fixtureEvidence.get('upcoming').venueIds.add('shared');
-  assert(storyRelationship(fixtures[0], fixtures[1], fixtureEvidence) > 0, '同じ会場の記事は例外');
+  assert(storyRelationship(fixtures[0], fixtures[1], fixtureEvidence) > 0, '同じ会場の記事には関連性がある');
+  const shared = planStoryLinks(fixtures, fixtureEvidence, new Set(['upcoming']), new Map(), fixtureTiming);
+  assert.deepEqual(shared.get('upcoming'), fallback.get('upcoming'), '終了済みは同じ会場でも候補外');
   const geometry = { margin: 40, distance: 460, rule: 1, underline: 2, topAligned: true, singleBadge: true };
   checkGeometry(geometry, 390);
   assert.throws(() => checkGeometry({ ...geometry, distance: 461 }, 390), /上限460px/);
-  const endedTarget = articles.find(({ id }) => timing.get(id) === 'ended' && restricted(id === articles[0].id ? articles[1].id : articles[0].id, id));
-  const unrelated = articles.find(({ id }) => id !== endedTarget.id && restricted(id, endedTarget.id));
+  const endedTarget = articles.find(({ id }) => timing.get(id) === 'ended' && id !== nextTarget && id !== articles[0].id);
+  const unrelated = articles.find(({ id }) => id !== endedTarget.id);
   const unrelatedFile = `articles/${unrelated.id}.html`;
   assert.throws(() => verify(corrupt(unrelatedFile, (html) => html.replace(
     /(<div class="article-next-list">[\s\S]*?href=")\/articles\/[^"]+/,
     `$1/articles/${endedTarget.id}.html`,
-  ).replace(/(<div class="article-next-list">[\s\S]*?)<strong class="article-story-title">[\s\S]*?<\/strong>(?:<span class="article-story-subtitle">[\s\S]*?<\/span>)?/,
-    `$1<strong class="article-story-title">題</strong>${/[|｜]/.test(endedTarget.title) ? '<span class="article-story-subtitle">副題</span>' : ''}`,
-  ))), /会期終了記事が先頭/);
+  ))), /Read next に会期終了記事/);
+  const endedFestival = festivals.find(({ id }) => !activeEditions.get(id)?.length);
+  assert.throws(() => verify(corrupt(file, (html) => html.replace(
+    /(<div class="related-festivals-track">[\s\S]*?href=")\/festivals\/[^"]+/,
+    `$1/festivals/${endedFestival.id}.html`,
+  ))), /記事下に終了済み/);
   console.log('story links: 表示・選定の破壊検査と会期境界の固定日付検査が成功');
 }
 console.log(`story links: 日英各 ${articles.length} 記事・${festivals.length} フェス ${JSON.stringify(stats)}`);

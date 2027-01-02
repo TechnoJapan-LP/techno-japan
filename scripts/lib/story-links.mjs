@@ -159,19 +159,20 @@ export function storyRelationship(source, target, evidence) {
 }
 
 export function planStoryLinks(articles, evidence, inlineIds, bodyLinks, timing) {
-  const newest = [...articles].sort((a, b) => date(b).localeCompare(date(a)) || compareId(a, b));
+  const newest = articles.filter(({ id }) => timing.get(id) !== 'ended').sort((a, b) => date(b).localeCompare(date(a)) || compareId(a, b));
   const recency = new Map(newest.map((article, index) => [article.id, (newest.length - index) / newest.length]));
   const rows = [...articles].sort(compareId).map((source) => {
     const candidates = newest.filter(({ id }) => id !== source.id && !bodyLinks.get(source.id)?.has(id)).map((target) => {
       const shared = storyRelationship(source, target, evidence);
       const sameCategory = Boolean(source.category && source.category === target.category);
-      const ended = timing.get(target.id) === 'ended';
-      const preferred = timing.get(target.id) === 'current' || /^(INTERVIEW|REPORT)$/i.test(target.category);
-      return { target, restricted: ended && !shared, score: shared + (sameCategory ? 8 : 0)
-        + recency.get(target.id) + (preferred ? 12 : 0) - (ended ? 32 : 0) };
+      const preferred = timing.get(target.id) === 'current' || /^(INTERVIEW|REPORT|COLUMN)$/i.test(target.category);
+      return { target, score: shared + (sameCategory ? 8 : 0)
+        + recency.get(target.id) + (preferred ? 12 : 0) };
     }).sort((a, b) => b.score - a.score || compareId(a.target, b.target));
     return { source, candidates, next: [], inline: null };
   });
+  const maxNext = 16;
+  const maxCombined = 20;
   const nextCount = new Map();
   const totalCount = new Map();
   const count = (counts, target) => counts.get(target.id) || 0;
@@ -181,19 +182,17 @@ export function planStoryLinks(articles, evidence, inlineIds, bodyLinks, timing)
     add(nextCount, target);
     add(totalCount, target);
   };
-  const withinCaps = (target) => count(nextCount, target) < (timing.get(target.id) === 'ended' ? 3 : 6)
-    && count(totalCount, target) < 8;
+  const withinCaps = (target) => count(nextCount, target) < maxNext
+    && count(totalCount, target) < maxCombined;
   for (const row of rows) {
-    const lead = row.candidates.filter(({ restricted }) => !restricted);
-    const choice = lead.find(({ target }) => withinCaps(target)) || lead[0];
+    const choice = row.candidates.find(({ target }) => withinCaps(target)) || row.candidates[0];
     if (choice) addNext(row, choice.target);
   }
 
   for (const row of rows) {
     if (!inlineIds.has(row.source.id) || row.candidates.length < 3) continue;
-    const options = row.candidates.filter(({ target, restricted }) => !restricted
-      && (row.candidates.length < 4 || !row.next.includes(target)));
-    row.inline = options.find(({ target }) => row.next.includes(target) || count(totalCount, target) < 8)?.target || null;
+    const options = row.candidates.filter(({ target }) => row.candidates.length < 4 || !row.next.includes(target));
+    row.inline = options.find(({ target }) => row.next.includes(target) || count(totalCount, target) < maxCombined)?.target || null;
     if (row.inline && !row.next.includes(row.inline)) add(totalCount, row.inline);
   }
 
@@ -203,20 +202,18 @@ export function planStoryLinks(articles, evidence, inlineIds, bodyLinks, timing)
     while (row.next.length < Math.min(3, row.candidates.length)) {
       const ranked = available(row).sort((a, b) => (b.score - 7 * count(nextCount, b.target))
         - (a.score - 7 * count(nextCount, a.target)) || compareId(a.target, b.target));
-      const choice = ranked.find(({ target, restricted }) => withinCaps(target) && (row.next.length || !restricted))
-        || ranked.find(({ restricted }) => row.next.length || !restricted) || ranked[0];
+      const choice = ranked.find(({ target }) => withinCaps(target)) || ranked[0];
       if (!choice) break;
       addNext(row, choice.target);
     }
   }
 
-  // Give every story exposure by replacing the lowest-cost eligible slot.
+  // Give every eligible story exposure by replacing the lowest-cost slot.
   for (const target of newest.filter((item) => !count(nextCount, item))) {
     const swaps = rows.flatMap((row) => {
       const incoming = available(row).find((candidate) => candidate.target === target);
       if (!incoming) return [];
       return row.next.flatMap((outgoing, index) => count(nextCount, outgoing) > 1
-        && (index > 0 || !incoming.restricted)
         ? [{ row, outgoing, index, loss: row.candidates.find((c) => c.target === outgoing).score - incoming.score }]
         : []);
     }).sort((a, b) => a.loss - b.loss || compareId(a.row.source, b.row.source) || a.index - b.index);
