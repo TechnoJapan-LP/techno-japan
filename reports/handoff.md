@@ -23548,7 +23548,8 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 
 ### 検証
 - 手元の配信を Chromium で操作。1440px と iPhone 13 の幅で、横はみ出し0、h1 が1つ、ボタン4つの行き先を確認。
-- preflight 全件をコピー3つに分けて実行（元の main は eb7448287）。落ちた12件のうち `check_ja_nav_english` は下の変更で成功、`check_news_flash`・`check_hub_filters`・`check_festival_finder` は素の main でも同じ失敗。ほかの8件は P5F の記事が未生成だったことと、終了時の片付け（ENOTEMPTY）によるもので、P5F の修正が入った main（ad6002937）に載せ直して再実行した。結果は PR に書く。
+- preflight 全件をコピー3つに分けて実行（元の main は eb7448287）。落ちた12件のうち `check_ja_nav_english` は下の変更で成功、`check_news_flash`・`check_hub_filters`・`check_festival_finder` は素の main でも同じ失敗。ほかの8件は P5F の記事が未生成だったことと、終了時の片付け（ENOTEMPTY）によるもので、P5F の修正が入った main（ad6002937）に載せ直して再実行し、すべて成功。
+- Perkey の判断（2027-01-02）で、クラウドの3件の失敗を残したまま出さず、Mac の全件検査を通してから公開する。media-growth-1 の反映後の main（6bce8a454）を取り込み、Mac で実行する。結果は PR に書く。
 
 ### 変更したパターン
 - `check_contrast_theme`・`check_page_scroll`・`check_ja_nav_english` のページ一覧に2枚を追加。
