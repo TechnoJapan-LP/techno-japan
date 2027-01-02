@@ -23536,3 +23536,28 @@ CSV と JSON の行数一致（111 行）を確認。`bash scripts/preflight.sh`
 
 ### 次の担当への注意・判断待ち
 - 本番への反映と公開のやり直しは Perkey が2027-01-02に承認。preflight に上の3件の失敗が残ったまま出すことも、今回だけの扱いで承認済み（20:14 JST）。
+
+## 2027-01-02 / Claude / ニュースレター登録後の2画面
+
+### 実施
+- 登録後に開く `LP/newsletter-check-email.html`（CHECK YOUR EMAIL）と、確認ボタンの後に開く `LP/newsletter-confirmed.html`（YOU'RE IN）を足した。形は 404.html と同じで、日英の説明文を1枚に並べる。noindex、sitemap には載せない。Buttondown の転送先に使う。
+- `build-detail-pages.mjs` の共通ヘッダー・フッターの対象に2枚を足し、EN の切り替えは 404 と同じくトップ（/en/index.html）へ送る。
+- `normalizeStaticChrome` の common.js の版の書き換えが `/common.js`（先頭に / がある形）に当たらず、版が上がっても追従しなかったので直した。この2枚は v=25 のままになり、PR の版の検査で見つかった。
+
+### コミット
+- ブランチ `newsletter-signup-pages` にこの記録を含める。
+
+### 検証
+- 手元の配信を Chromium で操作。1440px と iPhone 13 の幅で、横はみ出し0、h1 が1つ、ボタン4つの行き先を確認。
+- preflight 全件をコピー3つに分けて実行（元の main は eb7448287）。落ちた12件のうち `check_ja_nav_english` は下の変更で成功、`check_news_flash`・`check_hub_filters`・`check_festival_finder` は素の main でも同じ失敗。ほかの8件は P5F の記事が未生成だったことと、終了時の片付け（ENOTEMPTY）によるもので、P5F の修正が入った main（ad6002937）に載せ直して再実行し、すべて成功。
+- Perkey の判断（2027-01-02）で、クラウドの3件の失敗を残したまま出さず、Mac の全件検査を通してから公開する。media-growth-1 の反映後の main（6bce8a454）を取り込み、Mac で実行する。結果は PR に書く。
+
+### 変更したパターン
+- `check_contrast_theme`・`check_page_scroll`・`check_ja_nav_english` のページ一覧に2枚を追加。
+- `check_ja_nav_english` の「日本語でよい印」に `.signup-msg`（説明文だけ）を追加。Perkey が見本で承認した日英併記の文。題とボタンは英語のまま検査される。
+
+### 未確認の類似パターン
+- 実機の iPhone・Safari。英語の登録欄からの転送は公開後に試す。
+
+### 次の担当への注意・判断待ち
+- この2枚を消したり名前を変えたりする時は、先に Buttondown の Settings → Subscribing → Redirects を変える。

@@ -79,7 +79,7 @@ function articlePages(dir, prefix) {
 }
 const PAGES = [
   '/', '/news.html', '/festivals.html', '/artists.html', '/venues.html', '/about.html', '/submit.html',
-  '/writers.html', '/favorites.html', '/404.html', '/map.html',
+  '/writers.html', '/favorites.html', '/404.html', '/newsletter-check-email.html', '/newsletter-confirmed.html', '/map.html',
   '/en/index.html', '/en/news.html', '/en/festivals.html', '/en/artists.html', '/en/venues.html',
   '/en/about.html', '/en/submit.html', '/en/writers.html', '/en/favorites.html',
   ...(SHOW_TOUR ? ['/tour.html'] : []),
@@ -106,7 +106,7 @@ const STATES = [
   ...['/festivals/wonderfruit-kyoto.html', '/en/festivals/wonderfruit-kyoto.html'].flatMap((p) => ['programs', 'lineup'].map((tab) => ({ p, state: 'tab', tab, root: `#${tab}` }))),
 ].filter((s) => !ONLY || ONLY.includes(s.p));
 /* 11. 乗せた時・押した時・選んだ時を測るページ */
-const HOVER_PAGES = ['/', '/news.html', '/festivals.html', '/artists.html', '/venues.html', '/about.html', ...(SHOW_TOUR ? ['/tour.html'] : []), '/submit.html', '/writers.html', '/favorites.html', '/404.html', '/map.html',
+const HOVER_PAGES = ['/', '/news.html', '/festivals.html', '/artists.html', '/venues.html', '/about.html', ...(SHOW_TOUR ? ['/tour.html'] : []), '/submit.html', '/writers.html', '/favorites.html', '/404.html', '/newsletter-check-email.html', '/newsletter-confirmed.html', '/map.html',
   '/en/index.html', '/en/about.html', ...(SHOW_TOUR ? ['/en/tour.html'] : []), '/en/submit.html', '/en/writers.html',
   '/articles/rural-2027-lineup.html', '/festivals/mutek.html', '/artists/foodman.html', '/venues/www.html', '/writers/masafumi-take.html',
 ].filter((p) => !ONLY || ONLY.includes(p));
