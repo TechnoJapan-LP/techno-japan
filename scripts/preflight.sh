@@ -245,6 +245,7 @@ run "ARTICLE本番表示プレビュー"          node scripts/check_cms_article
 run "TOP の件数表示が無いこと"                    node scripts/check_top_artists.mjs
   run "TOP 最初の画面"                    node scripts/check_top_intro.mjs   # 2026-12 演出をやめたので名前を変えた（前は「TOP オープニング」）
   run "フェス詳細の行動計測"                node scripts/check_festival_tracking.mjs
+  run "記事詳細の行動計測"                  node scripts/check_article_tracking.mjs
   run "地図が全国の会場を出す"          node scripts/check_map_nationwide.mjs
   run "会場一覧の地図が全都市を出す"    node scripts/check_venue_maps.mjs
   # 2026-12 ユニット4: 一覧の分け方（記事の種類・地域・時期）。日付を固定して、0件のボタンを出さない・全部0件の時の1行も見る

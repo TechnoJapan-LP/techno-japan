@@ -372,6 +372,50 @@
         });
       }, true);
     }
+
+    /* 6) 記事内の関連記事・関連リンク */
+    var articleRoot = document.querySelector('.article-detail');
+    if (!articleRoot || festRoot) return;
+    var articleLang = document.documentElement.lang === 'en' ? 'en' : 'ja';
+    var storySections = [
+      ['inline_story_view', '.article-inline-story'],
+      ['read_next_view', '.article-related-stories']
+    ];
+    if ('IntersectionObserver' in window) {
+      storySections.forEach(function (pair) {
+        var sections = articleRoot.querySelectorAll(pair[1]);
+        if (!sections.length) return;
+        var seen = false;
+        var observer = new IntersectionObserver(function (entries) {
+          if (seen || !entries.some(function (entry) { return entry.isIntersecting; })) return;
+          seen = true;
+          observer.disconnect();
+          track(pair[0], { page_lang: articleLang });
+        }, { threshold: 0, rootMargin: '0px 0px -25% 0px' });
+        sections.forEach(function (section) { observer.observe(section); });
+      });
+    }
+
+    var articleLinks = [
+      ['inline_story_click', '.article-inline-story a[href]'],
+      ['read_next_click', '.article-related-stories a.article-story-card[href]'],
+      ['article_festival_click', '.related-festivals a.related-card[href]'],
+      ['article_entity_click', 'a.article-entity-card[href]']
+    ];
+    function trackArticleLink(event) {
+      if (event.type === 'auxclick' && event.button !== 1) return;
+      var link = event.target.closest && event.target.closest('a[href]');
+      if (!link) return;
+      var pair = articleLinks.find(function (item) { return link.matches(item[1]); });
+      if (!pair) return;
+      track(pair[0], {
+        link_url: link.getAttribute('href').slice(0, 100),
+        link_position: Array.prototype.indexOf.call(articleRoot.querySelectorAll(pair[1]), link) + 1,
+        page_lang: articleLang
+      });
+    }
+    articleRoot.addEventListener('click', trackArticleLink, true);
+    articleRoot.addEventListener('auxclick', trackArticleLink, true);
   });
 })();
 
