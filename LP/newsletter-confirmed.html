@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://w.behold.so; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' https:; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://stats.g.doubleclick.net https://feeds.behold.so https://w.behold.so https://formsubmit.co; frame-src 'self' https://w.behold.so https://www.google.com https://www.google.co.jp https://www.youtube.com https://www.youtube-nocookie.com; form-action 'self' https://formsubmit.co https://buttondown.com; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="X-Content-Type-Options" content="nosniff">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Permissions-Policy" content="geolocation=(), microphone=(), camera=(), interest-cohort=()">
+
+<link rel="icon" href="/favicon.ico?v=2" sizes="32x32">
+<link rel="icon" type="image/png" href="/images/favicon-192.png?v=2" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<title>You're in — TECHNO JAPAN</title>
+<meta name="description" content="You are signed up for the TECHNO JAPAN newsletter.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#080808">
+<link rel="dns-prefetch" href="https://www.google-analytics.com">
+<link rel="dns-prefetch" href="https://www.googletagmanager.com">
+<link rel="dns-prefetch" href="https://w.behold.so">
+<link rel="dns-prefetch" href="https://formsubmit.co">
+<link rel="preload" as="font" type="font/woff2" href="/fonts/dm-sans-v17-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/fonts/bebas-neue-v16-latin.woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/common.css?v=73">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+.signup {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 120px 24px 80px;
+  position: relative;
+  overflow: hidden;
+}
+.signup-eyebrow {
+  position: relative; z-index: 1;
+  font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.3em;
+  text-transform: uppercase; margin-bottom: 24px;
+  color: var(--accent-ink);
+}
+.signup-title {
+  position: relative; z-index: 1;
+  font-family: var(--font-display);
+  font-size: clamp(56px, 10vw, 128px);
+  line-height: 0.95;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+}
+.signup-msg {
+  position: relative; z-index: 1;
+  font-family: var(--font-body); font-weight: 400;
+  font-size: 16px; line-height: 1.8; color: var(--text);
+  max-width: 560px; margin: 0 auto 20px;
+}
+.signup-msg span { display: block; text-wrap: balance; word-break: auto-phrase; }
+.signup-msg-en { font-size: 14px; color: var(--meta); margin-bottom: 48px; }
+.signup-actions {
+  position: relative; z-index: 1;
+  display: flex; gap: 16px; flex-wrap: wrap; justify-content: center;
+}
+.signup-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; padding: 14px 32px; min-width: 200px;
+  font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.2em;
+  text-transform: uppercase;
+  background: transparent; color: var(--text);
+  border: 1px solid rgba(240,237,232,0.2);
+  cursor: none;
+  transition: border-color 0.3s ease, background 0.3s ease;
+}
+.signup-btn:hover { border-color: var(--line-strong); background: rgba(240,237,232,0.04); }
+.signup-btn.primary { background: var(--text); color: var(--bg); border-color: var(--text); }
+.signup-btn.primary:hover { opacity: 0.85; }
+
+@media (hover: none) and (pointer: coarse) {
+  .signup-btn { cursor: pointer; }
+}
+</style>
+<link rel="alternate" type="application/rss+xml" title="TECHNO JAPAN" href="https://techno-japan.media/articles.xml">
+</head>
+<body><div class="tj-bg" aria-hidden="true"><div class="tj-scan"></div></div>
+<a href="#main-content" class="skip-to-content">Skip to content</a>
+
+<div class="cursor-dot"></div>
+<div class="cursor-ring"></div>
+
+<nav>
+  <a href="/" class="logo"><img src="/images/logo-wordmark.png?v=1" alt="TECHNO JAPAN" width="158" height="13" decoding="async"></a>
+  <div class="nav-links">
+    <a href="/">TOP</a>
+    <a href="/news.html">NEWS</a>
+    <a href="/festivals.html">FESTIVALS</a>
+    <a href="/artists.html">ARTISTS</a>
+    <a href="/venues.html">VENUES</a>
+    <a href="/about.html">ABOUT</a>
+    <button class="gs-trigger" type="button" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.35-4.35M11 19a8 8 0 1 1 0-16 8 8 0 0 1 0 16Z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>SEARCH</span></button>
+    <span class="nav-lang"><span class="nav-lang-cur">JA</span><span class="nav-lang-sep">/</span><a href="/en/index.html">EN</a></span>
+  </div>
+  <button class="nav-hamburger" aria-label="メニューを開く"><span></span><span></span><span></span></button>
+</nav>
+<div class="nav-overlay" role="dialog" aria-modal="true" aria-label="Menu">
+  <div class="nav-ov-top"><a href="/" class="nav-ov-logo" aria-label="TECHNO JAPAN"><img src="/images/logo-wordmark.png?v=1" alt="TECHNO JAPAN" width="158" height="13"></a><button class="nav-close" type="button" aria-label="メニューを閉じる"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15"/></svg></button></div>
+  <button class="nav-search-link" type="button"><svg class="nav-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><span>Festival, artist, venue, city…</span></button>
+  <nav class="nav-ov-main" aria-label="Main">
+    <a href="/" class="nav-ov-item" style="animation-delay:0.06s"><span class="nav-ov-num">01</span><span class="nav-ov-label">Top</span><span class="nav-ov-note"></span></a>
+    <a href="/news.html" class="nav-ov-item" style="animation-delay:0.12s"><span class="nav-ov-num">02</span><span class="nav-ov-label">News</span><span class="nav-ov-note">Stories</span></a>
+    <a href="/festivals.html" class="nav-ov-item" style="animation-delay:0.18s"><span class="nav-ov-num">03</span><span class="nav-ov-label">Festivals</span><span class="nav-ov-note">Index</span></a>
+    <a href="/artists.html" class="nav-ov-item" style="animation-delay:0.24s"><span class="nav-ov-num">04</span><span class="nav-ov-label">Artists</span><span class="nav-ov-note">Database</span></a>
+    <a href="/venues.html" class="nav-ov-item" style="animation-delay:0.30s"><span class="nav-ov-num">05</span><span class="nav-ov-label">Venues</span><span class="nav-ov-note">Clubs & sites</span></a>
+    <a href="/about.html" class="nav-ov-item" style="animation-delay:0.36s"><span class="nav-ov-num">06</span><span class="nav-ov-label">About</span><span class="nav-ov-note"></span></a>
+  </nav>
+  <div class="nav-ov-foot">
+    <div class="nav-ov-sub"><a href="/submit.html">Apply</a><a href="/writers.html">Writer</a><a href="/favorites.html">Favorites</a></div>
+    <div class="nav-ov-row"><div class="nav-lang" role="group" aria-label="Language"><span class="nav-ov-lang-current" aria-current="true">JA</span><a href="/en/index.html" class="nav-ov-lang">EN</a></div><div class="nav-ov-social"><a href="https://www.instagram.com/techno.japan_/" target="_blank" rel="noopener">Instagram</a><a href="https://www.threads.net/@techno.japan_" target="_blank" rel="noopener">Threads</a></div></div>
+    <span class="nav-ov-tag">Japan's Underground, Curated.</span>
+  </div>
+</div>
+
+<main class="signup" id="main-content" tabindex="-1">
+  <div class="signup-eyebrow">NEWSLETTER / 2 OF 2</div>
+  <h1 class="signup-title">YOU'RE IN</h1>
+  <p class="signup-msg"><span>登録が完了しました。</span><span>月に1回、これからのフェスと新着記事を届けます。</span></p>
+  <p class="signup-msg signup-msg-en" lang="en"><span>You're signed up.</span><span>Once a month, we'll send upcoming festivals and new stories.</span></p>
+  <div class="signup-actions">
+    <a href="/festivals.html" class="signup-btn primary">SEE FESTIVALS</a>
+    <a href="/news.html" class="signup-btn">READ THE NEWS</a>
+  </div>
+</main>
+
+<script src="/common.js?v=25" defer></script>
+<script src="/search.js?v=18" defer data-hub-src="/data-hub.js?v=11"></script>
+<!-- tj:footer:start -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-logo"><a href="/"><img src="/images/logo-wordmark.png?v=1" alt="TECHNO JAPAN" width="158" height="13" loading="lazy" decoding="async"></a></div>
+    <div class="footer-link-group">
+      <div class="footer-links">
+        <a href="/">TOP</a>
+        <a href="/news.html">NEWS</a>
+        <a href="/festivals.html">FESTIVALS</a>
+        <a href="/artists.html">ARTISTS</a>
+        <a href="/venues.html">VENUES</a>
+        <a href="/about.html">ABOUT</a>
+        <a href="/submit.html">APPLY</a>
+        <a href="/writers.html">WRITER</a>
+        <a href="/favorites.html">FAVORITES</a>
+      </div>
+      <a class="preferred-source preferred-source-footer" href="https://www.google.com/preferences/favorites?q=techno-japan.media" target="_blank" rel="noopener">Add TECHNO JAPAN to favorites on Google ↗</a>
+    </div>
+    <span class="footer-social"><a href="https://www.instagram.com/techno.japan_/" target="_blank" rel="noopener">Instagram</a><a href="https://www.threads.net/@techno.japan_" target="_blank" rel="noopener">Threads</a></span>
+  </div>
+  <div class="footer-copy"><span>&copy; 2026 Techno Japan</span><span>Japan's Underground, Curated.</span></div>
+</footer>
+<!-- tj:footer:end -->
+
+</body>
+</html>
