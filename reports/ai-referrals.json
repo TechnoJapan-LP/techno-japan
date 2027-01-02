@@ -1,27 +1,27 @@
 {
-  "generatedAt": "2026-12-31T23:55:45.714Z",
+  "generatedAt": "2027-01-02T00:02:02.744Z",
   "propertyId": "535755449",
   "periods": {
     "current": {
-      "startDate": "2026-12-05",
-      "endDate": "2027-01-01",
+      "startDate": "2026-12-06",
+      "endDate": "2027-01-02",
       "label": "直近28日"
     },
     "previous": {
-      "startDate": "2026-11-07",
-      "endDate": "2026-12-04",
+      "startDate": "2026-11-08",
+      "endDate": "2026-12-05",
       "label": "前の28日"
     }
   },
   "current": {
     "sessions": 155,
-    "totalUsers": 148,
-    "share": 0.06901157613535173,
+    "totalUsers": 146,
+    "share": 0.07294117647058823,
     "bySource": [
       {
         "source": "chatgpt.com",
         "sessions": 149,
-        "totalUsers": 142
+        "totalUsers": 140
       },
       {
         "source": "gemini.google.com",
@@ -43,7 +43,7 @@
       {
         "landingPage": "(not set)",
         "sessions": 7,
-        "totalUsers": 7
+        "totalUsers": 6
       },
       {
         "landingPage": "/en/articles/japan-festival-2026-november.html",
@@ -61,6 +61,11 @@
         "totalUsers": 5
       },
       {
+        "landingPage": "/en/articles/the-vault-denki-bodhisattva-2026-info.html",
+        "sessions": 5,
+        "totalUsers": 2
+      },
+      {
         "landingPage": "/en/index.html",
         "sessions": 5,
         "totalUsers": 5
@@ -69,11 +74,6 @@
         "landingPage": "/festivals/raptvana.html",
         "sessions": 5,
         "totalUsers": 5
-      },
-      {
-        "landingPage": "/en/articles/the-vault-denki-bodhisattva-2026-info.html",
-        "sessions": 4,
-        "totalUsers": 2
       },
       {
         "landingPage": "/festivals/transcendence.html",
@@ -101,6 +101,11 @@
         "totalUsers": 3
       },
       {
+        "landingPage": "/en/articles/rural-2027-lineup.html",
+        "sessions": 3,
+        "totalUsers": 3
+      },
+      {
         "landingPage": "/en/articles/topia-2026-info.html",
         "sessions": 3,
         "totalUsers": 3
@@ -124,15 +129,10 @@
         "landingPage": "/articles/dei-fest-2026-info.html",
         "sessions": 2,
         "totalUsers": 2
-      },
-      {
-        "landingPage": "/articles/japan-festival-2026-november.html",
-        "sessions": 2,
-        "totalUsers": 2
       }
     ],
-    "allSessions": 2246,
-    "allTotalUsers": 1821
+    "allSessions": 2125,
+    "allTotalUsers": 1710
   },
   "previous": {
     "sessions": 0,

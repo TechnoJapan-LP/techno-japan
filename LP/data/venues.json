@@ -1,6 +1,6 @@
 {
-  "_generatedAt": "2027-01-01T07:32:05.816Z",
-  "count": 108,
+  "_generatedAt": "2027-01-01T18:18:23.405Z",
+  "count": 109,
   "items": [
     {
       "ID": "womb",
@@ -2719,6 +2719,28 @@
       "GALLERY": "images/venues/ruby-room-2.webp, images/venues/ruby-room-3.webp",
       "address_en": "2F, Kasumi Bldg., 2-25-17 Dogenzaka, Shibuya-ku, Tokyo",
       "metaDescription_en": "Ruby Room is a live bar and club on Dogenzaka, Shibuya, Tokyo, about 3 min walk from Shibuya Station. Open since 2002; rock, house, techno and open mic."
+    },
+    {
+      "ID": "studio-sonic-matsumoto",
+      "NAME": "Studio SONIC",
+      "CITY": "NAGANO",
+      "AREA": "MATSUMOTO",
+      "TYPE": "livehouse",
+      "IMAGE": "images/venues/studio-sonic-matsumoto.jpg",
+      "GENRE": "LIVE, OTHERS, HIPHOP",
+      "ADDRESS": "長野県松本市深志2-5-6 照南ビル2F",
+      "LAT": "36.231",
+      "LNG": "137.9702",
+      "DESC": "Studio SONICは、松本市深志のビルにあるライブハウス。クラブ、バー、音楽スタジオを兼ね、20年以上続く。ヒップホップの「DEVIL'S PIE」やアニソンの「AniPush!!」など、ライブとDJのイベントを開く。2020年には、店を続けるためのクラウドファンディングに499人が参加した。たまにダンスミュージックのイベントも開催される。",
+      "STATUS": "published",
+      "metaDescription": "Studio SONIC（スタジオ ソニック）は、長野・松本のライブハウス。松本駅から徒歩約7分。クラブ、バー、音楽スタジオを兼ね、ヒップホップやアニソンなどのイベントを開く。",
+      "name_en": "Studio SONIC",
+      "DESC_EN": "Studio SONIC is a live house located in a building in Fukashi, Matsumoto. Doubling as a club, bar and music studio, it has been running for over 20 years. The venue hosts live and DJ events such as the hip-hop night \"DEVIL'S PIE\" and the anime-song party \"AniPush!!\" In 2020, 499 people backed a crowdfunding campaign to keep the place alive. Dance music events are held there on occasion as well.",
+      "name_kana": "スタジオ ソニック",
+      "access": "JR松本駅から徒歩約7分",
+      "access_en": "About 7 min walk from Matsumoto Station",
+      "address_en": "2F, Shonan Bldg., 2-5-6 Fukashi, Matsumoto, Nagano",
+      "metaDescription_en": "Studio SONIC is a live house, club and music studio in Matsumoto, Nagano, about 7 min walk from Matsumoto Station. Hip-hop, anime songs and live shows."
     }
   ]
 }
