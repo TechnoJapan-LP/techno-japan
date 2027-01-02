@@ -1431,8 +1431,9 @@ function normalizeStaticChrome(fileName, lang) {
   if (!fs.existsSync(file)) throw new Error(`${fileName}: 静的ページがありません`);
   const before = fs.readFileSync(file, 'utf8');
   const currentKey = ({ 'index.html': 'top', 'news.html': 'news', 'festivals.html': 'festivals', 'artists.html': 'artists', 'venues.html': 'venues', 'tour.html': 'tour', 'about.html': 'about', 'favorites.html': 'favorites' })[path.basename(fileName)] || '';
-  const is404 = path.basename(fileName) === '404.html';
-  const altHref = is404
+  // 404 とニュースレター登録後の2画面は日英で1枚。言語の切り替えはトップへ送る。
+  const isSinglePage = ['404.html', 'newsletter-check-email.html', 'newsletter-confirmed.html'].includes(path.basename(fileName));
+  const altHref = isSinglePage
     ? (lang === 'en' ? '/' : '/en/index.html')
     : (lang === 'en'
       ? (path.basename(fileName) === 'index.html' ? '/' : `/${path.basename(fileName)}`)
@@ -1461,7 +1462,7 @@ function normalizeStaticChrome(fileName, lang) {
     : replaceElement(next, 'footer', footerStart, footer);
   next = next.replace(/(<\/footer>)(?:\r?\n[ \t]*){2,}(?=<script\b)/g, '$1\n');
   next = next.replace(/href="(?:\.\/|\/)?common\.css\?v=\d+"/g, `href="/common.css?v=${COMMON_CSS_VERSION}"`)
-    .replace(/(?:src|href)="(?:\.\/)?common\.js\?v=\d+"/g, (m) => m.replace(/"[^"/]*common\.js/, `"/common.js`).replace(/\?v=\d+/, `?v=${COMMON_JS_VERSION}`))
+    .replace(/(?:src|href)="(?:\.\/|\/)?common\.js\?v=\d+"/g, (m) => m.replace(/"[^"/]*common\.js/, `"/common.js`).replace(/\?v=\d+/, `?v=${COMMON_JS_VERSION}`))
     .replace(/src="(?:\.\/|\/)?magazine\.js\?v=\d+"/g, `src="/magazine.js?v=${MAGAZINE_JS_VERSION}"`)
     .replace(/src="(?:\.\/|\/)?submit-form\.js\?v=\d+"/g, `src="/submit-form.js?v=${SUBMIT_FORM_VERSION}"`)
     .replace(/src="(?:\.\/|\/)?writer-form\.js\?v=\d+"/g, `src="/writer-form.js?v=${WRITER_FORM_VERSION}"`);
@@ -6016,6 +6017,7 @@ ${FAVICON_TAGS}
   const STATIC_CHROME_PAGES = [
     'index.html', 'about.html', 'submit.html', 'festivals.html', 'artists.html', 'venues.html',
     'news.html', 'about.html', 'submit.html', 'writers.html', 'favorites.html', '404.html',
+    'newsletter-check-email.html', 'newsletter-confirmed.html',
   ];
   const staticChromeUpdated = STATIC_CHROME_PAGES.filter((fileName, index, all) =>
     all.indexOf(fileName) === index && normalizeStaticChrome(fileName, fileName === '404.html' ? 'en' : 'ja'));

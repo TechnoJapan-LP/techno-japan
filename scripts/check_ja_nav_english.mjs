@@ -68,6 +68,8 @@ const ALLOW = [
   ['.festival-program-card > h3, .festival-program-card > p, .festival-program-note', 'プログラムの名前・説明・注意書き'],
   // About
   ['.about-copy > p, .about-statement p', 'About の文'],
+  // ニュースレター登録後の2画面は日英を1枚に並べる説明文（2027-01-02 Perkey が見本で承認）。題とボタンは英語のまま検査する
+  ['.signup-msg', 'ニュースレター登録後の説明文'],
   ...(SHOW_ABOUT_TEAM ? [['.about-team-row > dd', '運営の表の値']] : []),
   // ツアー
   ['.top2-tour-lead, .top2-tour-facts', 'トップのツアーの枠の文'],
@@ -93,7 +95,7 @@ const PLACE_ROWS = ['Area', 'Address', 'Access'];
 /* 全種類のページ。その種類の「無い時・ある時」が両方入るように選ぶ。 */
 const articles = fs.readdirSync(path.join(LP, 'articles')).filter((n) => n.endsWith('.html')).map((n) => `/articles/${n}`)
   .filter((p) => !/<meta http-equiv="refresh"/i.test(fs.readFileSync(path.join(LP, p), 'utf8')));
-const PAGES = ['/', '/news.html', '/festivals.html', '/artists.html', '/venues.html', '/about.html', '/tour.html', '/submit.html', '/writers.html', '/favorites.html', '/map.html', '/404.html',
+const PAGES = ['/', '/news.html', '/festivals.html', '/artists.html', '/venues.html', '/about.html', '/tour.html', '/submit.html', '/writers.html', '/favorites.html', '/map.html', '/404.html', '/newsletter-check-email.html', '/newsletter-confirmed.html',
   '/festivals/ensou.html', '/festivals/asagiri-jam.html', '/festivals/mutek.html', '/festivals/wonderfruit-kyoto.html', '/festivals/kyotophonie.html', '/festivals/rural.html', '/festivals/labyrinth.html', '/festivals/axiom.html',
   '/artists/foodman.html', '/artists/alabaster-deplume.html', '/artists/dj-nobu.html',
   '/venues/meimei.html', '/venues/www.html', '/venues/womb.html', '/venues/circus-tokyo.html',
