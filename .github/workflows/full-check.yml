@@ -50,7 +50,7 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq --no-install-recommends fonts-noto-cjk
-          fc-list :lang=ja | grep -q .
+          [ -n "$(fc-list :lang=ja)" ]
 
       # 借りたばかりの機械は Chrome の初回起動が遅く、最初の検査が待ちきれない事がある。
       - name: Start Chrome once
