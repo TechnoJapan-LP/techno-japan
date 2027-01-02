@@ -61,6 +61,8 @@
 }
 .signup-msg span { display: block; text-wrap: balance; word-break: auto-phrase; }
 .signup-msg-en { font-size: 14px; color: var(--meta); margin-bottom: 48px; }
+.signup-msg .signup-lead { font-size: 24px; line-height: 1.5; font-weight: 700; color: var(--text); margin-bottom: 8px; }
+.signup-msg-en .signup-lead { font-size: 18px; }
 .signup-actions {
   position: relative; z-index: 1;
   display: flex; gap: 16px; flex-wrap: wrap; justify-content: center;
@@ -81,6 +83,12 @@
 
 @media (hover: none) and (pointer: coarse) {
   .signup-btn { cursor: pointer; }
+}
+/* スマホで最初の画面に OPEN GMAIL を収める */
+@media (max-width: 600px) {
+  .signup { padding: 88px 24px 56px; }
+  .signup-eyebrow, .signup-title { margin-bottom: 16px; }
+  .signup-msg-en { margin-bottom: 28px; }
 }
 </style>
 <link rel="alternate" type="application/rss+xml" title="TECHNO JAPAN" href="https://techno-japan.media/articles.xml">
@@ -126,11 +134,11 @@
 <main class="signup" id="main-content" tabindex="-1">
   <div class="signup-eyebrow">NEWSLETTER / 1 OF 2</div>
   <h1 class="signup-title">CHECK YOUR EMAIL</h1>
-  <p class="signup-msg"><span>確認メールを送りました。</span><span>メールのボタンを押すと、登録が完了します。</span><span>数分待っても届かないときは、迷惑メールも見てください。</span></p>
-  <p class="signup-msg signup-msg-en" lang="en"><span>We've sent you a confirmation email.</span><span>Press the button inside to finish signing up.</span><span>Nothing after a few minutes? Check your spam folder.</span></p>
+  <p class="signup-msg"><span class="signup-lead">あと1ステップです。</span><span>確認メールを送りました。</span><span>メールのボタンを押すと、登録が完了します。</span><span>数分待っても届かないときは、迷惑メールも見てください。</span></p>
+  <p class="signup-msg signup-msg-en" lang="en"><span class="signup-lead">One more step.</span><span>We've sent you a confirmation email.</span><span>Press the button inside to finish signing up.</span><span>Nothing after a few minutes? Check your spam folder.</span></p>
   <div class="signup-actions">
-    <a href="/news.html" class="signup-btn primary">READ THE NEWS</a>
-    <a href="/" class="signup-btn">BACK TO TOP</a>
+    <a href="https://mail.google.com/mail/#search/in%3Aanywhere+from%3Anews%40techno-japan.media+newer_than%3A1d" class="signup-btn primary" target="_blank" rel="noopener">OPEN GMAIL</a>
+    <a href="/news.html" class="signup-btn">READ THE NEWS</a>
   </div>
 </main>
 
