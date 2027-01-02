@@ -112,7 +112,54 @@ run_once_() {
   return "$status"
 }
 
+# クラウドで全検査を n 台に分けるときだけ使う（PREFLIGHT_SHARD=i/n）。
+# 検査に 1 から番号を振り、担当の番号だけを流す。省いた検査は「成功」に数えない。
+# 番号と結果は PREFLIGHT_SHARD_REPORT に残し、scripts/check_preflight_shards.py が
+# 全台ぶんを突き合わせて、1件でも流れていなければ失敗にする。
+shard_index=0; shard_count=0; run_index=0; other_shards=0
+
+shard_setup_() {
+  [ -n "${PREFLIGHT_SHARD:-}" ] || return 0
+  # 手元の push 前の検査を、分割で軽くする抜け道にしない。
+  if [ "${GITHUB_ACTIONS:-}" != "true" ]; then
+    echo "PREFLIGHT_SHARD は GitHub Actions の中でだけ使えます。手元では全件を流してください。" >&2
+    return 1
+  fi
+  if ! [[ "$PREFLIGHT_SHARD" =~ ^([1-9][0-9]*)/([1-9][0-9]*)$ ]] || [ "${BASH_REMATCH[1]}" -gt "${BASH_REMATCH[2]}" ]; then
+    echo "PREFLIGHT_SHARD の形が正しくありません: $PREFLIGHT_SHARD" >&2
+    return 1
+  fi
+  if [ -z "${PREFLIGHT_SHARD_REPORT:-}" ]; then
+    echo "PREFLIGHT_SHARD_REPORT がありません" >&2
+    return 1
+  fi
+  shard_index="${BASH_REMATCH[1]}"; shard_count="${BASH_REMATCH[2]}"
+  : > "$PREFLIGHT_SHARD_REPORT"
+}
+
+shard_report_() {
+  [ "$shard_count" -gt 0 ] || return 0
+  printf '%s\t%s\t%s\n' "$1" "$2" "$3" >> "$PREFLIGHT_SHARD_REPORT"
+}
+
 run_timeout() {
+  local name="$2" failed_before="$fail"
+  run_index=$((run_index+1))
+  if [ "$shard_count" -gt 0 ] && [ "$name" != "詳細ページを生成できる" ] &&
+     [ $(( (run_index - 1) % shard_count + 1 )) -ne "$shard_index" ]; then
+    other_shards=$((other_shards+1))
+    shard_report_ "$run_index" other "$name"
+    return 0
+  fi
+  run_checked_ "$@"
+  if [ "$fail" -gt "$failed_before" ]; then
+    shard_report_ "$run_index" fail "$name"
+  else
+    shard_report_ "$run_index" pass "$name"
+  fi
+}
+
+run_checked_() {
   local timeout="$1"; shift
   local name="$1"; shift
   local status

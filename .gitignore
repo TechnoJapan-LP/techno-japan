@@ -34,3 +34,6 @@ backups/
 
 # 2026-12 読みやすさ改修: check_contrast_theme.mjs が毎回書く結果（走らせるたびに変わる）
 reports/contrast-theme.json
+
+# wrangler の手元の作業用
+.wrangler/

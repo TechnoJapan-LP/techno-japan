@@ -61,6 +61,11 @@ pass=0; fail=0; skipped=0
 failed_names=()
 timeout_retry_names=()
 
+shard_setup_ || exit 1
+if [ "$shard_count" -gt 0 ] && [ "$FAST" -eq 1 ]; then
+  echo "分割と --fast は一緒に使えません" >&2; exit 1
+fi
+
 skip() {
   printf '  %-46s' "$1"; echo "− 省略（--fast）"; skipped=$((skipped+1))
 }
@@ -127,6 +132,8 @@ run "カタログの日次同期・切り替え・バックアップ復元" pyth
 run "世界のフェス CMS API・編集・復元・提案"               node scripts/check_cms_catalog.mjs
 run "開催回フライヤー選択"                  node scripts/test_pick_flyer.mjs
 run "preflight runner 自己テスト"             bash scripts/test_preflight_runner.sh
+run "全検査の分割（クラウド用）"             bash scripts/test_preflight_shards.sh
+run "確認用URLが本番に触れない"             node scripts/check_preview_worker.mjs
 run "preflight の同時実行ロック" bash scripts/check_preflight_lock.sh
 
 echo
@@ -292,6 +299,13 @@ if [ "${#timeout_retry_names[@]}" -gt 0 ]; then
   echo " ⚠️ 時間切れ後の再試行で通ったもの:"
   for n in "${timeout_retry_names[@]}"; do echo "   ・$n"; done
   echo
+fi
+
+if [ "$shard_count" -gt 0 ]; then
+  echo " 分割 ${shard_index}/${shard_count}: 担当の ${pass}件 成功（ほかの台の担当 ${other_shards}件）"
+  echo " **これだけでは全件ではない。**全台の突き合わせは「全検査のまとめ」で見る。"
+  echo "════════════════════════════════════════════════════════════════"
+  exit 0
 fi
 
 if [ "$skipped" -gt 0 ]; then

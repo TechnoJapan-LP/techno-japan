@@ -1,0 +1,72 @@
+name: Preview
+
+# PR ごとに確認用URLを作る。本番（techno-japan）とは別の Worker に置くので、
+# ここが失敗しても成功しても本番は変わらない。
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'LP/**'
+      - 'scripts/**'
+      - 'cloudflare/**'
+      - '.github/workflows/preview.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: preview-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  preview:
+    name: 確認用URL
+    # 外部の人の PR（fork）には秘密の値を渡さない。
+    if: ${{ github.event.pull_request.head.repo.full_name == github.repository }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment:
+      name: preview
+      url: ${{ steps.upload.outputs.url }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: '22'
+
+      # 本番の配信と同じ手順で作り直す（deploy-pages.yml）。
+      - name: Build detail pages
+        run: |
+          export TJ_BUILD_NOW="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          node scripts/build-detail-pages.mjs
+
+      - name: Keep the preview away from production
+        run: |
+          node scripts/check_preview_worker.mjs
+          rm -rf LP/app LP/cms*
+
+      - name: Upload
+        id: upload
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          ALIAS: pr-${{ github.event.pull_request.number }}
+          WRANGLER: wrangler@4.177.0
+        run: |
+          set -euo pipefail
+          config=cloudflare/preview/wrangler.jsonc
+          # 版を置く先の Worker が無い初回だけ作る。
+          if ! npx --yes "$WRANGLER" deployments list --config "$config" >/dev/null 2>&1; then
+            npx --yes "$WRANGLER" deploy --config "$config"
+          fi
+          npx --yes "$WRANGLER" versions upload --config "$config" --preview-alias "$ALIAS" \
+            --message "PR ${ALIAS#pr-}" | tee "$RUNNER_TEMP/upload.log"
+          url="$(grep -oE "https://$ALIAS-techno-japan-preview\.[a-z0-9-]+\.workers\.dev" "$RUNNER_TEMP/upload.log" | head -1)"
+          test -n "$url"
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+          echo "確認用URL: $url" >> "$GITHUB_STEP_SUMMARY"

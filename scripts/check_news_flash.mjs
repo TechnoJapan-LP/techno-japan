@@ -11,6 +11,8 @@ import path from 'node:path';
 import vm from 'node:vm';
 import { isArticleLive } from './article-visibility.mjs';
 import { planFestivalStories, planStoryLinks, storyEvidence } from './lib/story-links.mjs';
+import { removeProfile } from './lib/remove-profile.mjs';
+import { swipeX } from './lib/touch-swipe.mjs';
 import process from 'node:process';
 import { fileURLToPath } from 'node:url';
 
@@ -245,9 +247,7 @@ async function checkMobileNewsLayout() {
     assert.equal(tabs.pageOverflow, 0);
     assert.equal(tabs.right, 390);
 
-    await cdp(ws, 'Input.synthesizeScrollGesture', {
-      x: 300, y: tabs.y, xDistance: -220, yDistance: 0, gestureSourceType: 'touch',
-    });
+    await swipeX((method, params) => cdp(ws, method, params), { x: 300, y: tabs.y, distance: -220 });
     const swipe = (await cdp(ws, 'Runtime.evaluate', {
       expression: "document.querySelector('#top2-cats').scrollLeft",
       returnByValue: true,
@@ -260,7 +260,7 @@ async function checkMobileNewsLayout() {
     if (chrome.exitCode === null && chrome.signalCode === null) {
       await new Promise((resolve) => { chrome.once('exit', resolve); chrome.kill('SIGTERM'); });
     }
-    fs.rmSync(profile, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 });
+    await removeProfile(profile);
   }
 }
 
@@ -407,7 +407,7 @@ async function checkNewsMorePlacesBrowser() {
     if (chrome.exitCode === null && chrome.signalCode === null) {
       await new Promise((resolve) => { chrome.once('exit', resolve); chrome.kill('SIGTERM'); });
     }
-    fs.rmSync(profile, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 });
+    await removeProfile(profile);
   }
 }
 

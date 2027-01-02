@@ -170,7 +170,7 @@ const profile = await mkdtemp(join(tmpdir(), 'tj-finder-'));
 let chrome;
 try {
   chrome = spawn(executable, [
-    '--headless=new', '--no-sandbox', '--disable-gpu', '--no-first-run',
+    '--headless=new', '--hide-scrollbars', '--no-sandbox', '--disable-gpu', '--no-first-run',
     '--disable-extensions', '--disable-background-networking', '--disable-component-update',
     '--disable-crash-reporter', '--disable-breakpad',
     '--host-resolver-rules=MAP * ~NOTFOUND', `--user-data-dir=${profile}`,

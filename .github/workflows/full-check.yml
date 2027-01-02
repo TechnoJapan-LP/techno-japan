@@ -1,0 +1,81 @@
+name: Full Check
+
+# 手元の `bash scripts/preflight.sh` と同じ全検査を、クラウドの6台に分けて同時に流す。
+# 検査だけを行い、コミットも配信もしない。秘密の値は使わない。
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: full-check-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  SHARDS: '6'
+
+jobs:
+  shard:
+    name: 検査 ${{ matrix.shard }}/6
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4, 5, 6]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0        # 過去との比較に全履歴が要る
+          persist-credentials: false
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: '22'
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.11'
+
+      - name: Install Python packages
+        run: python3 -m pip install --quiet --disable-pip-version-check pyyaml pillow
+
+      - name: Run this shard
+        env:
+          PREFLIGHT_SHARD: ${{ matrix.shard }}/${{ env.SHARDS }}
+          PREFLIGHT_SHARD_REPORT: ${{ runner.temp }}/shard-${{ matrix.shard }}.tsv
+        run: bash scripts/preflight.sh
+
+      - name: Keep the result list
+        if: ${{ always() }}
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: shard-${{ matrix.shard }}
+          path: ${{ runner.temp }}/shard-${{ matrix.shard }}.tsv
+          retention-days: 7
+
+  summary:
+    name: 全検査のまとめ
+    needs: shard
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          path: results
+          merge-multiple: true
+      - name: Every check ran and passed
+        run: |
+          set -o pipefail
+          python3 scripts/check_preflight_shards.py "$SHARDS" results | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Every shard finished normally
+        if: ${{ needs.shard.result != 'success' }}
+        run: exit 1

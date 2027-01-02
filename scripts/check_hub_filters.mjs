@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 /* ニュースの種類と履歴、フェスの時期、会場の都市リンク、携帯の並び方を日英の実ブラウザで確かめる。 */
+import { swipeX } from './lib/touch-swipe.mjs';
 import http from 'node:http';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -206,7 +207,7 @@ async function swipeFilter(selector) {
     const bounds = row.getBoundingClientRect();
     return {x: Math.floor(bounds.right - 24), y: Math.floor(bounds.top + bounds.height / 2), scroll: scrollY};
   })()`);
-  await cdp('Input.synthesizeScrollGesture', { x, y, xDistance: -180, yDistance: 0, gestureSourceType: 'touch' });
+  await swipeX(cdp, { x, y, distance: -180 });
   return await evaluate(`document.querySelector(${JSON.stringify(selector)}).scrollLeft > 0 && scrollY === ${scroll}`);
 }
 async function open(pathname, width, ready, height = 900) {
@@ -223,7 +224,9 @@ try {
   base = `http://127.0.0.1:${port}`;
   const debugPort = await freePort();
   profileDir = fs.mkdtempSync(path.join(os.tmpdir(), 'tj-hub-filters-'));
-  browser = spawn(chrome, ['--headless=new', '--no-sandbox', '--no-first-run', '--disable-extensions', `--user-data-dir=${profileDir}`, `--remote-debugging-port=${debugPort}`, 'about:blank'], { stdio: 'ignore' });
+  // Linux の Chrome は 15px のスクロールバーが幅を取り、撮影の時だけ消える。測った時と撮った時で折り返しが変わり、
+  // 別の場所の色を測ってしまうため、Mac と同じく幅を取らせない。
+  browser = spawn(chrome, ['--headless=new', '--hide-scrollbars', '--no-sandbox', '--no-first-run', '--disable-extensions', `--user-data-dir=${profileDir}`, `--remote-debugging-port=${debugPort}`, 'about:blank'], { stdio: 'ignore' });
   let target;
   for (let attempt = 0; attempt < 150 && !target; attempt += 1) {
     await delay(100);
