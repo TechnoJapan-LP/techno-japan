@@ -129,6 +129,7 @@ const firstViewScript = `(() => {
   return {scrollY, innerHeight, navBottom: nav.bottom, h1Count: document.querySelectorAll('h1').length,
     h1: box('h1'), headingClipped: headingStyle?.clipPath === 'inset(50%)' && headingStyle.position === 'absolute' && headingStyle.overflow === 'hidden',
     headingAriaHidden: !!h1?.closest('[aria-hidden=true], [hidden], [inert]'), leadPhoto: box('.top2-feature-photo'), leadTitle: box('.top2-feature-title'),
+    leadMeta: box('.top2-feature-main .top2-feature-meta'), leadText: box('.top2-feature-main > :last-child'), latestHead: box('.top2-feature-head'), latestThumb: box('#top2-feature-rows .top2-feature-thumb'),
     height: document.documentElement.scrollHeight,
     repeatedStories: paths('.top2-story-grid a[href]').filter(href => features.has(href)),
     leadBottom: box('.top2-feature-main')?.bottom,
@@ -181,8 +182,14 @@ try {
       if (v.scrollY !== 0) failures.push(`${label}: 開いた時に scrollY=${v.scrollY}`);
       if (v.h1Count !== 1) failures.push(`${label}: h1 が ${v.h1Count} 個`);
       if (!v.h1?.visible || v.h1.width !== 1 || v.h1.height !== 1 || !v.headingClipped || v.headingAriaHidden) failures.push(`${label}: h1 が読み上げ用の非表示になっていない ${JSON.stringify(v.h1)}`);
-      const gap = v.leadPhoto?.top - v.navBottom;
-      if (!(gap >= 0 && gap <= 40)) failures.push(`${label}: メニューから主役の写真までの余白が ${gap}px`);
+      // 2027-01: PC は写真の上に種類・日付の行（48px）を置くので、余白はその行までで測る。携帯は今も写真が先頭。
+      const gap = (view.mobile ? v.leadPhoto : v.leadMeta)?.top - v.navBottom;
+      if (!(gap >= 0 && gap <= 40)) failures.push(`${label}: メニューから主役の${view.mobile ? '写真' : '種類・日付の行'}までの余白が ${gap}px`);
+      if (!view.mobile) {
+        for (const [name, left, right] of [['見出しの線', v.leadMeta?.bottom, v.latestHead?.bottom], ['写真の上端', v.leadPhoto?.top, v.latestThumb?.top], ['下端（文の下に8px）', v.leadText?.bottom + 8, v.latestBottom]]) {
+          if (!(Math.abs(left - right) <= 1)) failures.push(`${label}: 主役と新着の${name}がそろっていない ${left}／${right}px`);
+        }
+      }
       if (!inView(v.leadTitle, v) || !v.leadTitle.text) failures.push(`${label}: 主役の記事の題が最初の画面に見えない ${JSON.stringify(v.leadTitle)} innerHeight=${v.innerHeight}`);
       if (v.rows !== 5) failures.push(`${label}: 新着の行が ${v.rows} 本（5本必須）`);
       console.log(`  ${label}: ${view.mobile ? `個別リンク ${v.detailLinks}本、全高 ${v.height}px` : `写真／主役の下端 ${v.leadPhoto?.bottom}／${v.leadBottom}px、新着の下端 ${v.latestBottom}px`}`);

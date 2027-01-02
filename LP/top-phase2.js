@@ -99,7 +99,8 @@
        後半とつないで1つの大きい題にする（2026-12 検収の指摘。データの題は変えない）。 */
     if (lt.sub && /^[【\[［(（][^】\]］)）]*[】\]］)）]$/.test(String(lt.main || '').trim())) lt = {main: String(lt.main).trim() + lt.sub, sub: ''};
     leadBox.innerHTML = '<a class="top2-feature-item top2-feature-main" href="' + detailHref('articles', lead.id) + '">'
-      + '<div class="top2-feature-photo">' + img(lead.image, '(max-width: 860px) calc(100vw - 32px), 60vw', true, true, lead.imagePosition, 1600, 900) + '</div>'
+    // 861〜1100px は写真が縦に長く、左右が切れる。切れる分も入れた幅（高さ×16/9）で画像を選ぶ。
+      + '<div class="top2-feature-photo">' + img(lead.image, '(max-width: 860px) calc(100vw - 32px), (max-width: 1100px) 105vw, 60vw', true, true, lead.imagePosition, 1600, 900) + '</div>'
       + '<p class="top2-feature-meta"><span class="top2-label">' + categoryLabel(lead) + '</span><time datetime="' + esc(lead.date || '') + '">' + esc(dateText(lead.date)) + '</time></p>'
       + '<h2 class="top2-feature-title">' + esc(lt.main) + '</h2>'
       + (lt.sub ? '<p class="top2-feature-sub">' + esc(lt.sub) + '</p>' : '')
